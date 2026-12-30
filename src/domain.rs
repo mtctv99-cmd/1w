@@ -10,6 +10,8 @@ mod world_registry;
 mod chunks;
 #[path="exterior.rs"]
 mod exterior;
+#[path="landscape.rs"]
+mod landscape;
 use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 
 pub const MAX_HP: f32 = 100.0;
@@ -59,6 +61,7 @@ pub struct Poi {
     pub target_spawn: Option<[f32; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub habitat_lot_id: Option<String>,
+    #[serde(default,skip_serializing_if="Option::is_none")] pub fixture:Option<bool>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MobDef {
@@ -144,6 +147,12 @@ pub struct InteriorFloor {
     pub floor: u8,
     pub floor_bounds: [f32; 4],
     pub access: String,
+    #[serde(default,skip_serializing_if="BTreeMap::is_empty")]
+    pub resident_anchors:BTreeMap<String,[f32;2]>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub household_anchor:Option<[f32;2]>,
+    #[serde(default,skip_serializing_if="Option::is_none")] pub work_anchor:Option<[f32;2]>,
+    #[serde(default,skip_serializing_if="Option::is_none")] pub customer_anchor:Option<[f32;2]>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct World {
@@ -166,6 +175,8 @@ pub struct World {
     pub design: Option<VillageDesign>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub interior: Option<InteriorFloor>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub landscape: Option<landscape::FieldLandscape>,
 }
 impl World {
     pub fn load() -> Self {
@@ -178,7 +189,18 @@ impl World {
         let world: Self = serde_json::from_str(json).expect("valid world content");
         assert_eq!(world.id, id, "world content ID must match registry");
         world.validate_habitats();
+        world.validate_interior();
+        if let Some(landscape)=&world.landscape {landscape.validate(&world);}
         Some(world)
+    }
+    fn validate_interior(&self) {
+        let Some(floor)=&self.interior else{return};
+        assert!(!self.blocked(self.spawn[0],self.spawn[1]),"interior {} entry spawn blocked",self.id);
+        for p in &self.pois {assert!(!self.blocked(p.x,p.y),"interior {} POI {} blocked",self.id,p.id);}
+        for (id,p) in &floor.resident_anchors {assert!(!self.blocked(p[0],p[1]),"interior {} resident {} blocked",self.id,id);}
+        for p in [floor.household_anchor,floor.work_anchor,floor.customer_anchor].into_iter().flatten(){
+            assert!(!self.blocked(p[0],p[1]),"interior {} anchor blocked {:?}",self.id,p);
+        }
     }
     // Local habitat placement is authoritative, not an independently painted map.
     pub fn validate_habitats(&self) {
@@ -1624,6 +1646,28 @@ impl Game {
 mod tests {
     use super::*;
     #[test]
+    fn village_complete_all_ground_floor_doors_and_return_coordinates() {
+        let town=World::load();
+        let mut found=std::collections::BTreeSet::new();
+        for door in town.pois.iter().filter(|p|p.kind=="door") {
+            let target=World::load_id(door.target_world.as_deref().unwrap()).unwrap();
+            let m=target.interior.as_ref().expect("physical interior");
+            assert_eq!(m.parent_zone_id,TOWN_ID);
+            assert_eq!(m.floor,0);
+            assert!(found.insert(m.building_id.clone()));
+            assert!(!town.blocked(door.x,door.y),"outdoor door blocked {}",door.id);
+            let [x,y]=door.target_spawn.unwrap();
+            assert!(!target.blocked(x,y));
+            let exit=target.pois.iter().find(|p|p.target_world.as_deref()==Some(TOWN_ID)).unwrap();
+            let [rx,ry]=exit.target_spawn.unwrap();
+            assert!(!town.blocked(rx,ry),"return blocked {}",exit.id);
+            assert!(distance(door.x,door.y,rx,ry)>34.,"exterior reverse trigger {}",door.id);
+            assert!(distance(exit.x,exit.y,x,y)>34.,"interior reverse trigger {}",exit.id);
+            assert!(target.width<=512. && target.height<=512.);
+        }
+        assert_eq!(found,town.buildings.iter().map(|b|b.id.clone()).collect());
+    }
+    #[test]
     fn interior_door_stairs_bed_trade_and_save_roundtrip() {
         let mut g=Game::new(World::load(),None);
         let inventory=g.player.inventory.clone();
@@ -1652,10 +1696,18 @@ mod tests {
         g.tick(0.2);
         assert!(g.player.qi>qi);
         assert_eq!(g.player.cultivation,cultivation);
-        let life_before=serde_json::to_value(g.snapshot().village_life).unwrap();
+        let durable_life=|life:npc::VillageLifeView| {
+            let roster:Vec<_>=life.residents.iter().map(|n|serde_json::json!({
+                "id":n.id,"world_id":n.world_id,"household_id":n.household_id,"appearance_id":n.appearance_id,
+                "position":[n.x,n.y],"facing":n.facing,"energy":n.energy,"hunger":n.hunger,"grain":n.carried_grain,"meals":n.carried_meals,"herbs":n.carried_herbs,
+                "carried_by":n.carried_by,"indoors":n.indoors
+            })).collect();
+            serde_json::json!({"economy":life.economy,"households":life.households,"crop":life.crop_lot_id,"market":life.market_lot_id,"herb":life.herb_lot_id,"residents":roster})
+        };
+        let life_before=durable_life(g.snapshot().village_life);
         let save=g.save_data();
         let mut g=Game::new(World::load(),Some(serde_json::from_slice(&serde_json::to_vec(&save).unwrap()).unwrap()));
-        assert_eq!(serde_json::to_value(g.snapshot().village_life).unwrap(),life_before);
+        assert_eq!(durable_life(g.snapshot().village_life),life_before);
         assert_eq!(g.world.id,"thanh_khe_tea_second");
         assert_eq!(g.player.inventory,save.player.inventory);
         assert_eq!([g.player.x,g.player.y],[save.player.x,save.player.y]);

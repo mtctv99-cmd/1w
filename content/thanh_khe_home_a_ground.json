@@ -1,0 +1,159 @@
+{
+  "id": "thanh_khe_home_a_ground",
+  "name": "Nhà Hàn Du · Tầng trệt",
+  "width": 192,
+  "height": 192,
+  "tile_size": 16,
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "spawn": [
+    96.0,
+    128
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "home_a_bed",
+      "kind": "interior-bed",
+      "x": 44,
+      "y": 90,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        36,
+        24
+      ]
+    },
+    {
+      "id": "home_a_shelf",
+      "kind": "interior-shelf",
+      "x": 44,
+      "y": 58,
+      "radius": 0,
+      "art_width": 38,
+      "block_size": [
+        28,
+        10
+      ]
+    },
+    {
+      "id": "home_a_hearth",
+      "kind": "interior-hearth",
+      "x": 144,
+      "y": 57,
+      "radius": 0,
+      "art_width": 46,
+      "block_size": [
+        36,
+        16
+      ]
+    },
+    {
+      "id": "home_a_table",
+      "kind": "interior-table",
+      "x": 142,
+      "y": 109,
+      "radius": 0,
+      "art_width": 46,
+      "block_size": [
+        32,
+        18
+      ]
+    },
+    {
+      "id": "home_a_chair",
+      "kind": "interior-chair",
+      "x": 168,
+      "y": 110,
+      "radius": 0,
+      "art_width": 23,
+      "block_size": [
+        13,
+        11
+      ]
+    },
+    {
+      "id": "home_a_chest",
+      "kind": "interior-chest",
+      "x": 48,
+      "y": 149,
+      "radius": 0,
+      "art_width": 36,
+      "block_size": [
+        26,
+        14
+      ]
+    },
+    {
+      "id": "home_a_threshold",
+      "kind": "interior-door-open",
+      "x": 96.0,
+      "y": 175,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "home_a_entry_rug",
+      "kind": "interior-rug",
+      "x": 96.0,
+      "y": 166,
+      "radius": 0,
+      "art_width": 48
+    }
+  ],
+  "pois": [
+    {
+      "id": "home_a_bed_rest",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 44,
+      "y": 116,
+      "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
+    },
+    {
+      "id": "home_a_exit",
+      "name": "Ra đường làng",
+      "kind": "door",
+      "x": 96.0,
+      "y": 169,
+      "description": "Qua cửa trở lại sân hoặc ngõ làng.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        384,
+        264
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_thon",
+    "building_id": "home_a",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      160,
+      144
+    ],
+    "access": "public_demo",
+    "resident_anchors": {
+      "town_han_du": [
+        96,
+        116
+      ]
+    },
+    "household_anchor": [
+      96,
+      116
+    ]
+  }
+}

@@ -68,6 +68,8 @@ enum Goal {
     Market,
     Rest,
     Meal,
+    Apothecary,
+    Remedy,
 }
 impl Goal {
     fn anchor(self, def: &Definition) -> &Anchor {
@@ -77,6 +79,7 @@ impl Goal {
             Self::Market => &def.market,
             Self::Rest => &def.rest,
             Self::Meal => &def.food,
+            Self::Apothecary|Self::Remedy => &def.work,
         }
     }
     fn activity(self, role: &str, moving: bool) -> &'static str {
@@ -94,11 +97,14 @@ impl Goal {
             (Self::Rest, false, _) => "resting",
             (Self::Meal, true, _) => "going_to_market",
             (Self::Meal, false, _) => "visiting_market",
+            (Self::Apothecary,true,_)|(Self::Remedy,true,_)=>"going_to_work",
+            (Self::Apothecary,false,_)=>"working",
+            (Self::Remedy,false,_)=>"resting",
         }
     }
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ResidentSave {
     x: f32,
     y: f32,
@@ -115,6 +121,9 @@ pub struct ResidentSave {
     task: Task,
     #[serde(default)]
     work_progress: f32,
+    #[serde(default)] current_world_id:Option<String>,
+    #[serde(default)] carried_herbs:u32,
+    #[serde(default)] facing:Option<String>,
 }
 fn initial_hunger() -> f32 {
     30.
@@ -153,6 +162,8 @@ pub struct NpcView {
     pub indoors: bool,
     pub carried_grain: u32,
     pub carried_meals: u32,
+    pub carried_herbs:u32,
+    pub world_id:String,
 }
 
 #[derive(Debug)]
@@ -395,38 +406,33 @@ struct Resident {
     carried_meals: u32,
     task: Task,
     work_progress: f32,
+    current_world_id:String,
+    indoors:bool,
+    carried_herbs:u32,
 }
 impl Resident {
-    fn new(
-        def: Definition,
-        world: &World,
-        grid: &NavGrid,
-        save: Option<&ResidentSave>,
-    ) -> Option<Self> {
-        let initial = grid.accessible(world, def.home.position(world)?)?;
-        let (pos, energy) = save
-            .filter(|s| !world.blocked(s.x, s.y))
-            .map(|s| {
-                (
-                    [s.x, s.y],
-                    if s.energy.is_finite() {
-                        s.energy.clamp(0., 100.)
-                    } else {
-                        100.
-                    },
-                )
-            })
-            .unwrap_or((initial, 90.));
+    fn new(def:Definition,worlds:&BTreeMap<String,World>,grids:&BTreeMap<String,NavGrid>,save:Option<&ResidentSave>)->Option<Self>{
+        let outdoor=worlds.get(&def.world_id)?;
+        let grid=grids.get(&def.world_id)?;
+        let initial=grid.accessible(outdoor,def.home.position(outdoor)?)?;
+        let restored_world=save.and_then(|s|s.current_world_id.as_deref()).and_then(|id|worlds.get(id)).filter(|w|{
+            w.id==def.world_id||w.interior.as_ref().is_some_and(|f|f.parent_zone_id==def.world_id&&f.floor==0&&(def.home.building.as_deref()==Some(f.building_id.as_str())||(def.life.job==Job::Apprentice&&f.building_id=="forge")||f.building_id=="apothecary"))
+        }).unwrap_or(outdoor);
+        let valid=save.filter(|s|s.current_world_id.as_deref().is_none_or(|id|id==restored_world.id)&&!restored_world.blocked(s.x,s.y));
+        let (pos,current_world_id,indoors)=if let Some(s)=valid {([s.x,s.y],restored_world.id.clone(),restored_world.interior.is_some())} else {(initial,def.world_id.clone(),false)};
+        let energy=save.map(|s|s.energy).filter(|v|v.is_finite()).unwrap_or(90.).clamp(0.,100.);
         Some(Self {
             def,
             pos,
             energy,
-            facing: "down".into(),
+            facing:save.and_then(|s|s.facing.as_deref()).filter(|v|matches!(*v,"up"|"down"|"left"|"right")).unwrap_or("down").to_owned(),
             goal: save.and_then(|s| s.goal),
             destination: None,
             route: VecDeque::new(),
             retry: 0.,
             activity: "resting".into(),
+            current_world_id,indoors,
+            carried_herbs:save.map_or(0,|s|s.carried_herbs.min(2)),
             hunger: save
                 .map(|s| s.hunger)
                 .filter(|h| h.is_finite())
@@ -460,7 +466,8 @@ impl Resident {
     }
     fn choose_life_goal(&self, hour: f32, econ: &VillageLifeSave, dependent_hungry: bool) -> Goal {
         let h = (hour + self.def.shift).rem_euclid(24.);
-        if self.carried_meals > 0 || !(6.0..21.5).contains(&h) {
+        let safe_hours=match self.def.life.age_group {AgeGroup::Child=>7.0..19.0,AgeGroup::Elder=>7.0..20.0,_=>6.0..21.5};
+        if self.carried_meals > 0 || !safe_hours.contains(&h) {
             return Goal::Home;
         }
         if self.hunger >= life::FOOD_HUNGER || dependent_hungry {
@@ -470,6 +477,9 @@ impl Resident {
             if econ.market_meals > 0 {
                 return Goal::Meal;
             }
+        }
+        if self.energy<24. && econ.remedies>0 && matches!(self.def.life.age_group,AgeGroup::Adult|AgeGroup::Elder) {
+            return Goal::Remedy;
         }
         if self.energy < 25. || (self.goal == Some(Goal::Rest) && self.energy < 60.) {
             return Goal::Rest;
@@ -505,6 +515,10 @@ impl Resident {
                     Goal::Rest
                 }
             }
+            Job::Herbalist => {
+                if self.carried_herbs>0&&econ.remedies<life::REMEDY_MAX&&(self.carried_herbs>=2||self.goal==Some(Goal::Apothecary)||h>=17.) {Goal::Apothecary}
+                else {self.choose_goal(hour)}
+            }
             Job::Elder => {
                 if (8.0..12.0).contains(&h) {
                     Goal::Work
@@ -535,13 +549,13 @@ impl Resident {
             false
         }
     }
-    fn life_tick(&mut self, econ: &mut VillageLifeSave, dt: f32) {
+    fn life_tick(&mut self, econ: &mut VillageLifeSave, dt: f32, at_final:bool) {
         if dt > 0. {
             self.hunger = (self.hunger + 0.25 * dt).min(100.);
         }
         let goal = self.goal.unwrap_or(Goal::Rest);
-        if !self.arrived() {
-            self.set_task(if self.carried_meals > 0 {
+        if !at_final || !self.arrived() {
+            self.set_task(if self.carried_herbs>0&&goal==Goal::Apothecary {Task::DeliveringHerbs} else if self.carried_meals > 0 {
                 Task::DeliveringMeals
             } else if self.def.life.job == Job::Farmer
                 && self.carried_grain > 0
@@ -602,6 +616,19 @@ impl Resident {
             });
             return;
         }
+        if goal==Goal::Apothecary {
+            if self.indoors&&self.carried_herbs>0&&econ.remedies<life::REMEDY_MAX {
+                if self.advance_task(Task::PreparingRemedy,dt,3.) {self.carried_herbs-=1;econ.herbs_processed+=1;econ.remedies+=1;}
+            } else {self.set_task(Task::WaitingMarket);}
+            return;
+        }
+        if goal==Goal::Remedy {
+            if self.indoors&&self.energy<45.&&econ.remedies>0 {
+                if dt>0. {econ.remedies-=1;econ.remedies_taken+=1;self.energy=(self.energy+35.).min(100.);}
+                self.set_task(Task::TakingRemedy);
+            } else {self.set_task(Task::Resting);}
+            return;
+        }
         if goal == Goal::Work {
             match self.def.life.job {
                 Job::Farmer => {
@@ -641,7 +668,14 @@ impl Resident {
                     }
                 }
                 Job::Student | Job::Apprentice => self.set_task(Task::Learning),
-                Job::Herbalist => self.set_task(Task::TendingHerbs),
+                Job::Herbalist => {
+                    if self.indoors { self.set_task(Task::Resting); }
+                    else if self.carried_herbs<2&&econ.herb_ready>0 {
+                        if self.advance_task(Task::HarvestingHerbs,dt,2.5){econ.herb_ready-=1;self.carried_herbs+=1;econ.herbs_harvested+=1;}
+                    } else if self.carried_herbs<2&&econ.herb_ready<life::HERB_MAX {
+                        if self.advance_task(Task::TendingHerbs,dt,4.){econ.herb_ready+=1;econ.herbs_grown+=1;}
+                    } else {self.set_task(Task::TendingHerbs);}
+                }
                 Job::Guard => self.set_task(Task::Guarding),
                 Job::Elder => self.set_task(Task::Cultivating),
                 Job::Dependent => self.set_task(Task::Dependent),
@@ -656,15 +690,13 @@ impl Resident {
             self.set_task(Task::VisitingMarket);
         }
     }
-    fn tick(&mut self, world: &World, grid: &NavGrid, goal: Goal, dt: f32) {
+    fn tick(&mut self, world: &World, grid: &NavGrid, goal: Goal, desired:Option<Point>, switching:bool, dt: f32) {
         self.retry = (self.retry - dt).max(0.);
-        if self.goal != Some(goal) || (self.route.is_empty() && self.retry <= 0.) {
-            let changed = self.goal != Some(goal);
+        let target=desired.and_then(|p|grid.accessible(world,p));
+        if self.goal != Some(goal) || self.destination!=target || (self.route.is_empty() && self.retry <= 0.) {
+            let changed = self.goal != Some(goal)||self.destination!=target;
             self.goal = Some(goal);
-            self.destination = goal
-                .anchor(&self.def)
-                .position(world)
-                .and_then(|p| grid.accessible(world, p));
+            self.destination=target;
             self.route = self
                 .destination
                 .filter(|p| distance(*p, self.pos) > 0.3)
@@ -712,7 +744,7 @@ impl Resident {
         let arrived = self
             .destination
             .is_some_and(|p| distance(p, self.pos) <= 0.3);
-        let moving = moved || !self.route.is_empty();
+        let moving = moved || !self.route.is_empty() || switching && arrived;
         let blocked = !arrived && !moving;
         let rate = if moving {
             -0.65
@@ -725,6 +757,8 @@ impl Resident {
                 Goal::Market => 0.9,
                 Goal::Work => -0.85,
                 Goal::Meal => 0.9,
+                Goal::Apothecary=>-0.85,
+                Goal::Remedy=>0.,
             }
         };
         self.energy = (self.energy + rate * dt).clamp(0., 100.);
@@ -755,11 +789,39 @@ impl Resident {
             household_id: self.def.life.household_id.clone(),
             appearance_id: self.def.life.appearance_id.clone(),
             carried_by: self.def.life.caregiver_id.clone(),
-            indoors: false,
+            indoors: self.indoors,
+            world_id:self.current_world_id.clone(),
+            carried_herbs:self.carried_herbs,
             carried_grain: self.carried_grain,
             carried_meals: self.carried_meals,
         }
     }
+}
+
+// Find authored ground scene by parent and building, preserving stable resident identity.
+fn indoor_destination<'a>(r:&Resident,goal:Goal,worlds:&'a BTreeMap<String,World>)->Option<(&'a World,Point)>{
+    let building=match goal {
+        Goal::Home=>r.def.home.building.as_deref(),
+        Goal::Rest if r.def.life.age_group!=AgeGroup::Child=>r.def.home.building.as_deref(),
+        Goal::Work if r.def.life.job==Job::Apprentice=>Some("forge"),
+        Goal::Apothecary|Goal::Remedy=>Some("apothecary"),
+        _=>None
+    }?;
+    let w=worlds.values().find(|w|w.interior.as_ref().is_some_and(|i|i.parent_zone_id==r.def.world_id&&i.building_id==building&&i.floor==0))?;
+    let meta=w.interior.as_ref().unwrap();
+    let anchor=if goal==Goal::Remedy {
+        meta.customer_anchor.or_else(||w.pois.iter().find(|p|p.kind=="apothecary").map(|p|[p.x,p.y]))
+    } else if matches!(goal,Goal::Apothecary|Goal::Work) {
+        meta.work_anchor.or_else(||w.pois.iter().find(|p|p.kind=="apothecary"||p.kind=="blacksmith").map(|p|[p.x,p.y]))
+    } else {
+        meta.resident_anchors.get(&r.def.id).copied().or(meta.household_anchor)
+    }?;
+    (!w.blocked(anchor[0],anchor[1])).then_some((w,anchor))
+}
+fn route_scene<'a>(r:&Resident,goal:Goal,worlds:&'a BTreeMap<String,World>)->Option<(&'a World,Point)>{
+    if let Some(dest)=indoor_destination(r,goal,worlds){return Some(dest);}
+    let base=worlds.get(&r.def.world_id)?;
+    goal.anchor(&r.def).position(base).map(|p|(base,p))
 }
 
 #[derive(Debug)]
@@ -835,6 +897,10 @@ impl NpcSimulation {
             assert!(contains(crop.bounds,farmer.work.position(world).expect("farmer work anchor")));
             assert!(contains(market.bounds,farmer.market.position(world).expect("farmer delivery anchor")));
             assert!(contains(market.bounds,cook.work.position(world).expect("cook work anchor")));
+            let herbs=design.lots.iter().find(|p|p.id=="farm_herbs"&&p.kind=="herb_garden").expect("cultivated herb bed");
+            assert_eq!(herbs.habitat.as_deref(),Some("cultivated_herb_bed"));
+            let herbalist=definitions.iter().find(|d|d.world_id==world.id&&d.life.job==Job::Herbalist).expect("actual herbalist");
+            assert!(contains(herbs.bounds,herbalist.work.position(world).expect("herbalist work anchor")));
             crop_lot_id=sites.crop_lot_id.clone();market_lot_id=sites.market_lot_id.clone();
         }
         let life = saved
@@ -846,10 +912,9 @@ impl NpcSimulation {
             .collect();
         let mut residents = BTreeMap::new();
         for def in definitions {
-            if let (Some(world), Some(grid)) = (worlds.get(&def.world_id), grids.get(&def.world_id))
-            {
+            if worlds.contains_key(&def.world_id) {
                 let id = def.id.clone();
-                if let Some(npc) = Resident::new(def, world, grid, saved.residents.get(&id)) {
+                if let Some(npc) = Resident::new(def, worlds, &grids, saved.residents.get(&id)) {
                     residents.insert(id, npc);
                 }
             }
@@ -897,44 +962,42 @@ impl NpcSimulation {
             .map(|(_, g)| g.clone())
             .collect();
         for resident in self.residents.values_mut() {
-            if resident.def.life.age_group == AgeGroup::Infant {
-                continue;
-            }
-            if let (Some(world), Some(grid)) = (
-                worlds.get(&resident.def.world_id),
-                self.grids.get(&resident.def.world_id),
-            ) {
-                let town = resident.def.world_id == super::TOWN_ID;
-                let goal = if town {
-                    resident.choose_life_goal(
-                        hour,
-                        &self.life,
-                        hungry_caregivers.contains(&resident.def.id),
-                    )
-                } else {
-                    resident.choose_goal(hour)
-                };
-                resident.tick(world, grid, goal, dt);
-                if town {
-                    resident.life_tick(&mut self.life, dt);
-                } else {
-                    resident.set_task(if !resident.arrived() {
-                        Task::Traveling
-                    } else {
-                        match goal {
-                            Goal::Home => Task::Sleeping,
-                            Goal::Rest => Task::Resting,
-                            Goal::Market | Goal::Meal => Task::VisitingMarket,
-                            Goal::Work => {
-                                if resident.def.life.job == Job::Guard {
-                                    Task::Guarding
-                                } else {
-                                    Task::TendingHerbs
-                                }
-                            }
+            if resident.def.life.age_group==AgeGroup::Infant {continue;}
+            let town=resident.def.world_id==super::TOWN_ID;
+            let goal=if town {resident.choose_life_goal(hour,&self.life,hungry_caregivers.contains(&resident.def.id))}else{resident.choose_goal(hour)};
+            let Some(world)=worlds.get(&resident.current_world_id) else{continue;};
+            let Some(grid)=self.grids.get(&resident.current_world_id) else{continue;};
+            let destination=route_scene(resident,goal,worlds);
+            let at_final=destination.is_some_and(|(w,_)|w.id==world.id);
+            let mut transition=None;
+            let desired=if let Some((final_world,point))=destination {
+                if at_final {Some(point)} else {
+                    let next_id=if world.interior.is_some(){resident.def.world_id.as_str()}else{final_world.id.as_str()};
+                    let door=world.pois.iter().find(|p|p.kind=="door"&&p.target_world.as_deref()==Some(next_id)&&super::world_registry::ACTIVE_GATES.contains(&(world.id.as_str(),p.id.as_str())));
+                    if let Some(p)=door {
+                        if let (Some(target),Some(spawn))=(worlds.get(next_id),p.target_spawn){
+                            if !target.blocked(spawn[0],spawn[1]) {transition=Some((target,spawn,[p.x,p.y]));}
                         }
-                    });
+                        Some([p.x,p.y])
+                    } else {None}
                 }
+            } else {None};
+            resident.tick(world,grid,goal,desired,!at_final,dt);
+            if dt>0. {
+                if let Some((target,spawn,door))=transition {
+                    if resident.arrived()&&distance(resident.pos,door)<=TALK_RANGE {
+                        resident.current_world_id=target.id.clone();resident.indoors=target.interior.is_some();
+                        resident.pos=spawn;resident.destination=None;resident.route.clear();resident.retry=0.;
+                    }
+                }
+            }
+            if town {resident.life_tick(&mut self.life,dt,at_final);}
+            else {
+                resident.set_task(if !resident.arrived() {Task::Traveling}else{match goal {
+                    Goal::Home=>Task::Sleeping,Goal::Rest=>Task::Resting,Goal::Market|Goal::Meal=>Task::VisitingMarket,
+                    Goal::Work=>if resident.def.life.job==Job::Guard{Task::Guarding}else{Task::TendingHerbs},
+                    Goal::Apothecary|Goal::Remedy=>Task::Resting
+                }});
             }
         }
         // Dependents are not independent route agents; location is the actual
@@ -944,10 +1007,14 @@ impl NpcSimulation {
             let pos = caregiver.pos;
             let facing = caregiver.facing.clone();
             let household = caregiver.def.life.household_id.clone();
-            let arrived = caregiver.arrived();
             let goal = caregiver.goal;
+            let current_world_id=caregiver.current_world_id.clone();
+            let indoors=caregiver.indoors;
+            let arrived=caregiver.arrived()&&goal.is_some_and(|g|route_scene(caregiver,g,worlds).is_some_and(|(w,_)|w.id==current_world_id));
             let child = self.residents.get_mut(&id).expect("registered dependent");
             child.pos = pos;
+            child.current_world_id=current_world_id;
+            child.indoors=indoors;
             child.facing = facing;
             child.route.clear();
             child.goal = None;
@@ -989,12 +1056,14 @@ impl NpcSimulation {
                 .collect(),
             crop_lot_id: self.crop_lot_id.clone(),
             market_lot_id:self.market_lot_id.clone(),
+            herb_lot_id:"farm_herbs".to_owned(),
+            residents:self.residents.values().map(Resident::view).collect(),
         }
     }
     pub fn snapshot(&self, world_id: &str) -> Vec<NpcView> {
         self.residents
             .values()
-            .filter(|n| n.def.world_id == world_id)
+            .filter(|n| n.current_world_id == world_id)
             .map(Resident::view)
             .collect()
     }
@@ -1017,6 +1086,9 @@ impl NpcSimulation {
                             carried_meals: n.carried_meals,
                             task: n.task,
                             work_progress: n.work_progress,
+                            current_world_id:Some(n.current_world_id.clone()),
+                            carried_herbs:n.carried_herbs,
+                            facing:Some(n.facing.clone()),
                         },
                     )
                 })
@@ -1027,7 +1099,7 @@ impl NpcSimulation {
     pub(super) fn identity(&self, id: &str) -> Option<(&str, &str)> {
         self.residents
             .get(id)
-            .map(|n| (n.def.name.as_str(), n.def.world_id.as_str()))
+            .map(|n| (n.def.name.as_str(), n.current_world_id.as_str()))
     }
     pub(super) fn require_near(
         &self,
@@ -1038,7 +1110,7 @@ impl NpcSimulation {
         let npc = self
             .residents
             .get(id)
-            .filter(|n| n.def.world_id == world_id)
+            .filter(|n| n.current_world_id == world_id)
             .ok_or("NPC không ở khu vực này.")?;
         if distance(player, npc.pos) > TALK_RANGE {
             return Err("Hãy đến gần NPC để tương tác.".into());
@@ -1090,49 +1162,51 @@ mod tests {
     }
     #[test]
     fn residents_move_through_actual_collisions_and_choose_different_goals() {
-        let mut g = Game::new(World::load(), None);
-        let field = World::load_id(FIELD_ID).unwrap();
-        let baseline = g.npc_sim.snapshot(TOWN_ID);
-        let field_baseline = g.npc_sim.snapshot(FIELD_ID);
-        assert_eq!(baseline.len(), 8);
-        assert_eq!(field_baseline.len(), 2);
-        let mut observed_activities = BTreeMap::<String, usize>::new();
-        // Check every tick for a full game day, incl. NPCs in inactive zone.
-        for tick in 0..1250 {
-            let prev_town = g.npc_sim.snapshot(TOWN_ID);
-            let prev_field = g.npc_sim.snapshot(FIELD_ID);
-            g.tick(0.2);
-            for (world, before, after) in [
-                (&g.world, prev_town, g.npc_sim.snapshot(TOWN_ID)),
-                (&field, prev_field, g.npc_sim.snapshot(FIELD_ID)),
-            ] {
-                for (prev, next) in before.iter().zip(after) {
-                    assert_eq!(prev.id, next.id);
-                    assert!(
-                        !world.blocked(next.x, next.y),
-                        "blocked {} at ({}, {}) tick {}",
-                        next.id,
-                        next.x,
-                        next.y,
-                        tick
-                    );
-                    assert!(
-                        distance([prev.x, prev.y], [next.x, next.y]) <= 12.05,
-                        "NPC teleported"
-                    );
-                    assert!(segment_clear(world, [prev.x, prev.y], [next.x, next.y]));
-                    *observed_activities
-                        .entry(next.activity.clone())
-                        .or_default() += 1;
+        let mut g=Game::new(World::load(),None);
+        assert_eq!(g.npc_sim.snapshot(TOWN_ID).len(),8);
+        assert_eq!(g.npc_sim.snapshot(FIELD_ID).len(),2);
+        let mut observed_activities=BTreeMap::<String,usize>::new();
+        let mut entered=std::collections::BTreeSet::new();
+        let mut exited=std::collections::BTreeSet::new();
+        let mut blocked_runs=BTreeMap::<String,u32>::new();
+        let mut max_blocked=0;
+        // A full day at the real production cadence. All zones, including indoor rooms.
+        for tick in 0..5000 {
+            let before=g.npc_sim.life_view().residents;
+            g.tick(0.05);
+            let after=g.npc_sim.life_view().residents;
+            assert_eq!(before.len(),10);assert_eq!(after.len(),10);
+            for (prev,next) in before.iter().zip(after.iter()) {
+                assert_eq!(prev.id,next.id);
+                let world=&g.worlds[&next.world_id];
+                assert!(!world.blocked(next.x,next.y),"blocked {} at {:?} in {} tick {}",next.id,[next.x,next.y],next.world_id,tick);
+                assert_eq!(next.indoors,world.interior.is_some());
+                if prev.world_id==next.world_id {
+                    assert!(distance([prev.x,prev.y],[next.x,next.y])<=3.05,"same-scene NPC teleport");
+                    assert!(segment_clear(world,[prev.x,prev.y],[next.x,next.y]));
+                } else {
+                    let source=&g.worlds[&prev.world_id];
+                    let door=source.pois.iter().find(|p|p.kind=="door"&&p.target_world.as_deref()==Some(next.world_id.as_str())).expect("actual paired door transition");
+                    assert!(distance([prev.x,prev.y],[door.x,door.y])<=TALK_RANGE+3.05,"NPC must approach actual door before transition");
+                    assert_eq!([next.x,next.y],door.target_spawn.unwrap(),"arrival must be authored paired spawn");
+                    if next.indoors {entered.insert(next.id.clone());} else {exited.insert(next.id.clone());}
                 }
+                let current=g.npc_sim.snapshot(&next.world_id);
+                assert_eq!(current.iter().filter(|p|p.id==next.id).count(),1);
+                *observed_activities.entry(next.activity.clone()).or_default()+=1;
+                let blocked=blocked_runs.entry(next.id.clone()).or_default();
+                if next.activity=="blocked" {*blocked+=1;max_blocked=max_blocked.max(*blocked);}else{*blocked=0;}
             }
+            let infant=after.iter().find(|n|n.id=="town_chau_nam").unwrap();
+            let mother=after.iter().find(|n|n.id=="town_moc_nhi").unwrap();
+            assert_eq!((&infant.world_id,infant.x,infant.y),(&mother.world_id,mother.x,mother.y));
         }
-        assert!(g.npc_sim.day() > 1);
-        assert!(observed_activities.contains_key("guarding"));
-        assert!(observed_activities.contains_key("tending_herbs"));
-        assert!(observed_activities.contains_key("visiting_market"));
-        assert!(observed_activities.contains_key("sleeping"));
-        assert!(observed_activities.contains_key("resting"));
+        assert!(g.npc_sim.day()>1);
+        assert!(max_blocked<40,"persistent 20Hz blockage: {} ticks",max_blocked);
+        assert!(entered.len()>=7,"actual indoor entries {:?}",entered);
+        assert!(exited.len()>=6,"actual indoor exits {:?}",exited);
+        for a in ["guarding","tending_herbs","sleeping","resting"]{assert!(observed_activities.contains_key(a),"missing {a}");}
+        eprintln!("20Hz real NPC door entries {:?}, exits {:?}",entered,exited);
     }
 
     #[test]
@@ -1140,21 +1214,26 @@ mod tests {
         let mut game=Game::new(World::load(),None);
         let initial=game.snapshot().village_life.economy;
         let initial_grain=initial.crop_ready as u64+initial.market_grain as u64;
+        let initial_herbs=initial.herb_ready as u64;
+        let initial_remedies=initial.remedies as u64;
         let initial_meals=initial.market_meals as u64+initial.pantries.values().map(|&v|v as u64).sum::<u64>();
         let mut seen=std::collections::BTreeSet::new();
-        for _ in 0..2500 {
-            game.tick(0.2);
+        for _ in 0..10000 {
+            game.tick(0.05);
             let s=game.snapshot();
             let life=&s.village_life.economy;
-            let residents=&s.npcs;
+            let residents=&s.village_life.residents;
             let infant=residents.iter().find(|n|n.id=="town_chau_nam").unwrap();
             let caregiver=residents.iter().find(|n|n.id=="town_moc_nhi").unwrap();
-            assert_eq!((infant.x,infant.y),(caregiver.x,caregiver.y));
+            assert_eq!((&infant.world_id,infant.x,infant.y),(&caregiver.world_id,caregiver.x,caregiver.y));
             assert_eq!(infant.carried_by.as_deref(),Some(caregiver.id.as_str()));
             let carried_grain=residents.iter().map(|n|n.carried_grain as u64).sum::<u64>();
             let carried_meals=residents.iter().map(|n|n.carried_meals as u64).sum::<u64>();
             assert_eq!(life.crop_ready as u64+life.market_grain as u64+carried_grain+life.grain_cooked,initial_grain+life.crop_produced);
             assert_eq!(life.market_meals as u64+carried_meals+life.pantries.values().map(|&v|v as u64).sum::<u64>()+life.meals_eaten,initial_meals+life.grain_cooked*2);
+            let carried_herbs=residents.iter().map(|n|n.carried_herbs as u64).sum::<u64>();
+            assert_eq!(life.herb_ready as u64+carried_herbs+life.herbs_processed,initial_herbs+life.herbs_grown);
+            assert_eq!(life.remedies as u64+life.remedies_taken,initial_remedies+life.herbs_processed);
             assert!(life.crop_ready<=life::CROP_MAX && life.market_grain<=life::GRAIN_MAX && life.market_meals<=life::MEAL_MAX);
             for n in residents {assert!(n.hunger>=0.&&n.hunger<=100.);seen.insert(format!("{:?}",n.task));}
         }
@@ -1163,18 +1242,20 @@ mod tests {
         eprintln!("Life after real day cycles: harvest {}, delivered {}, cooked {}, eaten {}, grown {}, tasks {:?}",e.grain_harvested,e.grain_delivered,e.grain_cooked,e.meals_eaten,e.crop_produced,seen);
         assert!(e.crop_produced>0 && e.grain_harvested>0 && e.grain_delivered>0 && e.grain_cooked>0 && e.meals_eaten>0);
         assert!(seen.contains("Learning") && seen.contains("Playing"));
+        eprintln!("Actual apothecary: grown {}, harvested {}, processed {}, taken {}",e.herbs_grown,e.herbs_harvested,e.herbs_processed,e.remedies_taken);
+        assert!(e.herbs_harvested>0 && e.herbs_processed>0 && e.remedies_taken>0,"actual material production & consumption must happen");
         let save:SaveData=serde_json::from_str(&serde_json::to_string(&game.save_data()).unwrap()).unwrap();
         let after=Game::new(World::load(),Some(save)).snapshot();
-        assert_eq!(serde_json::to_value(&after.village_life).unwrap(),serde_json::to_value(&before.village_life).unwrap());
-        for (a,b) in before.npcs.iter().zip(after.npcs) {
-            assert_eq!((a.hunger,a.carried_grain,a.carried_meals),(b.hunger,b.carried_grain,b.carried_meals));
+        assert_eq!(serde_json::to_value(&after.village_life.economy).unwrap(),serde_json::to_value(&before.village_life.economy).unwrap());
+        for (a,b) in before.village_life.residents.iter().zip(after.village_life.residents) {
+            assert_eq!((&a.world_id,a.x,a.y,a.hunger,a.energy,a.carried_grain,a.carried_meals,a.carried_herbs,&a.facing),(&b.world_id,b.x,b.y,b.hunger,b.energy,b.carried_grain,b.carried_meals,b.carried_herbs,&b.facing));
         }
     }
 
     #[test]
     fn real_game_npc_talk_and_persisted_clock_residents() {
         let mut g = Game::new(World::load(), None);
-        let target = g.snapshot().npcs[0].clone();
+        let target = g.snapshot().npcs.into_iter().find(|n|n.id=="town_chau_son").unwrap();
         assert!(
             g.command(Command::TalkNpc {
                 npc_id: "unknown".into()

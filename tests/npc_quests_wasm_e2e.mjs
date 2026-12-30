@@ -125,9 +125,9 @@ function crossExterior(x,y) {
 }
 
 function approachGiver(id, canDo = "can_accept") {
-  for (let i=0; i<15 && !quest(id)[canDo]; ++i) {
+  for (let i=0; i<260 && !quest(id)[canDo]; ++i) {
     const npc = state().npcs.find(n => n.id === quest(id).npc_id);
-    assert(npc, "quest giver must be a live resident of this zone");
+    if(!npc){for(let j=0;j<100;j++)game.tick(.05);continue;} // actual NPC may be resting/working behind real door; wait world clock
     assert.equal(npc.name, quest(id).npc_name);
     approach(npc, 15);
   }

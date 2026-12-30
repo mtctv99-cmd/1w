@@ -1397,7 +1397,15 @@
       "thanh_khe_tea_ground",
       "thanh_khe_tea_second",
       "thanh_khe_tea_attic",
-      "thanh_khe_home_d_ground"
+      "thanh_khe_home_d_ground",
+      "thanh_khe_home_a_ground",
+      "thanh_khe_home_b_ground",
+      "thanh_khe_home_c_ground",
+      "thanh_khe_home_e_ground",
+      "thanh_khe_home_f_ground",
+      "thanh_khe_apothecary_ground",
+      "thanh_khe_forge_ground",
+      "thanh_khe_sect_shrine_ground"
     ],
     "outdoor_zone_ids": [
       "thanh_khe_thon",
@@ -3929,364 +3937,7 @@
         },
         "vegetation": {
           "canopy_coverage": null,
-          "tree_points_local": [
-            [
-              32,
-              55
-            ],
-            [
-              81,
-              93
-            ],
-            [
-              121,
-              43
-            ],
-            [
-              187,
-              80
-            ],
-            [
-              221,
-              57
-            ],
-            [
-              276,
-              108
-            ],
-            [
-              326,
-              56
-            ],
-            [
-              378,
-              93
-            ],
-            [
-              419,
-              136
-            ],
-            [
-              42,
-              190
-            ],
-            [
-              95,
-              229
-            ],
-            [
-              57,
-              308
-            ],
-            [
-              122,
-              333
-            ],
-            [
-              298,
-              172
-            ],
-            [
-              317,
-              269
-            ],
-            [
-              402,
-              207
-            ],
-            [
-              388,
-              315
-            ],
-            [
-              22,
-              480
-            ],
-            [
-              59,
-              541
-            ],
-            [
-              94,
-              510
-            ],
-            [
-              44,
-              608
-            ],
-            [
-              103,
-              640
-            ],
-            [
-              151,
-              603
-            ],
-            [
-              202,
-              568
-            ],
-            [
-              245,
-              492
-            ],
-            [
-              282,
-              534
-            ],
-            [
-              312,
-              582
-            ],
-            [
-              406,
-              494
-            ],
-            [
-              410,
-              575
-            ],
-            [
-              396,
-              625
-            ],
-            [
-              52,
-              754
-            ],
-            [
-              98,
-              796
-            ],
-            [
-              145,
-              735
-            ],
-            [
-              204,
-              780
-            ],
-            [
-              257,
-              736
-            ],
-            [
-              305,
-              791
-            ],
-            [
-              390,
-              771
-            ],
-            [
-              422,
-              801
-            ],
-            [
-              570,
-              63
-            ],
-            [
-              616,
-              100
-            ],
-            [
-              672,
-              48
-            ],
-            [
-              716,
-              105
-            ],
-            [
-              757,
-              53
-            ],
-            [
-              838,
-              71
-            ],
-            [
-              901,
-              42
-            ],
-            [
-              947,
-              96
-            ],
-            [
-              1019,
-              57
-            ],
-            [
-              1087,
-              105
-            ],
-            [
-              1146,
-              58
-            ],
-            [
-              1223,
-              113
-            ],
-            [
-              1228,
-              194
-            ],
-            [
-              1182,
-              264
-            ],
-            [
-              1239,
-              331
-            ],
-            [
-              564,
-              182
-            ],
-            [
-              601,
-              235
-            ],
-            [
-              651,
-              177
-            ],
-            [
-              676,
-              302
-            ],
-            [
-              728,
-              220
-            ],
-            [
-              746,
-              318
-            ],
-            [
-              777,
-              271
-            ],
-            [
-              867,
-              240
-            ],
-            [
-              914,
-              174
-            ],
-            [
-              953,
-              269
-            ],
-            [
-              990,
-              207
-            ],
-            [
-              1131,
-              214
-            ],
-            [
-              565,
-              501
-            ],
-            [
-              592,
-              578
-            ],
-            [
-              614,
-              489
-            ],
-            [
-              696,
-              610
-            ],
-            [
-              698,
-              772
-            ],
-            [
-              576,
-              778
-            ],
-            [
-              636,
-              739
-            ],
-            [
-              790,
-              524
-            ],
-            [
-              844,
-              492
-            ],
-            [
-              877,
-              586
-            ],
-            [
-              822,
-              728
-            ],
-            [
-              864,
-              777
-            ],
-            [
-              939,
-              716
-            ],
-            [
-              990,
-              788
-            ],
-            [
-              1160,
-              469
-            ],
-            [
-              1235,
-              495
-            ],
-            [
-              1197,
-              557
-            ],
-            [
-              1252,
-              625
-            ],
-            [
-              1174,
-              691
-            ],
-            [
-              1085,
-              747
-            ],
-            [
-              1223,
-              785
-            ],
-            [
-              963,
-              515
-            ],
-            [
-              1134,
-              647
-            ],
-            [
-              998,
-              645
-            ]
-          ],
+          "tree_points_local": [],
           "typed_plants_local": [
             {
               "id": "field_rest_bamboo_a",
@@ -4326,6 +3977,526 @@
               "position_local_px": [
                 733,
                 748
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_01",
+              "kind": "pine",
+              "position_local_px": [
+                32,
+                64
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                81,
+                102
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_03",
+              "kind": "pine",
+              "position_local_px": [
+                121,
+                52
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                187,
+                89
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_05",
+              "kind": "pine",
+              "position_local_px": [
+                221,
+                66
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_06",
+              "kind": "tree",
+              "position_local_px": [
+                276,
+                117
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_07",
+              "kind": "pine",
+              "position_local_px": [
+                326,
+                65
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_08",
+              "kind": "pine",
+              "position_local_px": [
+                378,
+                102
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_09",
+              "kind": "bamboo",
+              "position_local_px": [
+                419,
+                145
+              ]
+            },
+            {
+              "id": "field_biome_northwest_grove_tree_10",
+              "kind": "tree",
+              "position_local_px": [
+                46,
+                143
+              ]
+            },
+            {
+              "id": "field_biome_west_scrub_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                42,
+                199
+              ]
+            },
+            {
+              "id": "field_biome_west_scrub_tree_02",
+              "kind": "bamboo",
+              "position_local_px": [
+                95,
+                238
+              ]
+            },
+            {
+              "id": "field_biome_west_scrub_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                57,
+                317
+              ]
+            },
+            {
+              "id": "field_biome_west_scrub_tree_04",
+              "kind": "pine",
+              "position_local_px": [
+                112,
+                194
+              ]
+            },
+            {
+              "id": "field_biome_herbal_grove_tree_01",
+              "kind": "pine",
+              "position_local_px": [
+                402,
+                216
+              ]
+            },
+            {
+              "id": "field_biome_herbal_grove_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                388,
+                324
+              ]
+            },
+            {
+              "id": "field_biome_herbal_grove_tree_03",
+              "kind": "bamboo",
+              "position_local_px": [
+                317,
+                278
+              ]
+            },
+            {
+              "id": "field_biome_herbal_grove_tree_04",
+              "kind": "bamboo",
+              "position_local_px": [
+                414,
+                268
+              ]
+            },
+            {
+              "id": "field_biome_herb_edge_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                200,
+                509
+              ]
+            },
+            {
+              "id": "field_biome_herb_edge_tree_02",
+              "kind": "bamboo",
+              "position_local_px": [
+                245,
+                545
+              ]
+            },
+            {
+              "id": "field_biome_herb_edge_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                212,
+                575
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_01",
+              "kind": "bamboo",
+              "position_local_px": [
+                570,
+                72
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                616,
+                109
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_03",
+              "kind": "bamboo",
+              "position_local_px": [
+                672,
+                57
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_04",
+              "kind": "pine",
+              "position_local_px": [
+                564,
+                191
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_05",
+              "kind": "bamboo",
+              "position_local_px": [
+                601,
+                244
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_06",
+              "kind": "tree",
+              "position_local_px": [
+                651,
+                186
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_07",
+              "kind": "bamboo",
+              "position_local_px": [
+                592,
+                587
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_08",
+              "kind": "tree",
+              "position_local_px": [
+                614,
+                498
+              ]
+            },
+            {
+              "id": "field_biome_east_riverbank_tree_09",
+              "kind": "bamboo",
+              "position_local_px": [
+                690,
+                518
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_01",
+              "kind": "pine",
+              "position_local_px": [
+                716,
+                114
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                757,
+                62
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_03",
+              "kind": "pine",
+              "position_local_px": [
+                838,
+                80
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                901,
+                51
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_05",
+              "kind": "pine",
+              "position_local_px": [
+                947,
+                105
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_06",
+              "kind": "tree",
+              "position_local_px": [
+                1013,
+                66
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_07",
+              "kind": "tree",
+              "position_local_px": [
+                728,
+                229
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_08",
+              "kind": "pine",
+              "position_local_px": [
+                746,
+                327
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_09",
+              "kind": "tree",
+              "position_local_px": [
+                777,
+                280
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_10",
+              "kind": "bamboo",
+              "position_local_px": [
+                858,
+                160
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_11",
+              "kind": "tree",
+              "position_local_px": [
+                867,
+                249
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_12",
+              "kind": "pine",
+              "position_local_px": [
+                914,
+                183
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_13",
+              "kind": "bamboo",
+              "position_local_px": [
+                953,
+                278
+              ]
+            },
+            {
+              "id": "field_biome_north_east_forest_tree_14",
+              "kind": "pine",
+              "position_local_px": [
+                990,
+                216
+              ]
+            },
+            {
+              "id": "field_biome_east_rocky_slope_tree_01",
+              "kind": "pine",
+              "position_local_px": [
+                1087,
+                114
+              ]
+            },
+            {
+              "id": "field_biome_east_rocky_slope_tree_02",
+              "kind": "pine",
+              "position_local_px": [
+                1146,
+                67
+              ]
+            },
+            {
+              "id": "field_biome_east_rocky_slope_tree_03",
+              "kind": "pine",
+              "position_local_px": [
+                1223,
+                122
+              ]
+            },
+            {
+              "id": "field_biome_east_rocky_slope_tree_04",
+              "kind": "pine",
+              "position_local_px": [
+                1228,
+                203
+              ]
+            },
+            {
+              "id": "field_biome_east_rocky_slope_tree_05",
+              "kind": "pine",
+              "position_local_px": [
+                1239,
+                340
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                1160,
+                478
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_02",
+              "kind": "pine",
+              "position_local_px": [
+                1235,
+                504
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                1197,
+                566
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_04",
+              "kind": "pine",
+              "position_local_px": [
+                1252,
+                634
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_05",
+              "kind": "tree",
+              "position_local_px": [
+                1174,
+                700
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_06",
+              "kind": "pine",
+              "position_local_px": [
+                1085,
+                756
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_07",
+              "kind": "pine",
+              "position_local_px": [
+                1223,
+                794
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_08",
+              "kind": "bamboo",
+              "position_local_px": [
+                1134,
+                656
+              ]
+            },
+            {
+              "id": "field_biome_east_south_grove_tree_09",
+              "kind": "tree",
+              "position_local_px": [
+                1078,
+                623
+              ]
+            },
+            {
+              "id": "field_biome_south_west_meadow_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                52,
+                763
+              ]
+            },
+            {
+              "id": "field_biome_south_west_meadow_tree_02",
+              "kind": "pine",
+              "position_local_px": [
+                98,
+                805
+              ]
+            },
+            {
+              "id": "field_biome_south_west_meadow_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                145,
+                744
+              ]
+            },
+            {
+              "id": "field_biome_south_west_meadow_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                390,
+                780
+              ]
+            },
+            {
+              "id": "field_biome_east_meadow_tree_01",
+              "kind": "pine",
+              "position_local_px": [
+                822,
+                737
+              ]
+            },
+            {
+              "id": "field_biome_east_meadow_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                864,
+                786
+              ]
+            },
+            {
+              "id": "field_biome_east_meadow_tree_03",
+              "kind": "pine",
+              "position_local_px": [
+                990,
+                797
               ]
             }
           ]
@@ -4384,11 +4555,11 @@
   "realm_id": "nhan_gioi",
   "schema_version": 1,
   "source_sha256": {
-    "content/field.json": "07bec580e08eefb63991bafd4b61c58354ed309be7b745eb8cef72ec1220b6df",
-    "content/town.json": "5e6f05c57f4b73ee72246e6366ae0fe56faf842385966c6f3544dee375404870",
-    "content/world-catalog.json": "681aeefed0489af0580ee4dbe5d509e4cacd1fc888e1d310b64f9fd9649bf7ce",
+    "content/field.json": "ee2c4a9bc041e95efd92fec7d1fbf9916348db44ee37a9b390b1a9e1f8ce5adf",
+    "content/town.json": "58a958918918d9e3669a2daffb2464bfd924e7b232a9546ffd3715d98b28a637",
+    "content/world-catalog.json": "af053a874e80bc56dfebbeb4e4336667ac13be9795e8c4d1fe61e432a9a4b8ee",
     "content/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
-    "world/catalog.json": "64dcfde2a04cdd0fcf50bf268edada31f293924c4fc2389654c4960e51982e76",
+    "world/catalog.json": "b18da09d0c81271cbe000399e95d93fda6139becd73cc103e3ceb4c5c444c90e",
     "world/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169"
   },
   "status_definitions": {

@@ -85,7 +85,11 @@ export function npcActionCandidates(motion: NpcMotion): Action[] {
     case "eating": return ["eating", "idle"];
     case "feeding": return ["feeding", "idle"];
     case "guarding": return ["work_guard", "idle"];
-    case "tending_herbs": return ["work_gather", "work", "idle"];
+    case "tending_herbs":
+    case "harvesting_herbs": return ["work_gather", "work", "idle"];
+    case "delivering_herbs":
+    case "preparing_remedy": return ["idle"]; // no authored remedy-making clip
+    case "taking_remedy": return ["rest", "idle"];
     case "cultivating": return ["cultivate", "idle"];
     case "resting": return ["rest", "idle"];
     case "transporting_crop": return ["work_transport", "idle"];

@@ -142,6 +142,10 @@ def derive(geometry, spec, local_worlds):
             require(meta.get("access")=="public_demo",f"{id}: unsupported interior access policy")
             x,y,w,h=meta["floor_bounds"]
             require(w>0 and h>0 and point_local([x,y],world) and point_local([x+w,y+h],world),f"{id}: invalid floor bounds")
+            for aid,p in (meta.get("resident_anchors") or {}).items():
+                require(re.fullmatch(r"[a-z0-9_]+",aid) and point_local(p,world),f"{id}: invalid resident anchor")
+            for k in ("household_anchor","work_anchor","customer_anchor"):
+                if k in meta:require(point_local(meta[k],world),f"{id}: invalid {k}")
         else:
             require("interior" not in world,f"{id}: interior must be explicitly catalogued")
         out_zones[id] = {

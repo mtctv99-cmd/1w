@@ -56,3 +56,10 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 
 ## Thay đổi giao diện/nội thất 30-12-2026
 Đợt thêm nhà/tầng, NPC tuổi/nghề, trạng thái tải vùng/minimap phải ghi visual design + asset manifest + screenshot QA cùng change set. Giữ palette/pixel pivot/HUD, tránh panel rời rạc; không bao outdoor seam bằng loading screen/popup. Exterior camera liên tục; interior/floor context gọn, M/joystick nhất quán. Chỉ trạng thái Rust xác thực; chưa tải dark hoặc dữ liệu thật, không art giả playable. Owner-approved deviation ghi decision/date và cập nhật guideline trước phát hành.
+
+## Chu kỳ ngày/đêm (đề xuất bản tiếp theo 0.6.1)
+- Giờ/ngày là `world_hour` / `world_day` do Rust cung cấp cùng NPC schedule, 10 giây thực/giờ trò chơi (240 giây/ngày trong Alpha). Không dùng thời gian máy người chơi, không reset khi qua vùng hay tầng; lưu/khôi phục theo engine.
+- Ngoài trời: bình minh nâu hồng dịu, ngày sáng giữ palette pixel gốc, hoàng hôn đồng đất, đêm lam mực có thể nhìn đường. Blend theo mốc giờ, không chuyển filter đột ngột. Bóng đổ rất nhẹ là alpha của chính sprite ImageGen được chiếu từ pivot chân; không thêm art giả. Đèn lồng chỉ tăng sáng vào tối/đêm, đúng vị trí ngọn đèn của prop thật đang tải, không mọc đèn ngẫu nhiên. Trong nhà dùng ánh sáng ấm riêng, không chìm thành nền đen khi đêm.
+- Lớp ánh sáng chỉ tác động Canvas game (world terrain/sprite); tên, skill effect, UI, HUD, minimap và vùng tải chưa hoàn tất vẫn rõ. Không thêm banner hoặc khung giờ lớn. Đồng hồ Ngày/giờ gọn ở góc trong minimap, không tăng chiều cao HUD.
+- Kỹ thuật: mask camera-sized, hai kernel chiếu sáng có giới hạn, không allocate map lớn; dùng silhouette cache yếu từ ảnh đã tạo. Canvas gradient thực hiện illumination, không phải hình trang trí mới. Không đổi hitbox, NPC, tu vi, tài nguyên hay lịch.
+- Chỉ xuất bản sau khi actual browser xem bình minh/ngày/chạng vạng/đêm, đèn thật bật/tắt, room không quá tối, HUD dễ nhìn và profile frame desktop/mobile; selector/test Rust không thay thế nghiệm thu hình.

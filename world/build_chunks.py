@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "web" / "chunks"
 TILES = 32
 HALO = 192  # current max attack + mob tolerance 173px; includes collision overlaps
-CATEGORIES = ("buildings", "paths", "trees", "props", "pois", "mobs", "roads", "lots", "districts", "river_source")
+CATEGORIES = ("buildings", "paths", "trees", "props", "pois", "mobs", "roads", "lots", "districts", "river_source", "field_habitats")
 PARTITION_REVISION = 2
 
 
@@ -34,6 +34,7 @@ def overlaps(a,b):
 
 def entries(world, category):
     design=world.get("design") or {}
+    if category=="field_habitats": return (world.get("landscape") or {}).get("habitats",[])
     if category=="roads": return design.get("road_graph",[])
     if category in ("lots","districts"): return design.get(category,[])
     if category=="river_source":
@@ -67,7 +68,7 @@ def entity_bounds(category, value, art_dimensions=None):
         x,y,w,h=(value[k] for k in ("x","y","w","h"))
         margin = 7 if category=="buildings" else 0
         return [x-margin,y-margin,x+w+margin,y+h+margin],[x+w/2,y+h/2]
-    if category in ("lots","districts","river_source"):
+    if category in ("lots","districts","river_source","field_habitats"):
         x,y,w,h=value["bounds"]
         if w<=0 or h<=0: raise ValueError(f"invalid {category} bounds")
         return [x,y,x+w,y+h],[x+w/2,y+h/2]
@@ -152,6 +153,9 @@ def outputs():
             entry["space_id"]=zone["space_id"]
             entry["exterior_origin_px"]=zone["exterior_origin_px"]
         if world.get("interior"):entry["interior"]=world["interior"]
+        if world.get("landscape"):
+            landscape=world["landscape"]
+            entry["landscape"]={k:landscape[k] for k in ("revision","status","river","resource_habitats","mob_habitats")}
         if world.get("design"):
             design=world["design"]
             entry["design"]={k:design[k] for k in ("status","layout_revision","terrain")}

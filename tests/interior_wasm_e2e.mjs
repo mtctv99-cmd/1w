@@ -1,6 +1,8 @@
 // Real Rust WASM command path; no injected state.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+const durableLife=(life)=>({...life,residents:life.residents.map(n=>[n.id,n.world_id,n.household_id,n.appearance_id,n.x,n.y,n.facing,n.energy,n.hunger,n.carried_grain,n.carried_meals,n.carried_herbs,n.carried_by,n.indoors])});
+
 const file=process.argv[2] || "wasm/target/wasm32-unknown-unknown/release/tu_tien_web_core.wasm";
 async function open(save=""){
  const {instance}=await WebAssembly.instantiate(fs.readFileSync(file),{});
@@ -41,7 +43,7 @@ game.cmd({type:"interact"});assert(game.state().player.resting);
 game.tick(.2);assert(game.state().player.qi>qi);assert.equal(game.state().player.cultivation,cult);
 const life=game.state().village_life;
 const save=game.save();game=await open(JSON.stringify(save));
-assert.deepEqual(game.state().village_life,life);
+assert.deepEqual(durableLife(game.state().village_life),durableLife(life));
 assert.equal(game.state().world_id,"thanh_khe_tea_second");
 assert.deepEqual(game.state().player.inventory,save.player.inventory);
 assert.deepEqual([game.state().player.x,game.state().player.y],[save.player.x,save.player.y]);

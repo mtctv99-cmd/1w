@@ -1014,6 +1014,110 @@
         96,
         130
       ]
+    },
+    {
+      "id": "home_a_entrance",
+      "name": "Vào Nhà Hàn Du",
+      "kind": "door",
+      "x": 384,
+      "y": 226,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_home_a_ground",
+      "target_spawn": [
+        96.0,
+        128
+      ]
+    },
+    {
+      "id": "home_b_entrance",
+      "name": "Vào Nhà Châu Sơn và Mộc Nhi",
+      "kind": "door",
+      "x": 402,
+      "y": 492,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_home_b_ground",
+      "target_spawn": [
+        112.0,
+        144
+      ]
+    },
+    {
+      "id": "home_c_entrance",
+      "name": "Vào Nhà dân xóm Bắc",
+      "kind": "door",
+      "x": 264,
+      "y": 116,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_home_c_ground",
+      "target_spawn": [
+        96.0,
+        128
+      ]
+    },
+    {
+      "id": "home_e_entrance",
+      "name": "Vào Nhà Lâm Tâm và Lâm Yến",
+      "kind": "door",
+      "x": 284,
+      "y": 496,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_home_e_ground",
+      "target_spawn": [
+        112.0,
+        144
+      ]
+    },
+    {
+      "id": "home_f_entrance",
+      "name": "Vào Nhà Lý Minh",
+      "kind": "door",
+      "x": 390,
+      "y": 112,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_home_f_ground",
+      "target_spawn": [
+        96.0,
+        128
+      ]
+    },
+    {
+      "id": "apothecary_entrance",
+      "name": "Vào Bách Thảo Đường",
+      "kind": "door",
+      "x": 640,
+      "y": 211,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_apothecary_ground",
+      "target_spawn": [
+        128.0,
+        160
+      ]
+    },
+    {
+      "id": "forge_entrance",
+      "name": "Vào Luyện Khí Phường",
+      "kind": "door",
+      "x": 855,
+      "y": 202,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_forge_ground",
+      "target_spawn": [
+        128.0,
+        160
+      ]
+    },
+    {
+      "id": "sect_shrine_entrance",
+      "name": "Vào Linh Khê Đài",
+      "kind": "door",
+      "x": 561,
+      "y": 618,
+      "description": "Qua cửa vào nội thất thực.",
+      "target_world": "thanh_khe_sect_shrine_ground",
+      "target_spawn": [
+        112.0,
+        128
+      ]
     }
   ],
   "mobs": [

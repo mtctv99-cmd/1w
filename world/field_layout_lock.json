@@ -1,0 +1,329 @@
+{
+  "id": "thanh_khe_ngoai_vuc",
+  "name": "Thanh Khê Ngoại Vực",
+  "macro_position": [
+    6360,
+    4100
+  ],
+  "width": 1280,
+  "height": 832,
+  "tile_size": 16,
+  "spawn": [
+    72,
+    416
+  ],
+  "river": {
+    "x": 448,
+    "width": 80,
+    "bridges": [
+      [
+        384,
+        448
+      ],
+      [
+        656,
+        720
+      ]
+    ]
+  },
+  "buildings": [
+    {
+      "id": "field_old_pavilion",
+      "name": "Thanh Vân Tiểu Các",
+      "kind": "shrine",
+      "x": 175,
+      "y": 222,
+      "w": 98,
+      "h": 64
+    }
+  ],
+  "paths": [
+    {
+      "x": 0,
+      "y": 401,
+      "w": 1110,
+      "h": 30,
+      "kind": "dirt"
+    },
+    {
+      "x": 207,
+      "y": 286,
+      "w": 34,
+      "h": 128,
+      "kind": "stone"
+    },
+    {
+      "x": 169,
+      "y": 291,
+      "w": 110,
+      "h": 65,
+      "kind": "plaza"
+    },
+    {
+      "x": 335,
+      "y": 218,
+      "w": 28,
+      "h": 197,
+      "kind": "dirt"
+    },
+    {
+      "x": 147,
+      "y": 417,
+      "w": 26,
+      "h": 104,
+      "kind": "dirt"
+    },
+    {
+      "x": 337,
+      "y": 417,
+      "w": 26,
+      "h": 286,
+      "kind": "dirt"
+    },
+    {
+      "x": 350,
+      "y": 675,
+      "w": 423,
+      "h": 26,
+      "kind": "dirt"
+    },
+    {
+      "x": 745,
+      "y": 419,
+      "w": 28,
+      "h": 283,
+      "kind": "dirt"
+    },
+    {
+      "x": 803,
+      "y": 179,
+      "w": 26,
+      "h": 234,
+      "kind": "dirt"
+    },
+    {
+      "x": 1058,
+      "y": 271,
+      "w": 24,
+      "h": 143,
+      "kind": "dirt"
+    }
+  ],
+  "pois": [
+    {
+      "id": "field_west_gate",
+      "name": "Lối về · Thanh Khê Thôn",
+      "kind": "gate",
+      "x": 25,
+      "y": 416,
+      "description": "Trở về Thanh Khê Thôn để luyện đan, luyện khí và giao dịch.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        955,
+        281
+      ]
+    },
+    {
+      "id": "field_altar",
+      "name": "Tĩnh Mộc Đài",
+      "kind": "altar",
+      "x": 224,
+      "y": 304,
+      "description": "Linh khí rừng trúc hội tụ. Một nơi tĩnh tu cách xa yêu thú."
+    },
+    {
+      "id": "field_herb_west",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 160,
+      "y": 500,
+      "description": "Dược thảo mọc bên sườn rừng phía tây."
+    },
+    {
+      "id": "field_herb_grove",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 350,
+      "y": 232,
+      "description": "Linh thảo ẩn dưới bóng cây ven lối mòn."
+    },
+    {
+      "id": "field_herb_river",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 656,
+      "y": 560,
+      "description": "Dược liệu mọc trên bờ đông Thanh Khê."
+    },
+    {
+      "id": "field_herb_north_east",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 816,
+      "y": 184,
+      "description": "Linh thảo ở rừng phía đông, cẩn thận Sơn Trư."
+    },
+    {
+      "id": "field_ore_south",
+      "name": "Linh Thiết Khoáng",
+      "kind": "ore",
+      "x": 650,
+      "y": 654,
+      "description": "Mạch linh thiết nhỏ lộ giữa đá bên cầu nam."
+    },
+    {
+      "id": "field_ore_east",
+      "name": "Linh Thiết Khoáng",
+      "kind": "ore",
+      "x": 1070,
+      "y": 280,
+      "description": "Khoáng mạch nằm sâu ở sườn đông Ngoại Vực."
+    }
+  ],
+  "mobs": [
+    {
+      "id": "field_boar_river",
+      "name": "Sơn Trư",
+      "kind": "boar",
+      "x": 720,
+      "y": 440,
+      "max_hp": 60
+    },
+    {
+      "id": "field_boar_east",
+      "name": "Sơn Trư · trưởng thành",
+      "kind": "boar",
+      "x": 1050,
+      "y": 568,
+      "max_hp": 85
+    }
+  ],
+  "props": [
+    {
+      "id": "field_lantern_gate",
+      "kind": "lantern",
+      "x": 45,
+      "y": 392,
+      "radius": 3
+    },
+    {
+      "id": "field_lantern_rest",
+      "kind": "lantern",
+      "x": 258,
+      "y": 313,
+      "radius": 3
+    },
+    {
+      "id": "field_rest_bamboo_a",
+      "kind": "bamboo",
+      "x": 177,
+      "y": 315,
+      "radius": 5
+    },
+    {
+      "id": "field_rest_bamboo_b",
+      "kind": "bamboo",
+      "x": 274,
+      "y": 282,
+      "radius": 5
+    },
+    {
+      "id": "field_rest_cherry",
+      "kind": "cherry",
+      "x": 151,
+      "y": 252,
+      "radius": 7
+    },
+    {
+      "id": "field_rock_west_a",
+      "kind": "rock",
+      "x": 110,
+      "y": 446,
+      "radius": 8
+    },
+    {
+      "id": "field_rock_west_b",
+      "kind": "rock",
+      "x": 273,
+      "y": 620,
+      "radius": 10
+    },
+    {
+      "id": "field_rock_river_a",
+      "kind": "rock",
+      "x": 552,
+      "y": 330,
+      "radius": 8
+    },
+    {
+      "id": "field_rock_river_b",
+      "kind": "rock",
+      "x": 570,
+      "y": 610,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_mine_a",
+      "kind": "rock",
+      "x": 639,
+      "y": 626,
+      "radius": 12
+    },
+    {
+      "id": "field_rock_mine_b",
+      "kind": "rock",
+      "x": 682,
+      "y": 649,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_mine_c",
+      "kind": "rock",
+      "x": 677,
+      "y": 715,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_east_a",
+      "kind": "rock",
+      "x": 1048,
+      "y": 251,
+      "radius": 11
+    },
+    {
+      "id": "field_rock_east_b",
+      "kind": "rock",
+      "x": 1103,
+      "y": 276,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_east_c",
+      "kind": "rock",
+      "x": 1112,
+      "y": 307,
+      "radius": 12
+    },
+    {
+      "id": "field_rock_east_d",
+      "kind": "rock",
+      "x": 1135,
+      "y": 350,
+      "radius": 8
+    },
+    {
+      "id": "field_east_pine",
+      "kind": "pine",
+      "x": 1161,
+      "y": 310,
+      "radius": 7
+    },
+    {
+      "id": "field_south_pine",
+      "kind": "pine",
+      "x": 733,
+      "y": 748,
+      "radius": 7
+    }
+  ]
+}

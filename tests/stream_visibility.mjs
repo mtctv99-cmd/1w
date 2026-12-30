@@ -2,9 +2,11 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {dedupRecords,orderedRequests} from '../web/chunk-stream.js';
 const m=JSON.parse(fs.readFileSync('web/chunks/index.json'));
+const catalog=JSON.parse(fs.readFileSync('content/world-catalog.json'));
 let checks=0;
 for(const z of m.zones){
- const w=JSON.parse(fs.readFileSync('content/'+(z.zone_id==='thanh_khe_thon'?'town':'field')+'.json'));
+ const source=catalog.zones.find(p=>p.id===z.zone_id);assert(source);
+ const w=JSON.parse(fs.readFileSync('content/'+source.content_file));
  const chunks=new Map(z.chunks.map(e=>[e.cx+','+e.cy,JSON.parse(fs.readFileSync('web/chunks/'+e.path))]));
  for(const [width,height] of [[240,170],[360,250],[560,320],[900,540]]){
   for(let y=0;y<=w.height;y+=32)for(let x=0;x<=w.width;x+=32){
@@ -19,6 +21,11 @@ for(const z of m.zones){
     props:p=>point(p.x,p.y),
     pois:p=>point(p.x,p.y)
    };
+   if(w.landscape){
+     const overlaps=h=>{const [l,t,ww,hh]=h.bounds;return l<=sx+width&&l+ww>=sx&&t<=sy+height&&t+hh>=sy};
+     const expected=w.landscape.habitats.filter(overlaps).map(h=>h.id).sort();
+     const seen=recs.filter(r=>r.category==='field_habitats'&&overlaps(r.data)).map(r=>r.data.id).sort();assert.deepEqual(seen,expected,'exact visible authored biome masks');checks++;
+   }
    for(const category of Object.keys(predicate)){
      const old=w[category].map((p,i)=>({p,i})).filter(({p})=>predicate[category](p)).map(({i})=>i);
      const streamed=recs.filter(r=>r.category===category&&predicate[category](r.data)).map(r=>r.source_ordinal);

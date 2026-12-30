@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "source_method": "Built-in ImageGen original atlas artwork. Deterministic crop, resize, narrow opposing-edge normalization, limited ground tone registration; no programmatically drawn art.",
+  "sources": [
+    {
+      "file": "source/foliage-prop-atlas.png",
+      "sha256": "54a5e34ed7311112a0a4a6d98c2dde71349e0d382dc452187bbca957f2d0b577",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "role": "original generated source"
+    },
+    {
+      "file": "source/grass-reference.png",
+      "sha256": "b2cae8fc9c78e77243631c08fee7d0b821131748ac085aebccd1676a8c2e6ec7",
+      "dimensions": [
+        64,
+        64
+      ],
+      "role": "existing continuity reference"
+    },
+    {
+      "file": "source/rock-river-prop-atlas.png",
+      "sha256": "8924a9dc305366dc721fdb348a7d52ab63d2228ff6ea64e7eff341f5347f8a9d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "role": "original generated source"
+    },
+    {
+      "file": "source/terrain-texture-atlas.png",
+      "sha256": "8b4ac2e82faf80100cc9afaf76cd8d768dd1f5acc5ada19eca8dcbaea3b6edb4",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "role": "original generated source"
+    }
+  ],
+  "assets": [
+    {
+      "id": "meadow",
+      "file": "meadow.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        39,
+        39,
+        588,
+        588
+      ],
+      "sha256": "9ff4b57cd7bb6a34ed4cbe73ccd3f76b19e694beb1520efb6c3cb37bb221f7f9",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64,
+      "color_delta": [
+        -2.9836669921874943,
+        2.5877197265625114,
+        -2.4892822265624943
+      ],
+      "mean_rgb": [
+        119.27,
+        160.25,
+        72.7
+      ],
+      "edge_feather_px": 4
+    },
+    {
+      "id": "forest-floor",
+      "file": "forest-floor.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        666,
+        39,
+        1215,
+        588
+      ],
+      "sha256": "da09af3bc11039bc7d1f0a1dc56699f65f7f3b22259e49d1dd13a69a88493427",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64,
+      "color_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_rgb": [
+        112.14,
+        104.63,
+        62.61
+      ],
+      "edge_feather_px": 4
+    },
+    {
+      "id": "scree",
+      "file": "scree.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        39,
+        666,
+        588,
+        1215
+      ],
+      "sha256": "c1b44b3bd18845a3fd023b7c48dfab2cd2453b4f545b3579520778dd03c6c8e0",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64,
+      "color_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_rgb": [
+        151.54,
+        134.77,
+        107.74
+      ],
+      "edge_feather_px": 4
+    },
+    {
+      "id": "forest-edge",
+      "file": "forest-edge.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        666,
+        666,
+        1215,
+        1215
+      ],
+      "sha256": "6384e48ad622d637ec8c64675631df17308c86cc74818dfe134f9a1e00e3e573",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64,
+      "color_delta": [
+        -8.219983398437506,
+        9.00759667968751,
+        -3.834211914062493
+      ],
+      "mean_rgb": [
+        116.07,
+        133.33,
+        67.44
+      ],
+      "edge_feather_px": 4
+    },
+    {
+      "id": "meadow-clump",
+      "file": "meadow-clump.png",
+      "width": 18,
+      "height": 14,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        140,
+        145,
+        283,
+        238
+      ],
+      "sha256": "2db58f7703ff4b0243b73e264c03f834487cd3ecfe82343f947ed5691bbb7da5",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        9,
+        13
+      ],
+      "visual_coverage": 0.317,
+      "uniform_scale": 0.11188811188811189
+    },
+    {
+      "id": "meadow-flower-patch",
+      "file": "meadow-flower-patch.png",
+      "width": 24,
+      "height": 16,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        564,
+        139,
+        762,
+        250
+      ],
+      "sha256": "0b207959f9a704c2db52ab91dc70a606bfcd9503f83c405468cf06d2dfd40fbf",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        12,
+        15
+      ],
+      "visual_coverage": 0.302,
+      "uniform_scale": 0.1111111111111111
+    },
+    {
+      "id": "forest-mushrooms",
+      "file": "forest-mushrooms.png",
+      "width": 19,
+      "height": 16,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        1008,
+        144,
+        1209,
+        245
+      ],
+      "sha256": "2e3d08c8acd7845da30bfd0f2ea0dcb74e8831c0518482c5245adae33173500e",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        9,
+        15
+      ],
+      "visual_coverage": 0.289,
+      "uniform_scale": 0.0845771144278607
+    },
+    {
+      "id": "forest-root-edge",
+      "file": "forest-root-edge.png",
+      "width": 38,
+      "height": 22,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        1399,
+        103,
+        1699,
+        264
+      ],
+      "sha256": "c7ae65682b44ab6946b521ac582c5b8d7e74f431ba3a559fa7fb0a0d45eb684a",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        19,
+        21
+      ],
+      "visual_coverage": 0.456,
+      "uniform_scale": 0.12
+    },
+    {
+      "id": "forest-pine",
+      "file": "forest-pine.png",
+      "width": 37,
+      "height": 45,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        79,
+        475,
+        367,
+        848
+      ],
+      "sha256": "328e15c808bb654d1240101943e4396b89eee8c6d370a1aa2ec6332082f30475",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        18,
+        44
+      ],
+      "visual_coverage": 0.462,
+      "uniform_scale": 0.11528150134048257
+    },
+    {
+      "id": "forest-broadleaf",
+      "file": "forest-broadleaf.png",
+      "width": 43,
+      "height": 40,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        464,
+        480,
+        852,
+        840
+      ],
+      "sha256": "14b878edb7777e8cd51d4e49ec1f8c804be3abcac08ce88004e8f6363b9ce195",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        21,
+        39
+      ],
+      "visual_coverage": 0.54,
+      "uniform_scale": 0.10555555555555556
+    },
+    {
+      "id": "forest-pine-cluster",
+      "file": "forest-pine-cluster.png",
+      "width": 60,
+      "height": 56,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        922,
+        462,
+        1274,
+        845
+      ],
+      "sha256": "b4a7c922da79adbdc820ec73bdae46ff2e72430f4f0dbff70f5246b2edafe4b5",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        30,
+        55
+      ],
+      "visual_coverage": 0.453,
+      "uniform_scale": 0.1409921671018277
+    },
+    {
+      "id": "forest-tree-cluster",
+      "file": "forest-tree-cluster.png",
+      "width": 60,
+      "height": 49,
+      "mode": "RGBA",
+      "source": "source/foliage-prop-atlas.png",
+      "source_rect_xyxy": [
+        1330,
+        469,
+        1756,
+        840
+      ],
+      "sha256": "083bf80c8e11e082c2b79ba3cb55af46b271e66bab7a4bc238b8463b199e31d9",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        30,
+        48
+      ],
+      "visual_coverage": 0.512,
+      "uniform_scale": 0.12668463611859837
+    },
+    {
+      "id": "forest-rock-cluster",
+      "file": "forest-rock-cluster.png",
+      "width": 40,
+      "height": 28,
+      "mode": "RGBA",
+      "source": "source/rock-river-prop-atlas.png",
+      "source_rect_xyxy": [
+        112,
+        169,
+        424,
+        344
+      ],
+      "sha256": "ede0a60068e72d2df935dedc3b37581d53c6a13f739438fe8f3f491f105d48f6",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        20,
+        27
+      ],
+      "visual_coverage": 0.432,
+      "uniform_scale": 0.12179487179487179
+    },
+    {
+      "id": "forest-boulder",
+      "file": "forest-boulder.png",
+      "width": 32,
+      "height": 26,
+      "mode": "RGBA",
+      "source": "source/rock-river-prop-atlas.png",
+      "source_rect_xyxy": [
+        576,
+        103,
+        964,
+        366
+      ],
+      "sha256": "5d460c7268935d52664ce25d9bcb856f7e752e3b57164d6541770548251bcac6",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        16,
+        25
+      ],
+      "visual_coverage": 0.489,
+      "uniform_scale": 0.07731958762886598
+    },
+    {
+      "id": "forest-leaf-cover",
+      "file": "forest-leaf-cover.png",
+      "width": 25,
+      "height": 20,
+      "mode": "RGBA",
+      "source": "source/rock-river-prop-atlas.png",
+      "source_rect_xyxy": [
+        1111,
+        176,
+        1424,
+        344
+      ],
+      "sha256": "84ba7f34474215031902558937f11515fcfcaa9632cbb1cee96df3a949d729aa",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        12,
+        19
+      ],
+      "visual_coverage": 0.33,
+      "uniform_scale": 0.07348242811501597
+    },
+    {
+      "id": "forest-scree-patch",
+      "file": "forest-scree-patch.png",
+      "width": 24,
+      "height": 16,
+      "mode": "RGBA",
+      "source": "source/rock-river-prop-atlas.png",
+      "source_rect_xyxy": [
+        102,
+        639,
+        438,
+        831
+      ],
+      "sha256": "39e6907e20590170cff4eb6d539b081809ab6c5465de3d674d1c73669da5e4b0",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        12,
+        15
+      ],
+      "visual_coverage": 0.401,
+      "uniform_scale": 0.06547619047619048
+    },
+    {
+      "id": "forest-riverbank",
+      "file": "forest-riverbank.png",
+      "width": 40,
+      "height": 64,
+      "mode": "RGBA",
+      "source": "source/rock-river-prop-atlas.png",
+      "source_rect_xyxy": [
+        641,
+        495,
+        902,
+        938
+      ],
+      "sha256": "7cbc75975230bd5132892fc07800688e95260d6672241602627968fcb41f415f",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        20,
+        63
+      ],
+      "visual_coverage": 0.571,
+      "uniform_scale": 0.1399548532731377
+    },
+    {
+      "id": "forest-waterfall",
+      "file": "forest-waterfall.png",
+      "width": 72,
+      "height": 96,
+      "mode": "RGBA",
+      "source": "source/rock-river-prop-atlas.png",
+      "source_rect_xyxy": [
+        1104,
+        510,
+        1452,
+        919
+      ],
+      "sha256": "a420ed2ac9b474addfb75291cbb39a716140d082b5e1c7624148994aaf7c6819",
+      "rendering": "nearest-neighbor",
+      "collision": "visual only; actual content owns collision and resource semantics",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        36,
+        95
+      ],
+      "visual_coverage": 0.616,
+      "uniform_scale": 0.20114942528735633
+    }
+  ]
+}

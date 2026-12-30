@@ -10,7 +10,7 @@ for(let i=0;i<9600;i++){
  g.tick();
  if(i===79)g=await open(JSON.stringify(g.save()));
  const s=g.state();
- for(const zone of s.exterior.visible_zones)for(const n of zone.npcs){
+ for(const n of s.village_life.residents){
    if(n.activity==="blocked"){
      const r=report[n.id]??={count:0,maxRun:0,events:[]};r.count++;
      const prev=runs[n.id]||0;runs[n.id]=prev+1;r.maxRun=Math.max(r.maxRun,prev+1);

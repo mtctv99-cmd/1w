@@ -1,0 +1,158 @@
+{
+  "id": "thanh_khe_apothecary_ground",
+  "name": "Bách Thảo Đường · Gian luyện đan",
+  "width": 256,
+  "height": 224,
+  "tile_size": 16,
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "spawn": [
+    128.0,
+    160
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "apoth_medicine",
+      "kind": "interior-medicine-cabinet",
+      "x": 53,
+      "y": 64,
+      "radius": 0,
+      "art_width": 58,
+      "block_size": [
+        44,
+        14
+      ]
+    },
+    {
+      "id": "apoth_drying_rack",
+      "kind": "interior-herb-rack",
+      "x": 107,
+      "y": 56,
+      "radius": 0,
+      "art_width": 54,
+      "block_size": [
+        40,
+        16
+      ]
+    },
+    {
+      "id": "apoth_ingredients",
+      "kind": "interior-shelf",
+      "x": 206,
+      "y": 66,
+      "radius": 0,
+      "art_width": 42,
+      "block_size": [
+        30,
+        12
+      ]
+    },
+    {
+      "id": "apoth_mortar",
+      "kind": "interior-mortar-table",
+      "x": 180,
+      "y": 94,
+      "radius": 0,
+      "art_width": 56,
+      "block_size": [
+        44,
+        24
+      ]
+    },
+    {
+      "id": "apoth_table",
+      "kind": "interior-table",
+      "x": 62,
+      "y": 126,
+      "radius": 0,
+      "art_width": 54,
+      "block_size": [
+        40,
+        22
+      ]
+    },
+    {
+      "id": "apoth_sacks",
+      "kind": "interior-sacks",
+      "x": 44,
+      "y": 166,
+      "radius": 0,
+      "art_width": 36,
+      "block_size": [
+        27,
+        13
+      ]
+    },
+    {
+      "id": "apothecary_threshold",
+      "kind": "interior-door-open",
+      "x": 128.0,
+      "y": 207,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "apothecary_entry_rug",
+      "kind": "interior-rug",
+      "x": 128.0,
+      "y": 198,
+      "radius": 0,
+      "art_width": 48
+    }
+  ],
+  "pois": [
+    {
+      "id": "apothecary_bench",
+      "name": "Bàn luyện đan",
+      "kind": "apothecary",
+      "x": 180,
+      "y": 134,
+      "description": "Luyện Hồi Xuân Đan từ dược liệu trong hành trang.",
+      "fixture": true
+    },
+    {
+      "id": "apothecary_exit",
+      "name": "Ra đường làng",
+      "kind": "door",
+      "x": 128.0,
+      "y": 201,
+      "description": "Qua cửa trở lại sân hoặc ngõ làng.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        610,
+        241
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_thon",
+    "building_id": "apothecary",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      224,
+      176
+    ],
+    "access": "public_demo",
+    "work_anchor": [
+      180,
+      122
+    ],
+    "customer_anchor": [
+      146,
+      143
+    ]
+  }
+}

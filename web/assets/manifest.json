@@ -637,6 +637,252 @@
         "recovery"
       ],
       "duration_s": 0.22
+    },
+    {
+      "file": "biome/forest-floor.png",
+      "width": 64,
+      "height": 64,
+      "alpha": false,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "world-global repeating tile",
+      "sha256": "da09af3bc11039bc7d1f0a1dc56699f65f7f3b22259e49d1dd13a69a88493427",
+      "collision": "visual habitat mask from authored field_habitats"
+    },
+    {
+      "file": "biome/forest-edge.png",
+      "width": 64,
+      "height": 64,
+      "alpha": false,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "world-global repeating tile",
+      "sha256": "6384e48ad622d637ec8c64675631df17308c86cc74818dfe134f9a1e00e3e573",
+      "collision": "visual habitat mask from authored field_habitats"
+    },
+    {
+      "file": "biome/meadow.png",
+      "width": 64,
+      "height": 64,
+      "alpha": false,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "world-global repeating tile",
+      "sha256": "9ff4b57cd7bb6a34ed4cbe73ccd3f76b19e694beb1520efb6c3cb37bb221f7f9",
+      "collision": "visual habitat mask from authored field_habitats"
+    },
+    {
+      "file": "biome/scree.png",
+      "width": 64,
+      "height": 64,
+      "alpha": false,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "world-global repeating tile",
+      "sha256": "c1b44b3bd18845a3fd023b7c48dfab2cd2453b4f545b3579520778dd03c6c8e0",
+      "collision": "visual habitat mask from authored field_habitats"
+    },
+    {
+      "file": "prop-meadow-clump.png",
+      "width": 18,
+      "height": 14,
+      "alpha": true,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "bottom-center",
+      "sha256": "2db58f7703ff4b0243b73e264c03f834487cd3ecfe82343f947ed5691bbb7da5",
+      "collision": "Rust prop geometry from authored content"
+    },
+    {
+      "file": "prop-meadow-flower-patch.png",
+      "width": 24,
+      "height": 16,
+      "alpha": true,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "bottom-center",
+      "sha256": "0b207959f9a704c2db52ab91dc70a606bfcd9503f83c405468cf06d2dfd40fbf",
+      "collision": "Rust prop geometry from authored content"
+    },
+    {
+      "file": "prop-forest-mushrooms.png",
+      "width": 19,
+      "height": 16,
+      "alpha": true,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "bottom-center",
+      "sha256": "2e3d08c8acd7845da30bfd0f2ea0dcb74e8831c0518482c5245adae33173500e",
+      "collision": "Rust prop geometry from authored content"
+    },
+    {
+      "file": "prop-forest-root-edge.png",
+      "width": 38,
+      "height": 22,
+      "alpha": true,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "bottom-center",
+      "sha256": "c7ae65682b44ab6946b521ac582c5b8d7e74f431ba3a559fa7fb0a0d45eb684a",
+      "collision": "Rust prop geometry from authored content"
+    },
+    {
+      "file": "prop-forest-rock-cluster.png",
+      "width": 40,
+      "height": 28,
+      "alpha": true,
+      "source": "ImageGen; art/source/forest-meadow + runtime biome/manifest.json",
+      "anchor": "bottom-center",
+      "sha256": "ede0a60068e72d2df935dedc3b37581d53c6a13f739438fe8f3f491f105d48f6",
+      "collision": "Rust prop geometry from authored content"
+    },
+    {
+      "file": "interiors/interior-herb-rack.png",
+      "width": 64,
+      "height": 60,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "sha256": "4d27284bdd5dd82ceb1d3c6f17182a4eb5730d2c30fcba77a5d284fde293f401",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-medicine-cabinet.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 64
+      },
+      "sha256": "623c86f6eefa4225c341ef253bfd068e744cdb5abb286bdf503238b908478dce",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-mortar-table.png",
+      "width": 64,
+      "height": 48,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 48
+      },
+      "sha256": "3c8973a300b8e02f9d7032bade3501021ee159c2a3494405686a7f06fe11581e",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-anvil.png",
+      "width": 48,
+      "height": 40,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 40
+      },
+      "sha256": "06db835c6aef1b1ef52ce4c6cdbb7c94ab6301e4fa0ff7d32b6e88d19cc96af2",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-workbench.png",
+      "width": 80,
+      "height": 48,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 40,
+        "y": 48
+      },
+      "sha256": "1b5397686f2a97dbac9fd18aa4a760ab332981abd164b9991d46ef2d33a42b44",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-forge-hearth.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 64
+      },
+      "sha256": "67eac2c728fc8a8e68688b30b8d9e8e1482fbfc58f34e88646bf3770cbc8f92c",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-ore-ingot-rack.png",
+      "width": 64,
+      "height": 48,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 48
+      },
+      "sha256": "1f937fb7a95e033e5ff7c0ffb2de4944577797ba0e60fea8ef2ee016d3fb8094",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-tool-rack.png",
+      "width": 48,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 64
+      },
+      "sha256": "e3a5a382534357f1e8806cef9a49d8518813f992e1c65b0310c802e5a0ed3926",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-dish-storage.png",
+      "width": 48,
+      "height": 56,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 56
+      },
+      "sha256": "cb3ace8b3ab8b9accdf40a118118a30d50fd9f6164237f181e0f9f4035897daa",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-sacks.png",
+      "width": 48,
+      "height": 40,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 40
+      },
+      "sha256": "a68da63d212a4bc9e3e6fa6a33304336dec1bbe52da5da0496b21928d1d18184",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-wall-lantern.png",
+      "width": 24,
+      "height": 40,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 12,
+        "y": 40
+      },
+      "sha256": "b98a88452c20568c0c7e1f97b99e56556dca88ca36405f41ecc6bad5ca9a9f00",
+      "collision": "Rust room authored furniture bounds"
+    },
+    {
+      "file": "interiors/interior-candle.png",
+      "width": 16,
+      "height": 24,
+      "alpha": true,
+      "source": "ImageGen workshop-home-atlas; art/source/interiors + runtime workshop-manifest.json",
+      "anchor": {
+        "x": 8,
+        "y": 24
+      },
+      "sha256": "76c8a292b0f56e5f9266e46f382af73cd9cc58dc7910633c09f85c6f00399dba",
+      "collision": "Rust room authored furniture bounds"
     }
   ]
 }

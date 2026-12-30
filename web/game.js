@@ -1,3 +1,5 @@
+import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
+import { WorldLighting, lightAt, formatWorldClock } from "./day-night.js";
 import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET } from "./player-strike-animation.js";
 import { NpcAnimationLibrary, measuredNpcSpeed } from "./npc-animation.js";
 import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf } from "./chunk-stream.js";
@@ -27,6 +29,7 @@ function loadUiSettings() {
 const uiSettings = loadUiSettings();
 const $ = (id) => document.getElementById(id);
 const cv = $("game"), ctx = cv.getContext("2d");
+const worldLighting = new WorldLighting();
 const mini = $("mini"), mc = mini.getContext("2d");
 const portrait = $("portrait"), pc = portrait.getContext("2d");
 // Terrain canvases are allocated only for fetched, resident chunks.
@@ -56,6 +59,11 @@ const sceneAssetNames = new Set([
     "building-home_a",
     "building-home_b",
     "building-shrine",
+    "prop-meadow-clump",
+    "prop-meadow-flower-patch",
+    "prop-forest-mushrooms",
+    "prop-forest-root-edge",
+    "prop-forest-rock-cluster",
     "prop-tree",
     "prop-pine",
     "prop-cherry",
@@ -298,6 +306,50 @@ function texturedGround(c, texture, areas, pad = 0) {
         c.fillRect(a.x - pad, a.y - pad, a.w + 2 * pad, a.h + 2 * pad);
     c.restore();
 }
+const fieldSurfaceFiles = { meadow: "meadow", forest_floor: "forest-floor", rocky_ground: "scree", riparian_grass: "forest-edge" };
+const fieldSurfaces = {};
+function fieldSurfacePattern(c, key, origin) {
+    let im = fieldSurfaces[key];
+    if (!im) {
+        im = new Image();
+        fieldSurfaces[key] = im;
+        im.addEventListener("load", () => { if (stream.zones.some(z => z.zone_id === "thanh_khe_ngoai_vuc"))
+            releaseGround(); }, { once: true });
+        im.src = `assets/biome/${fieldSurfaceFiles[key]}.png`;
+    }
+    if (!im.complete || !im.naturalWidth)
+        return null;
+    const pattern = c.createPattern(im, "repeat");
+    if (pattern)
+        pattern.setTransform(new DOMMatrix().translate(-origin[0], -origin[1]).scale(64 / im.naturalWidth, 64 / im.naturalHeight));
+    return pattern;
+}
+function drawFieldHabitat(c, habitat, origin) {
+    // Authored AABB is authoritative for habitat ownership; polygon is only
+    // clipped art. Never infer collisions or harvestable resources from texture.
+    if (habitat.surface === "grass" || habitat.surface === "water")
+        return;
+    const [x, y, w, h] = habitat.bounds;
+    const pattern = habitat.surface === "shrine_ground" ? terrainPattern(c, "earth", 48, origin) :
+        fieldSurfacePattern(c, habitat.surface, origin);
+    if (!pattern)
+        return;
+    c.save();
+    c.beginPath();
+    if (habitat.surface_outline?.length) {
+        habitat.surface_outline.forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py));
+        c.closePath();
+    }
+    else
+        c.rect(x, y, w, h);
+    c.clip();
+    c.fillStyle = pattern;
+    // Layered generated textures share global tile phase and the underlying
+    // approved grass. Roads and actual river geometry render on top.
+    c.globalAlpha = habitat.surface === "riparian_grass" ? .58 : habitat.surface === "shrine_ground" ? .60 : .94;
+    c.fillRect(x, y, w, h);
+    c.restore();
+}
 function drawOutdoorTerrain(bc, chunk, paths, world, origin) {
     const grass = terrainPattern(bc, "grass", 64, origin);
     const earth = terrainPattern(bc, "earth", 48, origin);
@@ -307,6 +359,10 @@ function drawOutdoorTerrain(bc, chunk, paths, world, origin) {
         return;
     bc.fillStyle = grass;
     bc.fillRect(0, 0, world.width, world.height);
+    // Only actual streamed field habitats contribute biome textures; no full
+    // zone preload and no procedural decorative terrain.
+    for (const field of chunk.records.filter(r => r.category === "field_habitats").sort((a, b) => a.source_ordinal - b.source_ordinal).map(r => r.data))
+        drawFieldHabitat(bc, field, origin);
     // Lots authored in zone content drive visible ground independently of rendering code.
     for (const lot of chunk.records.filter(r => r.category === "lots").sort((a, b) => a.source_ordinal - b.source_ordinal).map(r => r.data)) {
         if (!lot.surface)
@@ -465,7 +521,13 @@ function drawChunkGround(chunk) {
         drawOutdoorTerrain(bc, chunk, paths, world, originOf(zone));
         return canvas;
     }
-    // The same world always keeps the same terrain detail when revisited.
+    // On a cold direct field reload, wait for the same generated outdoor
+    // textures; no temporary procedural checkerboard or fake decorative terrain.
+    if (zone.zone_id === "thanh_khe_ngoai_vuc") {
+        fill(bc, left, top, right - left, bottom - top, "#303b34");
+        return canvas;
+    }
+    // Legacy fallback applies only other existing scenes.
     rr = rng(town
         ? 1003
         : Array.from(world.id).reduce((hash, ch) => Math.imul(hash, 31) + ch.charCodeAt(0), 1003));
@@ -894,7 +956,8 @@ function drawLivingNpc(c, n, pos, carrying = false) {
 function drawCarriedNpc(c, infant, carrier, pos) {
     // Position and relationship come from Rust, not visual guesses. The
     // offset is only the artwork's attachment point relative to carrier feet.
-    if (npcAgeGroup(infant) !== "infant" || infant.indoors || infant.carried_by !== carrier.id)
+    if (npcAgeGroup(infant) !== "infant" || infant.carried_by !== carrier.id ||
+        (infant.world_id && carrier.world_id && infant.world_id !== carrier.world_id))
         return;
     const motion = npcMotion(infant, pos, true);
     const offset = npcAnimations.carriedOffset(motion, carrier.facing);
@@ -1146,6 +1209,8 @@ function render(t) {
         cv.dataset.chunkCanvasBytes = String(Array.from(groundCache.values()).reduce((sum, c) => sum + c.width * c.height * 4, 0));
         cv.dataset.chunkEvictions = String(stream.evictions);
         cv.dataset.chunkMissing = String(visibleEntries.length - visibleChunks.length);
+        cv.dataset.fieldHabitats = String(new Set(visibleRecords.filter(r => r.category === "field_habitats").map(r => r.id)).size);
+        cv.dataset.fieldSurfaceAssets = String(Object.values(fieldSurfaces).filter(im => im?.complete && im.naturalWidth).length);
         for (const zone of stream.zones) {
             const meta = worldMeta(zone), [ox, oy] = originOf(zone), rx = meta.river.x + ox;
             if (zone.space_id && townTexturesReady()) {
@@ -1159,6 +1224,45 @@ function render(t) {
                 fill(ctx, xx, yy + (Math.floor(t / 330) % 5), 9, 1, "#84c3c2");
             }
         }
+        const light = lightAt(state.world_hour, !!world.interior);
+        const activeLights = [];
+        if (!world.interior && light.lantern > .01) {
+            for (const p of props)
+                if (p.kind === "lantern" &&
+                    visiblePoint(p.x, p.y - 22, 54) && chunkReady(p.x, p.y)) {
+                    // Flame pivot on the existing generated 16x34 lantern sprite.
+                    const im = sceneArt("prop-lantern");
+                    if (im?.complete && im.naturalWidth)
+                        activeLights.push({ x: p.x + 1, y: p.y - 22 });
+                }
+        }
+        if (!world.interior && light.shadow > .012) {
+            // Real generated silhouettes only; terrain and navigation stay intact.
+            let count = 0;
+            for (const b of buildings) {
+                if (count >= 48)
+                    break;
+                if (!visibleBounds(b.x, b.y, b.w, b.h, 40))
+                    continue;
+                const reuse = { home_c: "home_a", home_f: "home_a", home_d: "home_b", home_e: "home_b" };
+                const name = b.kind === "home" ? (reuse[b.id] || b.id) : b.kind;
+                worldLighting.shadow(ctx, sceneArt("building-" + name), b.x + b.w / 2, b.y + b.h, b.w + 4, light);
+                count++;
+            }
+            for (const p of props) {
+                if (count >= 72)
+                    break;
+                if (!["tree", "pine", "cherry", "bamboo"].includes(p.kind) || !visiblePoint(p.x, p.y, 45))
+                    continue;
+                const im = sceneArt("prop-" + p.kind);
+                if (im?.complete && im.naturalWidth)
+                    worldLighting.shadow(ctx, im, p.x, p.y, p.art_width || im.naturalWidth, light);
+                count++;
+            }
+        }
+        cv.dataset.lightPhase = light.phase;
+        cv.dataset.lightOpacity = light.opacity.toFixed(3);
+        cv.dataset.activeLanterns = String(activeLights.length);
         // Render actors and world sprites in feet-Y order.
         let layers = [];
         buildings.forEach((b) => {
@@ -1212,7 +1316,8 @@ function render(t) {
                             break;
                         }
                         default:
-                            npc(ctx, p);
+                            if (!p.fixture)
+                                npc(ctx, p);
                     }
                 },
             });
@@ -1222,7 +1327,7 @@ function render(t) {
             if (m.hp > 0 && visiblePoint(m.x, m.y))
                 layers.push({ y: m.y, fn: () => drawMob(ctx, m) });
         });
-        const activeNpcs = globalActors(z => z.npcs);
+        const activeNpcs = visibleSceneNpcs(state);
         const npcIds = new Set(activeNpcs.map((n) => n.id));
         for (const id of npcShown.keys())
             if (!npcIds.has(id)) {
@@ -1234,7 +1339,7 @@ function render(t) {
         missingNpcArt.clear();
         const dependents = new Map();
         for (const n of activeNpcs) {
-            if (!n.indoors && n.carried_by && npcAgeGroup(n) === "infant") {
+            if (n.carried_by && npcAgeGroup(n) === "infant") {
                 const children = dependents.get(n.carried_by) ?? [];
                 children.push(n);
                 dependents.set(n.carried_by, children);
@@ -1243,7 +1348,7 @@ function render(t) {
         for (const n of activeNpcs) {
             const pos = npcPosition(n, dt);
             // A carried infant is never rendered as a second independent walking NPC.
-            if (n.indoors || n.carried_by || npcAgeGroup(n) === "infant")
+            if (n.carried_by || npcAgeGroup(n) === "infant")
                 continue;
             if (visiblePoint(pos.x, pos.y)) {
                 visibleNpcs.push({ npc: n, pos });
@@ -1261,6 +1366,9 @@ function render(t) {
         });
         layers.sort((a, b) => a.y - b.y).forEach((l) => l.fn());
         cv.dataset.visibleSprites = String(layers.length);
+        // Lighting affects visible world pixels, never the HTML HUD, names,
+        // map controls, skill effects or unloaded-terrain placeholder.
+        worldLighting.apply(ctx, sx, sy, viewW, viewH, light, activeLights);
         // Keep the closest context name readable instead of drawing overlapping
         // labels above every actor. The player label has highest priority.
         const labelRects = [];
@@ -1390,8 +1498,8 @@ function drawMini() {
     mc.imageSmoothingEnabled = false;
     mc.drawImage(miniBase, 0, 0);
     const { l, t, sx, sy } = miniTransform();
-    for (const n of globalActors(z => z.npcs)) {
-        if (!n.indoors && !n.carried_by && npcAgeGroup(n) !== "infant" && chunkReady(n.x, n.y))
+    for (const n of visibleSceneNpcs(state)) {
+        if (!n.carried_by && npcAgeGroup(n) !== "infant" && chunkReady(n.x, n.y))
             fill(mc, (n.x - l) * sx - 1, (n.y - t) * sy - 1, 2, 2, "#d6e9bb");
     }
     fill(mc, (shownX - l) * sx - 2, (shownY - t) * sy - 2, 4, 4, "#faf0b3");
@@ -1613,7 +1721,7 @@ function nearbyTarget() {
         ? { kind: "poi", object: poi }
         : undefined;
     for (const npc of state.npcs || []) {
-        if (npc.indoors || npc.carried_by || npcAgeGroup(npc) === "infant")
+        if (!currentSceneNpc(npc, state.world_id) || npc.carried_by || npcAgeGroup(npc) === "infant")
             continue;
         const d = dist(state.player.x, state.player.y, npc.x, npc.y);
         if (d <= 34 && d < nearest) {
@@ -1659,13 +1767,15 @@ const npcTasks = {
     waiting_market: "Đang đợi ở chợ", sleeping: "Đang ngủ",
     visiting_market: "Đang ghé chợ", working: "Đang làm việc", dependent: "Đang được bế",
     delivering_meals: "Đang mang thức ăn",
+    harvesting_herbs: "Đang hái dược liệu", delivering_herbs: "Đang mang thuốc về dược phòng",
+    preparing_remedy: "Đang bào chế thuốc", taking_remedy: "Đang dùng thuốc",
 };
 const npcActivity = (n) => {
     const task = n.task === "traveling"
         ? (activities[n.activity] || npcTasks.traveling)
         : (n.task && npcTasks[n.task]);
     const detail = task || activities[n.activity] || n.activity;
-    const carrying = (state.npcs ?? []).some(child => !child.indoors && child.carried_by === n.id && npcAgeGroup(child) === "infant");
+    const carrying = (state.npcs ?? []).some(child => currentSceneNpc(child, state.world_id) && child.carried_by === n.id && npcAgeGroup(child) === "infant");
     return carrying && n.task !== "feeding" ? detail + " · Bế em bé" : detail;
 };
 function setMeter(id, v, max, t) {
@@ -1730,14 +1840,12 @@ function hud() {
     setText($("pillCount"), String(p.inventory.pill || 0));
     const [px, py] = playerGlobal();
     setText($("pos"), `X ${Math.round(px)} · Y ${Math.round(py)}`);
-    if (state.world_hour !== undefined && state.world_day !== undefined) {
-        const min = Math.floor(state.world_hour * 60) % 1440;
-        const clock = `Ngày ${state.world_day} · ${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
-        setAttr($("zoneMini"), "title", `${world.name} · ${clock}`);
-        cv.dataset.worldClock = clock;
-        const clockEl = $("worldClock");
-        if (clockEl)
-            setText(clockEl, clock);
+    const clock = formatWorldClock(state.world_day, state.world_hour);
+    if (clock) {
+        setAttr($("zoneMini"), "title", `${world.name} · ${clock.full}`);
+        cv.dataset.worldClock = clock.full;
+        setText($("worldClock"), clock.compact);
+        setAttr($("worldClock"), "aria-label", clock.full);
     }
     const nearby = nearbyTarget(), target = nearby?.object;
     $("context").hidden = !target;
@@ -1808,7 +1916,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
     mini.title = "Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-    document.title = `1W Alpha 0.6.1 · ${world.name}`;
+    document.title = `1W Alpha 0.7.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {

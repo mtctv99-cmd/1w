@@ -1,6 +1,8 @@
 // Real family/household Rust WASM snapshots and actual shipped generated
 // manifest. No fabricated NPC states; this is action-selection and asset
-// coverage validation, not a browser draw/visual acceptance test.
+// coverage validation, not a browser draw/visual acceptance test. Household
+// directory is ONLY for coverage across physical rooms; actual rendering
+// membership is tested separately in npc_scene_client_wasm_e2e.mjs.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const {npcActionCandidates,measuredNpcSpeed}=await import('data:text/javascript;base64,'+
@@ -17,28 +19,30 @@ function call(fn,payload=''){
 }
 call(e.web_init);
 const initial=read(e.web_state());
-assert.equal(initial.npcs.length,8);
+const townResidents=s=>s.village_life.residents.filter(n=>n.id.startsWith("town_"));
+assert.equal(townResidents(initial).length,8);
 const exactTown = {
  town_lam_tam:'adult-male-villager',town_lam_yen:'adult-female-cook',town_lam_vy:'child-female',
  town_moc_nhi:'adult-female-herbalist',town_chau_son:'adult-male-guard',town_chau_nam:'infant-male',
  town_han_du:'elder-male',town_ly_minh:'youth-male-apprentice',
 };
-for(const n of initial.npcs)assert.equal(n.appearance_id,exactTown[n.id]);
+for(const n of townResidents(initial))assert.equal(n.appearance_id,exactTown[n.id]);
 const previous=new Map(),seenActions=new Set(),seenTasks=new Set(),seenAge=new Set(),seenSex=new Set();
 let samples=0, infantSamples=0, carryingWalks=0, carryingIdle=0;
 for(let i=0;i<2500;i++){
  e.web_tick(.2);
- const s=read(e.web_state()), list=s.npcs;
+ const s=read(e.web_state()), list=townResidents(s);
  assert.equal(list.length,8);
  for(const n of list){
-  const sample={x:n.x,y:n.y,time:s.time};
+  const sample={x:n.x,y:n.y,time:s.time,world_id:n.world_id};
   const prior=previous.get(n.id);previous.set(n.id,sample);
-  const speed=prior?measuredNpcSpeed(prior,sample):0;
-  const moving=!!prior&&Math.hypot(n.x-prior.x,n.y-prior.y)/.2>2;
+  const sameScene=prior?.world_id===n.world_id;
+  const speed=prior&&sameScene?measuredNpcSpeed(prior,sample):0;
+  const moving=!!prior&&sameScene&&Math.hypot(n.x-prior.x,n.y-prior.y)/.2>2;
   const key=m.appearance_aliases[n.appearance_id]||n.appearance_id,variant=m.variants[key];
   assert(variant,'missing exact authored appearance '+n.appearance_id);
   seenAge.add(n.age_group);seenSex.add(n.sex);seenTasks.add(n.task);
-  const carrier=list.find(p=>p.id===n.carried_by), carrying=list.some(p=>p.carried_by===n.id&&!p.indoors);
+  const carrier=list.find(p=>p.id===n.carried_by&&p.world_id===n.world_id), carrying=list.some(p=>p.carried_by===n.id&&p.world_id===n.world_id);
   if(n.age_group==='infant'){
     assert(carrier,'dependent has actual caregiver');
     assert.deepEqual([n.x,n.y],[carrier.x,carrier.y]);

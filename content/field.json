@@ -109,364 +109,7 @@
       "kind": "dirt"
     }
   ],
-  "trees": [
-    [
-      32,
-      55
-    ],
-    [
-      81,
-      93
-    ],
-    [
-      121,
-      43
-    ],
-    [
-      187,
-      80
-    ],
-    [
-      221,
-      57
-    ],
-    [
-      276,
-      108
-    ],
-    [
-      326,
-      56
-    ],
-    [
-      378,
-      93
-    ],
-    [
-      419,
-      136
-    ],
-    [
-      42,
-      190
-    ],
-    [
-      95,
-      229
-    ],
-    [
-      57,
-      308
-    ],
-    [
-      122,
-      333
-    ],
-    [
-      298,
-      172
-    ],
-    [
-      317,
-      269
-    ],
-    [
-      402,
-      207
-    ],
-    [
-      388,
-      315
-    ],
-    [
-      22,
-      480
-    ],
-    [
-      59,
-      541
-    ],
-    [
-      94,
-      510
-    ],
-    [
-      44,
-      608
-    ],
-    [
-      103,
-      640
-    ],
-    [
-      151,
-      603
-    ],
-    [
-      202,
-      568
-    ],
-    [
-      245,
-      492
-    ],
-    [
-      282,
-      534
-    ],
-    [
-      312,
-      582
-    ],
-    [
-      406,
-      494
-    ],
-    [
-      410,
-      575
-    ],
-    [
-      396,
-      625
-    ],
-    [
-      52,
-      754
-    ],
-    [
-      98,
-      796
-    ],
-    [
-      145,
-      735
-    ],
-    [
-      204,
-      780
-    ],
-    [
-      257,
-      736
-    ],
-    [
-      305,
-      791
-    ],
-    [
-      390,
-      771
-    ],
-    [
-      422,
-      801
-    ],
-    [
-      570,
-      63
-    ],
-    [
-      616,
-      100
-    ],
-    [
-      672,
-      48
-    ],
-    [
-      716,
-      105
-    ],
-    [
-      757,
-      53
-    ],
-    [
-      838,
-      71
-    ],
-    [
-      901,
-      42
-    ],
-    [
-      947,
-      96
-    ],
-    [
-      1019,
-      57
-    ],
-    [
-      1087,
-      105
-    ],
-    [
-      1146,
-      58
-    ],
-    [
-      1223,
-      113
-    ],
-    [
-      1228,
-      194
-    ],
-    [
-      1182,
-      264
-    ],
-    [
-      1239,
-      331
-    ],
-    [
-      564,
-      182
-    ],
-    [
-      601,
-      235
-    ],
-    [
-      651,
-      177
-    ],
-    [
-      676,
-      302
-    ],
-    [
-      728,
-      220
-    ],
-    [
-      746,
-      318
-    ],
-    [
-      777,
-      271
-    ],
-    [
-      867,
-      240
-    ],
-    [
-      914,
-      174
-    ],
-    [
-      953,
-      269
-    ],
-    [
-      990,
-      207
-    ],
-    [
-      1131,
-      214
-    ],
-    [
-      565,
-      501
-    ],
-    [
-      592,
-      578
-    ],
-    [
-      614,
-      489
-    ],
-    [
-      696,
-      610
-    ],
-    [
-      698,
-      772
-    ],
-    [
-      576,
-      778
-    ],
-    [
-      636,
-      739
-    ],
-    [
-      790,
-      524
-    ],
-    [
-      844,
-      492
-    ],
-    [
-      877,
-      586
-    ],
-    [
-      822,
-      728
-    ],
-    [
-      864,
-      777
-    ],
-    [
-      939,
-      716
-    ],
-    [
-      990,
-      788
-    ],
-    [
-      1160,
-      469
-    ],
-    [
-      1235,
-      495
-    ],
-    [
-      1197,
-      557
-    ],
-    [
-      1252,
-      625
-    ],
-    [
-      1174,
-      691
-    ],
-    [
-      1085,
-      747
-    ],
-    [
-      1223,
-      785
-    ],
-    [
-      963,
-      515
-    ],
-    [
-      1134,
-      647
-    ],
-    [
-      998,
-      645
-    ]
-  ],
+  "trees": [],
   "pois": [
     {
       "id": "field_west_gate",
@@ -682,6 +325,1417 @@
       "x": 733,
       "y": 748,
       "radius": 7
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_01",
+      "kind": "pine",
+      "x": 32,
+      "y": 64,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_02",
+      "kind": "tree",
+      "x": 81,
+      "y": 102,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_03",
+      "kind": "pine",
+      "x": 121,
+      "y": 52,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_04",
+      "kind": "tree",
+      "x": 187,
+      "y": 89,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_05",
+      "kind": "pine",
+      "x": 221,
+      "y": 66,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_06",
+      "kind": "tree",
+      "x": 276,
+      "y": 117,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_07",
+      "kind": "pine",
+      "x": 326,
+      "y": 65,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_08",
+      "kind": "pine",
+      "x": 378,
+      "y": 102,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_09",
+      "kind": "bamboo",
+      "x": 419,
+      "y": 145,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_10",
+      "kind": "tree",
+      "x": 46,
+      "y": 143,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_west_scrub_tree_01",
+      "kind": "tree",
+      "x": 42,
+      "y": 199,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_west_scrub_tree_02",
+      "kind": "bamboo",
+      "x": 95,
+      "y": 238,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_west_scrub_tree_03",
+      "kind": "tree",
+      "x": 57,
+      "y": 317,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_west_scrub_tree_04",
+      "kind": "pine",
+      "x": 112,
+      "y": 194,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_01",
+      "kind": "pine",
+      "x": 402,
+      "y": 216,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_02",
+      "kind": "tree",
+      "x": 388,
+      "y": 324,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_03",
+      "kind": "bamboo",
+      "x": 317,
+      "y": 278,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_04",
+      "kind": "bamboo",
+      "x": 414,
+      "y": 268,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_herb_edge_tree_01",
+      "kind": "tree",
+      "x": 200,
+      "y": 509,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_herb_edge_tree_02",
+      "kind": "bamboo",
+      "x": 245,
+      "y": 545,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_herb_edge_tree_03",
+      "kind": "tree",
+      "x": 212,
+      "y": 575,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_01",
+      "kind": "bamboo",
+      "x": 570,
+      "y": 72,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_02",
+      "kind": "tree",
+      "x": 616,
+      "y": 109,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_03",
+      "kind": "bamboo",
+      "x": 672,
+      "y": 57,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_04",
+      "kind": "pine",
+      "x": 564,
+      "y": 191,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_05",
+      "kind": "bamboo",
+      "x": 601,
+      "y": 244,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_06",
+      "kind": "tree",
+      "x": 651,
+      "y": 186,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_07",
+      "kind": "bamboo",
+      "x": 592,
+      "y": 587,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_08",
+      "kind": "tree",
+      "x": 614,
+      "y": 498,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_09",
+      "kind": "bamboo",
+      "x": 690,
+      "y": 518,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_01",
+      "kind": "pine",
+      "x": 716,
+      "y": 114,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_02",
+      "kind": "tree",
+      "x": 757,
+      "y": 62,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_03",
+      "kind": "pine",
+      "x": 838,
+      "y": 80,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_04",
+      "kind": "tree",
+      "x": 901,
+      "y": 51,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_05",
+      "kind": "pine",
+      "x": 947,
+      "y": 105,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_06",
+      "kind": "tree",
+      "x": 1013,
+      "y": 66,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_07",
+      "kind": "tree",
+      "x": 728,
+      "y": 229,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_08",
+      "kind": "pine",
+      "x": 746,
+      "y": 327,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_09",
+      "kind": "tree",
+      "x": 777,
+      "y": 280,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_10",
+      "kind": "bamboo",
+      "x": 858,
+      "y": 160,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_11",
+      "kind": "tree",
+      "x": 867,
+      "y": 249,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_12",
+      "kind": "pine",
+      "x": 914,
+      "y": 183,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_13",
+      "kind": "bamboo",
+      "x": 953,
+      "y": 278,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_14",
+      "kind": "pine",
+      "x": 990,
+      "y": 216,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_01",
+      "kind": "pine",
+      "x": 1087,
+      "y": 114,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_02",
+      "kind": "pine",
+      "x": 1146,
+      "y": 67,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_03",
+      "kind": "pine",
+      "x": 1223,
+      "y": 122,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_04",
+      "kind": "pine",
+      "x": 1228,
+      "y": 203,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_05",
+      "kind": "pine",
+      "x": 1239,
+      "y": 340,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_01",
+      "kind": "tree",
+      "x": 1160,
+      "y": 478,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_02",
+      "kind": "pine",
+      "x": 1235,
+      "y": 504,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_03",
+      "kind": "tree",
+      "x": 1197,
+      "y": 566,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_04",
+      "kind": "pine",
+      "x": 1252,
+      "y": 634,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_05",
+      "kind": "tree",
+      "x": 1174,
+      "y": 700,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_06",
+      "kind": "pine",
+      "x": 1085,
+      "y": 756,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_07",
+      "kind": "pine",
+      "x": 1223,
+      "y": 794,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_08",
+      "kind": "bamboo",
+      "x": 1134,
+      "y": 656,
+      "radius": 5,
+      "art_width": 38
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_09",
+      "kind": "tree",
+      "x": 1078,
+      "y": 623,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_01",
+      "kind": "tree",
+      "x": 52,
+      "y": 763,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_02",
+      "kind": "pine",
+      "x": 98,
+      "y": 805,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_03",
+      "kind": "tree",
+      "x": 145,
+      "y": 744,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_04",
+      "kind": "tree",
+      "x": 390,
+      "y": 780,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_meadow_tree_01",
+      "kind": "pine",
+      "x": 822,
+      "y": 737,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_east_meadow_tree_02",
+      "kind": "tree",
+      "x": 864,
+      "y": 786,
+      "radius": 6,
+      "art_width": 45
+    },
+    {
+      "id": "field_biome_east_meadow_tree_03",
+      "kind": "pine",
+      "x": 990,
+      "y": 797,
+      "radius": 6,
+      "art_width": 40
+    },
+    {
+      "id": "field_biome_west_low_meadow_accent_01",
+      "kind": "meadow-clump",
+      "x": 32,
+      "y": 492,
+      "radius": 0,
+      "art_width": 25
+    },
+    {
+      "id": "field_biome_west_low_meadow_accent_02",
+      "kind": "meadow-flower-patch",
+      "x": 79,
+      "y": 555,
+      "radius": 0,
+      "art_width": 22
+    },
+    {
+      "id": "field_biome_west_low_meadow_east_accent_03",
+      "kind": "meadow-clump",
+      "x": 292,
+      "y": 518,
+      "radius": 0,
+      "art_width": 22
+    },
+    {
+      "id": "field_biome_west_low_meadow_east_accent_04",
+      "kind": "meadow-flower-patch",
+      "x": 398,
+      "y": 570,
+      "radius": 0,
+      "art_width": 23
+    },
+    {
+      "id": "field_biome_herb_edge_accent_05",
+      "kind": "forest-mushrooms",
+      "x": 219,
+      "y": 556,
+      "radius": 0,
+      "art_width": 18
+    },
+    {
+      "id": "field_biome_herbal_grove_accent_06",
+      "kind": "forest-mushrooms",
+      "x": 393,
+      "y": 253,
+      "radius": 0,
+      "art_width": 18
+    },
+    {
+      "id": "field_biome_northwest_grove_accent_07",
+      "kind": "forest-root-edge",
+      "x": 180,
+      "y": 134,
+      "radius": 0,
+      "art_width": 25
+    },
+    {
+      "id": "field_biome_west_scrub_accent_08",
+      "kind": "forest-mushrooms",
+      "x": 50,
+      "y": 257,
+      "radius": 0,
+      "art_width": 18
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_09",
+      "kind": "meadow-clump",
+      "x": 90,
+      "y": 635,
+      "radius": 0,
+      "art_width": 25
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_10",
+      "kind": "meadow-flower-patch",
+      "x": 171,
+      "y": 680,
+      "radius": 0,
+      "art_width": 22
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_11",
+      "kind": "meadow-clump",
+      "x": 278,
+      "y": 650,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_12",
+      "kind": "meadow-flower-patch",
+      "x": 365,
+      "y": 721,
+      "radius": 0,
+      "art_width": 26
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_13",
+      "kind": "meadow-clump",
+      "x": 223,
+      "y": 780,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "field_biome_east_rocky_slope_accent_15",
+      "kind": "forest-rock-cluster",
+      "x": 1193,
+      "y": 278,
+      "radius": 0,
+      "art_width": 32
+    },
+    {
+      "id": "field_biome_east_rocky_slope_accent_16",
+      "kind": "forest-rock-cluster",
+      "x": 1090,
+      "y": 180,
+      "radius": 0,
+      "art_width": 34
+    },
+    {
+      "id": "field_biome_east_rocky_slope_accent_17",
+      "kind": "forest-rock-cluster",
+      "x": 1242,
+      "y": 388,
+      "radius": 0,
+      "art_width": 30
+    },
+    {
+      "id": "field_biome_east_riverbank_accent_18",
+      "kind": "meadow-clump",
+      "x": 590,
+      "y": 365,
+      "radius": 0,
+      "art_width": 22
+    },
+    {
+      "id": "field_biome_east_riverbank_accent_19",
+      "kind": "meadow-flower-patch",
+      "x": 670,
+      "y": 580,
+      "radius": 0,
+      "art_width": 22
+    },
+    {
+      "id": "field_biome_east_meadow_accent_20",
+      "kind": "meadow-clump",
+      "x": 782,
+      "y": 448,
+      "radius": 0,
+      "art_width": 22
+    },
+    {
+      "id": "field_biome_east_meadow_accent_21",
+      "kind": "meadow-flower-patch",
+      "x": 880,
+      "y": 510,
+      "radius": 0,
+      "art_width": 23
+    },
+    {
+      "id": "field_biome_east_meadow_accent_22",
+      "kind": "meadow-clump",
+      "x": 966,
+      "y": 459,
+      "radius": 0,
+      "art_width": 23
+    },
+    {
+      "id": "field_biome_east_meadow_accent_23",
+      "kind": "meadow-clump",
+      "x": 806,
+      "y": 604,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "field_biome_east_meadow_accent_24",
+      "kind": "meadow-flower-patch",
+      "x": 943,
+      "y": 685,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "field_biome_east_meadow_accent_25",
+      "kind": "meadow-clump",
+      "x": 872,
+      "y": 740,
+      "radius": 0,
+      "art_width": 25
+    },
+    {
+      "id": "field_biome_north_east_forest_accent_26",
+      "kind": "forest-mushrooms",
+      "x": 903,
+      "y": 230,
+      "radius": 0,
+      "art_width": 18
+    },
+    {
+      "id": "field_biome_north_east_forest_accent_27",
+      "kind": "forest-root-edge",
+      "x": 970,
+      "y": 312,
+      "radius": 0,
+      "art_width": 25
+    },
+    {
+      "id": "field_biome_east_south_grove_accent_28",
+      "kind": "forest-mushrooms",
+      "x": 1148,
+      "y": 523,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "field_biome_east_south_grove_accent_29",
+      "kind": "forest-root-edge",
+      "x": 1100,
+      "y": 713,
+      "radius": 0,
+      "art_width": 26
     }
-  ]
+  ],
+  "landscape": {
+    "revision": "0.6.2-field-forest-v1",
+    "status": "authored_local_candidate",
+    "river": {
+      "flow": "south",
+      "macro_basin_ref": null,
+      "grade_status": "unknown"
+    },
+    "habitats": [
+      {
+        "id": "northwest_grove",
+        "name": "Tùng Lâm phía Bắc",
+        "kind": "forest",
+        "bounds": [
+          0,
+          0,
+          448,
+          184
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            0,
+            0
+          ],
+          [
+            448,
+            0
+          ],
+          [
+            448,
+            145
+          ],
+          [
+            394,
+            158
+          ],
+          [
+            325,
+            146
+          ],
+          [
+            259,
+            179
+          ],
+          [
+            172,
+            158
+          ],
+          [
+            90,
+            178
+          ],
+          [
+            0,
+            150
+          ]
+        ]
+      },
+      {
+        "id": "west_scrub",
+        "name": "Bìa rừng Tây",
+        "kind": "forest",
+        "bounds": [
+          0,
+          184,
+          128,
+          168
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            0,
+            184
+          ],
+          [
+            102,
+            184
+          ],
+          [
+            128,
+            211
+          ],
+          [
+            111,
+            275
+          ],
+          [
+            124,
+            325
+          ],
+          [
+            90,
+            352
+          ],
+          [
+            0,
+            352
+          ]
+        ]
+      },
+      {
+        "id": "shrine_clearing",
+        "name": "Khoảng sân Tĩnh Mộc",
+        "kind": "shrine_clearing",
+        "bounds": [
+          128,
+          184,
+          176,
+          168
+        ],
+        "surface": "shrine_ground",
+        "surface_outline": [
+          [
+            151,
+            211
+          ],
+          [
+            286,
+            200
+          ],
+          [
+            304,
+            252
+          ],
+          [
+            281,
+            342
+          ],
+          [
+            166,
+            352
+          ],
+          [
+            128,
+            301
+          ]
+        ]
+      },
+      {
+        "id": "herbal_grove",
+        "name": "Lâm Dược",
+        "kind": "forest",
+        "bounds": [
+          304,
+          184,
+          144,
+          168
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            305,
+            184
+          ],
+          [
+            448,
+            184
+          ],
+          [
+            448,
+            352
+          ],
+          [
+            402,
+            338
+          ],
+          [
+            374,
+            352
+          ],
+          [
+            304,
+            325
+          ]
+        ]
+      },
+      {
+        "id": "entry_meadow",
+        "name": "Đồng cỏ dẫn vào làng",
+        "kind": "entry_meadow",
+        "bounds": [
+          0,
+          352,
+          448,
+          112
+        ],
+        "surface": "grass"
+      },
+      {
+        "id": "west_low_meadow",
+        "name": "Đồng cỏ thấp",
+        "kind": "open_meadow",
+        "bounds": [
+          0,
+          464,
+          120,
+          128
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            0,
+            464
+          ],
+          [
+            120,
+            464
+          ],
+          [
+            112,
+            519
+          ],
+          [
+            120,
+            567
+          ],
+          [
+            80,
+            592
+          ],
+          [
+            0,
+            592
+          ]
+        ]
+      },
+      {
+        "id": "herb_edge",
+        "name": "Bìa gỗ dược thảo",
+        "kind": "forest",
+        "bounds": [
+          120,
+          464,
+          144,
+          128
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            140,
+            469
+          ],
+          [
+            242,
+            464
+          ],
+          [
+            264,
+            500
+          ],
+          [
+            257,
+            565
+          ],
+          [
+            208,
+            592
+          ],
+          [
+            145,
+            570
+          ],
+          [
+            120,
+            531
+          ]
+        ]
+      },
+      {
+        "id": "west_low_meadow_east",
+        "name": "Đồng cỏ phía trong",
+        "kind": "open_meadow",
+        "bounds": [
+          264,
+          464,
+          184,
+          128
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            272,
+            464
+          ],
+          [
+            448,
+            464
+          ],
+          [
+            448,
+            592
+          ],
+          [
+            364,
+            582
+          ],
+          [
+            306,
+            592
+          ],
+          [
+            264,
+            551
+          ]
+        ]
+      },
+      {
+        "id": "south_west_meadow",
+        "name": "Đồng cỏ Nam",
+        "kind": "open_meadow",
+        "bounds": [
+          0,
+          592,
+          448,
+          240
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            0,
+            592
+          ],
+          [
+            95,
+            610
+          ],
+          [
+            180,
+            592
+          ],
+          [
+            300,
+            612
+          ],
+          [
+            448,
+            592
+          ],
+          [
+            448,
+            832
+          ],
+          [
+            0,
+            832
+          ]
+        ]
+      },
+      {
+        "id": "river_channel",
+        "name": "Lòng suối Ngoại Vực",
+        "kind": "river_channel",
+        "bounds": [
+          448,
+          0,
+          80,
+          832
+        ],
+        "surface": "water"
+      },
+      {
+        "id": "east_riverbank",
+        "name": "Bãi bồi bờ Đông",
+        "kind": "riverbank",
+        "bounds": [
+          528,
+          0,
+          176,
+          600
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            528,
+            0
+          ],
+          [
+            704,
+            0
+          ],
+          [
+            690,
+            142
+          ],
+          [
+            704,
+            270
+          ],
+          [
+            673,
+            363
+          ],
+          [
+            704,
+            486
+          ],
+          [
+            685,
+            600
+          ],
+          [
+            528,
+            600
+          ]
+        ]
+      },
+      {
+        "id": "south_rocky_bank",
+        "name": "Bãi đá cầu Nam",
+        "kind": "rocky_edge",
+        "bounds": [
+          528,
+          600,
+          176,
+          232
+        ],
+        "surface": "rocky_ground",
+        "surface_outline": [
+          [
+            548,
+            614
+          ],
+          [
+            632,
+            600
+          ],
+          [
+            704,
+            628
+          ],
+          [
+            704,
+            740
+          ],
+          [
+            677,
+            832
+          ],
+          [
+            528,
+            832
+          ],
+          [
+            539,
+            701
+          ]
+        ]
+      },
+      {
+        "id": "north_east_forest",
+        "name": "Rừng dược phía Đông",
+        "kind": "forest",
+        "bounds": [
+          704,
+          0,
+          320,
+          352
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            704,
+            0
+          ],
+          [
+            1024,
+            0
+          ],
+          [
+            1024,
+            324
+          ],
+          [
+            943,
+            342
+          ],
+          [
+            843,
+            318
+          ],
+          [
+            755,
+            352
+          ],
+          [
+            704,
+            312
+          ]
+        ]
+      },
+      {
+        "id": "east_rocky_slope",
+        "name": "Triền đá phía Đông",
+        "kind": "rocky_edge",
+        "bounds": [
+          1024,
+          0,
+          256,
+          450
+        ],
+        "surface": "rocky_ground",
+        "surface_outline": [
+          [
+            1043,
+            0
+          ],
+          [
+            1280,
+            0
+          ],
+          [
+            1280,
+            450
+          ],
+          [
+            1190,
+            422
+          ],
+          [
+            1120,
+            450
+          ],
+          [
+            1024,
+            343
+          ],
+          [
+            1046,
+            201
+          ],
+          [
+            1024,
+            95
+          ]
+        ]
+      },
+      {
+        "id": "east_meadow",
+        "name": "Đồng cỏ Đông",
+        "kind": "open_meadow",
+        "bounds": [
+          704,
+          352,
+          320,
+          480
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            704,
+            352
+          ],
+          [
+            794,
+            367
+          ],
+          [
+            882,
+            352
+          ],
+          [
+            1024,
+            378
+          ],
+          [
+            1024,
+            832
+          ],
+          [
+            704,
+            832
+          ],
+          [
+            720,
+            667
+          ],
+          [
+            704,
+            524
+          ]
+        ]
+      },
+      {
+        "id": "east_south_grove",
+        "name": "Rừng Sơn Trư",
+        "kind": "forest",
+        "bounds": [
+          1024,
+          450,
+          256,
+          382
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            1024,
+            466
+          ],
+          [
+            1090,
+            450
+          ],
+          [
+            1190,
+            472
+          ],
+          [
+            1280,
+            450
+          ],
+          [
+            1280,
+            832
+          ],
+          [
+            1024,
+            832
+          ],
+          [
+            1042,
+            701
+          ],
+          [
+            1024,
+            588
+          ]
+        ]
+      }
+    ],
+    "resource_habitats": [
+      {
+        "poi_id": "field_herb_west",
+        "habitat_id": "herb_edge"
+      },
+      {
+        "poi_id": "field_herb_grove",
+        "habitat_id": "herbal_grove"
+      },
+      {
+        "poi_id": "field_herb_river",
+        "habitat_id": "east_riverbank"
+      },
+      {
+        "poi_id": "field_herb_north_east",
+        "habitat_id": "north_east_forest"
+      },
+      {
+        "poi_id": "field_ore_south",
+        "habitat_id": "south_rocky_bank"
+      },
+      {
+        "poi_id": "field_ore_east",
+        "habitat_id": "east_rocky_slope"
+      }
+    ],
+    "mob_habitats": [
+      {
+        "mob_id": "field_boar_river",
+        "habitat_id": "east_meadow"
+      },
+      {
+        "mob_id": "field_boar_east",
+        "habitat_id": "east_south_grove"
+      }
+    ]
+  }
 }

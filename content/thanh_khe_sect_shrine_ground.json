@@ -1,0 +1,133 @@
+{
+  "id": "thanh_khe_sect_shrine_ground",
+  "name": "Linh Khê Đài · Điện thờ",
+  "width": 224,
+  "height": 192,
+  "tile_size": 16,
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "spawn": [
+    112.0,
+    128
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "shrine_shelf_left",
+      "kind": "interior-shelf",
+      "x": 44,
+      "y": 58,
+      "radius": 0,
+      "art_width": 43,
+      "block_size": [
+        32,
+        13
+      ]
+    },
+    {
+      "id": "shrine_shelf_right",
+      "kind": "interior-shelf",
+      "x": 180,
+      "y": 58,
+      "radius": 0,
+      "art_width": 43,
+      "block_size": [
+        32,
+        13
+      ]
+    },
+    {
+      "id": "shrine_rug",
+      "kind": "interior-rug",
+      "x": 112,
+      "y": 119,
+      "radius": 0,
+      "art_width": 96
+    },
+    {
+      "id": "shrine_candle_left",
+      "kind": "interior-candle",
+      "x": 74,
+      "y": 83,
+      "radius": 0,
+      "art_width": 16,
+      "block_size": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "shrine_candle_right",
+      "kind": "interior-candle",
+      "x": 150,
+      "y": 83,
+      "radius": 0,
+      "art_width": 16,
+      "block_size": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "sect_shrine_threshold",
+      "kind": "interior-door-open",
+      "x": 112.0,
+      "y": 175,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "sect_shrine_entry_rug",
+      "kind": "interior-rug",
+      "x": 112.0,
+      "y": 166,
+      "radius": 0,
+      "art_width": 48
+    }
+  ],
+  "pois": [
+    {
+      "id": "shrine_inner_altar",
+      "name": "Đài tĩnh tu",
+      "kind": "altar",
+      "x": 112,
+      "y": 76,
+      "description": "Vận công hấp thu linh khí, cùng cơ chế tu luyện với đài ngoài làng."
+    },
+    {
+      "id": "sect_shrine_exit",
+      "name": "Ra đường làng",
+      "kind": "door",
+      "x": 112.0,
+      "y": 169,
+      "description": "Qua cửa trở lại sân hoặc ngõ làng.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        561,
+        660
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_thon",
+    "building_id": "sect_shrine",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      192,
+      144
+    ],
+    "access": "public_demo"
+  }
+}

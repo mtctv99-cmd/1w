@@ -35,22 +35,22 @@ async function wasmTest(){
  }
  const e=await openWasm(wasm,oldSave);
  let s=e.state();assert.equal(s.npcs.length,8);assert.equal(s.world_hour,6);
- const start=s.npcs.map(n=>({...n}));
+ const start=s.village_life.residents.map(n=>({...n}));
  assert.equal(e.cmd({type:'talk_npc',npc_id:'field_ly_ve'}).ok,false);
  e.tick(4);
- s=e.state(); assert(s.npcs.some((n,i)=>d(n,start[i])>40),'autonomous movement');
+ s=e.state(); assert(s.village_life.residents.some((n,i)=>n.world_id!==start[i].world_id||d(n,start[i])>40),'autonomous movement');
  assert(s.world_hour>6.3);
  const before=e.state(), save=e.save();
  const restored=await openWasm(wasm,JSON.stringify(save));
  assert.equal(before.world_hour,restored.state().world_hour);
- assert.deepEqual(before.npcs.map(n=>[n.id,n.x,n.y,n.energy]),restored.state().npcs.map(n=>[n.id,n.x,n.y,n.energy]));
+ assert.deepEqual(before.village_life.residents.map(n=>[n.id,n.world_id,n.x,n.y,n.facing,n.energy,n.hunger,n.carried_grain,n.carried_meals,n.carried_herbs]),restored.state().village_life.residents.map(n=>[n.id,n.world_id,n.x,n.y,n.facing,n.energy,n.hunger,n.carried_grain,n.carried_meals,n.carried_herbs]));
  let seen=new Set(), mov=0;
  for(let i=0;i<240;i++){
    restored.tick(1);
    const v=restored.state();
-   for(const n of v.npcs){
+   for(const n of v.village_life.residents){
     seen.add(n.activity);if(n.moving)mov++;
-    assert(n.x>=5&&n.x<=1024-5&&n.y>=5&&n.y<=704-5);
+    assert(n.x>=5&&n.y>=5&&Number.isFinite(n.x)&&Number.isFinite(n.y));
    }
  }
  for(const a of ['guarding','tending_herbs','sleeping','visiting_market','resting'])assert(seen.has(a),a);
@@ -73,19 +73,25 @@ async function nativeTest(){
  async function state(){return await (await fetch(base+'/api/state')).json()}
  async function command(cmd){return await (await fetch(base+'/api/command',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(cmd)})).json()}
  try{
-   await start();let s=await state();assert.equal(s.npcs.length,8);
-   const initial=s.npcs;
+   await start();let s=await state();assert.equal(s.village_life.residents.filter(n=>n.id.startsWith("town_")).length,8);assert.deepEqual(s.npcs.map(n=>n.id),s.village_life.residents.filter(n=>n.world_id===s.world_id).map(n=>n.id));
+   const initial=s.village_life.residents;
    assert.equal((await command({type:'talk_npc',npc_id:'field_ly_ve'})).ok,false);
    await sleep(2000);s=await state();
-   assert(s.npcs.some((n,i)=>d(n,initial[i])>20));
+   assert(s.village_life.residents.some((n,i)=>n.world_id!==initial[i].world_id||d(n,initial[i])>20));
    assert(s.world_hour>6.1);
    assert((await command({type:'save'})).ok);const saved=JSON.parse(fs.readFileSync(savePath));
    assert(saved.npc_save.elapsed>1.8);
    await stop();await start();const restored=await state();
    assert(restored.world_hour>=s.world_hour-0.1&&restored.world_hour<s.world_hour+0.5);
-   for (const n of restored.npcs){
+   for (const n of restored.village_life.residents){
      const prior=saved.npc_save.residents[n.id];
-     assert(d(n,prior)<20,'native resident restored near saved position');
+     if(n.world_id===prior.current_world_id){assert(d(n,prior)<20,'native resident restored near saved position');}
+     else {
+       const file=prior.current_world_id==="thanh_khe_thon"?"town.json":prior.current_world_id==="thanh_khe_ngoai_vuc"?"field.json":prior.current_world_id+".json";
+       const w=JSON.parse(fs.readFileSync(path.join(ROOT,"content",file)));
+       const door=w.pois.find(p=>p.kind==="door"&&p.target_world===n.world_id);
+       assert(door&&d(prior,door)<40&&Math.hypot(n.x-door.target_spawn[0],n.y-door.target_spawn[1])<20,"actual paired door during restart tick");
+     }
    }
    console.log('REAL AXUM NPC: NPCs moved while player stationary; saved and restarted actual Rust server; clock',restored.world_hour.toFixed(2),'PASS');
  }finally{await stop();fs.rmSync(temp,{recursive:true,force:true});}

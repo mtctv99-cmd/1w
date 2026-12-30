@@ -74,6 +74,86 @@
       "kind": "interior",
       "building_id": "home_d",
       "floor": 0
+    },
+    {
+      "id": "thanh_khe_home_a_ground",
+      "content_file": "thanh_khe_home_a_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "home_a",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_home_b_ground",
+      "content_file": "thanh_khe_home_b_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "home_b",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_home_c_ground",
+      "content_file": "thanh_khe_home_c_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "home_c",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_home_e_ground",
+      "content_file": "thanh_khe_home_e_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "home_e",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_home_f_ground",
+      "content_file": "thanh_khe_home_f_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "home_f",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_apothecary_ground",
+      "content_file": "thanh_khe_apothecary_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "apothecary",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_forge_ground",
+      "content_file": "thanh_khe_forge_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "forge",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_sect_shrine_ground",
+      "content_file": "thanh_khe_sect_shrine_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "sect_shrine",
+      "floor": 0
     }
   ],
   "links": [
@@ -150,6 +230,118 @@
         {
           "zone_id": "thanh_khe_home_d_ground",
           "poi_id": "home_exit"
+        }
+      ]
+    },
+    {
+      "id": "home_a_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "home_a_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_home_a_ground",
+          "poi_id": "home_a_exit"
+        }
+      ]
+    },
+    {
+      "id": "home_b_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "home_b_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_home_b_ground",
+          "poi_id": "home_b_exit"
+        }
+      ]
+    },
+    {
+      "id": "home_c_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "home_c_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_home_c_ground",
+          "poi_id": "home_c_exit"
+        }
+      ]
+    },
+    {
+      "id": "home_e_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "home_e_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_home_e_ground",
+          "poi_id": "home_e_exit"
+        }
+      ]
+    },
+    {
+      "id": "home_f_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "home_f_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_home_f_ground",
+          "poi_id": "home_f_exit"
+        }
+      ]
+    },
+    {
+      "id": "apothecary_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "apothecary_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_apothecary_ground",
+          "poi_id": "apothecary_exit"
+        }
+      ]
+    },
+    {
+      "id": "forge_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "forge_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_forge_ground",
+          "poi_id": "forge_exit"
+        }
+      ]
+    },
+    {
+      "id": "sect_shrine_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "sect_shrine_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_sect_shrine_ground",
+          "poi_id": "sect_shrine_exit"
         }
       ]
     }

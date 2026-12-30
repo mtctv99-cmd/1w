@@ -1,0 +1,158 @@
+{
+  "id": "thanh_khe_forge_ground",
+  "name": "Luyện Khí Phường · Xưởng trong",
+  "width": 256,
+  "height": 224,
+  "tile_size": 16,
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "spawn": [
+    128.0,
+    160
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "forge_indoor_hearth",
+      "kind": "interior-forge-hearth",
+      "x": 204,
+      "y": 65,
+      "radius": 0,
+      "art_width": 56,
+      "block_size": [
+        42,
+        20
+      ]
+    },
+    {
+      "id": "forge_tool_rack",
+      "kind": "interior-tool-rack",
+      "x": 119,
+      "y": 65,
+      "radius": 0,
+      "art_width": 43,
+      "block_size": [
+        32,
+        14
+      ]
+    },
+    {
+      "id": "forge_ores",
+      "kind": "interior-ore-ingot-rack",
+      "x": 49,
+      "y": 61,
+      "radius": 0,
+      "art_width": 54,
+      "block_size": [
+        40,
+        18
+      ]
+    },
+    {
+      "id": "forge_anvil",
+      "kind": "interior-anvil",
+      "x": 192,
+      "y": 92,
+      "radius": 0,
+      "art_width": 45,
+      "block_size": [
+        34,
+        20
+      ]
+    },
+    {
+      "id": "forge_workbench",
+      "kind": "interior-workbench",
+      "x": 112,
+      "y": 106,
+      "radius": 0,
+      "art_width": 66,
+      "block_size": [
+        50,
+        24
+      ]
+    },
+    {
+      "id": "forge_indoor_sacks",
+      "kind": "interior-sacks",
+      "x": 42,
+      "y": 164,
+      "radius": 0,
+      "art_width": 38,
+      "block_size": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "forge_threshold",
+      "kind": "interior-door-open",
+      "x": 128.0,
+      "y": 207,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "forge_entry_rug",
+      "kind": "interior-rug",
+      "x": 128.0,
+      "y": 198,
+      "radius": 0,
+      "art_width": 48
+    }
+  ],
+  "pois": [
+    {
+      "id": "forge_workbench_service",
+      "name": "Bàn luyện khí",
+      "kind": "blacksmith",
+      "x": 112,
+      "y": 138,
+      "description": "Rèn và nâng phẩm vũ khí bằng linh thiết thực tế.",
+      "fixture": true
+    },
+    {
+      "id": "forge_exit",
+      "name": "Ra đường làng",
+      "kind": "door",
+      "x": 128.0,
+      "y": 201,
+      "description": "Qua cửa trở lại sân hoặc ngõ làng.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        855,
+        241
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_thon",
+    "building_id": "forge",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      224,
+      176
+    ],
+    "access": "public_demo",
+    "work_anchor": [
+      192,
+      120
+    ],
+    "customer_anchor": [
+      114,
+      145
+    ]
+  }
+}

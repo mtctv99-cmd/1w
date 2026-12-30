@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "source_manifest": "art/forest-meadow/assets/manifest.json",
+  "art_style_reference": "art/reference/approved-demo-20261230.png",
+  "runtime_assets": [
+    {
+      "asset_id": "meadow",
+      "runtime_path": "web/assets/biome/meadow.png",
+      "source_asset": "art/forest-meadow/assets/meadow.png",
+      "sha256": "9ff4b57cd7bb6a34ed4cbe73ccd3f76b19e694beb1520efb6c3cb37bb221f7f9",
+      "status": "authored_candidate",
+      "collision": "texture_only"
+    },
+    {
+      "asset_id": "forest-floor",
+      "runtime_path": "web/assets/biome/forest-floor.png",
+      "source_asset": "art/forest-meadow/assets/forest-floor.png",
+      "sha256": "da09af3bc11039bc7d1f0a1dc56699f65f7f3b22259e49d1dd13a69a88493427",
+      "status": "authored_candidate",
+      "collision": "texture_only"
+    },
+    {
+      "asset_id": "scree",
+      "runtime_path": "web/assets/biome/scree.png",
+      "source_asset": "art/forest-meadow/assets/scree.png",
+      "sha256": "c1b44b3bd18845a3fd023b7c48dfab2cd2453b4f545b3579520778dd03c6c8e0",
+      "status": "authored_candidate",
+      "collision": "texture_only"
+    },
+    {
+      "asset_id": "forest-edge",
+      "runtime_path": "web/assets/biome/forest-edge.png",
+      "source_asset": "art/forest-meadow/assets/forest-edge.png",
+      "sha256": "6384e48ad622d637ec8c64675631df17308c86cc74818dfe134f9a1e00e3e573",
+      "status": "authored_candidate",
+      "collision": "texture_only"
+    },
+    {
+      "asset_id": "meadow-clump",
+      "runtime_path": "web/assets/prop-meadow-clump.png",
+      "source_asset": "art/forest-meadow/assets/meadow-clump.png",
+      "sha256": "2db58f7703ff4b0243b73e264c03f834487cd3ecfe82343f947ed5691bbb7da5",
+      "status": "authored_candidate",
+      "collision": "none_decorative"
+    },
+    {
+      "asset_id": "meadow-flower-patch",
+      "runtime_path": "web/assets/prop-meadow-flower-patch.png",
+      "source_asset": "art/forest-meadow/assets/meadow-flower-patch.png",
+      "sha256": "0b207959f9a704c2db52ab91dc70a606bfcd9503f83c405468cf06d2dfd40fbf",
+      "status": "authored_candidate",
+      "collision": "none_decorative"
+    },
+    {
+      "asset_id": "forest-mushrooms",
+      "runtime_path": "web/assets/prop-forest-mushrooms.png",
+      "source_asset": "art/forest-meadow/assets/forest-mushrooms.png",
+      "sha256": "2e3d08c8acd7845da30bfd0f2ea0dcb74e8831c0518482c5245adae33173500e",
+      "status": "authored_candidate",
+      "collision": "none_decorative"
+    },
+    {
+      "asset_id": "forest-root-edge",
+      "runtime_path": "web/assets/prop-forest-root-edge.png",
+      "source_asset": "art/forest-meadow/assets/forest-root-edge.png",
+      "sha256": "c7ae65682b44ab6946b521ac582c5b8d7e74f431ba3a559fa7fb0a0d45eb684a",
+      "status": "authored_candidate",
+      "collision": "none_decorative"
+    },
+    {
+      "asset_id": "forest-rock-cluster",
+      "runtime_path": "web/assets/prop-forest-rock-cluster.png",
+      "source_asset": "art/forest-meadow/assets/forest-rock-cluster.png",
+      "sha256": "ede0a60068e72d2df935dedc3b37581d53c6a13f739438fe8f3f491f105d48f6",
+      "status": "authored_candidate",
+      "collision": "none_decorative"
+    }
+  ]
+}

@@ -17,14 +17,18 @@ class Chunks(unittest.TestCase):
             self.assertEqual((compiler.OUTPUT/path).read_bytes(),data)
         index=json.loads(generated["index.json"])
         counts={z["zone_id"]:len(z["chunks"]) for z in index["zones"]}
-        self.assertEqual(counts,{"thanh_khe_thon":4,"thanh_khe_ngoai_vuc":6,"thanh_khe_tea_ground":1,"thanh_khe_tea_second":1,"thanh_khe_tea_attic":1,"thanh_khe_home_d_ground":1})
         cat=compiler.read(ROOT/"content/world-catalog.json")
+        self.assertEqual(set(counts),{z["id"] for z in cat["zones"] if z["status"]=="active"})
+        self.assertEqual(counts["thanh_khe_thon"],4)
+        self.assertEqual(counts["thanh_khe_ngoai_vuc"],6)
         for zone in index["zones"]:
             src=next(z for z in cat["zones"] if z["id"]==zone["zone_id"])
             world=compiler.read(ROOT/"content"/src["content_file"])
             self.assertEqual(zone["name"],world["name"])
             self.assertEqual(zone["river"],world["river"])
             if world.get("interior"):self.assertEqual(zone["interior"],world["interior"])
+            if world.get("landscape"):
+                self.assertEqual(zone["landscape"],{k:world["landscape"][k] for k in ("revision","status","river","resource_habitats","mob_habitats")})
             if world.get("design"):
                 self.assertEqual(zone["design"],{k:world["design"][k] for k in ("status","layout_revision","terrain","economy_sites") if k in world["design"]})
             records={}
