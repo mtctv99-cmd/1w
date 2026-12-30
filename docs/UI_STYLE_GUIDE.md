@@ -1,6 +1,6 @@
 # 1W — UI Style Guide · Thủy Mặc
 
-**Version:** 2.1 · 30/12/2026  
+**Version:** 2.2 · 30/12/2026
 **Trạng thái:** chủ dự án chọn phương án C (Thủy Mặc, xám mực, ít màu); thay thế Jade Lacquer v1.x.  
 **Tham chiếu duyệt:** `art/reference/thuy-mac-approved.png` (concept AI, không phải screenshot runtime). Ưu tiên phản hồi mới nhất: bỏ viền vàng dày, họa tiết rườm rà, chữ và thanh trang trí chiếm không gian.
 
@@ -44,7 +44,7 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 
 ## Điều chỉnh đã duyệt (Alpha 0.4)
 - Tham chiếu toàn cảnh mới: `art/reference/approved-demo-20261230.png`. Ưu tiên địa hình thật, portrait riêng, panel hành trang dạng dock có lưới/lọc/tìm kiếm và chi tiết. Khung nhân vật desktop 280px thay vì 367px; dùng portrait 55×67 hiển thị từ PNG 96×112. Không khôi phục header/footer.
-- Bản đồ mở trong game bằng dialog cùng origin, giữ vị trí nhân vật. Nhật ký bên dưới minimap, ẩn/hiện; mục Trợ giúp có Hướng dẫn và Nhiệm vụ của NPC thật.
+- Minimap chiến thuật nhìn vùng quanh nhân vật (không nhồi cả Nhân Giới hoặc toàn plane), tối đa 680 px địa phương ngang, cùng tỷ lệ x/y; marker mũi tên hướng theo facing thật, tọa độ/đường/cầu/nhà và dữ liệu resident chunk thực. Không thêm request toàn-world, không bịa radar/vị trí quái. Bấm mở đại bản đồ trong game bằng dialog cùng origin, giữ vị trí nhân vật. Nhật ký bên dưới minimap, ẩn/hiện; mục Trợ giúp có Hướng dẫn và Nhiệm vụ của NPC thật.
 - Giao diện chỉ hiển thị số liệu thực; không dùng ảnh minh họa 12/40 hay item mẫu làm dữ liệu. Không có chuyện bắt buộc.
 
 ### Alpha 0.4.1 – Bảng nhân vật qua avatar
@@ -69,15 +69,15 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 - Avatar hub vẫn là nguồn Hành trang/Tu luyện/Kỹ năng. Vật trữ hiển thị dung lượng/nhận chủ thực; bỏ vật trữ xác nhận hai bước, last drop là vị trí lần cuối chứ không phải marker/recoverable chắc chắn. Tháo vũ khí chuyển tay không; Cước pháp dùng cả khi cầm vũ khí và tay không; Q chỉ hiện khi có vũ khí, joystick giữ nguyên; Kỹ năng hiển thị mastery/rank/cost thực, Tiềm năng cộng trong Tu luyện bằng số điểm Rust xác thực. Không thêm khung UI dày hoặc màu neon.
 
 ## Ngắm chiêu (candidate)
-Giữ 8 slot/joystick, PC quickcast hoặc giữ phím theo cài đặt; mobile tap-auto hoặc hold-drag. Chỉ khi giữ/ngắm mới hiện vòng/sector từ range+padding/cone của Rust và nút Hủy khung Thủy Mặc; màu dịu, không thêm HUD rườm rà. Lock chỉ mục tiêu hợp lệ, dấu viền mảnh; không auto farm. Pointer IDs riêng biệt, hủy không tiêu hao; kiểm thử real WASM và browser actual, không gọi touch emulation là điện thoại thật.
+PC giữ dải phím kỹ năng và mobile đúng 7 mục tiêu/joystick; PC quickcast hoặc giữ phím theo cài đặt; mobile tap-auto hoặc hold-drag. Chỉ khi giữ/ngắm mới hiện vòng/sector từ range+padding/cone của Rust và nút Hủy khung Thủy Mặc; màu dịu, không thêm HUD rườm rà. Lock chỉ mục tiêu hợp lệ, dấu viền mảnh; không auto farm. Pointer IDs riêng biệt, hủy không tiêu hao; kiểm thử real WASM và browser actual, không gọi touch emulation là điện thoại thật.
 
-## Điều khiển chiến đấu cảm ứng — bố cục cụm ngón cái
-- PC giữ dải kỹ năng compact và WASD/chuột; mobile joystick bên trái giữ nguyên. Phía dưới bên phải: đánh thường lớn 72px dọc/64px ngang, hiện tên vũ khí và icon theo State thực hoặc “Quyền pháp” khi tay không. Q/E/R/X bố trí cung bậc thang phía trên/trái; Cước pháp/Thân pháp hàng thấp gần đánh thường, Hồi Xuân nhỏ riêng. Q ẩn khi tay không, khóa kỹ năng chưa học vẫn giữ trạng thái thật. Không nhân đôi nút hay tạo icon mới.
-- Cụm không khung nền lớn; các slot art Thủy Mặc generated cũ giữ nguyên, CSS chỉ chỉnh vị trí/kích thước/bo góc hit target và khoảng trống cho ngắm. ≥44 CSS px, safe area, vùng Hủy tạm thời trên cụm ở màn dọc và bên trái cụm ở màn ngang. Pointer capture/hold-drag/tap/quickcast/range preview không thay đổi.
-- QA thực: `node tests/verify-mobile-combat-layout.mjs <actual isolated URL>` kiểm tra 390×780, 360×780, 430×932, 844×390, 640×360 và PC; kiểm tra mọi nút đủ kích thước, không chồng nhau/joystick/tương tác/minimap/context, đúng tên vũ khí. Root còn kiểm tra actual drag/release/cancel, joystick đồng thời và hình trên trình duyệt trước deploy. Viewport giả lập không phải điện thoại thật.
-
-### Alpha 0.12 mobile combat and traversal
-- One dynamic normal attack, exactly four configurable combat positions on the outer arc, and two independent utility buttons Lướt/Ngự (seven targets). Defaults are Cước, Q, E, R; an unavailable/unlearned position opens Chân dung → Kỹ năng rather than falsely casting. Any learned and available current technique including X can be assigned, with duplicate selections swapped. When unarmed a Q preference is temporarily replaced by an available unassigned technique or an empty position. Saved choices are UI-only browser preferences; PC bindings remain independent.
+## Bố cục điều khiển cảm ứng — Alpha 0.14 (chốt mới nhất)
+- PC giữ dải kỹ năng compact, WASD/chuột, Q/E/R/X, Space/Lướt, V/Ngự, 1/Hồi Xuân và không joystick. Mobile joystick bên trái; cụm ngón cái phải không khung nền lớn.
+- **Một nút đánh thường tròn lớn ở tâm cụm** (72px dọc, 64px ngang), icon/tên vũ khí hiện tại hoặc Quyền pháp tay không từ State. Hai nút tiện ích **Lướt bên trái và Ngự/Xuống bên phải**, cùng đường tâm với đánh thường; mặt nhìn thấy tròn 36px dọc/32px ngang, bằng đúng 1/2 mặt đánh thường, nhưng mỗi nút vẫn có vùng chạm riêng 44×44 CSS px. Không xếp hai nút theo cột dọc hoặc đặt ra xa tâm.
+- **Bốn ô kỹ năng tạo cung ngoài phía trên quanh đánh thường**, từ trái qua phải: ô 1, 2, 3, 4. Mỗi ô 48px dọc/44px ngang, thành 7 mục tiêu thật tổng cộng. Cước/Q/E/R/X chỉ xuất hiện theo cấu hình thực và điều kiện học/vũ khí; ô chưa dùng được để trống rõ ràng, mở Chân dung → Kỹ năng; không tự thay skill khác. Đổi trùng hai cấu hình thì đổi chỗ như cũ. Cấu hình UI lưu local, phím PC vẫn độc lập.
+- Tất cả hit box ≥44 CSS px, khoảng cách không giao nhau, safe-area, không chồng joystick, tương tác, minimap, nhật ký, quick rail hoặc Hủy ngắm. Mặt tròn nhỏ không thu nhỏ hit box. Giữ icon và bề mặt Thủy Mặc, màu trung tính; không thêm viền hoa văn dày. Pointer capture, giữ/kéo-thả, thời gian hồi chiêu, quickcast, tầm thật và hủy chiêu không đổi.
+- Bốn mặt tròn normal/active/disabled/empty là PNG ImageGen RGBA gốc 64×64, dùng icon thật ở giữa; viền than mảnh, ngắm/đang Ngự dùng mặt sáng nhẹ, không neon hoặc viền vàng. Nguồn `art/source/ui-skill-hub/skill-circle-sheet.png` và manifest `web/assets/ui/thuy-mac/skill-round-manifest.json`; kiểm tra crop/hash thật. Skill tab chỉ một khung ngoài tạo sẵn, hàng kỹ năng phẳng/dải phân cách mảnh; không khung lồng khung, PC giữ dải nút chữ nhật.
+- QA trình duyệt `node tests/verify-mobile-combat-layout.mjs <actual isolated URL>` thử 320×568, 360×640, 390×780, 430×932, 568×320, 640×360, 780×390, 844×390 và PC; xác nhận tương quan tâm và đường kính nhìn thấy, 7 mục tiêu, 4 ô cung ngoài, nhãn vũ khí thật, không chồng nhau hoặc control khác. Root kiểm tra thực tế chạm, kéo/hủy, joystick đồng thời. Giả lập không phải thiết bị thật.
 - Ngự / Xuống (V) follows actual traversal state. Mount ownership, realm, vendor/forge location, selection and affordable acquisition derive from `State.traversal`; no local mount toggle. Mounted combat actions disabled until actual dismount. A mounted player and ordinary player share actual movement and collision logic.
 - Hồi Xuân is not a persistent combat button; retain Hành trang and PC 1. Right-side compact collapsed quick-items rail lists owned items explicitly advertised by `item_catalog.quick_action`. Currently only actual Hồi Xuân Đan supports quick use; future talismans or treasures must expose real authoritative actions before listing. Count is actual inventory; hide rail if no usable owned records. Disable if dead/mounted/pending. Native vertical scroll with one deliberate pointer-owned tap (≤8 px, ≤550 ms), scene/viewport guard and single commit; swipe/cancel/aim gestures never consume. Rail hides during aiming, journal and character panels to avoid interference.
 - Validate with `tests/traversal-quick-tap-wasm.mjs` using actual Rust WASM, plus `tests/verify-mobile-combat-layout.mjs <isolated actual URL>` and actual browser emulated touch tap/swipe, joystick + aiming/cancel across rail. Do not claim device hardware multitouch from emulation.
@@ -85,6 +85,6 @@ Giữ 8 slot/joystick, PC quickcast hoặc giữ phím theo cài đặt; mobile 
 ### Xoay màn hình và toàn màn hình
 - Canvas game theo kích thước viewport động và safe-area thiết bị; bố cục 7 nút combat và dải vật phẩm tự chuyển portrait/landscape, không ép hoặc khóa hướng máy.
 - Resize/orientation/fullscreen change hủy ngắm đang giữ, hủy tap vật phẩm chưa hoàn thành, xóa joystick và phím di chuyển giữ; gửi input dừng nếu đang di chuyển. Không đổi tọa độ hay save nhân vật. Người chơi tiếp tục bằng lần chạm mới.
-- Chân dung → Cài đặt → Toàn màn hình chỉ yêu cầu API chuẩn khi người chơi bấm, có nút thoát và thông báo nếu trình duyệt không hỗ trợ/từ chối. Không tự ép fullscreen hoặc orientation lock.
+- Nút toàn màn hình nhanh 44×44 ngay cạnh Nhật ký/Trợ giúp (mobile hẹp đặt sát trái hàng để không tăng chiều cao), cùng API chuẩn với Chân dung → Cài đặt → Toàn màn hình. Click thực vào/thoát, icon/nhãn đồng bộ trạng thái native; unsupported/từ chối báo lý do thật. Không tự ép fullscreen hoặc orientation lock; xoay viewport hủy aim/joystick/tap đang giữ.
 
 - Touch portrait/landscape khi Chân dung đang mở: panel chiếm chiều cao an toàn thực tế (không chừa vùng combat dưới), chiều rộng tối đa 540px với safe gutters; HUD/cụm thao tác bị che tạm ẩn, đóng panel khôi phục. Bộ lọc/điều khiển tối thiểu 44 CSS px, toast nằm dưới. Desktop dock và logic gameplay giữ nguyên.

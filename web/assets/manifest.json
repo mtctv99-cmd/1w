@@ -4192,6 +4192,90 @@
       "source_manifest": "art/source/traversal/manifest.json",
       "alpha": true,
       "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "skill-round-normal",
+      "file": "ui/thuy-mac/skill-round-normal.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "alpha": true,
+      "source": "art/source/ui-skill-hub/skill-circle-sheet.png",
+      "source_rect_xyxy": [
+        60,
+        10,
+        623,
+        573
+      ],
+      "source_manifest": "web/assets/ui/thuy-mac/skill-round-manifest.json",
+      "sha256": "181c5cc1ae3b10c02849a9f0084935d92949a074a0244bbb47e71d2be728d16b",
+      "type": "hud-state-surface",
+      "rendering": "nearest-neighbor",
+      "collision": "none; visual only",
+      "approval_status": "isolated generated candidate"
+    },
+    {
+      "id": "skill-round-active",
+      "file": "ui/thuy-mac/skill-round-active.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "alpha": true,
+      "source": "art/source/ui-skill-hub/skill-circle-sheet.png",
+      "source_rect_xyxy": [
+        661,
+        10,
+        1225,
+        574
+      ],
+      "source_manifest": "web/assets/ui/thuy-mac/skill-round-manifest.json",
+      "sha256": "34d8bb52c8493e9b7ccfa812e22ba8414c0e693e9c431f9de7d046ebed4dd745",
+      "type": "hud-state-surface",
+      "rendering": "nearest-neighbor",
+      "collision": "none; visual only",
+      "approval_status": "isolated generated candidate"
+    },
+    {
+      "id": "skill-round-disabled",
+      "file": "ui/thuy-mac/skill-round-disabled.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "alpha": true,
+      "source": "art/source/ui-skill-hub/skill-circle-sheet.png",
+      "source_rect_xyxy": [
+        60,
+        640,
+        625,
+        1205
+      ],
+      "source_manifest": "web/assets/ui/thuy-mac/skill-round-manifest.json",
+      "sha256": "fbb4f98202d21f77db2d76252bc4abfa1860f5d413922c8072570817b01d9b00",
+      "type": "hud-state-surface",
+      "rendering": "nearest-neighbor",
+      "collision": "none; visual only",
+      "approval_status": "isolated generated candidate"
+    },
+    {
+      "id": "skill-round-empty",
+      "file": "ui/thuy-mac/skill-round-empty.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "alpha": true,
+      "source": "art/source/ui-skill-hub/skill-circle-sheet.png",
+      "source_rect_xyxy": [
+        661,
+        640,
+        1225,
+        1204
+      ],
+      "source_manifest": "web/assets/ui/thuy-mac/skill-round-manifest.json",
+      "sha256": "c6b5ead7a6dabf06d01257bf9f9716ad2d975b056f99bb2c67ec605e84cd27ed",
+      "type": "hud-state-surface",
+      "rendering": "nearest-neighbor",
+      "collision": "none; visual only",
+      "approval_status": "isolated generated candidate"
     }
   ]
 }

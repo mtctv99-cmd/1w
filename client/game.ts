@@ -1,3 +1,4 @@
+import { minimapProjection, miniPoint, inMiniView, minimapArrow, type MiniProjection } from "./minimap.js";
 import { MountAnimationLibrary, type MountTraversal } from "./mount-animation.js";
 import { QuickTap } from "./quick-tap.js";
 import { AimGesture, castAimMode, isCastSlot, eligibleIds, nearestSelectable, autoAim, direction, previewGeometry, inBox, type Aim, type CastSlot, type AimMetadata } from "./combat-aim.js";
@@ -1774,44 +1775,104 @@ function render(t: number) {
   }
   requestAnimationFrame(render);
 }
+// Cache only the small map bitmap, plus already-resident static record references.
+// It never requests chunks or terrain rasters itself, never allocates the plane.
+let miniView:MiniProjection|null=null,miniChunks:Chunk[]=[],miniRecords:ReturnType<typeof planeRecords>=[];
 function miniTransform(){
-  // Same aspect for east/west and north/south as the local atlas. Letterbox
-  // unknown space instead of stretching the wide continuous exterior plane.
-  const [l,t,r,b]=stream.bounds,s=Math.min(mini.width/(r-l),mini.height/(b-t));
-  return {l:(l+r)/2-mini.width/(2*s),t:(t+b)/2-mini.height/(2*s),sx:s,sy:s};
+  return minimapProjection(stream.zones,stream.bounds,[shownX,shownY],mini.width,mini.height);
 }
-function rebuildMiniBase(){
- miniBase.width=mini.width;miniBase.height=mini.height;mbc.imageSmoothingEnabled=false;
- fill(mbc,0,0,mini.width,mini.height,"#263433");
- const {l,t,sx,sy}=miniTransform(),chunks=Array.from(stream.resident.values(),r=>r.data);
- for(const c of chunks){
-   const [ox,oy]=originOf(stream.zones.find(z=>z.zone_id===c.zone_id)!);
-   const [x,y,r,b]=c.bounds_px,canvas=groundRasters.get(chunkKey(c))??groundCache.get(chunkKey(c));
+const miniGroundColors:Record<string,string>={forest_floor:"#708865",grass:"#91a17a",meadow:"#9da981",riparian_grass:"#759887",rocky_ground:"#9a9c8d",stone_wear:"#b6af99",packed_earth:"#b3a17c",shrine_ground:"#b7af98",water:"#63979f"};
+const miniTreeKinds=new Set(["tree","pine","bamboo","cherry","forest-pine","forest-broadleaf","forest-pine-cluster","forest-tree-cluster"]);
+function rebuildMiniBase(view:MiniProjection){
+ if(miniDirty||!miniView){miniChunks=Array.from(stream.resident.values(),r=>r.data);miniRecords=planeRecords(miniChunks,stream.zones)}
+ if(miniBase.width!==mini.width||miniBase.height!==mini.height){miniBase.width=mini.width;miniBase.height=mini.height}
+ mbc.imageSmoothingEnabled=false;fill(mbc,0,0,mini.width,mini.height,"#26332f");
+ const {l,t,sx,sy}=view;
+ let visibleChunks=0;
+ for(const c of miniChunks){
+   const z=stream.zones.find(z=>z.zone_id===c.zone_id);if(!z)continue;
+   const [ox,oy]=originOf(z),[x,y,r,b]=c.bounds_px;
+   if(!inMiniView([x+ox,y+oy,r+ox,b+oy],view))continue;
+   visibleChunks++;
+   const raster=groundRasters.get(chunkKey(c))??groundCache.get(chunkKey(c));
    const px=(x+ox-l)*sx,py=(y+oy-t)*sy,w=(r-x)*sx,h=(b-y)*sy;
-   if(canvas)mbc.drawImage(canvas,px,py,w,h);
+   mbc.save();mbc.beginPath();mbc.rect(px,py,w,h);mbc.clip();
+   fill(mbc,px,py,w,h,"#81946e");
+   if(raster){mbc.globalAlpha=.85;mbc.drawImage(raster,px,py,w,h);mbc.globalAlpha=1}
    else{
-     mbc.save();mbc.beginPath();mbc.rect(px,py,w,h);mbc.clip();fill(mbc,px,py,w,h,"#57744e");
-     for(const rec of c.records){if(rec.category==="paths"){const p=rec.data as GroundArea;fill(mbc,(p.x+ox-l)*sx,(p.y+oy-t)*sy,p.w*sx,p.h*sy,p.kind==="dirt"?"#b29b72":"#b4b3a0")}}
-     const river=c.river;if(river.width>0){fill(mbc,(river.x+ox-l)*sx,py,river.width*sx,h,"#3b8390");for(const [lo,hi] of river.bridges)fill(mbc,(river.x+ox-l-9)*sx,(lo+oy-t)*sy,(river.width+18)*sx,(hi-lo)*sy,"#b29b72")}
-     mbc.restore();
+     // Semantic fallback uses source polygons, never guesses trees/roads.
+     for(const rec of c.records){
+       if(rec.category!=="field_habitats"&&rec.category!=="ground_patches")continue;
+       const p=rec.data as {surface?:string;bounds?:number[];surface_outline?:number[][]};
+       let outline=p.surface_outline;
+       if(!outline?.length&&p.bounds){const [a,b,w,h]=p.bounds;outline=[[a,b],[a+w,b],[a+w,b+h],[a,b+h]]}
+       if(!outline?.length)continue;
+       mbc.beginPath();outline.forEach(([a,b],i)=>{const qx=(a+ox-l)*sx,qy=(b+oy-t)*sy;i?mbc.lineTo(qx,qy):mbc.moveTo(qx,qy)});mbc.closePath();
+       mbc.fillStyle=miniGroundColors[p.surface??""]??"#91a17a";mbc.fill();
+     }
+   }
+   // A soft cartographic treatment sits over the actual ground bitmap: useful
+   // routes and water read at tiny phone size without faking a visible path.
+   mbc.globalAlpha=raster ? .62 : 1;
+   for(const rec of c.records){if(rec.category==="paths"){const p=rec.data as GroundArea;fill(mbc,(p.x+ox-l)*sx,(p.y+oy-t)*sy,p.w*sx,p.h*sy,p.kind==="dirt"?"#c5b28b":"#bebaa6")}}
+   const river=c.river;
+   if(river.width>0){
+     mbc.globalAlpha=raster ? .48 : 1;
+     fill(mbc,(river.x+ox-l)*sx,py,river.width*sx,h,"#6199a2");
+     mbc.globalAlpha=raster ? .78 : 1;
+     for(const [a,b] of river.bridges)fill(mbc,(river.x+ox-l)*sx,(a+oy-t)*sy,river.width*sx,(b-a)*sy,"#d3b88c");
+   }
+   mbc.restore();
+ }
+ for(const rec of miniRecords){
+   if(!inMiniView(rec.bounds_px,view,8))continue;
+   if(rec.category==="buildings"){
+     const b=rec.data as Building;if(!chunkReady(b.x+b.w/2,b.y+b.h/2))continue;
+     const x=(b.x-l)*sx,y=(b.y-t)*sy,w=b.w*sx,h=b.h*sy;
+     fill(mbc,x,y,w,h,b.kind==="home"?"#706e60":"#8a7961");
+     mbc.strokeStyle="#465348";mbc.lineWidth=1.2;mbc.strokeRect(x+.5,y+.5,Math.max(0,w-1),Math.max(0,h-1));
+     if(w>8&&h>6){mbc.strokeStyle="#b8ac91";mbc.lineWidth=1;mbc.beginPath();mbc.moveTo(x+1,y+h*.5);mbc.lineTo(x+w-1,y+h*.5);mbc.stroke()}
+   }
+   if(rec.category==="props"){
+     const p=rec.data as Decor;if(!chunkReady(p.x,p.y))continue;
+     const rock=p.kind.includes("rock")||p.kind.includes("boulder");
+     if(!miniTreeKinds.has(p.kind)&&!rock)continue;
+     const x=(p.x-l)*sx,y=(p.y-t)*sy,rad=Math.max(1.4,Math.min(3.7,p.radius*sx));
+     mbc.fillStyle=rock?"#828578":"#46684e";mbc.strokeStyle=rock?"#b4b19b":"#6e8865";mbc.lineWidth=.75;
+     mbc.beginPath();mbc.arc(x,y,rad,0,Math.PI*2);mbc.fill();mbc.stroke();
+   }
+   if(rec.category==="pois"){
+     const p=rec.data as Poi;
+     // Show useful landmarks, not every house door or duplicate seam anchor.
+     if(hideLegacySeamAnchor({...p,zone_id:rec.zone_id})||!chunkReady(p.x,p.y)||!["altar","apothecary","blacksmith","trader","stairs_up","stairs_down","rest"].includes(p.kind))continue;
+     const x=(p.x-l)*sx,y=(p.y-t)*sy;
+     mbc.fillStyle="#e5d6ab";mbc.strokeStyle="#4a5147";mbc.lineWidth=1;
+     mbc.beginPath();mbc.moveTo(x,y-3);mbc.lineTo(x+3,y);mbc.lineTo(x,y+3);mbc.lineTo(x-3,y);mbc.closePath();mbc.fill();mbc.stroke();
    }
  }
- for(const rec of planeRecords(chunks,stream.zones)){
-   if(rec.category==="buildings"){const b=rec.data as Building;fill(mbc,(b.x-l)*sx,(b.y-t)*sy,b.w*sx,b.h*sy,"#374b48")}
-   if(rec.category==="pois"){const p=rec.data as Poi;if(!hideLegacySeamAnchor({...p,zone_id:rec.zone_id})&&["altar","apothecary","blacksmith","trader","gate","door","stairs_up","stairs_down","rest"].includes(p.kind))fill(mbc,(p.x-l)*sx-1,(p.y-t)*sy-1,3,3,p.kind==="gate"?"#98e2c7":"#d9c780")}
-   if(rec.category==="props"){const p=rec.data as Decor;if(["tree","pine","bamboo","cherry"].includes(p.kind))fill(mbc,(p.x-l)*sx-1,(p.y-t)*sy-1,2,2,"#425948")}
- }
- miniDirty=false;
+ mini.dataset.visibleChunks=String(visibleChunks);miniView=view;miniDirty=false;
 }
 function drawMini(){
  if(!ready||zoneLoading)return;
- if(miniDirty)rebuildMiniBase();
- mc.imageSmoothingEnabled=false;mc.drawImage(miniBase,0,0);
- const {l,t,sx,sy}=miniTransform();
+ const target=miniTransform();
+ // Update only after meaningful movement; actor marker remains exact within
+ // the same displayed projection (never uses a newer camera on stale image).
+ if(miniDirty||!miniView||Math.abs(target.sx-miniView.sx)>1e-6||Math.hypot(target.l-miniView.l,target.t-miniView.t)*target.sx>.60)rebuildMiniBase(target);
+ const v=miniView!;mc.imageSmoothingEnabled=false;mc.drawImage(miniBase,0,0);
  for(const n of visibleSceneNpcs(state)){
-   if(!n.carried_by&&npcAgeGroup(n)!=="infant"&&chunkReady(n.x,n.y))fill(mc,(n.x-l)*sx-1,(n.y-t)*sy-1,2,2,"#d6e9bb")}
- fill(mc,(shownX-l)*sx-2,(shownY-t)*sy-2,4,4,"#faf0b3");
- mc.strokeStyle="#e2d2a9";mc.lineWidth=.8;mc.strokeRect((camX-l)*sx,(camY-t)*sy,viewW*sx,viewH*sy);
+   if(n.carried_by||npcAgeGroup(n)==="infant"||!chunkReady(n.x,n.y))continue;
+   const [x,y]=miniPoint([n.x,n.y],v);if(x<0||x>mini.width||y<0||y>mini.height)continue;
+   mc.fillStyle="#d0dbc7";mc.beginPath();mc.arc(x,y,1.5,0,Math.PI*2);mc.fill();
+ }
+ const [x,y]=miniPoint([shownX,shownY],v);
+ // Directional, high-contrast ivory arrow. Actual player coordinates and
+ // facing from the state; position matches the rendered/interpolated global
+ // actor, no inferred target/heading.
+ mc.save();mc.translate(x,y);mc.rotate(minimapArrow(state.player.facing));
+ mc.fillStyle="#29382f";mc.beginPath();mc.arc(0,0,7.5,0,Math.PI*2);mc.fill();
+ mc.fillStyle="#f5e8bc";mc.strokeStyle="#f5e8bc";mc.lineWidth=1;mc.lineJoin="round";
+ mc.beginPath();mc.moveTo(0,-6.6);mc.lineTo(4.6,4.2);mc.lineTo(0,1.9);mc.lineTo(-4.6,4.2);mc.closePath();mc.fill();mc.stroke();mc.restore();
+ mini.dataset.playerMapX=x.toFixed(2);mini.dataset.playerMapY=y.toFixed(2);mini.dataset.localMapBounds=[v.l,v.t,v.r,v.b].map(n=>n.toFixed(2)).join(",");mini.dataset.facing=state.player.facing;
 }
 // UI imagery is generated pixel art; the canvas only places the image.
 const uiIconImages: Record<string, HTMLImageElement> = {};
@@ -2425,9 +2486,9 @@ function updateWorldLabels() {
   setText($("zoneBadge"), world.name);
   $("zoneMini").textContent = world.name;
   $("zoneMini").title = world.name;
-  mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
-  mini.title="Mở bản đồ · M; vùng chưa tải hiển thị màu tối";
-  document.title = `1W Alpha 0.13.0 · ${world.name}`;
+  mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
+  mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
+  document.title = `1W Alpha 0.14.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2521,7 +2582,7 @@ async function setState(s: State) {
     npcAnimations.clear();
     npcTalkUntil.clear();
     stream.update(cameraRect(),s.chunk_interest);
-    rebuildMiniBase();
+    rebuildMiniBase(miniTransform());
     updateWorldLabels();
     zoneLoading = false;
     $("zoneLoading").hidden = true;
@@ -3778,8 +3839,8 @@ function initGuide() {
     <div id="guideControls">
       <div class="section">
         <h3>Điều khiển</h3>
-        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt, V ngự/xuống, 1 dùng Hồi Xuân Đan. Q, E, R, X dùng kỹ năng; Shift + chuột trái lên mục tiêu hợp lệ để khóa/bỏ khóa. Q/E/R/X ngắm chuột hoặc tùy chọn tự chọn địch trong Cài đặt; có thể giữ phím ngắm rồi thả. T vận công, M hoặc nhấn minimap để mở bản đồ. Lưu thủ công tại Chân dung → Cài đặt.</p>
-        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và bốn ô chiêu tùy chọn. Lướt và Ngự là hai nút riêng; chọn phương tiện và chiêu ở Chân dung → Kỹ năng; hạ ngự trước khi chiến đấu, tương tác hoặc vận công; dùng Hồi Xuân ở thanh vật phẩm nhanh bên phải hoặc Hành trang. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt, V ngự/xuống, 1 dùng Hồi Xuân Đan. Q, E, R, X dùng kỹ năng; Shift + chuột trái lên mục tiêu hợp lệ để khóa/bỏ khóa. Q/E/R/X ngắm chuột hoặc tùy chọn tự chọn địch trong Cài đặt; có thể giữ phím ngắm rồi thả. T vận công, M hoặc nhấn minimap để mở bản đồ. Nút cạnh minimap bật/thoát toàn màn hình nếu trình duyệt hỗ trợ. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và bốn ô chiêu tùy chọn. Lướt và Ngự là hai nút riêng; chọn phương tiện và chiêu ở Chân dung → Kỹ năng; hạ ngự trước khi chiến đấu, tương tác hoặc vận công; dùng Hồi Xuân ở thanh vật phẩm nhanh bên phải hoặc Hành trang. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Nút cạnh minimap bật/thoát toàn màn hình nếu trình duyệt hỗ trợ. Lưu thủ công tại Chân dung → Cài đặt.</p>
       </div>
       <div class="section">
         <h3>Chơi theo cách của bạn</h3>
@@ -3825,31 +3886,51 @@ async function saveCharacter(){
   if(current===button&&status)setText(status,ok?"Đã lưu nhân vật.":"Chưa lưu được. Thử lại sau.");
   if(ok)showToast("Đã lưu nhân vật.");
 }
+let fullscreenPending=false;
 function refreshFullscreenSetting(message=""){
-  const button=$<HTMLButtonElement>("fullscreenBtn"),status=$("fullscreenStatus");
-  if(!button||!status)return;
+  const button=$<HTMLButtonElement>("fullscreenBtn"),status=$("fullscreenStatus"),quick=$<HTMLButtonElement>("hudFullscreenBtn");
   const active=!!document.fullscreenElement;
   const supported=active?typeof document.exitFullscreen==="function":
     document.fullscreenEnabled&&typeof document.documentElement.requestFullscreen==="function";
-  button.disabled=!supported;
-  setText(button,active?"Thoát toàn màn hình":"Toàn màn hình");
-  setText(status,message||(!supported?"Trình duyệt này không hỗ trợ toàn màn hình. Bạn vẫn có thể xoay điện thoại bình thường.":active?"Đang sử dụng toàn màn hình; xoay máy để đổi bố cục.":"Xoay điện thoại theo ý muốn; không khóa hướng màn hình."));
+  const label=active?"Thoát toàn màn hình":"Toàn màn hình";
+  const detail=message||(!supported?"Trình duyệt này không hỗ trợ toàn màn hình. Bạn vẫn có thể xoay điện thoại bình thường.":active?"Đang sử dụng toàn màn hình; xoay máy để đổi bố cục.":"Xoay điện thoại theo ý muốn; không khóa hướng màn hình.");
+  if(button){button.disabled=!supported||fullscreenPending;setText(button,label);setAttr(button,"aria-pressed",String(active));}
+  if(status)setText(status,detail);
+  if(quick){
+    // Keep a visible explanation target even when browser API is unavailable.
+    // It never claims to be fullscreen or invokes a fake fallback.
+    quick.dataset.unavailable=String(!supported);
+    setAttr(quick,"aria-pressed",String(active));
+    setAttr(quick,"aria-busy",String(fullscreenPending));
+    setAttr(quick,"aria-label",supported?label:label+" · Không khả dụng; chạm để xem lý do");
+    setAttr(quick,"title",supported?label:detail);
+  }
 }
 async function toggleFullscreen(){
   // Browser permission requires this call directly from the player's click.
+  if(fullscreenPending)return;
+  const active=!!document.fullscreenElement;
+  const supported=active?typeof document.exitFullscreen==="function":document.fullscreenEnabled&&typeof document.documentElement.requestFullscreen==="function";
+  if(!supported){
+    const message=active?"Không thể thoát bằng nút này. Dùng điều khiển của trình duyệt.":"Trình duyệt này không hỗ trợ toàn màn hình. Bạn vẫn có thể xoay điện thoại bình thường.";
+    refreshFullscreenSetting(message);showToast(message);return;
+  }
+  fullscreenPending=true;
+  refreshFullscreenSetting();
+  let message="";
   try{
-    if(document.fullscreenElement){
-      if(typeof document.exitFullscreen!=="function")return refreshFullscreenSetting("Không thể thoát bằng nút này. Dùng điều khiển của trình duyệt.");
-      await document.exitFullscreen();
-    }else{
-      if(!document.fullscreenEnabled||typeof document.documentElement.requestFullscreen!=="function")return refreshFullscreenSetting();
-      await document.documentElement.requestFullscreen();
-    }
-    refreshFullscreenSetting();
+    if(active)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
   }catch{
-    refreshFullscreenSetting("Trình duyệt không cho đổi toàn màn hình. Bạn vẫn có thể xoay điện thoại.");
+    message="Trình duyệt không cho đổi toàn màn hình. Bạn vẫn có thể xoay điện thoại.";
+  }finally{
+    fullscreenPending=false;
+    refreshFullscreenSetting(message);
+    if(message)showToast(message);
   }
 }
+$("hudFullscreenBtn").onclick=toggleFullscreen;
+refreshFullscreenSetting();
 document.addEventListener("fullscreenchange",()=>{refreshFullscreenSetting();if(ready)cancelViewportInput();});
 function initSettings() {
   $("panelBody").innerHTML = `

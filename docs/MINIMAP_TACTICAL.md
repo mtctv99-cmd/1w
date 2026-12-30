@@ -1,0 +1,18 @@
+# Minimap chiến thuật Thanh Khê (Alpha 0.14 candidate)
+
+Owner phản hồi minimap quá xấu. Bản cũ nhồi cả plane [0,-135,2304,704] vào canvas 144×99, tạo khoảng trống lớn, chi tiết nhỏ và marker vuông khó thấy. Bản mới giữ ngôn ngữ Thủy Mặc và frame ImageGen đã duyệt, không thêm asset trang trí giả hoặc nút phụ.
+
+- View gần nhân vật, tối đa 680 local px ngang, scale x/y bằng nhau; canvas backing 192×128, CSS giữ chiều ngang và chiều cao touch landscape 44px. Kẹp theo local bounds và authored shared aperture bằng exteriorCameraY, ưu tiên địa hình thật và giữ nhân vật nhìn thấy khi ở vùng biên/thay owner zone. Interior dùng cover fit uniform theo floor thật; không kéo giãn. Hai vùng Thanh Khê vẫn liền nhau, seam x1024/y266..296, không đổi collider/travel.
+- Cùng dữ liệu resident chunks và static ground raster thực từ gameplay (WebP đã kiểm chứng trước đó). Vẽ lại map bitmap nhỏ khi terrain cache thay đổi hoặc camera dịch >0.6 backing px, 10Hz theo render/HUD hiện có. Dedup record cache chỉ rebuild khi terrain dirty. Không request chunk/raster thêm, không tạo full-plane canvas. Vùng ngoài authored/loaded vẫn tối, không bịa địa hình. Dữ liệu fallback habitat outlines, road surfaces, river/bridge intervals đều từ chunk source.
+- Terrain texture thực hòa nhẹ, đường/sông/cầu tương phản đủ để đọc trên map nhỏ; footprint nhà và icon cây/đá lấy tọa độ thật (symbol không phải collider). Chỉ hiển thị POI dịch vụ/đài/tầng/rest có thật, bỏ cửa dân và seam legacy trùng lặp. NPC dot hiện nhóm thực trước đây; không thêm radar quái hay resource realtime giả.
+- Mũi tên ngà trên nền mực tương phản, xoay theo facing state thật và tọa độ rendered/interpolated global của nhân vật, không lẫn aim/pointer. Bỏ viewport rectangle khỏi minimap chiến thuật để không che đường. Compass Bắc và đồng hồ giữ compact, không filter tối toàn canvas nữa. Frame map là ImageGen trong assets/ui/thuy-mac/map-frame.png; không tạo art mới.
+- Bấm minimap/M mở atlas hiện có, focus, map dialog, journal/guide/action wheel giữ nguyên. Không thay world-map.html, static macro/local atlas geometry, saves hoặc data terrain. Data diagnostics map bounds/player pixel/facing/visibleChunks chỉ để QA.
+
+## Test
+    npm run build:web
+    node tests/minimap_projection.mjs
+    node world/atlas/verify-map-hud.mjs
+
+PASS TypeScript; 32,164 kiểm tra projection từ actual manifest (uniform scale, player in view, continuous seam, true 12 floor extents, max step 2.109 local px per 2px horizontal movement), old atlas verifier cập nhật theo projection mới. Actual backend Rust /api/state đọc spawn [519,359] facing down, static HTTP candidate 200 resources. Đã dùng actual compiled minimap draw functions trên Skia Canvas native, source owner/halo chunk records và actual WebP terrain: town actual snapshot 4 chunks, seam preview 3, field preview 6; 0% void ở ba sample, kiểm tra ảnh thật 192×128. Các preview seam/field là cartography tại tọa độ đã xây, không phải gameplay di chuyển được xác minh. Không fake DOM và không claim browser. Chromium executable wrapper có nhưng binary thật thiếu, Playwright launch fail; browser UI desktop/mobile cần root QA trước release.
+
+Integrated final actual managed browser evidence: 192×128 backing and actual 66×44 short landscape/90×60 portrait view, true arrow facing right and marker96,64. At 568×320 real joystick input moved character X519→606.455, camera source left179→266.46 with four resident chunks; PC WASD X606→680.59, marker96,64, facing right. Direct minimap opens the existing atlas/dialog and local map; closing preserves same global position. No all-world load or new map art, static map source unchanged.

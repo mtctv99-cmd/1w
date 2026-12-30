@@ -29,20 +29,20 @@ try {
   if(touch){
    assert(avatar.width>=44&&avatar.height>=44,'avatar target');
    assert(minibox.width>=44&&minibox.height>=44,'minimap target');
-   for(const id of ['#journalBtn','#guideBtn','#mobileInteract']){
+   for(const id of ['#journalBtn','#guideBtn','#mobileInteract','#hudFullscreenBtn']){
     const a=await bbox(p.locator(id));assert(a&&a.width>=44&&a.height>=44,id+' tap target');
    }
    if(w>h&&h<=360){
     const journalBtn=await bbox(p.locator('#journalBtn')),guideBtn=await bbox(p.locator('#guideBtn'));
     assert(map.y+map.height<=132+(h-320),'short landscape compact map does not reserve combat space');
-    assert(Math.abs(minibox.width/minibox.height-144/99)<.04,'minimap canvas intrinsic aspect retained');
+    const intrinsic=await p.locator('#mini').evaluate(e=>e.width/e.height);assert(Math.abs(minibox.width/minibox.height-intrinsic)<.04,'minimap canvas intrinsic aspect retained');
     assert(journalBtn.height>=44&&guideBtn.height>=44,'short landscape keeps 44px journal/help targets');
    }
    const skills=await p.locator('.skill:visible').all(),rects=[];
    for(const s of skills){const b=await bbox(s);assert(b&&b.width>=44&&b.height>=44,'skill target');rects.push(b);}
    assert.equal(skills.length,7,'4 arc + primary + dodge + mount');
    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++)assert(!overlap(rects[i],rects[j]),'skill overlap');
-   for(const sel of ['#joystick','#mobileInteract','.map-sidebar']){
+   for(const sel of ['#joystick','#mobileInteract','.map-sidebar','#hudFullscreenBtn']){
     const b=await bbox(p.locator(sel));for(const a of rects)assert(!overlap(a,b),'combat overlaps '+sel);
    }
   }else assert.equal(await p.locator('#joystick').isVisible(),false);

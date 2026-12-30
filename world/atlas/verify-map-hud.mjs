@@ -42,15 +42,14 @@ for(const [w,h] of [[1366,750],[1920,1080],[1200,800]])for(const zoom of [1.8,1.
  if(plan.visible>6){overCap=true;assert.equal(plan.reason,'capacity');assert.equal(plan.wanted.length,0);checks++}
 }
 assert(overCap,'actual owner geometry has over-cap viewport');
-const raw=fs.readFileSync(new URL('../../web/game.js',here),'utf8');
-const src=raw.match(/function miniTransform\(\) \{[\s\S]*?\n\}/)[0];
-const ctx=vm.createContext({});
-const run=(bounds,width,height)=>{ctx.stream={bounds};ctx.mini={width,height};return vm.runInContext(src+';miniTransform()',ctx)};
-for(const bounds of [data.bounds_px,[0,0,1024,704],[0,0,256,384],[-48,-25,300,70]])for(const [w,h] of [[144,99],[110,82],[200,75]]){
-  const t=run(bounds,w,h);assert.equal(t.sx,t.sy);
-  const [a,b,c,d]=bounds,x=(a-t.l)*t.sx,y=(b-t.t)*t.sy,x2=(c-t.l)*t.sx,y2=(d-t.t)*t.sy;
-  assert(x>=-1e-8&&y>=-1e-8&&x2<=w+1e-8&&y2<=h+1e-8);
-  assert(Math.abs(x+x2-w)<1e-8&&Math.abs(y+y2-h)<1e-8);
+const {minimapProjection,miniPoint}=await import('../../web/minimap.js');
+const {planeZones,planeBounds}=await import('../../web/chunk-stream.js');
+const manifest=JSON.parse(fs.readFileSync(new URL('../../web/chunks/index.json',here)));
+const ex=planeZones(manifest,'thanh_khe_thon'),bounds=planeBounds(ex);
+for(const [w,h] of [[192,128],[144,99],[104,70],[66,44]])for(const pos of [[519,359],[1024,281],[1800,200]]){
+  const p=minimapProjection(ex,bounds,pos,w,h),m=miniPoint(pos,p);
+  assert(p.sx===p.sy&&p.r-p.l<=680+1e-8);
+  assert(m[0]>=0&&m[0]<=w&&m[1]>=0&&m[1]<=h);
   checks++;
 }
 assert(page.includes('Địa đồ Thanh Khê')&&page.includes('position:fixed;inset:0;z-index:60'));
