@@ -1,0 +1,3242 @@
+{
+  "schema_version": 1,
+  "generation": "OpenAI built-in ImageGen",
+  "processing": "original component crops, fixed per-sheet nearest scales, transparent placement only; exact source anchors; no drawn decorative pixels",
+  "status": "asset_coverage_candidate_unpublished_requires_runtime_and_independent_visual_qa",
+  "sources": {
+    "female-sage-strike-dash-source.png": "4d1f3672abf3c9742f4444a97a42584404c48cf41e4e913e8fca150a86db6944",
+    "female-sage-horse-source.png": "28f77a7261efa7a8205f7666848722ffc73b7165213a5e68f36cef096f395147",
+    "female-sage-flying-source.png": "03afdd8dd898a78d6a7329103235a3f94fdfe93bace529fbd882c0753c820f87",
+    "female-sage-flying-fb-source.png": "961f54e1da6f177c12de7e4c90f0c92b83b24738713a8ae25e26be9cf24dfb46",
+    "female-sage-walk-source.png": "c19c99954802b3a2b17fb1fe493a4eebe3a979bc2cf9a8f13a4074296c2d998a",
+    "female-sage-portrait-source.png": "8392e84f4a633c71141e3e1f75d4b636ff2025e2cb4169a9beedaeacfb00970a",
+    "female-sage-posture-source.png": "b4173cdc6c86a7340e0ada7b43a1f4203bc27a8263324956ffb9d2b74634d644",
+    "female-sage-melee-source.png": "b41a3325ce87b019e9b996e5cc5f50b7b9f616b5b44e80c9366e64a09803525b"
+  },
+  "preset": {
+    "id": "female_adult_sage",
+    "body_id": "female_adult_sage",
+    "hair_id": "black_half_up_long",
+    "outfit_id": "sage_ivory_robe",
+    "apparent_age": "adult",
+    "sex": "female",
+    "stats_effect": "none",
+    "compatible_only": true
+  },
+  "legacy_default": {
+    "id": "male_adult_van_du",
+    "body_id": "male_adult_van_du",
+    "hair_id": "black_topknot",
+    "outfit_id": "white_robe",
+    "preserve_existing_assets": true
+  },
+  "assets": [
+    {
+      "id": "female-sage-walk",
+      "file": "web/assets/player-customization/female-sage-walk.png",
+      "sha256": "e9ede6ae5f93a00f0a6fa702f26d677376e28726dbcc0dc0ea38d337e1d6029b",
+      "cell": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        38
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            76,
+            93,
+            199,
+            354
+          ],
+          "source_feet": [
+            139.0,
+            352
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            313,
+            97,
+            433,
+            358
+          ],
+          "source_feet": [
+            375.0,
+            356
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            33
+          ],
+          "offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 2,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            544,
+            96,
+            656,
+            358
+          ],
+          "source_feet": [
+            602.5,
+            356
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            14,
+            34
+          ],
+          "offset": [
+            9,
+            4
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 3,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            783,
+            96,
+            897,
+            358
+          ],
+          "source_feet": [
+            841.0,
+            356
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            34
+          ],
+          "offset": [
+            8,
+            4
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            76,
+            476,
+            188,
+            725
+          ],
+          "source_feet": [
+            126.0,
+            723
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            14,
+            32
+          ],
+          "offset": [
+            10,
+            6
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            309,
+            476,
+            424,
+            726
+          ],
+          "source_feet": [
+            357.0,
+            724
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            32
+          ],
+          "offset": [
+            10,
+            6
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 2,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            546,
+            477,
+            658,
+            725
+          ],
+          "source_feet": [
+            599.4,
+            723
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            14,
+            32
+          ],
+          "offset": [
+            9,
+            6
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 3,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            778,
+            477,
+            897,
+            726
+          ],
+          "source_feet": [
+            832.0,
+            724
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            32
+          ],
+          "offset": [
+            9,
+            6
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            80,
+            850,
+            191,
+            1095
+          ],
+          "source_feet": [
+            141.75,
+            1093
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            14,
+            31
+          ],
+          "offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            311,
+            855,
+            431,
+            1095
+          ],
+          "source_feet": [
+            382.0,
+            1093
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            31
+          ],
+          "offset": [
+            7,
+            7
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 2,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            546,
+            855,
+            659,
+            1095
+          ],
+          "source_feet": [
+            603.5,
+            1093
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            14,
+            31
+          ],
+          "offset": [
+            9,
+            7
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 3,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            777,
+            851,
+            901,
+            1095
+          ],
+          "source_feet": [
+            846.0,
+            1093
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            16,
+            31
+          ],
+          "offset": [
+            7,
+            7
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            79,
+            1221,
+            192,
+            1459
+          ],
+          "source_feet": [
+            139.0,
+            1457
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            14,
+            30
+          ],
+          "offset": [
+            9,
+            8
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            314,
+            1220,
+            430,
+            1459
+          ],
+          "source_feet": [
+            370.0,
+            1457
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            31
+          ],
+          "offset": [
+            9,
+            7
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 2,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            547,
+            1225,
+            662,
+            1459
+          ],
+          "source_feet": [
+            601.5,
+            1457
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            30
+          ],
+          "offset": [
+            9,
+            8
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 3,
+          "source": "female-sage-walk-source.png",
+          "source_crop": [
+            783,
+            1225,
+            901,
+            1459
+          ],
+          "source_feet": [
+            836.7,
+            1457
+          ],
+          "scale": 0.128,
+          "scaled_size": [
+            15,
+            30
+          ],
+          "offset": [
+            9,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-sage-posture",
+      "file": "web/assets/player-customization/female-sage-posture.png",
+      "sha256": "bcb28a9270815b5b7e66509510e1f24e94627d1ae381b2bbe7c5ff9b9673c973",
+      "cell": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        38
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 2,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            180,
+            167,
+            359,
+            453
+          ],
+          "source_feet": [
+            269.5,
+            451
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            16,
+            26
+          ],
+          "offset": [
+            8,
+            12
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            547,
+            168,
+            697,
+            454
+          ],
+          "source_feet": [
+            622.0,
+            452
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            14,
+            26
+          ],
+          "offset": [
+            9,
+            12
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            171,
+            561,
+            352,
+            826
+          ],
+          "source_feet": [
+            261.2,
+            824
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            16,
+            24
+          ],
+          "offset": [
+            8,
+            14
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            542,
+            561,
+            704,
+            826
+          ],
+          "source_feet": [
+            616.5,
+            824
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            15,
+            24
+          ],
+          "offset": [
+            9,
+            14
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            184,
+            937,
+            366,
+            1200
+          ],
+          "source_feet": [
+            271.5,
+            1198
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            16,
+            24
+          ],
+          "offset": [
+            8,
+            14
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            536,
+            937,
+            698,
+            1201
+          ],
+          "source_feet": [
+            622.5,
+            1199
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            15,
+            24
+          ],
+          "offset": [
+            8,
+            14
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            177,
+            1333,
+            365,
+            1594
+          ],
+          "source_feet": [
+            268.0,
+            1592
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            17,
+            23
+          ],
+          "offset": [
+            8,
+            15
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-posture-source.png",
+          "source_crop": [
+            545,
+            1333,
+            694,
+            1593
+          ],
+          "source_feet": [
+            618.0,
+            1591
+          ],
+          "scale": 0.09,
+          "scaled_size": [
+            13,
+            23
+          ],
+          "offset": [
+            10,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-sage-punch",
+      "file": "web/assets/player-customization/female-sage-punch.png",
+      "sha256": "d70d355c3a4e0f21947a3f39f51aac3ddc9e127bb37c35c523659334b75a3c33",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            90,
+            33,
+            183,
+            216
+          ],
+          "source_feet": [
+            137.5,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            309,
+            33,
+            405,
+            216
+          ],
+          "source_feet": [
+            356.5,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            515,
+            34,
+            627,
+            216
+          ],
+          "source_feet": [
+            577.0,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            35
+          ],
+          "offset": [
+            20,
+            11
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            754,
+            33,
+            849,
+            216
+          ],
+          "source_feet": [
+            803.5,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            91,
+            251,
+            184,
+            429
+          ],
+          "source_feet": [
+            126.5,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            25,
+            12
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            299,
+            251,
+            407,
+            429
+          ],
+          "source_feet": [
+            352.0,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            499,
+            251,
+            633,
+            429
+          ],
+          "source_feet": [
+            575.0,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            25,
+            34
+          ],
+          "offset": [
+            18,
+            12
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            756,
+            250,
+            851,
+            429
+          ],
+          "source_feet": [
+            795.0,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            25,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            73,
+            472,
+            172,
+            651
+          ],
+          "source_feet": [
+            131.5,
+            649
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            293,
+            472,
+            400,
+            651
+          ],
+          "source_feet": [
+            352.0,
+            649
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            512,
+            472,
+            646,
+            651
+          ],
+          "source_feet": [
+            571.5,
+            649
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            25,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            737,
+            472,
+            837,
+            651
+          ],
+          "source_feet": [
+            799.0,
+            649
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            20,
+            12
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            80,
+            695,
+            175,
+            869
+          ],
+          "source_feet": [
+            127.5,
+            867
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            302,
+            695,
+            407,
+            869
+          ],
+          "source_feet": [
+            354.0,
+            867
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            520,
+            695,
+            632,
+            869
+          ],
+          "source_feet": [
+            570.5,
+            867
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            748,
+            695,
+            842,
+            869
+          ],
+          "source_feet": [
+            796.5,
+            867
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-sage-kick",
+      "file": "web/assets/player-customization/female-sage-kick.png",
+      "sha256": "68945309bfe9f842aeea8ae261ee209bee3a2eb6a5720ab43f1eb2136e811c1d",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            977,
+            31,
+            1072,
+            216
+          ],
+          "source_feet": [
+            1026.5,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1190,
+            34,
+            1295,
+            216
+          ],
+          "source_feet": [
+            1251.0,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            35
+          ],
+          "offset": [
+            20,
+            11
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1420,
+            34,
+            1514,
+            216
+          ],
+          "source_feet": [
+            1464.0,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            24,
+            11
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1644,
+            33,
+            1738,
+            216
+          ],
+          "source_feet": [
+            1691.5,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            972,
+            250,
+            1075,
+            429
+          ],
+          "source_feet": [
+            1024.0,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1158,
+            251,
+            1298,
+            429
+          ],
+          "source_feet": [
+            1245.5,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            27,
+            34
+          ],
+          "offset": [
+            15,
+            12
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1409,
+            250,
+            1520,
+            429
+          ],
+          "source_feet": [
+            1470.25,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            34
+          ],
+          "offset": [
+            20,
+            12
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1645,
+            250,
+            1738,
+            429
+          ],
+          "source_feet": [
+            1682.0,
+            427
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            25,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            960,
+            472,
+            1067,
+            651
+          ],
+          "source_feet": [
+            1007.5,
+            649
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1181,
+            471,
+            1332,
+            650
+          ],
+          "source_feet": [
+            1235.0,
+            648
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            29,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1402,
+            472,
+            1514,
+            650
+          ],
+          "source_feet": [
+            1452.25,
+            648
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1626,
+            472,
+            1723,
+            651
+          ],
+          "source_feet": [
+            1686.5,
+            649
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            968,
+            692,
+            1067,
+            868
+          ],
+          "source_feet": [
+            1014.0,
+            866
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            19,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1187,
+            692,
+            1311,
+            868
+          ],
+          "source_feet": [
+            1233.5,
+            866
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            24,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 2,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1418,
+            694,
+            1506,
+            868
+          ],
+          "source_feet": [
+            1453.5,
+            866
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            17,
+            33
+          ],
+          "offset": [
+            25,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 3,
+          "source": "female-sage-melee-source.png",
+          "source_crop": [
+            1635,
+            695,
+            1728,
+            869
+          ],
+          "source_feet": [
+            1682.5,
+            867
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-sage-strike",
+      "file": "web/assets/player-customization/female-sage-strike.png",
+      "sha256": "4604e92e01cc3ea8ec453e9c4e582ed17320f6692d9e3ea14f61fda96d41eb2c",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            104,
+            38,
+            209,
+            220
+          ],
+          "source_feet": [
+            169.5,
+            218
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            35
+          ],
+          "offset": [
+            20,
+            11
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            307,
+            49,
+            443,
+            220
+          ],
+          "source_feet": [
+            397.0,
+            218
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            26,
+            32
+          ],
+          "offset": [
+            15,
+            14
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            517,
+            49,
+            663,
+            216
+          ],
+          "source_feet": [
+            619.5,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            28,
+            32
+          ],
+          "offset": [
+            12,
+            14
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            750,
+            49,
+            849,
+            215
+          ],
+          "source_feet": [
+            790.0,
+            213
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            19,
+            32
+          ],
+          "offset": [
+            24,
+            14
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            93,
+            260,
+            210,
+            425
+          ],
+          "source_feet": [
+            162.0,
+            423
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            22,
+            31
+          ],
+          "offset": [
+            19,
+            15
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            259,
+            261,
+            433,
+            425
+          ],
+          "source_feet": [
+            389.0,
+            423
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            33,
+            31
+          ],
+          "offset": [
+            7,
+            15
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            502,
+            266,
+            658,
+            428
+          ],
+          "source_feet": [
+            609.0,
+            426
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            30,
+            31
+          ],
+          "offset": [
+            11,
+            15
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            738,
+            261,
+            844,
+            427
+          ],
+          "source_feet": [
+            781.55,
+            425
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            32
+          ],
+          "offset": [
+            24,
+            14
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            94,
+            465,
+            216,
+            633
+          ],
+          "source_feet": [
+            139.5,
+            631
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            23,
+            32
+          ],
+          "offset": [
+            23,
+            14
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            312,
+            473,
+            488,
+            633
+          ],
+          "source_feet": [
+            362.65,
+            631
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            33,
+            30
+          ],
+          "offset": [
+            23,
+            16
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            530,
+            479,
+            681,
+            634
+          ],
+          "source_feet": [
+            583.5,
+            632
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            29,
+            29
+          ],
+          "offset": [
+            22,
+            17
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            745,
+            466,
+            832,
+            641
+          ],
+          "source_feet": [
+            791.5,
+            639
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            17,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            89,
+            675,
+            209,
+            850
+          ],
+          "source_feet": [
+            138.5,
+            848
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            23,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            314,
+            680,
+            483,
+            846
+          ],
+          "source_feet": [
+            366.5,
+            844
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            32,
+            32
+          ],
+          "offset": [
+            22,
+            14
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            547,
+            685,
+            702,
+            845
+          ],
+          "source_feet": [
+            596.5,
+            843
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            29,
+            30
+          ],
+          "offset": [
+            23,
+            16
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            748,
+            684,
+            854,
+            850
+          ],
+          "source_feet": [
+            794.5,
+            848
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            20,
+            32
+          ],
+          "offset": [
+            23,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-sage-dodge",
+      "file": "web/assets/player-customization/female-sage-dodge.png",
+      "sha256": "ae920100a47a86674dbf086713dddfc5aed44db05a3919fa4362abc124ffa311",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            969,
+            62,
+            1071,
+            220
+          ],
+          "source_feet": [
+            1013.0,
+            218
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            19,
+            30
+          ],
+          "offset": [
+            24,
+            16
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1176,
+            73,
+            1276,
+            216
+          ],
+          "source_feet": [
+            1195.0,
+            214
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            19,
+            27
+          ],
+          "offset": [
+            28,
+            19
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1374,
+            73,
+            1505,
+            215
+          ],
+          "source_feet": [
+            1417.5,
+            213
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            25,
+            27
+          ],
+          "offset": [
+            24,
+            19
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1600,
+            49,
+            1684,
+            220
+          ],
+          "source_feet": [
+            1641.5,
+            218
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            16,
+            32
+          ],
+          "offset": [
+            24,
+            14
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            949,
+            272,
+            1065,
+            428
+          ],
+          "source_feet": [
+            1011.5,
+            426
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            22,
+            30
+          ],
+          "offset": [
+            20,
+            16
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1157,
+            286,
+            1285,
+            423
+          ],
+          "source_feet": [
+            1233.5,
+            421
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            24,
+            26
+          ],
+          "offset": [
+            18,
+            20
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1370,
+            283,
+            1518,
+            427
+          ],
+          "source_feet": [
+            1489.5,
+            425
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            28,
+            27
+          ],
+          "offset": [
+            9,
+            19
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1603,
+            258,
+            1691,
+            428
+          ],
+          "source_feet": [
+            1643.5,
+            426
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            17,
+            32
+          ],
+          "offset": [
+            24,
+            14
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            937,
+            482,
+            1048,
+            632
+          ],
+          "source_feet": [
+            986.0,
+            630
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            28
+          ],
+          "offset": [
+            23,
+            18
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1145,
+            494,
+            1269,
+            631
+          ],
+          "source_feet": [
+            1189.0,
+            629
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            24,
+            26
+          ],
+          "offset": [
+            23,
+            20
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1346,
+            493,
+            1499,
+            631
+          ],
+          "source_feet": [
+            1388.0,
+            629
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            29,
+            26
+          ],
+          "offset": [
+            24,
+            20
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1599,
+            469,
+            1685,
+            635
+          ],
+          "source_feet": [
+            1640.55,
+            633
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            16,
+            32
+          ],
+          "offset": [
+            24,
+            14
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            941,
+            696,
+            1051,
+            846
+          ],
+          "source_feet": [
+            993.0,
+            844
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            28
+          ],
+          "offset": [
+            22,
+            18
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1153,
+            708,
+            1262,
+            850
+          ],
+          "source_feet": [
+            1187.0,
+            848
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            21,
+            27
+          ],
+          "offset": [
+            25,
+            19
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 2,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1366,
+            698,
+            1490,
+            846
+          ],
+          "source_feet": [
+            1386.0,
+            844
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            24,
+            28
+          ],
+          "offset": [
+            28,
+            18
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 3,
+          "source": "female-sage-strike-dash-source.png",
+          "source_crop": [
+            1594,
+            680,
+            1684,
+            849
+          ],
+          "source_feet": [
+            1638.0,
+            847
+          ],
+          "scale": 0.19,
+          "scaled_size": [
+            17,
+            32
+          ],
+          "offset": [
+            24,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-sage-horse",
+      "file": "web/assets/player-customization/female-sage-horse.png",
+      "sha256": "04b8a5d5a8a3be57f27ae08e909f7ca2b13cf11e6449ba102d06361731557c6c",
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        76
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            117,
+            76,
+            197,
+            265
+          ],
+          "source_feet": [
+            157.0,
+            263
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            49
+          ],
+          "offset": [
+            38,
+            28
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            431,
+            77,
+            511,
+            269
+          ],
+          "source_feet": [
+            471.0,
+            267
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            50
+          ],
+          "offset": [
+            38,
+            27
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 2,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            745,
+            77,
+            824,
+            272
+          ],
+          "source_feet": [
+            784.5,
+            270
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            51
+          ],
+          "offset": [
+            38,
+            26
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 3,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            1058,
+            77,
+            1137,
+            272
+          ],
+          "source_feet": [
+            1097.5,
+            270
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            51
+          ],
+          "offset": [
+            38,
+            26
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            88,
+            404,
+            215,
+            572
+          ],
+          "source_feet": [
+            151.5,
+            570
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            33,
+            44
+          ],
+          "offset": [
+            32,
+            33
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            402,
+            404,
+            531,
+            574
+          ],
+          "source_feet": [
+            466.5,
+            572
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            34,
+            44
+          ],
+          "offset": [
+            31,
+            33
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 2,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            715,
+            404,
+            846,
+            575
+          ],
+          "source_feet": [
+            780.5,
+            573
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            34,
+            44
+          ],
+          "offset": [
+            31,
+            33
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 3,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            1029,
+            404,
+            1164,
+            574
+          ],
+          "source_feet": [
+            1096.5,
+            572
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            35,
+            44
+          ],
+          "offset": [
+            30,
+            33
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            97,
+            709,
+            224,
+            878
+          ],
+          "source_feet": [
+            160.5,
+            876
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            33,
+            44
+          ],
+          "offset": [
+            32,
+            33
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            406,
+            709,
+            538,
+            878
+          ],
+          "source_feet": [
+            472.0,
+            876
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            34,
+            44
+          ],
+          "offset": [
+            31,
+            33
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 2,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            721,
+            710,
+            852,
+            878
+          ],
+          "source_feet": [
+            786.5,
+            876
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            34,
+            44
+          ],
+          "offset": [
+            31,
+            33
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 3,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            1033,
+            709,
+            1165,
+            878
+          ],
+          "source_feet": [
+            1099.0,
+            876
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            34,
+            44
+          ],
+          "offset": [
+            31,
+            33
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            117,
+            1018,
+            197,
+            1203
+          ],
+          "source_feet": [
+            157.0,
+            1201
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            48
+          ],
+          "offset": [
+            38,
+            29
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            431,
+            1018,
+            511,
+            1203
+          ],
+          "source_feet": [
+            471.0,
+            1201
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            48
+          ],
+          "offset": [
+            38,
+            29
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 2,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            745,
+            1018,
+            824,
+            1200
+          ],
+          "source_feet": [
+            784.5,
+            1198
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            47
+          ],
+          "offset": [
+            38,
+            30
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 3,
+          "source": "female-sage-horse-source.png",
+          "source_crop": [
+            1059,
+            1018,
+            1138,
+            1203
+          ],
+          "source_feet": [
+            1098.5,
+            1201
+          ],
+          "scale": 0.26,
+          "scaled_size": [
+            21,
+            48
+          ],
+          "offset": [
+            38,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-sage-flying-sword",
+      "file": "web/assets/player-customization/female-sage-flying-sword.png",
+      "sha256": "c2c8b0b980f31e439b3433405a414439eba79bc11cfd506193062265ee5688c8",
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        76
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 0,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            152,
+            41,
+            293,
+            400
+          ],
+          "source_feet": [
+            223.0,
+            326
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            16,
+            41
+          ],
+          "offset": [
+            40,
+            27
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 1,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            573,
+            41,
+            737,
+            401
+          ],
+          "source_feet": [
+            667.0,
+            326
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            19,
+            41
+          ],
+          "offset": [
+            37,
+            28
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 2,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            1011,
+            41,
+            1202,
+            400
+          ],
+          "source_feet": [
+            1109.5,
+            326
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            22,
+            41
+          ],
+          "offset": [
+            37,
+            27
+          ]
+        },
+        {
+          "facing": "down",
+          "row": 0,
+          "column": 3,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            1471,
+            41,
+            1623,
+            400
+          ],
+          "source_feet": [
+            1553.0,
+            326
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            17,
+            41
+          ],
+          "offset": [
+            39,
+            27
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 0,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            71,
+            383,
+            224,
+            569
+          ],
+          "source_feet": [
+            154.75,
+            544
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            37
+          ],
+          "offset": [
+            31,
+            28
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 1,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            385,
+            385,
+            538,
+            569
+          ],
+          "source_feet": [
+            466.25,
+            544
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            37
+          ],
+          "offset": [
+            32,
+            28
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 2,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            698,
+            391,
+            851,
+            569
+          ],
+          "source_feet": [
+            779.5,
+            544
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            36
+          ],
+          "offset": [
+            31,
+            29
+          ]
+        },
+        {
+          "facing": "left",
+          "row": 1,
+          "column": 3,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            1012,
+            390,
+            1165,
+            569
+          ],
+          "source_feet": [
+            1093.05,
+            544
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            36
+          ],
+          "offset": [
+            32,
+            29
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 0,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            86,
+            696,
+            241,
+            885
+          ],
+          "source_feet": [
+            162.0,
+            860
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            38
+          ],
+          "offset": [
+            33,
+            27
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 1,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            400,
+            701,
+            553,
+            884
+          ],
+          "source_feet": [
+            473.0,
+            859
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            37
+          ],
+          "offset": [
+            33,
+            28
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 2,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            712,
+            705,
+            867,
+            884
+          ],
+          "source_feet": [
+            787.0,
+            859
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            36
+          ],
+          "offset": [
+            33,
+            29
+          ]
+        },
+        {
+          "facing": "right",
+          "row": 2,
+          "column": 3,
+          "source": "female-sage-flying-source.png",
+          "source_crop": [
+            1027,
+            705,
+            1180,
+            884
+          ],
+          "source_feet": [
+            1100.7,
+            859
+          ],
+          "scale": 0.2,
+          "scaled_size": [
+            31,
+            36
+          ],
+          "offset": [
+            33,
+            29
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 0,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            152,
+            483,
+            293,
+            846
+          ],
+          "source_feet": [
+            223.5,
+            780
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            16,
+            42
+          ],
+          "offset": [
+            40,
+            26
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 1,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            589,
+            483,
+            741,
+            846
+          ],
+          "source_feet": [
+            666.5,
+            780
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            17,
+            42
+          ],
+          "offset": [
+            39,
+            26
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 2,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            1007,
+            483,
+            1201,
+            846
+          ],
+          "source_feet": [
+            1109.5,
+            780
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            22,
+            42
+          ],
+          "offset": [
+            36,
+            26
+          ]
+        },
+        {
+          "facing": "up",
+          "row": 3,
+          "column": 3,
+          "source": "female-sage-flying-fb-source.png",
+          "source_crop": [
+            1480,
+            483,
+            1627,
+            846
+          ],
+          "source_feet": [
+            1554.0,
+            780
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            17,
+            42
+          ],
+          "offset": [
+            39,
+            26
+          ]
+        }
+      ],
+      "platform_anchor": [
+        48,
+        60
+      ],
+      "art_altitude_px": 16
+    }
+  ],
+  "portrait": {
+    "file": "web/assets/player-customization/female-sage-portrait.png",
+    "sha256": "de14c1843ab260fc4453aecec0313ddb7418ef6a8d3285b5c15cc78f52a7bef3",
+    "source": "female-sage-portrait-source.png",
+    "source_crop": [
+      178,
+      139,
+      980,
+      1273
+    ],
+    "scaled_size": [
+      75,
+      106
+    ],
+    "offset": [
+      10,
+      3
+    ]
+  },
+  "coverage": {
+    "idle_walk": "four dirs, idle+3 walk",
+    "posture": "meditate/rest 4 dirs",
+    "strike_punch_kick_dodge": "4 dirs \u00d74 actual phases each",
+    "horse_flying_sword": "4 dirs \u00d74 composite ride frames each",
+    "neutral_fx_skills": "same identity base as existing renderer for currently neutral body casts; no new weapon-specific action bodies claimed"
+  }
+}

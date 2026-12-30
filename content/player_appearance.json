@@ -1,0 +1,123 @@
+[
+  {
+    "id": "male_adult_van_du",
+    "name": "Vân Du",
+    "body_id": "male_adult_van_du",
+    "sex": "male",
+    "age_style": "adult",
+    "hair_id": "black_topknot",
+    "hair_name": "Tóc đen búi cao",
+    "outfit_id": "white_robe",
+    "outfit_name": "Bạch y",
+    "animation_variant": "legacy_van_du",
+    "art": {
+      "portrait": "ui/thuy-mac/demo/portrait-van-du.png",
+      "walk": "swordsman.png",
+      "walk_columns": 3,
+      "idle_column": 1,
+      "walk_sequence": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "strike": "swordsman-strike.png",
+      "punch": "swordsman-punch.png",
+      "kick": "swordsman-kick.png",
+      "dodge": "swordsman-dash.png",
+      "posture": "swordsman-seated.png",
+      "horse": "mount-horse.png",
+      "flying_sword": "mount-flying-sword.png"
+    }
+  },
+  {
+    "id": "female_adult_sage",
+    "name": "Bạch Y Nữ Tu",
+    "body_id": "female_adult_sage",
+    "sex": "female",
+    "age_style": "adult",
+    "hair_id": "black_half_up_long",
+    "hair_name": "Tóc đen dài buộc nửa",
+    "outfit_id": "sage_ivory_robe",
+    "outfit_name": "Y phục ngà viền mực",
+    "animation_variant": "female_sage",
+    "art": {
+      "portrait": "player-customization/female-sage-portrait.png",
+      "walk": "player-customization/female-sage-walk.png",
+      "walk_columns": 4,
+      "idle_column": 0,
+      "walk_sequence": [
+        1,
+        2,
+        3
+      ],
+      "strike": "player-customization/female-sage-strike.png",
+      "punch": "player-customization/female-sage-punch.png",
+      "kick": "player-customization/female-sage-kick.png",
+      "dodge": "player-customization/female-sage-dodge.png",
+      "posture": "player-customization/female-sage-posture.png",
+      "horse": "player-customization/female-sage-horse.png",
+      "flying_sword": "player-customization/female-sage-flying-sword.png"
+    }
+  },
+  {
+    "id": "male_elder_taoist",
+    "name": "Lão Tu Sĩ",
+    "body_id": "male_elder_taoist",
+    "sex": "male",
+    "age_style": "elder",
+    "hair_id": "silver_topknot_beard",
+    "hair_name": "Tóc bạc búi cao",
+    "outfit_id": "indigo_ochre_robe",
+    "outfit_name": "Đạo bào chàm",
+    "animation_variant": "elder",
+    "art": {
+      "portrait": "player-customization/elder-portrait.png",
+      "walk": "player-customization/elder-walk.png",
+      "walk_columns": 4,
+      "idle_column": 0,
+      "walk_sequence": [
+        1,
+        2,
+        3
+      ],
+      "strike": "player-customization/elder-strike.png",
+      "punch": "player-customization/elder-punch.png",
+      "kick": "player-customization/elder-kick.png",
+      "dodge": "player-customization/elder-dodge.png",
+      "posture": "player-customization/elder-posture.png",
+      "horse": "player-customization/elder-horse.png",
+      "flying_sword": "player-customization/elder-flying-sword.png"
+    }
+  },
+  {
+    "id": "female_young_traveler",
+    "name": "Nữ Du Hiệp",
+    "body_id": "female_young_traveler",
+    "sex": "female",
+    "age_style": "young",
+    "hair_id": "black_bob_braid",
+    "hair_name": "Tóc ngắn tết lệch",
+    "outfit_id": "cinnabar_travel_coat",
+    "outfit_name": "Áo du hành nâu son",
+    "animation_variant": "young",
+    "art": {
+      "portrait": "player-customization/young-portrait.png",
+      "walk": "player-customization/young-walk.png",
+      "walk_columns": 4,
+      "idle_column": 0,
+      "walk_sequence": [
+        1,
+        2,
+        3
+      ],
+      "strike": "player-customization/young-strike.png",
+      "punch": "player-customization/young-punch.png",
+      "kick": "player-customization/young-kick.png",
+      "dodge": "player-customization/young-dodge.png",
+      "posture": "player-customization/young-posture.png",
+      "horse": "player-customization/young-horse.png",
+      "flying_sword": "player-customization/young-flying-sword.png"
+    }
+  }
+]

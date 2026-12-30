@@ -1,0 +1,83 @@
+{
+  "id": "fx-blink-ripple",
+  "source": "art/source/blink-ripple/source-sheet.png",
+  "source_sha256": "cd582b9edd1c126ac70c54ac0df1b40e02a136eed2a450952b98b27844403a07",
+  "file": "web/assets/fx-blink-ripple.png",
+  "sha256": "a696090b79ef3ea9a066904c5abf56cfa37d704ac0d09fcc49ac9be0c7fc6d5b",
+  "generated_with": "OpenAI built-in ImageGen original transparent pixel sprite sheet",
+  "processing": "crop 480px square, alpha below64 only removed, nearest resize64px with identical scale, concatenate 4 cels, no painted pixels",
+  "size": [
+    256,
+    64
+  ],
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    32
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "crop": [
+        73,
+        137,
+        553,
+        617
+      ],
+      "alpha_bbox": [
+        19,
+        22,
+        45,
+        37
+      ]
+    },
+    {
+      "frame": 1,
+      "crop": [
+        690,
+        135,
+        1170,
+        615
+      ],
+      "alpha_bbox": [
+        9,
+        11,
+        55,
+        40
+      ]
+    },
+    {
+      "frame": 2,
+      "crop": [
+        82,
+        719,
+        562,
+        1199
+      ],
+      "alpha_bbox": [
+        7,
+        19,
+        57,
+        43
+      ]
+    },
+    {
+      "frame": 3,
+      "crop": [
+        681,
+        719,
+        1161,
+        1199
+      ],
+      "alpha_bbox": [
+        23,
+        26,
+        41,
+        38
+      ]
+    }
+  ]
+}

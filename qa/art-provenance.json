@@ -1,5 +1,5 @@
 {
-  "result": "INDEPENDENT_GENERATED_ART_PROVENANCE_PASS_PLACEMENT_BROWSER_PENDING",
+  "result": "INDEPENDENT_ACTIVE_APPEARANCE_ART_SOURCE_PASS_BROWSER_PENDING",
   "assets": [
     {
       "runtime_path": "web/assets/building-waystation.png",
@@ -151,6 +151,303 @@
       "source_path": "art/source/village-proportional/shrine-proportional-source.png",
       "source_sha256": "92fac9c62d4c11b5b7aa00f599f651ccb9088b80ed1a42d94cb9d077a9685790",
       "review_scope": "independent source exact raw crop nearest pixels, native pivot, actual doorway visual review",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-walk.png",
+      "runtime_sha256": "e9ede6ae5f93a00f0a6fa702f26d677376e28726dbcc0dc0ea38d337e1d6029b",
+      "source_path": "art/source/player-customization/female-sage-walk-source.png",
+      "source_sha256": "c19c99954802b3a2b17fb1fe493a4eebe3a979bc2cf9a8f13a4074296c2d998a",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-walk-source.png": "c19c99954802b3a2b17fb1fe493a4eebe3a979bc2cf9a8f13a4074296c2d998a"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-posture.png",
+      "runtime_sha256": "bcb28a9270815b5b7e66509510e1f24e94627d1ae381b2bbe7c5ff9b9673c973",
+      "source_path": "art/source/player-customization/female-sage-posture-source.png",
+      "source_sha256": "b4173cdc6c86a7340e0ada7b43a1f4203bc27a8263324956ffb9d2b74634d644",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-posture-source.png": "b4173cdc6c86a7340e0ada7b43a1f4203bc27a8263324956ffb9d2b74634d644"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-punch.png",
+      "runtime_sha256": "d70d355c3a4e0f21947a3f39f51aac3ddc9e127bb37c35c523659334b75a3c33",
+      "source_path": "art/source/player-customization/female-sage-melee-source.png",
+      "source_sha256": "b41a3325ce87b019e9b996e5cc5f50b7b9f616b5b44e80c9366e64a09803525b",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-melee-source.png": "b41a3325ce87b019e9b996e5cc5f50b7b9f616b5b44e80c9366e64a09803525b"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-kick.png",
+      "runtime_sha256": "68945309bfe9f842aeea8ae261ee209bee3a2eb6a5720ab43f1eb2136e811c1d",
+      "source_path": "art/source/player-customization/female-sage-melee-source.png",
+      "source_sha256": "b41a3325ce87b019e9b996e5cc5f50b7b9f616b5b44e80c9366e64a09803525b",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-melee-source.png": "b41a3325ce87b019e9b996e5cc5f50b7b9f616b5b44e80c9366e64a09803525b"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-strike.png",
+      "runtime_sha256": "4604e92e01cc3ea8ec453e9c4e582ed17320f6692d9e3ea14f61fda96d41eb2c",
+      "source_path": "art/source/player-customization/female-sage-strike-dash-source.png",
+      "source_sha256": "4d1f3672abf3c9742f4444a97a42584404c48cf41e4e913e8fca150a86db6944",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-strike-dash-source.png": "4d1f3672abf3c9742f4444a97a42584404c48cf41e4e913e8fca150a86db6944"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-dodge.png",
+      "runtime_sha256": "ae920100a47a86674dbf086713dddfc5aed44db05a3919fa4362abc124ffa311",
+      "source_path": "art/source/player-customization/female-sage-strike-dash-source.png",
+      "source_sha256": "4d1f3672abf3c9742f4444a97a42584404c48cf41e4e913e8fca150a86db6944",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-strike-dash-source.png": "4d1f3672abf3c9742f4444a97a42584404c48cf41e4e913e8fca150a86db6944"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-horse.png",
+      "runtime_sha256": "04b8a5d5a8a3be57f27ae08e909f7ca2b13cf11e6449ba102d06361731557c6c",
+      "source_path": "art/source/player-customization/female-sage-horse-source.png",
+      "source_sha256": "28f77a7261efa7a8205f7666848722ffc73b7165213a5e68f36cef096f395147",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-horse-source.png": "28f77a7261efa7a8205f7666848722ffc73b7165213a5e68f36cef096f395147"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-flying-sword.png",
+      "runtime_sha256": "c2c8b0b980f31e439b3433405a414439eba79bc11cfd506193062265ee5688c8",
+      "source_path": "art/source/player-customization/female-sage-flying-fb-source.png",
+      "source_sha256": "961f54e1da6f177c12de7e4c90f0c92b83b24738713a8ae25e26be9cf24dfb46",
+      "additional_sources": {
+        "art/source/player-customization/female-sage-flying-fb-source.png": "961f54e1da6f177c12de7e4c90f0c92b83b24738713a8ae25e26be9cf24dfb46",
+        "art/source/player-customization/female-sage-flying-source.png": "03afdd8dd898a78d6a7329103235a3f94fdfe93bace529fbd882c0753c820f87"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-portrait.png",
+      "runtime_sha256": "de14c1843ab260fc4453aecec0313ddb7418ef6a8d3285b5c15cc78f52a7bef3",
+      "source_path": "art/source/player-customization/female-sage-portrait-source.png",
+      "source_sha256": "8392e84f4a633c71141e3e1f75d4b636ff2025e2cb4169a9beedaeacfb00970a",
+      "review_scope": "actual generated portrait raw crop/nearest exact pixels and independently inspected corresponding native character identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-walk.png",
+      "runtime_sha256": "1e8b25c6fd62fd3133eb327ca346ad911d9fa2cb707719bee90f6ffbe6b669ca",
+      "source_path": "art/source/player-customization/elder-walk-source.png",
+      "source_sha256": "4bea200188d7c90deb00ceb943035350a899ec28f4e9c703dda18e7060433032",
+      "additional_sources": {
+        "art/source/player-customization/elder-walk-source.png": "4bea200188d7c90deb00ceb943035350a899ec28f4e9c703dda18e7060433032"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-posture.png",
+      "runtime_sha256": "487fcc687ac78ee69d2bb8d4c24e2171724615ec142dc9953f02c3bce7dfe563",
+      "source_path": "art/source/player-customization/elder-posture-source.png",
+      "source_sha256": "65a2f13ccd421bfc5b5fc614653ae4258e9416363bff5f15ed11a13dd8d46fab",
+      "additional_sources": {
+        "art/source/player-customization/elder-posture-source.png": "65a2f13ccd421bfc5b5fc614653ae4258e9416363bff5f15ed11a13dd8d46fab"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-punch.png",
+      "runtime_sha256": "5db4190851ec8d08fda7ff30199600cec2ec0c140d0bfcdbac720aa1939b79da",
+      "source_path": "art/source/player-customization/elder-melee-source.png",
+      "source_sha256": "9a92ab59efc9a8a1e30f5dbd6f52f335c1d195bfae70c7fbc092721f7bcf9c65",
+      "additional_sources": {
+        "art/source/player-customization/elder-melee-source.png": "9a92ab59efc9a8a1e30f5dbd6f52f335c1d195bfae70c7fbc092721f7bcf9c65"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-kick.png",
+      "runtime_sha256": "4b154d52b1fda97233a7c520068b08186d7893519528373518f39779ea437ee8",
+      "source_path": "art/source/player-customization/elder-melee-source.png",
+      "source_sha256": "9a92ab59efc9a8a1e30f5dbd6f52f335c1d195bfae70c7fbc092721f7bcf9c65",
+      "additional_sources": {
+        "art/source/player-customization/elder-melee-source.png": "9a92ab59efc9a8a1e30f5dbd6f52f335c1d195bfae70c7fbc092721f7bcf9c65"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-strike.png",
+      "runtime_sha256": "8e4886e1647e1e58c7281dd6846e04370944cf596eeef4ca8ed14c85c6b71118",
+      "source_path": "art/source/player-customization/elder-strike-dash-source.png",
+      "source_sha256": "2eb8317ac3409928b284ba2914164c32fbae2e267d82bc411441c75ca110c6f5",
+      "additional_sources": {
+        "art/source/player-customization/elder-strike-dash-source.png": "2eb8317ac3409928b284ba2914164c32fbae2e267d82bc411441c75ca110c6f5"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-dodge.png",
+      "runtime_sha256": "c1bc6ae8574567039a3a113cdb469ef823879fef87a4355bb3f1126302ffc7ea",
+      "source_path": "art/source/player-customization/elder-strike-dash-source.png",
+      "source_sha256": "2eb8317ac3409928b284ba2914164c32fbae2e267d82bc411441c75ca110c6f5",
+      "additional_sources": {
+        "art/source/player-customization/elder-strike-dash-source.png": "2eb8317ac3409928b284ba2914164c32fbae2e267d82bc411441c75ca110c6f5"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-horse.png",
+      "runtime_sha256": "f669a114b5c0bdc342cdfc1ea6d821eee6eb7a556721add43d398085b97efa5e",
+      "source_path": "art/source/player-customization/elder-horse-source.png",
+      "source_sha256": "bdefe180394675176f8883079531a945a0379b99ee46a618bb2e251b660c05c4",
+      "additional_sources": {
+        "art/source/player-customization/elder-horse-source.png": "bdefe180394675176f8883079531a945a0379b99ee46a618bb2e251b660c05c4"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-flying-sword.png",
+      "runtime_sha256": "f78252d12ae8ed2afcd9b44d53109d26a17a908ef224586735010678751bb4a5",
+      "source_path": "art/source/player-customization/elder-flying-source.png",
+      "source_sha256": "118d404c83384fb25447bc067880a4399d5726c275f064195546c6a254b338e0",
+      "additional_sources": {
+        "art/source/player-customization/elder-flying-source.png": "118d404c83384fb25447bc067880a4399d5726c275f064195546c6a254b338e0"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-portrait.png",
+      "runtime_sha256": "a7285845223fc62473d3c9e680d1b4f8402f824faf2012708fce4213a2998bbb",
+      "source_path": "art/source/player-customization/elder-portrait-source.png",
+      "source_sha256": "09f4530429ce0d703a7f0634e2dc4f99ebd8d14c25ca21bb67a51dbe407ab76a",
+      "review_scope": "actual generated portrait raw crop/nearest exact pixels and independently inspected corresponding native character identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-walk.png",
+      "runtime_sha256": "3667017dec92bc7aaea92a6ebd435239a09384fe9e6bed7e884c06a14e10c1c2",
+      "source_path": "art/source/player-customization/young-walk-source.png",
+      "source_sha256": "243ab290965dda1e06fb3d0547bddb461637e0e2f4e34bd85d03e3ee952e627e",
+      "additional_sources": {
+        "art/source/player-customization/young-walk-source.png": "243ab290965dda1e06fb3d0547bddb461637e0e2f4e34bd85d03e3ee952e627e"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-posture.png",
+      "runtime_sha256": "9e50bc932472df6a496aaadd9562b59801000f9ed6ffb1cdd0f5d075a26d398a",
+      "source_path": "art/source/player-customization/young-posture-source.png",
+      "source_sha256": "e30e655b5e44977cac5aa390b0c1b3ad48dcc29c1f132d0e237e756eb1a647c0",
+      "additional_sources": {
+        "art/source/player-customization/young-posture-source.png": "e30e655b5e44977cac5aa390b0c1b3ad48dcc29c1f132d0e237e756eb1a647c0"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-punch.png",
+      "runtime_sha256": "df365510bd29ec934e7991e10b5a01f9609299192648900598337dc2d001dd7e",
+      "source_path": "art/source/player-customization/young-melee-source.png",
+      "source_sha256": "8c2cc5bf841600741a4b2131e4187a0dddbbe07180a9b5de558ad8b33054828c",
+      "additional_sources": {
+        "art/source/player-customization/young-melee-source.png": "8c2cc5bf841600741a4b2131e4187a0dddbbe07180a9b5de558ad8b33054828c"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-kick.png",
+      "runtime_sha256": "aa8837246038252afd03c1ebaaf291495c3b70c1eccba97a019b4764082f72af",
+      "source_path": "art/source/player-customization/young-melee-source.png",
+      "source_sha256": "8c2cc5bf841600741a4b2131e4187a0dddbbe07180a9b5de558ad8b33054828c",
+      "additional_sources": {
+        "art/source/player-customization/young-melee-source.png": "8c2cc5bf841600741a4b2131e4187a0dddbbe07180a9b5de558ad8b33054828c"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-strike.png",
+      "runtime_sha256": "160ce6a43c3effe362d7efb7b803e88c86db3de09f02b1432eff704cf73fcaa1",
+      "source_path": "art/source/player-customization/young-strike-dash-source.png",
+      "source_sha256": "e47167dc5c67aad0a8b2f01ed19f20c0c90090fa05f28703138af5feba6794b7",
+      "additional_sources": {
+        "art/source/player-customization/young-strike-dash-source.png": "e47167dc5c67aad0a8b2f01ed19f20c0c90090fa05f28703138af5feba6794b7"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-dodge.png",
+      "runtime_sha256": "fdbef03162385d853350923f4daf5f120a2bbcb0c76b5304d20dbe6fd620715f",
+      "source_path": "art/source/player-customization/young-strike-dash-source.png",
+      "source_sha256": "e47167dc5c67aad0a8b2f01ed19f20c0c90090fa05f28703138af5feba6794b7",
+      "additional_sources": {
+        "art/source/player-customization/young-strike-dash-source.png": "e47167dc5c67aad0a8b2f01ed19f20c0c90090fa05f28703138af5feba6794b7"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-horse.png",
+      "runtime_sha256": "2c570883aadedddbc62b01b49d421d7f5804dcde8838e9ba5179c506d108c604",
+      "source_path": "art/source/player-customization/young-horse-source.png",
+      "source_sha256": "48f2b1496939719c0fa9fbcd6dea1328820e047caa825c394c46e77b2df73c0c",
+      "additional_sources": {
+        "art/source/player-customization/young-horse-source.png": "48f2b1496939719c0fa9fbcd6dea1328820e047caa825c394c46e77b2df73c0c"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-flying-sword.png",
+      "runtime_sha256": "3fc047db42b81877b22824e2e5ae5fa1aac1b04bd0753db6d7d3cb9adbb7d040",
+      "source_path": "art/source/player-customization/young-flying-source.png",
+      "source_sha256": "f787a442dab7e428a008b9cea7de0e2ca72152982e00c62048c74c6a262df678",
+      "additional_sources": {
+        "art/source/player-customization/young-flying-source.png": "f787a442dab7e428a008b9cea7de0e2ca72152982e00c62048c74c6a262df678"
+      },
+      "review_scope": "independent exact per-frame raw crop/nearest reconstruction, facing rows, pivot, distinct cels incl posture/horse/flying sword and visible identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-portrait.png",
+      "runtime_sha256": "314b9aac805942cd95d95ef078c2e00e93e6e2d5aa0b28458d264af511541b3f",
+      "source_path": "art/source/player-customization/young-portrait-source.png",
+      "source_sha256": "e56dbe7122776ba38e1a2d7ab575d92e4ca656804c8c341bb8f54d7a96109513",
+      "review_scope": "actual generated portrait raw crop/nearest exact pixels and independently inspected corresponding native character identity",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/fx-blink-ripple.png",
+      "runtime_sha256": "a696090b79ef3ea9a066904c5abf56cfa37d704ac0d09fcc49ac9be0c7fc6d5b",
+      "source_path": "art/source/blink-ripple/source-sheet.png",
+      "source_sha256": "cd582b9edd1c126ac70c54ac0df1b40e02a136eed2a450952b98b27844403a07",
+      "review_scope": "independent exact four original source alpha-cleaned crop/nearest ripple cels fixed pivot",
       "placement_visual_status": "pending_actual_browser_review"
     }
   ],

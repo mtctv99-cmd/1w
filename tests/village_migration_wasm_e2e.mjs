@@ -17,6 +17,7 @@ for(const row of index){
  const old=JSON.parse(fs.readFileSync(path.join(fixtureDir,row.file),'utf8'));
  let g=await open(old), now=g.save();
  assert.equal(now.village_layout_revision,1,row.file);
+ assert.equal(now.player.appearance.preset_id,old.player.appearance?.preset_id??"male_adult_van_du",row.file+" exact legacy appearance default");
  assert.equal(now.world_id,old.world_id,row.file);
  const moved=now.player.x!==old.player.x||now.player.y!==old.player.y;
  assert.equal(moved,row.candidateBlocked,row.file+' movement exactly as authored'); moved?relocated++:untouched++;

@@ -1805,17 +1805,30 @@ html[data-control="touch"] .storage-heading button,
 html[data-control="touch"] .storage-offer button,
 html[data-control="touch"] .bag-actions button {min-height:44px;}
 
-/* Temporary drag-to-cancel target, using approved generated HUD art. */
+/* Temporary drag-to-cancel: small visual glyph, full invisible drag target. */
 .skill {touch-action:none;}
 .skill.aim-active {background-image:var(--slot-active-art);outline:1px solid var(--accent);}
 .aim-cancel {
   position:absolute;
   right:var(--hud-right);
   bottom:calc(var(--hud-bottom) + var(--belt-height) + 12px);
-  width:64px;height:42px;
+  width:64px;height:44px;
   display:grid;place-items:center;
-  color:var(--text);font-size:12px;
   z-index:6;pointer-events:none;
+}
+/* The aim gesture reads the outer DOM rectangle (64×44 PC,64×48 touch).
+   Only this central mark is painted, so the artwork never shrinks cancel
+   tolerance or intercepts the skill's captured pointer. */
+.aim-cancel-glyph {
+  display:grid;place-items:center;
+  width:24px;height:24px;
+  border:1px solid #a4a29465;border-radius:50%;
+  background:#282b29cf;color:#e3dfd1;
+  font:normal 19px/1 system-ui,sans-serif;
+  text-shadow:0 1px 1px #161918;
+}
+.aim-cancel.is-canceling .aim-cancel-glyph {
+  border-color:#c59a97;color:#f1d6d1;background:#503c3acf;
 }
 
 /* Mobile MOBA-inspired thumb cluster. Existing eight skill buttons, generated
@@ -2487,3 +2500,24 @@ html[data-control="touch"] .joystick {
 html[data-control="touch"] .joystick.engaged {
   pointer-events: none; /* captured contact still moves; other fingers hit real controls */
 }
+
+/* Cosmetic settings uses the approved generated panel/button surface. No
+   standalone HUD tab or miniature extra controls; responsive actual content. */
+.appearance-section{display:grid;gap:10px}
+.appearance-back{justify-self:start;min-height:36px;padding:6px 12px}
+.appearance-preview{display:grid;grid-template-columns:minmax(104px,184px) minmax(0,1fr);align-items:center;gap:10px}
+.appearance-preview canvas{width:100%;max-width:184px;height:auto;image-rendering:pixelated;display:block;background:#292926}
+.appearance-preview p,.appearance-note{font-size:11px;line-height:1.35;margin:3px 0;color:var(--muted)}
+.appearance-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.appearance-filters label{display:grid;gap:4px;font-size:11px;min-width:0}
+.appearance-filters select{min-height:42px;min-width:0;width:100%;border:1px solid #777a70;background:#292a26;color:var(--text);padding:5px}
+.appearance-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.appearance-choices button{min-height:44px;display:grid;text-align:left;align-content:center;gap:3px;padding:7px 9px}
+.appearance-choices small{white-space:normal;font-size:10px;color:var(--muted)}
+.appearance-choices button[aria-pressed=true]{outline:1px solid var(--accent);outline-offset:-2px}
+#appearanceApplyBtn{min-height:44px;width:100%}
+html[data-control=touch] .appearance-back{min-height:44px}
+@media(max-width:350px){.appearance-preview{grid-template-columns:108px minmax(0,1fr)}.appearance-choices{grid-template-columns:1fr}}
+/* Immediate non-authoritative cue while Rust classifies one/two taps. */
+.skill[data-skill="dodge"].dash-pending:not(.cooling){outline:1px solid #a7c6ad;outline-offset:2px;box-shadow:0 0 8px #afcbb364;}
+.skill[data-skill="dodge"].dash-pending span{color:#d8efd8;}

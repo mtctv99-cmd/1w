@@ -1,0 +1,271 @@
+{
+  "scope": "Alpha0.20 exact four-identity appearance/mobility candidate independent QA approval; no publication, no physical device or production certification",
+  "previous_release": "4f009d20 (official Alpha0.19)",
+  "wasm_sha256": "1b6f0d16ad06d9988dd70ee2df01f20c0596b5928aaa787041447d60d4431749",
+  "candidate_hashes": {
+    "wasm/target/wasm32-unknown-unknown/release/tu_tien_web_core.wasm": "1b6f0d16ad06d9988dd70ee2df01f20c0596b5928aaa787041447d60d4431749",
+    "target/debug/tu-tien-sandbox": "864a3b2b9a526975f4756845380fc49d09939f180623e6d09f7a81126479fe42",
+    "target/debug/build/tu-tien-sandbox/8db1b58abe090739/out/tu_tien_sandbox-8db1b58abe090739": "fad239f4e0d4d14a3e7efdc6ce38e472c3e4ea9428c4e54ec5932d73fd9ddfb9",
+    "web/game.js": "7c81037c54918bd09dcb4e08847f69c1448f652d634b850f0c78a7fc84b0d09c",
+    "web/style.css": "b18ed2a8a9854115e1290c21b0b622b0a46bfb22f8790c862b647c55138fb31f",
+    "web/index.html": "37eab54ac4c340897e51ccf4d5b97d88734f155d96bfd5ff61fe9c3b767beca0",
+    "web/world-map.html": "47d3d261545bf7c32eb579d23b4b9e4341667d988d9a294480b2dc0a8b0e47c4",
+    "web/local-atlas.json": "d97bd7990c0d49edc50814576da12ff4aeb166d4c77d355a4801daa610c1758c",
+    "web/chunks/index.json": "99be25f62aff1d65b67629109fbcb059a08676841b4df7f66e1a22b5e7fba764",
+    "web/ground/index.json": "98b61395eef57971ef0c6f1a6e09c59af4364ca6a054da1701539a5bca938fb9",
+    "web/appearance.js": "af7309979490e27043ef471532b459c2436cda95c09931d81c232ba0912a9b26",
+    "web/dash-gesture.js": "dff21ae14c555f6025679bf64e3b54784381f68fbdbbc3d3e6490191935b3109",
+    "web/player-strike-animation.js": "d9da2424a9b4658e7e4f701299659c3641d90c411ae735754a9eb2f9473f8668",
+    "web/mount-animation.js": "47b5610d1772d062bbf23be201a984993daa4ef818e716664f20d3ac885e460e",
+    "web/player-posture.js": "42107c5c54450563d55decf77b4706e2c59bab4e948bc634d672435fd88ee3fb",
+    "web-hosted/local-engine.js": "df9d803491f0ec95829a4cbe2683656d20083f50938c3d58d0cd7357c4eebf00",
+    "content/player_appearance.json": "212f3556e6cc0666fb8208e462c1b7f275f692557d6d62f40b51baa41258dd0d",
+    "content/town.json": "70f8295a764eb8b42696479430b21db80e23cdf10e4fce2785ec49ebc50d64f0",
+    "content/tay_lo.json": "297e7d978b9b789703eff52024963c878b1ee278fe75afd0f06c6c403c9467c3",
+    "content/migrations/legacy_village_v0.json": "577ec076a1fc5fbf7557650cf076ffe547652070cebfeee7690c5af70ef4b3d2",
+    "content/migrations/legacy_alpha02_town.json": "01e29d4dc669d80f4794c0cde2755022a06c608f211a98e1e3c05168452dc379",
+    "src/appearance.rs": "bb599b96a7227c9b2b19430866be0f0a5b27fb9c1efd33928a851748a73abc83",
+    "src/domain.rs": "9af6daf81dc87808aa53d3f319c10691c9c5595bb0467c5e43137adc4ac0c32e",
+    "src/main.rs": "486ffb5c4735936a302ec13dae43a5471af9bce0cbe4536396bc00b706575270",
+    "qa/art-provenance.json": "376711eaf1d484a29557e3ec8acc0f5161c0d346d1f0427edb7d5e516e2a6637",
+    "web/assets/blink-ripple-manifest.json": "e114be4071f9448756b24381c5a7f846022d2c0eac37fac1297650800a0a9e28",
+    "web/assets/fx-blink-ripple.png": "a696090b79ef3ea9a066904c5abf56cfa37d704ac0d09fcc49ac9be0c7fc6d5b",
+    "web/assets/player-customization/appearance-manifest.json": "d05c35918ff9c5a876c90576d6f8ac7b5cdb3b629881f88331c5fc77e2889c26",
+    "web/assets/player-customization/female-sage-walk.png": "e9ede6ae5f93a00f0a6fa702f26d677376e28726dbcc0dc0ea38d337e1d6029b",
+    "web/assets/player-customization/female-sage-posture.png": "bcb28a9270815b5b7e66509510e1f24e94627d1ae381b2bbe7c5ff9b9673c973",
+    "web/assets/player-customization/female-sage-punch.png": "d70d355c3a4e0f21947a3f39f51aac3ddc9e127bb37c35c523659334b75a3c33",
+    "web/assets/player-customization/female-sage-kick.png": "68945309bfe9f842aeea8ae261ee209bee3a2eb6a5720ab43f1eb2136e811c1d",
+    "web/assets/player-customization/female-sage-strike.png": "4604e92e01cc3ea8ec453e9c4e582ed17320f6692d9e3ea14f61fda96d41eb2c",
+    "web/assets/player-customization/female-sage-dodge.png": "ae920100a47a86674dbf086713dddfc5aed44db05a3919fa4362abc124ffa311",
+    "web/assets/player-customization/female-sage-horse.png": "04b8a5d5a8a3be57f27ae08e909f7ca2b13cf11e6449ba102d06361731557c6c",
+    "web/assets/player-customization/female-sage-flying-sword.png": "c2c8b0b980f31e439b3433405a414439eba79bc11cfd506193062265ee5688c8",
+    "web/assets/player-customization/female-sage-portrait.png": "de14c1843ab260fc4453aecec0313ddb7418ef6a8d3285b5c15cc78f52a7bef3",
+    "web/assets/player-customization/elder-appearance-manifest.json": "a0fdc1a5a47cc6b4ff925982900759681bb771aefe430ba937f1b1b0c9634171",
+    "web/assets/player-customization/elder-walk.png": "1e8b25c6fd62fd3133eb327ca346ad911d9fa2cb707719bee90f6ffbe6b669ca",
+    "web/assets/player-customization/elder-posture.png": "487fcc687ac78ee69d2bb8d4c24e2171724615ec142dc9953f02c3bce7dfe563",
+    "web/assets/player-customization/elder-punch.png": "5db4190851ec8d08fda7ff30199600cec2ec0c140d0bfcdbac720aa1939b79da",
+    "web/assets/player-customization/elder-kick.png": "4b154d52b1fda97233a7c520068b08186d7893519528373518f39779ea437ee8",
+    "web/assets/player-customization/elder-strike.png": "8e4886e1647e1e58c7281dd6846e04370944cf596eeef4ca8ed14c85c6b71118",
+    "web/assets/player-customization/elder-dodge.png": "c1bc6ae8574567039a3a113cdb469ef823879fef87a4355bb3f1126302ffc7ea",
+    "web/assets/player-customization/elder-horse.png": "f669a114b5c0bdc342cdfc1ea6d821eee6eb7a556721add43d398085b97efa5e",
+    "web/assets/player-customization/elder-flying-sword.png": "f78252d12ae8ed2afcd9b44d53109d26a17a908ef224586735010678751bb4a5",
+    "web/assets/player-customization/elder-portrait.png": "a7285845223fc62473d3c9e680d1b4f8402f824faf2012708fce4213a2998bbb",
+    "web/assets/player-customization/young-appearance-manifest.json": "44f55bdf615d72a49f6f359e35057002981b1f732f7838feea5829ac0c57367c",
+    "web/assets/player-customization/young-walk.png": "3667017dec92bc7aaea92a6ebd435239a09384fe9e6bed7e884c06a14e10c1c2",
+    "web/assets/player-customization/young-posture.png": "9e50bc932472df6a496aaadd9562b59801000f9ed6ffb1cdd0f5d075a26d398a",
+    "web/assets/player-customization/young-punch.png": "df365510bd29ec934e7991e10b5a01f9609299192648900598337dc2d001dd7e",
+    "web/assets/player-customization/young-kick.png": "aa8837246038252afd03c1ebaaf291495c3b70c1eccba97a019b4764082f72af",
+    "web/assets/player-customization/young-strike.png": "160ce6a43c3effe362d7efb7b803e88c86db3de09f02b1432eff704cf73fcaa1",
+    "web/assets/player-customization/young-dodge.png": "fdbef03162385d853350923f4daf5f120a2bbcb0c76b5304d20dbe6fd620715f",
+    "web/assets/player-customization/young-horse.png": "2c570883aadedddbc62b01b49d421d7f5804dcde8838e9ba5179c506d108c604",
+    "web/assets/player-customization/young-flying-sword.png": "3fc047db42b81877b22824e2e5ae5fa1aac1b04bd0753db6d7d3cb9adbb7d040",
+    "web/assets/player-customization/young-portrait.png": "314b9aac805942cd95d95ef078c2e00e93e6e2d5aa0b28458d264af511541b3f"
+  },
+  "production_adapter_sha256": "df9d803491f0ec95829a4cbe2683656d20083f50938c3d58d0cd7357c4eebf00",
+  "checks": {
+    "independent_native": "pass",
+    "actual_wasm": "pass",
+    "actual_http": "pass",
+    "old_save_migration": "pass",
+    "geometry_world": "pass",
+    "streaming_budget": "pass",
+    "appearance_full_art": "pass",
+    "appearance_cosmetic_state": "pass",
+    "actual_prior_019_save": "pass",
+    "actual_early_save": "pass",
+    "actual_tap_hold_double": "pass",
+    "actual_gesture_input": "pass",
+    "browser_desktop": "pass",
+    "browser_portrait": "pass",
+    "browser_landscape": "pass",
+    "asset_placement": "pass",
+    "hosted_production_bridge": "pass",
+    "physical_android": "not_tested",
+    "physical_ios": "not_tested",
+    "target_device_performance": "not_tested",
+    "multi_client_load": "not_tested",
+    "backup_restore": "not_tested"
+  },
+  "evidence_index": {
+    "independent_native": {
+      "reviewer": "independent QA",
+      "result": "56 native regular tests PASS, actual 34-fixture native test PASS separately: 57/57, no failures."
+    },
+    "actual_wasm": {
+      "reviewer": "independent QA",
+      "tests": [
+        "tests/player_appearance_wasm_e2e.mjs",
+        "tests/appearance_blink_wasm_e2e.mjs",
+        "tests/double_dodge_wasm_e2e.mjs",
+        "tests/appearance020_independent_wasm_qc.mjs",
+        "tests/appearance020_prior019_full_parity_qc.mjs"
+      ],
+      "result": "508 real Canvas draws all four identity actions/four facing/idle/walk/meditate/rest/riders and genuine crafted blade/fan/seal, no fake sword body for other weapons, actual PvE death/rebirth retains identity. 16 actual same-identity blink ghost cels; all variants and gate during pending/live action. 747 whole-state real prior0.19 parity samples, strip only explicit newly added appearance and gesture DTO fields; old NPC/mob visual/economy/all previous state retained."
+    },
+    "actual_http": {
+      "reviewer": "independent QA",
+      "tests": [
+        "tests/player_appearance_http_e2e.py",
+        "tests/double_dodge_http_e2e.py",
+        "tests/world_three_zone_stream_qc.mjs"
+      ],
+      "result": "actual native all four save-before-response, stale/unknown reject, deliberate filesystem atomic-write error rolls back with old raw bytes intact, exact restart; actual single delay185.6ms from ack, one60, double one100, hold132, cancel no displacement. Actual delayed HTTP JSON/raster decoder 36 requests/5,379,488 bytes."
+    },
+    "old_save_migration": {
+      "reviewer": "independent QA",
+      "result": "actual old0.19 genuine dropped-loot save, all4 cosmetic IDs retain entire durable state except ID; actual old0.2 genuine cold/progressed state and backup, old0.19 default selection; invalid saved ID rejected without overwrite, existing versioned old village migration still independently exercised. Exact final further rerun: 34 genuine old0.18 fixtures, 15 relocated/19 exact, all34 storage/currency pickups exactly once, invalid/future/modern invalid failclosed. Actual old0.2 newly blocked position and west-bank herb pass. Native 34-fixture all nonspatial parity."
+    },
+    "appearance_full_art": {
+      "reviewer": "independent QA",
+      "test": "tests/appearance020_art_independent_qc.py",
+      "result": "476 native actual cels total: 116 exact released male cels, each female/adult, elder and young 120 distinct source-exact cels (360 new), four portraits, four exact ripple. All new raw source hashes (8+7+7), reconstruction every raw crop nearest placement, exact pivot and foot platform geometry. Manual actual native images inspected four directions and all animation categories for each identity; same hair/outfit. 47 cumulative source provenance records incl 28 new. Browser placement pending."
+    },
+    "appearance_cosmetic_state": {
+      "reviewer": "independent QA",
+      "test": "tests/appearance020_independent_wasm_qc.mjs",
+      "result": "actual old0.19 emitted dropped currency and storage, baseline old reload normalization exact; cycle all four IDs, entire durable save byte-decoded equality after stripping only player.appearance; real pickup original unique container and currency once each; unknown appearance fails closed preserving prior initialized real save. Pending action cosmetic rejection leaves pending intact, cooldown cost exact. No class/stats/age simulation/economy/quest change."
+    },
+    "actual_prior_019_save": {
+      "reviewer": "independent QA",
+      "result": "real old0.19 game commands emit dropped bag/currency; new engine default male; full durable equality old reload vs new without appearance. Real each one-time pickup, duplicate rejected; all four ID persisted reload. 747 full prior0.19 control parity."
+    },
+    "actual_early_save": {
+      "reviewer": "independent QA",
+      "test": "tests/village019_early_save_independent_qc.mjs",
+      "result": "genuine Alpha0.2 cold / progressed realm1 swordXP3 and exact former position721.3989,359, durable gear/skills/inventory/cooldown, default cosmetic and village migration idempotent. Actual native raw backup from genuine progressed0.2 and restart preserves original bytes."
+    },
+    "actual_tap_hold_double": {
+      "reviewer": "independent QA",
+      "test": "tests/double_dodge_wasm_e2e.mjs",
+      "result": "actual 0.17 simulation seconds no displacement/cost; at0.18 commit one60, 20 stamina .8 cooldown; real two short releases one100/28/1.1 and one blink; actual held132/36/1.3 immediate release, held second suppresses first; cancel/reload/no pending persistence, depletion, river straight swept blocked/no safe landing no cost, legal seam remaps actual global event, joystick continues. All selected identities pass."
+    },
+    "actual_gesture_input": {
+      "reviewer": "independent QA",
+      "tests": [
+        "tests/floating_joystick_independent_qc.mjs",
+        "tests/double_dodge_wasm_e2e.mjs"
+      ],
+      "result": "1458 actual helper lower-left geometry cases; actual dash-first second joystick, latest direction, independent release and stop; two contact actual command sequence, dedicated ID ownership and duplicate reject. Native HTTP timings match. Managed touch emulation pending; no physical touch claim."
+    },
+    "geometry_world": {
+      "reviewer": "independent QA",
+      "test": "tests/world_qc_gate.py --scope appearance-mobility",
+      "result": "exact previous world catalog and all nonappearance content JSON byte hashes unchanged. 17 zones, 2 seams, 32 portals, 30 JSON chunks/16 rasters; all prior strict world/asset checks, exact no related world/economy content change. Actual prior boar lifetime and legal exterior seam/collider tests pass. Actual full West seam, both new rooms/altar/bed, ore/gather, dry lake collision and complete return pass; six actual native Canvas preprojected raster seam and inverse-pointer tests pass."
+    },
+    "streaming_budget": {
+      "reviewer": "independent QA",
+      "test": "tests/world_three_zone_stream_qc.mjs",
+      "result": "peak14 JSON/10 raster/7,237,632 decoded bytes, concurrency2/3, 36 HTTP/5,379,488B, 18/18 disposed. Not sustained phone FPS."
+    },
+    "hosted_production_bridge_controlled_fault": {
+      "reviewer": "independent QA",
+      "test": "tests/appearance020_hosted_rollback_independent_qc.mjs",
+      "result": "exact production adapter and actual WASM with only controlled clock/Storage fault injection, genuine real old0.19 raw loaded untouched, quota write failure youth CAS rolled back and original unchanged; actual youth success/reload, stale CAS reject, pending no write, actual single/double save once; real early0.2 raw backup/idempotence, injected backup quota fails before timer/no overwrite, deliberately invalid appearance fails closed before timer/no overwrite. This is fault harness evidence, not managed browser. Production-key managed browser pending.",
+      "source_verification": "Independently inspected exact mapped production-origin dist engine/adapter/game/style/map/atlas/chunk/ground/appearance/dash/posture/mount and all active identity/ripple image hashes match audited candidate. Hosted index differs from native only by version cache-busters and actual production adapter insertion. Isolated test harness/fixtures separate unreferenced files; never deploy."
+    },
+    "browser_desktop": {
+      "reviewer": "root + map_overlay actual managed-browser QA reports, reviewed by independent QA",
+      "result": "Exact final engine and prod adapter. Genuine old0.19 loaded V\u00e2n Du X519Y281 learned R/e/q, pill1. Actual four compatible presets, female filter2/young filter1, preview no mutate until Apply44px; youth preview actual portrait/body, save and actual brown coat. Root double click +100 x519\u2192619 y281 stamina100\u219272, rendered both ripple rings and young body; single +60 x679 y281. Original production-key persisted youth x679 y281 skills e/q/r pill1 rev1; direct reload same portrait/body/location. Map agent actual WASD+double x532.7999\u2192632.7999 one blink ID3, matching young-walk.png ghost and four ripple frames, hold +132 and single +60; reload youth retained. No game-origin JS errors reported."
+    },
+    "browser_portrait": {
+      "reviewer": "root + map_overlay actual managed-browser reports, reviewed by independent QA",
+      "viewport_px": [
+        390,
+        780
+      ],
+      "result": "Actual young portrait/body, 2\u00d72 four selectable cards, apply44px, preview/cancel preserves active identity. Actual double +100 x519\u2192619 stamina72, both ripple rings/matching ghost. Actual E pointer drag to invisible margin cancels no Qi/CD, then E spends9/CD5. Responsive HUD, no overlap, app JS errors0. Emulated viewport only, no physical touch."
+    },
+    "browser_landscape": {
+      "reviewer": "root + map_overlay actual managed-browser reports, reviewed by independent QA",
+      "viewport_px": [
+        780,
+        390
+      ],
+      "result": "Actual young selection, cards scroll unclipped, reload same x619 youth; root actual hold810ms +132 to751 stamina64, young dash pose. Map actual new road fixture x519\u2192619 blink100 matching ghost; observed3 frames before completion. E invisible margin cancel no Qi/CD, normal E spends9/CD5; small glyph19px outer64\u00d748 pointer-none. Responsive HUD, app JS errors0, managed viewport only."
+    },
+    "asset_placement": {
+      "reviewer": "independent actual art source/visual measurements plus root/map actual managed-browser reports",
+      "result": "476 real native identity cels exact, 4 portraits/4 ripple, all 4 IDs actually reachable in desktop/portrait/landscape selection. New youth actual matching portrait and brown-coat body preview no identity mutation until Apply, rendered correct active walking/dash/ghost and both ripple rings. Prior three identities independently visually inspected and all final four actual Canvas actions/mounts/other-weapon/rest 508 samples +16 blink-ghost samples verified. No false screenshot claim from independent reviewer."
+    },
+    "hosted_production_bridge": {
+      "reviewer": "root actual managed production-key reports plus independent exact source/hashes and actual WASM fault tests",
+      "adapter_sha256": "df9d803491f0ec95829a4cbe2683656d20083f50938c3d58d0cd7357c4eebf00",
+      "result": "Real old0.19 genuine fixture loads default male x519y281, retained prior e/q/r pill1; actual youth Apply persists original production key, road double +100 then single +60, stored youth x679y281 skills e/q/r pill1 revision1, direct reload same. Genuine old0.2 x264,83\u2192262,34 default male, exact original SHA8bee034394674c9613e6184b250e5e15f063f7abddd417b1fd26e532af791928 backup .pre-village-v1-1; prior backup SHA0300316e\u2026 unchanged, direct reload preserves same safe position and exactly two backup slots. Invalid appearance fixture raw SHA58d1282314824e150b1f1510804a3c2aea5ce4c72801dca14f6d1d9dc89a4d58 unchanged, visible failclosed message, no added backup. Independent verified fixture hashes equal reported SHA, exact 51 mapped origin artifacts all match audited candidate. Separate exact actual WASM production adapter fault harness validates quota-write rollback and quota-backup failclosed, genuine old019 and early02 bytes. No QA harness/fixtures referenced by actual production index."
+    }
+  },
+  "limits": [
+    "Final managed browser desktop/portrait/landscape and production-key evidence attributed to root and map_overlay reports, independent QA reviewed those results and exact source/runtime/fixture hashes, independently ran real native/WASM/HTTP and controlled adapter fault tests. Independent reviewer did not operate browser or create screenshots.",
+    "No physical Android/iOS hardware or real multi-touch hardware, device FPS/memory soak, multi-client load, production backup restore.",
+    "No arbitrary hair/outfit combinations or underlying age/class/stat mechanic; exactly four fully authored cosmetic preset choices.",
+    "No publication performed.",
+    "Mapped temporary origin test tree contains fixture files and qa-*.html/subfolder; exclude these from deployment. Published URL smoke remains release lead."
+  ],
+  "production_origin_actual_browser_artifacts": {
+    "engine.wasm": "1b6f0d16ad06d9988dd70ee2df01f20c0596b5928aaa787041447d60d4431749",
+    "local-engine.js": "df9d803491f0ec95829a4cbe2683656d20083f50938c3d58d0cd7357c4eebf00",
+    "index.html": "c6ac1367e4d78784ade43a022b8587b932a75899cd924c2e6c372a6df5d0fea5",
+    "game.js": "7c81037c54918bd09dcb4e08847f69c1448f652d634b850f0c78a7fc84b0d09c",
+    "style.css": "b18ed2a8a9854115e1290c21b0b622b0a46bfb22f8790c862b647c55138fb31f",
+    "world-map.html": "47d3d261545bf7c32eb579d23b4b9e4341667d988d9a294480b2dc0a8b0e47c4",
+    "local-atlas.json": "d97bd7990c0d49edc50814576da12ff4aeb166d4c77d355a4801daa610c1758c",
+    "chunks/index.json": "99be25f62aff1d65b67629109fbcb059a08676841b4df7f66e1a22b5e7fba764",
+    "ground/index.json": "98b61395eef57971ef0c6f1a6e09c59af4364ca6a054da1701539a5bca938fb9",
+    "appearance.js": "af7309979490e27043ef471532b459c2436cda95c09931d81c232ba0912a9b26",
+    "dash-gesture.js": "dff21ae14c555f6025679bf64e3b54784381f68fbdbbc3d3e6490191935b3109",
+    "player-strike-animation.js": "d9da2424a9b4658e7e4f701299659c3641d90c411ae735754a9eb2f9473f8668",
+    "mount-animation.js": "47b5610d1772d062bbf23be201a984993daa4ef818e716664f20d3ac885e460e",
+    "player-posture.js": "42107c5c54450563d55decf77b4706e2c59bab4e948bc634d672435fd88ee3fb",
+    "assets/player-customization/elder-flying-sword.png": "f78252d12ae8ed2afcd9b44d53109d26a17a908ef224586735010678751bb4a5",
+    "assets/player-customization/young-walk.png": "3667017dec92bc7aaea92a6ebd435239a09384fe9e6bed7e884c06a14e10c1c2",
+    "assets/swordsman-seated.png": "53f6f9c2712ed9b12da1ba4f1124b74a993841c3c87a52c594e588164863f288",
+    "assets/player-customization/young-horse.png": "2c570883aadedddbc62b01b49d421d7f5804dcde8838e9ba5179c506d108c604",
+    "assets/player-customization/young-posture.png": "9e50bc932472df6a496aaadd9562b59801000f9ed6ffb1cdd0f5d075a26d398a",
+    "assets/player-customization/female-sage-posture.png": "bcb28a9270815b5b7e66509510e1f24e94627d1ae381b2bbe7c5ff9b9673c973",
+    "assets/player-customization/young-flying-sword.png": "3fc047db42b81877b22824e2e5ae5fa1aac1b04bd0753db6d7d3cb9adbb7d040",
+    "assets/player-customization/young-punch.png": "df365510bd29ec934e7991e10b5a01f9609299192648900598337dc2d001dd7e",
+    "assets/swordsman-dash.png": "c29b110bfa83d3b8b10f599244523f9b94e470a8af812c4a44ef14b0cb0ab8b3",
+    "assets/player-customization/elder-dodge.png": "c1bc6ae8574567039a3a113cdb469ef823879fef87a4355bb3f1126302ffc7ea",
+    "assets/swordsman-strike.png": "b118c978a77ed0106ab5d929caf38ace1b07884bd8431528f20ac146045a6d65",
+    "assets/player-customization/young-kick.png": "aa8837246038252afd03c1ebaaf291495c3b70c1eccba97a019b4764082f72af",
+    "assets/player-customization/elder-kick.png": "4b154d52b1fda97233a7c520068b08186d7893519528373518f39779ea437ee8",
+    "assets/player-customization/female-sage-punch.png": "d70d355c3a4e0f21947a3f39f51aac3ddc9e127bb37c35c523659334b75a3c33",
+    "assets/player-customization/young-strike.png": "160ce6a43c3effe362d7efb7b803e88c86db3de09f02b1432eff704cf73fcaa1",
+    "assets/player-customization/elder-strike.png": "8e4886e1647e1e58c7281dd6846e04370944cf596eeef4ca8ed14c85c6b71118",
+    "assets/player-customization/female-sage-horse.png": "04b8a5d5a8a3be57f27ae08e909f7ca2b13cf11e6449ba102d06361731557c6c",
+    "assets/player-customization/elder-punch.png": "5db4190851ec8d08fda7ff30199600cec2ec0c140d0bfcdbac720aa1939b79da",
+    "assets/player-customization/young-dodge.png": "fdbef03162385d853350923f4daf5f120a2bbcb0c76b5304d20dbe6fd620715f",
+    "assets/fx-blink-ripple.png": "a696090b79ef3ea9a066904c5abf56cfa37d704ac0d09fcc49ac9be0c7fc6d5b",
+    "assets/player-customization/young-portrait.png": "314b9aac805942cd95d95ef078c2e00e93e6e2d5aa0b28458d264af511541b3f",
+    "assets/swordsman-kick.png": "5d137e4bcfb033cc977359ed164fba0433f0a83ebe7212a16cdd87a1fb4a9bc5",
+    "assets/mount-flying-sword.png": "f77a514943c7827cff498eed7a4416f71c55506aadb4fe2555b511105a473117",
+    "assets/swordsman-punch.png": "f96bc9f106d00e2eee84f5bc880087c4ce465e486806ff9d28e544221fcd08be",
+    "assets/player-customization/female-sage-dodge.png": "ae920100a47a86674dbf086713dddfc5aed44db05a3919fa4362abc124ffa311",
+    "assets/player-customization/female-sage-kick.png": "68945309bfe9f842aeea8ae261ee209bee3a2eb6a5720ab43f1eb2136e811c1d",
+    "assets/player-customization/elder-walk.png": "1e8b25c6fd62fd3133eb327ca346ad911d9fa2cb707719bee90f6ffbe6b669ca",
+    "assets/player-customization/elder-horse.png": "f669a114b5c0bdc342cdfc1ea6d821eee6eb7a556721add43d398085b97efa5e",
+    "assets/player-customization/elder-portrait.png": "a7285845223fc62473d3c9e680d1b4f8402f824faf2012708fce4213a2998bbb",
+    "assets/swordsman.png": "51f04c8b98dae3b2986bb20d96fd802d715df426dfe0d061ee6accb0c818f843",
+    "assets/player-customization/female-sage-flying-sword.png": "c2c8b0b980f31e439b3433405a414439eba79bc11cfd506193062265ee5688c8",
+    "assets/player-customization/female-sage-walk.png": "e9ede6ae5f93a00f0a6fa702f26d677376e28726dbcc0dc0ea38d337e1d6029b",
+    "assets/player-customization/female-sage-strike.png": "4604e92e01cc3ea8ec453e9c4e582ed17320f6692d9e3ea14f61fda96d41eb2c",
+    "assets/mount-horse.png": "2747dbc8905c71986b9eac8682a5e7d72d3624e6e19f995905b10b0c2518f3a9",
+    "assets/player-customization/female-sage-portrait.png": "de14c1843ab260fc4453aecec0313ddb7418ef6a8d3285b5c15cc78f52a7bef3",
+    "assets/ui/thuy-mac/demo/portrait-van-du.png": "57c4cf0d18eb88878afe9eaa775a57e0b25e6036bc3c2c9c0cdb66a4076efff6",
+    "assets/player-customization/elder-posture.png": "487fcc687ac78ee69d2bb8d4c24e2171724615ec142dc9953f02c3bce7dfe563"
+  },
+  "integration_broad_results": {
+    "reviewer": "integration lead exact final actual suite, verified raw summary by independent QA",
+    "count": 88,
+    "failed": 0,
+    "results_sha256": "ff6267a3b96d8ab92eb26eeb20964833254c48b8569fea5ab0c6f41aca343c38"
+  },
+  "signoff": {
+    "reviewer_role": "independent world QA/QC lead",
+    "decision": "APPROVE_ALPHA_APPEARANCE_MOBILITY_SCOPE_ONLY",
+    "no_P0_P1": true,
+    "date_utc": "2026-12-30",
+    "engine_sha256": "1b6f0d16ad06d9988dd70ee2df01f20c0596b5928aaa787041447d60d4431749",
+    "production_adapter_sha256": "df9d803491f0ec95829a4cbe2683656d20083f50938c3d58d0cd7357c4eebf00",
+    "production_certification": false
+  }
+}

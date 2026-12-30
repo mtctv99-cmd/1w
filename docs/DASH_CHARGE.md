@@ -13,3 +13,6 @@ Owner reports Lướt fails while joystick moving, range too short, wants charge
 - Actual built WASM: `tests/dash_charge_wasm_e2e.mjs` + `tests/basic_combat_wasm_e2e.mjs` against prior Alpha0.15 WASM passed. Distinct contact ownership is tested in the actual client input helper combined with actual WASM movement; this is not touch hardware verification. Includes stamina affordability, mount denial, ignored forged duration and migration.
 - Actual native Axum HTTP: `tests/dash_charge_http_e2e.py` and `tests/basic_combat_http_e2e.py` passed (real elapsed ticks, held walking, cooldown, release, cancellation, restart).
 - TypeScript build passed. Actual browser acceptance script `tests/verify-dash-browser.mjs <isolated-game-url>` prepared, not run here because local Chromium wrapper has no executable. It uses real CDP contact events and actual state, checks desktop and mobile, reports partial-finger-release limitations; no simulated DOM input is reported as hardware verification.
+
+## Current 0.20 extension
+The direct legacy commands and hold values above remain valid. The modern Lướt button/Space additionally classifies quick contacts in Rust within .18s, with a distinct one-event 100px blink; single tap commits once after the bounded window. See [DOUBLE_DODGE_GESTURES](DOUBLE_DODGE_GESTURES.md).

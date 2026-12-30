@@ -9,7 +9,7 @@ from PIL import Image
 P=argparse.ArgumentParser()
 P.add_argument("--candidate",type=Path,default=Path(__file__).resolve().parents[1],help="candidate repo root, defaults to checkout containing this script")
 P.add_argument("--previous",type=Path,required=True)
-P.add_argument("--scope",choices=("alpha16","static-alpha","geography-expansion","village-rebuild","production"),default="alpha16")
+P.add_argument("--scope",choices=("alpha16","static-alpha","geography-expansion","village-rebuild","appearance-mobility","production"),default="alpha16")
 P.add_argument("--evidence",type=Path,help="reviewed build-bound release evidence JSON (see docs)")
 A=P.parse_args();R=A.candidate.resolve();OLD=A.previous.resolve()
 if A.scope=="alpha16":A.scope="static-alpha"
@@ -200,6 +200,21 @@ def world(loc):
         check(not MET["world"]["new_active_zones"] and set(rebuilt)==set(contract["rooms"]),
               "VILLAGE_REBUILD_SCOPE","exactly 12 authorized existing interior bounds, no new active zones")
         MET["world"]["approved_rebuilt_rooms"]=sorted(rebuilt)
+    elif A.scope=="appearance-mobility":
+        # Cosmetic/action update is NOT permission for geography, economy or
+        # unrelated save-data changes. Compare exact released data files.
+        check(not MET["world"]["new_active_zones"] and cat==old,
+              "COSMETIC_WORLD_CATALOG_DRIFT","appearance update cannot alter world catalog","P0")
+        old_data={p.relative_to(OLD).as_posix():sha(p) for p in (OLD/"content").rglob("*.json") if p.is_file()}
+        new_data={p.relative_to(R).as_posix():sha(p) for p in (R/"content").rglob("*.json") if p.is_file() and p.name!="player_appearance.json"}
+        check(old_data==new_data,"COSMETIC_DOMAIN_CONTENT_DRIFT","non-appearance authored data changed","P0")
+        appearance=read("content/player_appearance.json")
+        by={p["id"]:p for p in appearance}
+        check(set(by)=={"male_adult_van_du","female_adult_sage","male_elder_taoist","female_young_traveler"} and len(appearance)==4,"APPEARANCE_ACTIVE_IDENTITIES","exact reviewed authored presets")
+        for p in appearance:
+            for k in ("portrait","walk","strike","punch","kick","dodge","posture","horse","flying_sword"):
+                safe_data(p["art"][k],R/"web/assets")
+        MET["world"]["reviewed_appearance_ids"]=sorted(by)
     elif A.scope!="static-alpha":
         for zid in MET["world"]["new_active_zones"]:
             z=active[zid]
@@ -324,6 +339,11 @@ def evidence():
     if A.scope=="village-rebuild":
         for k in ("actual_early_save","actual_prior_017_save","actual_prior_018_save","actual_native_backup","hosted_production_bridge","strict_building_scale"):
             check(e.get("checks",{}).get(k)=="pass","VILLAGE_MIGRATION_EVIDENCE_NOT_PASS",k)
+    if A.scope=="appearance-mobility":
+        for path in ("content/player_appearance.json","web/appearance.js","web/dash-gesture.js","web-hosted/local-engine.js"):
+            check(path in bound,"APPEARANCE_CLIENT_HASH_UNBOUND",path)
+        for k in ("appearance_full_art","appearance_cosmetic_state","actual_prior_019_save","actual_early_save","hosted_production_bridge","actual_tap_hold_double","actual_gesture_input"):
+            check(e.get("checks",{}).get(k)=="pass","APPEARANCE_MOBILITY_EVIDENCE_NOT_PASS",k)
     if A.scope=="production":
         for k in ["physical_android","physical_ios","target_device_performance","multi_client_load","backup_restore"]:
             check(e.get("checks",{}).get(k)=="pass","PRODUCTION_EVIDENCE_MISSING",k)

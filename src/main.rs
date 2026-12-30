@@ -58,10 +58,12 @@ async fn world(AxState(a): AxState<App>) -> Json<World> {
 }
 async fn command(AxState(a): AxState<App>, Json(cmd): Json<Command>) -> (StatusCode, Json<Reply>) {
     let mut g = a.game.lock().unwrap();
-    let explicit_save = matches!(&cmd, Command::Save);
+    let appearance_change=matches!(&cmd,Command::SetAppearance(_));
+    let previous_appearance=g.player.appearance.clone();
+    let explicit_save = matches!(&cmd, Command::Save)||appearance_change;
     let result = g.command(cmd).and_then(|_| {
         if explicit_save {
-            save_game(&g.save_data(), &a.save).map_err(|e| e.to_string())
+            save_game(&g.save_data(), &a.save).map_err(|e| {if appearance_change{g.player.appearance=previous_appearance;}e.to_string()})
         } else {
             Ok(())
         }

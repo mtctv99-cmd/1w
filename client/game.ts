@@ -1,12 +1,13 @@
 import { projectY, unprojectY, warpPixels, TERRAIN_Z_SCALE, type ElevationSurface } from "./elevation.js";
 import { SkillCooldown } from "./skill-cooldown.js";
 import { FloatingJoystick, inMovementQuarter, type StickRect } from "./floating-joystick.js";
-import { PlayerPostureArt } from "./player-posture.js";
+import { playerPosture } from "./player-posture.js";
+import { AppearanceLibrary, appearanceWalk, appearanceAge, appearanceSex, type AppearancePreset } from "./appearance.js";
 import { BoarAnimationArt, type MobVisualSnapshot, type BoarPose } from "./boar-animation.js";
 import { poiActionAvailable } from "./interaction-hud.js";
 import { DashGesture, type DashSource, type DashContact, type DashDirection } from "./dash-gesture.js";
 import { minimapProjection, miniPoint, inMiniView, minimapArrow, type MiniProjection } from "./minimap.js";
-import { MountAnimationLibrary, type MountTraversal } from "./mount-animation.js";
+import { mountPose, drawMountFrame, type MountTraversal } from "./mount-animation.js";
 import { QuickTap } from "./quick-tap.js";
 import { AimGesture, castAimMode, isCastSlot, eligibleIds, nearestSelectable, autoAim, direction, previewGeometry, inBox, type Aim, type CastSlot, type AimMetadata } from "./combat-aim.js";
 import { GroundRasterStream, groundRenderPolicy } from "./ground-raster-stream.js";
@@ -58,6 +59,7 @@ type World = {
 };
 type Player = {
   name: string;
+  appearance:{preset_id:string};
   x: number;
   y: number;
   facing: string;
@@ -154,7 +156,7 @@ type TechniqueView = AimMetadata & {
 type MountKind = "horse"|"flying_sword";
 type TraversalOption = {kind:MountKind;item_id:string;name:string;owned:boolean;realm_required:number;unlocked:boolean;can_select:boolean;acquisition:string;price_stones:number;recipe_ore:number;can_acquire:boolean};
 type TraversalState = {mode:"ground"|MountKind;selected:MountKind|null;altitude_px:number;speed_px_per_second:number;can_toggle:boolean;reason:string|null;options:TraversalOption[]};
-type DodgeChargeView={charging:boolean;held_seconds:number;max_charge_seconds:number;held_fraction:number;fraction:number;distance_px:number;stamina_cost:number;cooldown_seconds:number;evade_seconds:number;base_distance_px:number;max_distance_px:number;can_begin:boolean;reason:string|null};
+type DodgeChargeView={charging:boolean;held_seconds:number;max_charge_seconds:number;held_fraction:number;fraction:number;distance_px:number;stamina_cost:number;cooldown_seconds:number;evade_seconds:number;base_distance_px:number;max_distance_px:number;can_begin:boolean;reason:string|null;pending_tap?:boolean;pending_seconds?:number;double_window_seconds?:number;tap_max_seconds?:number;blink_distance_px?:number;blink_stamina_cost?:number;blink_cooldown_seconds?:number};
 type State = {
   elevation?:{datum:string;ground_z_px:number;player_z_px:number;clearance_px:number;ground_grade:number;landable:boolean};
   dodge_charge?:DodgeChargeView;
@@ -163,6 +165,8 @@ type State = {
   chunk_interest?: ChunkInterest;
   exterior?: {space_id:string;origin_px:[number,number];player_global:[number,number];visible_zones:{zone_id:string;origin_px:[number,number];npcs:Npc[];mobs:Mob[];resource_timers:Record<string,number>;ground_loot?:GroundLoot[];corpses?:Corpse[]}[]}|null;
   player: Player;
+  appearance_catalog:AppearancePreset[];
+  appearance_reason?:string|null;
   ground_loot?: GroundLoot[];
   corpses?: Corpse[];
   item_catalog?: ItemDefinition[];
@@ -187,7 +191,7 @@ type State = {
 };
 type Cmd = Record<string, unknown> & { type: string };
 type CharacterTab = "cult" | "inventory" | "skill" | "craft" | "settings";
-type PanelKind = CharacterTab | "guide";
+type PanelKind = CharacterTab | "guide" | "appearance";
 const uiSettingsKey = "1w-ui-settings-v1";
 const uiDefaults = {
   minimapPosition: true,
@@ -290,21 +294,29 @@ function releaseGround(){clearProjected();for(const canvas of groundCache.values
 window.addEventListener("pagehide",()=>groundRasters.clear());
 const miniBase = document.createElement("canvas"),
   mbc = miniBase.getContext("2d")!;
-const portraitArt = new Image();
-portraitArt.src = "assets/ui/thuy-mac/demo/portrait-van-du.png";
-const sprite = new Image();
-sprite.src = "assets/swordsman.png";
-const strikeSprite = new Image();
-strikeSprite.src = "assets/swordsman-strike.png";
-const playerActionArt:Record<PlayerActionKind,HTMLImageElement>={
-  strike:strikeSprite,punch:new Image(),kick:new Image(),dodge:new Image(),
-};
-playerActionArt.punch.src="assets/swordsman-punch.png";
-playerActionArt.kick.src="assets/swordsman-kick.png";
-playerActionArt.dodge.src="assets/swordsman-dash.png";
+const appearances=new AppearanceLibrary();
+const mountShadows={horse:new Image(),flying_sword:new Image()};
+mountShadows.horse.src="assets/mount-horse-shadow.png";
+mountShadows.flying_sword.src="assets/mount-flying-sword-shadow.png";
+let shownAppearance="",appearanceBlocked=false;
+function confirmedPreset(s:State=state){return s.appearance_catalog?.find(p=>p.id===s.player.appearance?.preset_id);}
+async function prepareAppearance(s:State){
+ const preset=confirmedPreset(s);if(!preset){appearanceBlocked=true;throw Error("Diện mạo đã lưu không có trong danh mục.");}
+ try{await appearances.load(preset,state?.player.appearance?.preset_id);appearanceBlocked=false;}
+ catch(e){appearanceBlocked=true;showToast("Không tải đủ ảnh diện mạo. Giữ nguyên bản lưu.");throw e;}
+}
+function refreshPortrait(){
+ const preset=confirmedPreset(),images=preset&&appearances.get(preset.id);
+ if(!images||appearanceBlocked){pc.clearRect(0,0,portrait.width,portrait.height);delete portrait.dataset.appearance;shownAppearance="";return;}
+ if(shownAppearance===preset.id)return;
+ pc.clearRect(0,0,portrait.width,portrait.height);pc.imageSmoothingEnabled=false;
+ pc.drawImage(images.portrait,0,0,portrait.width,portrait.height);
+ portrait.dataset.appearance=preset.id;shownAppearance=preset.id;
+}
 const swordStrikeClock = new SwordStrikeClock();
 const swordArcClock = new SwordStrikeClock();
 let renderedSwordArc:StrikePose|null=null;
+const blinkDrawnFrames=new Set<number>();
 const drawnStrikeDiagnostics = new DrawnStrikeDiagnostics();
 let renderedStrike: StrikePose | null = null;
 const artAssets: Record<string, HTMLImageElement> = {};
@@ -357,6 +369,7 @@ const sceneAssetNames=new Set([
   "fx-linh-chan",
   "fx-phong-nhan",
   "fx-sword-swing",
+  "fx-blink-ripple",
   "npc-sprites",
 ]);
 const sceneUse=new Map<string,number>();
@@ -384,7 +397,7 @@ function trimSceneArt(){
   }
   cv.dataset.sceneAssetCount=String(sceneUse.size);cv.dataset.sceneAssetBytes=String(Math.max(0,total));
 }
-for(const n of ["mob-boar","fx-linh-chan","fx-phong-nhan","fx-sword-swing","npc-sprites"])sceneArt(n);
+for(const n of ["mob-boar","fx-linh-chan","fx-phong-nhan","fx-sword-swing","fx-blink-ripple","npc-sprites"])sceneArt(n);
 function asset(
   c: CanvasRenderingContext2D,
   id: string,
@@ -1087,8 +1100,6 @@ function drawMob(c: CanvasRenderingContext2D, m: Mob, pose?:BoarPose|null) {
     fill(c, x - 12, y - 32, (24 * m.hp) / m.max_hp, 1, "#d07a66");
   }
 }
-const mountAnimations=new MountAnimationLibrary();
-const postureArt=new PlayerPostureArt();
 function drawChar(
   c: CanvasRenderingContext2D,
   x: number,
@@ -1099,8 +1110,13 @@ function drawChar(
   traversal: MountTraversal | undefined,
 ) {
   delete cv.dataset.playerPostureAction;delete cv.dataset.playerPostureRow;
-  const mount=mountAnimations.draw(c,x,y,traversal,p.facing,moving,now);
+  const preset=confirmedPreset(),images=preset&&appearances.get(preset.id);
+  if(!preset||!images||appearanceBlocked){delete cv.dataset.playerAppearance;delete cv.dataset.playerBodyAsset;cv.dataset.appearanceError="true";return;}
+  delete cv.dataset.appearanceError;cv.dataset.playerAppearance=preset.id;
+  const mountFrame=mountPose(traversal,p.facing,moving,now);
+  const mount=mountFrame?drawMountFrame(c,images[mountFrame.mode],mountShadows[mountFrame.mode],mountFrame,x,y):null;
   if(mount){
+    cv.dataset.playerBodyAsset=preset.art[mount.mode];
     cv.dataset.playerMountMode=mount.mode;
     cv.dataset.playerMountFrame=String(mount.frame);
     cv.dataset.playerMountFacing=mount.facing;
@@ -1126,13 +1142,14 @@ function drawChar(
     "#49644a",
   );
   let row: Record<string, number> = { down: 0, left: 1, right: 2, up: 3 },
-    frame = moving && !strike ? [0, 1, 2, 1][Math.floor(now / 105) % 4] : 1;
+    frame = appearanceWalk(preset,moving&&!strike,now);
   // A real successful Rust action selects the corresponding authored body
   // atlas; attacks never start from raw key/pointer intent.
-  const actionArt=strike?playerActionArt[strike.kind]:undefined;
+  const actionArt=strike?images[strike.kind]:undefined;
   if (strike && actionArt?.complete && actionArt.naturalWidth === STRIKE_CELL * 4 && actionArt.naturalHeight === STRIKE_CELL * 4) {
     c.drawImage(actionArt, strike.frame * STRIKE_CELL, strike.row * STRIKE_CELL,
       STRIKE_CELL, STRIKE_CELL, xx - STRIKE_FEET[0], yy - STRIKE_FEET[1], STRIKE_CELL, STRIKE_CELL);
+    cv.dataset.playerBodyAsset=preset.art[strike.kind];
     cv.dataset.playerAttackFrame=String(strike.frame);
     cv.dataset.playerAttackFacing=strike.facing;
     cv.dataset.playerAttackId=String(strike.id);
@@ -1145,29 +1162,15 @@ function drawChar(
     cv.dataset.playerAttackLastFacing=last.facing!;
     cv.dataset.playerAttackLastFrameCount=String(last.frameCount);
   } else {
-    const posture=postureArt.draw(c,xx,yy,p,moving,!!strike,traversal?.mode);
-    if(posture){cv.dataset.playerPostureAction=posture.action;cv.dataset.playerPostureRow=String(posture.row);}
-    else if (sprite.complete && sprite.naturalWidth)
-    c.drawImage(
-      sprite,
-      frame * 32,
-      (row[p.facing] || 0) * 40,
-      32,
-      40,
-      xx - 16,
-      yy - 38,
-      32,
-      40,
-    );
-  else
-    npc(c, {
-      id: "player",
-      name: p.name,
-      kind: "apothecary",
-      x: xx,
-      y: yy,
-      description: "",
-    });
+    const posture=playerPosture(p,moving,!!strike,traversal?.mode);
+    if(posture){
+      c.drawImage(images.posture,posture.column*32,posture.row*40,32,40,xx-16,yy-38,32,40);
+      cv.dataset.playerBodyAsset=preset.art.posture;
+      cv.dataset.playerPostureAction=posture.action;cv.dataset.playerPostureRow=String(posture.row);
+    }else{
+      c.drawImage(images.walk,frame*32,(row[p.facing]||0)*40,32,40,xx-16,yy-38,32,40);
+      cv.dataset.playerBodyAsset=preset.art.walk;
+    }
   }
   if (p.meditating&&p.alive&&!moving&&!strike) {
     c.save();
@@ -1346,6 +1349,28 @@ function effect(c: CanvasRenderingContext2D, e: Fx) {
     const progress = 1 - clamp(e.ttl / 2, 0, 1),
       frame = Math.min(3, Math.floor(progress * 4));
     drawFxFrame(c, "fx-linh-chan", frame, e.x, e.y - 10, 0, 96);
+  } else if (e.kind === "blink") {
+    const progress=1-clamp(e.ttl/.36,0,1),frame=Math.min(3,Math.floor(progress*4));
+    // A brief visual afterimage uses the real generated player cel,
+    // not a second actor or damage event. Position is the actual origin.
+    const preset=confirmedPreset(),ghost=preset&&appearances.get(preset.id)?.walk;
+    if(preset&&ghost?.complete&&ghost.naturalWidth&&!appearanceBlocked){
+      const row=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:0);
+      c.globalAlpha=.36*(1-progress);
+      c.drawImage(ghost,appearanceWalk(preset,false,now)*32,row*40,32,40,Math.round(e.x)-16,Math.round(e.y)-38,32,40);
+      cv.dataset.playerBlinkAppearance=preset.id;
+      cv.dataset.playerBlinkGhostAsset=preset.art.walk;
+    }
+    c.globalAlpha=clamp(e.ttl/.07,0,1);
+    drawFxFrame(c,"fx-blink-ripple",frame,e.x,e.y-3,0,64);
+    drawFxFrame(c,"fx-blink-ripple",frame,e.tx,e.ty-3,0,64);
+    const ripple=artAssets["fx-blink-ripple"];
+    if(ripple?.complete&&ripple.naturalWidth===256&&ripple.naturalHeight===64){
+      if(cv.dataset.playerBlinkLastId!==String(e.id)){blinkDrawnFrames.clear();cv.dataset.playerBlinkLastId=String(e.id);}
+      blinkDrawnFrames.add(frame);
+      cv.dataset.playerBlinkLastFrame=String(frame);
+      cv.dataset.playerBlinkLastFrameCount=String(blinkDrawnFrames.size);
+    }
   } else if (e.kind === "strike") {
     const strike = renderedSwordArc;
     if (strike?.id === e.id) {
@@ -1420,6 +1445,7 @@ function effect(c: CanvasRenderingContext2D, e: Fx) {
   c.restore();
 }
 let lastCanvasViewport="";
+let shownBlinkId:number|null=null;
 function resize() {
   const r=cv.getBoundingClientRect();
   const nextViewport=r.width+"x"+r.height;
@@ -1507,7 +1533,9 @@ function render(t: number) {
     let prevX = shownX,
       prevY = shownY;
     const actualDash=state.effects.some(e=>e.kind==="dodge"&&e.ttl>0);
-    if (Math.hypot(dx, dy) > 100 && !actualDash) {
+    const blink=state.effects.find(e=>e.kind==="blink"&&e.ttl>0);
+    if (blink&&blink.id!==shownBlinkId){shownBlinkId=blink.id;shownX=gx;shownY=gy;}
+    else if (Math.hypot(dx, dy) > 100 && !actualDash) {
       shownX = gx;
       shownY = gy;
     } else {
@@ -2219,7 +2247,7 @@ const skillInfo = () => {
       icon: "dodge",
       cd: "dodge",
       duration: 1.3,
-      description: "Bấm-thả lướt 60px; giữ đến 0,75s rồi thả lướt tối đa 132px. Hướng theo joystick/WASD, tiêu hao thể lực.",
+      description: "Chạm: lướt 60px. Giữ đến 0,75s: tối đa 132px. Hai chạm nhanh: dịch chuyển tối đa 100px. Cùng hồi chiêu, không xuyên địa hình.",
     },
     mount: {
       name: state.traversal?.mode&&state.traversal.mode!=="ground"?"Xuống":"Ngự",
@@ -2474,6 +2502,8 @@ $("quickItemsToggle").onclick=()=>{
 };
 function hud() {
   const p = state.player;
+  refreshPortrait();
+  if(panel==="appearance")refreshAppearanceAction();
   setText($("playerName"), p.name);
   setText($("realm"), state.realm_name);
   const derived=state.progression?.derived;
@@ -2581,7 +2611,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.19.0 · ${world.name}`;
+  document.title = `1W Alpha 0.20.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2653,6 +2683,8 @@ function scheduleZoneRecovery() {
 }
 async function setState(s: State) {
   if (s.time < latestTime && connected && !zoneLoading) return;
+  if(!appearances.get(s.player.appearance?.preset_id)||appearanceBlocked)await prepareAppearance(s);
+  appearances.pin(s.player.appearance.preset_id);
   const space=s.exterior?.space_id??s.world_id;
   if (!world || stream.spaceId!==space || zoneLoading) {
     const previous = world?.id;
@@ -2708,13 +2740,15 @@ async function setState(s: State) {
 // an outdoor owner seam. Local-target actions queued for the old owner are
 // invalid after crossing; continuous direction input remains valid.
 let commandTail: Promise<void> = Promise.resolve();
-function send(cmd: Cmd, silent = false): Promise<boolean> {
+function send(cmd: Cmd, silent = false, before?:()=>Promise<boolean>): Promise<boolean> {
   if (!ready || zoneLoading) return Promise.resolve(false);
   const epoch = zoneEpoch,owner=state.world_id;
   const dashEpoch=dashInputEpoch;
   const next = commandTail.then(async () => {
     if (epoch !== zoneEpoch || zoneLoading) return false;
-    if(["dodge_begin","dodge_release"].includes(cmd.type)&&dashEpoch!==dashInputEpoch)return false;
+    if(["dodge_begin","dodge_release","dodge_gesture_begin","dodge_gesture_release"].includes(cmd.type)&&dashEpoch!==dashInputEpoch)return false;
+    if(before&&!await before())return false;
+    if(["dodge_begin","dodge_release","dodge_gesture_begin","dodge_gesture_release"].includes(cmd.type)&&dashEpoch!==dashInputEpoch)return false;
     if(!["input","mount","save","respawn","dodge_cancel"].includes(cmd.type)){
       const why=groundActionBlock(state);
       if(why){if(!silent)showToast(why);return false;}
@@ -2792,6 +2826,11 @@ let dashInputEpoch=0;
 const dashBeginPromises=new WeakMap<DashContact,Promise<boolean>>();
 let dashPointerEl:HTMLButtonElement|null=null;
 let dashCommitInFlight=false;
+let dashGestureReleasesInFlight=0;
+let dashLocalCueUntil=0, dashCueSuppressed=false;
+const dashPressTimes=new WeakMap<DashContact,number>();
+const enhancedDash=()=>!!state?.dodge_charge?.double_window_seconds;
+function awaitingSecondDash(){return !dashCueSuppressed&&!state?.cooldowns?.dodge&&(!!state?.dodge_charge?.pending_tap||performance.now()<dashLocalCueUntil)}
 function dashSpace(){return state?.exterior?.space_id??state?.world_id??"";}
 function rawDashDirection():DashDirection{
  const dx=(keys.has("d")?1:0)-(keys.has("a")?1:0)+joystick.dx;
@@ -2810,15 +2849,22 @@ function syncDashUi(){
  const labelEl=button?.querySelector<HTMLElement>("span");
  if(!button||!meter||!labelEl||!state)return;
  const d=state.dodge_charge,charging=!!dashGesture.active&&!!d?.charging;
+ const pending=enhancedDash()&&!dashGesture.active&&awaitingSecondDash();
+ if(state.cooldowns?.dodge)dashLocalCueUntil=0;
+ button.classList.toggle("dash-pending",pending);
+ if(pending)cv.dataset.dashPending="true";else delete cv.dataset.dashPending;
  meter.hidden=!charging;
  meter.style.setProperty("--dash-charge",String(d?.fraction??0));
  button.classList.toggle("dash-held",!!dashGesture.active);
  if(charging){
    setText(labelEl,Math.round(d!.distance_px)+"px");
    button.setAttribute("aria-label","Đang tụ lực lướt "+Math.round(d!.distance_px)+" điểm");
+ }else if(pending){
+   setText(labelEl,"×2");
+   button.setAttribute("aria-label","Chạm lần nữa để dịch chuyển nhanh");
  }else{
    setText(labelEl,touchMode()?"Lướt":"Thân pháp");
-   button.setAttribute("aria-label","Lướt · bấm-thả hoặc giữ Space");
+   button.setAttribute("aria-label",enhancedDash()?"Lướt · chạm, giữ hoặc chạm hai lần":"Lướt · bấm-thả hoặc giữ Space");
  }
  if(charging){
    cv.dataset.dashCharging="true";cv.dataset.dashFraction=String(d!.fraction);
@@ -2833,22 +2879,30 @@ function releaseDashCapture(contact:DashContact){
 }
 function cancelDashCharge(notify=true){
  dashInputEpoch++;
+ const hadPending=awaitingSecondDash()||dashGestureReleasesInFlight>0;
+ dashLocalCueUntil=0;dashCueSuppressed=true;
  const contact=dashGesture.cancel();
- if(contact){releaseDashCapture(contact);syncDashUi();}
- if(notify&&(contact||state?.dodge_charge?.charging)&&ready&&!zoneLoading)void send({type:"dodge_cancel"},true);
+ if(contact)releaseDashCapture(contact);
+ syncDashUi();
+ if(notify&&(contact||hadPending||state?.dodge_charge?.pending_tap||state?.dodge_charge?.charging)&&ready&&!zoneLoading)void send({type:"dodge_cancel"},true);
 }
 function startDash(source:DashSource,el?:HTMLButtonElement):boolean{
  if(!ready||zoneLoading||!state.player.alive||panel||worldMapDialog.open||dashCommitInFlight)return false;
  if(state.traversal?.mode&&state.traversal.mode!=="ground"){showToast("Xuống ngựa/kiếm trước khi lướt.");return false;}
- if(state.dodge_charge&&!state.dodge_charge.can_begin){showToast(state.dodge_charge.reason||"Thân pháp đang hồi.");return false;}
+ // The next contact may arrive before the first release HTTP reply.
+ // CommandTail serializes begin/release, and Rust is still authoritative.
+ if(state.dodge_charge&&!state.dodge_charge.can_begin&&!(enhancedDash()&&dashGestureReleasesInFlight>0&&awaitingSecondDash())){
+   showToast(state.dodge_charge.reason||"Thân pháp đang hồi.");return false;
+ }
  const d=fallbackDashDirection(),contact=dashGesture.start(source,dashSpace(),d,joystick.pointer);
  if(!contact)return false;
+ dashPressTimes.set(contact,performance.now());dashCueSuppressed=false;
  cancelCombatAim();for(const q of quickContacts)q.cancel();
  if(source.kind==="pointer"&&el){
    dashPointerEl=el;
    try{el.setPointerCapture(source.id)}catch{cancelDashCharge(false);return false}
  }
- const promise=state.dodge_charge?send({type:"dodge_begin",...d}):Promise.resolve(true);
+ const promise=state.dodge_charge?send({type:enhancedDash()?"dodge_gesture_begin":"dodge_begin",...d}):Promise.resolve(true);
  dashBeginPromises.set(contact,promise);
  void promise.then(ok=>{
    if(dashGesture.active!==contact)return;
@@ -2863,6 +2917,18 @@ function releaseDash(source:DashSource){
  if(!contact)return;
  releaseDashCapture(contact);
  const d=rawDashDirection(); // actual latest held keys/joystick; zero = Rust last charge direction
+ if(enhancedDash()){
+   // Release physical contact immediately; enqueue authority release
+   // synchronously behind its begin, not behind a network-response wait.
+   if(!dashGesture.detachReleased(contact))return;
+   const held=(performance.now()-(dashPressTimes.get(contact)??performance.now()))/1000;
+   dashLocalCueUntil=held<=(state.dodge_charge?.tap_max_seconds??0.18)?performance.now()+(state.dodge_charge?.double_window_seconds??0.18)*1000:0;
+   dashGestureReleasesInFlight++;syncDashUi();
+   void send({type:"dodge_gesture_release",...d},false,()=>dashBeginPromises.get(contact)??Promise.resolve(false)).then(ok=>{
+      if(!ok)dashLocalCueUntil=0;
+   }).finally(()=>{dashGestureReleasesInFlight--;syncDashUi()});
+   return;
+ }
  void(async()=>{
    const ok=await(dashBeginPromises.get(contact)??Promise.resolve(false));
    if(!ok||dashGesture.active!==contact||contact.space!==dashSpace())return;
@@ -2952,6 +3018,7 @@ function selectTargetLock(p:{x:number;y:number}){
 function aimActive(){return !!castGesture.active||!!keyboardAim}
 function syncAimUi(){
  aimCancel.hidden=!aimActive();
+ if(aimCancel.hidden)aimCancel.classList.remove("is-canceling");
  for(const btn of skillButtons){
    const slot=castGesture.active?.slot??keyboardAim?.slot;
    btn.classList.toggle("aim-active",!!slot&&btn.dataset.skill===slot);
@@ -3035,6 +3102,7 @@ function drawCombatAim(c:CanvasRenderingContext2D){
    }
  };
  const canceling=active&&inBox(active.x,active.y,aimCancel.getBoundingClientRect());
+ aimCancel.classList.toggle("is-canceling",!!canceling);
  c.save();c.lineWidth=1;c.strokeStyle=canceling?"#c59a97":"#d9cfac";
  c.fillStyle=canceling?"rgba(183,103,94,.12)":"rgba(201,201,166,.13)";
  c.globalAlpha=.9;
@@ -4053,11 +4121,11 @@ function initGuide() {
       <div class="section">
         <h3>Máy tính</h3>
         <p>WASD: di chuyển · Chuột trái/phải: đánh thường/đá · Q/E/R/X: kỹ năng · Space: chạm/giữ lướt · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
-        <p>Space giữ tối đa 0,75 giây rồi nhả để lướt xa hơn, tốn thêm thể lực. B: Hành trang · C: Tu luyện · K: Kỹ năng · J: Nghề nghiệp · M: Đại bản đồ · H: Điều khiển · L: Nhật ký.</p>
+        <p>Space chạm để lướt; giữ tối đa 0,75 giây rồi nhả để đi xa hơn; bấm nhanh hai lần để dịch chuyển một lần. B: Hành trang · C: Tu luyện · K: Kỹ năng · J: Nghề nghiệp · M: Đại bản đồ · H: Điều khiển · L: Nhật ký.</p>
       </div>
       <div class="section">
         <h3>Điện thoại</h3>
-        <p>Chạm và kéo joystick trong góc trái dưới để di chuyển. Chạm gợi ý khi đến gần mục tiêu để thao tác. Chạm chiêu để tự chọn địch, giữ kéo để ngắm, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa. Chạm Lướt để né ngắn, giữ tối đa 0,75 giây rồi nhả để lướt xa hơn (tốn thêm thể lực). Ngự là nút riêng; chọn kỹ năng/phương tiện tại Chân dung → Kỹ năng.</p>
+        <p>Chạm và kéo joystick trong góc trái dưới để di chuyển. Chạm gợi ý khi đến gần mục tiêu để thao tác. Chạm chiêu để tự chọn địch, giữ kéo để ngắm, kéo vào dấu × để hủy. Chạm địch hợp lệ để khóa. Chạm Lướt để né ngắn (chờ nhận lần chạm thứ hai tối đa khoảng 0,18 giây); giữ tối đa 0,75 giây rồi nhả để đi xa hơn; chạm nhanh hai lần để dịch chuyển một lần. Ngự là nút riêng; chọn kỹ năng/phương tiện tại Chân dung → Kỹ năng.</p>
         <p>Hạ ngự trước khi chiến đấu, thao tác hoặc vận công. Dùng vật phẩm nhanh ở thanh bên phải. Vào Chân dung → Cài đặt để lưu, hoặc nút cạnh bản đồ nhỏ để bật/thoát toàn màn hình.</p>
       </div>
       <div class="section">
@@ -4137,6 +4205,81 @@ async function toggleFullscreen(){
 $("hudFullscreenBtn").onclick=toggleFullscreen;
 refreshFullscreenSetting();
 document.addEventListener("fullscreenchange",()=>{refreshFullscreenSetting();if(ready)cancelViewportInput();});
+let appearanceDraft="",appearanceExpected="",appearancePreviewReady=false,appearancePending=false,appearanceEpoch=0,appearancePreviewError="";
+function refreshAppearanceAction(){
+ const apply=$<HTMLButtonElement>("appearanceApplyBtn"),status=$("appearanceStatus");
+ if(!apply||!status||panel!=="appearance")return;
+ const reason=state.appearance_reason||"",same=appearanceDraft===state.player.appearance.preset_id;
+ apply.disabled=appearancePending||!appearancePreviewReady||same||!!reason;
+ for(const e of $("panelBody").querySelectorAll<HTMLButtonElement|HTMLSelectElement>("[data-appearance-id],.appearance-filters select"))e.disabled=appearancePending;
+ setText(apply,appearancePending?"Đang lưu…":same?"Đang mặc":"Áp dụng");
+ setText(status,appearancePreviewError||reason||(appearancePending?"Đang lưu lựa chọn…":!appearancePreviewReady?"Đang tải bộ ảnh…":same?"Diện mạo đang sử dụng.":"Xem thử, chưa thay đổi nhân vật."));
+}
+async function chooseAppearance(preset:AppearancePreset){
+ const epoch=++appearanceEpoch;appearanceDraft=preset.id;appearancePreviewReady=false;appearancePreviewError="";
+ const body=$("panelBody");
+ for(const button of body.querySelectorAll<HTMLButtonElement>("[data-appearance-id]"))
+  setAttr(button,"aria-pressed",String(button.dataset.appearanceId===preset.id));
+ setText($("appearanceName"),preset.name);
+ setText($("appearanceDetails"),appearanceSex[preset.sex]+" · "+appearanceAge[preset.age_style]+" · "+preset.hair_name+" · "+preset.outfit_name);
+ const canvas=$<HTMLCanvasElement>("appearancePreview"),context=canvas.getContext("2d")!;
+ delete canvas.dataset.appearance;context.clearRect(0,0,canvas.width,canvas.height);refreshAppearanceAction();
+ try{
+  const images=await appearances.load(preset,state.player.appearance.preset_id);
+  if(epoch!==appearanceEpoch||panel!=="appearance")return;
+  context.imageSmoothingEnabled=false;
+  context.drawImage(images.portrait,0,0,96,112);
+  context.drawImage(images.walk,preset.art.idle_column*32,0,32,40,108,17,64,80);
+  canvas.dataset.appearance=preset.id;appearancePreviewReady=true;
+ }catch(e){if(epoch!==appearanceEpoch||panel!=="appearance")return;appearancePreviewError="Không tải đủ ảnh bộ này. Chưa thay đổi nhân vật.";}
+ refreshAppearanceAction();
+}
+function initAppearance(){
+ appearanceDraft=state.player.appearance.preset_id;appearanceExpected=appearanceDraft;appearancePreviewReady=false;appearancePreviewError="";
+ const body=$("panelBody");
+ body.innerHTML=`<div class="section appearance-section">
+  <button id="appearanceBackBtn" type="button" class="appearance-back">‹ Cài đặt</button>
+  <div class="appearance-preview"><canvas id="appearancePreview" width="184" height="112" aria-label="Ảnh chân dung và tạo hình pixel xem thử"></canvas><div><b id="appearanceName"></b><p id="appearanceDetails"></p></div></div>
+  <div class="appearance-filters"><label>Nam / nữ<select id="appearanceSex"><option value="">Tất cả</option></select></label><label>Tuổi diện mạo<select id="appearanceAge"><option value="">Tất cả</option></select></label><label>Kiểu tóc<select id="appearanceHair"><option value="">Tất cả</option></select></label><label>Y phục<select id="appearanceOutfit"><option value="">Tất cả</option></select></label></div>
+  <div id="appearanceChoices" class="appearance-choices" role="group" aria-label="Đồng bộ tóc và y phục"></div>
+  <p class="appearance-note">Tạo hình ngoại hình, không đổi cảnh giới, thuộc tính hay nghề. Chỉ chọn tổ hợp tóc và y phục có đủ các động tác.</p>
+  <p id="appearanceStatus" role="status" class="ui-settings-status"></p>
+  <button id="appearanceApplyBtn" type="button" disabled>Áp dụng</button>
+ </div>`;
+ $("appearanceBackBtn").onclick=()=>{appearanceEpoch++;openPanel("settings");};
+ const catalog=state.appearance_catalog,sex=$<HTMLSelectElement>("appearanceSex"),age=$<HTMLSelectElement>("appearanceAge"),hair=$<HTMLSelectElement>("appearanceHair"),outfit=$<HTMLSelectElement>("appearanceOutfit");
+ for(const v of new Set(catalog.map(p=>p.sex)))sex.add(new Option(appearanceSex[v],v));
+ const fillFilter=(select:HTMLSelectElement,values:Map<string,string>)=>{
+  const old=select.value;select.replaceChildren(new Option("Tất cả",""));for(const [key,label] of values)select.add(new Option(label,key));
+  if(values.has(old))select.value=old;
+ };
+ const renderChoices=()=>{
+  let rows=catalog.filter(p=>!sex.value||p.sex===sex.value);
+  fillFilter(age,new Map(rows.map(p=>[p.age_style,appearanceAge[p.age_style]])));
+  rows=rows.filter(p=>!age.value||p.age_style===age.value);
+  fillFilter(hair,new Map(rows.map(p=>[p.hair_id,p.hair_name])));rows=rows.filter(p=>!hair.value||p.hair_id===hair.value);
+  fillFilter(outfit,new Map(rows.map(p=>[p.outfit_id,p.outfit_name])));rows=rows.filter(p=>!outfit.value||p.outfit_id===outfit.value);
+  const list=$("appearanceChoices");list.replaceChildren();
+  for(const p of rows){
+   const b=document.createElement("button");b.type="button";b.dataset.appearanceId=p.id;
+   const label=document.createElement("b"),detail=document.createElement("small");label.textContent=p.name;detail.textContent=p.hair_name+" · "+p.outfit_name;
+   b.append(label,detail);setAttr(b,"aria-pressed",String(p.id===appearanceDraft));b.onclick=()=>void chooseAppearance(p);
+   list.append(b);
+  }
+  const selected=rows.find(p=>p.id===appearanceDraft)||rows[0];
+  if(selected)void chooseAppearance(selected);
+ };
+ sex.onchange=renderChoices;age.onchange=renderChoices;hair.onchange=renderChoices;outfit.onchange=renderChoices;renderChoices();
+ $<HTMLButtonElement>("appearanceApplyBtn").onclick=async()=>{
+  if(appearancePending||!appearancePreviewReady||state.appearance_reason||appearanceDraft===state.player.appearance.preset_id)return;
+  const chosen=appearanceDraft;appearancePending=true;refreshAppearanceAction();
+  const ok=await send({type:"set_appearance",preset_id:chosen,expected_preset_id:appearanceExpected});
+  appearancePending=false;if(panel!=="appearance")return;
+  if(ok&&state.player.appearance.preset_id===chosen){appearanceExpected=chosen;showToast("Đã lưu diện mạo.");}
+  else{appearanceExpected=state.player.appearance.preset_id;appearancePreviewError=state.appearance_reason||"Chưa đổi được diện mạo. Vui lòng thử lại.";}
+  refreshAppearanceAction();
+ };
+}
 function initSettings() {
   $("panelBody").innerHTML = `
     <div class="section ui-settings">
@@ -4144,6 +4287,7 @@ function initSettings() {
         <div><b>Hành trình</b><p>Nhiệm vụ · Nhật ký · Điều khiển</p></div>
         <button id="openJourneyBtn" type="button" aria-label="Mở hành trình">Mở</button>
       </div>
+      <div class="ui-setting"><div><b>Diện mạo</b><p>Chọn tạo hình, tóc và y phục đã hoàn thiện.</p></div><button id="openAppearanceBtn" type="button">Mở</button></div>
       <h3>Hiển thị</h3>
       <div class="ui-setting">
         <div><b id="settingsPositionLabel">Tọa độ bản đồ nhỏ</b><p>Hiện vị trí X/Y.</p></div>
@@ -4175,6 +4319,7 @@ function initSettings() {
       </div>
       <p id="manualSaveStatus" class="ui-settings-status" role="status"></p>
     </div>`;
+  $("openAppearanceBtn").onclick=()=>openPanel("appearance");
   $("openJourneyBtn").onclick=()=>{guideNpc="";openPanel("guide");};
   $<HTMLButtonElement>("fullscreenBtn").onclick=toggleFullscreen;refreshFullscreenSetting();
   const save=$<HTMLButtonElement>("saveBtn");
@@ -4208,6 +4353,7 @@ function openPanel(
     if (options.toggle) closePanel();
     return;
   }
+  if(panel==="appearance"&&which!=="appearance")appearanceEpoch++;
   cancelDashCharge();
   cancelCombatAim();
   if(!panel){keys.clear();resetJoystick(undefined,false);inputQueued=false;void send({type:"input",dx:0,dy:0},true);}
@@ -4222,7 +4368,7 @@ function openPanel(
         ? previousFocus
         : cv;
   }
-  if (which!=="guide") lastCharacterTab = which;
+  if (which!=="guide"&&which!=="appearance") lastCharacterTab = which;
   panel = which;
   $("panel").dataset.panel = which;
   $("view").dataset.openPanel = which;
@@ -4230,7 +4376,7 @@ function openPanel(
   $("panel").scrollTop = 0;
   characterTabs.hidden = false;
   setAttr(avatarBtn, "aria-expanded", "true");
-  const activeTab = tabButtons.find((tab) => tab.dataset.characterTab === (which==="guide"?"settings":which));
+  const activeTab = tabButtons.find((tab) => tab.dataset.characterTab === ((which==="guide"||which==="appearance")?"settings":which));
   for (const tab of tabButtons) {
     setAttr(tab, "aria-selected", String(tab === activeTab));
     tab.tabIndex = tab === activeTab ? 0 : -1;
@@ -4268,15 +4414,18 @@ function openPanel(
   } else if (which === "settings") {
     $("panelTitle").textContent = "Cài đặt";
     initSettings();
+  } else if (which === "appearance") {
+    $("panelTitle").textContent = "Diện mạo";initAppearance();
   } else if (which === "guide") {
     $("panelTitle").textContent = "Hành trình";
     initGuide();
   }
   icons(body);
   hud();
-  (which==="guide"?$("guideTasksBtn"):activeTab||$("closePanel")).focus({preventScroll:true});
+  (which==="guide"?$("guideTasksBtn"):which==="appearance"?$("appearanceBackBtn"):activeTab||$("closePanel")).focus({preventScroll:true});
 }
 function closePanel() {
+  if(panel==="appearance")appearanceEpoch++;
   const wasOpen = !!panel;
   panel = "";
   $("panel").hidden = true;
@@ -4299,7 +4448,7 @@ window.addEventListener("keydown", (e) => {
   if (!ready || zoneLoading) return;
   const target = e.target as HTMLElement;
   let k = e.key.toLowerCase();
-  if(k==="escape"&&dashGesture.active){e.preventDefault();cancelDashCharge();return;}
+  if(k==="escape"&&(dashGesture.active||awaitingSecondDash())){e.preventDefault();cancelDashCharge();return;}
   if(k==="escape"&&aimActive()){
     e.preventDefault();cancelCombatAim();return;
   }
@@ -4647,18 +4796,7 @@ async function boot() {
     resize();
     hud();
     new ResizeObserver(resize).observe(cv);
-    pc.imageSmoothingEnabled = false;
-    function face() {
-      pc.clearRect(0, 0, portrait.width, portrait.height);
-      if (portraitArt.naturalWidth) {
-        pc.drawImage(portraitArt, 0, 0, portrait.width, portrait.height);
-      } else if (sprite.naturalWidth) {
-        pc.drawImage(sprite, 32, 0, 32, 40, 8, 12, 80, 100);
-      }
-    }
-    sprite.addEventListener("load", face);
-    portraitArt.addEventListener("load", face);
-    face();
+    refreshPortrait();
     cv.focus();
     requestAnimationFrame(render);
   } catch (e) {

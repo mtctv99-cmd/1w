@@ -18,3 +18,13 @@ Invalid saves or denied backup leave the original untouched and present
 a persistent error. Native equivalent backs up the original save file.
 Managed-browser review in an isolated developer origin used the exact
 production adapter and final WASM; see `qa/world019-release-evidence.json`.
+
+Alpha 0.20 keeps the same save key and migration guard. Successful
+`set_appearance` is saved before the successful response; a failed localStorage write reverses only the cosmetic CAS in the same synchronous authoritative game and denies the command, without resetting state. A newly observed real `dodge` or
+`blink` effect in a successful command state or periodic state polling is
+also saved once per event; this captures the delayed single tap resolved by
+the Rust tick. Pending contacts remain transient. Normal pagehide and
+periodic save remain in place.
+
+The focused actual release WASM + production bridge test
+`tests/hosted_appearance_mobility_persistence.mjs` injects only a storage write failure and verifies actual rollback, successful save, and exactly-once completion persistence. It does not claim physical-device verification.

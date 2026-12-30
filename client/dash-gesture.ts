@@ -21,6 +21,13 @@ export class DashGesture{
   if(!a||a.phase!=="held"||!same(a.source,source)||a.space!==space)return null;
   a.phase="released";return a;
  }
+ // Enhanced mobility sends begin and release through the command queue.
+ // Detach the physical contact immediately on up, even before the queued
+ // begin acknowledgement, so a rapid next press is never swallowed by RTT.
+ detachReleased(contact:DashContact):boolean{
+  if(this.active!==contact||contact.phase!=="released")return false;
+  this.active=null;return true;
+ }
  finish(contact:DashContact):boolean{
   if(this.active!==contact||contact.phase!=="released"||!contact.accepted)return false;
   this.active=null;return true;

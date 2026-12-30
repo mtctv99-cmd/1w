@@ -38,3 +38,6 @@ Touch: vùng dưới-trái 1/4 là vùng di chuyển linh hoạt, không chiếm
 
 ## Cooldown skill (owner 30/12/2026)
 Hồi chiêu phải thể hiện ngay trên mặt nút Thủy Mặc, vòng phủ tối + số rõ, không thêm nhãn rời che giao diện. Lấy thời gian thật từ Rust; phân biệt chưa học/thiếu tài nguyên/mounted/dead và tụ lực Lướt. Không đổi thao tác/pointer/hitbox. Xem docs/SKILL_COOLDOWN.md.
+
+## Diện mạo nhân vật (owner 30/12/2026)
+Chỉ mở tổ hợp nam/nữ, tóc/y phục/tuổi biểu kiến nếu đầy đủ art thực cho idle/walk/combat/dash/seated/mount và chân dung; không đổi stats/class/collider. Save cũ mặc định Vân Du đúng art, từ chối unknown id không reset. Preview riêng, Rust Apply + durable save, không render nhầm người. Xem `docs/PLAYER_APPEARANCE_SPEC.md`.

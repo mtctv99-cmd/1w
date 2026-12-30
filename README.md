@@ -1,4 +1,4 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.18
+# 1W — Tu Tiên Sandbox | Alpha 0.20
 
 **Bản chơi thử cục bộ với ba khu vực ngoại cảnh liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
 
@@ -6,7 +6,7 @@
 - Đi bộ trực tiếp về phía tây Thanh Khê Thôn, không portal. Đường núi, Tĩnh Sơn Hồ (hồ nội địa), Tĩnh Quán và nhà nghỉ có lối đi/vật cản/cửa thật.
 - Độ cao Z từ địa hình dữ liệu cùng datum; đi lên dốc chậm hơn, phi kiếm thấp cao 16 px trên địa hình khô hỗ trợ. Vẫn chưa mở biển hoặc bay qua mặt nước/vách không có chỗ hạ cánh.
 - Cảnh dùng ảnh pixel đã tạo, ground chiếu theo cao độ và bake lossless, từng chunk tải đúng phạm vi. Lưu XY cũ giữ nguyên.
-- Giữ đầy đủ Lướt giữ-thả Alpha 0.16, điều khiển, kỹ năng và tiến trình trước đó.
+- Lướt: chạm một lần 60px, giữ tối đa 0,75 giây rồi nhả tới 132px, chạm nhanh hai lần dịch chuyển một lần tới 100px. Rust kiểm thể lực/hồi và đường đi thật; kỹ năng và tiến trình trước đó giữ nguyên.
 
 ## Chạy game (Windows / Linux / macOS)
 
@@ -36,7 +36,7 @@ Có thể dùng `cargo run -- --port 8080` để chọn cổng khác. Lưu nhân
 | Chuột trái | Kiếm pháp theo hướng chuột |
 | Q | Kiếm khí tầm xa |
 | E | Hộ thể kiếm khí |
-| Space | Thân pháp/né tránh |
+| Space | Lướt: chạm, giữ-nhả, chạm nhanh hai lần |
 | F | Tương tác NPC, hái thuốc, khai khoáng, đài tu luyện, qua cổng |
 | T | Bật/tắt vận công |
 | C | Bảng tu luyện, công pháp, đột phá |
@@ -121,3 +121,8 @@ Chạm vùng dưới-trái 1/4 màn hình để đặt joystick động, kéo đ
 ## Alpha 0.17.2 — hồi chiêu trên nút kỹ năng (ứng viên)
 
 Mặt nút phủ mực theo vòng hồi chiêu và số thời gian còn lại thật từ engine. Tách hồi chiêu khỏi chưa học, thiếu tài nguyên, mounted và tụ lực Lướt. Không đổi combat, save, hitbox. Xem [SKILL_COOLDOWN](docs/SKILL_COOLDOWN.md).
+
+## Alpha 0.20 — Diện mạo và ba thao tác Lướt
+Avatar → Cài đặt → Diện mạo, chọn tổ hợp đã hoàn thiện đầy đủ art; xem rồi áp dụng, giữ tu vi/nghề/vũ khí. Bản lưu cũ giữ đúng Vân Du. [Thiết kế](docs/PLAYER_APPEARANCE_SPEC.md).
+
+Xem [Lướt ba thao tác](docs/DOUBLE_DODGE_GESTURES.md) và [Hủy ngắm ×](docs/COMBAT_AIM.md). Chạm nhanh hai lần dùng chung hồi chiêu Thân pháp; một lần dịch chuyển thật, một phí thể lực, không vượt vật cản. Dấu × hủy ngắm nhỏ nhưng vùng thao tác không thu nhỏ.

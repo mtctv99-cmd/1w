@@ -20,6 +20,8 @@ mod landscape;
 mod loot;
 use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 
+#[path="appearance.rs"]
+mod appearance;
 #[path="storage.rs"]
 mod storage;
 #[path="traversal.rs"]
@@ -429,14 +431,28 @@ const DODGE_MAX_CD:f32=1.3;
 const DODGE_MAX_CHARGE:f32=0.75;
 const DODGE_MAX_HOLD:f32=4.;
 const DODGE_MAX_IFRAMES:f32=0.24;
+// Fictional mobility classification is measured on Rust simulation ticks.
+// Legacy direct Dodge/Begin/Release remain immediate for earlier clients.
+const DODGE_TAP_MAX:f32=0.18;
+const DODGE_DOUBLE_WINDOW:f32=0.18;
+const BLINK_DISTANCE:f32=100.;
+const BLINK_COST:f32=28.;
+const BLINK_CD:f32=1.1;
+const BLINK_IFRAMES:f32=0.18;
+const BLINK_TTL:f32=0.36;
+const BLINK_MIN_TRAVEL:f32=8.;
 #[derive(Debug,Clone,Copy)]
-struct DodgeCharge{held:f32,direction:(f32,f32)}
+struct DodgeCharge{held:f32,direction:(f32,f32),gesture:bool,second:bool}
+#[derive(Debug,Clone,Copy)]
+struct DodgePending{age:f32,direction:(f32,f32)}
 #[derive(Debug,Clone,Serialize)]
 pub struct DodgeChargeView{
  pub charging:bool,pub held_seconds:f32,pub max_charge_seconds:f32,
  pub held_fraction:f32,pub fraction:f32,pub distance_px:f32,pub stamina_cost:f32,
  pub cooldown_seconds:f32,pub evade_seconds:f32,pub base_distance_px:f32,pub max_distance_px:f32,
  pub can_begin:bool,pub reason:Option<String>,
+ pub pending_tap:bool,pub pending_seconds:f32,pub double_window_seconds:f32,
+ pub tap_max_seconds:f32,pub blink_distance_px:f32,pub blink_stamina_cost:f32,pub blink_cooldown_seconds:f32,
 }
 const LEARNABLE_SKILLS: &[&str] = &["q", "e", "r", "x"];
 const PROFESSIONS: &[&str] = &["herbalism", "mining", "alchemy", "smithing", "commerce"];
@@ -562,6 +578,7 @@ impl AttackSpec {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Player {
     pub name: String,
+    #[serde(default)] pub appearance:appearance::PlayerAppearance,
     pub x: f32,
     pub y: f32,
     pub facing: String,
@@ -610,6 +627,7 @@ impl Player {
     fn new(spawn: [f32; 2]) -> Self {
         Self {
             name: "Vân Du".into(),
+            appearance:appearance::PlayerAppearance::default(),
             x: spawn[0],
             y: spawn[1],
             facing: "down".into(),
@@ -1042,6 +1060,8 @@ pub struct State {
     pub world_hour: f32,
     pub world_day: u32,
     pub player: Player,
+    pub appearance_catalog:Vec<appearance::Preset>,
+    pub appearance_reason:Option<String>,
     pub storage: storage::StorageView,
     pub traversal:traversal::TraversalView,
     pub elevation:elevation::ElevationView,
@@ -1074,6 +1094,7 @@ pub enum CastAim {
 #[derive(Debug, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Command {
+    SetAppearance(appearance::AppearanceRequest),
     Input {
         dx: f32,
         dy: f32,
@@ -1097,6 +1118,8 @@ pub enum Command {
     },
     DodgeBegin {dx:f32,dy:f32},
     DodgeRelease {dx:f32,dy:f32},
+    DodgeGestureBegin {dx:f32,dy:f32},
+    DodgeGestureRelease {dx:f32,dy:f32},
     DodgeCancel,
     Cast { slot: String, #[serde(default)] aim: Option<CastAim> },
     Mount,
@@ -1160,6 +1183,7 @@ pub struct Game {
     guard: f32,
     evade: f32,
     dodge_charge:Option<DodgeCharge>,
+    dodge_pending:Option<DodgePending>,
     guard_mastery_awarded: bool,
     worlds: BTreeMap<String, World>,
     inactive_zones: BTreeMap<String, ZoneState>,
@@ -1234,6 +1258,7 @@ impl Game {
             guard: 0.,
             evade: 0.,
             dodge_charge:None,
+            dodge_pending:None,
             guard_mastery_awarded: false,
             worlds,
             inactive_zones: BTreeMap::new(),
@@ -1325,6 +1350,8 @@ impl Game {
             world_hour: self.npc_sim.hour(),
             world_day: self.npc_sim.day(),
             player: self.player.clone(),
+            appearance_catalog:appearance::catalog().to_vec(),
+            appearance_reason:self.appearance_reason().map(str::to_owned),
             storage:self.storage_view(),
             traversal:self.traversal_view(),
             elevation:self.elevation_view(),
@@ -1404,7 +1431,7 @@ impl Game {
         self.effects.clear();
         self.guard = 0.;
         self.evade = 0.;
-        self.dodge_charge=None;
+        self.dodge_charge=None;self.dodge_pending=None;
         self.guard_mastery_awarded = false;
         Ok(())
     }
@@ -1456,18 +1483,24 @@ impl Game {
         DodgeChargeView{charging:self.dodge_charge.is_some(),held_seconds:held,max_charge_seconds:DODGE_MAX_CHARGE,
           held_fraction:(held/DODGE_MAX_CHARGE).clamp(0.,1.),fraction,distance_px:distance,stamina_cost:cost,
           cooldown_seconds:cooldown,evade_seconds:evade,base_distance_px:DODGE_BASE_DISTANCE,max_distance_px:DODGE_MAX_DISTANCE,
-          can_begin:reason.is_none()&&self.dodge_charge.is_none(),reason}
+          can_begin:reason.is_none()&&self.dodge_charge.is_none(),reason,
+          pending_tap:self.dodge_pending.is_some(),
+          pending_seconds:self.dodge_pending.map_or(0.,|p|(DODGE_DOUBLE_WINDOW-p.age).max(0.)),
+          double_window_seconds:DODGE_DOUBLE_WINDOW,tap_max_seconds:DODGE_TAP_MAX,
+          blink_distance_px:BLINK_DISTANCE,blink_stamina_cost:BLINK_COST,blink_cooldown_seconds:BLINK_CD}
     }
     fn dodge_direction(&self,dx:f32,dy:f32)->(f32,f32){
         let d=norm(dx,dy);
         if d!=(0.,0.){return d;}
         match self.player.facing.as_str(){"left"=>(-1.,0.),"right"=>(1.,0.),"up"=>(0.,-1.),_=>(0.,1.)}
     }
-    fn begin_dodge(&mut self,dx:f32,dy:f32)->Result<(),String>{
+    fn begin_dodge(&mut self,dx:f32,dy:f32,gesture:bool)->Result<(),String>{
         if let Some(e)=self.dodge_error(){return Err(e.into());}
         if self.dodge_charge.is_some(){return Err("Đang tụ lực lướt.".into());}
         if !dx.is_finite()||!dy.is_finite(){return Err("Hướng lướt không hợp lệ.".into());}
-        self.dodge_charge=Some(DodgeCharge{held:0.,direction:self.dodge_direction(dx,dy)});
+        if !gesture{self.dodge_pending=None;}
+        let second=gesture&&self.dodge_pending.is_some_and(|p|p.age<DODGE_DOUBLE_WINDOW);
+        self.dodge_charge=Some(DodgeCharge{held:0.,direction:self.dodge_direction(dx,dy),gesture,second});
         self.player.meditating=false;self.player.resting=false;
         Ok(())
     }
@@ -1490,6 +1523,85 @@ impl Game {
         };
         self.effect("dodge",[x,y,self.player.x,self.player.y],0.,0.35);
         Ok(())
+    }
+    /// Plan blink on the real XY collision plane, using a continuous straight
+    /// swept segment and the same full-body support/approved exterior seam
+    /// checks as ordinary movement. Unlike dash, blink cannot axis-slide
+    /// around an obstacle. Only a valid endpoint is committed.
+    fn blink_end(&self,dx:f32,dy:f32)->Option<([f32;2],Option<&'static str>)>{
+        let start=[self.player.x,self.player.y];
+        let exterior_space=exterior::origin(&self.world.id).map(|(space,_)|space);
+        let origin=exterior::to_global(&self.world.id,start).unwrap_or(start);
+        let n=(BLINK_DISTANCE/2.).ceil() as u32;
+        let mut end=origin;
+        for i in 1..=n {
+            let distance=BLINK_DISTANCE*i as f32/n as f32;
+            let p=[origin[0]+dx*distance,origin[1]+dy*distance];
+            let valid=if let Some(space)=exterior_space{
+                exterior::locate(&self.worlds,space,p).is_some()
+            }else{!self.world.blocked(p[0],p[1])};
+            if !valid{break;}
+            end=p;
+        }
+        ((end[0]-origin[0]).hypot(end[1]-origin[1])>=BLINK_MIN_TRAVEL).then_some((end,exterior_space))
+    }
+    fn perform_blink(&mut self,dx:f32,dy:f32)->Result<(),String>{
+        if let Some(e)=self.dodge_error(){return Err(e.into());}
+        if self.player.stamina<BLINK_COST{return Err("Không đủ thể lực để dịch chuyển nhanh.".into());}
+        if !dx.is_finite()||!dy.is_finite(){return Err("Hướng lướt không hợp lệ.".into());}
+        let (dx,dy)=self.dodge_direction(dx,dy);
+        let [x,y]=[self.player.x,self.player.y];
+        let origin=exterior::to_global(&self.world.id,[x,y]);
+        let (end,space)=self.blink_end(dx,dy).ok_or("Không có đường dịch chuyển an toàn.")?;
+        if let Some(space)=space{
+            if !self.try_exterior_step(space,end){return Err("Không có nền hạ chân an toàn.".into());}
+        }else{[self.player.x,self.player.y]=end;}
+        self.player.stamina-=BLINK_COST;
+        self.player.resting=false;self.player.meditating=false;self.player.facing=dir(dx,dy);
+        self.cooldowns.insert("dodge".into(),BLINK_CD);
+        self.evade=BLINK_IFRAMES;
+        let [x,y]=match(origin,exterior::origin(&self.world.id)){
+            (Some(p),Some((_,o)))=>[p[0]-o[0],p[1]-o[1]],_=>[x,y],
+        };
+        // One real event, two drawn endpoint ripples, never an attack.
+        self.effect("blink",[x,y,self.player.x,self.player.y],0.,BLINK_TTL);
+        Ok(())
+    }
+    fn release_dodge_gesture(&mut self,dx:f32,dy:f32)->Result<(),String>{
+        let Some(charge)=self.dodge_charge.take()else{return Err("Chưa bấm lướt.".into())};
+        if !charge.gesture||!dx.is_finite()||!dy.is_finite(){
+            self.dodge_pending=None;
+            return Err("Thao tác lướt không hợp lệ.".into());
+        }
+        if let Some(e)=self.dodge_error(){self.dodge_pending=None;return Err(e.into());}
+        let d=norm(dx,dy);
+        let (dx,dy)=if d==(0.,0.){charge.direction}else{d};
+        // A held second contact supersedes the queued first single. A short
+        // second release may blink only when Rust observed both contacts.
+        if charge.held>DODGE_TAP_MAX{
+            self.dodge_pending=None;
+            return self.perform_dodge(dx,dy,charge.held);
+        }
+        if charge.second&&self.dodge_pending.take().is_some(){
+            return self.perform_blink(dx,dy);
+        }
+        self.dodge_pending=Some(DodgePending{age:0.,direction:(dx,dy)});
+        Ok(())
+    }
+    fn tick_dodge_gesture(&mut self,dt:f32){
+        if self.dodge_charge.is_some_and(|c|c.second&&c.held>DODGE_TAP_MAX){
+            self.dodge_pending=None;
+        }
+        // While the second contact is actually down, wait for its release or
+        // for hold threshold; never commit the first tap under that contact.
+        if self.dodge_charge.is_some(){return;}
+        if let Some(p)=self.dodge_pending.as_mut(){p.age+=dt;}
+        if self.dodge_pending.is_some_and(|p|p.age+0.00001>=DODGE_DOUBLE_WINDOW){
+            let p=self.dodge_pending.take().unwrap();
+            if let Err(reason)=self.perform_dodge(p.direction.0,p.direction.1,0.){
+                self.note(&reason,"world");
+            }
+        }
     }
     fn cd(&self, k: &str) -> bool {
         self.cooldowns.get(k).copied().unwrap_or(0.) > 0.
@@ -1579,7 +1691,7 @@ impl Game {
         self.evade = (self.evade - dt).max(0.);
         self.validate_traversal();
         if let Some(charge)=self.dodge_charge.as_mut(){charge.held+=dt;}
-        if !self.player.alive||self.player.active_mount().is_some()||self.dodge_charge.is_some_and(|c|c.held>DODGE_MAX_HOLD){self.dodge_charge=None;}
+        if !self.player.alive||self.player.active_mount().is_some()||self.dodge_charge.is_some_and(|c|c.held>DODGE_MAX_HOLD){self.dodge_charge=None;self.dodge_pending=None;}
         if self.player.alive {
             let moving=self.input_age < 0.35 && self.movement!=(0.,0.);
             let (movement_dt,no_stamina_regen,no_qi_regen,exhausted)=self.mount_tick(dt,moving);
@@ -1616,6 +1728,7 @@ impl Game {
             if !no_stamina_regen{self.player.stamina = (self.player.stamina + 16. * dt).min(self.player.max_stamina());}
             if exhausted{self.dismount("Cạn thể lực/linh lực, tự hạ ngự tại nền an toàn.");}
         }
+        self.tick_dodge_gesture(dt);
         let pending:Vec<_>=self.mobs.iter().filter(|m|m.hp<=0.&&m.carried_loot.as_ref().is_some_and(|p|!p.empty())).map(|m|(m.id.clone(),m.x,m.y,m.carried_loot.as_ref().unwrap().clone())).collect();
         for (id,x,y,payload) in pending{
             if self.drop_payload(payload,x,y,Some("player".into()),loot::KILL_GRACE).is_ok() {
@@ -1679,7 +1792,7 @@ impl Game {
             }
         }
         if hurt > 0. {
-            self.dodge_charge=None;
+            self.dodge_charge=None;self.dodge_pending=None;
             self.dismount("Bị đánh trúng, đã hạ ngự.");
             if self.guard > 0. && !self.guard_mastery_awarded {
                 let gain=2+self.player.derived_stats().mastery_bonus;
@@ -1703,21 +1816,40 @@ impl Game {
             }
         }
     }
+    fn appearance_reason(&self)->Option<&'static str>{
+        if !self.player.alive {return Some("Cần hồi sinh trước khi đổi diện mạo.");}
+        if self.player.active_mount().is_some(){return Some("Hạ ngự trước khi đổi diện mạo.");}
+        if self.dodge_charge.is_some()||self.dodge_pending.is_some(){return Some("Kết thúc thao tác lướt trước khi đổi diện mạo.");}
+        if self.input_age<0.35 && self.movement!=(0.,0.){return Some("Dừng di chuyển trước khi đổi diện mạo.");}
+        if self.effects.iter().any(|e|e.ttl>0. && matches!(e.kind.as_str(),"strike"|"punch"|"kick"|"dodge"|"blink"|"slash"|"blade_slash"|"fan_wave"|"seal_strike"|"wind"|"burst"|"hurt")){return Some("Chờ động tác chiến đấu kết thúc.");}
+        None
+    }
+    fn set_appearance(&mut self,request:&appearance::AppearanceRequest)->Result<(),String>{
+        if !appearance::known(&request.preset_id){return Err("Diện mạo chưa được hỗ trợ.".into());}
+        if request.expected_preset_id.as_ref().is_some_and(|id|id!=&self.player.appearance.preset_id){return Err("Diện mạo đã thay đổi; vui lòng chọn lại.".into());}
+        if !self.player.alive||self.player.active_mount().is_some(){return Err(self.appearance_reason().unwrap_or("Không thể đổi diện mạo.").into());}
+        if request.preset_id==self.player.appearance.preset_id{return Ok(());}
+        if let Some(reason)=self.appearance_reason(){return Err(reason.into());}
+        self.player.appearance.preset_id=request.preset_id.clone();Ok(())
+    }
     pub fn command(&mut self, cmd: Command) -> Result<(), String> {
-        if matches!(cmd,Command::DodgeCancel){self.dodge_charge=None;return Ok(());}
-        if !self.player.alive{self.dodge_charge=None;}
+        // Rejected or stale cosmetic requests must not alter mobility.
+        if let Command::SetAppearance(ref request)=cmd {return self.set_appearance(request);}
+        if matches!(cmd,Command::DodgeCancel){self.dodge_charge=None;self.dodge_pending=None;return Ok(());}
+        if !self.player.alive{self.dodge_charge=None;self.dodge_pending=None;}
         if !self.player.alive && !matches!(cmd, Command::Respawn | Command::Save) {
             return Err("Nhân vật đang trọng thương.".into());
         }
         self.validate_traversal();
-        if self.player.active_mount().is_some(){self.dodge_charge=None;}
+        if self.player.active_mount().is_some(){self.dodge_charge=None;self.dodge_pending=None;}
         if self.player.active_mount().is_some()&&!matches!(cmd,Command::Input{..}|Command::Mount|Command::Save) {
             return Err("Hạ ngự trước khi hành động.".into());
         }
         // A different real action interrupts preparation; continuous Input
         // and Save are harmless, and held charge is deliberately not saved.
-        if !matches!(cmd,Command::Input{..}|Command::Save|Command::DodgeBegin{..}|Command::DodgeRelease{..}){self.dodge_charge=None;}
+        if !matches!(cmd,Command::Input{..}|Command::Save|Command::DodgeBegin{..}|Command::DodgeRelease{..}|Command::DodgeGestureBegin{..}|Command::DodgeGestureRelease{..}){self.dodge_charge=None;self.dodge_pending=None;}
         match cmd {
+            Command::SetAppearance(_)=>unreachable!("handled above"),
             Command::DodgeCancel=>Ok(()),
             Command::Mount=>self.mount_toggle(),
             Command::EquipMount{mount}=>self.equip_mount(mount),
@@ -1787,9 +1919,12 @@ impl Game {
                 }
             }
             Command::Dodge { dx, dy } => self.perform_dodge(dx,dy,0.),
-            Command::DodgeBegin{dx,dy}=>self.begin_dodge(dx,dy),
+            Command::DodgeBegin{dx,dy}=>self.begin_dodge(dx,dy,false),
+            Command::DodgeGestureBegin{dx,dy}=>self.begin_dodge(dx,dy,true),
+            Command::DodgeGestureRelease{dx,dy}=>self.release_dodge_gesture(dx,dy),
             Command::DodgeRelease{dx,dy}=>{
                 let held=self.dodge_charge.take().ok_or("Chưa bắt đầu tụ lực lướt.")?;
+                self.dodge_pending=None;
                 if !dx.is_finite()||!dy.is_finite(){return Err("Hướng lướt không hợp lệ.".into());}
                 let d=norm(dx,dy);
                 let (dx,dy)=if d==(0.,0.){held.direction}else{d};
@@ -3485,6 +3620,76 @@ mod tests {
         assert_eq!(g.player.cultivation,0.);
     }
 
+    fn gesture_tap(g:&mut Game,dx:f32,dy:f32)->Result<(),String>{
+        g.command(Command::DodgeGestureBegin{dx,dy})?;
+        g.command(Command::DodgeGestureRelease{dx,dy})
+    }
+    #[test]
+    fn three_dodge_gestures_authoritative_window_once_and_no_saved_pending(){
+        let mut g=Game::new(World::load(),None);walk_to(&mut g,519.,281.);
+        let start=g.player.x;gesture_tap(&mut g,1.,0.).unwrap();
+        assert!(g.snapshot().dodge_charge.pending_tap);
+        assert_eq!(g.player.stamina,100.);assert_eq!(g.player.x,start);assert_eq!(g.evade,0.);
+        g.tick(0.15);assert_eq!(g.player.x,start);assert!(!g.cd("dodge"));
+        g.tick(0.03);assert!((g.player.x-start-60.).abs()<0.15);
+        assert_eq!(g.player.stamina,80.);assert_eq!(g.cooldowns["dodge"],0.8);
+        assert_eq!(g.effects.iter().filter(|e|matches!(e.kind.as_str(),"dodge"|"blink")).count(),1);
+        step_seconds(&mut g,1.4);walk_to(&mut g,519.,281.);
+        let start=g.player.x;let before=g.player.stamina;
+        gesture_tap(&mut g,1.,0.).unwrap();g.tick(0.10);
+        gesture_tap(&mut g,1.,0.).unwrap();
+        assert!((g.player.x-start-100.).abs()<0.15);
+        assert!((g.player.stamina-before+BLINK_COST).abs()<0.001);
+        assert_eq!(g.cooldowns["dodge"],BLINK_CD);
+        assert_eq!(g.effects.iter().filter(|e|e.kind=="blink").count(),1);
+        assert!(!g.effects.iter().any(|e|e.kind=="dodge"));assert!(!g.snapshot().dodge_charge.pending_tap);
+        assert!(g.command(Command::DodgeGestureRelease{dx:1.,dy:0.}).is_err());
+        assert!(gesture_tap(&mut g,1.,0.).is_err());
+        let before=g.player.x;g.tick(0.2);assert_eq!(g.player.x,before);
+        step_seconds(&mut g,1.5);walk_to(&mut g,519.,281.);
+        let before=g.player.x;gesture_tap(&mut g,1.,0.).unwrap();g.tick(0.08);
+        g.command(Command::DodgeGestureBegin{dx:1.,dy:0.}).unwrap();
+        step_seconds(&mut g,0.8);assert!(!g.snapshot().dodge_charge.pending_tap);
+        assert_eq!(g.player.x,before);assert_eq!(g.player.stamina,100.);
+        g.command(Command::DodgeGestureRelease{dx:1.,dy:0.}).unwrap();
+        assert!((g.player.x-before-132.).abs()<0.2);assert_eq!(g.player.stamina,64.);
+        assert_eq!(g.cooldowns["dodge"],1.3);assert!(!g.effects.iter().any(|e|e.kind=="blink"));
+        step_seconds(&mut g,1.6);
+        let before=g.player.x;gesture_tap(&mut g,1.,0.).unwrap();g.command(Command::DodgeCancel).unwrap();
+        g.tick(0.2);assert_eq!(g.player.x,before);assert!(!g.cd("dodge"));
+        gesture_tap(&mut g,1.,0.).unwrap();
+        let mut restored=Game::new(World::load(),Some(g.save_data()));assert!(!restored.snapshot().dodge_charge.pending_tap);
+        restored.tick(0.2);assert_eq!(restored.player.x,before);assert!(!restored.cd("dodge"));
+    }
+    #[test]
+    fn blink_sweeps_real_water_seams_and_zero_path_is_free(){
+        let mut g=Game::new(World::load(),None);reach_town_gate(&mut g);
+        walk_global(&mut g,1018.,281.);let start=g.snapshot().exterior.unwrap().player_global;
+        gesture_tap(&mut g,1.,0.).unwrap();g.tick(0.05);gesture_tap(&mut g,1.,0.).unwrap();
+        let end=g.snapshot().exterior.unwrap();assert_eq!(g.world.id,FIELD_ID);
+        assert!((end.player_global[0]-start[0]-100.).abs()<0.2);
+        let fx=g.effects.iter().find(|e|e.kind=="blink").unwrap();
+        assert!((fx.x+end.origin_px[0]-start[0]).abs()<0.01);
+        assert!((fx.tx+end.origin_px[0]-end.player_global[0]).abs()<0.01);
+        step_seconds(&mut g,1.4);walk_to(&mut g,160.,416.);walk_to(&mut g,420.,416.);walk_to(&mut g,420.,480.);
+        let start=g.player.x;gesture_tap(&mut g,1.,0.).unwrap();g.tick(0.04);gesture_tap(&mut g,1.,0.).unwrap();
+        assert!(g.player.x>start+8.&&g.player.x<=443.01);assert!(!g.world.blocked(g.player.x,g.player.y));
+        step_seconds(&mut g,1.5);let before=g.player.x;
+        gesture_tap(&mut g,1.,0.).unwrap();g.tick(0.04);let st=g.player.stamina;assert!(gesture_tap(&mut g,1.,0.).is_err());
+        assert_eq!(g.player.x,before);assert_eq!(g.player.stamina,st);assert!(!g.cd("dodge"));
+        walk_to(&mut g,420.,416.);walk_to(&mut g,160.,416.);enter_town_by_walk(&mut g);walk_to(&mut g,1000.,320.);
+        gesture_tap(&mut g,1.,0.).unwrap();g.tick(0.05);gesture_tap(&mut g,1.,0.).unwrap();
+        assert_eq!(g.world.id,TOWN_ID);assert!(g.player.x<=1019.01);
+        // Real West scene spawn and authored approach to the south retaining
+        // wall; the straight blink stops at actual solid wall geometry.
+        let mut g=Game::new(World::load_id("thanh_khe_tay_lo").unwrap(),None);
+        for p in [[1072.,416.],[896.,390.],[720.,385.],[650.,385.],[650.,365.]]{
+            elevation_walk(&mut g,west_global(p));
+        }
+        let start=g.player.y;gesture_tap(&mut g,0.,-1.).unwrap();g.tick(0.05);gesture_tap(&mut g,0.,-1.).unwrap();
+        assert!(g.player.y<start&&g.player.y>=353.-0.1);
+        assert!(!g.world.blocked(g.player.x,g.player.y));
+    }
     #[test]
     fn charged_dash_uses_tick_time_direction_cost_and_transient_save() {
         let mut g=Game::new(World::load(),None);
@@ -3743,6 +3948,28 @@ mod tests {
         assert_eq!(restored.player.sword_rank,1);
     }
 
+    #[test]
+    fn appearance_changes_only_cosmetic_id_and_rejects_bad_commands() {
+        let mut g=Game::new(World::load(),None);
+        let before=serde_json::to_value(g.save_data()).unwrap();
+        assert_eq!(g.player.appearance.preset_id,appearance::DEFAULT_PRESET);
+        let command=|id:&str,expected:&str|Command::SetAppearance(appearance::AppearanceRequest{preset_id:id.to_owned(),expected_preset_id:Some(expected.to_owned())});
+        g.command(command("female_adult_sage",appearance::DEFAULT_PRESET)).unwrap();
+        let mut after=serde_json::to_value(g.save_data()).unwrap();
+        assert_eq!(after["player"]["appearance"]["preset_id"],"female_adult_sage");
+        after["player"]["appearance"]=before["player"]["appearance"].clone();assert_eq!(after,before);
+        let actual=serde_json::to_value(g.save_data()).unwrap();
+        assert!(g.command(command("nonexistent","female_adult_sage")).is_err());
+        assert!(g.command(command(appearance::DEFAULT_PRESET,appearance::DEFAULT_PRESET)).is_err());
+        assert!(serde_json::from_str::<Command>(r#"{"type":"set_appearance","preset_id":"female_adult_sage","outfit_id":"fake"}"#).is_err());
+        assert_eq!(serde_json::to_value(g.save_data()).unwrap(),actual);
+        g.command(command("female_adult_sage","female_adult_sage")).unwrap();
+        assert_eq!(serde_json::to_value(g.save_data()).unwrap(),actual);
+        let restored=Game::new(World::load(),Some(serde_json::from_value(actual.clone()).unwrap()));
+        assert_eq!(restored.player.appearance.preset_id,"female_adult_sage");
+        let mut bad=actual;bad["player"]["appearance"]["preset_id"]="unknown".into();
+        assert!(serde_json::from_value::<SaveData>(bad).is_err());
+    }
     #[test]
     fn save_roundtrip() {
         let mut g = Game::new(World::load(), None);

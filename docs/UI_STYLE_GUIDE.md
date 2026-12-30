@@ -102,3 +102,11 @@ Giữ giao diện joystick đã duyệt, nhưng cho phép chạm kéo linh hoạ
 
 ### Hồi chiêu trên nút (0.17.2 candidate)
 Mặt nút Thủy Mặc hiện phủ mực dạng quạt theo thời gian còn lại thật; số giữa nút, tên/kbd rõ trên lớp phủ, không thanh/nhãn nổi. Nút utilities vẫn giữ hitbox44px và overlay đúng mặt art32/36px. Lướt tụ lực vẫn riêng meter, không phải hồi chiêu. Nút chưa học/mounted/thiếu tài nguyên không giả thời gian hồi.
+
+### Diện mạo (0.20 candidate)
+Avatar → Cài đặt → Diện mạo. Một bảng phụ có chân dung pixel và thân xem thử, lựa chọn tóc/y phục/tuổi kiểu hoàn chỉnh, lọc giới/tuổi có thật, nút áp dụng xác nhận Rust. Không trộn art chưa có đủ pose, không thêm nút HUD/tăng kích thước tab. Asset Thủy Mặc và bố cục thoại hiện tại giữ nguyên.
+
+- Khi giữ ngắm kỹ năng, chỉ hiện ký hiệu × nhỏ (24×24 CSS px, viền mảnh xám mực), không ô chữ Hủy lớn. Vùng kéo-thả hủy vô hình vẫn 64×48 trên cảm ứng, 64×44 PC, không giảm dung sai hoặc thay đổi vị trí; màu nhấn nhẹ chỉ khi con trỏ ở vùng hủy. Ẩn ngay khi kết thúc ngắm, nhả trong vùng hủy không tiêu hao.
+
+### Lướt ba thao tác (0.20 candidate)
+Vẫn một nút Lướt/Space, một hồi chiêu thật. Khi chạm nhanh lần đầu, chỉ nháy gợi ý ×2 ngắn trong cửa sổ .18s; chưa giả di chuyển/hồi chiêu. Giữ hiển thị meter thật tới 132px, chạm hai lần tạo một hiệu ứng thật tại vị trí xuất phát/đích và bóng ảnh đúng diện mạo. Không thêm nút, không đổi hitbox hoặc joystick.
