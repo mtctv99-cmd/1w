@@ -165,13 +165,51 @@ struct NavGrid {
 fn distance(a: Point, b: Point) -> f32 {
     (a[0] - b[0]).hypot(a[1] - b[1])
 }
+// Test segment/rectangle analytically in addition to World::blocked samples.
+// Rectangular furniture/fence corners can be smaller than a discrete sample
+// interval. A false-clear diagonal there previously stranded residents at
+// 20Hz even though the same route completed with 200ms simulation steps.
+fn segment_hits_rect(a:Point,b:Point,left:f32,top:f32,right:f32,bottom:f32)->bool {
+    // World::blocked uses strict open AABBs; inset by a tiny epsilon to keep
+    // a line touching an open edge legal, while catching actual intersections.
+    let mut lo=0.0_f32; let mut hi=1.0_f32;
+    for (x,y,min,max) in [(a[0],b[0],left+0.0001,right-0.0001),(a[1],b[1],top+0.0001,bottom-0.0001)] {
+        let d=y-x;
+        if d.abs()<0.000001 {
+            if x<min||x>max{return false;}
+        }else {
+            let p=(min-x)/d;let q=(max-x)/d;
+            lo=lo.max(p.min(q));hi=hi.min(p.max(q));
+            if lo>hi{return false;}
+        }
+    }
+    true
+}
+fn segment_hits_circle(a:Point,b:Point,p:Point,r:f32)->bool {
+    let dx=b[0]-a[0];let dy=b[1]-a[1];
+    let len=dx*dx+dy*dy;
+    let t=if len>0. {((p[0]-a[0])*dx+(p[1]-a[1])*dy)/len} else {0.};
+    let t=t.clamp(0.,1.);
+    distance([a[0]+t*dx,a[1]+t*dy],p)<r
+}
 fn segment_clear(world: &World, a: Point, b: Point) -> bool {
-    let count = (distance(a, b) / 2.).ceil().max(1.) as usize;
-    (0..=count).all(|i| {
-        let t = i as f32 / count as f32;
-        !world.blocked(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    let count=(distance(a,b)/0.5).ceil().max(1.) as usize;
+    if !(0..=count).all(|i|{
+        let t=i as f32/count as f32;
+        !world.blocked(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
+    }) {return false;}
+    // Geometry formula mirrors the authoritative collider exactly; World
+    // samples above additionally include river/room/world boundary rules.
+    if world.buildings.iter().any(|v|segment_hits_rect(a,b,v.x,v.y+15.,v.x+v.w,v.y+v.h+7.)){return false;}
+    if world.trees.iter().any(|v|segment_hits_circle(a,b,[v[0],v[1]+9.],9.)){return false;}
+    !world.props.iter().any(|v|{
+        if let Some([w,h])=v.block_size {
+            let rx=w/2.+5.;let ry=h/2.+5.;
+            segment_hits_rect(a,b,v.x-rx,v.y-ry,v.x+rx,v.y+ry)
+        }else{v.radius>0.&&segment_hits_circle(a,b,[v.x,v.y],v.radius+3.)}
     })
 }
+
 impl NavGrid {
     fn new(world: &World) -> Self {
         let cols = (world.width / CELL).ceil() as usize;
@@ -731,6 +769,8 @@ pub struct NpcSimulation {
     grids: BTreeMap<String, NavGrid>,
     household_defs: Vec<HouseholdDefinition>,
     life: VillageLifeSave,
+    crop_lot_id: String,
+    market_lot_id: String,
 }
 impl NpcSimulation {
     pub fn new(worlds: &BTreeMap<String, World>, saved: NpcSave) -> Self {
@@ -780,6 +820,23 @@ impl NpcSimulation {
                 assert!(d.life.caregiver_id.is_none());
             }
         }
+        let mut crop_lot_id="farm_paddy_a".to_owned();
+        let mut market_lot_id="market_food_yard".to_owned();
+        for world in worlds.values(){
+            let Some(design)=&world.design else{continue};
+            let Some(sites)=&design.economy_sites else{continue};
+            let crop=design.lots.iter().find(|p|p.id==sites.crop_lot_id).expect("real crop lot");
+            let market=design.lots.iter().find(|p|p.id==sites.market_lot_id).expect("real market lot");
+            assert_eq!(crop.kind,"crop"); assert_eq!(crop.surface.as_deref(),Some("rice"));
+            assert_eq!(market.kind,"market_food");
+            let contains=|b:[f32;4],p:[f32;2]|p[0]>=b[0]&&p[1]>=b[1]&&p[0]<=b[0]+b[2]&&p[1]<=b[1]+b[3]&&!world.blocked(p[0],p[1]);
+            let farmer=definitions.iter().find(|d|d.id==sites.farmer_id&&d.world_id==world.id&&d.life.job==life::Job::Farmer).expect("actual farmer");
+            let cook=definitions.iter().find(|d|d.id==sites.cook_id&&d.world_id==world.id&&d.life.job==life::Job::Cook).expect("actual cook");
+            assert!(contains(crop.bounds,farmer.work.position(world).expect("farmer work anchor")));
+            assert!(contains(market.bounds,farmer.market.position(world).expect("farmer delivery anchor")));
+            assert!(contains(market.bounds,cook.work.position(world).expect("cook work anchor")));
+            crop_lot_id=sites.crop_lot_id.clone();market_lot_id=sites.market_lot_id.clone();
+        }
         let life = saved
             .life
             .unwrap_or_else(|| VillageLifeSave::new(&household_defs));
@@ -807,6 +864,8 @@ impl NpcSimulation {
             grids,
             household_defs,
             life,
+            crop_lot_id,
+            market_lot_id,
         };
         // Determine intended activities immediately, including after save restore.
         simulation.tick(worlds, 0.);
@@ -928,7 +987,8 @@ impl NpcSimulation {
                     pantry_meals: self.life.pantry(&h.id),
                 })
                 .collect(),
-            crop_lot_id: "farm_paddy_a",
+            crop_lot_id: self.crop_lot_id.clone(),
+            market_lot_id:self.market_lot_id.clone(),
         }
     }
     pub fn snapshot(&self, world_id: &str) -> Vec<NpcView> {
@@ -1014,6 +1074,20 @@ impl NpcSimulation {
 mod tests {
     use super::*;
     use crate::domain::{Command, FIELD_ID, Game, SaveData, TOWN_ID};
+    #[test]
+    fn all_authored_village_job_and_home_anchors_reachable() {
+        let world=World::load();
+        let grid=NavGrid::new(&world);
+        let definitions:Vec<Definition>=serde_json::from_str(include_str!("../content/npcs.json")).unwrap();
+        for d in definitions.iter().filter(|d|d.world_id==world.id) {
+            let home=d.home.position(&world).unwrap();
+            for (name,a) in [("home",&d.home),("work",&d.work),("market",&d.market),("rest",&d.rest)] {
+                let p=a.position(&world).unwrap();
+                assert!(!world.blocked(p[0],p[1]),"{} {} anchor blocked at {:?}",d.id,name,p);
+                assert!(distance(home,p)<0.5||grid.route(&world,home,p).is_some(),"{} {} unreachable",d.id,name);
+            }
+        }
+    }
     #[test]
     fn residents_move_through_actual_collisions_and_choose_different_goals() {
         let mut g = Game::new(World::load(), None);

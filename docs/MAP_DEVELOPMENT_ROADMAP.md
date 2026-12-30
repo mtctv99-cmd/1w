@@ -141,3 +141,6 @@ Một owner mỗi file; đóng schema trước khi lập trình; các nhánh can
 
 ## Revision sau owner QA 30-12-2026
 Alpha 0.5.0 catalog/atlas tile đã live. P2/P3 master plan dựng và QA candidate; P5 client streaming HTTP/WASM thật (field 2/6 viewport hẹp), chưa server cold unload. **Gate mới P3/P5 [Seamless Exterior](SEAMLESS_EXTERIOR_SPEC.md)**: không F gate, jump map, teleport hoặc full loading screen ngoại cảnh. Zone là partition nội bộ, chunks trong shared exterior coordinate liên tục. Interior/floor/bí cảnh riêng. Không publish trước browser seam+migration đạt. [Village Life](VILLAGE_LIFE_SPEC.md) thêm dân cư tuổi/nghề, nhà nhiều tầng và công việc thật, chưa release.
+
+### Khóa địa hình theo đại bản đồ (chủ dự án 30/12)
+Nhân Giới là nguồn địa lý gốc, không phải ảnh trang trí. Mỗi map local phải có macro anchor, quan hệ địa hình vùng, hướng, lưu vực/hướng sông, đường nối và sinh cảnh đá/cây/đất/nước; dùng dữ liệu có ID và version. Đối chiếu trục đường, collider, sprite/POI tài nguyên, đường NPC giao nhận. Không dời địa danh để khớp ảnh, không suy diễn scale macro khi chưa khảo sát và không dựng cả map như screenshot. Mọi mở rộng cần qua validator địa lý và test game thật.

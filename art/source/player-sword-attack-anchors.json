@@ -1,0 +1,265 @@
+{
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    46
+  ],
+  "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": [
+    "windup",
+    "contact",
+    "follow-through",
+    "recovery"
+  ],
+  "source": "player-sword-attack-sheet.png",
+  "entries": [
+    {
+      "row": 0,
+      "col": 0,
+      "sourceBounds": [
+        95,
+        24,
+        252,
+        286
+      ],
+      "sourceFeet": [
+        180,
+        286
+      ],
+      "rowScale": 0.12595419847328243
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "sourceBounds": [
+        413,
+        29,
+        565,
+        284
+      ],
+      "sourceFeet": [
+        480,
+        284
+      ],
+      "rowScale": 0.12595419847328243
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "sourceBounds": [
+        710,
+        39,
+        862,
+        295
+      ],
+      "sourceFeet": [
+        780,
+        279
+      ],
+      "rowScale": 0.12595419847328243
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "sourceBounds": [
+        988,
+        25,
+        1154,
+        284
+      ],
+      "sourceFeet": [
+        1088,
+        284
+      ],
+      "rowScale": 0.12595419847328243
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "sourceBounds": [
+        107,
+        332,
+        252,
+        578
+      ],
+      "sourceFeet": [
+        174,
+        578
+      ],
+      "rowScale": 0.12955465587044535
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "sourceBounds": [
+        373,
+        333,
+        553,
+        574
+      ],
+      "sourceFeet": [
+        480,
+        574
+      ],
+      "rowScale": 0.12955465587044535
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "sourceBounds": [
+        611,
+        338,
+        888,
+        576
+      ],
+      "sourceFeet": [
+        807,
+        576
+      ],
+      "rowScale": 0.12955465587044535
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "sourceBounds": [
+        1008,
+        331,
+        1156,
+        579
+      ],
+      "sourceFeet": [
+        1093,
+        579
+      ],
+      "rowScale": 0.12955465587044535
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "sourceBounds": [
+        85,
+        624,
+        240,
+        863
+      ],
+      "sourceFeet": [
+        164,
+        863
+      ],
+      "rowScale": 0.12552301255230125
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "sourceBounds": [
+        396,
+        628,
+        559,
+        864
+      ],
+      "sourceFeet": [
+        468,
+        864
+      ],
+      "rowScale": 0.12552301255230125
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "sourceBounds": [
+        675,
+        636,
+        933,
+        862
+      ],
+      "sourceFeet": [
+        748,
+        862
+      ],
+      "rowScale": 0.12552301255230125
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "sourceBounds": [
+        1021,
+        625,
+        1151,
+        862
+      ],
+      "sourceFeet": [
+        1083,
+        862
+      ],
+      "rowScale": 0.12552301255230125
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "sourceBounds": [
+        104,
+        930,
+        257,
+        1199
+      ],
+      "sourceFeet": [
+        172,
+        1199
+      ],
+      "rowScale": 0.12359550561797752
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "sourceBounds": [
+        399,
+        933,
+        575,
+        1200
+      ],
+      "sourceFeet": [
+        468,
+        1200
+      ],
+      "rowScale": 0.12359550561797752
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "sourceBounds": [
+        697,
+        918,
+        836,
+        1197
+      ],
+      "sourceFeet": [
+        759,
+        1197
+      ],
+      "rowScale": 0.12359550561797752
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "sourceBounds": [
+        1021,
+        933,
+        1183,
+        1200
+      ],
+      "sourceFeet": [
+        1080,
+        1200
+      ],
+      "rowScale": 0.12359550561797752
+    }
+  ]
+}

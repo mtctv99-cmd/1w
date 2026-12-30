@@ -615,6 +615,28 @@
       },
       "sha256": "79f7eef3aac006e066f5cd8d7e70731f4ff20d91e0057be81e2dedaadb045d6d",
       "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "swordsman-strike.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen, art/source/player-sword-attack-sheet.png",
+      "anchor": "(32,46) within each 64x64 cell",
+      "collision": "None; visual only, Rust unchanged",
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": [
+        "wind-up",
+        "contact",
+        "follow-through",
+        "recovery"
+      ],
+      "duration_s": 0.22
     }
   ]
 }

@@ -25,3 +25,7 @@ No full-width title header, no footer and no persistent controls-help line insid
 
 ## Liên tục ngoại cảnh (quyết định chủ dự án — 30/12/2026)
 Nhân Giới ngoại cảnh là không gian đi bộ liên tục, terrain chia chunk; không có chuyển map bằng F/cổng, màn hình loading chuyển làng ↔ ngoại vực, nhảy tọa độ hoặc camera cắt. Zone ID chỉ là đơn vị author/dữ liệu/cache/ownership nội bộ. Chỉ interior, tầng, bí cảnh/không gian riêng hợp lệ mới dùng transition có chủ đích. Mọi thiết kế cũ F qua cổng ngoại cảnh là lịch sử, phải thay bằng đường liên tục do Rust kiểm tra, prefetch hai phía và camera dùng chung hệ ngoại cảnh. Không che teleport bằng animation/loading ngắn.
+
+## Owner terrain and resource alignment rule (30-12-2026)
+- The canonical `world/world-layout.json` and `world/catalog.json` are the geographic source of truth. Derive each local map from its approved parent region, macro anchor, orientation, drainage/river network, terrain and routes. Do not shift landmarks or redraw the coastline to fit artwork. Do not invent a physical macro-to-local conversion until footprint/scale is approved.
+- Every authored playable local zone must specify its geographic relation and explicit links/space coordinates. Terrain, road, resource habitat and visual asset placement belong to one versioned data contract; validate connectivity, collision, harvesting coordinates, ecological fit and NPC work/delivery routes against actual Rust data. Update design docs and tests in the same commit.

@@ -1,3 +1,4 @@
+import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET, type StrikePose } from "./player-strike-animation.js";
 import { NpcAnimationLibrary, measuredNpcSpeed, type AgeGroup, type NpcMotion } from "./npc-animation.js";
 import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf, type Zone, type Bounds, type Chunk, type ChunkInterest, type InteriorMeta } from "./chunk-stream.js";
 // The browser renders and sends intent. Rust owns movement, combat, inventory and cultivation.
@@ -19,10 +20,11 @@ type Poi = {
   description: string;
   target_world?: string | null;
   target_spawn?: [number, number] | null;
+  habitat_lot_id?:string;
 };
 type Decor = { id: string; kind: string; x: number; y: number; radius: number; art_width?: number; block_size?: [number,number] };
-type VillageLot = {id:string;bounds:[number,number,number,number];kind:string;surface?:TownTerrainKey|"rice"|"vegetables"|"herbs"|"orchard"};
-type VillageMetadata = {status:string;layout_revision:string;terrain:{river_source:{id:string;bounds:[number,number,number,number];flow:string};west_river:{macro_basin:string;width:number;outflow:string}}};
+type VillageLot = {id:string;bounds:[number,number,number,number];kind:string;habitat?:string;surface?:TownTerrainKey|"rice"|"vegetables"|"herbs"|"orchard"};
+type VillageMetadata = {status:string;layout_revision:string;economy_sites?:{crop_lot_id:string;market_lot_id:string;farmer_id:string;cook_id:string};terrain:{river_source:{id:string;bounds:[number,number,number,number];flow:string};west_river:{macro_basin:string;width:number;outflow:string}}};
 type World = {
   id: string;
   name: string;
@@ -181,6 +183,11 @@ const portraitArt = new Image();
 portraitArt.src = "assets/ui/thuy-mac/demo/portrait-van-du.png";
 const sprite = new Image();
 sprite.src = "assets/swordsman.png";
+const strikeSprite = new Image();
+strikeSprite.src = "assets/swordsman-strike.png";
+const swordStrikeClock = new SwordStrikeClock();
+const drawnStrikeDiagnostics = new DrawnStrikeDiagnostics();
+let renderedStrike: StrikePose | null = null;
 const artAssets: Record<string, HTMLImageElement> = {};
 const sceneAssetNames=new Set([
   "building-tea",
@@ -1043,6 +1050,7 @@ function drawChar(
   y: number,
   p: Player,
   moving: boolean,
+  strike: StrikePose | null,
 ) {
   const xx = Math.round(x),
     yy = Math.round(y);
@@ -1059,8 +1067,22 @@ function drawChar(
     "#49644a",
   );
   let row: Record<string, number> = { down: 0, left: 1, right: 2, up: 3 },
-    frame = moving ? [0, 1, 2, 1][Math.floor(now / 105) % 4] : 1;
-  if (sprite.complete && sprite.naturalWidth)
+    frame = moving && !strike ? [0, 1, 2, 1][Math.floor(now / 105) % 4] : 1;
+  // Only a successful Rust basic sword strike has this event kind. Real
+  // full-body cel replaces locomotion for exactly the shared effect lifetime.
+  if (strike && strikeSprite.complete && strikeSprite.naturalWidth === STRIKE_CELL * 4) {
+    c.drawImage(strikeSprite, strike.frame * STRIKE_CELL, strike.row * STRIKE_CELL,
+      STRIKE_CELL, STRIKE_CELL, xx - STRIKE_FEET[0], yy - STRIKE_FEET[1], STRIKE_CELL, STRIKE_CELL);
+    cv.dataset.playerAttackFrame=String(strike.frame);
+    cv.dataset.playerAttackFacing=strike.facing;
+    cv.dataset.playerAttackId=String(strike.id);
+    // Last actually drawn generated pose remains inspectable after the
+    // active 220ms event expires. These attributes do not control timing.
+    const last=drawnStrikeDiagnostics.record(strike);
+    cv.dataset.playerAttackLastId=String(last.id);
+    cv.dataset.playerAttackLastFacing=last.facing!;
+    cv.dataset.playerAttackLastFrameCount=String(last.frameCount);
+  } else if (sprite.complete && sprite.naturalWidth)
     c.drawImage(
       sprite,
       frame * 32,
@@ -1210,9 +1232,7 @@ function drawFxFrame(
   );
   c.restore();
 }
-// A Rust snapshot supplies the remaining lifetime. Advance the sword cel
-// locally between snapshots so the blade does not hold until the next poll.
-const swingSampleStart = new WeakMap<Fx, number>();
+// Both the body and arc consume the same sampled Rust strike pose.
 const globalFxSamples = new WeakMap<Fx,Fx>();
 function effect(c: CanvasRenderingContext2D, e: Fx) {
   const dx = e.tx - e.x,
@@ -1259,15 +1279,9 @@ function effect(c: CanvasRenderingContext2D, e: Fx) {
       frame = Math.min(3, Math.floor(progress * 4));
     drawFxFrame(c, "fx-linh-chan", frame, e.x, e.y - 10, 0, 96);
   } else if (e.kind === "strike") {
-    let sampleStart = swingSampleStart.get(e);
-    if (sampleStart === undefined) {
-      sampleStart = now;
-      swingSampleStart.set(e, sampleStart);
-    }
-    const ttl = e.ttl - (now - sampleStart) / 1000;
-    if (ttl > 0) {
-      const phase = 1 - clamp(ttl / 0.22, 0, 1);
-      const frame = phase < 0.2 ? 0 : phase < 0.42 ? 1 : phase < 0.73 ? 2 : 3;
+    const strike = renderedStrike;
+    if (strike?.id === e.id) {
+      const {ttl,frame} = strike;
       const size = range * 1.26;
       // Each cel shares a wrist pivot at (8,32) in a 64px cell. This offset
       // keeps that pivot at the attack origin while the atlas rotates.
@@ -1424,6 +1438,10 @@ function render(t: number) {
       shownY += dy * blend;
     }
     const moving = Math.hypot(shownX - prevX, shownY - prevY) > 0.12;
+    renderedStrike = swordStrikeClock.sample(state.effects, t);
+    delete cv.dataset.playerAttackFrame;
+    delete cv.dataset.playerAttackFacing;
+    delete cv.dataset.playerAttackId;
     centerWorldCamera();
     ctx.fillStyle = world.interior ? "#242523" : "#263433";
     ctx.fillRect(0, 0, viewW, viewH);
@@ -1558,7 +1576,7 @@ function render(t: number) {
     }
     layers.push({
       y: shownY,
-      fn: () => drawChar(ctx, shownX, shownY, state.player, moving),
+      fn: () => drawChar(ctx, shownX, shownY, state.player, moving, renderedStrike),
     });
     layers.sort((a, b) => a.y - b.y).forEach((l) => l.fn());
     cv.dataset.visibleSprites = String(layers.length);
@@ -2172,7 +2190,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
   mini.title="Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-  document.title = `1W Alpha 0.6.0 · ${world.name}`;
+  document.title = `1W Alpha 0.6.1 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2200,6 +2218,11 @@ async function getJson<T>(path: string): Promise<T> {
   return (await r.json()) as T;
 }
 function beginZoneLoad() {
+  swordStrikeClock.clear();
+  renderedStrike = null;
+  delete cv.dataset.playerAttackFrame;
+  delete cv.dataset.playerAttackFacing;
+  delete cv.dataset.playerAttackId;
   zoneLoading = true;
   zoneEpoch++;
   stream.abort();releaseGround();

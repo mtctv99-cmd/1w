@@ -267,5 +267,15 @@
       ],
       "mode": "RGBA"
     }
-  ]
+  ],
+  "layout_usage_v2": {
+    "note": "Existing generated PNG provenance unchanged; V2 only repositions assets by authoritative town.json.",
+    "resource_surface_usage": {
+      "village-rice.png": "farm_paddy_a; actual NPC grain production",
+      "village-herbs.png": "cultivated or natural herb lots, only explicit POIs are gatherable",
+      "village-vegetables.png": "scenery, no new player harvest node",
+      "village-orchard-soil.png": "cultivated grove, no timber harvest node"
+    },
+    "physical_props": "fence/stall/rock/wood/basket placements match authored block_size or radius; no new player shops"
+  }
 }

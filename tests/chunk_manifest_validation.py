@@ -26,7 +26,7 @@ class Chunks(unittest.TestCase):
             self.assertEqual(zone["river"],world["river"])
             if world.get("interior"):self.assertEqual(zone["interior"],world["interior"])
             if world.get("design"):
-                self.assertEqual(zone["design"],{k:world["design"][k] for k in ("status","layout_revision","terrain")})
+                self.assertEqual(zone["design"],{k:world["design"][k] for k in ("status","layout_revision","terrain","economy_sites") if k in world["design"]})
             records={}
             owner_ids=[]
             area=0

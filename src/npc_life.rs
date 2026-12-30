@@ -154,5 +154,6 @@ pub struct HouseholdView {
 pub struct VillageLifeView {
     pub economy: VillageLifeSave,
     pub households: Vec<HouseholdView>,
-    pub crop_lot_id: &'static str,
+    pub crop_lot_id: String,
+    pub market_lot_id: String,
 }

@@ -57,6 +57,8 @@ pub struct Poi {
     pub target_world: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub target_spawn: Option<[f32; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub habitat_lot_id: Option<String>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MobDef {
@@ -93,6 +95,8 @@ pub struct VillageLot {
     pub kind: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub surface: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub habitat: Option<String>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VillageDistrict {
@@ -116,6 +120,13 @@ pub struct VillageTerrain {
     pub west_river: VillageRiverBasin,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VillageEconomySites {
+    pub crop_lot_id:String,
+    pub market_lot_id:String,
+    pub farmer_id:String,
+    pub cook_id:String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VillageDesign {
     pub status: String,
     pub layout_revision: String,
@@ -123,6 +134,8 @@ pub struct VillageDesign {
     pub terrain: VillageTerrain,
     pub lots: Vec<VillageLot>,
     pub districts: Vec<VillageDistrict>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub economy_sites: Option<VillageEconomySites>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct InteriorFloor {
@@ -164,7 +177,37 @@ impl World {
             .find_map(|(key, json)| (*key == id).then_some(*json))?;
         let world: Self = serde_json::from_str(json).expect("valid world content");
         assert_eq!(world.id, id, "world content ID must match registry");
+        world.validate_habitats();
         Some(world)
+    }
+    // Local habitat placement is authoritative, not an independently painted map.
+    pub fn validate_habitats(&self) {
+        let Some(design)=&self.design else{return};
+        if design.economy_sites.is_none(){return} // Backward-compatible authored maps.
+        let contains=|bounds:[f32;4],x:f32,y:f32| x>=bounds[0]&&y>=bounds[1]&&x<=bounds[0]+bounds[2]&&y<=bounds[1]+bounds[3];
+        for p in self.pois.iter().filter(|p| p.kind=="herb"||p.kind=="ore") {
+            let id=p.habitat_lot_id.as_ref().expect("resource requires a habitat lot");
+            let lot=design.lots.iter().find(|l|&l.id==id).expect("resource habitat lot exists");
+            assert!(contains(lot.bounds,p.x,p.y),"resource {} outside habitat {}",p.id,id);
+            assert!(!self.blocked(p.x,p.y),"resource {} collision",p.id);
+            match p.kind.as_str(){
+                "ore"=>{
+                    assert_eq!(lot.kind,"ridge");
+                    assert_eq!(lot.habitat.as_deref(),Some("rocky_outcrop"));
+                    assert!(self.props.iter().any(|d|d.kind=="rock"&&distance(p.x,p.y,d.x,d.y)<48.&&contains(lot.bounds,d.x,d.y)),"ore must appear among rocks")
+                }
+                "herb"=>{
+                    assert_eq!(lot.kind,"herb_garden");
+                    match lot.habitat.as_deref(){
+                        Some("riparian_herbs")=>assert!(p.x<self.river.x || p.x>self.river.x+self.river.width),
+                        Some("woodland_herbs")=>assert!(self.props.iter().any(|d|matches!(d.kind.as_str(),"tree"|"pine"|"bamboo")&&distance(p.x,p.y,d.x,d.y)<56.)),
+                        Some("cultivated_herb_bed")=>assert_eq!(lot.surface.as_deref(),Some("herbs")),
+                        _=>panic!("invalid herb habitat {}",p.id)
+                    }
+                }
+                _=>unreachable!()
+            }
+        }
     }
     pub fn blocked(&self, x: f32, y: f32) -> bool {
         let r = 5.;
@@ -1643,7 +1686,7 @@ mod tests {
         let world = World::load();
         let design = world.design.as_ref().expect("planned village data");
         assert_eq!(world.macro_position,[6300,4100]);
-        assert_eq!(design.road_graph.len(),19);
+        assert_eq!(design.road_graph.len(),24);
         for road in &design.road_graph {
             for pair in road.points.windows(2) {
                 let [a,b] = pair[0];

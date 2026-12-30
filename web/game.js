@@ -1,3 +1,4 @@
+import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET } from "./player-strike-animation.js";
 import { NpcAnimationLibrary, measuredNpcSpeed } from "./npc-animation.js";
 import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf } from "./chunk-stream.js";
 const uiSettingsKey = "1w-ui-settings-v1";
@@ -42,6 +43,11 @@ const portraitArt = new Image();
 portraitArt.src = "assets/ui/thuy-mac/demo/portrait-van-du.png";
 const sprite = new Image();
 sprite.src = "assets/swordsman.png";
+const strikeSprite = new Image();
+strikeSprite.src = "assets/swordsman-strike.png";
+const swordStrikeClock = new SwordStrikeClock();
+const drawnStrikeDiagnostics = new DrawnStrikeDiagnostics();
+let renderedStrike = null;
 const artAssets = {};
 const sceneAssetNames = new Set([
     "building-tea",
@@ -810,7 +816,7 @@ function drawMob(c, m) {
         fill(c, x - 12, y - 32, (24 * m.hp) / m.max_hp, 1, "#d07a66");
     }
 }
-function drawChar(c, x, y, p, moving) {
+function drawChar(c, x, y, p, moving, strike) {
     const xx = Math.round(x), yy = Math.round(y);
     poly(c, [
         [xx - 10, yy - 1],
@@ -820,8 +826,22 @@ function drawChar(c, x, y, p, moving) {
         [xx + 13, yy + 2],
         [xx + 10, yy - 1],
     ], "#49644a");
-    let row = { down: 0, left: 1, right: 2, up: 3 }, frame = moving ? [0, 1, 2, 1][Math.floor(now / 105) % 4] : 1;
-    if (sprite.complete && sprite.naturalWidth)
+    let row = { down: 0, left: 1, right: 2, up: 3 }, frame = moving && !strike ? [0, 1, 2, 1][Math.floor(now / 105) % 4] : 1;
+    // Only a successful Rust basic sword strike has this event kind. Real
+    // full-body cel replaces locomotion for exactly the shared effect lifetime.
+    if (strike && strikeSprite.complete && strikeSprite.naturalWidth === STRIKE_CELL * 4) {
+        c.drawImage(strikeSprite, strike.frame * STRIKE_CELL, strike.row * STRIKE_CELL, STRIKE_CELL, STRIKE_CELL, xx - STRIKE_FEET[0], yy - STRIKE_FEET[1], STRIKE_CELL, STRIKE_CELL);
+        cv.dataset.playerAttackFrame = String(strike.frame);
+        cv.dataset.playerAttackFacing = strike.facing;
+        cv.dataset.playerAttackId = String(strike.id);
+        // Last actually drawn generated pose remains inspectable after the
+        // active 220ms event expires. These attributes do not control timing.
+        const last = drawnStrikeDiagnostics.record(strike);
+        cv.dataset.playerAttackLastId = String(last.id);
+        cv.dataset.playerAttackLastFacing = last.facing;
+        cv.dataset.playerAttackLastFrameCount = String(last.frameCount);
+    }
+    else if (sprite.complete && sprite.naturalWidth)
         c.drawImage(sprite, frame * 32, (row[p.facing] || 0) * 40, 32, 40, xx - 16, yy - 38, 32, 40);
     else
         npc(c, {
@@ -926,9 +946,7 @@ function drawFxFrame(c, id, frame, x, y, angle, size) {
     c.drawImage(art, clamp(Math.floor(frame), 0, 3) * tile, 0, tile, tile, -size / 2, -size / 2, size, size);
     c.restore();
 }
-// A Rust snapshot supplies the remaining lifetime. Advance the sword cel
-// locally between snapshots so the blade does not hold until the next poll.
-const swingSampleStart = new WeakMap();
+// Both the body and arc consume the same sampled Rust strike pose.
 const globalFxSamples = new WeakMap();
 function effect(c, e) {
     const dx = e.tx - e.x, dy = e.ty - e.y, range = Math.hypot(dx, dy), angle = Math.atan2(dy, dx);
@@ -951,15 +969,9 @@ function effect(c, e) {
         drawFxFrame(c, "fx-linh-chan", frame, e.x, e.y - 10, 0, 96);
     }
     else if (e.kind === "strike") {
-        let sampleStart = swingSampleStart.get(e);
-        if (sampleStart === undefined) {
-            sampleStart = now;
-            swingSampleStart.set(e, sampleStart);
-        }
-        const ttl = e.ttl - (now - sampleStart) / 1000;
-        if (ttl > 0) {
-            const phase = 1 - clamp(ttl / 0.22, 0, 1);
-            const frame = phase < 0.2 ? 0 : phase < 0.42 ? 1 : phase < 0.73 ? 2 : 3;
+        const strike = renderedStrike;
+        if (strike?.id === e.id) {
+            const { ttl, frame } = strike;
             const size = range * 1.26;
             // Each cel shares a wrist pivot at (8,32) in a 64px cell. This offset
             // keeps that pivot at the attack origin while the atlas rotates.
@@ -1098,6 +1110,10 @@ function render(t) {
             shownY += dy * blend;
         }
         const moving = Math.hypot(shownX - prevX, shownY - prevY) > 0.12;
+        renderedStrike = swordStrikeClock.sample(state.effects, t);
+        delete cv.dataset.playerAttackFrame;
+        delete cv.dataset.playerAttackFacing;
+        delete cv.dataset.playerAttackId;
         centerWorldCamera();
         ctx.fillStyle = world.interior ? "#242523" : "#263433";
         ctx.fillRect(0, 0, viewW, viewH);
@@ -1241,7 +1257,7 @@ function render(t) {
         }
         layers.push({
             y: shownY,
-            fn: () => drawChar(ctx, shownX, shownY, state.player, moving),
+            fn: () => drawChar(ctx, shownX, shownY, state.player, moving, renderedStrike),
         });
         layers.sort((a, b) => a.y - b.y).forEach((l) => l.fn());
         cv.dataset.visibleSprites = String(layers.length);
@@ -1792,7 +1808,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
     mini.title = "Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-    document.title = `1W Alpha 0.6.0 · ${world.name}`;
+    document.title = `1W Alpha 0.6.1 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -1822,6 +1838,11 @@ async function getJson(path) {
     return (await r.json());
 }
 function beginZoneLoad() {
+    swordStrikeClock.clear();
+    renderedStrike = null;
+    delete cv.dataset.playerAttackFrame;
+    delete cv.dataset.playerAttackFacing;
+    delete cv.dataset.playerAttackId;
     zoneLoading = true;
     zoneEpoch++;
     stream.abort();

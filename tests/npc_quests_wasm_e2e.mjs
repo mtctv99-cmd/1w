@@ -191,7 +191,8 @@ if (process.argv[4]) {
   approachGiver(ore);
   cmd("accept_quest",ore);
   approach(game.world().pois.find(p=>p.id==="world_gate"));
-  game.command({type:"interact"});
+  if(state().exterior) crossExterior(1096,281);
+  else game.command({type:"interact"});
   assert.equal(state().world_id,"thanh_khe_ngoai_vuc");
   gather("field_herb_west","herb");
   const oldFieldSave=game.save();

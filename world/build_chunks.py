@@ -155,6 +155,7 @@ def outputs():
         if world.get("design"):
             design=world["design"]
             entry["design"]={k:design[k] for k in ("status","layout_revision","terrain")}
+            if design.get("economy_sites"):entry["design"]["economy_sites"]=design["economy_sites"]
         for filename,chunk in chunks.items():
             path=f'{zone["id"]}/{filename}.json'
             data=encoded(chunk)
