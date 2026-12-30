@@ -1,8 +1,37 @@
-# Nhân Giới Atlas v0.3
-Copy the built `world-map.html` directly to `1w-game/web/world-map.html` and Site `dist/world-map.html` on integration. This is fully offline/self-contained, including generated art texture and existing Jade UI assets. Keep or archive the source images and build files in this folder for reproducibility.
+# Nhân Giới Atlas — streamed texture and survey-density mode
 
-- `world-layout.json` is copied unchanged from actual project canonical world data. Bounds, 11 polygons, 4 rivers, 4 mountain ranges, 6 geographic regions, 19 original locations and route IDs are unchanged.
-- Actual field metadata comes from `field.json`. Added only as a separate display anchor at (6360,4100); canonical town remains (6300,4100).
-- Both map modes use the same projection and exact clipping; art contains textures only. Texture atlas built with built-in ImageGen using existing project world art as style reference: 6 equal grid textures (ocean, snowy terrain, sandy terrain, green meadow, temperate forest, humid forest), no text, maps, roads, landmarks, rivers or coastline.
-- Main and mini map use identical coordinate data. Routes and regional overlay available in either mode. Field marker disambiguation: overview hides it only when too close to village marker; sidebar and search always show both, focus zooms to 1200%.
-- `python build_atlas.py`; `node verify-atlas.mjs` tests actual HTML data and its runtime projection logic against original project, including 11,760 screen/mini round trips. No mocks. Browser/touch interaction QA pending integration, since Site preview is in use.
+Independent integration from the camera/catalog candidate. Core camera and geography (atlas-geometry.js) are unchanged. Actual canonical content/world-layout.json and content/world-catalog.json are verified against embedded atlas snapshots. No new geography, landmarks, or gameplay zone extents.
+
+## Run / copy
+
+- Source: this folder contains existing runtime files, original generated texture art, build_tiles.py, tile-layer.mjs, build_atlas.py, verify_tiles.py, verify-render-lod.mjs, existing camera and geography verifiers.
+- Built outputs: ../../web/world-map.html and **entire ../../web/atlas-tiles/**; copy those together into actual game's web/ and Site dist/. Former single self-contained HTML must now be served with raster tiles from same directory. HTTP/static host required (file:// may prevent tile fetch; vector fallback still works).
+- atlas-tiles/ contains real generated terrain raster hierarchy, manifest, and SHA-256 per file. Existing original 1536×1024 ImageGen texture atlas is clipped to canonical masks. Each tile 512 logical px, 2px shared gutters, 128-color palette derived from source; 6/24/96 tiles at L0/L1/L2. No synthetic local details.
+- HTML 125 KiB vs prior 1.2 MiB. L0 ≈0.77 MiB, L1 ≈2.81 MiB, L2 ≈9.21 MiB; only visible tiles requested. No external network service required.
+
+## Modes and diagnostics
+
+- tiles: actual raster levels L0–L2 selected by physical scale, visible tiles only, at most six HTTP/decode in-flight, coarse fallback and exact vector base while loading. Decoded cache max 64.
+- vector-detail: at 1000% semantic survey zoom or when physical pixel density exceeds 1.2× finest raster source, exact canonical shapes with muted low-noise region fills and screen-width coastline. Current map knows geographic anchors, not surveyed area detail. Hint explicitly explains this; canonical rivers, mountains, labels, search and marker clicks still work.
+- vector-manual: user toggles off art. Existing routes and region overlays remain independent.
+- Minimap always uses exact same vector geometry/projector with low noise.
+- Main canvas #map exposes real data attributes terrain-mode, tile-lod, tile-visible, tile-ready, tile-fallback, tile-decoded, tile-pending, tile-errors. In vector mode tile LOD=-1 and visible=0; cache may remain, queue suspended. Pending older in-flight requests may finish and settle. Actual diagnostics, no fabricated status.
+
+## Rebuild / tests
+
+From atlas folder:
+
+    python build_tiles.py --world ../../content/world-layout.json --art terrain-textures-source.png --out /tmp/1w-atlas-generated
+    # Copy generated manifest.json and tiles/ from /tmp/1w-atlas-generated to atlas-tiles/.
+    # Generated qa/ masks can be copied to ../../qa/ for verification.
+    python build_atlas.py
+    node verify-atlas.mjs
+    node verify-camera.mjs
+    node verify-render-lod.mjs
+    python verify_tiles.py --world ../../content/world-layout.json --art terrain-textures-source.png --out atlas-tiles --qa-dir ../../qa
+
+Tests passed for actual embedded runtime data and camera (11,760 coordinate/mini transforms, 4,634 camera assertions), actual manifest/loader LOD and vector policy at 1200% / 1959% for 5 desktop/mobile sizes DPR1/2, 126 actual tile hashes/dimensions, 217 shared pixel gutters, 17,824 independent geometric samples, all original landmarks on land. Browser rendering/input await root's actual browser test; no mock UI or claim of verified browser performance. No engine files or canonical repository changed.
+
+## Remaining visual work
+
+Current texture uses existing generated art in deterministic hierarchy only. New high-quality relief/forest/water/coast sprites and authored biomes still required for geographically rich artwork. Accurate local footprint and surveyed-detail assets must be authored before drawing zone-level landscape on macro atlas. Do not magnify texture noise to fake detail.

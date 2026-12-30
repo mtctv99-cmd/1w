@@ -79,3 +79,9 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 
 ### Alpha 0.4.3 – Bố cục gợi ý mobile
 - QA browser thật: desktop hiện đúng dưới tên thôn; mobile 390×780 đặt dưới Nhật ký/Trợ giúp, tránh che nút. Thử Tương tác tại Linh Khê Đài và tu vi tăng thật.
+
+### Alpha 0.5.0 – Nền tảng địa lý và đại bản đồ tải tile
+- Catalog địa lý chung cho Rust và atlas; giữ nguyên tọa độ và 2 zone hoạt động, không thay bố cục làng.
+- Camera xử lý focus, wheel/pan/pinch math, giới hạn và resize bằng phép tọa độ duy nhất. Atlas 3 mức tile (126 tile), chỉ tải tile đang nhìn; zoom sâu hơn dữ liệu khảo sát chuyển vector thật, không phóng noise.
+- QA thực: 7 catalog, 19 Rust, 11.760 phép tọa độ, 4.634 camera, 126 hash tile/217 đường nối/17.824 điểm địa lý, WASM thực và save migration; browser desktop 6 tile ở toàn cảnh, 16 ở zoom trung gian, 0 lỗi; wheel, kéo, tìm không dấu, focus hai địa danh, overlay và đóng giữ vị trí; mobile 390px focus 1.959% không vỡ texture. Chưa thử multi-touch trên thiết bị vật lý, chưa đo FPS production.
+- Quy hoạch mới Thanh Khê Thôn, art môi trường và streaming gameplay theo chunk đang phát triển riêng; chưa triển khai runtime chunk unload.

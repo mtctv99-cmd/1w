@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "geography_sha256": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+  "realm_id": "nhan_gioi",
+  "continent_id": "thien_nguyen_dai_luc",
+  "countries": [
+    {
+      "id": "han_nguyet_quoc",
+      "name": "Hàn Nguyệt Quốc",
+      "ownership": "starting_only"
+    },
+    {
+      "id": "bac_ly_quoc",
+      "name": "Bắc Ly Quốc",
+      "ownership": "starting_only"
+    },
+    {
+      "id": "tay_luong_quoc",
+      "name": "Tây Lương Quốc",
+      "ownership": "starting_only"
+    },
+    {
+      "id": "hoa_mac_quoc",
+      "name": "Hỏa Mạc Quốc",
+      "ownership": "starting_only"
+    },
+    {
+      "id": "dai_chu_quoc",
+      "name": "Đại Chu Quốc",
+      "ownership": "starting_only"
+    },
+    {
+      "id": "dong_lang_quoc",
+      "name": "Đông Lăng Quốc",
+      "ownership": "starting_only"
+    },
+    {
+      "id": "nam_chieu_quoc",
+      "name": "Nam Chiếu Quốc",
+      "ownership": "starting_only"
+    },
+    {
+      "id": "hai_lam_quoc",
+      "name": "Hải Lam Quốc",
+      "ownership": "starting_only"
+    }
+  ],
+  "locations": [
+    {
+      "id": "han_nguyet",
+      "name": "Hàn Nguyệt Thành",
+      "type": "city",
+      "region_id": "bac_han",
+      "world_position": [
+        5200,
+        1280
+      ],
+      "starting_country_id": "han_nguyet_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "bac_ly",
+      "name": "Bắc Ly Thành",
+      "type": "city",
+      "region_id": "bac_han",
+      "world_position": [
+        7240,
+        1700
+      ],
+      "starting_country_id": "bac_ly_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "tay_luong",
+      "name": "Tây Lương Thành",
+      "type": "city",
+      "region_id": "tay_hoang",
+      "world_position": [
+        2380,
+        3140
+      ],
+      "starting_country_id": "tay_luong_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "hoa_mac",
+      "name": "Hỏa Mạc Thành",
+      "type": "city",
+      "region_id": "tay_hoang",
+      "world_position": [
+        2860,
+        4700
+      ],
+      "starting_country_id": "hoa_mac_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "co_khu",
+      "name": "Cổ Sa Khư",
+      "type": "forbidden",
+      "region_id": "tay_hoang",
+      "world_position": [
+        1960,
+        4020
+      ],
+      "starting_country_id": null,
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "thien_do",
+      "name": "Thiên Đô",
+      "type": "capital",
+      "region_id": "trung_chau",
+      "world_position": [
+        5180,
+        3060
+      ],
+      "starting_country_id": "dai_chu_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "van_lac",
+      "name": "Vân Lạc Thành",
+      "type": "city",
+      "region_id": "trung_chau",
+      "world_position": [
+        5720,
+        3740
+      ],
+      "starting_country_id": "dai_chu_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "thanh_ha",
+      "name": "Thanh Hà Trấn",
+      "type": "town",
+      "region_id": "trung_chau",
+      "world_position": [
+        6100,
+        3940
+      ],
+      "starting_country_id": "dai_chu_quoc",
+      "parent_location_id": "van_lac",
+      "status": "planned"
+    },
+    {
+      "id": "thanh_khe_thon",
+      "name": "Thanh Khê Thôn",
+      "type": "village",
+      "region_id": "trung_chau",
+      "world_position": [
+        6300,
+        4100
+      ],
+      "starting_country_id": "dai_chu_quoc",
+      "parent_location_id": "thanh_ha",
+      "status": "active"
+    },
+    {
+      "id": "thien_kiem",
+      "name": "Thiên Kiếm Sơn",
+      "type": "sect",
+      "region_id": "trung_chau",
+      "world_position": [
+        4560,
+        2800
+      ],
+      "starting_country_id": null,
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "dong_lang",
+      "name": "Đông Lăng Thành",
+      "type": "city",
+      "region_id": "dong_vuc",
+      "world_position": [
+        8440,
+        2860
+      ],
+      "starting_country_id": "dong_lang_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "hai_mon",
+      "name": "Hải Môn Cảng",
+      "type": "port",
+      "region_id": "dong_vuc",
+      "world_position": [
+        8980,
+        4320
+      ],
+      "starting_country_id": "dong_lang_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "van_yeu",
+      "name": "Vạn Yêu Lâm",
+      "type": "forbidden",
+      "region_id": "nam_moc",
+      "world_position": [
+        4800,
+        5860
+      ],
+      "starting_country_id": null,
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "nam_chieu",
+      "name": "Nam Chiếu Thành",
+      "type": "city",
+      "region_id": "nam_moc",
+      "world_position": [
+        6220,
+        6320
+      ],
+      "starting_country_id": "nam_chieu_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "linh_duoc",
+      "name": "Linh Dược Cốc",
+      "type": "sect",
+      "region_id": "nam_moc",
+      "world_position": [
+        6960,
+        5880
+      ],
+      "starting_country_id": null,
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "hai_lam",
+      "name": "Hải Lam Thành",
+      "type": "city",
+      "region_id": "dong_hai",
+      "world_position": [
+        11060,
+        3700
+      ],
+      "starting_country_id": "hai_lam_quoc",
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "tinh_dao",
+      "name": "Tinh Lạc Đảo",
+      "type": "forbidden",
+      "region_id": "dong_hai",
+      "world_position": [
+        10380,
+        4600
+      ],
+      "starting_country_id": null,
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "vo_tan",
+      "name": "Vô Tận Hải Nhãn",
+      "type": "forbidden",
+      "region_id": "dong_hai",
+      "world_position": [
+        11360,
+        5280
+      ],
+      "starting_country_id": null,
+      "parent_location_id": null,
+      "status": "planned"
+    },
+    {
+      "id": "phong_tuyet",
+      "name": "Phong Tuyết Cấm Địa",
+      "type": "forbidden",
+      "region_id": "bac_han",
+      "world_position": [
+        4120,
+        1640
+      ],
+      "starting_country_id": null,
+      "parent_location_id": null,
+      "status": "planned"
+    }
+  ],
+  "zones": [
+    {
+      "id": "thanh_khe_thon",
+      "content_file": "town.json",
+      "status": "active",
+      "location_id": "thanh_khe_thon",
+      "name": "Thanh Khê Thôn",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 1024,
+      "height_px": 704,
+      "tile_px": 16,
+      "spawn_px": [
+        519,
+        359
+      ]
+    },
+    {
+      "id": "thanh_khe_ngoai_vuc",
+      "content_file": "field.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "name": "Thanh Khê Ngoại Vực",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6360,
+        4100
+      ],
+      "width_px": 1280,
+      "height_px": 832,
+      "tile_px": 16,
+      "spawn_px": [
+        72,
+        416
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "thanh_khe_east",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "world_gate",
+          "position_px": [
+            1004,
+            281
+          ],
+          "target_zone_id": "thanh_khe_ngoai_vuc",
+          "target_spawn_px": [
+            72,
+            416
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_ngoai_vuc",
+          "poi_id": "field_west_gate",
+          "position_px": [
+            25,
+            416
+          ],
+          "target_zone_id": "thanh_khe_thon",
+          "target_spawn_px": [
+            955,
+            281
+          ]
+        }
+      ]
+    }
+  ]
+}

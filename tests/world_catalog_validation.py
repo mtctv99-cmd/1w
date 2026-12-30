@@ -1,0 +1,70 @@
+"""Validate real content and ensure invalid candidate data is rejected."""
+import copy
+import importlib.util
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("build_catalog", ROOT / "world/build_catalog.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class CatalogValidation(unittest.TestCase):
+    def setUp(self):
+        self.geometry = module.read(ROOT / "world/world-layout.json")
+        self.spec = module.read(ROOT / "world/catalog.json")
+        self.maps = {z["id"]:module.read(ROOT/"content"/z["content_file"]) for z in self.spec["zones"]}
+    
+    def derive(self):
+        return module.derive(self.geometry,self.spec,self.maps)
+
+    def test_current_real_content(self):
+        out = self.derive()
+        places = {p["id"]:p for p in out["locations"]}
+        self.assertEqual(len(places),19)
+        self.assertEqual(places["thanh_khe_thon"]["parent_location_id"],"thanh_ha")
+        self.assertEqual(places["thanh_ha"]["parent_location_id"],"van_lac")
+        self.assertEqual(places["van_lac"]["starting_country_id"],"dai_chu_quoc")
+        self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},{"thanh_khe_thon","thanh_khe_ngoai_vuc"})
+        self.assertEqual(len(out["links"]),1)
+        self.assertEqual(out["links"][0]["ends"][0]["target_spawn_px"],[72,416])
+        self.assertEqual(out["links"][0]["ends"][1]["target_spawn_px"],[955,281])
+        for path, data in module.outputs().items():
+            self.assertEqual(path.read_bytes(), data, f"stale {path.relative_to(ROOT)}")
+
+    def test_rejects_relocated_legacy_town(self):
+        self.maps["thanh_khe_thon"]["macro_position"]=[6301,4100]
+        with self.assertRaisesRegex(ValueError,"canonical settlement"):
+            self.derive()
+
+    def test_rejects_active_gate_to_planned_zone(self):
+        self.spec["zones"][1]["status"]="planned"
+        with self.assertRaisesRegex(ValueError,"active gate to planned"):
+            self.derive()
+
+    def test_rejects_wrong_gate_target(self):
+        gate = next(p for p in self.maps["thanh_khe_thon"]["pois"] if p["id"]=="world_gate")
+        gate["target_world"]="unknown_map"
+        with self.assertRaisesRegex(ValueError,"gateway destination"):
+            self.derive()
+
+    def test_rejects_orphan_gateway(self):
+        self.spec["links"]=[]
+        with self.assertRaisesRegex(ValueError,"without catalog link"):
+            self.derive()
+
+    def test_rejects_location_parent_cycle(self):
+        town=next(p for p in self.geometry["locations"] if p["id"]=="thanh_ha")
+        town["parent_id"]="thanh_khe_thon"
+        with self.assertRaisesRegex(ValueError,"ancestry cycle"):
+            self.derive()
+
+    def test_rejects_location_off_land(self):
+        self.geometry["locations"][0]["world_position"]=[0,0]
+        with self.assertRaisesRegex(ValueError,"marker not on land"):
+            self.derive()
+
+
+if __name__=="__main__":
+    unittest.main()

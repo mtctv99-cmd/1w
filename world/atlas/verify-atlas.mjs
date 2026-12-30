@@ -7,16 +7,17 @@ const html=fs.readFileSync(path.join(here,'world-map.html'),'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(script); // browser script compiles, not a fake DOM.
 const worldJSON=script.match(/^\s*const WORLD=(.*);$/m)[1];
-const fieldJSON=script.match(/^\s*const FIELD=(.*);$/m)[1];
+const catalogJSON=script.match(/^\s*const CATALOG=(.*);$/m)[1];
+const catalogSource=JSON.parse(fs.readFileSync(path.resolve(here,"../../content/world-catalog.json"),"utf8"));
 const source=JSON.parse(fs.readFileSync(path.resolve(here,'../../content/world-layout.json'),'utf8'));
 const fieldSource=JSON.parse(fs.readFileSync(path.resolve(here,'../../content/field.json'),'utf8'));
 assert.deepEqual(JSON.parse(worldJSON),source,'embedded canonical geography must equal actual game JSON');
-assert.deepEqual(JSON.parse(fieldJSON),{id:fieldSource.id,name:fieldSource.name,macro_position:fieldSource.macro_position});
+assert.deepEqual(JSON.parse(catalogJSON),catalogSource);
 const core=script.match(/\/\/ GEOMETRY_START\n([\s\S]+?)\/\/ GEOMETRY_END/)[1];
 // Exercise the actual runtime geometry function source, without substituting
 // implementations, injecting state into browser, or simulating its Canvas.
 const context=vm.createContext({});
-const api=new vm.Script('const WORLD='+worldJSON+';const FIELD='+fieldJSON+';'+core+'; GEO;').runInContext(context);
+const api=new vm.Script('const WORLD='+worldJSON+';const CATALOG='+catalogJSON+';'+core+'; GEO;').runInContext(context);
 assert.deepEqual(JSON.parse(JSON.stringify(api.canonicalLand)),[source.continent.coastline,...source.islands.map(i=>i.polygon)]);
 assert.equal(api.canonicalLand.length,11);
 assert.equal(api.locations.length,20);

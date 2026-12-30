@@ -1,0 +1,1200 @@
+{
+  "schema_version": 1,
+  "world_id": "nhan_gioi",
+  "map_version": "0.1",
+  "world_sha256": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+  "generated_source_sha256": "657ba6207bc00d90a4fbd54b6bf2bf5ce5bdfc0b574e1a14da3d40cc42d9eacc",
+  "bounds": [
+    0,
+    0,
+    12000,
+    8000
+  ],
+  "origin": "northwest",
+  "x_east": true,
+  "y_south": true,
+  "tile_size": 512,
+  "gutter": 2,
+  "texture_period_world_units": 896,
+  "source_px": [
+    1536,
+    1024
+  ],
+  "levels": [
+    {
+      "level": 0,
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "units_per_px": [
+        7.8125,
+        7.8125
+      ],
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/0/0/0.png",
+          "sha256": "7982d47b022ce1863fe8c000db78a81ca06fd247a45a9667bced3b0ea1dd85f4",
+          "bytes": 129063
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/0/1/0.png",
+          "sha256": "34580e71f1919cf5b560f6e3b0db30feeccec0f1f654cc2899037e6b07f457f9",
+          "bytes": 131715
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/0/2/0.png",
+          "sha256": "7e0c5947c26cb262cf57fc445bc1bb9994dba02612f300582a9dcef413cd4c91",
+          "bytes": 140961
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/0/0/1.png",
+          "sha256": "9ae1964afc9fc8751fd9e907ad1ccd76be93a18e31bb2b2174abc966bfc208db",
+          "bytes": 125557
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/0/1/1.png",
+          "sha256": "bc23922c2b77ee8811fd22a858191c1ddd7f05e3fe51a26f468a1ed182e2ab95",
+          "bytes": 143270
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/0/2/1.png",
+          "sha256": "3d9ea2f69c740cf5dec34c1d35ee64e23eefd0e4b2e43e46a48b14a8656eb995",
+          "bytes": 135826
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "width": 3072,
+      "height": 2048,
+      "columns": 6,
+      "rows": 4,
+      "units_per_px": [
+        3.90625,
+        3.90625
+      ],
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/0/0.png",
+          "sha256": "588ffda900505933e021eee48e39ff0249319ffd55f291815f0652b066682b75",
+          "bytes": 114168
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/1/0.png",
+          "sha256": "856e3fb36c2891ece18cc446889a8e8ffac926fe804460b3f6172310bbb713cb",
+          "bytes": 119277
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/2/0.png",
+          "sha256": "debe7b2d1b93283da73e1d0106b5e26250d9e99b68564f87b13fe6d02680029d",
+          "bytes": 116697
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/3/0.png",
+          "sha256": "026d937bacd4d6062fe54bc1faab149b723d5821a2868b4d2c2b8d44fbff535c",
+          "bytes": 117662
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/4/0.png",
+          "sha256": "6c6d190ff79a6ed81a676b033ad10d3bff4d6eee329a1d394b779b5762b58f0b",
+          "bytes": 116510
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/5/0.png",
+          "sha256": "1133bf509f47c795b74fea7a2f7d208a85f38d0a5af13ef8c5526cc9fc8443cb",
+          "bytes": 113481
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/0/1.png",
+          "sha256": "6a06a4f5af3ec323540d4cb1497e9f5b4eca81a04374565dd838c505f615e260",
+          "bytes": 118661
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/1/1.png",
+          "sha256": "a90521a54ac4ec661d63069630c15b36ce83f9eb6d00fe0fc7ff29ff29cb07cf",
+          "bytes": 97862
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/2/1.png",
+          "sha256": "9abc604c5a059a00021a6044220adbbc422a6b8253ad2f3e921ea738b01ee27b",
+          "bytes": 114078
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/3/1.png",
+          "sha256": "8762a3eaadf279fcdc10e21594940e47139feb7be71d2e177e9044adcfd7e7b8",
+          "bytes": 134027
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/4/1.png",
+          "sha256": "defa9deb5fcea3bca8cddf585a4a72f56d2d6ad63cb08f4c65a078c3ebc3116b",
+          "bytes": 149690
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/5/1.png",
+          "sha256": "16f7304bc3b85314b5fcc2be1d901eaa0d9cb42df59cfa6fb8732fd185f2c59e",
+          "bytes": 130467
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/0/2.png",
+          "sha256": "9d86a72a6220f1a843965a40299abc6ae889a6544a2caebed03a3a5d7b76e117",
+          "bytes": 114902
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/1/2.png",
+          "sha256": "c295ed8c88ed44a7fb00b8372fef87394b855a0a54b74384b2ab9c1c43fa0396",
+          "bytes": 110056
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/2/2.png",
+          "sha256": "9cdc95f30e888dc14d70c3a0769a664257dcfb6aa84c46f50c1fe2afa2a430e4",
+          "bytes": 131830
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/3/2.png",
+          "sha256": "0f1fcb443f60118c8c45a85979f5a2b5aa8e59638dec75713fae6a5f950ae56f",
+          "bytes": 148554
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/4/2.png",
+          "sha256": "db342640ba228ce02501a0a224979b591daf1a64e58d09541e5aa7f33d9daa86",
+          "bytes": 144656
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/5/2.png",
+          "sha256": "7a0e707494d00c6dc097ae335c79f8f55c2046192587416b7fa2c2b6cd830993",
+          "bytes": 127666
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/0/3.png",
+          "sha256": "0cd344a96abd99696ad3752660cc3dd312b36268569feaed590aa9ddca8bc7ae",
+          "bytes": 111045
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/1/3.png",
+          "sha256": "910735e7272017b8d1c67dacdb46111df8b6275eb2c407e978a4ec0c45686965",
+          "bytes": 117741
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/2/3.png",
+          "sha256": "66cc3986fdf9af8a9a45b466032b35dca6990f6e8ea7823d59a60000013b3b95",
+          "bytes": 130265
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/3/3.png",
+          "sha256": "854f80dc6ffc4f8af4367436b2b7ef31ee2e7528e2e657959526644d4c7cc2f9",
+          "bytes": 127245
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/4/3.png",
+          "sha256": "168d584ed118cb75c4a7be0b91c024d42ebdc27b43f367dd3867036fd83c2d9f",
+          "bytes": 115797
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/1/5/3.png",
+          "sha256": "c90fd485e8bfe0a3412f0c7244450e1a49a37fa195cd0817c4a6f68079dc3d71",
+          "bytes": 119250
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "width": 6144,
+      "height": 4096,
+      "columns": 12,
+      "rows": 8,
+      "units_per_px": [
+        1.953125,
+        1.953125
+      ],
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/0.png",
+          "sha256": "a9f217594ef6f10709a67fb556002ea8634a6c39306505829a2a27fc7b99e156",
+          "bytes": 93432
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/0.png",
+          "sha256": "294b68bb0544b209a91a309074afbcbd20223333e62a9573b6b4f0ea382b4b69",
+          "bytes": 93267
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/0.png",
+          "sha256": "3318729ad5ad28ce50e9677f351ec9ac778b1aeb81456a4355d580ac2b5dfc69",
+          "bytes": 93364
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/0.png",
+          "sha256": "4deb1aabec570726ed56322200936c2d0be274719ad8f87054c74b1cf52dc2b4",
+          "bytes": 98757
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/0.png",
+          "sha256": "c387c1038c2b13f31c6fd99f2a89204ba8080583341b9fbadf19459fe3caf1d7",
+          "bytes": 96457
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/0.png",
+          "sha256": "bcef38c54298afb62fd6243124115f24aa9288ab1a8aa7929d19386f7e82384f",
+          "bytes": 96306
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/0.png",
+          "sha256": "7a1532b3133bfb63a5395932823cffa40e3383baae67b1029847c38978da435f",
+          "bytes": 97919
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/0.png",
+          "sha256": "f6b1ffe81ca3171e788a39433f3617e528527323cbcba282902f7ed94f1796f5",
+          "bytes": 94446
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/0.png",
+          "sha256": "aec08918b0117fb241290311f8913a895bb5ec80d64dc9ad0bdf4b9d4ef106c4",
+          "bytes": 93592
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/0.png",
+          "sha256": "f07a476ca12a85d89e1a819f9b947a50d8d2455116c6eb6f694e325f903b7a4a",
+          "bytes": 93514
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/0.png",
+          "sha256": "70a7dd5c68fdfb1db23ce61c7fb1688b7c7703b00426fe07b2dc9612d3aa18fb",
+          "bytes": 93401
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/0.png",
+          "sha256": "6dbfc17afb2371476e3bad8b2a2b0924abb994140351d32421f2e495596b5957",
+          "bytes": 93876
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/1.png",
+          "sha256": "a4ace76d81e1b31118e081358a1d28e1d3fdc1717d95d3761f52994781874c3a",
+          "bytes": 93792
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/1.png",
+          "sha256": "4a03fa6599914e5c2d4651a7896e724dd545bab594335b930e6a8c710b257e7c",
+          "bytes": 101345
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/1.png",
+          "sha256": "28e4af32dd111e23c65de4d13421c9e5436163cf0d4f4204c245ba1a35aaae10",
+          "bytes": 98719
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/1.png",
+          "sha256": "d33005772646d65fcc88e3a9b0095e418b8259c418b4d6c514bc51c00aa245f4",
+          "bytes": 97266
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/1.png",
+          "sha256": "8435d8898a3fac7c33119fa4dbf8bf719d7b7f58bf13bcceb75daac6f8d57b5d",
+          "bytes": 95983
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/1.png",
+          "sha256": "15fc612035b021edf0c9a096f86cbdee2ef16316d97309313744b6f5fd98089a",
+          "bytes": 95754
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/1.png",
+          "sha256": "0d020e4b3fc3ee6ef723a500b27eece70d27c68db9dc913ea4933f7b2e21ba5d",
+          "bytes": 95897
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/1.png",
+          "sha256": "717371b1f0138b8b4241251686cfdd7bc1726bf8001ceceafdbe644c49789faf",
+          "bytes": 99932
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/1.png",
+          "sha256": "bee0ac818a11dba1db904a5ad197a5c15eecacb33601a1731ba7f3d681580dcf",
+          "bytes": 102691
+        },
+        {
+          "x": 9,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/1.png",
+          "sha256": "f364f53629946bc1610bafac0d89c66dfa929601132fdf46f6acf49c666257f2",
+          "bytes": 93892
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/1.png",
+          "sha256": "1efa6a507fe959733595d7d4831661ad86d3a64fc6e9d1db0f8d418336a282dc",
+          "bytes": 93782
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/1.png",
+          "sha256": "c47560bb2394705ff4a941cadcb5cde1ab76ddd7d89711211163b456b95da967",
+          "bytes": 100607
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/2.png",
+          "sha256": "ef0416357c664f94d6df3bbb1e65e0a057a85a8584ef1e37474839e12447b969",
+          "bytes": 93925
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/2.png",
+          "sha256": "2d7f0129b3f6fcde3682d2934a9162a5bdbdbc30305c0c595b349283b7baa1d5",
+          "bytes": 97905
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/2.png",
+          "sha256": "14ca4b255197a2c4a8ed25311b1e36fe9e577ba596f75a2021b1715965765148",
+          "bytes": 82832
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/2.png",
+          "sha256": "85d2c051037d1d0559cd2ad8f08d8825732570678ea4b6cfba21a73453210771",
+          "bytes": 86935
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/2.png",
+          "sha256": "98dfc987e5d253dff3de9d98ed4fb0aa87d5eee6e9a30171ff2261102b9de9b8",
+          "bytes": 96516
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/2.png",
+          "sha256": "9a767484a0efdee54a0a794ce5910e4d5ac342e4d0a22fb3284cd1f835ff6577",
+          "bytes": 93507
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/2.png",
+          "sha256": "13dcd02a73e9f34d177afd8ec93fb2eeda50004c3339f9b6fc00903b340ec8fc",
+          "bytes": 97418
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/2.png",
+          "sha256": "f48b598d8328d195fa97368e0a1f29d8a8b485f2f285206f14be06fda3ebe69a",
+          "bytes": 111047
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/2.png",
+          "sha256": "d028c9527d92112d7dc0399890274690724d95ee968900338b1ac165b848b2b4",
+          "bytes": 117642
+        },
+        {
+          "x": 9,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/2.png",
+          "sha256": "dec1f00c4cf68b2e6ec5217b4688b9b96cbce080e1c6de5c9e2066979e611f30",
+          "bytes": 117672
+        },
+        {
+          "x": 10,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/2.png",
+          "sha256": "2b2bee4f74438abca8c3be2fe989f4ace549ef41c4f59dc20c85b6bd562e57b8",
+          "bytes": 109125
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/2.png",
+          "sha256": "1161bb61d9979d4fdebddb56c25397dc201cd0239d73e68bdb4a958b9a8684cb",
+          "bytes": 99912
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/3.png",
+          "sha256": "5a73dff2b75fd15eb5cdfc71a16658e17cee84c66389a88d83560d6e112d8dab",
+          "bytes": 93600
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/3.png",
+          "sha256": "24928a150c327c626d794c7249154ac0a36c5731d3f20852ee5f502d80abe923",
+          "bytes": 94545
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/3.png",
+          "sha256": "4985f95908fbfec88856380cdf772baad6ffaf8e711c0788773c7ae6438c8be8",
+          "bytes": 73291
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/3.png",
+          "sha256": "b3e2f2296ee90828963f3eb2b45ba4e55096c4ae798207d51fc24992ba4db1e6",
+          "bytes": 73591
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/3.png",
+          "sha256": "cff165f5b615da71c6be368dbd2da5e68db24f4570b9c3d3825dc1bb0354d6f8",
+          "bytes": 91185
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/3.png",
+          "sha256": "f659968d9bc6095ffc8b5aa9b13c690bdb4bee6b6321732fbe6e73cae7c17713",
+          "bytes": 87214
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/3.png",
+          "sha256": "9d298a7cd46801e1e00594daa8e0310d2e856fdb600d7c019a664866f4a5307a",
+          "bytes": 88156
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/3.png",
+          "sha256": "c9e6c90fe662f307a16fb7eaad5dd6997b97f76da9b1ef70d475da60f132becd",
+          "bytes": 126927
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/3.png",
+          "sha256": "7e3d7d2b42f1e1ecf2887ef1af62ef4d0a4404f775d2f82c31d1a652eec0ea30",
+          "bytes": 124289
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/3.png",
+          "sha256": "534fbb3fa1358a929c860773c47cc2be5d9ae40156dec1d7d418d7b611593365",
+          "bytes": 125686
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/3.png",
+          "sha256": "75975f530f18a16f4a84c511c9f8bc9fe910019b27e7e90aa214b42d1fc67ad4",
+          "bytes": 111616
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/3.png",
+          "sha256": "7ecc805c0d784371072eb3ce6e19dc39342fcafc8120a1c437058a3a7e478ad6",
+          "bytes": 114374
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/4.png",
+          "sha256": "5c039c87480736070abae2a7a3af3f4e3676074f2e1a65617b907f7154ee8faa",
+          "bytes": 94126
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/4.png",
+          "sha256": "82ec3b85f9b9359e2638b205513054b1021c4a1d60b932500691e3c0bda4517a",
+          "bytes": 98108
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/4.png",
+          "sha256": "f44f0af3a17dea422ab15f79128f2b96d57f747820b9cbbda848b78438513218",
+          "bytes": 75080
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/4.png",
+          "sha256": "41ff3419f93f5c13f24a9e031aabc57b0a59d7a360734bb6cc278b351fc30b14",
+          "bytes": 75795
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/4.png",
+          "sha256": "418c1fbf3cc99801c0905117d3c40108f613b1bdd0fc4f3cd8db8661f4c26772",
+          "bytes": 104497
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/4.png",
+          "sha256": "0fa50c0643401330f4c0852efeaa2c5bce5a026078d3c89b17264c0485573b7c",
+          "bytes": 90991
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/4.png",
+          "sha256": "23f062c5203794a0097f87b92e0af767f4301cb930927aee09c4a1f22f8c2abf",
+          "bytes": 107264
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/4.png",
+          "sha256": "48cb38529f8b2a9c2b58325e17e070ad979e098e988cc9f88dc7d41aa1f92018",
+          "bytes": 125332
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/4.png",
+          "sha256": "bb1954ec7b05e35ba520bcc7f3bcef913a5539c8de3c22df625c128c939fe4f4",
+          "bytes": 126926
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/4.png",
+          "sha256": "78a30fd07ffdbc612eec929696d9b3b2d7da2a2efb5785e3d93d9d7c7c7b3e8d",
+          "bytes": 107067
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/4.png",
+          "sha256": "11b0f7c2e59f71f34657ffcf93077333144f7bfa7e71232cab149798efef6875",
+          "bytes": 113700
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/4.png",
+          "sha256": "a4516d09976d0a12da15dc1724adf3c933634bae7c4e4fa1407d263ffce1b600",
+          "bytes": 102240
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/5.png",
+          "sha256": "679fb0470ea3bfb38620d189e5c261d9ac31b7ad8dce7356a502b20076390ee6",
+          "bytes": 96453
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/5.png",
+          "sha256": "e58dbe3070a58e04a50d4d94e9a153abdba20b18c3f2b13b24cfb9aa72e4ec2c",
+          "bytes": 96494
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/5.png",
+          "sha256": "0dff27bfd9d3337533e24af49572f58e9990978027067dec269f33ff61236899",
+          "bytes": 94454
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/5.png",
+          "sha256": "f0622c534daa4e4fd2165f8300f80f16388fe0220d130e0d1d5798c6f7e34784",
+          "bytes": 103336
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/5.png",
+          "sha256": "0a440bc171478fc02fad52be68c2d8e7fc236d6e5c8184946e70cb426e145582",
+          "bytes": 121005
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/5.png",
+          "sha256": "fc64e98f7eac209fc608e31940901769520552d06d59eca02ad2a61eba01382d",
+          "bytes": 121179
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/5.png",
+          "sha256": "43139e300bf7bdb63f834e44ead3d4eca92806a396c45989c84fd98ec78c259c",
+          "bytes": 121474
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/5.png",
+          "sha256": "4118737156d15c03337e6a0e9669952fd2c4d748cb450ac283e35e09a13dd17c",
+          "bytes": 134305
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/5.png",
+          "sha256": "b1c715d44a79dfbc526d52d9b1049e73e4c34bf3d98abcc8cad703da21767e2e",
+          "bytes": 122698
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/5.png",
+          "sha256": "9cfee4be7afb62ba863c2685ef1e8af1c44ec06f0cafc037e84c9b0db55c2a5d",
+          "bytes": 108227
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/5.png",
+          "sha256": "c6d5bd9b14763b3c976655e5e2f067740b43cb812345cf868a2875a7be64b521",
+          "bytes": 96424
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/5.png",
+          "sha256": "3cce7d6780c963e3c577dad7885345de109a6900bf84accd151cf9093892b0df",
+          "bytes": 111976
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/6.png",
+          "sha256": "85ae4434d668bd0cb025837ffa21e8015261728848fea35bd52c46b24815763f",
+          "bytes": 93743
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/6.png",
+          "sha256": "56d9d463623019b838bd35d33f24fb9415ba184aedf0512d689614e8087c9709",
+          "bytes": 93645
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/6.png",
+          "sha256": "e498f430bc59d6bce23194b635131c64533cf7ba1166a18b4eefc9503b77526c",
+          "bytes": 94405
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/6.png",
+          "sha256": "0fa917bd2896987e0595727ddf6e13f106d5546bb1336c80690933ec700e0a65",
+          "bytes": 102690
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/6.png",
+          "sha256": "11c690e3b8f10cfb2f2455562cd4dabd13d82e8bfebc510bec1b0deb2bc91a14",
+          "bytes": 120559
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/6.png",
+          "sha256": "2b24ae1b8d126b28eab852b76464639d1ad1d29681af11d144450a2df209a75f",
+          "bytes": 120950
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/6.png",
+          "sha256": "417f32a47bd1ea8dd5681ebb5bf95db7027bc9e43878f86375706d1bc785023b",
+          "bytes": 120852
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/6.png",
+          "sha256": "885bc2c5cb540771c081f65464c7037aa936db3f5728b6bea4c688d2bf1f1920",
+          "bytes": 107659
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/6.png",
+          "sha256": "f2c59556d371f336e3a942a5a3d56e26dea2b6733ea69a225eb191798c30175e",
+          "bytes": 94917
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/6.png",
+          "sha256": "9fd5690a28b9c0da93d4d68e91c357e818d5974edf2166fcfba0d6e7ee403403",
+          "bytes": 99279
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/6.png",
+          "sha256": "76fd7901e9fd771d2f86ad8efa414fdede9a50897a3f720eb672238ae63122b2",
+          "bytes": 115231
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/6.png",
+          "sha256": "526dcd91d8bb44b64f4267eca1f8699c5669f301eaabdfc4859c21575fbd485f",
+          "bytes": 95419
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/0/7.png",
+          "sha256": "8c107636275334edbac9a3d65be7ec7e2ec11b1e87d78d986e2f2387e214d8ae",
+          "bytes": 93175
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/1/7.png",
+          "sha256": "989ff4611a89797fbe3992649c06ef13abc457a7994338f1fc3437fe0a1e59db",
+          "bytes": 93102
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/2/7.png",
+          "sha256": "d5c7ba4e772e2b3ca2e91b089239573afdfabb566f3e9bb6c4237ff6a77da51a",
+          "bytes": 93913
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/3/7.png",
+          "sha256": "2ba6322f999d07fd490841c383ed9df75092963a4cbfa2fc51b39119b832ea73",
+          "bytes": 93186
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/4/7.png",
+          "sha256": "0908981d8615a47316e7251151f962e7c2a7390570a5d1be4f42cb3e09960050",
+          "bytes": 94103
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/5/7.png",
+          "sha256": "b44e72a51ac5f8a6905c7101e0fff69028a2ec66b69914d717ec8cc5f4b2b37c",
+          "bytes": 99081
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/6/7.png",
+          "sha256": "7f02774786b0131e0f63f09c13fd5daac523a3cf5bbf4c439b6e87e6e0a4e019",
+          "bytes": 94342
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/7/7.png",
+          "sha256": "879b48e1508d55a30dfcfaba840d45010d0e86eb1035329518722c92594a4856",
+          "bytes": 96118
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/8/7.png",
+          "sha256": "ad95468401ee5e2d1a0e7758e9f2618cbe468fa6be9ab489e6a1cd2681ad5dfc",
+          "bytes": 96195
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/9/7.png",
+          "sha256": "6e2737914fc4a54b9df4775ad964305d50991d5c172368cd1046544936c009b4",
+          "bytes": 93348
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/10/7.png",
+          "sha256": "8ec8160e30839ce25a0ab340819e093b4d4cf68577f2fd194aa3503f742da301",
+          "bytes": 93252
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "width": 512,
+          "height": 512,
+          "path": "tiles/2/11/7.png",
+          "sha256": "1021e9b88f242584dc64ccb3219d0693f0e46fcb4165570b4fbdcb40db6c0f6f",
+          "bytes": 93592
+        }
+      ]
+    }
+  ],
+  "visual_scope": "Terrain texture only. Geography, labels, settlements and navigation remain canonical overlays; no new geographic detail.",
+  "palette_colors": 128
+}

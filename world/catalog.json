@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "geography_sha256": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+  "countries": {
+    "han_nguyet_quoc": "Hàn Nguyệt Quốc",
+    "bac_ly_quoc": "Bắc Ly Quốc",
+    "tay_luong_quoc": "Tây Lương Quốc",
+    "hoa_mac_quoc": "Hỏa Mạc Quốc",
+    "dai_chu_quoc": "Đại Chu Quốc",
+    "dong_lang_quoc": "Đông Lăng Quốc",
+    "nam_chieu_quoc": "Nam Chiếu Quốc",
+    "hai_lam_quoc": "Hải Lam Quốc"
+  },
+  "zones": [
+    {"id": "thanh_khe_thon", "content_file": "town.json", "status": "active", "location_id": "thanh_khe_thon"},
+    {"id": "thanh_khe_ngoai_vuc", "content_file": "field.json", "status": "active", "location_id": null, "parent_location_id": "thanh_khe_thon"}
+  ],
+  "links": [
+    {"id": "thanh_khe_east", "status": "active", "ends": [
+      {"zone_id": "thanh_khe_thon", "poi_id": "world_gate"},
+      {"zone_id": "thanh_khe_ngoai_vuc", "poi_id": "field_west_gate"}
+    ]}
+  ]
+}

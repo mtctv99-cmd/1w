@@ -4,6 +4,8 @@ use std::collections::BTreeMap;
 mod npc;
 #[path = "npc_quests.rs"]
 mod npc_quests;
+#[path = "world_registry.rs"]
+mod world_registry;
 use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 
 pub const MAX_HP: f32 = 100.0;
@@ -92,11 +94,9 @@ impl World {
         Self::load_id(TOWN_ID).expect("town content exists")
     }
     pub fn load_id(id: &str) -> Option<Self> {
-        let json = match id {
-            TOWN_ID => include_str!("../content/town.json"),
-            FIELD_ID => include_str!("../content/field.json"),
-            _ => return None,
-        };
+        let json = world_registry::ACTIVE_WORLDS
+            .iter()
+            .find_map(|(key, json)| (*key == id).then_some(*json))?;
         let world: Self = serde_json::from_str(json).expect("valid world content");
         assert_eq!(world.id, id, "world content ID must match registry");
         Some(world)
@@ -636,7 +636,7 @@ impl Game {
     pub fn new(world: World, save: Option<SaveData>) -> Self {
         let starting_id = world.id.clone();
         let mut worlds = BTreeMap::from([(starting_id.clone(), world)]);
-        for id in [TOWN_ID, FIELD_ID] {
+        for &(id, _) in world_registry::ACTIVE_WORLDS {
             if !worlds.contains_key(id) {
                 let world = World::load_id(id).expect("registered world");
                 worlds.insert(world.id.clone(), world);
@@ -1202,6 +1202,10 @@ impl Game {
                 active: !self.player.meditating,
             }),
             "gate" => {
+                if !world_registry::ACTIVE_GATES.contains(&(self.world.id.as_str(), p.id.as_str()))
+                {
+                    return Err("Lối đi chưa mở.".into());
+                }
                 let target_id = p.target_world.as_deref().ok_or("Vùng đất chưa mở.")?;
                 let spawn = p
                     .target_spawn

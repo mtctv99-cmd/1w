@@ -1,17 +1,29 @@
-"""Build an offline, self-contained atlas; no coordinate transformation or generated geographic data."""
+"""Build the atlas and static tiles; canonical world/catalog remain the source of all geometry."""
 from pathlib import Path
-import json, base64
+import json, base64, hashlib, shutil
 p=Path(__file__).resolve().parent
-world=json.loads((p/'world-layout.json').read_text())
-field=json.loads((p/'field.json').read_text())
+world_source=p/'../../content/world-layout.json'
+catalog_source=p/'../../content/world-catalog.json'
+world=json.loads(world_source.read_text())
+catalog=json.loads(catalog_source.read_text())
+assert json.loads((p/'world-layout.json').read_text())==world
+assert json.loads((p/'world-catalog.json').read_text())==catalog
 assert world['coordinate_system']['bounds']==[0,0,12000,8000]
-assert field['id']=='thanh_khe_ngoai_vuc'
-# Actual field metadata only; other content belongs to gameplay runtime.
-field={k:field[k] for k in ('id','name','macro_position')}
-art=base64.b64encode((p/'terrain-textures.png').read_bytes()).decode('ascii')
+assert catalog['realm_id']==world['id']
+# Registry supplies active-zone status instead of a hand-coded field anchor.
+tile_dir=p/'atlas-tiles'
+tiles=json.loads((tile_dir/'manifest.json').read_text())
+assert tiles['world_sha256']==hashlib.sha256(world_source.read_bytes()).hexdigest()
+assert tiles['generated_source_sha256']==hashlib.sha256((p/'terrain-textures-source.png').read_bytes()).hexdigest()
+assert tiles['bounds']==world['coordinate_system']['bounds']
+for level in tiles['levels']:
+    for tile in level['tiles']:
+        asset=tile_dir/tile['path']
+        assert hashlib.sha256(asset.read_bytes()).hexdigest()==tile['sha256'],asset
+loader=(p/'tile-layer.mjs').read_text().replace('export function ', 'function ').replace('export class ', 'class ')
 const=lambda n,v:f'const {n}={json.dumps(v,ensure_ascii=False,separators=(",",":"))};\n'
 geometry=(p/'atlas-geometry.js').read_text()
-script=const('WORLD',world)+const('FIELD',field)+const('ART','data:image/png;base64,'+art)+'// GEOMETRY_START\n'+geometry+'// GEOMETRY_END\n'+(p/'atlas-render.js').read_text()+(p/'atlas-interaction.js').read_text()
+script=const('WORLD',world)+const('CATALOG',catalog)+const('TILES',tiles)+loader+'\n'+'// GEOMETRY_START\n'+geometry+'// GEOMETRY_END\n'+(p/'atlas-render.js').read_text()+(p/'atlas-interaction.js').read_text()
 prefix=(p/'template-prefix.html').read_text()
 for name in ('button','button-active','frame-panel','title'):
     embedded=base64.b64encode((p/'ui'/f'{name}.png').read_bytes()).decode('ascii')
@@ -21,3 +33,8 @@ for name in ('panel','button','button-active','map-frame'):
     prefix=prefix.replace(f"assets/ui/thuy-mac/{name}.png",'data:image/png;base64,'+embedded)
 html=prefix+'<script>\n'+script+'\n</script></body></html>\n'
 (p/'world-map.html').write_text(html)
+
+web=p/'../../web'
+web.mkdir(exist_ok=True)
+(web/'world-map.html').write_text(html)
+shutil.copytree(tile_dir,web/'atlas-tiles',dirs_exist_ok=True)

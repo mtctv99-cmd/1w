@@ -1931,7 +1931,7 @@ function updateWorldLabels() {
   $("zoneMini").textContent = world.name;
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name}`);
-  document.title = `1W Alpha 0.4.3 · ${world.name}`;
+  document.title = `1W Alpha 0.5.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
