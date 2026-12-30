@@ -2609,7 +2609,12 @@ function hud() {
   if(panel==="guide")refreshJournal();
   updateHotbar();refreshQuickItems();
   if (panel === "cult") {
-    setWidth($("pCult"), (p.cultivation / state.breakthrough_need) * 100);
+    const cultProgress=clamp(p.cultivation / Math.max(1,state.breakthrough_need) * 100,0,100);
+    setWidth($("pCult"),cultProgress);
+    setAttr($("cultProgressMeter"),"aria-valuemax",String(state.breakthrough_need));
+    setAttr($("cultProgressMeter"),"aria-valuenow",String(clamp(p.cultivation,0,state.breakthrough_need)));
+    setText($("cultivationState"),p.meditating?"Đang vận công":"Chưa vận công");
+    $("cultivationState").dataset.active=String(p.meditating);
     setText(
       $("pCultText"),
       `${p.cultivation.toFixed(1)} / ${state.breakthrough_need}`,
@@ -2621,8 +2626,10 @@ function hud() {
     const why=groundActionBlock(state);
     const med=$<HTMLButtonElement>("medBtn"),br=$<HTMLButtonElement>("breakBtn");
     med.disabled=!!why;med.title=why;
-    br.disabled=!!why||p.cultivation + 0.001 < state.breakthrough_need || p.realm >= 2;br.title=why||(p.realm>=2?"Cảnh giới tiếp theo chưa mở.":"Chưa đủ tu vi.");
-    setText($("cultActionReason"),why||(p.realm>=2?"Cảnh giới tiếp theo chưa mở.":""));
+    const breakReady=p.cultivation + 0.001 >= state.breakthrough_need && p.realm < 2;
+    br.disabled=!!why||!breakReady;
+    br.title=why||(p.realm>=2?"Cảnh giới tiếp theo chưa mở.":breakReady?"Đủ tu vi để đột phá.":"Chưa đủ tu vi.");
+    setText($("cultActionReason"),why||(p.realm>=2?"Cảnh giới tiếp theo chưa mở.":breakReady?"Đã đủ tu vi. Có thể đột phá.":"Cần thêm tu vi để đột phá."));
   }
   if (panel === "cult") refreshPotential();
   if (panel === "skill") {refreshSkills();refreshTraversal();}
@@ -2644,7 +2651,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.22.1 · ${world.name}`;
+  document.title = `1W Alpha 0.22.2 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -3388,6 +3395,7 @@ function inventoryButton(entry: BagEntry): HTMLButtonElement {
   badge.textContent =
     entry.kind === "weapon" ? `P${entry.rank}` : `×${entry.quantity}`;
   const title = document.createElement("small");
+  title.className = "bag-item-name";
   title.textContent = entry.name;
   title.title = entry.name;
   btn.append(badge, makeIcon(entry.icon), title);
@@ -3395,6 +3403,7 @@ function inventoryButton(entry: BagEntry): HTMLButtonElement {
     const equipped = document.createElement("small");
     equipped.className = "equipped-tag";
     equipped.textContent = "Loại đang dùng";
+    equipped.title = "Loại vũ khí đang dùng";
     btn.append(equipped);
   }
   btn.setAttribute(
@@ -3540,8 +3549,8 @@ function refreshInventory(force = false) {
   setText(
     $("bagSlotCount"),
     inventoryFilter === "all" && !inventoryQuery.trim()
-      ? `${owned.length} loại vật phẩm`
-      : `Hiện ${entries.length} / ${owned.length} loại vật phẩm`,
+      ? `${owned.length} mục`
+      : `${entries.length} / ${owned.length} mục`,
   );
   icons(grid);
   refreshInventoryDetails();
@@ -3605,25 +3614,31 @@ function refreshStorageUi(){
 }
 function initInventory() {
   const body = $("panelBody");
-  body.innerHTML = `<div class="inventory-content">
-    <section id="storagePanel" class="section storage-panel" hidden aria-labelledby="storageTitle">
-      <div class="storage-heading"><canvas id="storageIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas>
-      <div><h3 id="storageTitle">Vật trữ</h3><p id="storageSummary"></p></div><button id="storageDrop" type="button" hidden>Bỏ vật trữ</button></div>
-      <div id="storageMeter" class="meter" aria-hidden="true" hidden><i id="storageFill"></i></div>
-      <p id="storageRecovery"></p><p id="storageWarning" hidden>Vật trữ và đồ trong đó sẽ rơi xuống đất. Bấm xác nhận nếu muốn bỏ.</p>
-      <button id="storageCancel" type="button" hidden>Giữ lại</button>
-      <div id="storageOffers" class="storage-offers" hidden></div><p id="storageStatus" role="status"></p>
-    </section>
+  body.innerHTML = `<div class="inventory-content inventory-content-v2">
+    <div class="bag-overview">
+      <div class="bag-wallet"><img src="assets/ui/icon-stone.png" alt=""><span>Linh thạch</span><strong id="pStones"></strong></div>
+      <section id="storagePanel" class="storage-panel" hidden aria-labelledby="storageTitle">
+        <div class="storage-heading"><canvas id="storageIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas>
+          <div class="storage-identity"><h3 id="storageTitle">Vật trữ</h3><p id="storageSummary"></p></div><button id="storageDrop" type="button" hidden>Bỏ vật trữ</button>
+        </div>
+        <div id="storageMeter" class="meter" aria-hidden="true" hidden><i id="storageFill"></i></div>
+        <div class="storage-manage">
+          <p id="storageRecovery"></p><p id="storageWarning" hidden>Vật trữ và đồ trong đó sẽ rơi xuống đất. Bấm xác nhận nếu muốn bỏ.</p>
+          <div class="storage-controls"><button id="storageCancel" type="button" hidden>Giữ lại</button></div>
+          <div id="storageOffers" class="storage-offers" hidden></div><p id="storageStatus" role="status"></p>
+        </div>
+      </section>
+    </div>
     <section class="bag-equipped section" aria-labelledby="bagEquippedHeading">
-      <h3 id="bagEquippedHeading">Đang trang bị</h3>
+      <h3 id="bagEquippedHeading">Trang bị đang dùng</h3>
       <div class="bag-equipped-row">
-        <button type="button" id="equippedSlot" class="equipped-slot" aria-pressed="false" hidden><canvas id="equippedIcon" width="38" height="38" data-icon="" aria-hidden="true"></canvas><span><b id="equippedName"></b><small id="equippedRank"></small></span></button>
+        <button type="button" id="equippedSlot" class="equipped-slot" aria-pressed="false" hidden><canvas id="equippedIcon" width="38" height="38" data-icon="" aria-hidden="true"></canvas><span><small class="bag-equipment-role">Vũ khí</small><b id="equippedName"></b><small id="equippedRank"></small></span></button>
         <span id="noEquipped" class="bag-no-equipped">Chưa trang bị vũ khí</span>
-        <button id="equippedMount" type="button" class="equipped-slot" aria-pressed="false" hidden><canvas width="32" height="32" data-icon="mount" aria-hidden="true"></canvas><span><b id="equippedMountName"></b><small>Ngự hành đã chọn</small></span></button>
+        <button id="equippedMount" type="button" class="equipped-slot" aria-pressed="false" hidden><canvas width="32" height="32" data-icon="mount" aria-hidden="true"></canvas><span><small class="bag-equipment-role">Ngự hành</small><b id="equippedMountName"></b><small>Đã chọn</small></span></button>
       </div>
     </section>
     <section class="bag-items" aria-labelledby="bagItemsHeading">
-      <div class="bag-list-heading"><h3 id="bagItemsHeading">Đồ trong túi</h3><small id="bagSlotCount" role="status"></small></div>
+      <div class="bag-list-heading"><h3 id="bagItemsHeading">Vật phẩm trong túi</h3><small id="bagSlotCount" role="status"></small></div>
       <div class="bag-browse">
         <div class="bag-search-row">
           <label class="sr-only" for="bagFilters">Nhóm vật phẩm</label>
@@ -3643,7 +3658,6 @@ function initInventory() {
       <small id="bagActionHint"></small>
     </section>
     <p id="bagStatus" role="status" aria-live="polite"></p>
-    <div class="bag-wallet"><img src="assets/ui/icon-stone.png" alt=""><span>Linh thạch</span><strong id="pStones"></strong></div>
   </div>`;
   inventorySignature = "";
   storageOfferSignature="";storageDropArmed=null;
@@ -3807,12 +3821,25 @@ function initPotential() {
   const section=document.createElement("section");
   section.className="section potential-section";
   section.id="potentialSection";
-  section.innerHTML=`<h3>Tiềm năng</h3><p id="potentialSummary"></p><div id="potentialRows" class="potential-rows"></div><p id="potentialDerived"></p><p id="potentialStatus" role="status"></p>`;
+  section.innerHTML=`<div class="cultivation-section-heading"><h3>Tiềm năng</h3><strong id="potentialAvailable"></strong></div>
+    <p id="potentialSummary"></p><div id="potentialRows" class="potential-rows"></div>
+    <div id="potentialDerived" class="cultivation-derived">
+      <h4>Thuộc tính hiệu dụng</h4>
+      <dl>
+        <div><dt>Sinh lực tối đa</dt><dd id="potentialDerivedHp"></dd></div>
+        <div><dt>Linh lực</dt><dd id="potentialDerivedQi"></dd></div>
+        <div><dt>Thể lực</dt><dd id="potentialDerivedStamina"></dd></div>
+        <div><dt>Công vật lý</dt><dd id="potentialDerivedPhysical"></dd></div>
+        <div><dt>Thuần thục</dt><dd id="potentialDerivedMastery"></dd></div>
+      </dl>
+    </div><p id="potentialStatus" role="status"></p>`;
   const body=$("panelBody");body.insertBefore(section,body.children[1]??null);
   for(const [key,label] of Object.entries(potentialLabels)){
     const row=document.createElement("div");row.className="potential-row";
     const title=document.createElement("span");title.textContent=label;
     const score=document.createElement("b");score.id=`potential-${key}`;
+    const track=document.createElement("span");track.className="cultivation-stat-track";track.setAttribute("aria-hidden","true");
+    const fill=document.createElement("i");fill.id=`potentialFill-${key}`;track.append(fill);
     const button=document.createElement("button");button.type="button";
     button.setAttribute("aria-label",`Tăng ${label} 1 điểm`);button.dataset.potential=key;button.textContent="+";
     button.onclick=async()=>{
@@ -3826,7 +3853,7 @@ function initPotential() {
         refreshPotential();setText($("potentialStatus"),ok?state.last_message||"Đã tăng tiềm năng.":"Không thể tăng. Xem thông báo game.");
       }
     };
-    row.append(title,score,button);$("potentialRows").append(row);
+    row.append(title,track,score,button);$("potentialRows").append(row);
   }
   refreshPotential();
 }
@@ -3835,15 +3862,26 @@ function refreshPotential(){
   if(!section)return;
   $("potentialRows").hidden=!data;
   $("potentialDerived").hidden=!data;
-  if(!data){setText($("potentialSummary"),"Chưa có dữ liệu tiềm năng.");return}
-  setText($("potentialSummary"),`Còn ${data.unspent_points} / ${data.total_earned} điểm · mỗi lần đột phá +${data.points_per_breakthrough}`);
+  if(!data){setText($("potentialAvailable"),"");setText($("potentialSummary"),"Chưa có dữ liệu tiềm năng.");return}
+  setText($("potentialAvailable"),`Còn ${data.unspent_points} điểm`);
+  setText($("potentialSummary"),`Đã nhận ${data.total_earned} điểm · mỗi lần đột phá +${data.points_per_breakthrough}`);
   const d=data.derived;
-  setText($("potentialDerived"),`Sinh lực tối đa ${d.max_hp} · Linh lực ${d.max_qi} · Thể lực ${d.max_stamina} · Công vật lý +${d.physical_bonus} · Thuần thục +${d.mastery_bonus}`);
+  setText($("potentialDerivedHp"),String(d.max_hp));
+  setText($("potentialDerivedQi"),String(d.max_qi));
+  setText($("potentialDerivedStamina"),String(d.max_stamina));
+  setText($("potentialDerivedPhysical"),`+${d.physical_bonus}`);
+  setText($("potentialDerivedMastery"),`+${d.mastery_bonus}`);
   for(const button of $("potentialRows").querySelectorAll<HTMLButtonElement>("[data-potential]")){
     const attribute=button.dataset.potential as PotentialAttribute;
     setText($(`potential-${attribute}`),`${data.attributes[attribute]}/${data.stat_cap}`);
+    setWidth($(`potentialFill-${attribute}`),data.attributes[attribute]/Math.max(1,data.stat_cap)*100);
     button.disabled=allocatingPotential||!!groundActionBlock(state)||!canAllocate(data,attribute,state.player.alive);button.title=groundActionBlock(state);
   }
+}
+// Only place authored icon PNGs/effect tiles. The panel adds no drawn art.
+function setSkillCraftIcon(canvas:HTMLCanvasElement, icon?:string){
+  const value=icon??"";
+  if(canvas.dataset.icon!==value){canvas.dataset.icon=value;drawIcon(canvas.getContext("2d")!,value);}
 }
 let learningSkill = "";
 let techniqueSignature="";
@@ -3852,24 +3890,35 @@ function refreshSkills() {
   refreshLoadout();
   const p = state.player, defs = skillInfo();
   setText($("pWeapon"), weaponName(p.equipped_weapon));
+  setSkillCraftIcon($<HTMLCanvasElement>("pWeaponIcon"),isUnarmed()?"punch":weaponCatalog[p.equipped_weapon]?.icon);
   setText($("pWeaponXp"), String(p.weapon_xp?.[p.equipped_weapon] || 0));
   setText($("pSkillStones"), String(p.spirit_stones));
-  setText($("skillActionReason"),groundActionBlock(state));
+  const why=groundActionBlock(state);
+  setText($("skillActionReason"),why);
+  $("skillActionReason").hidden=!why;
+  setText($("skillLearnedCount"),([ "strike","kick","q","e","r","x" ] as const).filter(learned).length+" / 6 đã mở");
   for (const id of ["strike","kick","q","e","r","x"]) {
     const active=learned(id),row=currentTechnique(id);
-    $<HTMLElement>(`skill-entry-${id}`).hidden=false;
-    setText($(`skill-name-${id}`),`${defs[id].name} · ${defs[id].key}`);
-    setText($(`skill-desc-${id}`), defs[id].description);
+    const entry=$<HTMLElement>(`skill-entry-${id}`);
+    entry.hidden=false;entry.dataset.learned=String(active);
+    setSkillCraftIcon($<HTMLCanvasElement>(`skill-icon-${id}`),defs[id].icon);
+    setText($(`skill-name-${id}`),defs[id].name);
+    setText($(`skill-key-${id}`),defs[id].key);
+    setText($(`skill-desc-${id}`),defs[id].description);
+    setText($(`skill-state-${id}`),active?(row?`Bậc ${row.mastery_rank}`:"Đã học"):id==="q"&&isUnarmed()?"Cần vũ khí":"Chưa học");
     setText($(`skill-xp-${id}`),row&&active
-      ? `Bậc ${row.mastery_rank} · Thuần thục ${row.mastery_xp} · Sát thương cơ sở ${row.base_damage} · Thưởng thuần thục +${row.mastery_damage_bonus}`
+      ? `Thuần thục ${row.mastery_xp}${row.base_damage>0?` · Sát thương gốc ${row.base_damage} (+${row.mastery_damage_bonus})`:""}`
       : id==="q"&&isUnarmed()?"Trang bị vũ khí để thi triển."
-      : active?`Thuần thục: ${p.skill_mastery?.[id]||0}`:"Chưa học");
+      : active?`Thuần thục ${p.skill_mastery?.[id]||0}`:"");
+    $(`skill-xp-${id}`).hidden=!(active||(id==="q"&&isUnarmed()));
     const button=$<HTMLButtonElement>(`learn-${id}`);
     if(button){
       const cost=row?.learn_cost_stones??2;
       button.hidden=active;
-      button.disabled=!!learningSkill||!!groundActionBlock(state)||p.spirit_stones<cost;button.title=groundActionBlock(state)||(p.spirit_stones<cost?"Không đủ linh thạch.":"");
-      setText(button,`Học · ${cost} linh thạch`);
+      const reason=groundActionBlock(state)||(p.spirit_stones<cost?`Thiếu ${cost-p.spirit_stones} linh thạch.`:"");
+      button.disabled=!!learningSkill||!!reason;button.title=reason;
+      setText(button,learningSkill===id?"Đang học…":`Học · ${cost} linh thạch`);
+      const warning=$(`skill-learn-reason-${id}`);setText(warning,reason);warning.hidden=active||!reason;
     }
   }
   // Actual owned techniques are independently tracked, even when another
@@ -3883,7 +3932,7 @@ function refreshSkills() {
     if(rows.length){
       const heading=document.createElement("h3");heading.textContent="Kỹ thuật vũ khí khác";ledger.append(heading);
       for(const row of rows){
-        const line=document.createElement("div");line.className="row technique-summary";
+        const line=document.createElement("div");line.className="sc-technique-summary";
         const name=document.createElement("span");name.textContent=`${weaponName(row.weapon_id??"")} · ${row.label}`;
         const xp=document.createElement("b");xp.textContent=`Bậc ${row.mastery_rank} · ${row.mastery_xp} XP`;
         line.append(name,xp);ledger.append(line);
@@ -3900,14 +3949,15 @@ function refreshLoadout(){
   if(signature===loadoutSignature)return;loadoutSignature=signature;
   controls.replaceChildren();
   for(let i=0;i<4;i++){
-    const label=document.createElement("label");label.className="loadout-row";label.textContent="Ô "+(i+1);
+    const label=document.createElement("label");label.className="loadout-row sc-loadout-slot";
+    const legend=document.createElement("span");legend.className="sc-loadout-number";legend.textContent="Ô "+(i+1);
     const select=document.createElement("select");select.setAttribute("aria-label","Kỹ năng ô "+(i+1));
     select.append(new Option("Để trống",""));
     for(const value of choices)select.append(new Option(defs[value].name,value));
     const configured=mobileLoadout[i];
     if(configured&&!usableLoadout(configured)){const unavailable=new Option(defs[configured].name+" (chưa dùng được)",configured);unavailable.disabled=true;select.append(unavailable);}
     select.value=configured;select.onchange=()=>setLoadout(i,select.value as LoadoutChoice);
-    label.append(select);controls.append(label);
+    label.append(legend,select);controls.append(label);
   }
 }
 let mountPending=false;
@@ -3940,11 +3990,44 @@ function refreshTraversal(){
 }
 function initSkills() {
   $("panelBody").innerHTML =
-    `<div class="section"><div class="row"><span>Vũ khí</span><b id="pWeapon"></b></div><div class="row"><span>Thuần thục vũ khí</span><b id="pWeaponXp"></b></div><div class="row"><span>Linh thạch</span><b id="pSkillStones"></b></div><p>Học kỹ năng tự do, mỗi kỹ thuật tăng thuần thục riêng khi sử dụng thành công. Tiềm năng được cộng ở bảng Tu luyện.</p><p id="skillActionReason"></p></div>
-  <div class="section"><h3>Bốn ô chiêu (điện thoại)</h3><p>Chọn chiêu đã học. Ô không dùng được hoặc để trống mở bảng này. Đổi ô không đổi phím PC.</p><div id="mobileLoadout"></div></div>
-  <div class="section"><h3>Ngự · V</h3><p>Chọn phương tiện đã sở hữu. Đứng cạnh nơi mua hoặc luyện đúng yêu cầu.</p><div id="traversalOptions"></div></div>
-  <div id="skillList">${["strike","kick","q","e","r","x"].map(id=>`<div class="section skill-entry" id="skill-entry-${id}"><h3 id="skill-name-${id}"></h3><p id="skill-desc-${id}"></p><p id="skill-xp-${id}"></p>${["r","x"].includes(id)?`<button type="button" id="learn-${id}" data-learn="${id}">Học</button>`:""}</div>`).join("")}</div>
-  <div class="section" id="otherTechniques" hidden></div><div class="section"><h3>Thân pháp</h3><p>Space · Lướt ngay theo hướng di chuyển, tiêu hao thể lực. Nút Lướt cảm ứng: chạm, giữ hoặc chạm hai lần.</p><p id="learnStatus" role="status" aria-live="polite"></p></div>`;
+    `<div class="sc-stack">
+      <section class="sc-section">
+        <div class="sc-summary">
+          <canvas class="sc-icon sc-icon-xl" id="pWeaponIcon" width="40" height="40" aria-hidden="true"></canvas>
+          <div class="sc-summary-title"><small>Vũ khí đang dùng</small><b id="pWeapon"></b><span class="sc-meta">Thuần thục vũ khí <b id="pWeaponXp"></b></span></div>
+          <div class="sc-wallet"><canvas class="sc-icon" width="18" height="18" data-icon="stone" aria-hidden="true"></canvas><b id="pSkillStones"></b><small>Linh thạch</small></div>
+        </div>
+        <p id="skillActionReason" class="sc-notice" hidden></p>
+      </section>
+      <section class="sc-section">
+        <div class="sc-section-head"><h3>Kỹ năng chiến đấu</h3><small id="skillLearnedCount"></small></div>
+        <p class="sc-guide">Thực chiến thành công tăng thuần thục riêng của từng kỹ thuật.</p>
+        <div id="skillList" class="sc-skill-list">${["strike","kick","q","e","r","x"].map(id=>`
+          <article class="skill-entry sc-skill" id="skill-entry-${id}">
+            <canvas class="sc-icon sc-icon-md" width="32" height="32" id="skill-icon-${id}" aria-hidden="true"></canvas>
+            <div class="sc-entry-main">
+              <div class="sc-entry-title"><b id="skill-name-${id}"></b><kbd id="skill-key-${id}"></kbd></div>
+              <div class="sc-meta"><span class="sc-state" id="skill-state-${id}"></span><span id="skill-xp-${id}"></span></div>
+              <p id="skill-desc-${id}" class="sc-description"></p>
+              ${["r","x"].includes(id)?`<div class="sc-learn"><button type="button" id="learn-${id}" data-learn="${id}" class="sc-button">Học</button><small id="skill-learn-reason-${id}" class="sc-warning" hidden></small></div>`:''}
+            </div>
+          </article>`).join("")}</div>
+        <p id="learnStatus" class="sc-notice" role="status" aria-live="polite"></p>
+      </section>
+      <section class="sc-section">
+        <div class="sc-section-head"><h3>Ô chiêu nhanh</h3><small>Điện thoại · 4 ô</small></div>
+        <div id="mobileLoadout" class="sc-loadout-grid"></div>
+        <p class="sc-guide">Chọn chiêu đã học hoặc để trống. Không đổi phím PC.</p>
+      </section>
+      <section class="sc-section">
+        <h3>Di chuyển và phương tiện</h3>
+        <div class="sc-mobility"><canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="dodge" aria-hidden="true"></canvas><div><b>Thân pháp <kbd>Space</kbd></b><p class="sc-guide">PC lướt ngay; cảm ứng chạm, giữ hoặc chạm hai lần.</p></div></div>
+        <div class="sc-section-head sc-subhead"><h4>Ngự</h4><kbd>V</kbd></div>
+        <div id="traversalOptions" class="sc-traversal"></div>
+      </section>
+      <section class="sc-section" id="otherTechniques" hidden></section>
+    </div>`;
+  icons($("panelBody"));
   techniqueSignature="";loadoutSignature="";traversalSignature="";refreshTraversal();
   for (const btn of $("skillList").querySelectorAll<HTMLButtonElement>("button[data-learn]"))
     btn.onclick = async () => {
@@ -3964,35 +4047,50 @@ let craftPending = false;
 function refreshCraft() {
   if (panel !== "craft") return;
   const p = state.player,pois=loadedLocalPois(42);
-  const gate=(id:string,type:"craft"|"trade",recipe:string)=>{const b=$<HTMLButtonElement>(id),reason=craftBlock(state,pois,type,recipe);b.disabled=craftPending||!!reason;b.title=reason;};
+  const gate=(id:string,type:"craft"|"trade",recipe:string)=>{
+    const b=$<HTMLButtonElement>(id),reason=craftBlock(state,pois,type,recipe);
+    b.disabled=craftPending||!!reason;b.title=reason;
+    const row=b.closest<HTMLElement>(".sc-craft-row");
+    if(row)row.dataset.ready=String(!reason);
+    const status=$(`${id}-reason`);if(status){
+      // A station/dismount reason is already visible in the section header.
+      const common=reason.startsWith("Đến gần ")||reason===groundActionBlock(state);
+      setText(status,reason?(common?"":reason):"Có thể thực hiện.");
+      status.hidden=!!reason&&common;
+    }
+  };
+  setText($("craftStones"),String(p.spirit_stones));
   for (const id of ["herb", "ore"])
     setText($("craft-" + id), String(p.inventory[id] || 0));
   for (const id of Object.keys(weaponCatalog)) {
     const rank = ownedRank(id),
       btn = $<HTMLButtonElement>("craft-" + id);
-    setText(
-      btn,
-      rank >= 3
-        ? `${weaponName(id)} · đã đạt phẩm 3`
-        : rank === 0
-          ? `Chế tạo ${weaponName(id)} · 2 quặng`
-          : `Nâng phẩm ${weaponName(id)} ${rank} → ${rank + 1} · 2 quặng`,
-    );
+    const label=rank>=3?"Tối đa":rank===0?"Chế tạo":"Nâng phẩm";
+    setText(btn,label);
+    setText($(`craft-name-${id}`),weaponName(id));
+    setText($(`craft-rank-${id}`),rank>=3?"Phẩm 3 · tối đa":rank===0?"Chưa sở hữu · 2 Linh Thiết":`Phẩm ${rank} → ${rank+1} · 2 Linh Thiết`);
+    setAttr(btn,"aria-label",rank>=3?`${weaponName(id)} · đã đạt phẩm 3`:rank===0?`Chế tạo ${weaponName(id)} · 2 quặng`:`Nâng phẩm ${weaponName(id)} ${rank} → ${rank+1} · 2 quặng`);
     gate("craft-"+id,"craft",id);
   }
   gate("craftPill","craft","pill");gate("sellHerb","trade","sell_herb");gate("buyPill","trade","buy_pill");
   const near=(kind:string)=>pois.some(poi=>poi.kind===kind&&Math.hypot(poi.x-p.x,poi.y-p.y)<=42);
   const why=groundActionBlock(state);
-  setText($("craftPillReason"),craftBlock(state,pois,"craft","pill")||"Có thể luyện.");
-  setText($("craftForgeReason"),why||(!near("blacksmith")?"Đến gần Luyện Khí Phường.":(p.inventory.ore||0)<2?"Cần 2 Linh Thiết cho mỗi lần chế tạo/nâng phẩm.":"Chọn vũ khí chưa đạt phẩm 3."));
-  setText($("craftTradeReason"),why||(!near("trader")?"Đến gần thương nhân (Trà Quán).":([craftBlock(state,pois,"trade","sell_herb"),craftBlock(state,pois,"trade","buy_pill")].filter(Boolean).join(" · ")||"Có thể giao dịch.")));
-
-  for (const [id, label] of Object.entries(professionLabels))
-    setText($("profession-" + id), `${label}: ${p.profession_xp?.[id] || 0}`);
+  for(const [kind,id,label] of [["apothecary","craftPillReason","Bách Thảo Đường"],["blacksmith","craftForgeReason","Luyện Khí Phường"],["trader","craftTradeReason","Thương nhân"]] as const){
+    const el=$(id);const close=near(kind);
+    setText(el,why||(close?"Đang ở gần":`Đến gần ${label}`));
+    el.dataset.near=String(close&&!why);
+  }
+  for (const id of Object.keys(professionLabels))
+    setText($("profession-" + id), String(p.profession_xp?.[id] || 0));
 }
 async function craftAction(cmd: Cmd) {
-  if (craftPending) return;
-  const reason=craftBlock(state,loadedLocalPois(42),cmd.type as "craft"|"trade",String(cmd.recipe??cmd.action??""));
+  if (craftPending||panel!=="craft") return;
+  const commandId=String(cmd.recipe??cmd.action??"");
+  const buttonId=cmd.type==="trade"?(commandId==="sell_herb"?"sellHerb":"buyPill"):commandId==="pill"?"craftPill":"craft-"+commandId;
+  const row=$(buttonId)?.closest<HTMLElement>(".sc-craft-row");
+  // Keep the live status within the action's own section, not at the far end.
+  if(row)row.after($("craftStatus"));
+  const reason=craftBlock(state,loadedLocalPois(42),cmd.type as "craft"|"trade",commandId);
   if(reason){setText($("craftStatus"),reason);return;}
   craftPending = true;
   refreshCraft();
@@ -4010,21 +4108,55 @@ async function craftAction(cmd: Cmd) {
   }
 }
 function initCraft() {
+  const professionIcons:Record<string,string>={herbalism:"herb",mining:"ore",alchemy:"cauldron",smithing:"weapon-sword",commerce:"stone"};
   $("panelBody").innerHTML =
-    `<div class="section"><h3>Nghề nghiệp tự do</h3>${Object.keys(
-      professionLabels,
-    )
-      .map((id) => `<p id="profession-${id}"></p>`)
-      .join("")}</div>
-  <div class="section"><h3>Luyện đan · Bách Thảo Đường</h3><p>Thanh Linh Thảo: <b id="craft-herb"></b></p><button id="craftPill">Hồi Xuân Đan · 2 dược liệu</button><p id="craftPillReason"></p></div>
-  <div class="section"><h3>Luyện khí · Luyện Khí Phường</h3><p>Linh Thiết: <b id="craft-ore"></b></p>${Object.keys(
-    weaponCatalog,
-  )
-    .map((id) => `<button id="craft-${id}" data-recipe="${id}"></button>`)
-    .join(
-      "",
-    )}<p id="craftForgeReason"></p><p>Vật phẩm hoàn thành được đưa vào túi; không tự đổi vũ khí đang trang bị.</p></div>
-  <div class="section"><h3>Thương nhân</h3><button id="sellHerb">Bán 1 linh thảo · +3 linh thạch</button><button id="buyPill">Mua 1 Hồi Xuân Đan · −5 linh thạch</button><p id="craftTradeReason"></p><p id="craftStatus" role="status" aria-live="polite"></p></div>`;
+    `<div class="sc-stack">
+      <section class="sc-section">
+        <div class="sc-section-head"><h3>Nguyên liệu hiện có</h3><small>Trong túi</small></div>
+        <div class="sc-materials">
+          <div><canvas class="sc-icon" width="24" height="24" data-icon="herb" aria-hidden="true"></canvas><b id="craft-herb"></b><small>Thanh Linh Thảo</small></div>
+          <div><canvas class="sc-icon" width="24" height="24" data-icon="ore" aria-hidden="true"></canvas><b id="craft-ore"></b><small>Linh Thiết</small></div>
+          <div><canvas class="sc-icon" width="24" height="24" data-icon="stone" aria-hidden="true"></canvas><b id="craftStones"></b><small>Linh thạch</small></div>
+        </div>
+      </section>
+      <section class="sc-section">
+        <div class="sc-section-head"><h3>Luyện đan</h3><small class="sc-proximity" id="craftPillReason"></small></div>
+        <div class="sc-craft-row">
+          <canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="pill" aria-hidden="true"></canvas>
+          <div class="sc-craft-main"><b>Hồi Xuân Đan</b><small>2 Thanh Linh Thảo</small><small class="sc-action-reason" id="craftPill-reason"></small></div>
+          <button type="button" class="sc-button" id="craftPill" aria-label="Hồi Xuân Đan · 2 dược liệu">Luyện</button>
+        </div>
+      </section>
+      <section class="sc-section">
+        <div class="sc-section-head"><h3>Luyện khí</h3><small class="sc-proximity" id="craftForgeReason"></small></div>
+        ${Object.entries(weaponCatalog).map(([id,w])=>`<div class="sc-craft-row">
+          <canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="${w.icon??""}" aria-hidden="true"></canvas>
+          <div class="sc-craft-main"><b id="craft-name-${id}"></b><small id="craft-rank-${id}"></small><small class="sc-action-reason" id="craft-${id}-reason"></small></div>
+          <button type="button" class="sc-button" id="craft-${id}" data-recipe="${id}"></button>
+        </div>`).join("")}
+        <p class="sc-guide">Thành phẩm vào túi, không tự đổi trang bị.</p>
+      </section>
+      <section class="sc-section">
+        <div class="sc-section-head"><h3>Giao thương</h3><small class="sc-proximity" id="craftTradeReason"></small></div>
+        <div class="sc-craft-row">
+          <canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="herb" aria-hidden="true"></canvas>
+          <div class="sc-craft-main"><b>Thanh Linh Thảo</b><small>1 cây · +3 linh thạch</small><small class="sc-action-reason" id="sellHerb-reason"></small></div>
+          <button type="button" class="sc-button" id="sellHerb" aria-label="Bán 1 linh thảo · +3 linh thạch">Bán</button>
+        </div>
+        <div class="sc-craft-row">
+          <canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="pill" aria-hidden="true"></canvas>
+          <div class="sc-craft-main"><b>Hồi Xuân Đan</b><small>1 viên · −5 linh thạch</small><small class="sc-action-reason" id="buyPill-reason"></small></div>
+          <button type="button" class="sc-button" id="buyPill" aria-label="Mua 1 Hồi Xuân Đan · −5 linh thạch">Mua</button>
+        </div>
+        <p id="craftStatus" class="sc-notice" role="status" aria-live="polite"></p>
+      </section>
+      <section class="sc-section">
+        <div class="sc-section-head"><h3>Tay nghề</h3><small>Điểm kinh nghiệm</small></div>
+        <div class="sc-profession-grid">${Object.entries(professionLabels).map(([id,label])=>`<div><canvas class="sc-icon" width="20" height="20" data-icon="${professionIcons[id]}" aria-hidden="true"></canvas><span>${label}</span><b id="profession-${id}"></b></div>`).join("")}</div>
+        <p class="sc-guide">Điểm nghề tăng theo hoạt động thực tế.</p>
+      </section>
+    </div>`;
+  icons($("panelBody"));
   $("craftPill").onclick = () =>
     void craftAction({ type: "craft", recipe: "pill" });
   for (const b of $("panelBody").querySelectorAll<HTMLButtonElement>(
@@ -4349,47 +4481,56 @@ function initAppearance(){
 }
 function initSettings() {
   $("panelBody").innerHTML = `
-    <div class="section ui-settings">
-      <div class="ui-setting">
+    <section class="section settings-group">
+      <h3>Nhân vật</h3>
+      <div class="ui-setting settings-link">
+        <div><b>Diện mạo</b><p>Chọn tạo hình, tóc và y phục.</p></div>
+        <button id="openAppearanceBtn" type="button" aria-label="Mở diện mạo">Mở</button>
+      </div>
+      <div class="ui-setting settings-link">
         <div><b>Hành trình</b><p>Nhiệm vụ · Nhật ký · Điều khiển</p></div>
         <button id="openJourneyBtn" type="button" aria-label="Mở hành trình">Mở</button>
       </div>
-      <div class="ui-setting"><div><b>Diện mạo</b><p>Chọn tạo hình, tóc và y phục đã hoàn thiện.</p></div><button id="openAppearanceBtn" type="button">Mở</button></div>
+    </section>
+    <section class="section settings-group">
       <h3>Hiển thị</h3>
       <div class="ui-setting">
-        <div><b id="settingsPositionLabel">Tọa độ bản đồ nhỏ</b><p>Mặc định ẩn. Bật khi cần xem vị trí X/Y/Z.</p></div>
+        <div><b id="settingsPositionLabel">Tọa độ bản đồ nhỏ</b><p>Hiện vị trí X/Y/Z.</p></div>
         <button type="button" data-ui-setting="showMinimapCoordinates" aria-labelledby="settingsPositionLabel" aria-controls="pos"></button>
       </div>
       <div class="ui-setting">
-        <div><b id="settingsPlayerNameLabel">Tên trên đầu nhân vật</b><p>Ẩn/hiện tên của bạn trong cảnh. Không thay đổi tên ở chân dung, NPC hay quái.</p></div>
+        <div><b id="settingsPlayerNameLabel">Tên trên đầu nhân vật</b><p>Ẩn/hiện tên của bạn trong cảnh.</p></div>
         <button type="button" data-ui-setting="playerName" aria-labelledby="settingsPlayerNameLabel"></button>
       </div>
       <div class="ui-setting">
-        <div><b id="settingsLabelsLabel">Tên NPC và địa điểm</b><p>Hiện tên NPC và địa điểm. Gợi ý tương tác vẫn hiển thị.</p></div>
+        <div><b id="settingsLabelsLabel">Tên NPC và địa điểm</b><p>Gợi ý tương tác vẫn hiển thị khi tắt.</p></div>
         <button type="button" data-ui-setting="worldLabels" aria-labelledby="settingsLabelsLabel"></button>
       </div>
-      <div class="ui-setting">
-        <div><b id="quickCastLabel">Thi triển nhanh (PC)</b><p>Bật: Q/E/R/X lập tức. Tắt: giữ phím ngắm, thả để thi triển.</p></div>
-        <button type="button" data-ui-setting="quickCast" aria-labelledby="quickCastLabel"></button>
-      </div>
-      <div class="ui-setting">
-        <div><b id="autoAimLabel">Tự chọn địch (PC)</b><p>Chỉ áp dụng cho phím kỹ năng thi triển nhanh; chuột vẫn ngắm thủ công.</p></div>
-        <button type="button" data-ui-setting="keyboardAutoAim" aria-labelledby="autoAimLabel"></button>
-      </div>
-      <div class="ui-setting">
+      <div class="ui-setting settings-fullscreen">
         <div><b>Toàn màn hình</b><p id="fullscreenStatus" role="status"></p></div>
         <button id="fullscreenBtn" type="button">Toàn màn hình</button>
       </div>
-      <p id="uiSettingsStatus" class="ui-settings-status" role="status">Tùy chọn chỉ áp dụng trên trình duyệt này.</p>
-    </div>
-    <div class="section ui-settings">
-      <h3>Lưu tiến độ</h3>
+    </section>
+    <section class="section settings-group">
+      <h3>Điều khiển máy tính</h3>
       <div class="ui-setting">
-        <div><b>Lưu nhân vật</b><p>Tiến độ vẫn được lưu tự động khi chơi.</p></div>
+        <div><b id="quickCastLabel">Thi triển nhanh (PC)</b><p>Bật: thi triển ngay. Tắt: giữ phím ngắm rồi thả.</p></div>
+        <button type="button" data-ui-setting="quickCast" aria-labelledby="quickCastLabel"></button>
+      </div>
+      <div class="ui-setting">
+        <div><b id="autoAimLabel">Tự chọn địch (PC)</b><p>Chỉ dùng với thi triển nhanh bằng phím.</p></div>
+        <button type="button" data-ui-setting="keyboardAutoAim" aria-labelledby="autoAimLabel"></button>
+      </div>
+      <p id="uiSettingsStatus" class="ui-settings-status" role="status">Tùy chọn chỉ áp dụng trên trình duyệt này.</p>
+    </section>
+    <section class="section settings-group">
+      <h3>Lưu tiến độ</h3>
+      <div class="ui-setting settings-link">
+        <div><b>Lưu nhân vật</b><p>Tiến độ được tự động lưu khi chơi.</p></div>
         <button id="saveBtn" type="button">Lưu ngay</button>
       </div>
       <p id="manualSaveStatus" class="ui-settings-status" role="status"></p>
-    </div>`;
+    </section>`;
   $("openAppearanceBtn").onclick=()=>openPanel("appearance");
   $("openJourneyBtn").onclick=()=>{guideNpc="";openPanel("guide");};
   $<HTMLButtonElement>("fullscreenBtn").onclick=toggleFullscreen;refreshFullscreenSetting();
@@ -4469,7 +4610,30 @@ function openPanel(
     initInventory();
   } else if (which === "cult") {
     $("panelTitle").textContent = "Tu luyện";
-    body.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button><p id="cultActionReason"></p></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p></div>`;
+    body.innerHTML = `<section class="section cultivation-overview">
+      <div class="cultivation-realm-heading">
+        <div><span class="cultivation-kicker">Cảnh giới hiện tại</span><h3>${state.realm_name}</h3></div>
+        <span id="cultivationState" class="cultivation-state" data-active="false"></span>
+      </div>
+      <dl class="cultivation-profile">
+        <div><dt>Thiên tư</dt><dd>${p.aptitude}</dd></div>
+        <div><dt>Linh căn</dt><dd>${p.roots.join(" · ")}</dd></div>
+        <div><dt>Công pháp</dt><dd>Thanh Khê Dẫn Khí Quyết</dd></div>
+      </dl>
+      <div class="cultivation-progress">
+        <div class="row cultivation-progress-label"><b>Tu vi</b><span id="pCultText"></span></div>
+        <div id="cultProgressMeter" class="meter cultmeter" role="progressbar" aria-label="Tiến độ tu vi" aria-valuemin="0"><i id="pCult"></i></div>
+      </div>
+      <div class="cultivation-actions">
+        <button id="medBtn" type="button">Vận công (T)</button>
+        <button id="breakBtn" type="button">Đột phá cảnh giới</button>
+      </div>
+      <p id="cultActionReason"></p>
+    </section>
+    <section class="section cultivation-help"><h3>Nguyên lý</h3>
+      <p>Hấp thu linh khí để tăng tu vi, không phải giết quái.</p>
+      <p>Vận công tại Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) để tu luyện nhanh hơn. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p>
+    </section>`;
     initPotential();
     $("medBtn").onclick = () =>
       void send({ type: "meditate", active: !state.player.meditating });

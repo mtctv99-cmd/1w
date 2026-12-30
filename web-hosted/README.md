@@ -40,3 +40,5 @@ Alpha 0.21.3 is display-only. Original production save key and authoritative 0.2
 Alpha 0.22 adds player-only 8-way facing and actual diagonal art. New authoritative WASM required and original production save key/schema remains. Hosted fetch cache version 0.22.0. No test fixture, observer, debug page or QA key in deployment.
 
 Alpha 0.22.1 is an avatar-window UI-only revision; original 0.22 engine and production save key retained, fetch cache token advanced. New single tab rail, fixed corner close, body-scroll and accessible nested routes.
+
+Alpha 0.22.2 is a presentation-only content revision for all five avatar tabs. The exact previous engine, save key, assets and map are retained; the cache token advances. See docs/AVATAR_CONTENT_0222.md.

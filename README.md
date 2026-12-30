@@ -147,3 +147,6 @@ Xem [Lướt ba thao tác](docs/DOUBLE_DODGE_GESTURES.md) và [Hủy ngắm ×](
 
 ### Alpha 0.22.1 — Compact avatar tabs
 Single graphite tab strip with existing icons and full labels, no redundant visible panel title; 44px corner close target. All shared panel content scrolls below the fixed strip; nested appearance and journey retain explicit return. See [docs/AVATAR_TABS_0221.md](docs/AVATAR_TABS_0221.md).
+
+### Alpha 0.22.2 — Avatar content hierarchy
+All five actual avatar content panels reorganized into clear, flat Thủy Mặc sections while retaining the 0.22.1 header and panel footprint. Wallet, owned items, skills, profession actions, cultivation and settings use real state and original authoritative controls. [Design & QA](docs/AVATAR_CONTENT_0222.md).

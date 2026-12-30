@@ -1,0 +1,670 @@
+{
+  "release": "Alpha 0.22.2",
+  "result": "PASS_FINAL_EXACT_ACTUAL_MANAGED",
+  "qa_author": "independent QA",
+  "utc": "2026-12-30T09:34:32.737650+00:00",
+  "candidate_hashes": {
+    "engine.wasm": "293b60b0326d5ba2913c78fb64c86fec7415cc39d2823a24637485c120ab5c56",
+    "game.js": "7e71af6f47090a4d06185536607ced65780155fea56bbd94b5fbda4559987c67",
+    "style.css": "feaa07e2ee7cab01a9a4c628af56f32c835c81d26259f5666ef7fee221804692",
+    "local-engine.js": "e60034b35e8e7935de9c95b866903bf3aee6811b08e636f64062298a7a75a827",
+    "index.html": "d0ee58d68074c290d2599f882eaabea35f85bd7013d6bb03ed7b4cfbd4c9b217",
+    "combat-loot-ui.js": "36570b0cbceb7a2a869e3736a30b5e8f4b225db7e252d44658dceff9bbb2d918"
+  },
+  "source_hashes": {
+    "client/game.ts": "1b65d5daa6fe1aa976524ac50a00eb780a0519371ac908187b2e0629c22f9261",
+    "web/game.js": "7e71af6f47090a4d06185536607ced65780155fea56bbd94b5fbda4559987c67",
+    "web/style.css": "feaa07e2ee7cab01a9a4c628af56f32c835c81d26259f5666ef7fee221804692",
+    "web/index.html": "cc876a4b0291c25bc8f27e62e413c2925e7212da87988a71b0432751ec6d8d73",
+    "web-hosted/local-engine.js": "e60034b35e8e7935de9c95b866903bf3aee6811b08e636f64062298a7a75a827",
+    "client/combat-loot-ui.ts": "d47582af6057e42584aefe7845dbeeccb17565b1bb58493e38145138ce526b38"
+  },
+  "p0": [],
+  "p1": [],
+  "method": "Managed Chromium real hosted WASM; wrapper changes only isolated save/UI/loadout keys and viewport, observer forwards all actual commands unchanged and reads actual responses. All raw fixture saves generated from exact prior released WASM via real commands, zero hand-edited saves or fake action APIs.",
+  "observer_sha256": "b515adda1d93ed1904b8f130bf261191244a6f3b0d91ae4ee48d07ef6608dfad",
+  "fixture_generator_sha256": "73a9d4420c9e6262f900b5501da4bedf39fa660ef83f36646b7acde77445e188",
+  "fixture_engine_sha256": "293b60b0326d5ba2913c78fb64c86fec7415cc39d2823a24637485c120ab5c56",
+  "fixtures": {
+    "fresh": {
+      "name": "fresh",
+      "sha": "ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c",
+      "xy": [
+        519,
+        359
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "fresh-town": {
+      "name": "fresh-town",
+      "sha": "0b9be29b367fb281d3feab7b8ab97fa57d191c49bb88a0346015ec03c1d3f8e7",
+      "xy": [
+        535,
+        305
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "realm-ready": {
+      "name": "realm-ready",
+      "sha": "ca3b44ab283e72cc02571c7db4d7661dcfe0e56069c60686077d9d33206bdaea",
+      "xy": [
+        535,
+        305
+      ],
+      "realm": 0,
+      "cultivation": 39.99998,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "realm-one": {
+      "name": "realm-one",
+      "sha": "a70d3268104bac69cc41f407c295d76e2662e850c213670edcbfa8018d894610",
+      "xy": [
+        535,
+        305
+      ],
+      "realm": 1,
+      "cultivation": 0,
+      "points": 5,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "trader": {
+      "name": "trader",
+      "sha": "f13182ed63af658064f47ea00b8631831d57ef1ac6fc7fe2fc1183954693a55a",
+      "xy": [
+        500,
+        234
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "horse-learned": {
+      "name": "horse-learned",
+      "sha": "66b19745a5aef387eaf59a0fc57bb44bf13e3e22fff3d5bccefe7c7fa68b1592",
+      "xy": [
+        500,
+        234
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "mount_horse": 1,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 2,
+      "learned": [
+        "q",
+        "e",
+        "r"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "forge-lowrealm": {
+      "name": "forge-lowrealm",
+      "sha": "4f219c0e512a066a9b3cfb95fdbb57435107507ac1237bfa040344e1678f14ba",
+      "xy": [
+        908,
+        200
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 9,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "forge-progression": {
+      "name": "forge-progression",
+      "sha": "87617afb6227c59db1ebfea0540c4228e132bc7eb844ca5669dd329bce7a8bea",
+      "xy": [
+        908,
+        200
+      ],
+      "realm": 2,
+      "cultivation": 0,
+      "points": 10,
+      "inventory": {
+        "herb": 0,
+        "ore": 5,
+        "pill": 1
+      },
+      "stones": 10,
+      "learned": [
+        "q",
+        "e",
+        "r"
+      ],
+      "weapons": {
+        "blade": 1,
+        "fan": 1,
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "forge-flight": {
+      "name": "forge-flight",
+      "sha": "98f9ab6c2ab6e0fb77a03a40702450be835c58589636bb760c71c196ed6085c5",
+      "xy": [
+        908,
+        200
+      ],
+      "realm": 2,
+      "cultivation": 0,
+      "points": 10,
+      "inventory": {
+        "flying_sword": 1,
+        "herb": 0,
+        "ore": 1,
+        "pill": 1
+      },
+      "stones": 10,
+      "learned": [
+        "q",
+        "e",
+        "r"
+      ],
+      "weapons": {
+        "blade": 1,
+        "fan": 1,
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "apothecary": {
+      "name": "apothecary",
+      "sha": "428e6684c119f4c0dd5c03b1d61ffea9f3195fc7eb22f9cfc6e813957be677b5",
+      "xy": [
+        715,
+        230
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 3,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    }
+  },
+  "layout_25_tab_checks": [
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "fixture": "fresh-town",
+      "tab_order": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect_all_tabs": [
+        1192,
+        139.328125,
+        402,
+        819.984375
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        1608,
+        1230
+      ],
+      "body_client_widths": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "body_scroll_widths": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "body_scroll_heights": [
+        761,
+        761,
+        1152,
+        761,
+        761
+      ],
+      "body_client_height": 761,
+      "minimap_marker_all_tabs": [
+        "96.00",
+        "64.00"
+      ],
+      "stable_map_canvas_outer_panel": true,
+      "mobile_visible_initial_controls_under44px": null
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "fixture": "realm-ready",
+      "tab_order": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect_all_tabs": [
+        1010.5,
+        139.328125,
+        341.5,
+        511.984375
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "body_client_widths": [
+        324,
+        324,
+        324,
+        324,
+        324
+      ],
+      "body_scroll_widths": [
+        324,
+        324,
+        324,
+        324,
+        324
+      ],
+      "body_scroll_heights": [
+        716,
+        453,
+        1197,
+        732,
+        658
+      ],
+      "body_client_height": 453,
+      "minimap_marker_all_tabs": [
+        "96.00",
+        "64.00"
+      ],
+      "stable_map_canvas_outer_panel": true,
+      "mobile_visible_initial_controls_under44px": null
+    },
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "fixture": "forge-progression",
+      "tab_order": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect_all_tabs": [
+        7,
+        7,
+        306,
+        626
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        320,
+        640
+      ],
+      "body_client_widths": [
+        288,
+        298,
+        288,
+        288,
+        288
+      ],
+      "body_scroll_widths": [
+        288,
+        298,
+        288,
+        288,
+        288
+      ],
+      "body_scroll_heights": [
+        774,
+        567,
+        1319,
+        823,
+        718
+      ],
+      "body_client_height": 567,
+      "minimap_marker_all_tabs": [
+        "96.00",
+        "56.47"
+      ],
+      "stable_map_canvas_outer_panel": true,
+      "mobile_visible_initial_controls_under44px": 0
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "fixture": "progression-after-actual-save",
+      "tab_order": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect_all_tabs": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        390,
+        780
+      ],
+      "body_client_widths": [
+        358,
+        368,
+        358,
+        358,
+        358
+      ],
+      "body_scroll_widths": [
+        358,
+        368,
+        358,
+        358,
+        358
+      ],
+      "body_scroll_heights": [
+        770,
+        707,
+        1190,
+        808,
+        711
+      ],
+      "body_client_height": 707,
+      "minimap_marker_all_tabs": [
+        "96.00",
+        "54.63"
+      ],
+      "stable_map_canvas_outer_panel": true,
+      "mobile_visible_initial_controls_under44px": 0
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "fixture": "trader",
+      "tab_order": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect_all_tabs": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        780,
+        390
+      ],
+      "body_client_widths": [
+        522,
+        522,
+        522,
+        522,
+        522
+      ],
+      "body_scroll_widths": [
+        522,
+        522,
+        522,
+        522,
+        522
+      ],
+      "body_scroll_heights": [
+        754,
+        561,
+        1189,
+        798,
+        707
+      ],
+      "body_client_height": 317,
+      "minimap_marker_all_tabs": [
+        "96.00",
+        "64.00"
+      ],
+      "stable_map_canvas_outer_panel": true,
+      "mobile_visible_initial_controls_under44px": 0
+    }
+  ],
+  "visual": {
+    "desktop_1608": "All five actual screenshots visually checked; fixed rail and no duplicate visible title, generated item/action/profession icon artwork visible, hierarchy condensed. Fresh inventory hidden empty detail actual no dimensions; wallet top, real pouch/2 actual items, no fake loot. Fresh skills 4/6 unlocked and correct names/status/cost/range, craft materials0/0/12 with real proximity gates, settings groups readable.",
+    "mobile_320": "Fresh/progression actual screenshot: compact three-column inventory with readable names, no horizontal clip; active conditional detail reaches action via normal body scroll; selected action actual 44px height. Skill/craft and cultivation labels readable, buttons 44+ hit targets.",
+    "mobile_390": "Actual progression after save/reload: five panel geometries stable, cultivation points/derived HP visible, crafted herb/pill rendered genuine icons.",
+    "mobile_780": "Actual trade panel actions and real reason visible, no overlap."
+  },
+  "actual_actions": [
+    {
+      "action": "meditate start and stop",
+      "fixture": "fresh-town",
+      "result": "actual start meditating=true then stop false; cultivation0→1.8, no kill; fresh breakthrough disabled reason not enough tuvi and all five potential buttons disabled"
+    },
+    {
+      "action": "breakthrough",
+      "fixture": "realm-ready",
+      "result": "40.0/40 ready and actual backend realm0→1, cultivation0, unspent0→5, label Luyện Khí"
+    },
+    {
+      "action": "sword craft upgrade",
+      "fixture": "forge-progression",
+      "viewport": [
+        320,
+        640
+      ],
+      "result": "two actual craft commands sword1→2→3, ore5→3→1, smithing6→9→12; cap disabled reason Vũ khí đã đạt phẩm 3; equipped sword stays same"
+    },
+    {
+      "action": "inventory category/search/reset",
+      "fixture": "forge-progression after upgrades",
+      "result": "5 actual items, material filter1/5, unmatched search0/5 and empty message, reset5 entries; click blade detail 44px action; actual equip weapon blade, P1. Storage4/24→3/24 due equipped item, wallet unchanged"
+    },
+    {
+      "action": "potential allocate",
+      "fixture": "same progression",
+      "result": "actual constitution+1 points10→9, maxHP100→105. Realm2 next unopened reason. UI state matches response"
+    },
+    {
+      "action": "learn and assign",
+      "fixture": "same progression blade",
+      "result": "skill view switches blade to Đao pháp/Đao khí, 5/6→6/6 learned X, actual stones10→8, mobile loadout x,q,e,r and X actual visible in arc, only learned skills offered prior"
+    },
+    {
+      "action": "appearance and save",
+      "fixture": "same progression",
+      "result": "actual set_appearance female_adult_sage, save success; settings playerName off. Reload to portrait preserved female, hidden name, blade, 6/6, x,q,e,r, points9/HP105"
+    },
+    {
+      "action": "trade buy pill and actual item use",
+      "fixture": "trader",
+      "viewport": [
+        780,
+        390
+      ],
+      "result": "near trader buy ready, sell blocked no herb reason; actual buy pill stones12→7, pill1→2, commerceXP1; use pill2→1, server ok"
+    },
+    {
+      "action": "storage ring + drop confirmation/cancel/recovery",
+      "fixture": "trader",
+      "result": "actual buy ring stones12→4, cap96, contents retained. First click armed no command; cancel restored; repeated first+second confirms actual drop ring and pill removed, location shown; F actual pickup_loot restores ring96/pill1 wallet4; no duplicates"
+    },
+    {
+      "action": "owned horse select and mount",
+      "fixture": "horse-learned",
+      "result": "actual equip_mount horse owned, V mounts ground→horse; flight unowned reason Cần Trúc Cơ; while mounted actual craft disabled Hạ ngự trước khi hành động; V dismount"
+    },
+    {
+      "action": "craft and fly",
+      "fixture": "forge-progression",
+      "result": "real flying_sword craft consumes 4 ore5→1, artifact1, actual selection + V mode flying_sword altitude16"
+    },
+    {
+      "action": "alchemy",
+      "fixture": "apothecary",
+      "viewport": [
+        390,
+        780
+      ],
+      "result": "actual pill recipe herb3→1 pill1→2 alchemyXP3, insufficient herb immediately disables reason Cần 2 Thanh Linh Thảo; inventory actual pill stack2"
+    },
+    {
+      "action": "sell herb",
+      "fixture": "apothecary after actual alchemy/save",
+      "result": "actual browser walked [715,230]→[715,281]→[522,281]→[522,234], F merchant opens craft; sell last herb1→0, stones12→15, commerceXP1, disabled reason Cần 1 Thanh Linh Thảo"
+    },
+    {
+      "action": "8-way combat regression",
+      "fixture": "same after merchant",
+      "result": "panel close, S+D then Space actual down_right dodge vector [541.3717,254.19943]→[583.79816,296.6259] distance60. Pointer attack up_right actual response x583.79816 y303.97665→618.13354,270.43445, qi96 from100, actual Canvas drew strike facing up_right 4 frames; mini map dialog open/close real"
+    },
+    {
+      "action": "touch movement regression",
+      "fixture": "progression mobile 320",
+      "result": "actual joystick dragged NW after panel close, body up_left observed before appearance change; actual persisted position on portrait reload"
+    }
+  ],
+  "limits": [
+    "Managed browser touch-preview pointer input rather than physical phone. All visible main-tab initial mobile buttons/select/input checked; selected detail action checked 44px. Fullscreen did not invoke in iframe. Storage unavailable offers have general readiness tooltip inherited; price/cap shown; actual craft/trade/mount readiness and reasons checked. Engine unchanged from independent Alpha0.22 broad gate."
+  ],
+  "decision": "PASS exact frozen build only. Independent QA did not publish or modify production."
+}
