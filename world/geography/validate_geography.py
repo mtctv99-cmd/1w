@@ -78,7 +78,11 @@ def validate(d):
     need(p==[[6300,4100],[6100,3940],[5720,3740]],'NW corridor anchors drift')
     need(all(b[0]<a[0] and b[1]<a[1] for a,b in zip(p,p[1:])),'northwest direction incorrect')
     need(nx[1] in adjacency[nx[0]] and nx[2] in adjacency[nx[1]],'NW route not connected')
-    need(all(catloc[k]['status']=='planned' for k in nx[1:]),'NW expansion falsely playable')
+    need({k for k,v in catloc.items() if v['status']=='active'}=={'thanh_khe_thon','thanh_ha'},'only approved active local settlement anchors')
+    need(d['hierarchy']['catalog_locations']==cat['locations'],'macro active status differs from authoritative catalog')
+    actual_town=next((z for z in cat['zones'] if z['id']=='thanh_ha_tran'),None)
+    need(actual_town is not None and actual_town['status']=='active' and actual_town['location_id']=='thanh_ha','Thanh Hà anchor requires actual active ward, not planned macro route')
+    need(catloc['van_lac']['status']=='planned','future Vân Lạc falsely playable')
     plan=transport['survey_queue'][0];need(plan['ordered_landmark_ids']==nx and plan['direction']=='northwest' and not plan['playable'] and plan['surveyed_centerline'] is None,'invalid NW survey queue')
     need(any(hit['feature_id']=='thanh_khe' for r in plan['review_crossings'] for hit in r['river_intersections']),'NW planned crossing missing')
     biome=d['vegetation'];known={r['id']:r for r in w['regions']}

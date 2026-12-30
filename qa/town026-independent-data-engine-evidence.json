@@ -1,0 +1,25 @@
+{
+ "scope":"Independent static/native/actual WASM map gate for 1W Thanh Hà Trấn Alpha 0.26",
+ "result":"PASS_ENGINE_DATA_NO_NEW_P0_P1",
+ "base_git":"70391d13690ea859c7dbebe3bc85875f9fcb0e62",
+ "prior_wasm_sha256":"4c1a13d15b97b62919aea72a3818f10047fbd437681fe668551196cef6a6188d",
+ "final_wasm_sha256":"8b222e9719fd0a0f0e43ffc807de08600b4c729047022a9a409c758aa745bc38",
+ "native_test_binary_sha256":"2c1f0e8653416835f72d2ae0ab084a486335d80ac7fd97a5644036e08b07306e",
+ "catalog_sha256":"74f9712d893161abd795bbb7e85eee2d0ed1d4fed081d1971dcbc009ef790a6c",
+ "town_sha256":"d837de0f08ed9bb3748437a571505b8fa08dc9fc0b964082f40f1d51b491d073",
+ "chunks_index_sha256":"aa94e6f845c5314501b9285833540f99a1d51959e867d1c946a72993b46dd3d7",
+ "ground_index_sha256":"05770d605e4183f72d8d3b7421a11fc2faf8526ff18d64d39fd6c137c39e8509",
+ "master_sha256":"e7e1b062687740da7a122df047c1ad5db6f0f1888232c5270b0b4f8219965f22",
+ "layers_sha256":"68d0c6d865a5110d3339c66f5f7e5ddaaa956e9a479f1d7759b0196e5c1556fb",
+ "checks":{
+ "native":"75 passed, 1 historical ignored, backup fixture initially failed read-only FS; passed second run with writable temporary fixture; 76 total pass",
+ "wasm":"1216 steps; actual mounted/sprint reciprocal seams, prior + new save roundtrip, four paired interiors with four bed places and real forge approach, resource interactions + cooldown and save, market sale + remote denial, currency drop/recover/no duplicate, unchanged quest/tu vi, non-corridor physical boundary, reciprocal double blink; separate prior sprint/currency regression suites PASS",
+ "negative_save":"5 invalid new-district positions (inside building, edge outside seam lane, wrong-owner x, negative y, y>height) relocated to actual spawn [1000,96]",
+ "geography":"Frozen 12000×8000 macro and all 19 anchors; only Thanh Ha changed planned to active; all 19 old zones/18 links unchanged; old content except additive NW byte exact. 27 seam nodes and 1665 samples exact; road grade maximum .054798; dry 44.533..86.770",
+ "environment":"Five road shoulder lanes, 4 footprint/door/room checks, all external POIs and both NPC route anchors; final generated terrain/asset source exact in release",
+ "chunks":"43 JSON chunks bytes+SHA correct; 24 actual lossless WebP decoded dimensions and SHA correct, exact source chunk reference",
+ "catalog_validators":"master 6/6; macro 11/11; world catalog 11/11; chunk manifest 1/1",
+ "final_exact":"release source src(21),wasm/src(1),content(37),world/geography(24),web/chunks(44),web/ground(25),web/assets(314) identical byte-for-byte to tested stage; hosted engine and chunk/raster indexes exact"
+ },
+ "limitations":"Browser/UI atlas and streaming requests checked by separate QA; not personal device/GPU test. Dry town not evidence of implemented weather or ocean/high elevation flight. Historical unrelated inherited save-coordinate issue remains; no new validation hole observed in five targeted invalid cases. No P0/P1 observed in tested scope."
+}

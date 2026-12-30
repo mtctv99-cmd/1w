@@ -42,7 +42,7 @@ const LOCAL_ATLAS=(()=>{
     const ticket=++epoch;entryZone=zone;if(panel.hidden){priorScroll=[window.scrollX,window.scrollY];returnFocus=source||document.activeElement;}panel.hidden=false;setMacroInert(true);back.focus({preventScroll:true});
     status.textContent='Đang đọc địa hình đã xây…';trigger.hidden=true;clearSelection();
     try{await fetchData();if(ticket!==epoch||panel.hidden)return;cam=null;size();
-      status.textContent='Đã xây · '+data.zones.length+' vùng ngoại cảnh liền nhau · đơn vị px địa phương';document.getElementById('localWest').hidden=!data.zones.some(z=>z.id==='thanh_khe_tay_lo');
+      status.textContent='Đã xây · '+data.zones.length+' vùng ngoại cảnh liền nhau · đơn vị px địa phương';populateZonePicker(zone);
       if(focus)focusZone(zone);cv.focus({preventScroll:true});schedule();
     }catch(e){if(ticket!==epoch||panel.hidden)return;status.textContent='Không tải được bản đồ địa phương.';trigger.hidden=false;}
   }
@@ -62,7 +62,9 @@ const LOCAL_ATLAS=(()=>{
   panel.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
   panel.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
   function canvasPoint(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cam.width/r.width,(e.clientY-r.top)*cam.height/r.height]}
-  function focusZone(id){if(!cam)return;const z=data.zones.find(z=>z.id===id);if(!z)return;const [w,h]=z.size_px,p=LOCAL_GEO.global(z,[w/2,h/2]);const fit=Math.min(cam.width/w,cam.height/h)*.9;cam=LOCAL_GEO.make(data.bounds_px,cam.width,cam.height,...p,Math.max(1,fit/cam.fit));entryZone=id;schedule()}
+  const zonePicker=document.getElementById('localZone');
+  function populateZonePicker(id){zonePicker.replaceChildren(...data.zones.map(z=>{const option=document.createElement('option');option.value=z.id;option.textContent=z.name;return option}));zonePicker.value=id}
+  function focusZone(id){if(!cam)return;const z=data.zones.find(z=>z.id===id);if(!z)return;const [w,h]=z.size_px,p=LOCAL_GEO.global(z,[w/2,h/2]);const fit=Math.min(cam.width/w,cam.height/h)*.9;cam=LOCAL_GEO.make(data.bounds_px,cam.width,cam.height,...p,Math.max(1,fit/cam.fit));entryZone=id;zonePicker.value=id;schedule()}
   const surfaceColors={forest_floor:'#71866a',shrine_ground:'#b3a58b',grass:'#a0ad80',rocky_ground:'#a6a399',scree:'#a7a18e',riparian_grass:'#93aa8c',natural_grass:'#9bad80',natural_meadow:'#a5b481',natural_earth:'#bfab87',natural_forest:'#809374',meadow:'#a9b58a',stone:'#b9b19d',packed_earth:'#c2ae8d',stone_wear:'#b8b29e',water:'#739ea1'};
   function outline(r){if(r.surface_outline?.length)return r.surface_outline;const [x,y,w,h]=r.bounds;return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]]}
   function polygon(points){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}
@@ -130,8 +132,7 @@ const LOCAL_ATLAS=(()=>{
     c.save();c.strokeStyle='#939b8b';c.lineWidth=1/s;c.beginPath();
     c.moveTo(ox,oy);c.lineTo(ox+w,oy);c.moveTo(ox,oy+h);c.lineTo(ox+w,oy+h);
     for(const x of [ox,ox+w]){
-      const l=data.links.find(l=>l.global_seam_x===x);if(l){const [a,b]=l.corridor_y;c.moveTo(x,oy);c.lineTo(x,a);c.moveTo(x,b);c.lineTo(x,oy+h)}
-      else{c.moveTo(x,oy);c.lineTo(x,oy+h)}
+      const openings=data.links.filter(l=>l.global_seam_x===x&&l.ends.some(e=>e.zone_id===z.id)).map(l=>l.corridor_y).sort((a,b)=>a[0]-b[0]);let y=oy;for(const [a,b] of openings){c.moveTo(x,y);c.lineTo(x,a);y=b}c.moveTo(x,y);c.lineTo(x,oy+h);
     }c.stroke();c.restore();
   }
   function label(text,x,y,color='#e6e0cf',size=11){
@@ -156,17 +157,17 @@ const LOCAL_ATLAS=(()=>{
       const [w,h]=z.size_px,[zx,zy]=LOCAL_GEO.project(LOCAL_GEO.global(z,[w/2,Math.min(18,h/2)]),cam);
       if(zx>10&&zx<cam.width-10&&zy>16&&zy<cam.height-16)label(z.name,zx,zy,'#f0e1c3',cam.width<600?12:14);
       for(const b of z.records.buildings||[]){
-        if(cam.zoom<1.5&&cam.width<700)continue;
+        if(s<.42)continue;
         const [x,y]=LOCAL_GEO.project(LOCAL_GEO.global(z,[b.x+b.w/2,b.y+b.h/2]),cam);
-        if(x<0||y<0||x>cam.width||y>cam.height||b.kind==='home'&&cam.zoom<3)continue;
+        if(x<0||y<0||x>cam.width||y>cam.height||b.kind==='home'&&s<.75)continue;
         label(b.name,x,y,'#f0e3cd',10);
       }
       for(const p of z.records.pois||[]){
         // Gate is a legacy anchor, not a separate teleport; interior entries
         // and services share physical door/yard positions.
-        if(p.kind==='gate'||cam.zoom<2&&p.kind==='door')continue;
+        if(p.kind==='gate'||s<.65&&p.kind==='door')continue;
         const [x,y]=LOCAL_GEO.project(LOCAL_GEO.global(z,[p.x,p.y]),cam);if(x<-8||y<-8||x>cam.width+8||y>cam.height+8)continue;
-        if(cam.zoom<1.5&&occupied.some(q=>Math.hypot(q[0]-x,q[1]-y)<12))continue;occupied.push([x,y]);
+        if(s<.55&&occupied.some(q=>Math.hypot(q[0]-x,q[1]-y)<12))continue;occupied.push([x,y]);
         const active=selected?.key===p.key&&selected?.zone===z.id;
         c.fillStyle=p.kind==='herb'?'#d5e4b9':p.kind==='ore'?'#cad5d5':p.kind==='altar'?'#eed6a4':'#e1c7a6';c.strokeStyle='#344b42';c.lineWidth=1.4;c.beginPath();c.arc(x,y,active?5:3.2,0,Math.PI*2);c.fill();c.stroke();
         if(active)label(p.name,x,y-13,'#fff0d2',12);
@@ -174,7 +175,7 @@ const LOCAL_ATLAS=(()=>{
     }
     const snapshot=playerSnapshot();playerLegend.hidden=!snapshot;
     if(snapshot){const [x,y]=LOCAL_GEO.project(snapshot,cam);if(x>=0&&x<=cam.width&&y>=0&&y<=cam.height){c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle='#f8e8a9';c.fill();c.lineWidth=1.7;c.strokeStyle='#36463f';c.stroke();label('Bạn',x,y-12,'#fff0c6',11)}}
-    const maxLen=Math.min(128,Math.max(16,Math.floor(90/s/16)*16));const px=maxLen*s;
+    const targetLen=Math.min(90,cam.width/3)/s;const pow=10**Math.floor(Math.log10(targetLen));const maxLen=[5,2,1].map(n=>n*pow).find(n=>n<=targetLen)??pow;const px=maxLen*s;
     c.strokeStyle='#dad9c9';c.lineWidth=1.5;c.beginPath();c.moveTo(12,cam.height-15);c.lineTo(12+px,cam.height-15);c.moveTo(12,cam.height-19);c.lineTo(12,cam.height-11);c.moveTo(12+px,cam.height-19);c.lineTo(12+px,cam.height-11);c.stroke();
     label(maxLen+' px',12+px/2,cam.height-26,'#e1dfcd',10);read.textContent=Math.round(cam.zoom*100)+'%';
   }
@@ -199,7 +200,7 @@ const LOCAL_ATLAS=(()=>{
   document.getElementById('localIn').onclick=()=>{if(cam){cam=LOCAL_GEO.zoomAt(cam,1.4,[cam.width/2,cam.height/2]);schedule()}};
   document.getElementById('localOut').onclick=()=>{if(cam){cam=LOCAL_GEO.zoomAt(cam,1/1.4,[cam.width/2,cam.height/2]);schedule()}};
   document.getElementById('localFit').onclick=()=>{if(cam){cam=LOCAL_GEO.make(data.bounds_px,cam.width,cam.height);schedule()}};
-  document.getElementById('localTown').onclick=()=>focusZone('thanh_khe_thon');document.getElementById('localField').onclick=()=>focusZone('thanh_khe_ngoai_vuc');document.getElementById('localWest').onclick=()=>focusZone('thanh_khe_tay_lo');
+  zonePicker.onchange=()=>focusZone(zonePicker.value);
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();close()}else if(e.target!==cv&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key))e.preventDefault()});
   back.onclick=close;trigger.onclick=()=>open(entryZone,returnFocus,true);
   if(document.fonts) void document.fonts.load('700 12px "1W Viet Serif"').then(schedule).catch(()=>{});

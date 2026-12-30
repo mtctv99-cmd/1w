@@ -1,10 +1,160 @@
 {
-  "ranks": [{"name":"Nhập môn","min_xp":0},{"name":"Sơ cấp","min_xp":10},{"name":"Trung cấp","min_xp":30},{"name":"Cao cấp","min_xp":75},{"name":"Đại sư","min_xp":150}],
+  "ranks": [
+    {
+      "name": "Nhập môn",
+      "min_xp": 0
+    },
+    {
+      "name": "Sơ cấp",
+      "min_xp": 10
+    },
+    {
+      "name": "Trung cấp",
+      "min_xp": 30
+    },
+    {
+      "name": "Cao cấp",
+      "min_xp": 75
+    },
+    {
+      "name": "Đại sư",
+      "min_xp": 150
+    }
+  ],
   "professions": [
-    {"id":"herbalism","name":"Hái dược","hint":"Mộc Nhi (Thanh Khê Thôn) hoặc Tiểu Kiều (Ngoại Vực)","mentors":[{"kind":"npc","source_id":"town_moc_nhi","name":"Mộc Nhi"},{"kind":"npc","source_id":"field_tieu_kieu","name":"Tiểu Kiều"}]},
-    {"id":"mining","name":"Khai khoáng","hint":"Luyện Khí Phường","mentors":[{"kind":"poi","source_id":"forge_npc","world_id":"thanh_khe_thon","service":"blacksmith","name":"Luyện khí sư"},{"kind":"poi","source_id":"forge_workbench_service","world_id":"thanh_khe_forge_ground","service":"blacksmith","name":"Bàn luyện khí"}]},
-    {"id":"alchemy","name":"Luyện đan","hint":"Bách Thảo Đường","mentors":[{"kind":"poi","source_id":"herb_npc","world_id":"thanh_khe_thon","service":"apothecary","name":"Đan sư · Bách Thảo Đường"},{"kind":"poi","source_id":"apothecary_bench","world_id":"thanh_khe_apothecary_ground","service":"apothecary","name":"Bàn luyện đan"}]},
-    {"id":"smithing","name":"Luyện khí","hint":"Luyện Khí Phường","mentors":[{"kind":"poi","source_id":"forge_npc","world_id":"thanh_khe_thon","service":"blacksmith","name":"Luyện khí sư"},{"kind":"poi","source_id":"forge_workbench_service","world_id":"thanh_khe_forge_ground","service":"blacksmith","name":"Bàn luyện khí"}]},
-    {"id":"commerce","name":"Giao thương","hint":"Thương nhân Trà Quán hoặc quầy nghỉ chân Tây Bắc Lộ","mentors":[{"kind":"poi","source_id":"trader","world_id":"thanh_khe_thon","service":"trader","name":"Thương nhân · Trà Quán"},{"kind":"poi","source_id":"tea_innkeeper","world_id":"thanh_khe_tea_ground","service":"trader","name":"Chủ trà quán"},{"kind":"poi","source_id":"tay_bac_road_trader","world_id":"thanh_khe_tay_bac_lo","service":"trader","name":"Quầy nghỉ chân"}]}
+    {
+      "id": "herbalism",
+      "name": "Hái dược",
+      "hint": "Mộc Nhi (Thanh Khê Thôn) hoặc Tiểu Kiều (Ngoại Vực) hoặc Hạ Lan (Thanh Hà)",
+      "mentors": [
+        {
+          "kind": "npc",
+          "source_id": "town_moc_nhi",
+          "name": "Mộc Nhi"
+        },
+        {
+          "kind": "npc",
+          "source_id": "field_tieu_kieu",
+          "name": "Tiểu Kiều"
+        },
+        {
+          "kind": "npc",
+          "source_id": "thanh_ha_herbalist",
+          "name": "Hạ Lan"
+        }
+      ]
+    },
+    {
+      "id": "mining",
+      "name": "Khai khoáng",
+      "hint": "Luyện Khí Phường hoặc Lò rèn Thanh Hà",
+      "mentors": [
+        {
+          "kind": "poi",
+          "source_id": "forge_npc",
+          "world_id": "thanh_khe_thon",
+          "service": "blacksmith",
+          "name": "Luyện khí sư"
+        },
+        {
+          "kind": "poi",
+          "source_id": "forge_workbench_service",
+          "world_id": "thanh_khe_forge_ground",
+          "service": "blacksmith",
+          "name": "Bàn luyện khí"
+        },
+        {
+          "kind": "poi",
+          "source_id": "thanh_ha_forge_blacksmith_00",
+          "world_id": "thanh_ha_forge_ground",
+          "service": "blacksmith",
+          "name": "Bàn luyện khí · Khu chợ Đông"
+        }
+      ]
+    },
+    {
+      "id": "alchemy",
+      "name": "Luyện đan",
+      "hint": "Bách Thảo Đường",
+      "mentors": [
+        {
+          "kind": "poi",
+          "source_id": "herb_npc",
+          "world_id": "thanh_khe_thon",
+          "service": "apothecary",
+          "name": "Đan sư · Bách Thảo Đường"
+        },
+        {
+          "kind": "poi",
+          "source_id": "apothecary_bench",
+          "world_id": "thanh_khe_apothecary_ground",
+          "service": "apothecary",
+          "name": "Bàn luyện đan"
+        }
+      ]
+    },
+    {
+      "id": "smithing",
+      "name": "Luyện khí",
+      "hint": "Luyện Khí Phường hoặc Lò rèn Thanh Hà",
+      "mentors": [
+        {
+          "kind": "poi",
+          "source_id": "forge_npc",
+          "world_id": "thanh_khe_thon",
+          "service": "blacksmith",
+          "name": "Luyện khí sư"
+        },
+        {
+          "kind": "poi",
+          "source_id": "forge_workbench_service",
+          "world_id": "thanh_khe_forge_ground",
+          "service": "blacksmith",
+          "name": "Bàn luyện khí"
+        },
+        {
+          "kind": "poi",
+          "source_id": "thanh_ha_forge_blacksmith_00",
+          "world_id": "thanh_ha_forge_ground",
+          "service": "blacksmith",
+          "name": "Bàn luyện khí · Khu chợ Đông"
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "name": "Giao thương",
+      "hint": "Thương nhân Trà Quán hoặc quầy nghỉ chân Tây Bắc Lộ hoặc Khu chợ Đông",
+      "mentors": [
+        {
+          "kind": "poi",
+          "source_id": "trader",
+          "world_id": "thanh_khe_thon",
+          "service": "trader",
+          "name": "Thương nhân · Trà Quán"
+        },
+        {
+          "kind": "poi",
+          "source_id": "tea_innkeeper",
+          "world_id": "thanh_khe_tea_ground",
+          "service": "trader",
+          "name": "Chủ trà quán"
+        },
+        {
+          "kind": "poi",
+          "source_id": "tay_bac_road_trader",
+          "world_id": "thanh_khe_tay_bac_lo",
+          "service": "trader",
+          "name": "Quầy nghỉ chân"
+        },
+        {
+          "kind": "poi",
+          "source_id": "thanh_ha_market_trade",
+          "world_id": "thanh_ha_tran",
+          "service": "trader",
+          "name": "Thương nhân · Khu chợ Đông"
+        }
+      ]
+    }
   ]
 }

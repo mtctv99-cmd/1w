@@ -26,3 +26,6 @@ python tests/tay_bac_lo_geography_validation.py --require-runtime
 ```
 
 Static source evidence from geography-only stage: 27 exact edge vertices and 1,665 interpolated edge checks; 107 analytically bounded road cells including full width + body radius; 16,977 sampled shoulder points; 2,870 old open-corridor geometry samples all clear (old max .013875); 18,705 pad samples all z50. Candidate max analytic norm ~.0689 and sampled ~.0549. All four older West plan validations pass, preserving lake and geometry. Actual authored environment placement, runtime movement on real WASM/native, save persistence, dual-way seam, collision at closed edges, resource/room, cache and mobile/desktop visual tests remain mandatory to label zone playable. See release evidence when built and independent QC accepted.
+
+## Tiếp nối 0.26 (candidate)
+Hợp đồng lịch sử cạnh tây đóng ở 0.21 được mở duy nhất theo seam Thanh Hà ở x=-2304 y=-54..-24 sau QA thực; append-only path/trail/guide, toàn bộ elevation và object cũ giữ nguyên. Xem THANH_HA_TRAN_GEOGRAPHY.md và test mới.

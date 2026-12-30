@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "revision": "thanh-ha-tran-southern-district-v1",
+  "status": "authored_candidate_awaiting_runtime_qa",
+  "zone_id": "thanh_ha_tran",
+  "name": "Thanh Hà Trấn",
+  "space_id": "thanh_khe_exterior",
+  "macro_anchor_id": "thanh_ha",
+  "macro_position": [
+    6100,
+    3940
+  ],
+  "macro_to_local_scale": null,
+  "origin_px": [
+    -3328,
+    -135
+  ],
+  "size_px": [
+    1024,
+    832
+  ],
+  "datum": "sea_level_v1",
+  "tile_px": 16,
+  "spacing_px": 32,
+  "east_seam": {
+    "id": "thanh_ha_approach_seam",
+    "travel_mode": "walk_seam",
+    "east_zone_id": "thanh_khe_tay_bac_lo",
+    "global_seam_x": -2304,
+    "global_corridor_y": [
+      -54,
+      -24
+    ],
+    "local_corridor_y": [
+      81,
+      111
+    ],
+    "old_gate": "tay_bac_west_path",
+    "new_gate": "thanh_ha_east_path",
+    "old_gate_px": [
+      20,
+      96
+    ],
+    "new_gate_px": [
+      1000,
+      96
+    ],
+    "old_target_spawn_px": [
+      24,
+      96
+    ],
+    "new_target_spawn_px": [
+      1000,
+      96
+    ],
+    "old_road_extension": [
+      0,
+      81,
+      64,
+      30
+    ]
+  },
+  "roads": [
+    {
+      "id": "thanh_ha_main",
+      "kind": "dirt",
+      "width_px": 30,
+      "points": [
+        [
+          1024,
+          96
+        ],
+        [
+          896,
+          96
+        ],
+        [
+          768,
+          72
+        ],
+        [
+          640,
+          72
+        ],
+        [
+          512,
+          112
+        ],
+        [
+          416,
+          144
+        ],
+        [
+          320,
+          144
+        ],
+        [
+          224,
+          144
+        ]
+      ],
+      "height_control_px": [
+        65.405,
+        65,
+        64.5,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "max_grade": 0.35
+    },
+    {
+      "id": "thanh_ha_market_spine",
+      "kind": "stone",
+      "width_px": 24,
+      "points": [
+        [
+          224,
+          144
+        ],
+        [
+          224,
+          552
+        ],
+        [
+          440,
+          552
+        ]
+      ],
+      "height_control_px": [
+        64,
+        64,
+        64
+      ],
+      "max_grade": 0.35
+    },
+    {
+      "id": "thanh_ha_cross_lane",
+      "kind": "stone",
+      "width_px": 24,
+      "points": [
+        [
+          112,
+          342
+        ],
+        [
+          560,
+          342
+        ]
+      ],
+      "height_control_px": [
+        64,
+        64
+      ],
+      "max_grade": 0.35
+    },
+    {
+      "id": "thanh_ha_residential_lane",
+      "kind": "stone",
+      "width_px": 24,
+      "points": [
+        [
+          128,
+          342
+        ],
+        [
+          128,
+          370
+        ]
+      ],
+      "height_control_px": [
+        64,
+        64
+      ],
+      "max_grade": 0.35
+    },
+    {
+      "id": "thanh_ha_south_lane",
+      "kind": "stone",
+      "width_px": 24,
+      "points": [
+        [
+          128,
+          552
+        ],
+        [
+          224,
+          552
+        ]
+      ],
+      "height_control_px": [
+        64,
+        64
+      ],
+      "max_grade": 0.35
+    }
+  ],
+  "town_terrace": {
+    "id": "thanh_ha_first_district",
+    "flat_bounds": [
+      32,
+      32,
+      608,
+      544
+    ],
+    "height_px": 64,
+    "outer_edge_ease_px": 96
+  },
+  "relief_controls": [
+    {
+      "id": "north_foot_hill",
+      "center_px": [
+        790,
+        0
+      ],
+      "radius_px": [
+        165,
+        110
+      ],
+      "delta_z_px": 21
+    },
+    {
+      "id": "southwest_foot_hill",
+      "center_px": [
+        170,
+        780
+      ],
+      "radius_px": [
+        240,
+        135
+      ],
+      "delta_z_px": 23
+    },
+    {
+      "id": "southern_meadow",
+      "center_px": [
+        735,
+        678
+      ],
+      "radius_px": [
+        210,
+        210
+      ],
+      "delta_z_px": -20
+    }
+  ],
+  "road_grade_constraints": {
+    "player_body_radius_px": 5,
+    "max_vertex_edge_delta_px": 7.0
+  },
+  "water": {
+    "outline": [],
+    "macro_basin_ref": null,
+    "policy": "DRY_LOCAL_LAND_NO_WATER_AUTHORITY"
+  },
+  "future_boundary": {
+    "west": "closed",
+    "north": "closed",
+    "south": "closed",
+    "route_to_van_lac": "planned_unbuilt"
+  },
+  "activation_policy": "If actual settlement district with genuine access, architecture, trade, services and independent QA passes, bind existing canonical thanh_ha; otherwise parent-only under thanh_khe_thon and keep thanh_ha planned"
+}

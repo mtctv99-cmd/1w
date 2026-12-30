@@ -57,5 +57,23 @@
       "tay_bac_watchman"
     ],
     "initial_meals": 0
+  },
+  {
+    "id": "thanh_ha_guard_household",
+    "world_id": "thanh_ha_tran",
+    "home_building_id": "thanh_ha_home_n",
+    "members": [
+      "thanh_ha_guard"
+    ],
+    "initial_meals": 0
+  },
+  {
+    "id": "thanh_ha_herbalist_household",
+    "world_id": "thanh_ha_tran",
+    "home_building_id": "thanh_ha_home_s",
+    "members": [
+      "thanh_ha_herbalist"
+    ],
+    "initial_meals": 0
   }
 ]

@@ -532,5 +532,101 @@
       "household_id": "tay_bac_watch_household",
       "appearance_id": "adult-male-guard"
     }
+  },
+  {
+    "id": "thanh_ha_guard",
+    "world_id": "thanh_ha_tran",
+    "name": "Lưu Trực",
+    "role": "guard",
+    "speed": 32,
+    "shift": 0.3,
+    "home": {
+      "building": "thanh_ha_home_n",
+      "offset": [
+        0,
+        18
+      ]
+    },
+    "work": {
+      "point": [
+        528,
+        120
+      ]
+    },
+    "market": {
+      "point": [
+        260,
+        269
+      ]
+    },
+    "rest": {
+      "building": "thanh_ha_home_n",
+      "offset": [
+        0,
+        22
+      ]
+    },
+    "food": {
+      "point": [
+        260,
+        269
+      ]
+    },
+    "life": {
+      "age_years": 39,
+      "age_group": "adult",
+      "sex": "male",
+      "job": "guard",
+      "household_id": "thanh_ha_guard_household",
+      "appearance_id": "adult-male-guard"
+    }
+  },
+  {
+    "id": "thanh_ha_herbalist",
+    "world_id": "thanh_ha_tran",
+    "name": "Hạ Lan",
+    "role": "herbalist",
+    "speed": 32,
+    "shift": 0.7,
+    "home": {
+      "building": "thanh_ha_home_s",
+      "offset": [
+        0,
+        18
+      ]
+    },
+    "work": {
+      "point": [
+        676,
+        586
+      ]
+    },
+    "market": {
+      "point": [
+        326,
+        269
+      ]
+    },
+    "rest": {
+      "building": "thanh_ha_home_s",
+      "offset": [
+        0,
+        22
+      ]
+    },
+    "food": {
+      "point": [
+        326,
+        269
+      ]
+    },
+    "life": {
+      "age_years": 29,
+      "age_group": "adult",
+      "sex": "female",
+      "job": "herbalist",
+      "household_id": "thanh_ha_herbalist_household",
+      "appearance_id": "adult-female-herbalist"
+    }
   }
 ]

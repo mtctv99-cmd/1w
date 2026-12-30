@@ -1,0 +1,159 @@
+{
+  "id": "thanh_ha_home_s_ground",
+  "name": "Nhà phía nam · Tầng trệt",
+  "width": 160,
+  "height": 160,
+  "tile_size": 16,
+  "macro_position": [
+    6100,
+    3940
+  ],
+  "spawn": [
+    80.0,
+    112
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "thanh_ha_home_s_fixture_00",
+      "kind": "interior-bed",
+      "x": 116,
+      "y": 79,
+      "radius": 0,
+      "art_width": 40,
+      "block_size": [
+        36,
+        24
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_fixture_01",
+      "kind": "interior-shelf",
+      "x": 80,
+      "y": 46,
+      "radius": 0,
+      "art_width": 30,
+      "block_size": [
+        26,
+        10
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_fixture_02",
+      "kind": "interior-hearth",
+      "x": 40,
+      "y": 49,
+      "radius": 0,
+      "art_width": 38,
+      "block_size": [
+        34,
+        16
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_fixture_03",
+      "kind": "interior-table",
+      "x": 49,
+      "y": 87,
+      "radius": 0,
+      "art_width": 38,
+      "block_size": [
+        32,
+        18
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_fixture_04",
+      "kind": "interior-chair",
+      "x": 26,
+      "y": 88,
+      "radius": 0,
+      "art_width": 19,
+      "block_size": [
+        13,
+        11
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_fixture_05",
+      "kind": "interior-chest",
+      "x": 120,
+      "y": 115,
+      "radius": 0,
+      "art_width": 30,
+      "block_size": [
+        26,
+        14
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_fixture_06",
+      "kind": "interior-door-open",
+      "x": 80,
+      "y": 127,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "thanh_ha_home_s_fixture_07",
+      "kind": "interior-rug",
+      "x": 80,
+      "y": 119,
+      "radius": 0,
+      "art_width": 36
+    }
+  ],
+  "pois": [
+    {
+      "id": "thanh_ha_home_s_rest_00",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 116,
+      "y": 99,
+      "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
+    },
+    {
+      "id": "thanh_ha_home_s_door_01",
+      "name": "Ra phố Thanh Hà",
+      "kind": "door",
+      "x": 80,
+      "y": 121,
+      "description": "Qua cửa trở lại trước công trình.",
+      "target_world": "thanh_ha_tran",
+      "target_spawn": [
+        128,
+        522
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_ha_tran",
+    "building_id": "thanh_ha_home_s",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      128,
+      96
+    ],
+    "access": "public_demo",
+    "household_anchor": [
+      80,
+      104
+    ],
+    "resident_anchors": {
+      "thanh_ha_herbalist": [
+        80,
+        104
+      ]
+    }
+  }
+}

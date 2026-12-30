@@ -210,6 +210,58 @@
       "kind": "interior",
       "building_id": "tay_bac_guest_house",
       "floor": 0
+    },
+    {
+      "id": "thanh_ha_tran",
+      "content_file": "thanh_ha_tran.json",
+      "status": "active",
+      "location_id": "thanh_ha",
+      "parent_location_id": null,
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        -3328,
+        -135
+      ]
+    },
+    {
+      "id": "thanh_ha_home_n_ground",
+      "content_file": "thanh_ha_home_n_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_home_n",
+      "floor": 0
+    },
+    {
+      "id": "thanh_ha_home_s_ground",
+      "content_file": "thanh_ha_home_s_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_home_s",
+      "floor": 0
+    },
+    {
+      "id": "thanh_ha_inn_ground",
+      "content_file": "thanh_ha_inn_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_inn",
+      "floor": 0
+    },
+    {
+      "id": "thanh_ha_forge_ground",
+      "content_file": "thanh_ha_forge_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_forge",
+      "floor": 0
     }
   ],
   "links": [
@@ -480,6 +532,82 @@
         {
           "zone_id": "thanh_khe_tay_bac_lo_guest_ground",
           "poi_id": "tay_bac_guest_exit"
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_approach_seam",
+      "status": "active",
+      "travel_mode": "walk_seam",
+      "global_seam_x": -2304,
+      "corridor_y": [
+        -54,
+        -24
+      ],
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_east_path"
+        },
+        {
+          "zone_id": "thanh_khe_tay_bac_lo",
+          "poi_id": "tay_bac_west_path"
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_home_n_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_home_n_entrance"
+        },
+        {
+          "zone_id": "thanh_ha_home_n_ground",
+          "poi_id": "thanh_ha_home_n_door_01"
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_home_s_entrance"
+        },
+        {
+          "zone_id": "thanh_ha_home_s_ground",
+          "poi_id": "thanh_ha_home_s_door_01"
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_inn_entrance"
+        },
+        {
+          "zone_id": "thanh_ha_inn_ground",
+          "poi_id": "thanh_ha_inn_door_02"
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_forge_entrance"
+        },
+        {
+          "zone_id": "thanh_ha_forge_ground",
+          "poi_id": "thanh_ha_forge_door_01"
         }
       ]
     }

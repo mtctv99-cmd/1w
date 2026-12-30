@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:1w:climate-contract:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "status",
+    "canonical_macro_sha256",
+    "reference_sources",
+    "clock",
+    "weather_ids",
+    "profiles",
+    "macro_region_policy",
+    "climate_cells",
+    "zone_assignment_candidates",
+    "visual_policy",
+    "effects_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "contract_id": {
+      "const": "nhan_gioi_weather_v1"
+    },
+    "status": {
+      "const": "planned_contract_not_runtime_enabled"
+    },
+    "canonical_macro_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reference_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "clock": {
+      "type": "object",
+      "required": [
+        "source",
+        "start_hour",
+        "active_seconds_per_hour",
+        "minutes_per_day",
+        "days_per_season",
+        "season_order",
+        "interval_minutes",
+        "transition_minutes",
+        "world_seed_hex",
+        "hash_algorithm",
+        "hash_key_format",
+        "world_seed_policy"
+      ],
+      "properties": {
+        "source": {
+          "const": "npc_sim.elapsed"
+        },
+        "start_hour": {
+          "const": 6
+        },
+        "active_seconds_per_hour": {
+          "const": 10
+        },
+        "minutes_per_day": {
+          "const": 1440
+        },
+        "days_per_season": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "season_order": {
+          "const": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ]
+        },
+        "interval_minutes": {
+          "const": 360
+        },
+        "transition_minutes": {
+          "const": 30
+        },
+        "world_seed_hex": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "hash_algorithm": {
+          "const": "fnv1a64_ascii_then_splitmix64"
+        },
+        "hash_key_format": {
+          "type": "string"
+        },
+        "world_seed_policy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "weather_ids": {
+      "const": [
+        "clear",
+        "cloudy",
+        "rain",
+        "fog",
+        "snow",
+        "dry_wind",
+        "coastal_wind"
+      ]
+    },
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "allows_snow",
+          "season_weights"
+        ],
+        "properties": {
+          "allows_snow": {
+            "type": "boolean"
+          },
+          "season_weights": {
+            "type": "object",
+            "required": [
+              "spring",
+              "summer",
+              "autumn",
+              "winter"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "spring": {
+                "$ref": "#/$defs/weights"
+              },
+              "summer": {
+                "$ref": "#/$defs/weights"
+              },
+              "autumn": {
+                "$ref": "#/$defs/weights"
+              },
+              "winter": {
+                "$ref": "#/$defs/weights"
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "macro_region_policy": {
+      "type": "object",
+      "minProperties": 6,
+      "maxProperties": 6,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "default_profile",
+          "biome_profiles"
+        ],
+        "properties": {
+          "default_profile": {
+            "$ref": "#/$defs/id"
+          },
+          "biome_profiles": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "climate_cells": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "profile_id",
+          "macro_region_id",
+          "exterior_space_id",
+          "status",
+          "snow_allowed",
+          "macro_anchor_refs"
+        ],
+        "properties": {
+          "profile_id": {
+            "$ref": "#/$defs/id"
+          },
+          "macro_region_id": {
+            "$ref": "#/$defs/id"
+          },
+          "exterior_space_id": {
+            "$ref": "#/$defs/id"
+          },
+          "status": {
+            "const": "planned_assignment_weather_not_active"
+          },
+          "snow_allowed": {
+            "type": "boolean"
+          },
+          "macro_anchor_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "zone_assignment_candidates": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "climate_cell_id",
+          "sheltered",
+          "scene_name"
+        ],
+        "properties": {
+          "climate_cell_id": {
+            "$ref": "#/$defs/id"
+          },
+          "sheltered": {
+            "type": "boolean"
+          },
+          "scene_name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "visual_policy": {
+      "type": "object",
+      "minProperties": 7,
+      "maxProperties": 7,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "particle",
+          "fog_opacity_pct",
+          "cloud_dim_pct",
+          "wind_level"
+        ],
+        "properties": {
+          "particle": {
+            "$ref": "#/$defs/id"
+          },
+          "fog_opacity_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "cloud_dim_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "wind_level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "effects_policy": {
+      "type": "object",
+      "required": [
+        "gameplay_mutation",
+        "no_combat_movement_cultivation_economy_loot_resource_changes",
+        "weather_visibility_is_cosmetic_only",
+        "no_snow_accumulation_flood_water_level_or_crop_changes",
+        "indoor_precipitation",
+        "hud_uses_server_snapshot_only",
+        "reduced_motion_static_tint_only",
+        "max_camera_particles_desktop",
+        "max_camera_particles_mobile",
+        "max_weather_canvas_layers"
+      ],
+      "properties": {
+        "gameplay_mutation": {
+          "const": false
+        },
+        "no_combat_movement_cultivation_economy_loot_resource_changes": {
+          "const": true
+        },
+        "weather_visibility_is_cosmetic_only": {
+          "const": true
+        },
+        "no_snow_accumulation_flood_water_level_or_crop_changes": {
+          "const": true
+        },
+        "indoor_precipitation": {
+          "const": false
+        },
+        "hud_uses_server_snapshot_only": {
+          "const": true
+        },
+        "reduced_motion_static_tint_only": {
+          "const": true
+        },
+        "max_camera_particles_desktop": {
+          "const": 96
+        },
+        "max_camera_particles_mobile": {
+          "const": 48
+        },
+        "max_weather_canvas_layers": {
+          "const": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "weights": {
+      "type": "object",
+      "required": [
+        "clear",
+        "cloudy",
+        "rain",
+        "fog",
+        "snow",
+        "dry_wind",
+        "coastal_wind"
+      ],
+      "minProperties": 7,
+      "maxProperties": 7,
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      }
+    }
+  }
+}

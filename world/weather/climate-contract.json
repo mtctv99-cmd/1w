@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "contract_id": "nhan_gioi_weather_v1",
+  "status": "planned_contract_not_runtime_enabled",
+  "canonical_macro_sha256": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+  "reference_sources": {
+    "world/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+    "world/geography/master.json": "e7e1b062687740da7a122df047c1ad5db6f0f1888232c5270b0b4f8219965f22",
+    "content/world-catalog.json": "74f9712d893161abd795bbb7e85eee2d0ed1d4fed081d1971dcbc009ef790a6c",
+    "src/npc.rs": "c250f571ffd2a6b169b563ec4ac952a368d8f1455837af00ac377cc04f091fa7",
+    "src/domain.rs": "8def1162a5b2971075a360654aaa6856e9d88377fb4396b5a90e7442e892edad"
+  },
+  "clock": {
+    "source": "npc_sim.elapsed",
+    "start_hour": 6,
+    "active_seconds_per_hour": 10,
+    "minutes_per_day": 1440,
+    "days_per_season": 30,
+    "season_order": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "interval_minutes": 360,
+    "transition_minutes": 30,
+    "world_seed_hex": "7a46b83e519d20c4",
+    "hash_algorithm": "fnv1a64_ascii_then_splitmix64",
+    "hash_key_format": "nhan_gioi_weather_v1|world_seed_hex|climate_cell_id|absolute_interval_decimal",
+    "world_seed_policy": "fixed_v1_for_current_single_player_world; future server-only immutable world seed persisted, migration requires compatibility"
+  },
+  "weather_ids": [
+    "clear",
+    "cloudy",
+    "rain",
+    "fog",
+    "snow",
+    "dry_wind",
+    "coastal_wind"
+  ],
+  "profiles": {
+    "temperate_inland": {
+      "allows_snow": false,
+      "season_weights": {
+        "spring": {
+          "clear": 35,
+          "cloudy": 28,
+          "rain": 25,
+          "fog": 12,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "summer": {
+          "clear": 40,
+          "cloudy": 24,
+          "rain": 30,
+          "fog": 6,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "autumn": {
+          "clear": 45,
+          "cloudy": 28,
+          "rain": 15,
+          "fog": 12,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "winter": {
+          "clear": 44,
+          "cloudy": 36,
+          "rain": 12,
+          "fog": 8,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        }
+      }
+    },
+    "boreal": {
+      "allows_snow": true,
+      "season_weights": {
+        "spring": {
+          "clear": 30,
+          "cloudy": 35,
+          "rain": 8,
+          "fog": 7,
+          "snow": 20,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "summer": {
+          "clear": 45,
+          "cloudy": 32,
+          "rain": 15,
+          "fog": 8,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "autumn": {
+          "clear": 30,
+          "cloudy": 30,
+          "rain": 12,
+          "fog": 8,
+          "snow": 20,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "winter": {
+          "clear": 25,
+          "cloudy": 30,
+          "rain": 0,
+          "fog": 5,
+          "snow": 40,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        }
+      }
+    },
+    "alpine": {
+      "allows_snow": true,
+      "season_weights": {
+        "spring": {
+          "clear": 35,
+          "cloudy": 28,
+          "rain": 8,
+          "fog": 9,
+          "snow": 20,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "summer": {
+          "clear": 40,
+          "cloudy": 30,
+          "rain": 12,
+          "fog": 10,
+          "snow": 8,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "autumn": {
+          "clear": 30,
+          "cloudy": 32,
+          "rain": 10,
+          "fog": 8,
+          "snow": 20,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "winter": {
+          "clear": 20,
+          "cloudy": 29,
+          "rain": 0,
+          "fog": 6,
+          "snow": 45,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        }
+      }
+    },
+    "arid": {
+      "allows_snow": false,
+      "season_weights": {
+        "spring": {
+          "clear": 60,
+          "cloudy": 20,
+          "rain": 4,
+          "fog": 2,
+          "snow": 0,
+          "dry_wind": 14,
+          "coastal_wind": 0
+        },
+        "summer": {
+          "clear": 53,
+          "cloudy": 15,
+          "rain": 2,
+          "fog": 0,
+          "snow": 0,
+          "dry_wind": 30,
+          "coastal_wind": 0
+        },
+        "autumn": {
+          "clear": 62,
+          "cloudy": 18,
+          "rain": 3,
+          "fog": 2,
+          "snow": 0,
+          "dry_wind": 15,
+          "coastal_wind": 0
+        },
+        "winter": {
+          "clear": 65,
+          "cloudy": 24,
+          "rain": 3,
+          "fog": 3,
+          "snow": 0,
+          "dry_wind": 5,
+          "coastal_wind": 0
+        }
+      }
+    },
+    "coastal_humid": {
+      "allows_snow": false,
+      "season_weights": {
+        "spring": {
+          "clear": 32,
+          "cloudy": 28,
+          "rain": 20,
+          "fog": 10,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 10
+        },
+        "summer": {
+          "clear": 30,
+          "cloudy": 25,
+          "rain": 28,
+          "fog": 7,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 10
+        },
+        "autumn": {
+          "clear": 28,
+          "cloudy": 25,
+          "rain": 22,
+          "fog": 10,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 15
+        },
+        "winter": {
+          "clear": 32,
+          "cloudy": 32,
+          "rain": 14,
+          "fog": 10,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 12
+        }
+      }
+    },
+    "humid_forest": {
+      "allows_snow": false,
+      "season_weights": {
+        "spring": {
+          "clear": 30,
+          "cloudy": 25,
+          "rain": 30,
+          "fog": 15,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "summer": {
+          "clear": 22,
+          "cloudy": 25,
+          "rain": 39,
+          "fog": 14,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "autumn": {
+          "clear": 33,
+          "cloudy": 28,
+          "rain": 26,
+          "fog": 13,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "winter": {
+          "clear": 37,
+          "cloudy": 29,
+          "rain": 20,
+          "fog": 14,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        }
+      }
+    },
+    "marine": {
+      "allows_snow": false,
+      "season_weights": {
+        "spring": {
+          "clear": 30,
+          "cloudy": 25,
+          "rain": 18,
+          "fog": 12,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 15
+        },
+        "summer": {
+          "clear": 27,
+          "cloudy": 23,
+          "rain": 25,
+          "fog": 9,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 16
+        },
+        "autumn": {
+          "clear": 24,
+          "cloudy": 24,
+          "rain": 20,
+          "fog": 12,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 20
+        },
+        "winter": {
+          "clear": 25,
+          "cloudy": 30,
+          "rain": 17,
+          "fog": 10,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 18
+        }
+      }
+    },
+    "cold_steppe": {
+      "allows_snow": true,
+      "season_weights": {
+        "spring": {
+          "clear": 40,
+          "cloudy": 31,
+          "rain": 8,
+          "fog": 6,
+          "snow": 15,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "summer": {
+          "clear": 52,
+          "cloudy": 30,
+          "rain": 12,
+          "fog": 6,
+          "snow": 0,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "autumn": {
+          "clear": 42,
+          "cloudy": 28,
+          "rain": 8,
+          "fog": 7,
+          "snow": 15,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        },
+        "winter": {
+          "clear": 35,
+          "cloudy": 32,
+          "rain": 0,
+          "fog": 3,
+          "snow": 30,
+          "dry_wind": 0,
+          "coastal_wind": 0
+        }
+      }
+    }
+  },
+  "macro_region_policy": {
+    "bac_han": {
+      "default_profile": "boreal",
+      "biome_profiles": {
+        "water": "marine",
+        "coastal": "coastal_humid",
+        "snow": "alpine",
+        "alpine": "alpine",
+        "dry_steppe": "arid",
+        "desert": "arid",
+        "riparian": "boreal",
+        "wet_forest": "humid_forest",
+        "forest": "boreal",
+        "cold_steppe": "cold_steppe",
+        "meadow": "boreal"
+      }
+    },
+    "tay_hoang": {
+      "default_profile": "arid",
+      "biome_profiles": {
+        "water": "marine",
+        "coastal": "coastal_humid",
+        "snow": "alpine",
+        "alpine": "alpine",
+        "dry_steppe": "arid",
+        "desert": "arid",
+        "riparian": "arid",
+        "wet_forest": "humid_forest",
+        "forest": "arid",
+        "cold_steppe": "cold_steppe",
+        "meadow": "arid"
+      }
+    },
+    "trung_chau": {
+      "default_profile": "temperate_inland",
+      "biome_profiles": {
+        "water": "marine",
+        "coastal": "coastal_humid",
+        "snow": "alpine",
+        "alpine": "alpine",
+        "dry_steppe": "arid",
+        "desert": "arid",
+        "riparian": "temperate_inland",
+        "wet_forest": "humid_forest",
+        "forest": "temperate_inland",
+        "cold_steppe": "cold_steppe",
+        "meadow": "temperate_inland"
+      }
+    },
+    "dong_vuc": {
+      "default_profile": "coastal_humid",
+      "biome_profiles": {
+        "water": "marine",
+        "coastal": "coastal_humid",
+        "snow": "alpine",
+        "alpine": "alpine",
+        "dry_steppe": "arid",
+        "desert": "arid",
+        "riparian": "coastal_humid",
+        "wet_forest": "humid_forest",
+        "forest": "coastal_humid",
+        "cold_steppe": "cold_steppe",
+        "meadow": "coastal_humid"
+      }
+    },
+    "nam_moc": {
+      "default_profile": "humid_forest",
+      "biome_profiles": {
+        "water": "marine",
+        "coastal": "coastal_humid",
+        "snow": "alpine",
+        "alpine": "alpine",
+        "dry_steppe": "arid",
+        "desert": "arid",
+        "riparian": "humid_forest",
+        "wet_forest": "humid_forest",
+        "forest": "humid_forest",
+        "cold_steppe": "cold_steppe",
+        "meadow": "humid_forest"
+      }
+    },
+    "dong_hai": {
+      "default_profile": "marine",
+      "biome_profiles": {
+        "water": "marine",
+        "coastal": "coastal_humid",
+        "snow": "alpine",
+        "alpine": "alpine",
+        "dry_steppe": "arid",
+        "desert": "arid",
+        "riparian": "marine",
+        "wet_forest": "humid_forest",
+        "forest": "marine",
+        "cold_steppe": "cold_steppe",
+        "meadow": "marine"
+      }
+    }
+  },
+  "climate_cells": {
+    "trung_chau_thanh_khe_thanh_ha_basin": {
+      "profile_id": "temperate_inland",
+      "macro_region_id": "trung_chau",
+      "exterior_space_id": "thanh_khe_exterior",
+      "status": "planned_assignment_weather_not_active",
+      "snow_allowed": false,
+      "macro_anchor_refs": [
+        "thanh_khe_thon",
+        "thanh_ha"
+      ]
+    }
+  },
+  "zone_assignment_candidates": {
+    "thanh_khe_thon": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": false,
+      "scene_name": "Thanh Khê Thôn"
+    },
+    "thanh_khe_ngoai_vuc": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": false,
+      "scene_name": "Thanh Khê Ngoại Vực"
+    },
+    "thanh_khe_tea_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Thanh Khê Trà Quán · Tầng trệt"
+    },
+    "thanh_khe_tea_second": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Thanh Khê Trà Quán · Tầng hai"
+    },
+    "thanh_khe_tea_attic": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Thanh Khê Trà Quán · Gác mái"
+    },
+    "thanh_khe_home_d_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà khách Thanh Khê · Tầng trệt"
+    },
+    "thanh_khe_home_a_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà Hàn Du · Tầng trệt"
+    },
+    "thanh_khe_home_b_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà Châu Sơn và Mộc Nhi · Tầng trệt"
+    },
+    "thanh_khe_home_c_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà dân xóm Bắc · Tầng trệt"
+    },
+    "thanh_khe_home_e_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà Lâm Tâm và Lâm Yến · Tầng trệt"
+    },
+    "thanh_khe_home_f_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà Lý Minh · Tầng trệt"
+    },
+    "thanh_khe_apothecary_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Bách Thảo Đường · Gian luyện đan"
+    },
+    "thanh_khe_forge_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Luyện Khí Phường · Xưởng trong"
+    },
+    "thanh_khe_sect_shrine_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Linh Khê Đài · Điện thờ"
+    },
+    "thanh_khe_tay_lo": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": false,
+      "scene_name": "Thanh Khê Tây Lộ"
+    },
+    "thanh_khe_tay_lo_tinh_quan_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Tây Lộ Tĩnh Quán · Điện thờ"
+    },
+    "thanh_khe_tay_lo_guest_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà nghỉ Tây Lộ · Phòng nghỉ"
+    },
+    "thanh_khe_tay_bac_lo": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": false,
+      "scene_name": "Thanh Khê Tây Bắc Lộ"
+    },
+    "thanh_khe_tay_bac_lo_guest_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà nghỉ Tây Bắc Lộ · Phòng nghỉ"
+    },
+    "thanh_ha_tran": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": false,
+      "scene_name": "Thanh Hà Trấn · Khu chợ Đông"
+    },
+    "thanh_ha_home_n_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà phía bắc · Tầng trệt"
+    },
+    "thanh_ha_home_s_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Nhà phía nam · Tầng trệt"
+    },
+    "thanh_ha_inn_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Thanh Hà Khách Điếm · Tầng trệt"
+    },
+    "thanh_ha_forge_ground": {
+      "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+      "sheltered": true,
+      "scene_name": "Thanh Hà Luyện Khí Phường · Tầng trệt"
+    }
+  },
+  "visual_policy": {
+    "clear": {
+      "particle": "none",
+      "fog_opacity_pct": 0,
+      "cloud_dim_pct": 0,
+      "wind_level": 0
+    },
+    "cloudy": {
+      "particle": "none",
+      "fog_opacity_pct": 0,
+      "cloud_dim_pct": 12,
+      "wind_level": 1
+    },
+    "rain": {
+      "particle": "rain_drops",
+      "fog_opacity_pct": 8,
+      "cloud_dim_pct": 18,
+      "wind_level": 2
+    },
+    "fog": {
+      "particle": "mist_band",
+      "fog_opacity_pct": 20,
+      "cloud_dim_pct": 6,
+      "wind_level": 0
+    },
+    "snow": {
+      "particle": "snow_flakes",
+      "fog_opacity_pct": 7,
+      "cloud_dim_pct": 13,
+      "wind_level": 1
+    },
+    "dry_wind": {
+      "particle": "dust_motes",
+      "fog_opacity_pct": 6,
+      "cloud_dim_pct": 3,
+      "wind_level": 3
+    },
+    "coastal_wind": {
+      "particle": "wind_streaks",
+      "fog_opacity_pct": 3,
+      "cloud_dim_pct": 8,
+      "wind_level": 3
+    }
+  },
+  "effects_policy": {
+    "gameplay_mutation": false,
+    "no_combat_movement_cultivation_economy_loot_resource_changes": true,
+    "weather_visibility_is_cosmetic_only": true,
+    "no_snow_accumulation_flood_water_level_or_crop_changes": true,
+    "indoor_precipitation": false,
+    "hud_uses_server_snapshot_only": true,
+    "reduced_motion_static_tint_only": true,
+    "max_camera_particles_desktop": 96,
+    "max_camera_particles_mobile": 48,
+    "max_weather_canvas_layers": 1
+  }
+}

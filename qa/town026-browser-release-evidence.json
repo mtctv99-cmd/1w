@@ -1,0 +1,209 @@
+{
+  "gate": "Alpha 0.26 independent production candidate QA",
+  "timestamp_utc": "2026-12-30T14:27:18.704978+00:00",
+  "verdict": "PASS; no open P0/P1; publication may proceed at root",
+  "scope": "Exact combined final source and hosted runtime. No mocks; independent authoritative WASM/HTTP, real actual cloud Chromium interaction, visual inspection and authentic prior-save fixtures.",
+  "manifest_sha256": "b0dc93aeeaf71f979f465968027b886ee221aed7285f7396b9ff7f08aabc34f8",
+  "verified_source_deltas": 88,
+  "verified_hosted_paths": 540,
+  "unchanged_hosted_paths": 510,
+  "runtime_sha256": {
+    "engine.wasm": "8b222e9719fd0a0f0e43ffc807de08600b4c729047022a9a409c758aa745bc38",
+    "game.js": "b48c13c74f2513d482bcb26fe49b632b5e27c74eb16d1c8acdf36db255a91b90",
+    "index.html": "08b9a6204320f4ed01beda14d331cbf8d26f5353aa2bde5927a57f3e1e96638a",
+    "style.css": "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a",
+    "world-map.html": "1e0e5ea65b6f681af03fc1a00e545c408312c9237cdd0d558163fc82c6912f63",
+    "ground/index.json": "05770d605e4183f72d8d3b7421a11fc2faf8526ff18d64d39fd6c137c39e8509",
+    "local-atlas.json": "b982c6e1ffd09229ff64af7ba194fa85eef136db295550c020865abac0ce5859"
+  },
+  "evidence_sha256": {
+    "provenance.json": "b32992de428a294b07df8d0da0918f0971343460d1b1dc8353b2793ed22e1eb4",
+    "geography-static.json": "4c7221269c0fdb30108a3da5bb71986cf3f3fafc60ffe20f503d5a5f44de4b0e",
+    "layout-static.json": "d4fb38fe2eba9bb7d8400dd0926b257184682af89104bdc0c2cbc8f6043287bb",
+    "final-runtime.log": "fd6905b38974c0cec6326d865c8097b0aafdf506a99c247322824807d94fb2a1",
+    "final-npc-schedule.json": "9b75e1f06d4535f2c1091434cf1d19488419aedb3dd6b7d83b28b484914da6ea",
+    "final-stream.log": "92ba730859ed10caec4984db7ab953dd70ab315bffe274a016c445e8f2832803",
+    "loot-regression.json": "29bb95aff5a23cbb45e3a4a60f1bb528630691c2daeaffc4a843fba7cf0babb6",
+    "WORLD_PHASE_QA_CHECKLIST.md": "e287c225e18f6b6051a6ae23dab87acf7571294b1969d08b7fae13cebb99b1f5",
+    "fixtures/runtime-index.json": "99bf54b9f86183e387742faefabe1579a209e95cd93d8db4dfdc5037e8c4a3ee"
+  },
+  "engine": "2819 real movement ticks; 2812 independent elevation samples; 17 continuous exterior transitions; exact save reload, walk both ways, sprint, horse, flight, landing, off-lane collision. Genuine old save retains 22 slots/11 stones/pet. Four indoors, four rests, actual commerce/forge training and resource gathering; tu vi unchanged. Two days NPC actual schedule with zero blocked ticks. Actual old monster loot/autopick/currency regression pass.",
+  "streaming": {
+    "http_requests": 72,
+    "http_bytes": 11040431,
+    "json_resident_peak": 12,
+    "json_pending_peak": 2,
+    "raster_resident_peak": 10,
+    "raster_pending_peak": 3,
+    "decoded_bytes_peak": 8853504,
+    "decoded_disposed": 36,
+    "cold_no_far_requests": true
+  },
+  "browser": {
+    "title_regression": "Initial 2a4b64c9 build incorrectly reset title to 0.25.2; fixed by engineer (only title version string changed). Re-mapped exact final b48c13c7 and verified actual title 1W Alpha 0.26 · Thanh Hà Trấn · Khu chợ Đông. Unchanged engine/atlas/geography/UI/stream bytes reused for unaffected earlier browser depth.",
+    "desktop_viewports": [
+      {
+        "size": [
+          1358,
+          860
+        ],
+        "main_panel": [
+          1004.5,
+          128.7,
+          339.5,
+          573.3
+        ],
+        "drawer": [
+          643,
+          129,
+          362,
+          573
+        ]
+      },
+      {
+        "size": [
+          1366,
+          768
+        ],
+        "main_panel": [
+          1010.5,
+          128.7,
+          341.5,
+          512
+        ],
+        "drawer": [
+          649,
+          129,
+          362,
+          512
+        ]
+      },
+      {
+        "size": [
+          1920,
+          1080
+        ],
+        "main_panel": [
+          1426,
+          128.7,
+          480,
+          720
+        ],
+        "drawer": [
+          1064,
+          129,
+          362,
+          720
+        ]
+      },
+      {
+        "size": [
+          800,
+          600
+        ],
+        "main_panel": [
+          506,
+          128.7,
+          280,
+          400
+        ],
+        "drawer": [
+          144,
+          129,
+          362,
+          400
+        ]
+      }
+    ],
+    "desktop_controls": "Auto PC, joystick/fullscreen hidden; 22 actual gear slots, all 5 tabs stable; drawer zero horizontal overflow and no game/camera/minimap reflow.",
+    "mobile_viewports": [
+      {
+        "size": [
+          320,
+          640
+        ],
+        "actual_deep_checks": "Prior identical UI/engine; portrait map dialog fits and 5 active zones, local zoom >=2 then out 1.428571."
+      },
+      {
+        "size": [
+          390,
+          780
+        ],
+        "actual_deep_checks": "Final corrected bytes; drawer fits, map overlay fits, 5 active choices, zoom in/out, trusted joystick drag and stop, no errors."
+      },
+      {
+        "size": [
+          780,
+          390
+        ],
+        "actual_deep_checks": "Prior identical UI/engine; landscape map dialog fits, 5 active zones, zoom in/out, strike64px and other arc44px, joystick/fullscreen visible."
+      }
+    ],
+    "seam": {
+      "global_x": -2304,
+      "aperture_y": [
+        -54,
+        -24
+      ],
+      "walk_example_new": [
+        -2343.329,
+        -39
+      ],
+      "real_shift_a_new": [
+        -2368.8596,
+        -39
+      ],
+      "real_v_horse_d_old": [
+        -2252.0776,
+        -39
+      ],
+      "real_v_flight_d_old": [
+        -2250.6687,
+        -39
+      ],
+      "flight_clearance": 16,
+      "landing_clearance": 0,
+      "pet_hidden_mounted_and_resumed": true,
+      "actual_reload_position_preserved": true
+    },
+    "atlas": {
+      "active_local_ids": [
+        "thanh_khe_thon",
+        "thanh_khe_ngoai_vuc",
+        "thanh_khe_tay_lo",
+        "thanh_khe_tay_bac_lo",
+        "thanh_ha_tran"
+      ],
+      "canonical_town_macro": [
+        6100,
+        3940
+      ],
+      "macro_detail": "Đã mở một khu; remaining parts planned",
+      "local_zoom_in": 2.423437,
+      "local_zoom_out": 0.630841,
+      "mobile_zoom_in": 2.0,
+      "elevated_map": "logical vector intentional; does not use projected world raster as map",
+      "flat_map_raster_verified": true,
+      "opens_inside_game_no_navigation": true,
+      "minimap_aperture": "thanh_ha_approach_seam"
+    },
+    "actual_services": "Inn furniture collision, doorway return/re-entry at real matching positions; forge workbench at [76,125] actual smithing learning; merchant real commerce lesson and purchase 11→6 stones; 22 real icon canvases; all shared tabs stable.",
+    "day_night": "Actual town dawn/night, day2 06:13 and 21:13; opacity0.182/0.434, 9 active lanterns; visible NPCs/animals, proper house scale and gates.",
+    "performance": {
+      "settled_cold_p95_ms": 16.7,
+      "settled_cold_fps": 60,
+      "cold_initial_p95_ms": 150,
+      "day_p95_ms": 16.8,
+      "dawn_p95_ms": 16.8,
+      "night_p95_ms": 33.3,
+      "resize_transient_p95_ms": 33.4,
+      "cold_missing_chunks": 0
+    }
+  },
+  "limitations": [
+    "No lab real physical phone multitouch/hardware certification; cloud trusted joystick interaction is real browser, not physical phone.",
+    "Initial cold p95 150ms, settled 16.7ms; night/resize 33ms transient; no production performance soak certificate.",
+    "Only actual east market district, not whole Thanh Hà Trấn or entire planned Nhân giới. No real weather/water/sea in this dry district. Elevated local atlas intentionally vector, flat tile raster tested.",
+    "Production upstream push/publish and canonical writes exclusively root. Final 320/780 deep browser sweeps preceded title-only change; final 390 desktop/title correction regression verified."
+  ]
+}

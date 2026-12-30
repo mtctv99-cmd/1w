@@ -26,7 +26,14 @@ class Plan(unittest.TestCase):
         for a in W['locations']:
             self.assertEqual(actual[a['id']]['macro_position'],a['world_position']);self.assertEqual(actual[a['id']]['parent_location_id'],a.get('parent_id'))
         self.assertEqual([a['id'] for a in actual.values() if a['status']=='existing_local_playable'],['thanh_khe_thon'])
-        self.assertIsNone(P['candidate_next']['macro_basin_ref']);self.assertEqual(P['candidate_next']['macro_anchor_policy'],'parent_only_no_new_macro_marker')
+        town=next(x for x in read('content/world-catalog.json')['locations'] if x['id']=='thanh_ha')
+        self.assertEqual(actual['thanh_ha']['status'],'registered_candidate_awaiting_release_evidence' if town['status']=='active' else 'planned_unbuilt')
+        self.assertEqual(P['candidate_next']['target_canonical_anchor'],{'id':'thanh_ha','position':[6100,3940],'status':town['status']})
+        self.assertEqual(P['candidate_next']['origin_px'],[-3328,-135])
+        self.assertEqual(P['candidate_next']['links'][0]['global_seam_x'],-2304)
+        self.assertEqual(P['candidate_next']['links'][0]['global_corridor_y'],[-54,-24])
+        self.assertIsNone(P['candidate_next']['macro_basin_ref']);self.assertEqual(P['candidate_next']['macro_anchor_policy'],'existing_canonical_anchor_only_after_independent_town_QA')
+        self.assertEqual(P['released_northwest_contract']['macro_anchor_policy'],'parent_only_no_new_macro_marker')
         self.assertEqual(P['candidate_next']['status'],'authored_candidate_not_released')
     def test_edge_and_extents(self):
         self.assertEqual(E['datum'],'sea_level_v1');self.assertEqual((NX,NY,S),(41,27,32));self.assertEqual(len(H),NX*NY)

@@ -1,0 +1,1285 @@
+{
+  "status": "reference_golden_vectors_not_runtime",
+  "vectors": [
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 0,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 360,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 0.5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 363,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 3,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 1,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 366,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 6,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 390,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 30,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 540,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 59.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 719,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 60,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 60.15,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 65,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 750,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 179.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1439,
+        "season_id": "spring",
+        "interval_id": 3,
+        "weather_id": "cloudy",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 180,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1440,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 239.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1799,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 240,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1800,
+        "season_id": "spring",
+        "interval_id": 5,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 7199.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43559,
+        "season_id": "summer",
+        "interval_id": 120,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 7200,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43560,
+        "season_id": "summer",
+        "interval_id": 121,
+        "weather_id": "rain",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 14340,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 86400,
+        "season_id": "autumn",
+        "interval_id": 240,
+        "weather_id": "clear",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 21600,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 129960,
+        "season_id": "winter",
+        "interval_id": 361,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 28740,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 172800,
+        "season_id": "spring",
+        "interval_id": 480,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 28800,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 173160,
+        "season_id": "spring",
+        "interval_id": 481,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "elapsed_active_seconds": 87600000,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 525600360,
+        "season_id": "autumn",
+        "interval_id": 1460001,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 0,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 360,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 0.5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 363,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 3,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 1,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 366,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 6,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 390,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 30,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 540,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 59.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 719,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 60,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 60.15,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 65,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 750,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 179.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1439,
+        "season_id": "spring",
+        "interval_id": 3,
+        "weather_id": "cloudy",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 180,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1440,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 239.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1799,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 240,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1800,
+        "season_id": "spring",
+        "interval_id": 5,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 7199.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43559,
+        "season_id": "summer",
+        "interval_id": 120,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 7200,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43560,
+        "season_id": "summer",
+        "interval_id": 121,
+        "weather_id": "rain",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 14340,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 86400,
+        "season_id": "autumn",
+        "interval_id": 240,
+        "weather_id": "clear",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 21600,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 129960,
+        "season_id": "winter",
+        "interval_id": 361,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 28740,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 172800,
+        "season_id": "spring",
+        "interval_id": 480,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 28800,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 173160,
+        "season_id": "spring",
+        "interval_id": 481,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "elapsed_active_seconds": 87600000,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 525600360,
+        "season_id": "autumn",
+        "interval_id": 1460001,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 0,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 360,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 0.5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 363,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 3,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 1,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 366,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 6,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 390,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 30,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 540,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 59.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 719,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 60,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 60.15,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 65,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 750,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 179.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1439,
+        "season_id": "spring",
+        "interval_id": 3,
+        "weather_id": "cloudy",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 180,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1440,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 239.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1799,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 240,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1800,
+        "season_id": "spring",
+        "interval_id": 5,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 7199.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43559,
+        "season_id": "summer",
+        "interval_id": 120,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 7200,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43560,
+        "season_id": "summer",
+        "interval_id": 121,
+        "weather_id": "rain",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 14340,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 86400,
+        "season_id": "autumn",
+        "interval_id": 240,
+        "weather_id": "clear",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 21600,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 129960,
+        "season_id": "winter",
+        "interval_id": 361,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 28740,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 172800,
+        "season_id": "spring",
+        "interval_id": 480,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 28800,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 173160,
+        "season_id": "spring",
+        "interval_id": 481,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_tran",
+      "elapsed_active_seconds": 87600000,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 525600360,
+        "season_id": "autumn",
+        "interval_id": 1460001,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": false
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 0,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 360,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 0.5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 363,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 3,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 1,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 366,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 6,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 5,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 390,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 30,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 540,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 59.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 719,
+        "season_id": "spring",
+        "interval_id": 1,
+        "weather_id": "cloudy",
+        "previous_weather_id": "rain",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 60,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 60.15,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 720,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 65,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 750,
+        "season_id": "spring",
+        "interval_id": 2,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 179.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1439,
+        "season_id": "spring",
+        "interval_id": 3,
+        "weather_id": "cloudy",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 180,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1440,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 239.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1799,
+        "season_id": "spring",
+        "interval_id": 4,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 240,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 1800,
+        "season_id": "spring",
+        "interval_id": 5,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 7199.99,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43559,
+        "season_id": "summer",
+        "interval_id": 120,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 30,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 7200,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 43560,
+        "season_id": "summer",
+        "interval_id": 121,
+        "weather_id": "rain",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 14340,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 86400,
+        "season_id": "autumn",
+        "interval_id": 240,
+        "weather_id": "clear",
+        "previous_weather_id": "rain",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 21600,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 129960,
+        "season_id": "winter",
+        "interval_id": 361,
+        "weather_id": "clear",
+        "previous_weather_id": "fog",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 28740,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 172800,
+        "season_id": "spring",
+        "interval_id": 480,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 28800,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 173160,
+        "season_id": "spring",
+        "interval_id": 481,
+        "weather_id": "fog",
+        "previous_weather_id": "cloudy",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    },
+    {
+      "zone_id": "thanh_ha_inn_ground",
+      "elapsed_active_seconds": 87600000,
+      "expected": {
+        "climate_cell_id": "trung_chau_thanh_khe_thanh_ha_basin",
+        "profile_id": "temperate_inland",
+        "absolute_game_minute": 525600360,
+        "season_id": "autumn",
+        "interval_id": 1460001,
+        "weather_id": "cloudy",
+        "previous_weather_id": "clear",
+        "transition_numerator": 0,
+        "transition_denominator": 30,
+        "sheltered": true
+      }
+    }
+  ]
+}

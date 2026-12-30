@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "world-expansion-2026-12-30-v2-northwest-approach",
+  "revision": "world-expansion-2026-12-30-v3-thanh-ha-first-district",
   "scope": "authored_planning_registry_not_runtime_availability",
   "source_sha256": {
     "world/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
@@ -8,7 +8,9 @@
     "world/geography/tay_lo-elevation-design.json": "099341a51484061cb1f810632722cf61777a8a9b1b22acd470fb7213cbec27b5",
     "world/geography/tay_lo-elevation.json": "7447043fc951482b7f5906ca1e19559841db59ffd240f5c0fac12a316dbb13b6",
     "world/geography/tay_bac_lo-elevation-design.json": "1ab18c949c5d27ab373f6f301ce99478719d469060761c3f6cdaf3916cc4d77a",
-    "world/geography/tay_bac_lo-elevation.json": "ee708eb0962dc8f23cc9ba6529190069f6c8bde876b811a2436671fa6e30b4ab"
+    "world/geography/tay_bac_lo-elevation.json": "ee708eb0962dc8f23cc9ba6529190069f6c8bde876b811a2436671fa6e30b4ab",
+    "world/geography/thanh_ha_tran-elevation-design.json": "85c7ec5be3c1194837183b51913401501cbda7d5cfc431f1b87fc13f48f9800f",
+    "world/geography/thanh_ha_tran-elevation.json": "e815120a85d5e99557705bd02ce1148ddf6f1facefa2bbdc142ff1274ec248d8"
   },
   "coordinate_system": {
     "macro_bounds": [
@@ -217,7 +219,7 @@
               3940
             ],
             "settlement_program": "market_town",
-            "status": "planned_unbuilt"
+            "status": "registered_candidate_awaiting_release_evidence"
           },
           {
             "id": "thanh_khe_thon",
@@ -480,6 +482,22 @@
         4100
       ],
       "released_since": "0.18.0"
+    },
+    {
+      "zone_id": "thanh_khe_tay_bac_lo",
+      "origin_px": [
+        -2304,
+        -135
+      ],
+      "size_px": [
+        1024,
+        832
+      ],
+      "macro_anchor": [
+        6300,
+        4100
+      ],
+      "released_since": "0.21.0"
     }
   ],
   "released_west_contract": {
@@ -499,10 +517,10 @@
       "lodging_approach"
     ]
   },
-  "candidate_next": {
+  "released_northwest_contract": {
     "id": "thanh_khe_tay_bac_lo",
     "name": "Thanh Khê Tây Bắc Lộ",
-    "status": "authored_candidate_not_released",
+    "status": "released_0_21",
     "parent_location_id": "thanh_khe_thon",
     "macro_anchor_policy": "parent_only_no_new_macro_marker",
     "concept_route": [
@@ -525,7 +543,7 @@
       {
         "id": "tay_bac_approach_seam",
         "travel_mode": "walk_seam",
-        "status": "planned_until_actual_native_wasm_and_browser_QA",
+        "status": "released_0_21",
         "west_zone": "thanh_khe_tay_bac_lo",
         "east_zone": "thanh_khe_tay_lo",
         "global_seam_x": -1280,
@@ -579,15 +597,77 @@
     ],
     "water_ids": [],
     "macro_basin_ref": null,
-    "future_west_boundary": "closed",
+    "historical_west_boundary_0_21": "closed",
+    "current_west_boundary": "new_candidate_seam_0_26_only",
     "target_canonical_anchor": {
       "id": "thanh_ha",
       "position": [
         6100,
         3940
       ],
-      "status": "planned_unbuilt"
+      "status_at_0_21": "planned_unbuilt"
     }
+  },
+  "candidate_next": {
+    "id": "thanh_ha_tran",
+    "name": "Thanh Hà Trấn",
+    "status": "authored_candidate_not_released",
+    "macro_anchor_policy": "existing_canonical_anchor_only_after_independent_town_QA",
+    "target_canonical_anchor": {
+      "id": "thanh_ha",
+      "position": [
+        6100,
+        3940
+      ],
+      "status": "active"
+    },
+    "space_id": "thanh_khe_exterior",
+    "origin_px": [
+      -3328,
+      -135
+    ],
+    "size_px": [
+      1024,
+      832
+    ],
+    "tile_px": 16,
+    "height_source": "world/geography/thanh_ha_tran-elevation.json",
+    "links": [
+      {
+        "id": "thanh_ha_approach_seam",
+        "travel_mode": "walk_seam",
+        "west_zone": "thanh_ha_tran",
+        "east_zone": "thanh_khe_tay_bac_lo",
+        "global_seam_x": -2304,
+        "global_corridor_y": [
+          -54,
+          -24
+        ],
+        "edge_height_policy": "exact_all_27_vertices_reused_from_old_west_edge"
+      }
+    ],
+    "road_ids": [
+      "thanh_ha_main",
+      "thanh_ha_market_spine",
+      "thanh_ha_cross_lane",
+      "thanh_ha_residential_lane",
+      "thanh_ha_south_lane"
+    ],
+    "macro_basin_ref": null,
+    "water_ids": [],
+    "future_boundary": {
+      "west": "closed",
+      "north": "closed",
+      "south": "closed",
+      "route_to_van_lac": "planned_unbuilt"
+    },
+    "settlement_program": [
+      "actual_first_trading_district",
+      "local_market_and_dry_food_supply_area",
+      "real_roadside_services",
+      "no_claim_entire_town_completed",
+      "remaining_districts_planned"
+    ]
   },
   "placement_rules": {
     "rural_village": [
@@ -673,7 +753,7 @@
     },
     {
       "id": "phase_2a_tay_bac_approach",
-      "status": "candidate_in_progress",
+      "status": "released_0_21",
       "focus": [
         "thanh_khe_tay_bac_lo"
       ],
@@ -687,7 +767,7 @@
     },
     {
       "id": "phase_2_thanh_ha",
-      "status": "planned_unbuilt",
+      "status": "authored_southern_district_candidate",
       "focus": [
         "thanh_ha"
       ],

@@ -9,7 +9,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(M['chunk_manifest_sha256'],hashlib.sha256((ROOT/'web/chunks/index.json').read_bytes()).hexdigest())
         self.assertEqual(M['space_id'],'thanh_khe_exterior');self.assertIsNone(M['macro_scale'])
         ids=[z['id'] for z in M['zones']];expected=[z['zone_id'] for z in INDEX['zones'] if z.get('space_id')=='thanh_khe_exterior'];self.assertEqual(ids,expected)
-        west='thanh_khe_tay_lo' in ids;self.assertEqual(M['bounds_px'],[-2304,-135,2304,704]);self.assertEqual(sum(len(z['chunks']) for z in M['zones']),20)
+        self.assertEqual(M['bounds_px'],[min(z['origin_px'][0] for z in M['zones']),min(z['origin_px'][1] for z in M['zones']),max(z['origin_px'][0]+z['size_px'][0] for z in M['zones']),max(z['origin_px'][1]+z['size_px'][1] for z in M['zones'])]);self.assertEqual(sum(len(z['chunks']) for z in M['zones']),sum(len(z['chunks']) for z in INDEX['zones'] if z.get('space_id')=='thanh_khe_exterior'))
         self.assertEqual(M['links'],[l for l in INDEX['links'] if l['travel_mode']=='walk_seam'])
         for path,digest in M['texture_sources'].items():self.assertEqual(hashlib.sha256((ROOT/'web'/path).read_bytes()).hexdigest(),digest)
     def test_ground_derivative_binding(self):
@@ -32,7 +32,7 @@ class Atlas(unittest.TestCase):
             image=ROOT/'web/ground'/tile['path'];self.assertEqual(image.stat().st_size,tile['bytes']);self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(),tile['sha256'])
     def test_exact_source_objects(self):
         for z in M['zones']:
-            path={'thanh_khe_thon':'content/town.json','thanh_khe_ngoai_vuc':'content/field.json','thanh_khe_tay_lo':'content/tay_lo.json','thanh_khe_tay_bac_lo':'content/tay_bac_lo.json'}[z['id']]
+            path={'thanh_khe_thon':'content/town.json','thanh_khe_ngoai_vuc':'content/field.json','thanh_khe_tay_lo':'content/tay_lo.json','thanh_khe_tay_bac_lo':'content/tay_bac_lo.json','thanh_ha_tran':'content/thanh_ha_tran.json'}[z['id']]
             source=read(path);manifest=next(x for x in INDEX['zones'] if x['zone_id']==z['id'])
             self.assertEqual(z['size_px'],[source['width'],source['height']]);self.assertEqual(z['origin_px'],manifest['exterior_origin_px'])
             self.assertEqual(z.get('elevation'),source.get('elevation'));self.assertEqual(z['river'],source['river']);self.assertEqual(z['spawn_px'],source['spawn'])
@@ -55,7 +55,7 @@ class Atlas(unittest.TestCase):
             # Every authored road surface, footprint, POI and habitat outline is
             # present exactly once. Props restricted to selected cartographic icons.
             for cat in ('paths','buildings','pois'):
-                actual=z['records'][cat];self.assertEqual(len(actual),len(source[cat]))
+                actual=z['records'].get(cat,[]);self.assertEqual(len(actual),len(source[cat]))
                 for r,d in zip(actual,source[cat]):
                     for key in ('x','y','w','h','kind','name'):
                         if key in d:self.assertEqual(r[key],d[key])
@@ -73,8 +73,24 @@ class Atlas(unittest.TestCase):
             self.assertEqual(len(z['river']['bridges']),2)
             for lo,hi in z['river']['bridges']:self.assertTrue(0<=lo<hi<=z['size_px'][1])
         self.assertEqual(a['river']['x'],96);self.assertEqual(b['river']['x']+b['origin_px'][0],1472)
-        if len(M['zones'])==4:
+        if any(z['id']=='thanh_khe_tay_lo' for z in M['zones']):
             w=next(z for z in M['zones'] if z['id']=='thanh_khe_tay_lo');l=next(l for l in M['links'] if l['id']=='thanh_khe_west')
             self.assertEqual((l['global_seam_x'],l['corridor_y']),(0,[266,296]));self.assertEqual(w['origin_px'][0]+w['size_px'][0],0)
             self.assertEqual(w['elevation'],read('content/tay_lo.json')['elevation'])
+    def test_all_walk_apertures(self):
+        zones={z['id']:z for z in M['zones']}
+        seen=set()
+        for l in M['links']:
+            self.assertEqual(l['status'],'active')
+            self.assertNotIn(l['id'],seen);seen.add(l['id'])
+            x=l['global_seam_x'];a,b=l['corridor_y'];self.assertLess(a,b)
+            left,right=sorted([zones[e['zone_id']] for e in l['ends']],key=lambda z:z['origin_px'][0])
+            self.assertEqual(left['origin_px'][0]+left['size_px'][0],x)
+            self.assertEqual(right['origin_px'][0],x)
+            for z in (left,right):self.assertTrue(z['origin_px'][1]<=a<b<=z['origin_px'][1]+z['size_px'][1])
+        if 'thanh_ha_tran' in zones:
+            l=next(l for l in M['links'] if l['id']=='thanh_ha_approach_seam')
+            self.assertEqual((l['global_seam_x'],l['corridor_y']),(-2304,[-54,-24]))
+            self.assertEqual(zones['thanh_ha_tran']['origin_px'],[-3328,-135])
+            self.assertEqual(zones['thanh_ha_tran']['size_px'],[1024,832])
 if __name__=='__main__':unittest.main()

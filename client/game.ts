@@ -6,7 +6,7 @@ import { AppearanceLibrary, appearanceWalk, appearanceAge, appearanceSex, type A
 import { BoarAnimationArt, type MobVisualSnapshot, type BoarPose } from "./boar-animation.js";
 import { poiActionAvailable, resourceCapacityBlock } from "./interaction-hud.js";
 import { DashGesture, type DashSource, type DashContact, type DashDirection } from "./dash-gesture.js";
-import { minimapProjection, miniPoint, inMiniView, minimapArrow, type MiniProjection } from "./minimap.js";
+import { minimapProjection, miniPoint, inMiniView, minimapArrow, visibleMiniSeams, type MiniProjection } from "./minimap.js";
 import { mountPose, drawMountFrame, type MountTraversal } from "./mount-animation.js";
 import { QuickTap } from "./quick-tap.js";
 import { AimGesture, castAimMode, isCastSlot, eligibleIds, nearestSelectable, autoAim, direction, previewGeometry, inBox, type Aim, type CastSlot, type AimMetadata } from "./combat-aim.js";
@@ -2015,6 +2015,22 @@ function miniTransform(){
   return minimapProjection(stream.zones,stream.bounds,[shownX,shownY],mini.width,mini.height);
 }
 const miniGroundColors:Record<string,string>={forest_floor:"#708865",grass:"#91a17a",meadow:"#9da981",riparian_grass:"#759887",rocky_ground:"#9a9c8d",stone_wear:"#b6af99",packed_earth:"#b3a17c",shrine_ground:"#b7af98",water:"#63979f"};
+// Small cached semantic hillshade from the real survey. It never requests
+// terrain or changes XY projection; transparent flat land retains the palette.
+const miniReliefCache=new WeakMap<ElevationSurface,HTMLCanvasElement>();
+function miniRelief(e:ElevationSurface){
+ let image=miniReliefCache.get(e);if(image)return image;
+ const {columns,rows,spacing_px:step,heights_px:h}=e;
+ if(columns<2||rows<2||columns*rows>16384||h.length!==columns*rows)return null;
+ image=document.createElement("canvas");image.width=columns;image.height=rows;
+ const g=image.getContext("2d")!,pixels=g.createImageData(columns,rows),a=(x:number,y:number)=>h[y*columns+x];
+ for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+   const l=Math.max(0,x-1),r=Math.min(columns-1,x+1),t=Math.max(0,y-1),b=Math.min(rows-1,y+1);
+   const v=Math.max(-1,Math.min(1,((a(r,y)-a(l,y))/((r-l)*step)+(a(x,b)-a(x,t))/((b-t)*step))*.85)),i=(y*columns+x)*4;
+   pixels.data[i]=v>0?255:24;pixels.data[i+1]=v>0?247:36;pixels.data[i+2]=v>0?221:29;pixels.data[i+3]=Math.round(Math.abs(v)*68);
+ }
+ g.putImageData(pixels,0,0);miniReliefCache.set(e,image);return image;
+}
 const miniTreeKinds=new Set(["tree","pine","bamboo","cherry","forest-pine","forest-broadleaf","forest-pine-cluster","forest-tree-cluster"]);
 function rebuildMiniBase(view:MiniProjection){
  if(miniDirty||!miniView){miniChunks=Array.from(stream.resident.values(),r=>r.data);miniRecords=planeRecords(miniChunks,stream.zones)}
@@ -2044,6 +2060,9 @@ function rebuildMiniBase(view:MiniProjection){
        mbc.fillStyle=miniGroundColors[p.surface??""]??"#91a17a";mbc.fill();
      }
    }
+   // Clip the logical height field to this resident chunk. All adjacent chunks
+   // share the same grid and source coordinates; roads and water draw on top.
+   if(z.elevation){const relief=miniRelief(z.elevation);if(relief){mbc.imageSmoothingEnabled=true;mbc.drawImage(relief,(ox-l)*sx,(oy-t)*sy,z.width_px*sx,z.height_px*sy);mbc.imageSmoothingEnabled=false}}
    // A soft cartographic treatment sits over the actual ground bitmap: useful
    // routes and water read at tiny phone size without faking a visible path.
    mbc.globalAlpha=raster ? .62 : 1;
@@ -2086,6 +2105,12 @@ function rebuildMiniBase(view:MiniProjection){
      mbc.beginPath();mbc.moveTo(x,y-3);mbc.lineTo(x+3,y);mbc.lineTo(x,y+3);mbc.lineTo(x-3,y);mbc.closePath();mbc.fill();mbc.stroke();
    }
  }
+ // Surveyed walk seams are not teleports. Draw the actual corridor only
+ // after both adjoining chunk owners are present; never reveal unbuilt map.
+ const seams=visibleMiniSeams(stream.manifest?.links??[],stream.zones,view).filter(l=>chunkReady(l.x-1,(l.y0+l.y1)/2)&&chunkReady(l.x+1,(l.y0+l.y1)/2));
+ mbc.save();mbc.strokeStyle="#e6d7ae";mbc.lineWidth=1.1;mbc.setLineDash([1.5,1.5]);
+ for(const l of seams){const [x,a]=miniPoint([l.x,l.y0],view),[,b]=miniPoint([l.x,l.y1],view);mbc.beginPath();mbc.moveTo(x,a);mbc.lineTo(x,b);mbc.stroke()}
+ mbc.restore();mini.dataset.walkApertures=seams.map(s=>s.id).join(",");
  mini.dataset.visibleChunks=String(visibleChunks);miniView=view;miniDirty=false;
 }
 function drawMini(){
@@ -2726,7 +2751,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title=`${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-  document.title = `1W Alpha 0.25.2 · ${world.name}`;
+  document.title = `1W Alpha 0.26 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {

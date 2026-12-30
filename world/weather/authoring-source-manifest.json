@@ -1,0 +1,31 @@
+{
+  "status": "authoring_only_not_runtime_enabled",
+  "contract_id": "nhan_gioi_weather_v1",
+  "source_hashes_repo_relative": {
+    "world/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+    "world/geography/master.json": "e7e1b062687740da7a122df047c1ad5db6f0f1888232c5270b0b4f8219965f22",
+    "content/world-catalog.json": "74f9712d893161abd795bbb7e85eee2d0ed1d4fed081d1971dcbc009ef790a6c",
+    "src/npc.rs": "c250f571ffd2a6b169b563ec4ac952a368d8f1455837af00ac377cc04f091fa7",
+    "src/domain.rs": "8def1162a5b2971075a360654aaa6856e9d88377fb4396b5a90e7442e892edad"
+  },
+  "package_file_hashes_repo_relative": {
+    "docs/WORLD_WEATHER_V1_CONTRACT.md": "a9d789ba053caf5777b54e6190e64d65a764986edb143a2d3d7b7522e16d370b",
+    "tests/weather_contract_validation.py": "df3db4b69f33bed5fb827fd923859a7b7cb1039419030e3f3e1d90b1aa74b4a4",
+    "world/weather/climate-contract.json": "0c3589d5d49fcc05350815119ed8787db621944817d04e8a65c9e897952e3018",
+    "world/weather/climate-schema.json": "03915ea38d361a2cd03df988eb22e2afddfb15b37b4667f27353caa7cc859eee",
+    "world/weather/golden-vectors.json": "e63a4d7134e632f1285114ed69bdf8a237f40505321a6c213d100602023b038f",
+    "world/weather/weather_reference.py": "5cc6e8267ebac6dd2b52a716ffa472ee26d47ca146d1497b90d9819d275bc45e"
+  },
+  "validation": {
+    "schema": "PASS",
+    "frozen_macro_regions": 6,
+    "frozen_macro_anchors": 19,
+    "biomes": 11,
+    "exterior_assignments": 5,
+    "sheltered_assignments": 19,
+    "scene_labels_exact": 24,
+    "golden_vectors": 80,
+    "reference_cross_zone_checks": 57600,
+    "runtime_qa": "NOT_RUN_AUTHORING_ONLY"
+  }
+}

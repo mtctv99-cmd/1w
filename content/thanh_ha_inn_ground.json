@@ -1,0 +1,157 @@
+{
+  "id": "thanh_ha_inn_ground",
+  "name": "Thanh Hà Khách Điếm · Tầng trệt",
+  "macro_position": [
+    6100,
+    3940
+  ],
+  "width": 192,
+  "height": 160,
+  "tile_size": 16,
+  "spawn": [
+    96,
+    85
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "thanh_ha_inn_fixture_00",
+      "kind": "interior-bed",
+      "x": 43,
+      "y": 91,
+      "radius": 0,
+      "art_width": 44,
+      "block_size": [
+        40,
+        27
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_fixture_01",
+      "kind": "interior-bed",
+      "x": 149,
+      "y": 91,
+      "radius": 0,
+      "art_width": 44,
+      "block_size": [
+        40,
+        27
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_fixture_02",
+      "kind": "interior-hearth",
+      "x": 96,
+      "y": 48,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        38,
+        22
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_fixture_03",
+      "kind": "interior-shelf",
+      "x": 43,
+      "y": 44,
+      "radius": 0,
+      "art_width": 32,
+      "block_size": [
+        30,
+        12
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_fixture_04",
+      "kind": "interior-shelf",
+      "x": 149,
+      "y": 44,
+      "radius": 0,
+      "art_width": 32,
+      "block_size": [
+        30,
+        12
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_fixture_05",
+      "kind": "interior-table",
+      "x": 96,
+      "y": 108,
+      "radius": 0,
+      "art_width": 46,
+      "block_size": [
+        30,
+        20
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_fixture_06",
+      "kind": "interior-rug",
+      "x": 96,
+      "y": 126,
+      "radius": 0,
+      "art_width": 66
+    },
+    {
+      "id": "thanh_ha_inn_fixture_07",
+      "kind": "interior-door-open",
+      "x": 96,
+      "y": 143,
+      "radius": 0,
+      "art_width": 36
+    }
+  ],
+  "pois": [
+    {
+      "id": "thanh_ha_inn_rest_00",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 43,
+      "y": 116,
+      "description": "Hồi sinh lực và linh lực, không tăng tu vi."
+    },
+    {
+      "id": "thanh_ha_inn_rest_01",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 149,
+      "y": 116,
+      "description": "Hồi sinh lực và linh lực, không tăng tu vi."
+    },
+    {
+      "id": "thanh_ha_inn_door_02",
+      "name": "Ra phố Thanh Hà",
+      "kind": "door",
+      "x": 96,
+      "y": 137,
+      "description": "Qua cửa trở lại trước công trình.",
+      "target_world": "thanh_ha_tran",
+      "target_spawn": [
+        440,
+        334
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_ha_tran",
+    "building_id": "thanh_ha_inn",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      160,
+      112
+    ],
+    "access": "public_demo"
+  }
+}

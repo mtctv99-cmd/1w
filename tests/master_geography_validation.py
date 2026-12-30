@@ -87,7 +87,7 @@ class Master(unittest.TestCase):
         self.assertEqual(a['sides'][1]['local_corridor_y'],[401,431]);self.assertIsNone(a['grade_profile'])
         self.assertEqual(loc['thanh_khe_thon']['world_position'],[6300,4100])
         self.assertEqual(loc['thanh_ha']['world_position'],[6100,3940]);self.assertEqual(loc['van_lac']['world_position'],[5720,3740])
-        self.assertEqual(len(M['hierarchy']['outdoor_zone_ids']),4)
+        self.assertEqual(set(M["hierarchy"]["outdoor_zone_ids"]),{"thanh_khe_thon","thanh_khe_ngoai_vuc","thanh_khe_tay_lo","thanh_khe_tay_bac_lo","thanh_ha_tran"})
         if len(M['local_alignment'])==3:
             west=next(l for l in M['local_alignment'] if l['link_id']=='thanh_khe_west');self.assertEqual((west['global_seam_x'],west['global_corridor_y']),(0,[266,296]));self.assertTrue(all(z==0 for _,z in west['edge_height_profile']['samples_global_y_z']))
         nw=next(l for l in M['local_alignment'] if l['link_id']=='tay_bac_approach_seam');self.assertEqual((nw['global_seam_x'],nw['global_corridor_y']),(-1280,[74,104]));self.assertEqual(nw['edge_height_profile']['samples_global_y_z'][1],[89,48.0]);self.assertTrue(all(abs(z-48)<.1 for _,z in nw['edge_height_profile']['samples_global_y_z']))

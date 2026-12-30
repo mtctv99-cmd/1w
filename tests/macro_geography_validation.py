@@ -14,7 +14,7 @@ class MacroGeography(unittest.TestCase):
   self.assertEqual(result['connected_route_nodes'],11)
   self.assertEqual(result['river_crossing_evidence'],6)
   self.assertEqual(result['ridge_crossing_evidence'],4)
-  self.assertEqual(result['interiors_excluded'],15)
+  self.assertEqual(result['interiors_excluded'],19)
  def reject(self,mutate):
   bad=copy.deepcopy(self.bundle);mutate(bad)
   with self.assertRaises((ValueError,ValidationError)):validate(bad)
@@ -25,6 +25,7 @@ class MacroGeography(unittest.TestCase):
  def test_broken_confluence_rejected(self):self.reject(lambda d:d['hydrology']['rivers'][1]['receiver'].__setitem__('vertex_index',7))
  def test_fake_vegetation_rejected(self):self.reject(lambda d:d['vegetation']['regions'][0].__setitem__('canopy_density',.8))
  def test_false_conversion_rejected(self):self.reject(lambda d:d.__setitem__('macro_to_gameplay_scale',16))
+ def test_future_marker_playable_rejected(self):self.reject(lambda d:next(l for l in d['hierarchy']['catalog_locations'] if l['id']=='van_lac').__setitem__('status','active'))
  def test_reverse_northwest_rejected(self):self.reject(lambda d:d['transport']['survey_queue'][0]['ordered_landmark_ids'].reverse())
  def test_road_surface_not_collision_rejected(self):self.reject(lambda d:d['local_detail']['seam_audit'][0]['sides'][0].__setitem__('collision_inferred_from_paint',True))
 if __name__=='__main__':unittest.main()

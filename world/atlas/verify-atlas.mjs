@@ -21,14 +21,18 @@ const api=new vm.Script('const WORLD='+worldJSON+';const CATALOG='+catalogJSON+'
 assert.deepEqual(JSON.parse(JSON.stringify(api.canonicalLand)),[source.continent.coastline,...source.islands.map(i=>i.polygon)]);
 assert.equal(api.canonicalLand.length,11);
 assert.equal(api.locations.length,20);
-assert.equal(api.active.length,2);
+assert.equal(api.active.length,2+(catalogSource.zones.some(z=>z.id==='thanh_ha_tran'&&z.status==='active')?1:0));
 assert.equal(api.playableZones.length,catalogSource.zones.filter(z=>z.kind!=="interior"&&z.floor==null&&z.status==="active").length);
 assert(!api.locations.some(l=>l.id==="thanh_khe_tay_lo"),"parent-only local exterior never adds macro landmark");
 for(const z of catalogSource.zones.filter(z=>z.kind==="interior"||z.interior||z.floor!=null)){
   assert(!api.locations.some(l=>l.id===z.id),"interior never becomes macro marker");
   assert(!api.active.some(l=>l.id===z.id),"interior never counted as macro playable zone");
 }
-assert.deepEqual(JSON.parse(JSON.stringify(api.active.map(l=>[l.id,l.world_position]))),[['thanh_khe_thon',[6300,4100]],['thanh_khe_ngoai_vuc',[6360,4100]]]);
+const activeLocations=api.active.map(l=>[l.id,l.world_position]);
+assert(activeLocations.some(([id,p])=>id==='thanh_khe_thon'&&String(p)==='6300,4100'));
+assert(activeLocations.some(([id,p])=>id==='thanh_khe_ngoai_vuc'&&String(p)==='6360,4100'));
+const townZone=catalogSource.zones.find(z=>z.id==='thanh_ha_tran'&&z.status==='active');
+assert.equal(activeLocations.some(([id,p])=>id==='thanh_ha'&&String(p)==='6100,3940'),!!townZone);
 const allCoords=[...source.continent.coastline,...source.islands.flatMap(i=>i.polygon),...source.mountain_ranges.flatMap(r=>r.points),...source.rivers.flatMap(r=>r.points),...source.locations.map(l=>l.world_position),fieldSource.macro_position];
 let transforms=0;
 for (const [width,height] of [[360,530],[390,700],[1024,768],[1800,900]]) {

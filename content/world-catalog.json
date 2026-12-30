@@ -148,7 +148,7 @@
       ],
       "starting_country_id": "dai_chu_quoc",
       "parent_location_id": "van_lac",
-      "status": "planned"
+      "status": "active"
     },
     {
       "id": "thanh_khe_thon",
@@ -739,6 +739,123 @@
       "spawn_px": [
         96,
         85
+      ]
+    },
+    {
+      "id": "thanh_ha_tran",
+      "content_file": "thanh_ha_tran.json",
+      "status": "active",
+      "location_id": "thanh_ha",
+      "parent_location_id": null,
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        -3328,
+        -135
+      ],
+      "name": "Thanh Hà Trấn · Khu chợ Đông",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6100,
+        3940
+      ],
+      "width_px": 1024,
+      "height_px": 832,
+      "tile_px": 16,
+      "spawn_px": [
+        1000,
+        96
+      ]
+    },
+    {
+      "id": "thanh_ha_home_n_ground",
+      "content_file": "thanh_ha_home_n_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_home_n",
+      "floor": 0,
+      "name": "Nhà phía bắc · Tầng trệt",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6100,
+        3940
+      ],
+      "width_px": 160,
+      "height_px": 160,
+      "tile_px": 16,
+      "spawn_px": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_ground",
+      "content_file": "thanh_ha_home_s_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_home_s",
+      "floor": 0,
+      "name": "Nhà phía nam · Tầng trệt",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6100,
+        3940
+      ],
+      "width_px": 160,
+      "height_px": 160,
+      "tile_px": 16,
+      "spawn_px": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_ground",
+      "content_file": "thanh_ha_inn_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_inn",
+      "floor": 0,
+      "name": "Thanh Hà Khách Điếm · Tầng trệt",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6100,
+        3940
+      ],
+      "width_px": 192,
+      "height_px": 160,
+      "tile_px": 16,
+      "spawn_px": [
+        96,
+        85
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_ground",
+      "content_file": "thanh_ha_forge_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_ha_tran",
+      "kind": "interior",
+      "building_id": "thanh_ha_forge",
+      "floor": 0,
+      "name": "Thanh Hà Luyện Khí Phường · Tầng trệt",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6100,
+        3940
+      ],
+      "width_px": 192,
+      "height_px": 192,
+      "tile_px": 16,
+      "spawn_px": [
+        96.0,
+        144
       ]
     }
   ],
@@ -1333,6 +1450,172 @@
           "target_spawn_px": [
             504,
             417
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_approach_seam",
+      "status": "active",
+      "travel_mode": "walk_seam",
+      "global_seam_x": -2304,
+      "corridor_y": [
+        -54,
+        -24
+      ],
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_east_path",
+          "position_px": [
+            1000,
+            96
+          ],
+          "target_zone_id": "thanh_khe_tay_bac_lo",
+          "target_spawn_px": [
+            24,
+            96
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tay_bac_lo",
+          "poi_id": "tay_bac_west_path",
+          "position_px": [
+            20,
+            96
+          ],
+          "target_zone_id": "thanh_ha_tran",
+          "target_spawn_px": [
+            1000,
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_home_n_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_home_n_entrance",
+          "position_px": [
+            128,
+            318
+          ],
+          "target_zone_id": "thanh_ha_home_n_ground",
+          "target_spawn_px": [
+            80.0,
+            112
+          ]
+        },
+        {
+          "zone_id": "thanh_ha_home_n_ground",
+          "poi_id": "thanh_ha_home_n_door_01",
+          "position_px": [
+            80,
+            121
+          ],
+          "target_zone_id": "thanh_ha_tran",
+          "target_spawn_px": [
+            128,
+            322
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_home_s_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_home_s_entrance",
+          "position_px": [
+            128,
+            518
+          ],
+          "target_zone_id": "thanh_ha_home_s_ground",
+          "target_spawn_px": [
+            80.0,
+            112
+          ]
+        },
+        {
+          "zone_id": "thanh_ha_home_s_ground",
+          "poi_id": "thanh_ha_home_s_door_01",
+          "position_px": [
+            80,
+            121
+          ],
+          "target_zone_id": "thanh_ha_tran",
+          "target_spawn_px": [
+            128,
+            522
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_inn_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_inn_entrance",
+          "position_px": [
+            440,
+            330
+          ],
+          "target_zone_id": "thanh_ha_inn_ground",
+          "target_spawn_px": [
+            96,
+            85
+          ]
+        },
+        {
+          "zone_id": "thanh_ha_inn_ground",
+          "poi_id": "thanh_ha_inn_door_02",
+          "position_px": [
+            96,
+            137
+          ],
+          "target_zone_id": "thanh_ha_tran",
+          "target_spawn_px": [
+            440,
+            334
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_ha_tran",
+          "poi_id": "thanh_ha_forge_entrance",
+          "position_px": [
+            440,
+            546
+          ],
+          "target_zone_id": "thanh_ha_forge_ground",
+          "target_spawn_px": [
+            96.0,
+            144
+          ]
+        },
+        {
+          "zone_id": "thanh_ha_forge_ground",
+          "poi_id": "thanh_ha_forge_door_01",
+          "position_px": [
+            96,
+            153
+          ],
+          "target_zone_id": "thanh_ha_tran",
+          "target_spawn_px": [
+            440,
+            550
           ]
         }
       ]

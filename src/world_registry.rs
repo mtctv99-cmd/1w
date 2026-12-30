@@ -19,6 +19,11 @@ pub const ACTIVE_WORLDS: &[(&str, &str)] = &[
     ("thanh_khe_tay_lo_guest_ground", include_str!("../content/thanh_khe_tay_lo_guest_ground.json")),
     ("thanh_khe_tay_bac_lo", include_str!("../content/tay_bac_lo.json")),
     ("thanh_khe_tay_bac_lo_guest_ground", include_str!("../content/thanh_khe_tay_bac_lo_guest_ground.json")),
+    ("thanh_ha_tran", include_str!("../content/thanh_ha_tran.json")),
+    ("thanh_ha_home_n_ground", include_str!("../content/thanh_ha_home_n_ground.json")),
+    ("thanh_ha_home_s_ground", include_str!("../content/thanh_ha_home_s_ground.json")),
+    ("thanh_ha_inn_ground", include_str!("../content/thanh_ha_inn_ground.json")),
+    ("thanh_ha_forge_ground", include_str!("../content/thanh_ha_forge_ground.json")),
 ];
 pub const ACTIVE_GATES: &[(&str, &str)] = &[
     ("thanh_khe_thon", "world_gate"),
@@ -57,15 +62,27 @@ pub const ACTIVE_GATES: &[(&str, &str)] = &[
     ("thanh_khe_tay_lo", "tay_lo_west_path"),
     ("thanh_khe_tay_bac_lo", "tay_bac_guest_entrance"),
     ("thanh_khe_tay_bac_lo_guest_ground", "tay_bac_guest_exit"),
+    ("thanh_ha_tran", "thanh_ha_east_path"),
+    ("thanh_khe_tay_bac_lo", "tay_bac_west_path"),
+    ("thanh_ha_tran", "thanh_ha_home_n_entrance"),
+    ("thanh_ha_home_n_ground", "thanh_ha_home_n_door_01"),
+    ("thanh_ha_tran", "thanh_ha_home_s_entrance"),
+    ("thanh_ha_home_s_ground", "thanh_ha_home_s_door_01"),
+    ("thanh_ha_tran", "thanh_ha_inn_entrance"),
+    ("thanh_ha_inn_ground", "thanh_ha_inn_door_02"),
+    ("thanh_ha_tran", "thanh_ha_forge_entrance"),
+    ("thanh_ha_forge_ground", "thanh_ha_forge_door_01"),
 ];
 pub const EXTERIOR_ZONES: &[(&str, &str, [f32; 2])] = &[
     ("thanh_khe_thon", "thanh_khe_exterior", [0.0, 0.0]),
     ("thanh_khe_ngoai_vuc", "thanh_khe_exterior", [1024.0, -135.0]),
     ("thanh_khe_tay_lo", "thanh_khe_exterior", [-1280.0, -135.0]),
     ("thanh_khe_tay_bac_lo", "thanh_khe_exterior", [-2304.0, -135.0]),
+    ("thanh_ha_tran", "thanh_khe_exterior", [-3328.0, -135.0]),
 ];
 pub const EXTERIOR_SEAMS: &[(&str, &str, f32, [f32; 2])] = &[
     ("thanh_khe_thon", "thanh_khe_ngoai_vuc", 1024.0, [266.0, 296.0]),
     ("thanh_khe_tay_lo", "thanh_khe_thon", 0.0, [266.0, 296.0]),
     ("thanh_khe_tay_bac_lo", "thanh_khe_tay_lo", -1280.0, [74.0, 104.0]),
+    ("thanh_ha_tran", "thanh_khe_tay_bac_lo", -2304.0, [-54.0, -24.0]),
 ];

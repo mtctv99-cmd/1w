@@ -33,7 +33,7 @@ class CatalogValidation(unittest.TestCase):
             self.assertEqual(west["macro_visibility"],"parent_only")
             self.assertEqual(west["macro_position"],places["thanh_khe_thon"]["world_position"])
             self.assertEqual(west["exterior_origin_px"],[-1280,-135])
-            self.assertEqual(len(out["links"]),18)
+            self.assertEqual(len(out["links"]),23)
             expected.update({"thanh_khe_tay_bac_lo","thanh_khe_tay_bac_lo_guest_ground"})
             nw=next(z for z in out["zones"] if z["id"]=="thanh_khe_tay_bac_lo")
             self.assertEqual(nw["macro_visibility"],"parent_only")
@@ -41,6 +41,15 @@ class CatalogValidation(unittest.TestCase):
             self.assertEqual(nw["macro_position"],[6300,4100])
             seam=next(l for l in out["links"] if l["id"]=="tay_bac_approach_seam")
             self.assertEqual((seam["global_seam_x"],seam["corridor_y"]),(-1280,[74,104]))
+            town=next(z for z in out["zones"] if z["id"]=="thanh_ha_tran")
+            expected.update({town["id"],"thanh_ha_home_n_ground","thanh_ha_home_s_ground","thanh_ha_inn_ground","thanh_ha_forge_ground"})
+            self.assertEqual(town["exterior_origin_px"],[-3328,-135])
+            self.assertEqual(town["macro_position"],[6100,3940])
+            self.assertEqual(town["location_id"],"thanh_ha")
+            self.assertEqual(places["thanh_ha"]["status"],"active")
+            approach=next(l for l in out["links"] if l["id"]=="thanh_ha_approach_seam")
+            self.assertEqual((approach["global_seam_x"],approach["corridor_y"]),(-2304,[-54,-24]))
+            self.assertEqual((approach["ends"][0]["poi_id"],approach["ends"][1]["poi_id"]),("thanh_ha_east_path","tay_bac_west_path"))
         else:self.assertEqual(len(out["links"]),13)
         self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},expected)
         self.assertEqual(out["links"][0]["travel_mode"],"walk_seam")
@@ -56,6 +65,15 @@ class CatalogValidation(unittest.TestCase):
             self.derive()
         self.maps["thanh_khe_tay_lo"]["macro_position"]=[6300,4100]
         e=self.maps["thanh_khe_tay_lo"]["elevation"];e["heights_px"][13*e["columns"]+e["columns"]-1]=1
+        with self.assertRaisesRegex(ValueError,"elevation discontinuity"):
+            self.derive()
+
+    def test_rejects_thanh_ha_height_discontinuity_and_macro_move(self):
+        self.maps["thanh_ha_tran"]["macro_position"]=[6101,3940]
+        with self.assertRaisesRegex(ValueError,"canonical settlement"):
+            self.derive()
+        self.maps["thanh_ha_tran"]["macro_position"]=[6100,3940]
+        e=self.maps["thanh_ha_tran"]["elevation"];e["heights_px"][3*e["columns"]+e["columns"]-1]+=1
         with self.assertRaisesRegex(ValueError,"elevation discontinuity"):
             self.derive()
 

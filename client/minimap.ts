@@ -1,5 +1,5 @@
 import {facingVector} from "./player-direction.js";
-import { exteriorCameraY, type Bounds, type Zone } from "./chunk-stream.js";
+import { exteriorCameraY, type Bounds, type Zone, type SeamLink } from "./chunk-stream.js";
 
 // Tactical map is the real local plane, not macro geography. A uniform
 // px/world scale and fixed nearby span retain directional meaning at the seam.
@@ -24,4 +24,13 @@ export function inMiniView(b:Bounds,v:MiniProjection,pad=0):boolean{
 export function minimapArrow(facing:string):number{
   const {dx,dy}=facingVector(facing);
   return Math.atan2(dx,-dy);
+}
+
+/** Walk apertures only; never use portal/legacy guide anchors as routes. */
+export function visibleMiniSeams(links:readonly SeamLink[],zones:readonly Zone[],v:MiniProjection){
+  const ids=new Set(zones.map(z=>z.zone_id));
+  return links.filter(l=>l.travel_mode==="walk_seam"&&l.status==="active"&&
+    l.global_seam_x!==undefined&&l.corridor_y&&l.ends.every(e=>ids.has(e.zone_id))&&
+    l.global_seam_x>=v.l&&l.global_seam_x<=v.r&&l.corridor_y[0]<v.b&&l.corridor_y[1]>v.t)
+    .map(l=>({id:l.id,x:l.global_seam_x!,y0:l.corridor_y![0],y1:l.corridor_y![1]}));
 }

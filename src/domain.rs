@@ -3115,6 +3115,41 @@ mod tests {
     }
 
     #[test]
+    fn thanh_ha_seam_authority_actual_geometry_and_save(){
+        let mut g=Game::new(World::load(),None);
+        let nw="thanh_khe_tay_bac_lo";let town="thanh_ha_tran";
+        assert_eq!(exterior::origin(town),Some(("thanh_khe_exterior",[-3328.,-135.])));
+        let world=&g.worlds[town];assert_eq!((world.width,world.height),(1024.,832.));
+        assert_eq!(world.macro_position,[6100,3940]);
+        for y in (0..=832).step_by(32){assert!((g.worlds[nw].ground_z(0.,y as f32)-world.ground_z(1024.,y as f32)).abs()<0.0001);}
+        for y in [-49.,-39.,-29.]{
+            for x in [-2308.,-2304.,-2300.]{
+                let (id,p)=exterior::locate(&g.worlds,"thanh_khe_exterior",[x,y]).expect("actual approved center aperture");
+                assert_eq!(id,if x < -2304.{town}else{nw});assert!((p[1]-(y+135.)).abs()<0.0001);
+            }
+        }
+        for y in [-80.,-55.,-50.,-28.,-23.,0.,100.,600.]{
+            assert!(exterior::locate(&g.worlds,"thanh_khe_exterior",[-2304.,y]).is_none(),"off aperture y={y}");
+        }
+        for p in [[-3328.,100.],[-2800.,-135.],[-2800.,697.]]{
+            assert!(exterior::locate(&g.worlds,"thanh_khe_exterior",p).is_none(),"unopened boundary {p:?}");
+        }
+        // Actual domain move and persistence on seam; full walked route is covered by WASM.
+        g.enter_world(nw,[8.,96.]).unwrap();
+        g.command(Command::Input{dx:-1.,dy:0.,sprint:true}).unwrap();g.tick(0.1);
+        assert_eq!(g.world.id,town);
+        assert_eq!(g.snapshot().chunk_interest.zone_id,town);
+        let x=g.snapshot().exterior.unwrap().player_global[0];assert!(x < -2304.&&x >= -2304.-6.);
+        let saved=g.save_data();
+        let mut r=Game::try_new(World::load(),Some(saved.clone())).unwrap();
+        assert_eq!(serde_json::to_value(&r.player).unwrap(),serde_json::to_value(&saved.player).unwrap());
+        assert!(!r.snapshot().sprint.active);
+        r.command(Command::Input{dx:1.,dy:0.,sprint:false}).unwrap();r.tick(0.2);
+        assert_eq!(r.world.id,nw);
+        assert!(r.snapshot().exterior.unwrap().player_global[0] > -2304.);
+    }
+
+    #[test]
     fn seamless_exterior_roundtrip_preserves_coordinates_motion_and_save() {
         let mut g=Game::new(World::load(),None);
         assert!(g.command(Command::Interact).is_err());

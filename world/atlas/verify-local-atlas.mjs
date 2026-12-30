@@ -27,7 +27,7 @@ for(const z of data.zones){
 assert.equal(G.zoneAt(data.zones,[1023,281]).id,'thanh_khe_thon');
 assert.equal(G.zoneAt(data.zones,[1024,281]).id,'thanh_khe_ngoai_vuc');
 assert.equal(G.zoneAt(data.zones,[500,-10]),undefined,'unknown area is not playable');
-if(data.zones.some(z=>z.id==='thanh_khe_tay_lo')){assert.equal(G.zoneAt(data.zones,[-1,281]).id,'thanh_khe_tay_lo');assert.equal(G.zoneAt(data.zones,[0,281]).id,'thanh_khe_thon');assert.deepEqual(data.bounds_px,[-2304,-135,2304,704]);}
+if(data.zones.some(z=>z.id==='thanh_khe_tay_lo')){assert.equal(G.zoneAt(data.zones,[-1,281]).id,'thanh_khe_tay_lo');assert.equal(G.zoneAt(data.zones,[0,281]).id,'thanh_khe_thon');assert.deepEqual(data.bounds_px,data.zones.reduce((b,z)=>[Math.min(b[0],z.origin_px[0]),Math.min(b[1],z.origin_px[1]),Math.max(b[2],z.origin_px[0]+z.size_px[0]),Math.max(b[3],z.origin_px[1]+z.size_px[1])],[Infinity,Infinity,-Infinity,-Infinity]));}
 assert.equal(G.zoneAt(data.zones,[-1281,89]).id,'thanh_khe_tay_bac_lo');assert.equal(G.zoneAt(data.zones,[-1280,89]).id,'thanh_khe_tay_lo');
 let n=0;
 const near=(a,b)=>Math.abs(a-b)<1e-8;
@@ -41,7 +41,7 @@ for(const [w,h] of [[360,300],[390,530],[820,480],[1280,720],[1800,900]]){
     const moved=G.pan(zoomed,25,-15),q2=G.project(p,moved);
     assert(near(q2[0],anchor[0]+25)&&near(q2[1],anchor[1]-15));
     const resized=G.resize(moved,w+71,h+37);assert(near(resized.fit*resized.zoom,moved.fit*moved.zoom));
-    assert(G.make(b,w,h,-1e6,1e6,100).zoom===12);n+=4
+    const max=G.make(b,w,h,-1e6,1e6,1e9);assert(max.zoom===G.zoomLimit(max.fit));assert(max.fit*max.zoom>=2-1e-8);n+=4
   }
 }
 assert(page.includes('id="localAtlas"')&&page.includes('Xem địa đồ địa phương'));

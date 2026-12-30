@@ -6,8 +6,10 @@ def read(path):return json.loads(path.read_text())
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def build():
     index=ROOT/'web/chunks/index.json';manifest=read(index);zones=[]
+    registry=read(ROOT/'content/world-catalog.json');actual={z['id'] for z in registry['zones'] if z.get('status')=='active' and z.get('space_id')=='thanh_khe_exterior'}
     for z in manifest['zones']:
         if z.get('space_id')!='thanh_khe_exterior':continue
+        assert z['zone_id'] in actual, f'Unbuilt or unknown exterior owner: {z["zone_id"]}'
         # Interior floors have separate spaces, never included in exterior atlas.
         entries={};seen=set();chunks=[]
         for c in z['chunks']:
@@ -33,8 +35,9 @@ def build():
         zones.append({'id':z['zone_id'],'name':z['name'],'origin_px':z['exterior_origin_px'],'size_px':[z['width_px'],z['height_px']],'tile_px':z['tile_px'],'spawn_px':z['spawn_px'],'river':z['river'],'source_revision':z['source_revision'],'chunks':chunks,'records':entries,**({'elevation':z['elevation']} if z.get('elevation') else {})})
     ids={z['id'] for z in zones};assert {'thanh_khe_thon','thanh_khe_ngoai_vuc'}<=ids
     assert len(ids)==len(zones)
+    assert ids==actual, 'Active exterior registry and owner chunks disagree'
     bounds=[min(z['origin_px'][0] for z in zones),min(z['origin_px'][1] for z in zones),max(z['origin_px'][0]+z['size_px'][0] for z in zones),max(z['origin_px'][1]+z['size_px'][1] for z in zones)]
-    links=[l for l in manifest['links'] if l['travel_mode']=='walk_seam' and all(e['zone_id'] in {z['id'] for z in zones} for e in l['ends'])]
+    links=[l for l in manifest['links'] if l['travel_mode']=='walk_seam' and l['status']=='active' and all(e['zone_id'] in {z['id'] for z in zones} for e in l['ends'])]
     assert len(links)==len(zones)-1 # connected authored exterior spine; no orphan zone
     # Optional visual derivative only. Never substitute mismatched/stale ground
     # images for source cartography. Index is compact; no raster reads in macro UI.

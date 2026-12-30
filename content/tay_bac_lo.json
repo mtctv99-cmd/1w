@@ -561,6 +561,13 @@
       "w": 30,
       "h": 22,
       "kind": "stone"
+    },
+    {
+      "x": 0,
+      "y": 81,
+      "w": 64,
+      "h": 30,
+      "kind": "dirt"
     }
   ],
   "trees": [],
@@ -2048,6 +2055,19 @@
       "x": 804,
       "y": 538,
       "description": "Dược thảo ở rìa cụm cây thấp, xa nơi giao dịch."
+    },
+    {
+      "id": "tay_bac_west_path",
+      "name": "Đường đến Thanh Hà Trấn",
+      "kind": "gate",
+      "x": 20,
+      "y": 96,
+      "description": "Tiếp tục đi bộ về Thanh Hà Trấn. Không cần dùng tương tác để qua ngoại cảnh.",
+      "target_world": "thanh_ha_tran",
+      "target_spawn": [
+        1000,
+        96
+      ]
     }
   ],
   "mobs": [
@@ -2666,6 +2686,21 @@
           [
             504,
             417
+          ]
+        ]
+      },
+      {
+        "id": "tay_bac_west_extension",
+        "kind": "dirt",
+        "width": 30,
+        "points": [
+          [
+            64,
+            96
+          ],
+          [
+            0,
+            96
           ]
         ]
       }

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "generation": "OpenAI built-in ImageGen, references for projection and palette only",
+  "processing": "Preserved original RGBA; ratio-preserving crop and nearest-neighbor resize; threshold alpha>=128 to opaque; fully transparent pixels normalized to RGB zero; no painted RGB.",
+  "asset_scope": "Thanh Hà Trấn approach: gate markers and market stall. No generated ground, map, door, interior or world state.",
+  "references": [
+    "web/assets/building-guest-nw-proportional.png",
+    "web/assets/prop-checkpoint-gate-low.png",
+    "web/assets/village/village-nw-market-stall.png"
+  ],
+  "entries": [
+    {
+      "art_key": "prop-village-tran-gate-post",
+      "kind": "village-tran-gate-post",
+      "source": "art/source/tran-approach/tran-market-entry-sheet.png",
+      "file": "web/assets/village/village-tran-gate-post.png",
+      "crop": [
+        153,
+        385,
+        393,
+        745
+      ],
+      "native": [
+        28,
+        42
+      ],
+      "pivot": [
+        14,
+        41
+      ],
+      "art_width": 28,
+      "block_size": [
+        12,
+        10
+      ],
+      "orientation": "south-front three-quarter top-down",
+      "notes": "One separate marker; no crossbeam. Duplicate as north and south posts, authored individual blockers only. Image wider at roof than footing. Visual bottom footprint x8..20 on native sprite.",
+      "source_sha256": "fe1b26047d74d2caef845c40ae512d829de936c002e8ffd912c011b4f754ae39",
+      "sha256": "557589b3cf89da9cbf6f25682fac3d8b1f28876d1dff8c0bacc364ae7279b506",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "visible_bbox": [
+        5,
+        1,
+        23,
+        41
+      ]
+    },
+    {
+      "art_key": "prop-village-tran-market-stall",
+      "kind": "village-tran-market-stall",
+      "source": "art/source/tran-approach/tran-market-entry-sheet.png",
+      "file": "web/assets/village/village-tran-market-stall.png",
+      "crop": [
+        782,
+        267,
+        1390,
+        761
+      ],
+      "native": [
+        64,
+        52
+      ],
+      "pivot": [
+        32,
+        51
+      ],
+      "art_width": 64,
+      "block_size": [
+        48,
+        24
+      ],
+      "orientation": "south-front three-quarter top-down",
+      "notes": "Outdoor stall, south-facing. Counter frontage at feet, visually open gap between canopy and stock. Authored blocker only; not an interior, no door or portal.",
+      "source_sha256": "fe1b26047d74d2caef845c40ae512d829de936c002e8ffd912c011b4f754ae39",
+      "sha256": "be8e5a06a57ce9f98b3edbd30936f75daf2a94a209e61efd851147962f58df9a",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "visible_bbox": [
+        1,
+        0,
+        63,
+        52
+      ]
+    }
+  ]
+}

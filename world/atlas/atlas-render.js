@@ -227,12 +227,14 @@ function fit(){if(typeof LOCAL_ATLAS!=='undefined'&&LOCAL_ATLAS.isOpen())LOCAL_A
 function selectLocation(p,doFocus=false){
   if(typeof LOCAL_ATLAS!=='undefined'&&LOCAL_ATLAS.isOpen())LOCAL_ATLAS.close();
   selected=p;selectedRegion=p.region_id;const r=reg[p.region_id],isStart=p.id===WORLD.spawn.location_id,isField=p.id==='thanh_khe_ngoai_vuc',ready=GEO.active.some(z=>z.id===p.id);
-  const desc=isStart?'Thôn làng xuất phát. Có đường làng, nhà dân, hiệu thuốc, lò rèn; Đường phía đông nối liền Thanh Khê Ngoại Vực.':isField?'Khu vực phía đông thôn, có thảo dược, khoáng sản, yêu thú, đường mòn và nơi tu luyện. Đường phía tây nối liền thôn làng.':`${p.name} là địa điểm cố định trên bản đồ Nhân Giới. ${ready?'Đã mở gameplay.':'Đang quy hoạch, chưa mở gameplay.'}`;
-  $('detail').innerHTML=`<div class="label">${types[p.type]||p.type} · ${r.name}</div><div class="detailtitle">${p.name}</div><span class="pill ${ready?'ready':''}">${ready?'Đang chơi được':'Đang quy hoạch'}</span><p class="detaildesc">${desc}</p>${p.starting_faction?'<div class="label">THẾ LỰC DỰ KIẾN</div><p style="margin:4px 0 8px">'+p.starting_faction+'</p>':''}<div class="coords">X ${p.world_position[0].toLocaleString('vi-VN')} · Y ${p.world_position[1].toLocaleString('vi-VN')}</div><div class="detailactions"><button id="focusSelected">Định vị</button><button id="viewRegion">Xem đại vực</button></div>`;
+  const localZone=GEO.playableZones.find(z=>(z.location_id||z.id)===p.id&&LOCAL_ATLAS_META.zone_ids.includes(z.id));
+  const partial=localZone&&localZone.name!==p.name&&localZone.location_id===p.id;
+  const desc=partial?('Đã mở '+localZone.name+'; những khu khác vẫn đang quy hoạch.'):isStart?'Thôn làng xuất phát. Có đường làng, nhà dân, hiệu thuốc, lò rèn; Đường phía đông nối liền Thanh Khê Ngoại Vực.':isField?'Khu vực phía đông thôn, có thảo dược, khoáng sản, yêu thú, đường mòn và nơi tu luyện. Đường phía tây nối liền thôn làng.':`${p.name} là địa điểm cố định trên bản đồ Nhân Giới. ${ready?'Đã mở gameplay.':'Đang quy hoạch, chưa mở gameplay.'}`;
+  $('detail').innerHTML=`<div class="label">${types[p.type]||p.type} · ${r.name}</div><div class="detailtitle">${p.name}</div><span class="pill ${ready?'ready':''}">${partial?'Đã mở một khu':ready?'Đang chơi được':'Đang quy hoạch'}</span><p class="detaildesc">${desc}</p>${p.starting_faction?'<div class="label">THẾ LỰC DỰ KIẾN</div><p style="margin:4px 0 8px">'+p.starting_faction+'</p>':''}<div class="coords">X ${p.world_position[0].toLocaleString('vi-VN')} · Y ${p.world_position[1].toLocaleString('vi-VN')}</div><div class="detailactions"><button id="focusSelected">Định vị</button><button id="viewRegion">Xem đại vực</button></div>`;
   $('focusSelected').onclick=()=>focusPlace(p,ready?12:5);$('viewRegion').onclick=()=>selectRegion(r);
-  if(ready&&['thanh_khe_thon','thanh_khe_ngoai_vuc'].includes(p.id)){
+  if(ready&&localZone){
     const row=document.createElement('div'),btn=document.createElement('button');row.className='local-detail-entry';
-    btn.textContent='Xem địa đồ địa phương';btn.onclick=()=>LOCAL_ATLAS.open(p.id,btn,true);row.append(btn);$('detail').append(row);
+    btn.textContent='Xem địa đồ địa phương';btn.onclick=()=>LOCAL_ATLAS.open(localZone.id,btn,true);row.append(btn);$('detail').append(row);
   }
 
   if(doFocus)focusPlace(p,ready?12:4.5);updateRegions();schedule();

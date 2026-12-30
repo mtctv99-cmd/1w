@@ -128,8 +128,15 @@ def main():
     assert max_slope<=.35+1e-9
     cat=read('content/world-catalog.json');zone=next(Z for Z in cat['zones'] if Z['id']==D['zone_id']);assert zone['exterior_origin_px']==D['origin_px'] and zone.get('location_id') is None and zone['parent_location_id']==D['parent_location_id'] and zone['macro_visibility']=='parent_only'
     link=next(L for L in cat['links'] if L['id']==S['id']);assert [e['zone_id'] for e in link['ends']]==[D['zone_id'],S['east_zone_id']];assert [e['poi_id'] for e in link['ends']]==[S['new_gate'],S['old_gate']];assert link['global_seam_x']==S['global_seam_x'] and link['corridor_y']==S['global_corridor_y'] and link['travel_mode']=='walk_seam'
-    assert all(L['id']==S['id'] or (L.get('travel_mode')!='walk_seam' or all(e['zone_id']!=D['zone_id'] for e in L['ends'])) for L in cat['links'])
-    assert next(l for l in cat['locations'] if l['id']=='thanh_ha')['status']=='planned'
-    print(f'PASS bound actual new content+registry, {count} full-width road samples collision clear, input support max {max_slope:.6f}; future edges closed, no active Thanh Hà macro marker')
+    links=[L for L in cat['links'] if L['id']!=S['id'] and L.get('travel_mode')=='walk_seam' and any(e['zone_id']==D['zone_id'] for e in L['ends'])]
+    if links:
+        assert len(links)==1
+        L=links[0]
+        assert L['id']=='thanh_ha_approach_seam' and L['global_seam_x']==-2304 and L['corridor_y']==[-54,-24]
+        assert {e['zone_id'] for e in L['ends']}=={'thanh_khe_tay_bac_lo','thanh_ha_tran'}
+        assert (ROOT/'content/thanh_ha_tran.json').exists()
+    else:
+        assert next(l for l in cat['locations'] if l['id']=='thanh_ha')['status']=='planned'
+    print(f'PASS bound actual prior NW content+registry, {count} full-width road samples collision clear, input support max {max_slope:.6f}; all exterior edges except approved seam(s) closed')
 
 if __name__=='__main__':main()

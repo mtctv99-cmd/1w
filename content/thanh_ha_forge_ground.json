@@ -1,0 +1,158 @@
+{
+  "id": "thanh_ha_forge_ground",
+  "name": "Thanh Hà Luyện Khí Phường · Tầng trệt",
+  "width": 192,
+  "height": 192,
+  "tile_size": 16,
+  "macro_position": [
+    6100,
+    3940
+  ],
+  "spawn": [
+    96.0,
+    144
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "thanh_ha_forge_fixture_00",
+      "kind": "interior-forge-hearth",
+      "x": 148,
+      "y": 55,
+      "radius": 0,
+      "art_width": 46,
+      "block_size": [
+        42,
+        20
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_fixture_01",
+      "kind": "interior-tool-rack",
+      "x": 96,
+      "y": 50,
+      "radius": 0,
+      "art_width": 36,
+      "block_size": [
+        32,
+        14
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_fixture_02",
+      "kind": "interior-ore-ingot-rack",
+      "x": 40,
+      "y": 56,
+      "radius": 0,
+      "art_width": 42,
+      "block_size": [
+        38,
+        18
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_fixture_03",
+      "kind": "interior-anvil",
+      "x": 148,
+      "y": 90,
+      "radius": 0,
+      "art_width": 39,
+      "block_size": [
+        34,
+        20
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_fixture_04",
+      "kind": "interior-workbench",
+      "x": 76,
+      "y": 100,
+      "radius": 0,
+      "art_width": 56,
+      "block_size": [
+        50,
+        24
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_fixture_05",
+      "kind": "interior-sacks",
+      "x": 40,
+      "y": 138,
+      "radius": 0,
+      "art_width": 30,
+      "block_size": [
+        26,
+        14
+      ]
+    },
+    {
+      "id": "thanh_ha_forge_fixture_06",
+      "kind": "interior-door-open",
+      "x": 96,
+      "y": 159,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "thanh_ha_forge_fixture_07",
+      "kind": "interior-rug",
+      "x": 96,
+      "y": 151,
+      "radius": 0,
+      "art_width": 40
+    }
+  ],
+  "pois": [
+    {
+      "id": "thanh_ha_forge_blacksmith_00",
+      "name": "Bàn luyện khí",
+      "kind": "blacksmith",
+      "x": 76,
+      "y": 125,
+      "description": "Rèn và nâng phẩm vũ khí bằng linh thiết thực tế.",
+      "fixture": true
+    },
+    {
+      "id": "thanh_ha_forge_door_01",
+      "name": "Ra phố Thanh Hà",
+      "kind": "door",
+      "x": 96,
+      "y": 153,
+      "description": "Qua cửa trở lại trước công trình.",
+      "target_world": "thanh_ha_tran",
+      "target_spawn": [
+        440,
+        550
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_ha_tran",
+    "building_id": "thanh_ha_forge",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      160,
+      128
+    ],
+    "access": "public_demo",
+    "work_anchor": [
+      148,
+      113
+    ],
+    "customer_anchor": [
+      108,
+      128
+    ]
+  }
+}

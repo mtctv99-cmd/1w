@@ -193,3 +193,9 @@ Four actual wrist/bracelet slots expand equipment to 22. Revised order is clothi
 ### Alpha 0.25.2 · Linh thạch và chạy
 
 Linh thạch is a real inventory stack, 100 per cell and 5 g per stone, using the same balance as trading. Drop count is selected and confirmed against the actual stack. PC hold Shift with WASD to sprint on foot; Rust controls movement/collision/stamina and the client uses published sprint state for visual cadence. See [UI contract](docs/CURRENCY_SPRINT_UI_0252.md).
+
+### Alpha 0.26 · Thanh Hà Trấn — Khu chợ Đông
+- Một khu chợ đầu tiên đã authored và kết nối ngoại cảnh liên tục với Tây Bắc Lộ. Không đại diện toàn trấn; các phường khác và Vân Lạc vẫn chưa mở.
+- Đường nối global x=-2304, y=-54…-24; địa hình cao độ khớp đủ 27 mẫu biên; 4 phòng thật (2 nhà, khách điếm, lò rèn) có cửa đối ứng.
+- Thương nhân giao dịch và học Giao thương; lò rèn có bàn dạy Luyện khí/Khai khoáng và dịch vụ chế tạo đã có; Hạ Lan có thể truyền nghề Hái dược bằng luật NPC hiện hành. NPC giữ lịch lao động/nghỉ, không nhân bản.
+- 24 zone thật (5 ngoại cảnh, 19 nội thất), 43 chunk, 24 raster ngoại cảnh. Atlas giữ 19 mốc Nhân Giới, không biến lộ trình macro thành đường đi chưa dựng. Xem tài liệu Thanh Hà trong docs/.
