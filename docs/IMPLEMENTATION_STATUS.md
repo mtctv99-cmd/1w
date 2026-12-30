@@ -73,3 +73,6 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 ### Alpha 0.4.1 – gộp nhân vật vào avatar và debug
 - Avatar là nút truy cập 5 tab Tu luyện, Hành trang, Kỹ năng, Nghề nghiệp, Cài đặt. Phím C/B/K/J vẫn mở trực tiếp. Chỉ skills chiến đấu/né/đan nhanh trên belt dưới.
 - Cài đặt hiển thị lưu riêng trên trình duyệt; không ảnh hưởng tiến độ. Browser WASM thật desktop kiểm tra avatar mở 5 tab, phím B mở túi, tắt tọa độ và reload vẫn ẩn rồi bật lại. Mobile mô phỏng 390×780 mở avatar/túi bằng chạm, chọn Hồi Xuân Đan và dùng thật số lượng 1→0. Không thay luật Rust.
+
+### Alpha 0.4.2 – Gợi ý tương tác
+- Chuyển panel ngữ cảnh NPC/địa điểm lên vùng HUD trên cùng. Không đổi cơ chế chọn mục tiêu, F, nút tương tác mobile, save hoặc lõi Rust.

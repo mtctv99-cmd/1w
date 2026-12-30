@@ -49,3 +49,6 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 
 ### Alpha 0.4.1 – Bảng nhân vật qua avatar
 - Chỉ một panel nhân vật với tab chung; desktop hành trang dock, mobile panel cuộn. Cài đặt hiển thị lưu riêng trong key `1w-ui-settings-v1` (tọa độ, label NPC/POI, mở nhật ký khi vào game), không đụng save Rust. Nút Trợ giúp/Nhiệm vụ và bản đồ vẫn ở minimap. Icon cài đặt từ atlas portrait/menu ImageGen đã duyệt.
+
+### Alpha 0.4.2 – Gợi ý tương tác
+- F / tên NPC hoặc địa điểm / hoạt động hiện dưới tên khu vực ở HUD trên cùng. Mobile đặt dưới cụm HUD, không che trận đánh ở giữa hay thanh kỹ năng. Chỉ hiện khi có mục tiêu trong tầm; thông báo hệ thống tránh chồng lên gợi ý.

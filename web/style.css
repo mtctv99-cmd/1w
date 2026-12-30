@@ -418,7 +418,7 @@ kbd {
   max-width: 75%;
 }
 .context {
-  top: 61%;
+  top: calc(var(--hud-top) + 38px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -773,8 +773,6 @@ html[data-control="touch"] .context kbd {
   display: none;
 }
 html[data-control="touch"] .context {
-  top: auto;
-  bottom: calc(var(--hud-bottom) + var(--belt-height) + 8px);
   max-width: 90%;
 }
 html[data-control="touch"] .log {
@@ -879,9 +877,6 @@ html[data-control="touch"] .section button {
   .skill .skill-lock {
     top: 19px;
     font-size: 8px;
-  }
-  .context small {
-    display: none;
   }
 }
 @media (max-width: 420px) {
@@ -1741,4 +1736,37 @@ button.portrait canvas {
 }
 .ui-settings-status {
   color: var(--muted);
+}
+
+/* Nearby interaction occupies the upper HUD, never the combat playfield.
+   Keep the existing generated panel art and live target data. */
+.context {
+  --context-offset: 38px;
+  top: calc(var(--hud-top) + var(--context-offset));
+  bottom: auto;
+  max-width: min(300px, calc(100% - var(--play-cut) - 32px));
+  white-space: normal;
+}
+.context b,
+.context small {
+  white-space: nowrap;
+}
+#context:not([hidden]) ~ #toast {
+  top: calc(var(--hud-top) + 93px);
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+  .context { top: calc(var(--hud-top) + 100px); }
+  #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
+}
+@media (min-width: 1120px) and (max-width: 1500px) {
+  #view[data-open-panel="inventory"] .context { top: calc(var(--hud-top) + 100px); }
+  #view[data-open-panel="inventory"] #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
+}
+@media (max-width: 740px) {
+  .context { top: calc(var(--hud-top) + 147px); }
+  #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 202px); }
+}
+@media (orientation: landscape) and (max-height: 410px) {
+  html[data-control="touch"] .context { top: calc(var(--hud-top) + 100px); }
+  html[data-control="touch"] #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
 }
