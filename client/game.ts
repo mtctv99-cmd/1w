@@ -2488,7 +2488,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.14.0 · ${world.name}`;
+  document.title = `1W Alpha 0.15.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {

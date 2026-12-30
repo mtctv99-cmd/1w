@@ -4,18 +4,18 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import prettier from 'prettier';
-const css=fs.readFileSync('web/style.css','utf8'),marker='/* Alpha 0.14 mobile action wheel.';
+const css=fs.readFileSync('web/style.css','utf8'),marker='/* Alpha 0.15 mobile action wheel.';
 assert(css.includes(marker));
 const {ast}=await prettier.__debug.parse(css.slice(css.indexOf(marker)),{parser:'css'});
 const touch='html[data-control="touch"]',norm=s=>s.replace(/\s+/g,' ').trim(),has=s=>n=>n.type==='css-rule'&&norm(n.raws.selector)===norm(s);
-function decl(nodes,sel){
- const n=nodes.find(has(sel));assert(n,'authored rule '+sel);
+function decl(nodes,sel,required=true){
+ const n=nodes.find(has(sel));if(!n&&!required)return {};assert(n,'authored rule '+sel);
  return Object.fromEntries(n.nodes.filter(x=>x.type==='css-decl').map(x=>[x.prop,x.value.text]));
 }
 const base=ast.nodes,land=base.find(n=>n.type==='css-atrule'&&n.name==='media')?.nodes;
 assert(land,'authored short landscape');
 const px=(s,vars)=>Number((s?.startsWith('var(')?vars[s.slice(4,-1)]:s).replace('px',''));
-const merged=(sel,L)=>({...decl(base,sel),...(L?decl(land,sel):{})});
+const merged=(sel,L)=>({...decl(base,sel),...(L?decl(land,sel,false):{})});
 function geometry(L){
  const V=merged(touch,L),cluster=[px(V['--combat-cluster-w'],V),px(V['--combat-cluster-h'],V)];
  const arcRule=merged(touch+' .skill[data-arc],\n'+touch+' .skill[data-empty-arc]',L);
@@ -36,10 +36,13 @@ function geometry(L){
  for(let i=0;i<objects.length;i++)for(let j=i+1;j<objects.length;j++)assert(!overlap(objects[i],objects[j]),'authored overlap '+objects[i].name+'/'+objects[j].name);
  const [p,d,m,...arcs]=objects,center=r=>[r.x+r.w/2,r.y+r.h/2],pc=center(p),dc=center(d),mc=center(m);
  assert.equal(px(V['--wheel-utility-face'],V)/p.w,.5);
- assert(dc[0]<pc[0]&&mc[0]>pc[0]&&dc[1]===pc[1]&&mc[1]===pc[1]);
- assert(Math.abs((pc[0]-dc[0])-(mc[0]-pc[0]))<=6);
- assert(arcs.every(a=>center(a)[1]<pc[1]));
- assert(center(arcs[0])[1]>center(arcs[1])[1]&&center(arcs[3])[1]>center(arcs[2])[1]);
+ assert(pc[0]>=cluster[0]*.70&&pc[1]>=cluster[1]*.65,'attack anchor lower-right, not symmetric arch center');
+ assert(dc[0]<pc[0]&&dc[1]>pc[1]&&mc[0]>pc[0]&&mc[1]<pc[1],'Lướt SW and Ngự NE near attack');
+ assert(Math.hypot(dc[0]-pc[0],dc[1]-pc[1])<=78&&Math.hypot(mc[0]-pc[0],mc[1]-pc[1])<=78,'utilities close to attack');
+ const ac=arcs.map(center);
+ assert(ac.every((p,i)=>i===0||(p[0]>ac[i-1][0]&&p[1]<ac[i-1][1])),'outer arc climbs from lower-left to above attack');
+ assert(ac[0][0]<pc[0]-85&&Math.abs(ac[0][1]-pc[1])<=18&&ac[3][1]<pc[1]-85,'distinct lower-left and top attack positions');
+ assert(ac.slice(0,3).every(p=>p[0]<pc[0]),'outer arc stays left of attack');
  return {cluster,objects};
 }
 const portrait=geometry(false),landscape=geometry(true);
@@ -50,9 +53,9 @@ for(const [w,h] of [[320,568],[360,640],[390,780],[430,932],[568,320],[640,360],
  assert(x+Math.min(...g.objects.map(r=>r.x))>=edge+(w<=350?80:96),'wheel vs left controls authored bound');
  assert(y>=0,'wheel remains inside viewport');
  if(L){
-   // Existing short-landscape sidebar bottom was actual 123px at 568x320.
-   // New wheel starts lower than the already audited old 168px cluster.
-   assert(g.cluster[1]<=168&&y>=h-bottom-168);
+   // Existing shortest landscape minimap/footer was actual bottom123px
+   // at 568×320. Earliest wheel target must leave a gap.
+   assert(g.cluster[1]<=176&&y+Math.min(...g.objects.map(r=>r.y))>=132);
    assert(x>=edge+96+58+8,'room for expanded rail between controls');
  }else{
    // Existing quick rail ends belt + 10px above the cluster.

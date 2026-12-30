@@ -30,8 +30,9 @@ try{
    assert(primary.width>dodge.width&&primary.width>mount.width);
    const center=r=>({x:r.x+r.width/2,y:r.y+r.height/2});
    const main=center(primary),left=center(dodge),right=center(mount);
-   assert(left.x<main.x&&right.x>main.x&&Math.abs(left.y-main.y)<=1&&Math.abs(right.y-main.y)<=1,"Lướt / Ngự must flank same attack center line");
-   assert(Math.abs((main.x-left.x)-(right.x-main.x))<=6,"flank pair visually symmetric");
+   assert(left.x<main.x&&left.y>main.y&&right.x>main.x&&right.y<main.y,"Lướt southwest, Ngự northeast of attack");
+   assert(Math.hypot(left.x-main.x,left.y-main.y)<=78&&Math.hypot(right.x-main.x,right.y-main.y)<=78,"utility pair remains within thumb reach");
+   assert(viewport.width-main.x<=68&&viewport.height-main.y<=72,"primary attack anchored lower-right");
    for(const id of ["dodge","mount"]){
      const visual=await page.locator(`.skill[data-skill="${id}"]`).evaluate(el=>{
        const st=getComputedStyle(el,"::before"),b=el.getBoundingClientRect();
@@ -46,10 +47,9 @@ try{
      assert.equal(await arc.count(),1);
      arcBoxes.push(center(await arc.boundingBox()));
    }
-   assert(arcBoxes.every(a=>a.y<main.y),"outer skills above central attack");
-   assert(arcBoxes.every((a,i)=>i===0||a.x>arcBoxes[i-1].x),"four positions ordered outer arc");
-   assert(arcBoxes[0].y>arcBoxes[1].y&&arcBoxes[3].y>arcBoxes[2].y,"outer arc bends around attack, not horizontal row");
-   assert(arcBoxes[0].x<main.x&&arcBoxes[3].x>main.x,"outer arc straddles attack");
+   assert(arcBoxes.every((a,i)=>i===0||(a.x>arcBoxes[i-1].x&&a.y<arcBoxes[i-1].y)),"four skill centers climb low-left to top");
+   assert(arcBoxes.slice(0,3).every(a=>a.x<main.x),"arc left of attack rather than symmetrical arch");
+   assert(arcBoxes[0].x<main.x-85&&Math.abs(arcBoxes[0].y-main.y)<=18&&arcBoxes[3].y<main.y-85,"outer arc distinct low-left and above-attack endpoints");
    const qRect=rects.find(r=>r.id==="q");if(qRect)assert(primary.width>qRect.width);
    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++)
      assert(!overlaps(rects[i],rects[j]),`button overlap ${rects[i].id}/${rects[j].id}`);
