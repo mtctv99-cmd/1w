@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "revision": "tay_lo-height-candidate-v1",
+  "status": "authored_planned_local_geometry",
+  "zone_id": "thanh_khe_tay_lo",
+  "name": "Thanh Khê Tây Lộ",
+  "space_id": "thanh_khe_exterior",
+  "origin_px": [
+    -1280,
+    -135
+  ],
+  "size_px": [
+    1280,
+    832
+  ],
+  "datum": "sea_level_v1",
+  "spacing_px": 32,
+  "road": {
+    "id": "tay_lo_main",
+    "width_px": 30,
+    "points": [
+      [
+        1280,
+        416
+      ],
+      [
+        1072,
+        416
+      ],
+      [
+        896,
+        390
+      ],
+      [
+        720,
+        385
+      ],
+      [
+        608,
+        385
+      ],
+      [
+        568,
+        354
+      ],
+      [
+        544,
+        300
+      ],
+      [
+        352,
+        248
+      ],
+      [
+        64,
+        224
+      ]
+    ],
+    "relief_profile_x_z": [
+      [
+        0,
+        48
+      ],
+      [
+        64,
+        48
+      ],
+      [
+        352,
+        44
+      ],
+      [
+        544,
+        34
+      ],
+      [
+        720,
+        24
+      ],
+      [
+        896,
+        16
+      ],
+      [
+        1072,
+        8
+      ],
+      [
+        1216,
+        0
+      ],
+      [
+        1280,
+        0
+      ]
+    ],
+    "max_grade": 0.35,
+    "future_west_boundary": "closed"
+  },
+  "upland_controls": [
+    {
+      "id": "northwest_foothill",
+      "center": [
+        230,
+        105
+      ],
+      "radius": [
+        245,
+        125
+      ],
+      "height_delta_px": 66
+    },
+    {
+      "id": "north_ridge",
+      "center": [
+        490,
+        85
+      ],
+      "radius": [
+        170,
+        110
+      ],
+      "height_delta_px": 32
+    },
+    {
+      "id": "east_wooded_hill",
+      "center": [
+        970,
+        120
+      ],
+      "radius": [
+        190,
+        150
+      ],
+      "height_delta_px": 20
+    },
+    {
+      "id": "southwest_lake_rim",
+      "center": [
+        210,
+        435
+      ],
+      "radius": [
+        150,
+        88
+      ],
+      "height_delta_px": 12
+    }
+  ],
+  "temple_terrace": {
+    "id": "tay_lo_temple_terrace",
+    "flat_bounds": [
+      576,
+      160,
+      288,
+      256
+    ],
+    "height_px": 28,
+    "building_bounds": [
+      650,
+      240,
+      112,
+      82
+    ],
+    "entrance_px": [
+      706,
+      337
+    ],
+    "approach_max_grade": 0.35
+  },
+  "lake": {
+    "id": "tay_lo_lake",
+    "name": "Tĩnh Sơn Hồ",
+    "level_px": 14,
+    "outline": [
+      [
+        128,
+        544
+      ],
+      [
+        192,
+        544
+      ],
+      [
+        192,
+        512
+      ],
+      [
+        288,
+        512
+      ],
+      [
+        288,
+        544
+      ],
+      [
+        352,
+        544
+      ],
+      [
+        352,
+        608
+      ],
+      [
+        384,
+        608
+      ],
+      [
+        384,
+        672
+      ],
+      [
+        352,
+        672
+      ],
+      [
+        352,
+        736
+      ],
+      [
+        256,
+        736
+      ],
+      [
+        256,
+        768
+      ],
+      [
+        160,
+        768
+      ],
+      [
+        160,
+        736
+      ],
+      [
+        96,
+        736
+      ],
+      [
+        96,
+        608
+      ],
+      [
+        128,
+        608
+      ]
+    ],
+    "basin": "closed_local_candidate",
+    "macro_basin_ref": null,
+    "outflow": null
+  },
+  "east_seam": {
+    "id": "thanh_khe_west",
+    "global_seam_x": 0,
+    "global_corridor_y": [
+      266,
+      296
+    ],
+    "local_corridor_y": [
+      401,
+      431
+    ],
+    "flat_strip_px": [
+      1216,
+      1280
+    ],
+    "height_px": 0
+  },
+  "lodging_terrace": {
+    "id": "tay_lo_lodging_terrace",
+    "flat_bounds": [
+      448,
+      128,
+      160,
+      192
+    ],
+    "height_px": 28,
+    "building_bounds": [
+      480,
+      186,
+      90,
+      64
+    ],
+    "entrance_px": [
+      525,
+      266
+    ]
+  },
+  "road_branches": [
+    {
+      "id": "rocky_spur",
+      "points": [
+        [
+          352,
+          248
+        ],
+        [
+          336,
+          208
+        ],
+        [
+          312,
+          168
+        ],
+        [
+          288,
+          120
+        ]
+      ],
+      "heights_px": [
+        44,
+        50,
+        58,
+        68
+      ],
+      "width_px": 18
+    },
+    {
+      "id": "south_herb_spur",
+      "points": [
+        [
+          544,
+          300
+        ],
+        [
+          465,
+          380
+        ],
+        [
+          448,
+          480
+        ],
+        [
+          447,
+          620
+        ]
+      ],
+      "heights_px": [
+        28,
+        32,
+        32,
+        30
+      ],
+      "width_px": 18
+    },
+    {
+      "id": "east_herb_spur",
+      "points": [
+        [
+          1072,
+          416
+        ],
+        [
+          1034,
+          528
+        ]
+      ],
+      "heights_px": [
+        8,
+        9
+      ],
+      "width_px": 18
+    },
+    {
+      "id": "temple_approach",
+      "points": [
+        [
+          720,
+          385
+        ],
+        [
+          706,
+          344
+        ],
+        [
+          706,
+          337
+        ]
+      ],
+      "heights_px": [
+        28,
+        28,
+        28
+      ],
+      "width_px": 24
+    },
+    {
+      "id": "lodging_approach",
+      "points": [
+        [
+          544,
+          300
+        ],
+        [
+          525,
+          266
+        ]
+      ],
+      "heights_px": [
+        28,
+        28
+      ],
+      "width_px": 20
+    }
+  ]
+}
