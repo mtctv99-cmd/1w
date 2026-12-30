@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "basis": "Independent manual conservative visual rectangles on actual native generated PNG enlarged nearest-neighbor; actual runtime draw width = footprint+4; no browser screenshot claim. Door is F teleport, not an alpha aperture.",
+  "buildings": [
+    {
+      "zone_id": "thanh_khe_tay_lo",
+      "building_id": "tay_lo_tinh_quan",
+      "runtime_asset": "web/assets/building-waystation-proportional.png",
+      "runtime_sha256": "d6a7e5e38f38d33b8d1f199b6f94177951393349fe59b159956c381591ecb9cb",
+      "door_rect_native": [
+        54,
+        55,
+        78,
+        87
+      ],
+      "usage": "public",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "All 768 actual interior pixels opaque; luma 23.63\u201345.48. Native 132x104; physical 128x96, visible door 24x32, exact centered at proposed x706."
+    },
+    {
+      "zone_id": "thanh_khe_tay_lo",
+      "building_id": "tay_lo_guest_house",
+      "runtime_asset": "web/assets/building-guest-house-west-proportional.png",
+      "runtime_sha256": "28ddfad51ed0c5dec50784126c79c28852ffe630b256bd8c6ac6de1dd68c408f",
+      "door_rect_native": [
+        79,
+        84,
+        109,
+        116
+      ],
+      "usage": "public",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "All 960 actual interior pixels opaque; luma 13.36\u201360.30. Native 180x128; physical176x128, visual doorway30x32; center x492 vs approved portal x488 (4px exact tolerance)."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "home_a",
+      "runtime_asset": "web/assets/building-village-home-modest-proportional.png",
+      "runtime_sha256": "b9fcc463a8926de39ac16f4b52b310fc0529edae236033380a26a42551c7f94c",
+      "door_rect_native": [
+        65,
+        67,
+        87,
+        107
+      ],
+      "usage": "domestic",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "home_c",
+      "runtime_asset": "web/assets/building-village-home-modest-proportional.png",
+      "runtime_sha256": "b9fcc463a8926de39ac16f4b52b310fc0529edae236033380a26a42551c7f94c",
+      "door_rect_native": [
+        65,
+        67,
+        87,
+        107
+      ],
+      "usage": "domestic",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "home_d",
+      "runtime_asset": "web/assets/building-village-home-modest-proportional.png",
+      "runtime_sha256": "b9fcc463a8926de39ac16f4b52b310fc0529edae236033380a26a42551c7f94c",
+      "door_rect_native": [
+        65,
+        67,
+        87,
+        107
+      ],
+      "usage": "domestic",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "home_f",
+      "runtime_asset": "web/assets/building-village-home-modest-proportional.png",
+      "runtime_sha256": "b9fcc463a8926de39ac16f4b52b310fc0529edae236033380a26a42551c7f94c",
+      "door_rect_native": [
+        65,
+        67,
+        87,
+        107
+      ],
+      "usage": "domestic",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "home_b",
+      "runtime_asset": "web/assets/building-village-home-family-proportional.png",
+      "runtime_sha256": "5a4a16110ca5f7bca6511456971d7003119606c511e6bfa2874061d1349b570b",
+      "door_rect_native": [
+        77,
+        59,
+        103,
+        94
+      ],
+      "usage": "domestic",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "home_e",
+      "runtime_asset": "web/assets/building-village-home-family-proportional.png",
+      "runtime_sha256": "5a4a16110ca5f7bca6511456971d7003119606c511e6bfa2874061d1349b570b",
+      "door_rect_native": [
+        77,
+        59,
+        103,
+        94
+      ],
+      "usage": "domestic",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "apothecary",
+      "runtime_asset": "web/assets/building-village-herb-proportional.png",
+      "runtime_sha256": "8f679d0f64f8953a71708f6715b969b21b02f6f11f7b659f29c3c79a612077d8",
+      "door_rect_native": [
+        74,
+        79,
+        99,
+        116
+      ],
+      "usage": "public",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "forge",
+      "runtime_asset": "web/assets/building-village-forge-proportional.png",
+      "runtime_sha256": "e930a2feacb85ac9af2587e865aa5a3f825fc7edeee71b1d938be2ea9b737df8",
+      "door_rect_native": [
+        75,
+        77,
+        102,
+        118
+      ],
+      "usage": "public",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 0.98826; actual source exact crop and pivot verified."
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "tea",
+      "runtime_asset": "web/assets/building-village-tea-proportional.png",
+      "runtime_sha256": "54cc0cf26ba6fa52aa2a150b40661dacb882517c0b05593be5f6a22e858fa45e",
+      "door_rect_native": [
+        90,
+        127,
+        124,
+        171
+      ],
+      "usage": "public",
+      "visible_storeys": 2,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified.",
+      "attic_roof_review": {
+        "room_id": "thanh_khe_tea_attic",
+        "dormer_rect_native": [
+          86,
+          30,
+          120,
+          68
+        ],
+        "notes": "Independently inspected lit dormer under pitched main roof; two facade stories plus reduced actual roof attic, not third full facade storey."
+      }
+    },
+    {
+      "zone_id": "thanh_khe_thon",
+      "building_id": "sect_shrine",
+      "runtime_asset": "web/assets/building-village-shrine-proportional.png",
+      "runtime_sha256": "5b66bf4ab6ea8219f1a08ab9272819d8a14d345d3e8f93bd672e0cfc9b3fedad",
+      "door_rect_native": [
+        62,
+        56,
+        86,
+        88
+      ],
+      "usage": "public",
+      "visible_storeys": 1,
+      "review_method": "opaque_dark_recess",
+      "notes": "Independently visually inspected actual native source sprite at 2x nearest, all measured rect inside recessed entrance; alpha>=230 and luma<=80 fraction 1.00000; actual source exact crop and pivot verified."
+    }
+  ],
+  "browser_review_status": "pending actual Alpha0.19"
+}

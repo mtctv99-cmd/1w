@@ -10,9 +10,17 @@ async function open(path,save=""){
  return {state:()=>read(e.web_state()),save:()=>read(e.web_save()),cmd:c=>call(e.web_command,JSON.stringify(c)),tick:d=>e.web_tick(d)};
 }
 const strip=o=>JSON.parse(JSON.stringify(o,(k,v)=>k==="visual"?undefined:v));
+const layoutChanged=process.argv.includes('--layout-changed');
+// Alpha0.19 deliberately changes town geometry/NPC positions. Keep the full
+// original parity gate for same-layout builds, and independently scope this
+// regression to authoritative combat/movement/field state when comparing
+// actual prior0.18. Full spatial migration is tested separately.
+const combat=o=>{const s=strip(o);return {player:s.player,world_id:s.world_id,mobs:s.mobs,effects:s.effects,cooldowns:s.cooldowns,ground_loot:s.ground_loot,corpses:s.corpses,resource_timers:s.resource_timers,cast_targets:s.cast_targets,traversal:s.traversal,dodge_charge:s.dodge_charge};};
+const compare=(a,b)=>assert.deepEqual(layoutChanged?combat(a):strip(a),layoutChanged?combat(b):b);
+const compareSave=(a,b)=>{if(!layoutChanged){assert.deepEqual(a,b);return}assert.deepEqual(a.player,b.player);assert.deepEqual(a.cooldowns,b.cooldowns);assert.deepEqual(a.zone_states.thanh_khe_ngoai_vuc,b.zone_states.thanh_khe_ngoai_vuc);};
 let a=await open(updated),b=await open(baseline),checks=0;
-function parity(){assert.deepEqual(strip(a.state()),b.state());checks++;}
-function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.deepEqual(strip(r),q);checks++;return r.state;}
+function parity(){compare(a.state(),b.state());checks++;}
+function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.equal(r.ok,q.ok);if(layoutChanged)compare(r.state,q.state);else assert.deepEqual(strip(r),q);checks++;return r.state;}
 function tick(dt){a.tick(dt);b.tick(dt);parity();}
 function wait(s){while(s>.0001){const dt=Math.min(.05,s);tick(dt);s-=dt;}}
 function walk(x,y,global=false){
@@ -34,8 +42,8 @@ const first=m.visual.hurt_seq,priorHp=m.hp;
 cmd({type:"skill",slot:"q",x:m.x,y:m.y});
 m=mob();assert(m.hp>0&&m.hp<priorHp);assert.equal(m.visual.hurt_seq,first+1);assert.equal(m.visual.hurt_facing,m.visual.facing);assert(Math.abs(m.visual.hurt_remaining-.22)<.001);
 cmd({type:"skill",slot:"q",x:m.x,y:m.y},false);assert.equal(mob().visual.hurt_seq,first+1);
-const save=a.save();assert.deepEqual(save,b.save());assert(!JSON.stringify(save).includes('"visual"'));
-a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(save));parity();assert.deepEqual(mob().visual,neutral);
+const save=a.save();compareSave(save,b.save());assert(!JSON.stringify(save).includes('"visual"'));
+a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(layoutChanged?b.save():save));parity();assert.deepEqual(mob().visual,neutral);
 const beforeCult=a.state().player.cultivation;
 for(let i=0;i<6&&mob().hp>0;i++){
  wait(1.45);m=mob();cmd({type:"skill",slot:"q",x:m.x,y:m.y});

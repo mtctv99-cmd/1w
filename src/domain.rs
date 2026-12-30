@@ -24,6 +24,8 @@ use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 mod storage;
 #[path="traversal.rs"]
 mod traversal;
+#[path="village_migration.rs"]
+mod village_migration;
 
 pub const MAX_HP: f32 = 100.0;
 pub const MAX_QI: f32 = 100.0;
@@ -45,6 +47,8 @@ pub struct Building {
     pub id: String,
     pub name: String,
     pub kind: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub art_key: Option<String>,
     pub x: f32,
     pub y: f32,
     pub w: f32,
@@ -929,6 +933,8 @@ pub struct Log {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SaveData {
+    #[serde(default,skip_serializing_if="village_migration::is_legacy_revision")]
+    pub village_layout_revision:u32,
     pub player: Player,
     pub logs: Vec<Log>,
     pub next_id: u64,
@@ -1162,6 +1168,9 @@ pub struct Game {
 }
 impl Game {
     pub fn new(world: World, save: Option<SaveData>) -> Self {
+        Self::try_new(world,save).expect("valid game save or reviewed layout migration")
+    }
+    pub fn try_new(world: World, mut save: Option<SaveData>) -> Result<Self,String> {
         let starting_id = world.id.clone();
         let mut worlds = BTreeMap::from([(starting_id.clone(), world)]);
         for &(id, _) in world_registry::ACTIVE_WORLDS {
@@ -1178,6 +1187,14 @@ impl Game {
             while y<=high{
                 assert!((za.ground_z(x-oa[0],y-oa[1])-zb.ground_z(x-ob[0],y-ob[1])).abs()<0.001,"elevation seam mismatch {a}–{b}");
                 y+=1.;
+            }
+        }
+        let mut migration=village_migration::MigrationReport::default();
+        if let Some(s)=save.as_mut(){
+            if s.village_layout_revision>village_migration::CURRENT_LAYOUT_REVISION{return Err(format!("Bản lưu thuộc bố cục mới hơn ({}).",s.village_layout_revision));}
+            if village_migration::CURRENT_LAYOUT_REVISION==village_migration::TARGET_REV&&s.village_layout_revision!=village_migration::TARGET_REV{
+                let legacy=village_migration::LegacyLayout::load();
+                migration=village_migration::migrate(s,&worlds,&legacy).map_err(|e|format!("Không thể di chuyển bản lưu làng từ {}: {e}",legacy.legacy_source_revision))?;
             }
         }
         let requested_id = save
@@ -1279,7 +1296,12 @@ impl Game {
                 "world",
             );
         }
-        g
+        if migration.moved.iter().any(|m|m.kind=="player"){
+            g.note("Bố cục Thanh Khê Thôn đã đổi. Vị trí cũ không còn an toàn; đã chuyển tới điểm đi được trong cùng khu vực hoặc tầng.","world");
+        }else if migration.moved.iter().any(|m|matches!(m.kind,"ground"|"corpse")){
+            g.note("Bố cục Thanh Khê Thôn đã đổi. Vật phẩm rơi bị chặn được chuyển tới điểm có thể nhặt trong cùng khu vực.","world");
+        }
+        Ok(g)
     }
     pub fn snapshot(&self) -> State {
         let speed = if self.player.alive && self.input_age < 0.35 {
@@ -1336,6 +1358,7 @@ impl Game {
             },
         );
         SaveData {
+            village_layout_revision: village_migration::CURRENT_LAYOUT_REVISION, // activate final revision only after authored geometry release
             player: self.player.clone(),
             logs: self.logs.clone(),
             next_id: self.next_id,
@@ -2455,8 +2478,12 @@ mod tests {
         assert_eq!(g.mobs[0].hp,85.);
         assert!(g.effects.last().unwrap().tx<g.player.x);
         for _ in 0..4{g.tick(0.1);}
-        walk_to(&mut g,775.,281.);walk_to(&mut g,775.,225.);walk_to(&mut g,796.,225.);walk_to(&mut g,796.,228.);
+        // Current home_b lies between the dummy and this walkable southeast
+        // lane. Keep the original in-range-but-obstructed aim contract.
+        let blocked=[844.,458.];
+        route_to(&mut g,blocked);
         assert!(distance(g.player.x,g.player.y,g.mobs[0].x,g.mobs[0].y)<135.);
+        assert!(!npc::segment_clear(&g.world,[g.player.x,g.player.y],[g.mobs[0].x,g.mobs[0].y]));
         assert!(!g.snapshot().cast_targets["q"].contains(&String::from("dummy")));
         assert!(g.command(cast("q",auto("dummy"))).is_err());
         g.command(cast("q",Some(CastAim::Pointer{x:796.,y:360.}))).unwrap();
@@ -2510,8 +2537,16 @@ mod tests {
             let exit=target.pois.iter().find(|p|p.target_world.as_deref()==Some(TOWN_ID)).unwrap();
             let [rx,ry]=exit.target_spawn.unwrap();
             assert!(!town.blocked(rx,ry),"return blocked {}",exit.id);
-            assert!(distance(door.x,door.y,rx,ry)>34.,"exterior reverse trigger {}",door.id);
-            assert!(distance(exit.x,exit.y,x,y)>34.,"interior reverse trigger {}",exit.id);
+            assert!(distance(door.x,door.y,rx,ry)<=34.,"exterior return within physical entrance reach {}",door.id);
+            assert!(distance(exit.x,exit.y,x,y)<=34.,"interior landing within physical exit reach {}",exit.id);
+            let mut game=Game::new(World::load(),None);
+            route_to(&mut game,[door.x,door.y]);
+            game.command(Command::Interact).unwrap();assert_eq!(game.world.id,target.id);
+            game.tick(0.2);assert_eq!(game.world.id,target.id,"must not auto-exit");
+            walk_poi(&mut game,&exit.id);
+            game.command(Command::Interact).unwrap();assert_eq!(game.world.id,TOWN_ID);
+            assert_eq!([game.player.x,game.player.y],[rx,ry]);
+            game.tick(0.2);assert_eq!(game.world.id,TOWN_ID,"must not auto-enter");
             assert!(target.width<=512. && target.height<=512.);
         }
         assert_eq!(found,town.buildings.iter().map(|b|b.id.clone()).collect());
@@ -2521,24 +2556,24 @@ mod tests {
         let mut g=Game::new(World::load(),None);
         let inventory=g.player.inventory.clone();
         assert!(g.command(Command::Interact).is_err());
-        walk_to(&mut g,519.,281.);walk_to(&mut g,504.,281.);walk_to(&mut g,504.,198.);
+        walk_poi(&mut g,"tea_entrance");
         g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,"thanh_khe_tea_ground");
         assert_eq!(g.world.interior.as_ref().unwrap().floor,0);
-        assert_eq!([g.player.x,g.player.y],[160.,192.]);
+        assert_eq!([g.player.x,g.player.y],[112.,176.]);
         assert_eq!(g.player.inventory,inventory);
         let stones=g.player.spirit_stones;
-        walk_to(&mut g,160.,106.);walk_to(&mut g,65.,105.);
+        walk_poi(&mut g,"tea_innkeeper");
         g.command(Command::Trade{action:"buy_pill".into()}).unwrap();
         assert!(g.player.spirit_stones<stones);
-        walk_to(&mut g,160.,106.);walk_to(&mut g,264.,106.);
+        walk_poi(&mut g,"tea_stair_up");
         g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,"thanh_khe_tea_second");
         assert_eq!(g.world.interior.as_ref().unwrap().floor,1);
         assert!(g.world.blocked(8.,72.)); // wall
-        assert!(g.world.blocked(186.,174.)); // furniture
-        walk_to(&mut g,186.,137.);
-        g.command(Command::Skill{slot:"e".into(),x:186.,y:137.}).unwrap();
+        assert!(g.world.blocked(166.,152.)); // actual bed furniture
+        walk_poi(&mut g,"tea_guest_bed_b");
+        g.command(Command::Skill{slot:"e".into(),x:166.,y:115.}).unwrap();
         let qi=g.player.qi;let cultivation=g.player.cultivation;
         g.command(Command::Interact).unwrap();
         assert!(g.player.resting);
@@ -2561,33 +2596,33 @@ mod tests {
         assert_eq!(g.player.inventory,save.player.inventory);
         assert_eq!([g.player.x,g.player.y],[save.player.x,save.player.y]);
         assert!(!g.player.resting);
-        walk_to(&mut g,52.,137.);walk_to(&mut g,52.,90.);
+        walk_poi(&mut g,"tea_stair_attic");
         g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,"thanh_khe_tea_attic");
         assert_eq!(g.world.interior.as_ref().unwrap().floor,2);
-        walk_to(&mut g,202.,90.);g.command(Command::Interact).unwrap();
+        walk_poi(&mut g,"tea_attic_down");g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,"thanh_khe_tea_second");
-        walk_to(&mut g,202.,130.);walk_to(&mut g,202.,90.);g.command(Command::Interact).unwrap();
+        walk_poi(&mut g,"tea_stair_down");g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,"thanh_khe_tea_ground");
-        walk_to(&mut g,160.,106.);walk_to(&mut g,160.,231.);g.command(Command::Interact).unwrap();
+        walk_poi(&mut g,"tea_exit");g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,TOWN_ID);
-        assert_eq!([g.player.x,g.player.y],[472.,218.]);
-        walk_to(&mut g,472.,281.);walk_to(&mut g,272.,281.);walk_to(&mut g,272.,240.);
+        assert_eq!([g.player.x,g.player.y],[486.,230.]);
+        walk_poi(&mut g,"home_d_entrance");
         g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,"thanh_khe_home_d_ground");
-        walk_to(&mut g,42.,125.);g.command(Command::Interact).unwrap();
+        walk_poi(&mut g,"home_guest_bed");g.command(Command::Interact).unwrap();
         assert!(g.player.resting);
-        walk_to(&mut g,96.,130.);assert!(!g.player.resting);
-        walk_to(&mut g,96.,169.);g.command(Command::Interact).unwrap();
+        route_to(&mut g,[80.,112.]);assert!(!g.player.resting);
+        walk_poi(&mut g,"home_exit");g.command(Command::Interact).unwrap();
         assert_eq!(g.world.id,TOWN_ID);
-        assert_eq!([g.player.x,g.player.y],[272.,275.]);
+        assert_eq!([g.player.x,g.player.y],[892.,688.]);
     }
     #[test]
     fn village_planned_roads_and_doors_clear_real_colliders() {
         let world = World::load();
         let design = world.design.as_ref().expect("planned village data");
         assert_eq!(world.macro_position,[6300,4100]);
-        assert_eq!(design.road_graph.len(),24);
+        assert_eq!(design.road_graph.len(),25);
         for road in &design.road_graph {
             for pair in road.points.windows(2) {
                 let [a,b] = pair[0];
@@ -2644,7 +2679,8 @@ mod tests {
         let w = World::load();
         assert!(w.blocked(120., 180.));
         assert!(!w.blocked(120., 280.));
-        assert!(w.blocked(300., 205.))
+        let b=w.buildings.iter().find(|b|b.id=="home_a").unwrap();
+        assert!(w.blocked(b.x+b.w/2.,b.y+b.h/2.))
     }
     #[test]
     fn breakthrough_validated() {
@@ -2665,8 +2701,7 @@ mod tests {
             })
             .is_err()
         );
-        g.player.x = 640.;
-        g.player.y = 227.;
+        walk_poi(&mut g,"herb_npc");
         g.command(Command::Craft {
             recipe: "pill".into(),
         })
@@ -2720,6 +2755,50 @@ mod tests {
             "stuck walking to ({x}, {y}) from ({}, {})",
             g.player.x, g.player.y
         );
+    }
+
+    // Resolve actual content by stable ID, then navigate the authoritative
+    // collider lattice using ordinary movement commands (never teleport).
+    pub(super) fn route_to(g:&mut Game,target:[f32;2]){
+        let start=[g.player.x,g.player.y];let world=&g.world;
+        assert!(!world.blocked(target[0],target[1]),"blocked target {target:?}");
+        if npc::segment_clear(world,start,target){walk_to(g,target[0],target[1]);return}
+        let cols=(world.width/4.).floor() as usize+1;let rows=(world.height/4.).floor() as usize+1;
+        let xy=|i:usize|[(i%cols) as f32*4.,(i/cols) as f32*4.];
+        let near=|p:[f32;2]| (0..cols*rows).filter(|&i| {
+            let q=xy(i);distance(p[0],p[1],q[0],q[1])<=8.&&npc::segment_clear(world,p,q)
+        }).min_by(|&a,&b|{let a=xy(a);let b=xy(b);
+            distance(p[0],p[1],a[0],a[1]).total_cmp(&distance(p[0],p[1],b[0],b[1]))}).expect("valid grid anchor");
+        let src=near(start);let dst=near(target);let mut prev=vec![usize::MAX;cols*rows];
+        prev[src]=src;let mut queue=std::collections::VecDeque::from([src]);
+        while let Some(i)=queue.pop_front(){
+            if i==dst{break}
+            let (x,y)=((i%cols) as i32,(i/cols) as i32);
+            for (dx,dy) in [(1,0),(-1,0),(0,1),(0,-1)]{
+                let (a,b)=(x+dx,y+dy);
+                if a<0||b<0||a>=cols as i32||b>=rows as i32{continue}
+                let j=b as usize*cols+a as usize;
+                if prev[j]==usize::MAX&&npc::segment_clear(world,xy(i),xy(j)){
+                    prev[j]=i;queue.push_back(j)
+                }
+            }
+        }
+        assert_ne!(prev[dst],usize::MAX,"unreachable target {target:?}");
+        let mut path=vec![target];let mut i=dst;
+        while i!=src{path.push(xy(i));i=prev[i]}path.push(xy(src));path.reverse();
+        // Compress straight clear segments to avoid unnecessary tick overhead.
+        let mut points=vec![];let mut p=start;let mut i=0;
+        while i<path.len(){
+            let mut end=i;
+            while end+1<path.len()&&npc::segment_clear(world,p,path[end+1]){end+=1}
+            p=path[end];points.push(p);i=end+1;
+        }
+        for [x,y] in points{walk_to(g,x,y)}
+    }
+    pub(super) fn walk_poi(g:&mut Game,id:&str){
+        let p=g.world.pois.iter().find(|p|p.id==id).expect("stable POI");
+        route_to(g,[p.x,p.y]);
+        assert_eq!(g.world.nearby(g.player.x,g.player.y,None,34.).unwrap().id,id);
     }
 
     fn reach_town_gate(g: &mut Game) {
@@ -3118,9 +3197,7 @@ mod tests {
             })
             .is_err()
         );
-        walk_to(&mut g, 519., 281.);
-        walk_to(&mut g, 959., 281.);
-        walk_to(&mut g, 959., 180.);
+        walk_poi(&mut g,"ore_a");
         // Legitimate mining (actual production node, repeated regrowth) supplies ore.
         for _ in 0..6 {
             g.command(Command::Interact).unwrap();
@@ -3129,9 +3206,7 @@ mod tests {
         }
         assert_eq!(g.player.inventory["ore"], 6);
         assert_eq!(g.player.profession_xp["mining"], 6);
-        walk_to(&mut g, 959., 281.);
-        walk_to(&mut g, 855., 281.);
-        walk_to(&mut g, 855., 218.);
+        walk_poi(&mut g,"forge_npc");
         for weapon in ["blade", "fan", "seal"] {
             g.command(Command::Craft {
                 recipe: weapon.into(),
@@ -3150,8 +3225,7 @@ mod tests {
         );
         assert_eq!(g.player.profession_xp["smithing"], 9);
         // Real dummy can be attacked with every acquired weapon.
-        walk_to(&mut g, 855., 281.);
-        walk_to(&mut g, 775., 360.);
+        route_to(&mut g,[775.,360.]);
         let before = g.player.cultivation;
         for (weapon, effect) in [
             ("blade", "blade_slash"),
@@ -3300,18 +3374,14 @@ mod tests {
             step_seconds(&mut g, 19.);
         }
         assert_eq!(g.player.profession_xp["herbalism"], 3);
-        walk_to(&mut g, 952., 281.);
-        walk_to(&mut g, 640., 281.);
-        walk_to(&mut g, 640., 227.);
+        walk_poi(&mut g,"herb_npc");
         g.command(Command::Craft {
             recipe: "pill".into(),
         })
         .unwrap();
         assert_eq!(g.player.profession_xp["alchemy"], 3);
         assert_eq!(g.player.inventory["herb"], 1);
-        walk_to(&mut g, 640., 281.);
-        walk_to(&mut g, 504., 281.);
-        walk_to(&mut g, 504., 218.);
+        walk_poi(&mut g,"trader");
         g.command(Command::Trade {
             action: "sell_herb".into(),
         })

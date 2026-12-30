@@ -1,16 +1,16 @@
 {
   "id": "thanh_khe_home_c_ground",
   "name": "Nhà dân xóm Bắc · Tầng trệt",
-  "width": 192,
-  "height": 192,
+  "width": 160,
+  "height": 160,
   "tile_size": 16,
   "macro_position": [
     6300,
     4100
   ],
   "spawn": [
-    96.0,
-    128
+    80.0,
+    112
   ],
   "river": {
     "x": -100,
@@ -24,10 +24,10 @@
     {
       "id": "home_c_bed",
       "kind": "interior-bed",
-      "x": 44,
-      "y": 90,
+      "x": 116,
+      "y": 79,
       "radius": 0,
-      "art_width": 48,
+      "art_width": 40,
       "block_size": [
         36,
         24
@@ -36,34 +36,34 @@
     {
       "id": "home_c_shelf",
       "kind": "interior-shelf",
-      "x": 44,
-      "y": 58,
+      "x": 80,
+      "y": 46,
       "radius": 0,
-      "art_width": 38,
+      "art_width": 30,
       "block_size": [
-        28,
+        26,
         10
       ]
     },
     {
       "id": "home_c_hearth",
       "kind": "interior-hearth",
-      "x": 144,
-      "y": 57,
+      "x": 40,
+      "y": 49,
       "radius": 0,
-      "art_width": 46,
+      "art_width": 38,
       "block_size": [
-        36,
+        34,
         16
       ]
     },
     {
       "id": "home_c_table",
       "kind": "interior-table",
-      "x": 142,
-      "y": 109,
+      "x": 49,
+      "y": 87,
       "radius": 0,
-      "art_width": 46,
+      "art_width": 38,
       "block_size": [
         32,
         18
@@ -72,10 +72,10 @@
     {
       "id": "home_c_chair",
       "kind": "interior-chair",
-      "x": 168,
-      "y": 110,
+      "x": 26,
+      "y": 88,
       "radius": 0,
-      "art_width": 23,
+      "art_width": 19,
       "block_size": [
         13,
         11
@@ -84,10 +84,10 @@
     {
       "id": "home_c_chest",
       "kind": "interior-chest",
-      "x": 48,
-      "y": 149,
+      "x": 120,
+      "y": 115,
       "radius": 0,
-      "art_width": 36,
+      "art_width": 30,
       "block_size": [
         26,
         14
@@ -96,18 +96,18 @@
     {
       "id": "home_c_threshold",
       "kind": "interior-door-open",
-      "x": 96.0,
-      "y": 175,
+      "x": 80,
+      "y": 127,
       "radius": 0,
       "art_width": 36
     },
     {
       "id": "home_c_entry_rug",
       "kind": "interior-rug",
-      "x": 96.0,
-      "y": 166,
+      "x": 80,
+      "y": 119,
       "radius": 0,
-      "art_width": 48
+      "art_width": 36
     }
   ],
   "pois": [
@@ -115,21 +115,21 @@
       "id": "home_c_bed_rest",
       "name": "Nghỉ tại giường",
       "kind": "rest",
-      "x": 44,
-      "y": 116,
+      "x": 116,
+      "y": 99,
       "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
     },
     {
       "id": "home_c_exit",
       "name": "Ra đường làng",
       "kind": "door",
-      "x": 96.0,
-      "y": 169,
+      "x": 80,
+      "y": 121,
       "description": "Qua cửa trở lại sân hoặc ngõ làng.",
       "target_world": "thanh_khe_thon",
       "target_spawn": [
-        304,
-        116
+        728,
+        678
       ]
     }
   ],
@@ -141,13 +141,13 @@
     "floor_bounds": [
       16,
       32,
-      160,
-      144
+      128,
+      96
     ],
     "access": "public_demo",
     "household_anchor": [
-      96,
-      116
+      80,
+      104
     ]
   }
 }

@@ -1,0 +1,1139 @@
+{
+  "schema_version": 1,
+  "status": "candidate_layout_not_runtime_validated",
+  "zone_id": "thanh_khe_thon",
+  "macro_anchor": [
+    6300,
+    4100
+  ],
+  "exterior_origin_px": [
+    0,
+    0
+  ],
+  "bounds_px": [
+    0,
+    0,
+    1024,
+    704
+  ],
+  "tile_px": 16,
+  "proportion_contract": {
+    "minimum_exterior_wall_margin_px": 8,
+    "player_collision_radius_px": 5,
+    "modest_home_ext": [
+      144,
+      112
+    ],
+    "family_home_ext": [
+      176,
+      128
+    ],
+    "doors_home_visual_min": [
+      20,
+      30
+    ],
+    "doors_public_visual_min": [
+      24,
+      32
+    ],
+    "door_center_tolerance_px": 4,
+    "interior_floor_resize_requires_furniture_reflow": true
+  },
+  "fixed_ids_and_anchors": [
+    "world_gate",
+    "town_west_path",
+    "spawn",
+    "herb_west_bank",
+    "herb_a",
+    "herb_b",
+    "ore_a",
+    "ore_b",
+    "dummy",
+    "river",
+    "bridges",
+    "all building IDs",
+    "all door+interior IDs",
+    "all NPC IDs",
+    "all resource IDs",
+    "all household IDs"
+  ],
+  "buildings": [
+    {
+      "id": "tea",
+      "old_bounds": [
+        448,
+        112,
+        112,
+        74
+      ],
+      "proposed_bounds": [
+        396,
+        18,
+        208,
+        176
+      ],
+      "target_floor_size": [
+        192,
+        160
+      ],
+      "old_door": [
+        504,
+        198
+      ],
+      "proposed_door": [
+        500,
+        212
+      ],
+      "proposed_return": [
+        486,
+        230
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        192,
+        160
+      ],
+      "target_ground_room_extent": [
+        224,
+        224
+      ],
+      "target_ground_spawn_candidate": [
+        112.0,
+        176
+      ]
+    },
+    {
+      "id": "apothecary",
+      "old_bounds": [
+        584,
+        120,
+        111,
+        75
+      ],
+      "proposed_bounds": [
+        624,
+        50,
+        176,
+        144
+      ],
+      "target_floor_size": [
+        160,
+        128
+      ],
+      "old_door": [
+        640,
+        211
+      ],
+      "proposed_door": [
+        712,
+        212
+      ],
+      "proposed_return": [
+        698,
+        230
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        160,
+        128
+      ],
+      "target_ground_room_extent": [
+        192,
+        192
+      ],
+      "target_ground_spawn_candidate": [
+        96.0,
+        144
+      ]
+    },
+    {
+      "id": "forge",
+      "old_bounds": [
+        800,
+        104,
+        110,
+        82
+      ],
+      "proposed_bounds": [
+        820,
+        16,
+        176,
+        144
+      ],
+      "target_floor_size": [
+        160,
+        128
+      ],
+      "old_door": [
+        855,
+        202
+      ],
+      "proposed_door": [
+        908,
+        178
+      ],
+      "proposed_return": [
+        894,
+        196
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        160,
+        128
+      ],
+      "target_ground_room_extent": [
+        192,
+        192
+      ],
+      "target_ground_spawn_candidate": [
+        96.0,
+        144
+      ]
+    },
+    {
+      "id": "home_a",
+      "old_bounds": [
+        336,
+        138,
+        96,
+        70
+      ],
+      "proposed_bounds": [
+        216,
+        22,
+        144,
+        112
+      ],
+      "target_floor_size": [
+        128,
+        96
+      ],
+      "old_door": [
+        384,
+        226
+      ],
+      "proposed_door": [
+        288,
+        152
+      ],
+      "proposed_return": [
+        288,
+        164
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "target_ground_room_extent": [
+        160,
+        160
+      ],
+      "target_ground_spawn_candidate": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "id": "home_b",
+      "old_bounds": [
+        354,
+        404,
+        96,
+        70
+      ],
+      "proposed_bounds": [
+        656,
+        382,
+        176,
+        128
+      ],
+      "target_floor_size": [
+        160,
+        112
+      ],
+      "old_door": [
+        402,
+        492
+      ],
+      "proposed_door": [
+        744,
+        528
+      ],
+      "proposed_return": [
+        744,
+        540
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        160,
+        112
+      ],
+      "target_ground_room_extent": [
+        192,
+        176
+      ],
+      "target_ground_spawn_candidate": [
+        96.0,
+        128
+      ]
+    },
+    {
+      "id": "sect_shrine",
+      "old_bounds": [
+        512,
+        536,
+        98,
+        64
+      ],
+      "proposed_bounds": [
+        464,
+        528,
+        144,
+        112
+      ],
+      "target_floor_size": [
+        128,
+        96
+      ],
+      "old_door": [
+        561,
+        618
+      ],
+      "proposed_door": [
+        536,
+        658
+      ],
+      "proposed_return": [
+        536,
+        676
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "target_ground_room_extent": [
+        160,
+        160
+      ],
+      "target_ground_spawn_candidate": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "id": "home_c",
+      "old_bounds": [
+        216,
+        30,
+        96,
+        70
+      ],
+      "proposed_bounds": [
+        656,
+        542,
+        144,
+        112
+      ],
+      "target_floor_size": [
+        128,
+        96
+      ],
+      "old_door": [
+        264,
+        116
+      ],
+      "proposed_door": [
+        728,
+        672
+      ],
+      "proposed_return": [
+        728,
+        678
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "target_ground_room_extent": [
+        160,
+        160
+      ],
+      "target_ground_spawn_candidate": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "id": "home_d",
+      "old_bounds": [
+        224,
+        152,
+        96,
+        70
+      ],
+      "proposed_bounds": [
+        820,
+        554,
+        144,
+        112
+      ],
+      "target_floor_size": [
+        128,
+        96
+      ],
+      "old_door": [
+        272,
+        240
+      ],
+      "proposed_door": [
+        892,
+        684
+      ],
+      "proposed_return": [
+        892,
+        688
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "target_ground_room_extent": [
+        160,
+        160
+      ],
+      "target_ground_spawn_candidate": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "id": "home_e",
+      "old_bounds": [
+        236,
+        408,
+        96,
+        70
+      ],
+      "proposed_bounds": [
+        208,
+        394,
+        176,
+        128
+      ],
+      "target_floor_size": [
+        160,
+        112
+      ],
+      "old_door": [
+        284,
+        496
+      ],
+      "proposed_door": [
+        296,
+        540
+      ],
+      "proposed_return": [
+        296,
+        550
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        160,
+        112
+      ],
+      "target_ground_room_extent": [
+        192,
+        176
+      ],
+      "target_ground_spawn_candidate": [
+        96.0,
+        128
+      ]
+    },
+    {
+      "id": "home_f",
+      "old_bounds": [
+        342,
+        24,
+        96,
+        70
+      ],
+      "proposed_bounds": [
+        852,
+        410,
+        144,
+        112
+      ],
+      "target_floor_size": [
+        128,
+        96
+      ],
+      "old_door": [
+        390,
+        112
+      ],
+      "proposed_door": [
+        924,
+        540
+      ],
+      "proposed_return": [
+        924,
+        548
+      ],
+      "target_ground_room_bounds": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "target_ground_room_extent": [
+        160,
+        160
+      ],
+      "target_ground_spawn_candidate": [
+        80.0,
+        112
+      ]
+    }
+  ],
+  "road_graph": [
+    {
+      "id": "main",
+      "width": 30,
+      "points": [
+        [
+          8,
+          281
+        ],
+        [
+          220,
+          281
+        ],
+        [
+          286,
+          270
+        ],
+        [
+          358,
+          270
+        ],
+        [
+          414,
+          286
+        ],
+        [
+          660,
+          286
+        ],
+        [
+          734,
+          280
+        ],
+        [
+          820,
+          267
+        ],
+        [
+          900,
+          267
+        ],
+        [
+          958,
+          281
+        ],
+        [
+          1004,
+          281
+        ]
+      ]
+    },
+    {
+      "id": "north_river_lane",
+      "width": 18,
+      "points": [
+        [
+          204,
+          281
+        ],
+        [
+          204,
+          152
+        ],
+        [
+          288,
+          152
+        ]
+      ]
+    },
+    {
+      "id": "north_front_lane",
+      "width": 20,
+      "points": [
+        [
+          204,
+          244
+        ],
+        [
+          500,
+          244
+        ]
+      ]
+    },
+    {
+      "id": "tea_front",
+      "width": 24,
+      "points": [
+        [
+          500,
+          212
+        ],
+        [
+          500,
+          244
+        ],
+        [
+          500,
+          286
+        ]
+      ]
+    },
+    {
+      "id": "herb_front",
+      "width": 24,
+      "points": [
+        [
+          712,
+          212
+        ],
+        [
+          712,
+          250
+        ],
+        [
+          734,
+          280
+        ]
+      ]
+    },
+    {
+      "id": "forge_lane",
+      "width": 24,
+      "points": [
+        [
+          908,
+          178
+        ],
+        [
+          908,
+          247
+        ],
+        [
+          900,
+          267
+        ]
+      ]
+    },
+    {
+      "id": "ore_a_lane",
+      "width": 18,
+      "points": [
+        [
+          936,
+          280
+        ],
+        [
+          936,
+          216
+        ],
+        [
+          959,
+          180
+        ]
+      ]
+    },
+    {
+      "id": "market_lane",
+      "width": 24,
+      "points": [
+        [
+          418,
+          350
+        ],
+        [
+          660,
+          350
+        ]
+      ]
+    },
+    {
+      "id": "market_spine",
+      "width": 24,
+      "points": [
+        [
+          519,
+          286
+        ],
+        [
+          519,
+          410
+        ]
+      ]
+    },
+    {
+      "id": "training_lane",
+      "width": 24,
+      "points": [
+        [
+          796,
+          281
+        ],
+        [
+          796,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "east_herb_lane",
+      "width": 20,
+      "points": [
+        [
+          952,
+          281
+        ],
+        [
+          952,
+          384
+        ]
+      ]
+    },
+    {
+      "id": "south_back_lane",
+      "width": 18,
+      "points": [
+        [
+          204,
+          281
+        ],
+        [
+          196,
+          374
+        ],
+        [
+          196,
+          532
+        ],
+        [
+          204,
+          544
+        ]
+      ]
+    },
+    {
+      "id": "south_shared_lane",
+      "width": 24,
+      "points": [
+        [
+          8,
+          544
+        ],
+        [
+          204,
+          544
+        ],
+        [
+          296,
+          546
+        ],
+        [
+          448,
+          546
+        ],
+        [
+          470,
+          466
+        ],
+        [
+          519,
+          410
+        ]
+      ]
+    },
+    {
+      "id": "south_home_e",
+      "width": 18,
+      "points": [
+        [
+          296,
+          540
+        ],
+        [
+          296,
+          546
+        ]
+      ]
+    },
+    {
+      "id": "farm_lane",
+      "width": 18,
+      "points": [
+        [
+          343,
+          546
+        ],
+        [
+          343,
+          616
+        ],
+        [
+          320,
+          616
+        ]
+      ]
+    },
+    {
+      "id": "shrine_lane",
+      "width": 18,
+      "points": [
+        [
+          519,
+          410
+        ],
+        [
+          561,
+          496
+        ],
+        [
+          452,
+          496
+        ],
+        [
+          452,
+          658
+        ],
+        [
+          536,
+          658
+        ]
+      ]
+    },
+    {
+      "id": "west_bank_lane",
+      "width": 22,
+      "points": [
+        [
+          36,
+          281
+        ],
+        [
+          36,
+          544
+        ]
+      ]
+    },
+    {
+      "id": "west_herb_lane",
+      "width": 16,
+      "points": [
+        [
+          36,
+          464
+        ],
+        [
+          65,
+          464
+        ]
+      ]
+    },
+    {
+      "id": "east_fringe_lane",
+      "width": 16,
+      "points": [
+        [
+          896,
+          281
+        ],
+        [
+          896,
+          356
+        ],
+        [
+          842,
+          376
+        ],
+        [
+          842,
+          540
+        ],
+        [
+          810,
+          550
+        ],
+        [
+          810,
+          684
+        ]
+      ]
+    },
+    {
+      "id": "east_home_b",
+      "width": 16,
+      "points": [
+        [
+          842,
+          528
+        ],
+        [
+          744,
+          528
+        ]
+      ]
+    },
+    {
+      "id": "east_home_f",
+      "width": 16,
+      "points": [
+        [
+          842,
+          540
+        ],
+        [
+          924,
+          540
+        ]
+      ]
+    },
+    {
+      "id": "east_home_c",
+      "width": 16,
+      "points": [
+        [
+          810,
+          672
+        ],
+        [
+          728,
+          672
+        ]
+      ]
+    },
+    {
+      "id": "east_home_d",
+      "width": 16,
+      "points": [
+        [
+          810,
+          684
+        ],
+        [
+          892,
+          684
+        ]
+      ]
+    },
+    {
+      "id": "east_ore_b_lane",
+      "width": 16,
+      "points": [
+        [
+          924,
+          540
+        ],
+        [
+          1008,
+          540
+        ],
+        [
+          1008,
+          626
+        ],
+        [
+          984,
+          626
+        ]
+      ]
+    },
+    {
+      "id": "orchard_lane",
+      "width": 16,
+      "points": [
+        [
+          448,
+          546
+        ],
+        [
+          452,
+          620
+        ]
+      ]
+    }
+  ],
+  "retired_road_remap": {
+    "north_rear_lane": "north_river_lane",
+    "north_alley": "north_front_lane",
+    "north_front_home_a": "north_river_lane",
+    "south_home_b": "east_home_b"
+  },
+  "poi_relocation": {
+    "trader": [
+      500,
+      234
+    ],
+    "herb_npc": [
+      712,
+      234
+    ],
+    "forge_npc": [
+      908,
+      200
+    ]
+  },
+  "fixed_poi_exceptions": {
+    "altar": [
+      561,
+      496
+    ]
+  },
+  "lot_relocation": {
+    "farm_vegetables": [
+      392,
+      424,
+      55,
+      39
+    ],
+    "farm_herbs": [
+      392,
+      500,
+      72,
+      28
+    ],
+    "forge_yard": [
+      820,
+      199,
+      176,
+      48
+    ],
+    "forge_ridge": [
+      940,
+      176,
+      68,
+      46
+    ],
+    "east_ore_edge": [
+      964,
+      596,
+      44,
+      84
+    ],
+    "east_herb_patch": [
+      920,
+      336,
+      64,
+      64
+    ]
+  },
+  "lot_status": {
+    "east_meadow": "repurposed into east residential lots, preserve residual ecology and source history; retire meadow lot only after explicit approved schema migration",
+    "north_shared_yard": "refit_common_yard_after_home_relocation",
+    "south_shared_yard": "refit_south_home_e_and_farm_access",
+    "shrine_front": "retain altar anchor, refit court to avoid expanded shrine"
+  },
+  "npc_direct_anchor_remap": {
+    "town_lam_tam": {
+      "rest": [
+        306,
+        546
+      ]
+    },
+    "town_lam_yen": {
+      "rest": [
+        320,
+        546
+      ]
+    },
+    "town_ly_minh": {
+      "rest": [
+        910,
+        550
+      ],
+      "work": [
+        886,
+        214
+      ]
+    }
+  },
+  "interior_floor_plan_policy": {
+    "ground_floor_target_size_excludes_walls": true,
+    "all_existing_floor_zone_ids_unchanged": true,
+    "all_existing_fixture_ids_preserved_if_functional": true,
+    "tea_upper_floors_max": [
+      192,
+      160
+    ],
+    "must_reauthor_actual_floor_bounds_furniture_doors_stairs_and_all_resident_anchors": true
+  },
+  "activation": "Requires full source content/engine/save migration/resource/NPC/asset/browser independent QA; this file is a proposed layout, not playable.",
+  "npc_anchor_offset_remap": {
+    "town_moc_nhi": {
+      "work": {
+        "poi": "herb_a",
+        "offset": [
+          10,
+          0
+        ]
+      }
+    }
+  },
+  "art_proportion_targets": {
+    "modest_home_visual_height_px": [
+      118,
+      132
+    ],
+    "family_home_visual_height_px": [
+      136,
+      150
+    ],
+    "tea_public_visual_height_px": [
+      172,
+      194
+    ],
+    "service_visual_height_px": [
+      145,
+      164
+    ],
+    "shrine_visual_height_px": [
+      118,
+      132
+    ],
+    "roof_overhang_max_px": 4,
+    "home_f_roof_top_min_y": 390,
+    "door_height_relative_adult": ".9..1.2 of actual upright body alpha height"
+  },
+  "body_reference": {
+    "source": "web/assets/swordsman.png",
+    "render_cell_px": [
+      32,
+      40
+    ],
+    "idle_alpha_height_px_by_facing": {
+      "down": 33,
+      "left": 32,
+      "right": 30,
+      "up": 33
+    },
+    "status": "reference only; update with latest actual action/posture asset QA"
+  }
+}

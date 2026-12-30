@@ -27,6 +27,7 @@ type Building = {
   id: string;
   name: string;
   kind: string;
+  art_key?:string;
   x: number;
   y: number;
   w: number;
@@ -308,6 +309,13 @@ const drawnStrikeDiagnostics = new DrawnStrikeDiagnostics();
 let renderedStrike: StrikePose | null = null;
 const artAssets: Record<string, HTMLImageElement> = {};
 const sceneAssetNames=new Set([
+  "building-village-home-modest-proportional",
+  "building-village-home-family-proportional",
+  "building-village-herb-proportional",
+  "building-village-forge-proportional",
+  "building-village-tea-proportional",
+  "building-village-shrine-proportional",
+
   "building-waystation","building-waystation-proportional","building-guest-house-west-proportional","prop-checkpoint-gate","prop-checkpoint-gate-low","prop-retaining-wall-h","prop-retaining-wall-v","prop-retaining-wall-h-short","prop-retaining-wall-v-short","prop-foothill-rock-outcrop",
   "building-tea",
   "building-herb",
@@ -918,7 +926,7 @@ function house(c: CanvasRenderingContext2D, b: Building) {
     home_d: "home_b",
     home_e: "home_b",
   };
-  let name = b.kind === "home" ? reuseHome[b.id] || b.id : b.kind;
+  let name = b.art_key ?? (b.kind === "home" ? reuseHome[b.id] || b.id : b.kind);
   const im=sceneArt(`building-${name}`);
   if (im?.complete&&im.naturalWidth) {
     const dw = w + 4,
@@ -926,6 +934,8 @@ function house(c: CanvasRenderingContext2D, b: Building) {
     c.drawImage(im, Math.round(x - 2), Math.round(y + h - dh + 2), dw, dh);
     return;
   }
+  // Authored facades must not be replaced by a differently sized procedural building.
+  if(b.art_key)return;
   let rh = b.kind === "shrine" ? 30 : 34,
     wallY = y + rh - 3,
     wallH = h - rh + 3;
@@ -1602,7 +1612,7 @@ function render(t: number) {
         if(count>=48)break;
         if(!visibleBounds(b.x,b.y,b.w,b.h,40))continue;
         const reuse:Record<string,string>={home_c:"home_a",home_f:"home_a",home_d:"home_b",home_e:"home_b"};
-        const name=b.kind==="home"?(reuse[b.id]||b.id):b.kind;
+        const name=b.art_key??(b.kind==="home"?(reuse[b.id]||b.id):b.kind);
         worldLighting.shadow(ctx,sceneArt("building-"+name),b.x+b.w/2,py(b.x+b.w/2,b.y+b.h),b.w+4,light);count++;
       }
       for(const p of props){
@@ -1784,8 +1794,9 @@ function render(t: number) {
       labelRects.push(box);
       label(ctx, x, y, text, color, size);
     }
-    clearLabel(shownX, py(shownX,shownY)-43-(state.elevation?.clearance_px??0), state.player.name, "#f4e5a6", 10);
-    if (uiSettings.worldLabels) {
+    const indoor=!!world.interior;
+    if(!indoor) clearLabel(shownX, py(shownX,shownY)-43-(state.elevation?.clearance_px??0), state.player.name, "#f4e5a6", 10);
+    if (uiSettings.worldLabels&&!indoor) {
       for (const p of pois) {
         const d = dist(shownX, shownY, p.x, p.y);
         if (
@@ -1819,12 +1830,18 @@ function render(t: number) {
           9,
         );
     }
-    for (const { npc: n, pos } of visibleNpcs)
+    // In a compact room, the true context prompt supplies the fixture/actor
+    // name. Only the nearest other visible resident needs a floating name.
+    const roomContext=indoor?nearbyTarget():undefined;
+    const labelNpcs=indoor?visibleNpcs.filter(({npc:n,pos})=>(
+      !(roomContext?.kind==="npc"&&roomContext.object.id===n.id)&&dist(shownX,shownY,pos.x,pos.y)<75
+    )).sort((a,b)=>dist(shownX,shownY,a.pos.x,a.pos.y)-dist(shownX,shownY,b.pos.x,b.pos.y)).slice(0,1):visibleNpcs;
+    for (const { npc: n, pos } of labelNpcs)
       if (uiSettings.worldLabels && dist(shownX, shownY, pos.x, pos.y) < 120) {
         clearLabel(
           pos.x,
           py(pos.x,pos.y)-52,
-          `${n.name} · ${roleName(n)}`,
+          indoor?n.name:`${n.name} · ${roleName(n)}`,
           "#d6e9bb",
           9,
         );
@@ -2564,7 +2581,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.18.0 · ${world.name}`;
+  document.title = `1W Alpha 0.19.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -4645,6 +4662,14 @@ async function boot() {
     cv.focus();
     requestAnimationFrame(render);
   } catch (e) {
+    // The hosted bridge leaves the original save untouched on initialization
+    // failure. Show that persistent reason instead of pretending a new character
+    // loaded or asking the player to reset the browser.
+    if(e instanceof Error&&e.name==="SaveMigrationError"){
+      const overlay=$("zoneLoading");setText(overlay,e.message);overlay.hidden=false;
+      const status=$("serverStatus");if(status)setText(status,e.message);
+      console.error(e);return;
+    }
     $("zoneLoading").hidden = true;
     const status = $("serverStatus");
     if (status) setText(status, "Không thể mở máy chủ");

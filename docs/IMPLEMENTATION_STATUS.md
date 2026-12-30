@@ -1,4 +1,4 @@
-# 1W — tình trạng triển khai Alpha 0.18
+# 1W — tình trạng triển khai Alpha 0.19
 
 ## Phát triển theo giai đoạn
 
@@ -237,3 +237,12 @@ Client-only cooldown face lấy dữ liệu Rust hiện có, giữ asset/điều
 - Actual managed desktop: proportional hall/lodging outside and compact room entrance/return, organic shoreline, ridge elevation and low flight, actual west seam x24→−36 at y281. A real local atlas error `reliefImage is not defined` found and fixed, bounded native relief derived from exact height grid (flat old zones unchanged). Rebuilt atlas and actual managed embedded fit100, West focus/zoom, negative-global-X marker and pan/zoom pass, zero game-origin JS errors after fix.
 - Actual managed mobile touch-layout viewports390×780 and780×390. Floating joystick actual slope movement Z61.91→58.88 and zero-stop, real Hộ thể Qi−9 with centered cooldown5; landscape lake movement then Lướt exact60px, Z30.19 and authoritative recovery, local atlas fit/zoom/close returns exact position. Actual user-facing browser views show controls unobstructed, ground missing zero. Compact room labels and older map labels may still overlap at tight zoom; visual density polish later. Independent gesture+WASM covers two-contact ownership and charged dash, **not physical hardware Android/iOS certification**. No MMO claim, unrestricted flight or complete world.
 - See [TAY_LO_SCENE](TAY_LO_SCENE.md), [WORLD_ELEVATION_RUNTIME](WORLD_ELEVATION_RUNTIME.md), [WEST_PROPORTIONAL_ARCHITECTURE](WEST_PROPORTIONAL_ARCHITECTURE.md) and [BUILDING_SCALE_CONTRACT](BUILDING_SCALE_CONTRACT.md).
+
+
+## Alpha 0.19 — Tỷ lệ Thanh Khê Thôn và chuyển bản lưu an toàn
+
+- Tái bố trí đúng 10 công trình hiện hữu, 6 bộ facade ImageGen nguyên gốc có nguồn và hash; tường, cửa mặt tiền, sàn, cầu thang, 12 nội thất thật. Nhà nhỏ có sàn128×96; nhà gia đình160×112; tiệm thuốc/lò rèn160×128; trà quán192×160 hai tầng và gác mái160×112. Cùng thế giới, macro, ID, river, bridge, seams, NPC và công dụng. Không tạo nhà giả hoặc map mới.
+- Kiểm tra hình học 18.270 mẫu mặt đường và 73 mục tiêu; 12 phòng tất cả anchor/path/door/stair khả dụng, 10 lượt ra/vào thật; 20Hz hai ngày NPC 8 người vào/ra, zero blocked ticks, bảo toàn chu trình thóc, cơm và dược liệu. 30 chunk payloads/17 zone, ảnh nền 16 chunk lossless đúng 2.896.384 pixel, atlas local từ nguồn thực.
+- Rust SaveData village_layout_revision1: chuyển có giao dịch, giữ ID/scene/bank/payload/quests/ledger; 34 bản lưu thật 0.18 bao gồm cả Tây Lộ và hai seam, 72 vị trí dữ liệu chuyển/15 vị trí người chơi bị chắn, 19 giữ nguyên, thu hồi 34 túi/linh thạch chính xác một lần và lưu lại; thêm 30 bản lưu thật 0.17.1 và bản 0.2 có địa hình gốc từ chính WASM lịch sử. Bản cũ không hợp lệ dừng trước khi ghi; bản gốc backup riêng, không ghi đè. Không ảnh hưởng phiên chơi đã nâng cấp.
+- Trong phòng nhỏ bỏ chữ tên người chơi và tên đồ cố định nổi trùng nhau; giữ đúng nút tương tác theo khoảng cách và một tên cư dân gần nhất khi hữu ích. Giữ HUD/joystick/chuột và toàn bộ chiến đấu hiện có.
+- Chi tiết [VILLAGE019_ACTUAL_LAYOUT](VILLAGE019_ACTUAL_LAYOUT.md), [VILLAGE_PROPORTIONAL_ROOMS](VILLAGE_PROPORTIONAL_ROOMS.md), [VILLAGE_PROPORTIONAL_ART](VILLAGE_PROPORTIONAL_ART.md), [VILLAGE_LAYOUT_SAVE_MIGRATION](VILLAGE_LAYOUT_SAVE_MIGRATION.md). Chưa chứng nhận thiết bị vật lý hay MMO.

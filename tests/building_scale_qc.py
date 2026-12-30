@@ -29,6 +29,7 @@ measurements={}
 if A.measurements:
  j=json.loads(A.measurements.read_text());measurements={(v["zone_id"],v["building_id"]):v for v in j["buildings"]}
 def building_key(b):
+ if b.get("art_key"):return b["art_key"]
  kind=b["kind"];return {"home_c":"home_a","home_f":"home_a","home_d":"home_b","home_e":"home_b"}.get(b["id"],b["id"]) if kind=="home" else kind
 def rect_overlap(a,b,eps=0):
  x,y,w,h=a;u,v,s,t=b
@@ -170,7 +171,16 @@ for zid,w in W.items():
       check(width>=max(minw,metrics["adult_visible"]["width_range"][1]) and height>=max(minh,.9*metrics["adult_visible"]["height_range"][1]),"VISUAL_DOOR_UNDERSIZED",f"{key}: {width:.2f}x{height:.2f}",level)
       check(abs(center-p["x"])<=4,"VISUAL_DOOR_MISALIGNED",f"{key}: {abs(center-p['x']):.2f}px",level)
       check(0<=p["y"]-(b["y"]+b["h"]+2)<=20,"ENTRY_NOT_AT_FACADE",key,level)
-      check(m.get("visible_storeys",0)>=len(rooms),"VISIBLE_STOREYS_MISMATCH",key,level)
+      # A reduced actual roof-attic is not a third full facade storey. Require
+      # explicit independent roof-window measurement and smaller physical floor.
+      storeys=m.get("visible_storeys",0);attic=m.get("attic_roof_review")
+      attic_ok=False
+      if attic and len(rooms)==storeys+1 and storeys>=1:
+       a0,b0,a1,b1=attic["dormer_rect_native"]
+       top=rooms[-1];prev=rooms[-2]
+       tx,ty=top["interior"]["floor_bounds"][2:];px,py=prev["interior"]["floor_bounds"][2:]
+       attic_ok=(top["id"]==attic["room_id"] and "attic" in top["id"] and 0<=a0<a1<=im.width and 0<=b0<b1<y0 and tx<px and ty<py and tx*ty<.75*px*py)
+      check(storeys>=len(rooms) or attic_ok,"VISIBLE_STOREYS_MISMATCH",key,level)
       rec["measured_door"]={"drawn_px":[round(width,2),round(height,2)],"center_error_px":round(abs(center-p["x"]),2),"actual_browser_evidence":"separate required","source_annotation":m.get("review_method","")}
   report.append(rec)
 metrics["legacy_unchanged_debt"]={k:v for k,v in legacy.items()}

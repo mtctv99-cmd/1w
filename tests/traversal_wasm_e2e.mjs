@@ -9,7 +9,7 @@ const cmd=(g,type,extra={},ok=true)=>{let r=g.cmd({type,...extra});assert.equal(
 function wait(g,t){while(t>1e-5){const d=Math.min(.1,t);g.tick(d);t-=d}}
 function walk(g,x,y,global=false){for(let i=0;i<1500;i++){let s=g.state(),p=global?s.exterior.player_global:[s.player.x,s.player.y],dx=x-p[0],dy=y-p[1],d=Math.hypot(dx,dy);if(d<.2){cmd(g,'input',{dx:0,dy:0});return}cmd(g,'input',{dx,dy});g.tick(Math.min(.1,d/(s.traversal?.speed_px_per_second??(92+s.player.realm*7))));}throw Error('real walk stuck '+x+','+y)}
 const toggle=g=>cmd(g,'mount');const equip=(g,mount)=>cmd(g,'equip_mount',{mount});const near=(a,b)=>assert(Math.abs(a-b)<.3,`${a} != ${b}`);
-function buyHorse(g){walk(g,519,281);walk(g,504,218);cmd(g,'trade',{action:'buy_horse'});}
+function buyHorse(g){walk(g,519,281);walk(g,500,234);cmd(g,'trade',{action:'buy_horse'});}
 let g=await open(),s=g.state();assert.equal(s.traversal.mode,'ground');assert.equal(s.traversal.selected,null);assert.equal(s.traversal.options[0].owned,false);
 assert.equal(s.item_catalog.find(i=>i.id==='pill').quick_action,'use_item');assert.equal(s.item_catalog.filter(i=>i.quick_action).length,1);
 cmd(g,'mount',{},false);cmd(g,'equip_mount',{mount:'horse'},false);cmd(g,'trade',{action:'buy_horse'},false);
@@ -29,17 +29,17 @@ wait(g,20);s=g.state();assert(!s.player.alive);assert.equal(s.traversal.mode,'gr
 assert(s.ground_loot.some(d=>d.payload.containers.some(c=>c.contents.mount_horse===1))||s.mobs.some(m=>m.carried_container_count>0),'horse deed lost in actual death storage, not copied');
 cmd(g,'respawn');assert(!g.state().traversal.options[0].owned);cmd(g,'mount',{},false);
 console.log('PASS horse cost/ownership, speed+stamina, no mounted attack, seamless crossing, save and actual PvE death');
-g=await open();buyHorse(g);equip(g,'horse');walk(g,519,281);walk(g,504,218);toggle(g);cmd(g,'interact',{},false);toggle(g);
-walk(g,504,198);cmd(g,'interact');assert(g.state().world_id!== 'thanh_khe_thon');cmd(g,'mount',{},false);
+g=await open();buyHorse(g);equip(g,'horse');walk(g,519,281);walk(g,500,234);toggle(g);cmd(g,'interact',{},false);toggle(g);
+walk(g,500,212);cmd(g,'interact');assert(g.state().world_id!== 'thanh_khe_thon');cmd(g,'mount',{},false);
 console.log('PASS doors require dismount; cannot mount indoors');
 // Actual four ore and ordinary breakthroughs; no edited save.
-g=await open();walk(g,519,281);walk(g,959,281);walk(g,959,180);
+g=await open();walk(g,519,281);walk(g,936,280);walk(g,936,216);walk(g,959,180);
 for(let i=0;i<4;i++){cmd(g,'interact');if(i!==3)wait(g,18.1);}
-walk(g,959,281);walk(g,855,281);walk(g,855,218);
+walk(g,936,216);walk(g,936,280);walk(g,900,267);walk(g,908,247);walk(g,908,200);
 assert.equal(g.state().player.inventory.ore,4);cmd(g,'craft',{recipe:'flying_sword'},false);assert.equal(g.state().player.inventory.ore,4);
 for(let realm=1;realm<=2;realm++){cmd(g,'meditate',{active:true});for(let i=0;i<1200&&g.state().player.cultivation+.001<g.state().breakthrough_need;i++)g.tick(.2);cmd(g,'breakthrough');assert.equal(g.state().player.realm,realm);}
 s=cmd(g,'craft',{recipe:'flying_sword'});assert.equal(s.player.inventory.ore,0);assert.equal(s.player.inventory.flying_sword,1);assert.equal(s.player.weapons.flying_sword,undefined);cmd(g,'craft',{recipe:'flying_sword'},false);
-equip(g,'flying_sword');walk(g,855,281);s=toggle(g);assert.equal(s.traversal.mode,'flying_sword');assert.equal(s.traversal.altitude_px,16);near(s.traversal.speed_px_per_second,106*2.1);
+equip(g,'flying_sword');walk(g,908,247);walk(g,900,267);walk(g,855,281);s=toggle(g);assert.equal(s.traversal.mode,'flying_sword');assert.equal(s.traversal.altitude_px,16);near(s.traversal.speed_px_per_second,106*2.1);
 let qi=s.player.qi;let px=s.player.x;cmd(g,'input',{dx:1,dy:0});g.tick(.1);near(g.state().player.x-px,106*2.1*.1);near(qi-g.state().player.qi,.7);
 cmd(g,'input',{dx:0,dy:0});qi=g.state().player.qi;g.tick(.1);near(qi-g.state().player.qi,.3);
 walk(g,990,281);walk(g,1096,281,true);assert.equal(g.state().traversal.mode,'flying_sword');
@@ -51,9 +51,9 @@ const oldCount=g.state().player.inventory.flying_sword;cmd(g,'drop_item',{item_i
 const drop=g.state().ground_loot.find(d=>d.payload.stacks.flying_sword===1);assert(drop);cmd(g,'pickup_loot',{drop_id:drop.id});assert.equal(g.state().player.inventory.flying_sword,oldCount);cmd(g,'pickup_loot',{drop_id:drop.id},false);
 console.log('PASS actual four ore/realm2 craft, separate artifact, flight speed/Qi/seam, river and safe exhaustion, exact drop/recovery');
 // Fill the real starter pouch by repeated legitimate mining and cooldowns.
-g=await open();walk(g,519,281);walk(g,959,281);walk(g,959,180);
+g=await open();walk(g,519,281);walk(g,936,280);walk(g,936,216);walk(g,959,180);
 for(let i=0;i<23;i++){cmd(g,'interact');if(i!==22)wait(g,18.1);}
-assert.equal(g.state().player.inventory.ore,23);walk(g,959,281);walk(g,519,281);walk(g,504,218);
+assert.equal(g.state().player.inventory.ore,23);walk(g,936,216);walk(g,936,280);walk(g,519,281);walk(g,500,234);
 cmd(g,'trade',{action:'buy_horse'},false);assert.equal(g.state().player.spirit_stones,12);
 cmd(g,'drop_item',{item_id:'ore',quantity:1});cmd(g,'trade',{action:'buy_horse'});assert.equal(g.state().player.inventory.mount_horse,1);
 equip(g,'horse');cmd(g,'drop_storage');s=g.state();assert.equal(s.traversal.selected,null);assert(!s.traversal.options[0].owned);

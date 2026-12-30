@@ -206,9 +206,9 @@ mod tests {
     #[test]
     fn actual_unequip_nonstarter_requires_storage_and_is_atomic(){
         let mut g=Game::new(World::load(),None);
-        walk(&mut g,519.,281.);walk(&mut g,959.,281.);walk(&mut g,959.,180.);
+        crate::domain::tests::walk_poi(&mut g,"ore_a");
         g.command(Command::Interact).unwrap();wait(&mut g,19.);g.command(Command::Interact).unwrap();
-        walk(&mut g,959.,281.);walk(&mut g,855.,281.);walk(&mut g,855.,218.);
+        crate::domain::tests::walk_poi(&mut g,"forge_npc");
         g.command(Command::Craft{recipe:"blade".into()}).unwrap();
         g.command(Command::EquipWeapon{weapon:"blade".into()}).unwrap();
         g.command(Command::DropStorage).unwrap();
@@ -227,12 +227,12 @@ mod tests {
     fn actual_pve_death_moves_bag_once_respawn_and_recovery(){
         let mut g=Game::new(World::load(),None);
         // Real harvest and forge commands produce an unequipped weapon.
-        walk(&mut g,519.,281.);walk(&mut g,959.,281.);walk(&mut g,959.,180.);
+        crate::domain::tests::walk_poi(&mut g,"ore_a");
         g.command(Command::Interact).unwrap();wait(&mut g,19.);g.command(Command::Interact).unwrap();
-        walk(&mut g,959.,281.);walk(&mut g,855.,281.);walk(&mut g,855.,218.);
+        crate::domain::tests::walk_poi(&mut g,"forge_npc");
         g.command(Command::Craft{recipe:"blade".into()}).unwrap();
         let blade=g.player.equipment_instances.iter().find(|e|e.item_id=="blade").unwrap().clone();
-        walk(&mut g,855.,281.);walk(&mut g,952.,281.);walk(&mut g,952.,384.);g.command(Command::Interact).unwrap();
+        crate::domain::tests::walk_poi(&mut g,"herb_b");g.command(Command::Interact).unwrap();
         walk(&mut g,952.,281.);walk(&mut g,519.,281.);
         let id=g.player.storage.as_ref().unwrap().id.clone();let before=g.player.inventory.clone();let balance=g.player.spirit_stones;
         field(&mut g);walk(&mut g,660.,416.);

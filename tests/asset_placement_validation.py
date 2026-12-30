@@ -23,19 +23,49 @@ for e in M['entries']:
 d=json.loads((R/'content/town.json').read_text())
 doors={p['id']:p for p in d['pois'] if p['kind']=='door'}
 assert len(doors)==10
-assets={'tea':('tea',58),'apothecary':('herb',53),'forge':('forge',52),'sect_shrine':('shrine',51),
- 'home_a':('home_a',58),'home_b':('home_b',61),'home_c':('home_a',58),'home_d':('home_b',61),'home_e':('home_b',61),'home_f':('home_a',58)}
+# The original placement-audit art above remains provenance-verified. 0.19
+# deliberately selects a different native facade by art_key; verify that actual
+# draw transform and measured opaque doorway, never the unrelated legacy art.
+manifest=json.loads((A/'village-proportional-architecture-manifest.json').read_text())
+src=R/'art/source/village-proportional'
+for name,digest in manifest['sources'].items():assert sha(src/name)==digest
+assets={e['art_key']:e for e in manifest['entries']}
+assert len(assets)==6
+for e in assets.values():
+ a=Image.open(R/e['file']); source=src/e['source']
+ assert a.mode=='RGBA' and list(a.size)==e['native']
+ assert sha(R/e['file'])==e['sha256'] and sha(source)==e['source_sha256']
+ expected=Image.open(source).convert('RGBA').crop(e['crop']).resize(a.size,Image.Resampling.NEAREST)
+ assert a.tobytes()==expected.tobytes(),e['art_key']
+ l,t,r,bot=e['door'];door=a.crop((l,t,r,bot))
+ assert door.getchannel('A').getextrema()[0]>=170 and max(max(px[:3]) for px in door.get_flattened_data())<120
+ assert a.getchannel('A').getextrema()[0]==0
+seen=set()
 for b in d['buildings']:
- assert b['id'] in assets
- n,door_x=assets[b['id']]
- a=Image.open(A/f'building-{n}.png')
+ e=assets[b['art_key']];assert b['id'] in e['building_ids'];seen.add(b['id'])
+ a=Image.open(R/e['file']);l,t,r,bot=e['door']
+ assert [b['w'],b['h']]==e['footprint'] and a.width==b['w']+4
  p=doors[b['id']+'_entrance']
- # Exact client draw: x-2 + sprite-relative coordinate scaled by drawn width.
- visual_x=b['x']-2+door_x*(b['w']+4)/a.width
+ # Client draw uses native width w+4 and actual bottom y+h+2.
+ visual_x=b['x']-2+(l+r)/2
  portal_dx=abs(visual_x-p['x'])
  portal_dy=p['y']-(b['y']+b['h']+2)
- assert portal_dx<=13 and 0<=portal_dy<=20,(b['id'],portal_dx,portal_dy)
- print(f'{b["id"]}: visible doorway x {visual_x:.1f}, portal x {p["x"]}, lateral error {portal_dx:.1f}px, clear approach below threshold {portal_dy}px')
+ minw,minh=(20,30) if b['kind']=='home' else (24,32)
+ assert r-l>=minw and bot-t>=minh
+ assert portal_dx<=4 and 0<=portal_dy<=20,(b['id'],portal_dx,portal_dy)
+ assert b['y']+b['h']-a.height+2>=0
+ ground=json.loads((R/'content'/f"{p['target_world']}.json").read_text())
+ assert ground['interior']['floor_bounds'][2:]==e['floor']
+ assert b['w']>=e['floor'][0]+16 and b['h']>=e['floor'][1]+16
+ assert p['target_spawn']==ground['spawn']
+ print(f'{b["id"]}: actual {e["art_key"]} doorway {r-l}×{bot-t}, x {visual_x:.1f}, portal x {p["x"]}, lateral error {portal_dx:.1f}px, clear approach {portal_dy}px')
+assert seen=={bid for e in assets.values() for bid in e['building_ids']}==set(b['id'] for b in d['buildings'])
+# Existing geographic anchors, water and both outdoor gates are immutable.
+old=json.loads((R/'world/layout_sources/town-v08-source.json').read_text())
+for key in ('id','width','height','macro_position','river','spawn','tile_size'):
+ assert d[key]==old[key],key
+for p in old['pois']:
+ if p['kind'] in ('gate','herb','ore'):assert p==next(q for q in d['pois'] if q['id']==p['id']),p['id']
 if len(sys.argv)>1:
  B=Path(sys.argv[1])
  for p in (R/'content').glob('*.json'):
@@ -49,4 +79,4 @@ entries=json.load(open(R/'web/ground/index.json'))['entries']
 index=json.load(open(R/'web/chunks/index.json'))
 assert len([e for e in entries if e['zone_id'] in ('thanh_khe_thon','thanh_khe_ngoai_vuc')])==10
 assert len(entries)==sum(len(z['chunks']) for z in index['zones'] if z.get('space_id') and not z.get('interior')), 'all actual exterior raster derivatives'
-print('PASS measured visual door anchor tolerances, source crop pixel identity + alpha, old door geometry and ten original raster entries, plus exact current exterior raster coverage.')
+print('PASS new measured facade door anchor tolerances, both original/new source crop pixel identities and alpha, fixed town bridge/gates/resources and ten original raster entries, plus exact current exterior raster coverage.')

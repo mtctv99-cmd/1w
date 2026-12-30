@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "layout_revision": "thanh_khe_proportions_v2",
+  "rooms": {
+    "thanh_khe_home_a_ground": {
+      "old_floor": [
+        16,
+        32,
+        160,
+        144
+      ],
+      "new_floor": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "old_spawn": [
+        96.0,
+        128
+      ],
+      "new_spawn": [
+        80.0,
+        112
+      ],
+      "stable_building_id": "home_a",
+      "floor": 0
+    },
+    "thanh_khe_home_c_ground": {
+      "old_floor": [
+        16,
+        32,
+        160,
+        144
+      ],
+      "new_floor": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "old_spawn": [
+        96.0,
+        128
+      ],
+      "new_spawn": [
+        80.0,
+        112
+      ],
+      "stable_building_id": "home_c",
+      "floor": 0
+    },
+    "thanh_khe_home_f_ground": {
+      "old_floor": [
+        16,
+        32,
+        160,
+        144
+      ],
+      "new_floor": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "old_spawn": [
+        96.0,
+        128
+      ],
+      "new_spawn": [
+        80.0,
+        112
+      ],
+      "stable_building_id": "home_f",
+      "floor": 0
+    },
+    "thanh_khe_home_b_ground": {
+      "old_floor": [
+        16,
+        32,
+        192,
+        160
+      ],
+      "new_floor": [
+        16,
+        32,
+        160,
+        112
+      ],
+      "old_spawn": [
+        112.0,
+        144
+      ],
+      "new_spawn": [
+        96,
+        128
+      ],
+      "stable_building_id": "home_b",
+      "floor": 0
+    },
+    "thanh_khe_home_e_ground": {
+      "old_floor": [
+        16,
+        32,
+        192,
+        160
+      ],
+      "new_floor": [
+        16,
+        32,
+        160,
+        112
+      ],
+      "old_spawn": [
+        112.0,
+        144
+      ],
+      "new_spawn": [
+        96,
+        128
+      ],
+      "stable_building_id": "home_e",
+      "floor": 0
+    },
+    "thanh_khe_home_d_ground": {
+      "old_floor": [
+        16,
+        32,
+        160,
+        144
+      ],
+      "new_floor": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "old_spawn": [
+        96,
+        130
+      ],
+      "new_spawn": [
+        80.0,
+        112
+      ],
+      "stable_building_id": "home_d",
+      "floor": 0
+    },
+    "thanh_khe_sect_shrine_ground": {
+      "old_floor": [
+        16,
+        32,
+        192,
+        144
+      ],
+      "new_floor": [
+        16,
+        32,
+        128,
+        96
+      ],
+      "old_spawn": [
+        112.0,
+        128
+      ],
+      "new_spawn": [
+        80.0,
+        112
+      ],
+      "stable_building_id": "sect_shrine",
+      "floor": 0
+    },
+    "thanh_khe_apothecary_ground": {
+      "old_floor": [
+        16,
+        32,
+        224,
+        176
+      ],
+      "new_floor": [
+        16,
+        32,
+        160,
+        128
+      ],
+      "old_spawn": [
+        128.0,
+        160
+      ],
+      "new_spawn": [
+        96.0,
+        144
+      ],
+      "stable_building_id": "apothecary",
+      "floor": 0
+    },
+    "thanh_khe_forge_ground": {
+      "old_floor": [
+        16,
+        32,
+        224,
+        176
+      ],
+      "new_floor": [
+        16,
+        32,
+        160,
+        128
+      ],
+      "old_spawn": [
+        128.0,
+        160
+      ],
+      "new_spawn": [
+        96.0,
+        144
+      ],
+      "stable_building_id": "forge",
+      "floor": 0
+    },
+    "thanh_khe_tea_ground": {
+      "old_floor": [
+        16,
+        32,
+        288,
+        208
+      ],
+      "new_floor": [
+        16,
+        32,
+        192,
+        160
+      ],
+      "old_spawn": [
+        160,
+        192
+      ],
+      "new_spawn": [
+        112.0,
+        176
+      ],
+      "stable_building_id": "tea",
+      "floor": 0
+    },
+    "thanh_khe_tea_second": {
+      "old_floor": [
+        16,
+        32,
+        224,
+        176
+      ],
+      "new_floor": [
+        16,
+        32,
+        192,
+        160
+      ],
+      "old_spawn": [
+        202,
+        129
+      ],
+      "new_spawn": [
+        176,
+        109
+      ],
+      "stable_building_id": "tea",
+      "floor": 1
+    },
+    "thanh_khe_tea_attic": {
+      "old_floor": [
+        16,
+        32,
+        224,
+        176
+      ],
+      "new_floor": [
+        16,
+        32,
+        160,
+        112
+      ],
+      "old_spawn": [
+        202,
+        129
+      ],
+      "new_spawn": [
+        48,
+        108
+      ],
+      "stable_building_id": "tea",
+      "floor": 2
+    }
+  },
+  "exterior_returns": {
+    "tea": {
+      "door": [
+        500,
+        212
+      ],
+      "return": [
+        486,
+        230
+      ]
+    },
+    "apothecary": {
+      "door": [
+        712,
+        212
+      ],
+      "return": [
+        698,
+        230
+      ]
+    },
+    "forge": {
+      "door": [
+        908,
+        178
+      ],
+      "return": [
+        894,
+        196
+      ]
+    },
+    "home_a": {
+      "door": [
+        288,
+        152
+      ],
+      "return": [
+        288,
+        164
+      ]
+    },
+    "home_b": {
+      "door": [
+        744,
+        528
+      ],
+      "return": [
+        744,
+        540
+      ]
+    },
+    "sect_shrine": {
+      "door": [
+        536,
+        658
+      ],
+      "return": [
+        536,
+        676
+      ]
+    },
+    "home_c": {
+      "door": [
+        728,
+        672
+      ],
+      "return": [
+        728,
+        678
+      ]
+    },
+    "home_d": {
+      "door": [
+        892,
+        684
+      ],
+      "return": [
+        892,
+        688
+      ]
+    },
+    "home_e": {
+      "door": [
+        296,
+        540
+      ],
+      "return": [
+        296,
+        550
+      ]
+    },
+    "home_f": {
+      "door": [
+        924,
+        540
+      ],
+      "return": [
+        924,
+        548
+      ]
+    }
+  }
+}

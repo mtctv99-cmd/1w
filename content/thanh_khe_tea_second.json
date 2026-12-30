@@ -5,12 +5,12 @@
     6300,
     4100
   ],
-  "width": 256,
+  "width": 224,
   "height": 224,
   "tile_size": 16,
   "spawn": [
-    202,
-    129
+    176,
+    109
   ],
   "river": {
     "x": -100,
@@ -24,10 +24,10 @@
     {
       "id": "tea_stairs_down_1",
       "kind": "interior-stairs-down",
-      "x": 202,
-      "y": 66,
+      "x": 176,
+      "y": 65,
       "radius": 0,
-      "art_width": 60,
+      "art_width": 54,
       "block_size": [
         48,
         16
@@ -36,10 +36,10 @@
     {
       "id": "tea_stairs_up_1",
       "kind": "interior-stairs-up",
-      "x": 52,
-      "y": 68,
+      "x": 48,
+      "y": 65,
       "radius": 0,
-      "art_width": 60,
+      "art_width": 54,
       "block_size": [
         48,
         16
@@ -48,10 +48,10 @@
     {
       "id": "tea_bed_1",
       "kind": "interior-bed",
-      "x": 62,
-      "y": 174,
+      "x": 58,
+      "y": 152,
       "radius": 0,
-      "art_width": 66,
+      "art_width": 54,
       "block_size": [
         48,
         32
@@ -60,10 +60,10 @@
     {
       "id": "tea_bed_2",
       "kind": "interior-bed",
-      "x": 186,
-      "y": 174,
+      "x": 166,
+      "y": 152,
       "radius": 0,
-      "art_width": 66,
+      "art_width": 54,
       "block_size": [
         48,
         32
@@ -72,18 +72,18 @@
     {
       "id": "tea_rug_1",
       "kind": "interior-rug",
-      "x": 124,
-      "y": 119,
+      "x": 112,
+      "y": 112,
       "radius": 0,
-      "art_width": 80
+      "art_width": 56
     },
     {
       "id": "tea_chest_1",
       "kind": "interior-chest",
-      "x": 124,
-      "y": 65,
+      "x": 112,
+      "y": 52,
       "radius": 0,
-      "art_width": 40,
+      "art_width": 36,
       "block_size": [
         32,
         15
@@ -95,42 +95,42 @@
       "id": "tea_stair_down",
       "name": "Xuống tầng trệt",
       "kind": "stairs_down",
-      "x": 202,
-      "y": 90,
+      "x": 176,
+      "y": 89,
       "description": "Đi xuống cầu thang.",
       "target_world": "thanh_khe_tea_ground",
       "target_spawn": [
-        226,
-        106
+        176,
+        109
       ]
     },
     {
       "id": "tea_stair_attic",
       "name": "Lên gác mái",
       "kind": "stairs_up",
-      "x": 52,
-      "y": 90,
+      "x": 48,
+      "y": 89,
       "description": "Đi lên cầu thang tới gác.",
       "target_world": "thanh_khe_tea_attic",
       "target_spawn": [
-        202,
-        129
+        48,
+        108
       ]
     },
     {
       "id": "tea_guest_bed_a",
       "name": "Nghỉ tại giường",
       "kind": "rest",
-      "x": 62,
-      "y": 137,
+      "x": 58,
+      "y": 115,
       "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
     },
     {
       "id": "tea_guest_bed_b",
       "name": "Nghỉ tại giường",
       "kind": "rest",
-      "x": 186,
-      "y": 137,
+      "x": 166,
+      "y": 115,
       "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
     }
   ],
@@ -142,8 +142,8 @@
     "floor_bounds": [
       16,
       32,
-      224,
-      176
+      192,
+      160
     ],
     "access": "public_demo"
   }

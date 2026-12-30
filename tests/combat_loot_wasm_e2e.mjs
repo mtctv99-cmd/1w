@@ -80,12 +80,12 @@ assert.equal(g.state().ground_loot.length,0);assert.equal(g.state().corpses.leng
 assert.equal(g.state().player.cultivation,cultivation0);
 // Craft a real spare weapon from two harvested ore, then a monster can
 // physically pick and later drop that same unique instance.
-walk(775,281);walk(959,281);walk(959,180);
+walk(775,281);walk(936,280);walk(936,216);walk(959,180);
 for(let j=0;j<2;j++){cmd("interact");g.wait(19);}
-walk(959,281);walk(855,281);walk(855,218);
+walk(936,216);walk(936,280);walk(900,267);walk(908,247);walk(908,200);
 cmd("craft",{recipe:"blade"});
 const spare=g.state().player.equipment_instances.find(e=>e.item_id==="blade");assert(spare);
-walk(855,281);
+walk(908,247);walk(900,267);walk(900,281);
 // Move through real continuous outdoor seam and bridge.
 walk(990,281);walk(1096,281,true);
 walk(160,416);walk(420,416);walk(560,416);walk(630,416);

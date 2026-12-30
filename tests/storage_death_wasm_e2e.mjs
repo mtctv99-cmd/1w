@@ -49,11 +49,11 @@ assert.equal(state().player.spirit_stones,4);
 console.log("PASS actual starter bag drop/recover once, denied remote purchase, actual ring upgrade and price");
 
 // Gather ore and craft spare blade with its actual stable instance.
-walk(504,281);walk(959,281);walk(959,180);cmd("interact");wait(19);cmd("interact");
-walk(959,281);walk(855,281);walk(855,218);cmd("craft",{recipe:"blade"});
+walk(504,281);walk(936,280);walk(936,216);walk(959,180);cmd("interact");wait(19);cmd("interact");
+walk(936,216);walk(936,280);walk(900,267);walk(908,247);walk(908,200);cmd("craft",{recipe:"blade"});
 const blade=state().player.equipment_instances.find(e=>e.item_id==="blade");
 assert(blade);assert.equal(state().player.equipped_weapon,"sword");
-walk(855,281);walk(952,281);walk(952,384);cmd("interact");returnTownCenter();
+walk(908,247);walk(900,267);walk(900,281);walk(952,281);walk(952,384);cmd("interact");returnTownCenter();
 const storageId=state().storage.artifact.id, before=state().player.inventory, wallet=state().player.spirit_stones;
 enterField();die();
 assert.equal(state().storage.artifact,null);assert.equal(state().player.inventory.herb,0);assert.equal(state().player.inventory.pill,0);

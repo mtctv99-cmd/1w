@@ -1,16 +1,16 @@
 {
   "id": "thanh_khe_home_b_ground",
   "name": "Nhà Châu Sơn và Mộc Nhi · Tầng trệt",
-  "width": 224,
-  "height": 208,
+  "width": 192,
+  "height": 176,
   "tile_size": 16,
   "macro_position": [
     6300,
     4100
   ],
   "spawn": [
-    112.0,
-    144
+    96,
+    128
   ],
   "river": {
     "x": -100,
@@ -24,10 +24,10 @@
     {
       "id": "home_b_bed_left",
       "kind": "interior-bed",
-      "x": 52,
+      "x": 43,
       "y": 96,
       "radius": 0,
-      "art_width": 48,
+      "art_width": 40,
       "block_size": [
         36,
         24
@@ -36,10 +36,10 @@
     {
       "id": "home_b_bed_right",
       "kind": "interior-bed",
-      "x": 172,
+      "x": 149,
       "y": 96,
       "radius": 0,
-      "art_width": 48,
+      "art_width": 40,
       "block_size": [
         36,
         24
@@ -48,10 +48,10 @@
     {
       "id": "home_b_cradle",
       "kind": "interior-cradle",
-      "x": 174,
-      "y": 50,
+      "x": 96,
+      "y": 48,
       "radius": 0,
-      "art_width": 40,
+      "art_width": 34,
       "block_size": [
         30,
         16
@@ -60,22 +60,22 @@
     {
       "id": "home_b_shelf",
       "kind": "interior-shelf",
-      "x": 48,
-      "y": 58,
+      "x": 43,
+      "y": 43,
       "radius": 0,
-      "art_width": 40,
+      "art_width": 30,
       "block_size": [
-        28,
+        26,
         12
       ]
     },
     {
       "id": "home_b_table",
       "kind": "interior-table",
-      "x": 112,
-      "y": 76,
+      "x": 96,
+      "y": 83,
       "radius": 0,
-      "art_width": 45,
+      "art_width": 40,
       "block_size": [
         34,
         18
@@ -84,38 +84,38 @@
     {
       "id": "home_b_rug",
       "kind": "interior-rug",
-      "x": 112,
-      "y": 136,
+      "x": 96,
+      "y": 116,
       "radius": 0,
-      "art_width": 60
+      "art_width": 48
     },
     {
       "id": "home_b_herb_storage",
       "kind": "interior-chest",
-      "x": 48,
-      "y": 160,
+      "x": 43,
+      "y": 133,
       "radius": 0,
-      "art_width": 36,
+      "art_width": 30,
       "block_size": [
-        28,
+        26,
         14
       ]
     },
     {
       "id": "home_b_threshold",
       "kind": "interior-door-open",
-      "x": 112.0,
-      "y": 191,
+      "x": 96,
+      "y": 143,
       "radius": 0,
       "art_width": 36
     },
     {
       "id": "home_b_entry_rug",
       "kind": "interior-rug",
-      "x": 112.0,
-      "y": 182,
+      "x": 96,
+      "y": 136,
       "radius": 0,
-      "art_width": 48
+      "art_width": 36
     }
   ],
   "pois": [
@@ -123,29 +123,29 @@
       "id": "home_b_bed_left_rest",
       "name": "Nghỉ tại giường",
       "kind": "rest",
-      "x": 52,
-      "y": 122,
+      "x": 43,
+      "y": 118,
       "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
     },
     {
       "id": "home_b_bed_right_rest",
       "name": "Nghỉ tại giường",
       "kind": "rest",
-      "x": 172,
-      "y": 122,
+      "x": 149,
+      "y": 118,
       "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
     },
     {
       "id": "home_b_exit",
       "name": "Ra đường làng",
       "kind": "door",
-      "x": 112.0,
-      "y": 185,
+      "x": 96,
+      "y": 137,
       "description": "Qua cửa trở lại sân hoặc ngõ làng.",
       "target_world": "thanh_khe_thon",
       "target_spawn": [
-        402,
-        531
+        744,
+        540
       ]
     }
   ],
@@ -157,27 +157,27 @@
     "floor_bounds": [
       16,
       32,
-      192,
-      160
+      160,
+      112
     ],
     "access": "public_demo",
     "resident_anchors": {
       "town_chau_son": [
-        58,
-        122
+        64,
+        119
       ],
       "town_moc_nhi": [
-        168,
-        122
+        128,
+        119
       ],
       "town_chau_nam": [
-        168,
-        122
+        128,
+        119
       ]
     },
     "household_anchor": [
-      112,
-      122
+      96,
+      120
     ]
   }
 }

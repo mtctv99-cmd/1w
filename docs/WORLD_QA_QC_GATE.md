@@ -48,3 +48,7 @@ Static result: same 14 active zones (2 outdoor + 12 interior/floor), 26 reciproc
 6. **P2 known measurement gaps:** existing placement tests manually measured doors ≤13px horizontal, 0..20 below footprint; no generic source-based orientation validator for every rotated future structure. Need actual new shore/cliff/temple/lodging screenshot and measured doors; block any new area with unresolved gate G2/G4.
 
 All files/logs from this audit are isolated; do not bundle user saves, logs, fixtures, caches or pretend screenshot evidence.
+
+### Versioned existing scene rebuild (not expansion)
+
+For an authorized existing village spatial redesign, use `--scope village-rebuild`, not a general relaxed bounds exception: exactly 12 known village interior extent revisions must match the actual previous-source capture and SHA, stable building/parent/floor IDs, versioned old/new room floor and spawn mapping, fixed exterior extents, and no new zones. Real old0.2/0.17/0.18 save behavior, raw native backup, production hosted save-key adapter backup/fail-closed behavior, strict all-building proportion review, and the usual full managed-browser/stream/runtime evidence are mandatory. Old static-alpha behavior still rejects unexpected size changes. Evidence must also bind actual browser client, atlas, map and chunk/ground manifest hashes, not just engine SHA; the 0.18 atlas-only regression demonstrated the necessity.

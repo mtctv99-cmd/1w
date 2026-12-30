@@ -13,14 +13,14 @@ function walk(x,y,global=false){for(let i=0;i<1500;i++){const s=state(),at=globa
 const known=manifest.zones.map(z=>z.zone_id);const poi=id=>world().pois.find(p=>p.id===id);
 const avail=p=>poiActionAvailable(state(),p,!!world().interior,known,state().exterior?.visible_zones.map(z=>z.zone_id)??[]);
 call(e.web_init);let ore=poi('ore_a');assert(ore&&!avail(ore),'no long-distance resource affordance');
-walk(519,281);walk(959,281);walk(959,180);assert(avail(ore));let count=state().player.inventory.ore??0;
+walk(519,281);walk(936,280);walk(936,216);walk(959,180);assert(avail(ore));let count=state().player.inventory.ore??0;
 cmd('interact');assert.equal(state().player.inventory.ore,count+1);assert(!avail(ore),'hide exhausted real ore');cmd('interact',{},false);
 wait(18.1);assert(avail(ore),'recover after actual resource timer');cmd('drop_storage');assert(!avail(ore),'no bag, no harvest prompt');cmd('interact',{},false);
 const drop=localGroundTarget(state());assert(drop&&drop.kind==='loot','actual eligible dropped bag remains actionable');cmd('pickup_loot',{drop_id:drop.object.id});assert(avail(ore));
-walk(959,281);walk(1004,281);const gate=poi('world_gate');assert(!avail(gate),'seam is not an interaction portal');
+walk(936,216);walk(936,280);walk(1004,281);const gate=poi('world_gate');assert(!avail(gate),'seam is not an interaction portal');
 console.log('PASS actual distance, ore success/cooldown/regrow, no-bag block and recovery, seamless gate suppression');
-call(e.web_init);walk(519,281);walk(504,218);let trader=poi('trader');assert(avail(trader));cmd('trade',{action:'buy_horse'});cmd('equip_mount',{mount:'horse'});cmd('mount');assert(!avail(trader));cmd('interact',{},false);cmd('mount');assert(avail(trader));
-walk(504,198);let door=poi('tea_entrance');assert(avail(door));cmd('interact');assert.equal(state().world_id,'thanh_khe_tea_ground');assert(world().interior);
+call(e.web_init);walk(519,281);walk(500,234);let trader=poi('trader');assert(avail(trader));cmd('trade',{action:'buy_horse'});cmd('equip_mount',{mount:'horse'});cmd('mount');assert(!avail(trader));cmd('interact',{},false);cmd('mount');assert(avail(trader));
+walk(500,212);let door=poi('tea_entrance');assert(avail(door));cmd('interact');assert.equal(state().world_id,'thanh_khe_tea_ground');assert(world().interior);
 console.log('PASS actual mounted block and dismount, valid interior door remains actionable');
 assert(state().logs.length>0,'real journal exists after actions');
 console.log('PASS live journal uses actual Rust log records only');

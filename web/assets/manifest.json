@@ -4309,6 +4309,72 @@
       "collision": "visual only; existing player state unchanged",
       "source_manifest": "web/assets/player-postures-manifest.json",
       "sha256": "53f6f9c2712ed9b12da1ba4f1124b74a993841c3c87a52c594e588164863f288"
+    },
+    {
+      "file": "building-village-home-modest-proportional.png",
+      "width": 148,
+      "height": 124,
+      "alpha": true,
+      "source": "OpenAI ImageGen original proportional village facade",
+      "anchor": "bottom-center",
+      "collision": "content/town.json authored proportional footprint",
+      "source_manifest": "web/assets/village-proportional-architecture-manifest.json",
+      "sha256": "b9fcc463a8926de39ac16f4b52b310fc0529edae236033380a26a42551c7f94c"
+    },
+    {
+      "file": "building-village-home-family-proportional.png",
+      "width": 180,
+      "height": 108,
+      "alpha": true,
+      "source": "OpenAI ImageGen original proportional village facade",
+      "anchor": "bottom-center",
+      "collision": "content/town.json authored proportional footprint",
+      "source_manifest": "web/assets/village-proportional-architecture-manifest.json",
+      "sha256": "5a4a16110ca5f7bca6511456971d7003119606c511e6bfa2874061d1349b570b"
+    },
+    {
+      "file": "building-village-herb-proportional.png",
+      "width": 180,
+      "height": 130,
+      "alpha": true,
+      "source": "OpenAI ImageGen original proportional village facade",
+      "anchor": "bottom-center",
+      "collision": "content/town.json authored proportional footprint",
+      "source_manifest": "web/assets/village-proportional-architecture-manifest.json",
+      "sha256": "8f679d0f64f8953a71708f6715b969b21b02f6f11f7b659f29c3c79a612077d8"
+    },
+    {
+      "file": "building-village-forge-proportional.png",
+      "width": 180,
+      "height": 132,
+      "alpha": true,
+      "source": "OpenAI ImageGen original proportional village facade",
+      "anchor": "bottom-center",
+      "collision": "content/town.json authored proportional footprint",
+      "source_manifest": "web/assets/village-proportional-architecture-manifest.json",
+      "sha256": "e930a2feacb85ac9af2587e865aa5a3f825fc7edeee71b1d938be2ea9b737df8"
+    },
+    {
+      "file": "building-village-tea-proportional.png",
+      "width": 212,
+      "height": 184,
+      "alpha": true,
+      "source": "OpenAI ImageGen original proportional village facade",
+      "anchor": "bottom-center",
+      "collision": "content/town.json authored proportional footprint",
+      "source_manifest": "web/assets/village-proportional-architecture-manifest.json",
+      "sha256": "54cc0cf26ba6fa52aa2a150b40661dacb882517c0b05593be5f6a22e858fa45e"
+    },
+    {
+      "file": "building-village-shrine-proportional.png",
+      "width": 148,
+      "height": 112,
+      "alpha": true,
+      "source": "OpenAI ImageGen original proportional village facade",
+      "anchor": "bottom-center",
+      "collision": "content/town.json authored proportional footprint",
+      "source_manifest": "web/assets/village-proportional-architecture-manifest.json",
+      "sha256": "5b66bf4ab6ea8219f1a08ab9272819d8a14d345d3e8f93bd672e0cfc9b3fedad"
     }
   ]
 }

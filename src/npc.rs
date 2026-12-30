@@ -139,6 +139,21 @@ pub struct NpcSave {
     life: Option<VillageLifeSave>,
 }
 
+impl NpcSave {
+    pub(super) fn predates_resident_simulation(&self)->bool{self.elapsed==0.&&self.residents.is_empty()&&self.life.is_none()}
+    /// Spatial migration only: keep all durable life/goal/work/food fields;
+    /// old saves without current_world_id use the same registered residence world
+    /// that Resident::new already uses, never an inferred neighboring scene.
+    pub(super) fn remap_positions(&mut self,mut map:impl FnMut(&str,&str,Point)->Result<Point,String>)->Result<(),String>{
+        let definitions:Vec<Definition>=serde_json::from_str(include_str!("../content/npcs.json")).expect("valid NPC schedule content");
+        for (id,resident) in &mut self.residents {
+            let Some(world_id)=resident.current_world_id.as_deref().or_else(||definitions.iter().find(|d|d.id==*id).map(|d|d.world_id.as_str())) else{continue;};
+            let [x,y]=map(id,world_id,[resident.x,resident.y])?;resident.x=x;resident.y=y;
+        }
+        Ok(())
+    }
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct NpcView {
     pub id: String,

@@ -52,7 +52,40 @@ assert.deepEqual([...dayLantern],[0]);assert.deepEqual([...nightLantern],[1]);
 assert(tasks.has('sleeping')); // real schedule uses same authoritative clock
 // New actual character, wait via engine ticks to night, walk into actual tea house.
 game=await open();game.tick(160);
-for(const [x,y] of [[519,281],[504,281],[504,198]])game.walk(x,y);
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function blocked(w,x,y){
+ const r=5;
+ if(x<r||x>w.width-r||y<r||y>w.height-r)return true;
+ if(w.interior){const [a,b,c,d]=w.interior.floor_bounds;if(x-r<a||x+r>a+c||y-r<b||y+r>b+d)return true;}
+ if(x+r>w.river.x&&x-r<w.river.x+w.river.width&&!w.river.bridges.some(([lo,hi])=>y-r>lo&&y+r<hi))return true;
+ if(w.buildings.some(b=>x+r>b.x+5&&x-r<b.x+b.w-5&&y+r>b.y+20&&y-r<b.y+b.h+2))return true;
+ if(w.trees.some(t=>Math.hypot(x-t[0],y-t[1]-9)<9))return true;
+ return w.props.some(p=>p.block_size
+ ?Math.abs(x-p.x)<p.block_size[0]/2+r&&Math.abs(y-p.y)<p.block_size[1]/2+r
+ :p.radius>0&&Math.hypot(x-p.x,y-p.y)<p.radius+3);
+}
+function segment(w,a,b){const n=Math.ceil(dist(a,b)*2);for(let i=0;i<=n;i++){const t=n?i/n:0;if(blocked(w,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))return false;}return true;}
+function approach(x,y){
+ const w=game.world(),p=game.state().player;const a=[p.x,p.y],goal=[x,y];if(segment(w,a,goal)){game.walk(x,y);return;}
+ const step=4,cols=Math.ceil(w.width/step),rows=Math.ceil(w.height/step);
+ const at=k=>[k%cols*step+2,Math.floor(k/cols)*step+2];
+ function closest(p){let best=null;const cx=Math.floor(p[0]/step),cy=Math.floor(p[1]/step);for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const x=cx+i,y=cy+j;if(x<0||x>=cols||y<0||y>=rows)continue;const k=y*cols+x,q=at(k);if(segment(w,p,q)&&(!best||dist(p,q)<best.d))best={k,d:dist(p,q)};}assert(best,"No nearby free cell");return best.k;}
+ const start=closest(a),end=closest(goal),parent=new Map([[start,null]]),queue=[start];
+ for(let j=0;j<queue.length&&!parent.has(end);j++){
+  const k=queue[j],x=k%cols,y=Math.floor(k/cols);
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const u=x+dx,v=y+dy,n=v*cols+u;if(u<0||u>=cols||v<0||v>=rows||parent.has(n)||!segment(w,at(k),at(n)))continue;parent.set(n,k);queue.push(n);}
+ }
+ assert(parent.has(end),"No real authored route to "+x+","+y);
+ const points=[goal];for(let k=end;k!==null;k=parent.get(k))points.push(at(k));points.reverse();
+ let current=a;
+ for(let i=0;i<points.length;){let j=i;while(j+1<points.length&&segment(w,current,points[j+1]))j++;game.walk(...points[j]);current=points[j];i=j+1;}
+}
+
+const poi=id=>{const p=game.world().pois.find(p=>p.id===id);assert(p,id);return p;};
+const go=id=>{const p=poi(id);approach(p.x,p.y);return p;};
+
+
+go("tea_entrance");
 const outside=game.state();assert.equal(lightAt(outside.world_hour).phase,'night');
 game.cmd({type:'interact'});const inside=game.state();
 assert.equal(inside.world_id,'thanh_khe_tea_ground');assert(game.world().interior);

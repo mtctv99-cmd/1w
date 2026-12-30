@@ -1,0 +1,203 @@
+{
+  "scope": "Alpha0.19 versioned village rebuild: exact isolated candidate QA approval, no publication or production certification",
+  "previous_release": "c1db3128eba1780531f9ac12e1c8a51c18f7bada",
+  "wasm_sha256": "a9fe03c8fa91f9eea6e87e864e387dbe8b7df0cbd94938a6a82843b6f46c8c26",
+  "candidate_hashes": {
+    "wasm/target/wasm32-unknown-unknown/release/tu_tien_web_core.wasm": "a9fe03c8fa91f9eea6e87e864e387dbe8b7df0cbd94938a6a82843b6f46c8c26",
+    "target/debug/tu-tien-sandbox": "0e2b8e517001ff9c21d0b3c29804840ef5c76d4f1ca048119cb8d597dd285587",
+    "target/debug/build/tu-tien-sandbox/8db1b58abe090739/out/tu_tien_sandbox-8db1b58abe090739": "5a631d5ca3926be929809ead5157dcb44e055e5342d9931f76d607b699e4941c",
+    "web/game.js": "abb7fc8331a3b8494b24d53f20f29866cccee70304f306221bfe0c548a4b8d20",
+    "web/style.css": "8480ac6bb12f7235a200c2e4360c1091cd1cdcdac4122231d3831aa38b1d3c15",
+    "web/index.html": "4a1e2bfeb76b6dcebfbb4e9e0049b3519b7196bb8d50283f37442be9c3b9c1ee",
+    "web/world-map.html": "47d3d261545bf7c32eb579d23b4b9e4341667d988d9a294480b2dc0a8b0e47c4",
+    "web/local-atlas.json": "d97bd7990c0d49edc50814576da12ff4aeb166d4c77d355a4801daa610c1758c",
+    "web/chunks/index.json": "99be25f62aff1d65b67629109fbcb059a08676841b4df7f66e1a22b5e7fba764",
+    "web/ground/index.json": "98b61395eef57971ef0c6f1a6e09c59af4364ca6a054da1701539a5bca938fb9",
+    "content/town.json": "70f8295a764eb8b42696479430b21db80e23cdf10e4fce2785ec49ebc50d64f0",
+    "content/tay_lo.json": "297e7d978b9b789703eff52024963c878b1ee278fe75afd0f06c6c403c9467c3",
+    "content/npcs.json": "dd32ca711318bb599f66d1f92faf945f5aff31b6a02f086d066c9232a8c3e6ec",
+    "world/room-migration-contract.json": "80eb1becb8e013f93e3d9ec7e2c8714988956cf6b1fc5e44c904b18fdb903446",
+    "content/migrations/legacy_village_v0.json": "577ec076a1fc5fbf7557650cf076ffe547652070cebfeee7690c5af70ef4b3d2",
+    "content/migrations/legacy_alpha02_town.json": "01e29d4dc669d80f4794c0cde2755022a06c608f211a98e1e3c05168452dc379",
+    "src/village_migration.rs": "58af6d569a055e7fb310ef319262ba3a094e245c7db81d318c38f928d908fabd",
+    "src/main.rs": "51f71c737695321a5a2d1b6c50233b17aadda705d61f0795f6d9ff228cce2912",
+    "qa/art-provenance.json": "40a4675a63fd7de1d68abed822bc6ae16307802a1106bbeb4a5e64428ede9d69",
+    "qa/village019-door-measurements.json": "b607fdbf5cb0e15b1a769fb168e4a9823c9a40e955ae9084a93f817a0c713e2d",
+    "web/assets/village-proportional-architecture-manifest.json": "9a0a62d45f105074b754a183338839a608e4ac89cae48c6218ce8d3d05ef6c9f",
+    "web/assets/building-village-home-modest-proportional.png": "b9fcc463a8926de39ac16f4b52b310fc0529edae236033380a26a42551c7f94c",
+    "web/assets/building-village-home-family-proportional.png": "5a4a16110ca5f7bca6511456971d7003119606c511e6bfa2874061d1349b570b",
+    "web/assets/building-village-herb-proportional.png": "8f679d0f64f8953a71708f6715b969b21b02f6f11f7b659f29c3c79a612077d8",
+    "web/assets/building-village-forge-proportional.png": "e930a2feacb85ac9af2587e865aa5a3f825fc7edeee71b1d938be2ea9b737df8",
+    "web/assets/building-village-tea-proportional.png": "54cc0cf26ba6fa52aa2a150b40661dacb882517c0b05593be5f6a22e858fa45e",
+    "web/assets/building-village-shrine-proportional.png": "5b66bf4ab6ea8219f1a08ab9272819d8a14d345d3e8f93bd672e0cfc9b3fedad",
+    "content/thanh_khe_home_a_ground.json": "8087ac51144c69b864188a7052a0340c7388f412690dce497ed26caa6efc18c3",
+    "content/thanh_khe_home_c_ground.json": "f3678199763cbc2a7372571f363ceda2bf35668ddebd07d8295c0b5939d8bf11",
+    "content/thanh_khe_home_f_ground.json": "6c14630328a3cca4f7a2eb2e95279c868dd32ce6948312dc1c4aa446a4709b72",
+    "content/thanh_khe_home_b_ground.json": "9627fba01a69c1882f0e09629d3c7abef7fc6642299aef0881982753fc7afe01",
+    "content/thanh_khe_home_e_ground.json": "eeb5ec83b6b4d21c693bc160e84e419e033fd520c39a17977f72e51cf5f7466e",
+    "content/thanh_khe_home_d_ground.json": "baad96b37501e4c5765317a754968bba5713fd166bf556e9f302a82fbe44a4a0",
+    "content/thanh_khe_sect_shrine_ground.json": "ec04f87349a25608d8b26dd6f680e947a8610f4abdd8a02f1a1ba9077c481852",
+    "content/thanh_khe_apothecary_ground.json": "7d7d53e2476f16206501162df2fab02f3507cfc513fe72c3a067bc7e43463415",
+    "content/thanh_khe_forge_ground.json": "6d82a5ef654bd29d35ce12b6b07bcf822a7d77497fe641a2422d8b924c5b3db0",
+    "content/thanh_khe_tea_ground.json": "78f8ee630f2b2e753dacda4857dd8ea021f58aa41ee2fb048f5e4501a926d2a9",
+    "content/thanh_khe_tea_second.json": "0a6a99b547ad61fc16bab2a6650770eede544e5d299eaff473f7eac5712c647c",
+    "content/thanh_khe_tea_attic.json": "e01ce4560b22aa34ae47ca2dbe14406ecd8c23a2d720f4923fd30db2621f4757"
+  },
+  "production_adapter_sha256": "561d0d8a286110ad29d315abc4243d6eb11db85cf29d4cef728b62c7e4d069ff",
+  "checks": {
+    "independent_native": "pass",
+    "actual_wasm": "pass",
+    "actual_http": "pass",
+    "old_save_migration": "pass",
+    "geometry_world": "pass",
+    "streaming_budget": "pass",
+    "actual_early_save": "pass",
+    "actual_prior_017_save": "pass",
+    "actual_prior_018_save": "pass",
+    "actual_native_backup": "pass",
+    "strict_building_scale": "pass",
+    "browser_desktop": "pass",
+    "browser_portrait": "pass",
+    "browser_landscape": "pass",
+    "asset_placement": "pass",
+    "hosted_production_bridge": "pass",
+    "physical_android": "not_tested",
+    "physical_ios": "not_tested",
+    "target_device_performance": "not_tested",
+    "multi_client_load": "not_tested",
+    "backup_restore": "not_tested"
+  },
+  "evidence_index": {
+    "independent_native": {
+      "reviewer": "independent QA",
+      "result": "53 regular tests pass, 1 fixture-driven test ignored by default and separately run PASS, 54 total/0 failed. Fixture-driven test compares all nonspatial records and one-time revision for 34 genuine old0.18 saves on actual final authored content."
+    },
+    "actual_early_save": {
+      "reviewer": "independent QA",
+      "tests": [
+        "tests/village019_early_save_independent_qc.mjs",
+        "tests/village_wasm_e2e.mjs"
+      ],
+      "result": "genuine old0.2 cold and progressed gameplay (realm1 swordXP3) exact durable stats/skills/items/timers. Actual [264,83] blocked coordinate relocates to independently nearest shared safe lattice point, same bank, idempotent. Old source capture equals actual deployed SHAfa0225dd engine web_world byte-decoded data. West-bank resource gathered once; real historical retired boar not reintroduced."
+    },
+    "actual_prior_017_save": {
+      "reviewer": "independent QA",
+      "test": "tests/village019_prior017_save_qc.mjs",
+      "result": "genuine released0.17.1 tea entry, merchant buy pill, stairs, guard save in actual second-floor; new room identity retained, newly blocked point relocates once, exact gear/inventory/stats/quest/cooldown and rest/attic stairs reachable actual commands."
+    },
+    "actual_prior_018_save": {
+      "reviewer": "independent QA",
+      "test": "tests/village_migration_wasm_e2e.mjs",
+      "result": "34 genuine old0.18 saves, 15 moved, 19 exact, 34 actual one-time bag and currency recoveries; room/floor/quest/economy/storage/gear/traits and all unchanged zones preserved. Revision1 re-open exact. Also actual native full nonspatial comparisons."
+    },
+    "actual_native_backup": {
+      "reviewer": "independent QA",
+      "tests": [
+        "tests/village_migration_http_e2e.py",
+        "tests/save_migration_fail_closed_http.py",
+        "tests/save_migration_fail_closed.mjs"
+      ],
+      "result": "actual native raw backup bytes of genuine0.18 blocked and actual0.2 progressed saves, migration revision1, reload identical, backup not overwritten. Native malformed/future rejects before save; WASM malformed/future/modern invalid coordinate rejects and prior initialized state remains unchanged."
+    },
+    "actual_wasm": {
+      "reviewer": "independent QA",
+      "tests": [
+        "tests/tay_lo_scene_wasm_e2e.mjs",
+        "tests/village_migration_wasm_e2e.mjs",
+        "tests/village019_prior017_save_qc.mjs",
+        "tests/village019_early_save_independent_qc.mjs"
+      ],
+      "result": "actual West seam walk no F, off-lane blocked, actual altar, guest bed, ridge ore/cooldown, water exclusion, complete exterior return and durable inventory all pass; genuine old-save compatibility and recovery pass."
+    },
+    "actual_http": {
+      "reviewer": "independent QA",
+      "test": "tests/world_three_zone_stream_qc.mjs",
+      "result": "actual delayed HTTP and native Canvas decoder, 36 HTTP and 5,379,488 bytes, concurrent2 JSON/3 raster, all18 decode/dispose. Actual native save migration HTTP tests also passed."
+    },
+    "strict_building_scale": {
+      "reviewer": "independent QA",
+      "test": "tests/building_scale_qc.py --scope all",
+      "result": "12 enterable building groups/14 actual floors incl West, ten rebuilt village structures/12 floors, zero findings. Six new native facade crops exact sources/hash/pivot; visually measured dark recess rect alpha>=230/luma<=80 fraction>=.95. Genuine two-storey tea facade plus smaller attic dormer confirmed independently. Floor dimensions physical and all fixture/anchor routes, reciprocal doors and stairs pass."
+    },
+    "geometry_world": {
+      "reviewer": "independent QA",
+      "tests": [
+        "tests/village_actual_geometry_qc.py",
+        "tests/village_proposed_rooms_qc.py",
+        "tests/tay_lo_elevation_qc.py"
+      ],
+      "result": "66,828 full width one-pixel actual road samples no blockers; 106 physical props clear building footprints; 60 actual POI/NPC goals reachable; 26,149/26,154 clear lattice nodes, five tiny pockets not used as migration fallback; all29,961 compact room nodes reachable; actual West previous terrain/shore/seam full analytic unchanged. Stable exterior/zone/portal/resource identities; captured actual previous source SHA and explicit 12 interior old/new floor revision contract."
+    },
+    "streaming_budget": {
+      "reviewer": "independent QA",
+      "result": "peak14 JSON/10 raster/7,237,632 decoded B, 36 requests, 5,379,488 payload B, concurrency2/3, 18/18 decoded disposed. No device FPS/soak claim."
+    },
+    "old_save_migration": {
+      "reviewer": "independent QA",
+      "result": "genuine old0.2/0.17.1/0.18 actual commands, old original raw backup, all spatial relocation same bank/floor, exact nonspatial and idempotence, future/invalid fail closed; see separate checks."
+    },
+    "browser_desktop": {
+      "reviewer": "root managed-browser QA report, reviewed by independent QA",
+      "result": "exact engine a9fe03c8 and production adapter 561d0d8a; migrated actual town x978\u2192974 y238 and real currency pickup29\u219230; actual rendered proportional forge/herb/tea/family; migrated tea room X111Y154 with correct chair/stair/room art, click exit to paired exterior X486Y230. Root reports actual screenshots, independent reviewer did not take screenshots."
+    },
+    "browser_portrait": {
+      "reviewer": "root managed-browser QA report, reviewed by independent QA",
+      "viewport_px": [
+        390,
+        780
+      ],
+      "result": "actual migrated home X78Y95, correctly rendered bed/stove/table, walkable path and floating joystick visible. Root captured actual screenshot, emulated viewport not physical hardware."
+    },
+    "asset_placement": {
+      "reviewer": "independent native measurements and root managed-browser screenshots",
+      "result": "six generated facade crops source exact/pivot and measured native opening; all strict 12 enterable groups incl14 floors numeric scale pass. Root actual desktop proportional forge/herb/tea/family, migrated tea room furniture/stair layout and actual paired exterior exit; actual mobile home bed/stove/table path and joystick screenshot. No independent browser screenshot claim."
+    },
+    "hosted_production_bridge": {
+      "reviewer": "root managed-browser QA report with independent actual source and native backup review",
+      "adapter_sha256": "561d0d8a286110ad29d315abc4243d6eb11db85cf29d4cef728b62c7e4d069ff",
+      "result": "production save key genuine 5871-byte old0.18 blocked town save backed up byte-identically, revision1 current at x974 y238, one identical backup slot after reload; currency actual pickup29\u219230. Actual early0.2 736-byte original x264 y83\u2192262,34, exact original backup, balance12 unchanged, current revision1. Actual deliberately invalid future rev999 fixture7092 bytes stays byte-identical through failure and navigation, no backup/overwrite, visible error \"Kh\u00f4ng th\u1ec3 n\u00e2ng c\u1ea5p b\u1ea3n l\u01b0u; d\u1eef li\u1ec7u \u0111\u01b0\u1ee3c gi\u1eef nguy\u00ean: B\u1ea3n l\u01b0u thu\u1ed9c b\u1ed1 c\u1ee5c m\u1edbi h\u01a1n (999).\" Source inspection confirms timer/persist hooks only after successful initialization and raw backup read-back verification. No independent browser screenshot claim.",
+      "source_verification": "Independent checked actual production-origin dist engine/adapter/game/style/world-map/local-atlas/chunk/ground hashes match audited candidate; hosted index differs from native source only by insertion of local-engine.js before game module. QA fixture/seed/diagnostic files in isolated test tree are not deployable production artifacts and must be excluded."
+    },
+    "browser_landscape": {
+      "reviewer": "root managed-browser QA report, reviewed by independent QA",
+      "viewport_px": [
+        780,
+        390
+      ],
+      "result": "exact engine and production adapter, genuine original blocked home_d save of6798 bytes, actual migrated X78Y95; actual room bed/stove/table correct, avatar/minimap/floating joystick/skill wheel visible. Click actual Ra ng\u00f5 B\u1eafc to Thanh Kh\u00ea Th\u00f4n X892Y688 with proportional exterior facade; click V\u00e0o nh\u00e0 kh\u00e1ch returns to actual home X80Y112 and nearby real loot. Responsive safe, managed emulated viewport, not physical touch hardware."
+    }
+  },
+  "limits": [
+    "Managed-browser desktop, portrait, landscape and production hosted save behavior attributed to root reports; independent QA validated source/hashes/native/WASM and reviewed named reports, did not operate browser or create screenshots.",
+    "Production physical Android/iOS hardware, real two-finger contacts, target sustained performance, backup restore and multi-client load not tested.",
+    "No source or publishing changes by QA.",
+    "Isolated production-origin test tree contains seed.html, diagnostic.html and fixtures; never include in deploy. Publish only the exact approved runtime pack; published URL smoke remains release lead."
+  ],
+  "production_origin_actual_browser_artifacts": {
+    "engine.wasm": "a9fe03c8fa91f9eea6e87e864e387dbe8b7df0cbd94938a6a82843b6f46c8c26",
+    "local-engine.js": "561d0d8a286110ad29d315abc4243d6eb11db85cf29d4cef728b62c7e4d069ff",
+    "index.html": "8df19b67eb7e86b159e663a670ed7a13a34688cb8840e504af2d1d372beb1728",
+    "game.js": "abb7fc8331a3b8494b24d53f20f29866cccee70304f306221bfe0c548a4b8d20",
+    "style.css": "8480ac6bb12f7235a200c2e4360c1091cd1cdcdac4122231d3831aa38b1d3c15",
+    "world-map.html": "47d3d261545bf7c32eb579d23b4b9e4341667d988d9a294480b2dc0a8b0e47c4",
+    "local-atlas.json": "d97bd7990c0d49edc50814576da12ff4aeb166d4c77d355a4801daa610c1758c",
+    "chunks/index.json": "99be25f62aff1d65b67629109fbcb059a08676841b4df7f66e1a22b5e7fba764",
+    "ground/index.json": "98b61395eef57971ef0c6f1a6e09c59af4364ca6a054da1701539a5bca938fb9"
+  },
+  "integration_broad_results": {
+    "reviewer": "integration lead report verified raw summary",
+    "count": 75,
+    "failed": 0,
+    "results_sha256": "a2b952d3005f83ee202fb1960832f2214bd6a2db13376391e35c6f8e2c33a4ee",
+    "release_manifest_sha256": "4e42e003a175e59885608352814e209df392e6798e068f9c2e5a3f292913e226"
+  },
+  "signoff": {
+    "reviewer_role": "independent world QA/QC lead",
+    "decision": "APPROVE_ALPHA_VILLAGE_REBUILD_SCOPE_ONLY",
+    "no_P0_P1": true,
+    "date_utc": "2026-12-30",
+    "engine_sha256": "a9fe03c8fa91f9eea6e87e864e387dbe8b7df0cbd94938a6a82843b6f46c8c26",
+    "production_adapter_sha256": "561d0d8a286110ad29d315abc4243d6eb11db85cf29d4cef728b62c7e4d069ff",
+    "production_certification": false
+  }
+}

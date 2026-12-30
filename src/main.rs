@@ -35,6 +35,21 @@ fn save_game(data: &SaveData, path: &Path) -> std::io::Result<()> {
     )?;
     std::fs::rename(tmp, path)
 }
+fn backup_prior_layout(path:&Path,bytes:&[u8],revision:u32)->std::io::Result<PathBuf>{
+    use std::io::Write;
+    // Never overwrite an earlier user's rollback copy. Same bytes may reuse an
+    // existing backup after a canceled startup; a different old save gets a new suffix.
+    for i in 0..100u32{
+        let suffix=if i==0{format!("pre-village-v{revision}.bak")}else{format!("pre-village-v{revision}-{i}.bak")};
+        let dst=path.with_extension(suffix);
+        match std::fs::OpenOptions::new().create_new(true).write(true).open(&dst){
+            Ok(mut f)=>{if let Err(e)=f.write_all(bytes).and_then(|_|f.sync_all()){let _=std::fs::remove_file(&dst);return Err(e)}return Ok(dst)},
+            Err(e) if e.kind()==std::io::ErrorKind::AlreadyExists=>{if std::fs::read(&dst).ok().as_deref()==Some(bytes){return Ok(dst)}},
+            Err(e)=>return Err(e)
+        }
+    }
+    Err(std::io::Error::other("không còn tên bản sao lưu an toàn"))
+}
 async fn state(AxState(a): AxState<App>) -> Json<State> {
     Json(a.game.lock().unwrap().snapshot())
 }
@@ -71,13 +86,18 @@ async fn main() {
     let save = std::env::var("GAME_SAVE_PATH")
         .map(PathBuf::from)
         .unwrap_or(root.join("data/save.json"));
-    let prior = std::fs::read(&save)
-        .ok()
-        .and_then(|d| serde_json::from_slice::<SaveData>(&d).ok());
-    let app = App {
-        game: Arc::new(Mutex::new(Game::new(World::load(), prior))),
-        save,
-    };
+    // Do not convert a corrupt/unsupported save into a fresh character and
+    // let the autosave timer overwrite it. Migration is completed in memory
+    // before opening the server, then preserve the exact old bytes for rollback.
+    let raw = match std::fs::read(&save){Ok(b)=>Some(b),Err(e) if e.kind()==std::io::ErrorKind::NotFound=>None,Err(e)=>{eprintln!("Không thể đọc bản lưu; không thay đổi tệp: {e}");std::process::exit(1)}};
+    let prior=match raw.as_ref(){Some(b)=>match serde_json::from_slice::<SaveData>(b){Ok(s)=>Some(s),Err(e)=>{eprintln!("Bản lưu không hợp lệ; tệp được giữ nguyên: {e}");std::process::exit(1)}},None=>None};
+    let old_revision=prior.as_ref().map(|s|s.village_layout_revision);
+    let game=match Game::try_new(World::load(),prior){Ok(g)=>g,Err(e)=>{eprintln!("Không thể nâng cấp bản lưu; tệp được giữ nguyên: {e}");std::process::exit(1)}};
+    if let (Some(bytes),Some(old))=(raw.as_ref(),old_revision){
+        let current=game.save_data().village_layout_revision;
+        if current>old{if let Err(e)=backup_prior_layout(&save,bytes,current){eprintln!("Không thể tạo bản sao lưu trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
+    }
+    let app = App {game: Arc::new(Mutex::new(game)),save,};
     let tick = app.clone();
     tokio::spawn(async move {
         let mut timer = tokio::time::interval(Duration::from_millis(50));
@@ -120,4 +140,16 @@ async fn main() {
         .unwrap();
     println!("1W server ready at http://127.0.0.1:{port}");
     axum::serve(listener, router).await.unwrap()
+}
+
+#[cfg(test)]
+mod backup_layout_tests {
+    use super::*;
+    #[test]
+    fn rollback_copy_is_exact_reused_and_never_overwritten(){
+        let dir=std::env::temp_dir().join(format!("1w-layout-backup-{}-{}",std::process::id(),std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();let save=dir.join("save.json");
+        std::fs::write(&save,b"original one").unwrap();let first=backup_prior_layout(&save,b"original one",1).unwrap();assert_eq!(std::fs::read(&first).unwrap(),b"original one");assert_eq!(backup_prior_layout(&save,b"original one",1).unwrap(),first);
+        let second=backup_prior_layout(&save,b"original two",1).unwrap();assert_ne!(second,first);assert_eq!(std::fs::read(&first).unwrap(),b"original one");assert_eq!(std::fs::read(&second).unwrap(),b"original two");assert_eq!(std::fs::read(&save).unwrap(),b"original one");std::fs::remove_dir_all(dir).unwrap();
+    }
 }

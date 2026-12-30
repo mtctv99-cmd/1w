@@ -52,8 +52,8 @@ def coordinate(obj): return obj['x'],obj['y']
 def dist(a,b): return math.dist(a,b)
 def navigate(world,start,goal,radius=19):
     def blocked(p):
-        x,y=p; r=5; river=world['river']
-        return x<r or y<r or x>world['width']-r or y>world['height']-r or (x+r>river['x'] and x-r<river['x']+river['width'] and not any(y-r>lo and y+r<hi for lo,hi in river['bridges'])) or any(x+r>b['x']+5 and x-r<b['x']+b['w']-5 and y+r>b['y']+20 and y-r<b['y']+b['h']+2 for b in world['buildings']) or any(dist(p,(x,y+9))<9 for x,y in world['trees']) or any((abs(x-v['x'])<v['block_size'][0]/2+r and abs(y-v['y'])<v['block_size'][1]/2+r) if v.get('block_size') else (v['radius']>0 and dist(p,coordinate(v))<v['radius']+3) for v in world['props'])
+        x,y=p; r=7.5; river=world['river']
+        return x<r or y<r or x>world['width']-r or y>world['height']-r or (x+r>river['x'] and x-r<river['x']+river['width'] and not any(y-r>lo and y+r<hi for lo,hi in river['bridges'])) or any(x+r>b['x']+5 and x-r<b['x']+b['w']-5 and y+r>b['y']+20 and y-r<b['y']+b['h']+2 for b in world['buildings']) or any(dist(p,(x,y+9))<11.5 for x,y in world['trees']) or any((abs(x-v['x'])<v['block_size'][0]/2+r and abs(y-v['y'])<v['block_size'][1]/2+r) if v.get('block_size') else (v['radius']>0 and dist(p,coordinate(v))<v['radius']+5.5) for v in world['props'])
     def clear(a,b):
         n=max(1,math.ceil(dist(a,b)))
         return not any(blocked((a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)) for i in range(1,n+1))
@@ -80,16 +80,21 @@ def navigate(world,start,goal,radius=19):
 def walk(goal):
     for _ in range(240):
         p=coordinate(state()['player']);d=dist(p,goal)
-        if d<5:
+        if d<3:
             cmd('input',dx=0,dy=0)
             return
         cmd('input',dx=goal[0]-p[0],dy=goal[1]-p[1])
-        time.sleep(.1 if d>10 else .035)
+        time.sleep(.05 if d>10 else .025)
     raise RuntimeError(('blocked',p,goal))
 
 def approach(goal,radius=15):
-    for p in navigate(world,coordinate(state()['player']),goal,radius):
-        walk(p)
+    for _ in range(100):
+        pos=coordinate(state()['player'])
+        if dist(pos,goal)<=radius:return
+        path=navigate(world,pos,goal,radius-2)
+        assert path,(pos,goal)
+        walk(path[0])
+    raise RuntimeError(('route replanning exceeded bounds',goal))
 
 def quest():
     return next(q for q in state()['npc_quests'] if q['id']==qid)
@@ -99,8 +104,12 @@ def live(flag):
         q=next(q for q in current['npc_quests'] if q['id']==qid)
         npc=next((n for n in current['npcs'] if n['id']=='town_moc_nhi'),None)
         if npc is None: time.sleep(.25); continue  # actual resident may be indoors
-        if q[flag] and dist(coordinate(current['player']),coordinate(npc))<=18:return
-        approach(coordinate(npc),10)
+        if q[flag] and dist(coordinate(current['player']),coordinate(npc))<=28:return
+        # Live NPC may leave the reachable part of the lane while walking.
+        # Retry on a fresh authoritative sample; the command still must pass
+        # the actual server range predicate.
+        try: approach(coordinate(npc),24)
+        except AssertionError: time.sleep(.15)
     raise AssertionError(('cannot approach actual quest giver',flag,quest()))
 def quest_action(kind,flag):
     # GET/POST uses a ticking native server; a moving NPC may legitimately

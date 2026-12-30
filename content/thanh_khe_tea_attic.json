@@ -5,12 +5,12 @@
     6300,
     4100
   ],
-  "width": 256,
-  "height": 224,
+  "width": 192,
+  "height": 176,
   "tile_size": 16,
   "spawn": [
-    202,
-    129
+    48,
+    108
   ],
   "river": {
     "x": -100,
@@ -24,10 +24,10 @@
     {
       "id": "tea_stairs_down_2",
       "kind": "interior-stairs-down",
-      "x": 202,
-      "y": 66,
+      "x": 48,
+      "y": 65,
       "radius": 0,
-      "art_width": 60,
+      "art_width": 54,
       "block_size": [
         48,
         16
@@ -36,58 +36,58 @@
     {
       "id": "tea_attic_shelf_a",
       "kind": "interior-shelf",
-      "x": 51,
-      "y": 60,
+      "x": 104,
+      "y": 55,
       "radius": 0,
-      "art_width": 56,
+      "art_width": 40,
       "block_size": [
-        44,
+        36,
         15
       ]
     },
     {
       "id": "tea_attic_shelf_b",
       "kind": "interior-shelf",
-      "x": 115,
-      "y": 62,
+      "x": 151,
+      "y": 58,
       "radius": 0,
-      "art_width": 56,
+      "art_width": 40,
       "block_size": [
-        44,
+        36,
         15
       ]
     },
     {
       "id": "tea_attic_chest_a",
       "kind": "interior-chest",
-      "x": 52,
-      "y": 166,
+      "x": 112,
+      "y": 125,
       "radius": 0,
-      "art_width": 55,
+      "art_width": 44,
       "block_size": [
-        43,
+        40,
         20
       ]
     },
     {
       "id": "tea_attic_chest_b",
       "kind": "interior-chest",
-      "x": 105,
-      "y": 166,
+      "x": 151,
+      "y": 125,
       "radius": 0,
-      "art_width": 44,
+      "art_width": 36,
       "block_size": [
-        34,
+        32,
         16
       ]
     },
     {
       "id": "tea_attic_rug",
       "kind": "interior-rug",
-      "x": 176,
-      "y": 188,
+      "x": 60,
+      "y": 126,
       "radius": 0,
-      "art_width": 65
+      "art_width": 44
     }
   ],
   "pois": [
@@ -95,13 +95,13 @@
       "id": "tea_attic_down",
       "name": "Xuống tầng hai",
       "kind": "stairs_down",
-      "x": 202,
-      "y": 90,
+      "x": 48,
+      "y": 89,
       "description": "Đi xuống tầng hai.",
       "target_world": "thanh_khe_tea_second",
       "target_spawn": [
-        52,
-        130
+        48,
+        109
       ]
     }
   ],
@@ -113,8 +113,8 @@
     "floor_bounds": [
       16,
       32,
-      224,
-      176
+      160,
+      112
     ],
     "access": "public_demo"
   }

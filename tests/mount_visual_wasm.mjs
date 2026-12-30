@@ -75,19 +75,19 @@ async function checkMount(g,mode,expectedAltitude){
 }
 let g=await open();
 assert.equal(mountPose(g.state().traversal,g.state().player.facing,false,0),null);
-walk(g,519,281);walk(g,504,218);
+walk(g,519,281);walk(g,500,234);
 cmd(g,'trade',{action:'buy_horse'});cmd(g,'equip_mount',{mount:'horse'});walk(g,519,281);cmd(g,'mount');
 await checkMount(g,'horse',0);
 g=await open();
-walk(g,519,281);walk(g,959,281);walk(g,959,180);
+walk(g,519,281);walk(g,936,280);walk(g,936,216);walk(g,959,180);
 for(let i=0;i<4;i++){cmd(g,'interact');if(i!==3)wait(g,18.1)}
-walk(g,959,281);walk(g,855,281);walk(g,855,218);
+walk(g,936,216);walk(g,936,280);walk(g,900,267);walk(g,908,247);walk(g,908,200);
 for(let realm=1;realm<=2;realm++){
  cmd(g,'meditate',{active:true});
  for(let i=0;i<1200&&g.state().player.cultivation+.001<g.state().breakthrough_need;i++)g.tick(.2);
  cmd(g,'breakthrough');assert.equal(g.state().player.realm,realm);
 }
-cmd(g,'craft',{recipe:'flying_sword'});cmd(g,'equip_mount',{mount:'flying_sword'});walk(g,855,281);cmd(g,'mount');
+cmd(g,'craft',{recipe:'flying_sword'});cmd(g,'equip_mount',{mount:'flying_sword'});walk(g,908,247);walk(g,900,267);walk(g,855,281);cmd(g,'mount');
 await checkMount(g,'flying_sword',16);
 assert.equal(rendered,32);
 console.log('PASS actual traversal WASM purchase/craft/mounted four-direction movement/dismount/reload; rendered all 32 genuine cels with real Canvas2D, actual ground/platform anchor and generated shadow; mounted cast/dash denied.');

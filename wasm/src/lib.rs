@@ -26,9 +26,8 @@ pub extern "C" fn web_result_ptr()->*const u8 { OUT.with(|o|o.borrow().as_ptr())
 fn bytes<'a>(ptr:*const u8,n:usize)->&'a [u8] {if n==0{&[]}else{unsafe{std::slice::from_raw_parts(ptr,n)}}}
 #[unsafe(no_mangle)]
 pub extern "C" fn web_init(ptr:*const u8,n:usize)->usize {
-    let save=serde_json::from_slice::<SaveData>(bytes(ptr,n)).ok();
-    GAME.with(|g|*g.borrow_mut()=Some(Game::new(World::load(),save)));
-    web_state()
+    let save=if n==0{None}else{match serde_json::from_slice::<SaveData>(bytes(ptr,n)){Ok(s)=>Some(s),Err(e)=>return output(&serde_json::json!({"ok":false,"error":format!("Bản lưu không hợp lệ; dữ liệu được giữ nguyên: {e}")}))}};
+    match Game::try_new(World::load(),save){Ok(game)=>{GAME.with(|g|*g.borrow_mut()=Some(game));web_state()},Err(e)=>output(&serde_json::json!({"ok":false,"error":format!("Không thể nâng cấp bản lưu; dữ liệu được giữ nguyên: {e}")}))}
 }
 #[unsafe(no_mangle)]
 pub extern "C" fn web_world()->usize { with_game(|g|output(&g.world)) }

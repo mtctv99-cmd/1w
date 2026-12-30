@@ -9,7 +9,7 @@ async function open(path=engine,save=''){
  const read=n=>JSON.parse(dec.decode(new Uint8Array(e.memory.buffer,e.web_result_ptr(),n)));
  function call(fn,s=''){const b=enc.encode(s),p=b.length?e.web_alloc(b.length):0;try{if(b.length)new Uint8Array(e.memory.buffer,p,b.length).set(b);return read(fn(p,b.length))}finally{if(b.length)e.web_release(p,b.length)}}
  call(e.web_init,save);
- return {state:()=>read(e.web_state()),save:()=>read(e.web_save()),cmd:c=>call(e.web_command,JSON.stringify(c)),tick:d=>e.web_tick(d)};
+ return {state:()=>read(e.web_state()),world:()=>read(e.web_world()),save:()=>read(e.web_save()),cmd:c=>call(e.web_command,JSON.stringify(c)),tick:d=>e.web_tick(d)};
 }
 function cmd(g,c,ok=true){const r=g.cmd(c);assert.equal(r.ok,ok,r.error);return r.state;}
 function wait(g,s){while(s>0.0001){const dt=Math.min(.1,s);g.tick(dt);s-=dt;}}
@@ -17,6 +17,36 @@ function walk(g,x,y,global=false){
  for(let i=0;i<1500;i++){const s=g.state(),p=global?s.exterior.player_global:[s.player.x,s.player.y],dx=x-p[0],dy=y-p[1],d=Math.hypot(dx,dy);if(d<.2){cmd(g,{type:'input',dx:0,dy:0});return}cmd(g,{type:'input',dx,dy});g.tick(Math.min(.1,d/(92+s.player.realm*7)));}
  assert.fail('real walk blocked '+x+','+y);
 }
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function blocked(w,x,y){
+ const r=5;
+ if(x<r||x>w.width-r||y<r||y>w.height-r)return true;
+ if(w.interior){const [a,b,c,d]=w.interior.floor_bounds;if(x-r<a||x+r>a+c||y-r<b||y+r>b+d)return true;}
+ if(x+r>w.river.x&&x-r<w.river.x+w.river.width&&!w.river.bridges.some(([lo,hi])=>y-r>lo&&y+r<hi))return true;
+ if(w.buildings.some(b=>x+r>b.x+5&&x-r<b.x+b.w-5&&y+r>b.y+20&&y-r<b.y+b.h+2))return true;
+ if(w.trees.some(t=>Math.hypot(x-t[0],y-t[1]-9)<9))return true;
+ return w.props.some(p=>p.block_size
+ ?Math.abs(x-p.x)<p.block_size[0]/2+r&&Math.abs(y-p.y)<p.block_size[1]/2+r
+ :p.radius>0&&Math.hypot(x-p.x,y-p.y)<p.radius+3);
+}
+function segment(w,a,b){const n=Math.ceil(dist(a,b)*2);for(let i=0;i<=n;i++){const t=n?i/n:0;if(blocked(w,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))return false;}return true;}
+function approach(g,x,y){
+ const w=g.world(),p=g.state().player;const a=[p.x,p.y],goal=[x,y];if(segment(w,a,goal)){walk(g,x,y);return;}
+ const step=4,cols=Math.ceil(w.width/step),rows=Math.ceil(w.height/step);
+ const at=k=>[k%cols*step+2,Math.floor(k/cols)*step+2];
+ function closest(p){let best=null;const cx=Math.floor(p[0]/step),cy=Math.floor(p[1]/step);for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const x=cx+i,y=cy+j;if(x<0||x>=cols||y<0||y>=rows)continue;const k=y*cols+x,q=at(k);if(segment(w,p,q)&&(!best||dist(p,q)<best.d))best={k,d:dist(p,q)};}assert(best,"No nearby free cell");return best.k;}
+ const start=closest(a),end=closest(goal),parent=new Map([[start,null]]),queue=[start];
+ for(let j=0;j<queue.length&&!parent.has(end);j++){
+  const k=queue[j],x=k%cols,y=Math.floor(k/cols);
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const u=x+dx,v=y+dy,n=v*cols+u;if(u<0||u>=cols||v<0||v>=rows||parent.has(n)||!segment(w,at(k),at(n)))continue;parent.set(n,k);queue.push(n);}
+ }
+ assert(parent.has(end),"No real authored route to "+x+","+y);
+ const points=[goal];for(let k=end;k!==null;k=parent.get(k))points.push(at(k));points.reverse();
+ let current=a;
+ for(let i=0;i<points.length;){let j=i;while(j+1<points.length&&segment(w,current,points[j+1]))j++;walk(g,...points[j]);current=points[j];i=j+1;}
+}
+
+
 const cast=(g,slot,aim,ok=true)=>cmd(g,{type:'cast',slot,...(aim?{aim}:{})},ok);
 const dummy=g=>g.state().mobs.find(m=>m.id==='dummy');
 let g=await open(),s=g.state();
@@ -44,9 +74,9 @@ wait(g,.35);
 s=cast(g,'strike',{mode:'pointer',x:1e20,y:360});
 assert.equal(dummy(g).hp,hp-15);assert(Math.abs(s.techniques.find(t=>t.id==="weapon:sword:strike").arc_cos-.4)<1e-6);
 wait(g,.35);
-walk(g,775,281);walk(g,775,225);walk(g,796,225);walk(g,796,228);
-assert(Math.hypot(dummy(g).x-796,dummy(g).y-228)<=135);
-assert(!g.state().cast_targets.q.includes('dummy'),'actual forge logs occlude cast');
+approach(g,844,458);
+assert(Math.hypot(dummy(g).x-844,dummy(g).y-458)<=135);
+assert(!g.state().cast_targets.q.includes('dummy'),'actual home_b occludes cast');
 hp=dummy(g).hp;
 const qib=g.state().player.qi;
 cast(g,'q',{mode:'auto',target_id:'dummy'},false);assert.equal(g.state().player.qi,qib);

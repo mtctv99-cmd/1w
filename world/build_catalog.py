@@ -196,6 +196,12 @@ def derive(geometry, spec, local_worlds):
             extworld=local_worlds[exterior["id"]]
             building=next(b for b in extworld["buildings"] if b["id"]==interior["building_id"])
             require(abs(extpoi["x"]-(building["x"]+building["w"]/2))<=16 and 5<=extpoi["y"]-building["y"]-building["h"]<=26,f"{link['id']}: entrance must be at physical building foot")
+            if building.get("art_key"):
+                meta=local_worlds[interior["id"]]["interior"];fw,fh=meta["floor_bounds"][2:]
+                require(building["w"]>=fw+16 and building["h"]>=fh+16,f"{link['id']}: proportional interior exceeds exterior wall footprint")
+                require(abs(extpoi["x"]-(building["x"]+building["w"]/2))<=4,f"{link['id']}: proportional door not centered")
+                exitpoi=pb if za["id"]==exterior["id"] else pa
+                require(math.dist([extpoi["x"],extpoi["y"]],exitpoi["target_spawn"])<=34,f"{link['id']}: proportional return too far from physical door")
         elif {ka,kb}=={"stairs_up","stairs_down"}:
             low,high=(za,zb) if ka=="stairs_up" else (zb,za)
             require(low.get("kind")==high.get("kind")=="interior" and low["building_id"]==high["building_id"] and low["parent_location_id"]==high["parent_location_id"] and high["floor"]==low["floor"]+1,f"{link['id']}: stairs must join adjacent floors of same building")

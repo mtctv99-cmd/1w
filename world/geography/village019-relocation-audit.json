@@ -1,0 +1,1250 @@
+{
+  "schema_version": 1,
+  "status": "authored_candidate_migration_review_not_release",
+  "zone_id": "thanh_khe_thon",
+  "source_sha256": {
+    "world/layout_sources/town-v08-source.json": "8ccfc6abc7e4fc53dbf5bad74723f7fa7e40fc2f3ca1b48ba8ee218626f9460a",
+    "content/town.json": "70f8295a764eb8b42696479430b21db80e23cdf10e4fce2785ec49ebc50d64f0",
+    "world/layout_sources/npcs-v08-source.json": "8b5314905cd8bcf5c91d38ccc5cf13e7ca2e1c5c9515277fe8f7fac08352c0ab",
+    "content/npcs.json": "dd32ca711318bb599f66d1f92faf945f5aff31b6a02f086d066c9232a8c3e6ec"
+  },
+  "preserve_valid_position": true,
+  "no_cross_bank_or_seam_teleport": true,
+  "reviewed_dry_fallback_anchors": {
+    "west": [
+      [
+        36,
+        281
+      ],
+      [
+        36,
+        544
+      ]
+    ],
+    "east": [
+      [
+        204,
+        281
+      ],
+      [
+        519,
+        359
+      ]
+    ]
+  },
+  "paired_door_remap": [
+    {
+      "building_id": "tea",
+      "old_door": [
+        504,
+        198
+      ],
+      "new_door": [
+        500,
+        212
+      ],
+      "return": [
+        486,
+        230
+      ],
+      "target_room_spawn": [
+        112.0,
+        176
+      ]
+    },
+    {
+      "building_id": "apothecary",
+      "old_door": [
+        640,
+        211
+      ],
+      "new_door": [
+        712,
+        212
+      ],
+      "return": [
+        698,
+        230
+      ],
+      "target_room_spawn": [
+        96.0,
+        144
+      ]
+    },
+    {
+      "building_id": "forge",
+      "old_door": [
+        855,
+        202
+      ],
+      "new_door": [
+        908,
+        178
+      ],
+      "return": [
+        894,
+        196
+      ],
+      "target_room_spawn": [
+        96.0,
+        144
+      ]
+    },
+    {
+      "building_id": "home_a",
+      "old_door": [
+        384,
+        226
+      ],
+      "new_door": [
+        288,
+        152
+      ],
+      "return": [
+        288,
+        164
+      ],
+      "target_room_spawn": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "building_id": "home_b",
+      "old_door": [
+        402,
+        492
+      ],
+      "new_door": [
+        744,
+        528
+      ],
+      "return": [
+        744,
+        540
+      ],
+      "target_room_spawn": [
+        96.0,
+        128
+      ]
+    },
+    {
+      "building_id": "sect_shrine",
+      "old_door": [
+        561,
+        618
+      ],
+      "new_door": [
+        536,
+        658
+      ],
+      "return": [
+        536,
+        676
+      ],
+      "target_room_spawn": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "building_id": "home_c",
+      "old_door": [
+        264,
+        116
+      ],
+      "new_door": [
+        728,
+        672
+      ],
+      "return": [
+        728,
+        678
+      ],
+      "target_room_spawn": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "building_id": "home_d",
+      "old_door": [
+        272,
+        240
+      ],
+      "new_door": [
+        892,
+        684
+      ],
+      "return": [
+        892,
+        688
+      ],
+      "target_room_spawn": [
+        80.0,
+        112
+      ]
+    },
+    {
+      "building_id": "home_e",
+      "old_door": [
+        284,
+        496
+      ],
+      "new_door": [
+        296,
+        540
+      ],
+      "return": [
+        296,
+        550
+      ],
+      "target_room_spawn": [
+        96.0,
+        128
+      ]
+    },
+    {
+      "building_id": "home_f",
+      "old_door": [
+        390,
+        112
+      ],
+      "new_door": [
+        924,
+        540
+      ],
+      "return": [
+        924,
+        548
+      ],
+      "target_room_spawn": [
+        80.0,
+        112
+      ]
+    }
+  ],
+  "prop_moves": [
+    {
+      "id": "river_source_pine_03",
+      "kind": "pine",
+      "old": [
+        77,
+        66
+      ],
+      "new": [
+        80,
+        64
+      ]
+    },
+    {
+      "id": "river_upper_tree_03",
+      "kind": "tree",
+      "old": [
+        188,
+        42
+      ],
+      "new": [
+        198,
+        40
+      ]
+    },
+    {
+      "id": "river_middle_tree_03",
+      "kind": "tree",
+      "old": [
+        187,
+        340
+      ],
+      "new": [
+        214,
+        352
+      ]
+    },
+    {
+      "id": "river_middle_tree_04",
+      "kind": "tree",
+      "old": [
+        188,
+        382
+      ],
+      "new": [
+        222,
+        336
+      ]
+    },
+    {
+      "id": "river_middle_tree_05",
+      "kind": "tree",
+      "old": [
+        188,
+        418
+      ],
+      "new": [
+        222,
+        320
+      ]
+    },
+    {
+      "id": "river_lower_tree_04",
+      "kind": "tree",
+      "old": [
+        187,
+        602
+      ],
+      "new": [
+        198,
+        600
+      ]
+    },
+    {
+      "id": "river_lower_tree_05",
+      "kind": "tree",
+      "old": [
+        190,
+        639
+      ],
+      "new": [
+        198,
+        640
+      ]
+    },
+    {
+      "id": "north_edge_tree_01",
+      "kind": "tree",
+      "old": [
+        455,
+        27
+      ],
+      "new": [
+        382,
+        28
+      ]
+    },
+    {
+      "id": "north_edge_tree_02",
+      "kind": "tree",
+      "old": [
+        492,
+        37
+      ],
+      "new": [
+        382,
+        44
+      ]
+    },
+    {
+      "id": "north_edge_tree_03",
+      "kind": "tree",
+      "old": [
+        520,
+        59
+      ],
+      "new": [
+        382,
+        60
+      ]
+    },
+    {
+      "id": "north_edge_tree_04",
+      "kind": "tree",
+      "old": [
+        477,
+        82
+      ],
+      "new": [
+        382,
+        84
+      ]
+    },
+    {
+      "id": "north_edge_tree_05",
+      "kind": "tree",
+      "old": [
+        539,
+        25
+      ],
+      "new": [
+        382,
+        100
+      ]
+    },
+    {
+      "id": "ridge_grove_pine_02",
+      "kind": "pine",
+      "old": [
+        744,
+        60
+      ],
+      "new": [
+        972,
+        678
+      ]
+    },
+    {
+      "id": "ridge_grove_pine_03",
+      "kind": "pine",
+      "old": [
+        775,
+        40
+      ],
+      "new": [
+        80,
+        40
+      ]
+    },
+    {
+      "id": "ridge_grove_pine_04",
+      "kind": "pine",
+      "old": [
+        730,
+        99
+      ],
+      "new": [
+        80,
+        96
+      ]
+    },
+    {
+      "id": "ridge_grove_pine_05",
+      "kind": "pine",
+      "old": [
+        760,
+        95
+      ],
+      "new": [
+        80,
+        80
+      ]
+    },
+    {
+      "id": "ridge_edge_pine_01",
+      "kind": "pine",
+      "old": [
+        940,
+        54
+      ],
+      "new": [
+        938,
+        178
+      ]
+    },
+    {
+      "id": "ridge_edge_pine_02",
+      "kind": "pine",
+      "old": [
+        984,
+        85
+      ],
+      "new": [
+        970,
+        210
+      ]
+    },
+    {
+      "id": "ridge_edge_pine_03",
+      "kind": "pine",
+      "old": [
+        985,
+        222
+      ],
+      "new": [
+        988,
+        574
+      ]
+    },
+    {
+      "id": "shrine_screen_bamboo_01",
+      "kind": "bamboo",
+      "old": [
+        480,
+        484
+      ],
+      "new": [
+        448,
+        474
+      ]
+    },
+    {
+      "id": "shrine_screen_bamboo_02",
+      "kind": "bamboo",
+      "old": [
+        471,
+        438
+      ],
+      "new": [
+        448,
+        442
+      ]
+    },
+    {
+      "id": "shrine_screen_bamboo_04",
+      "kind": "bamboo",
+      "old": [
+        647,
+        506
+      ],
+      "new": [
+        620,
+        502
+      ]
+    },
+    {
+      "id": "shrine_screen_bamboo_05",
+      "kind": "bamboo",
+      "old": [
+        641,
+        548
+      ],
+      "new": [
+        644,
+        566
+      ]
+    },
+    {
+      "id": "shrine_screen_bamboo_06",
+      "kind": "bamboo",
+      "old": [
+        478,
+        657
+      ],
+      "new": [
+        448,
+        674
+      ]
+    },
+    {
+      "id": "shrine_entry_cherry_01",
+      "kind": "cherry",
+      "old": [
+        506,
+        646
+      ],
+      "new": [
+        464,
+        674
+      ]
+    },
+    {
+      "id": "shrine_entry_cherry_02",
+      "kind": "cherry",
+      "old": [
+        616,
+        646
+      ],
+      "new": [
+        620,
+        646
+      ]
+    },
+    {
+      "id": "east_meadow_tree_01",
+      "kind": "tree",
+      "old": [
+        740,
+        478
+      ],
+      "new": [
+        642,
+        480
+      ]
+    },
+    {
+      "id": "east_meadow_tree_02",
+      "kind": "tree",
+      "old": [
+        768,
+        492
+      ],
+      "new": [
+        650,
+        528
+      ]
+    },
+    {
+      "id": "east_meadow_tree_03",
+      "kind": "tree",
+      "old": [
+        738,
+        528
+      ],
+      "new": [
+        642,
+        512
+      ]
+    },
+    {
+      "id": "east_meadow_tree_04",
+      "kind": "tree",
+      "old": [
+        785,
+        540
+      ],
+      "new": [
+        642,
+        544
+      ]
+    },
+    {
+      "id": "east_meadow_tree_05",
+      "kind": "tree",
+      "old": [
+        848,
+        590
+      ],
+      "new": [
+        1004,
+        682
+      ]
+    },
+    {
+      "id": "east_meadow_tree_06",
+      "kind": "tree",
+      "old": [
+        870,
+        620
+      ],
+      "new": [
+        650,
+        672
+      ]
+    },
+    {
+      "id": "east_meadow_tree_07",
+      "kind": "tree",
+      "old": [
+        814,
+        649
+      ],
+      "new": [
+        642,
+        648
+      ]
+    },
+    {
+      "id": "east_meadow_tree_08",
+      "kind": "tree",
+      "old": [
+        851,
+        665
+      ],
+      "new": [
+        642,
+        632
+      ]
+    },
+    {
+      "id": "east_edge_pine_02",
+      "kind": "pine",
+      "old": [
+        983,
+        375
+      ],
+      "new": [
+        990,
+        374
+      ]
+    },
+    {
+      "id": "east_edge_pine_03",
+      "kind": "pine",
+      "old": [
+        975,
+        402
+      ],
+      "new": [
+        996,
+        394
+      ]
+    },
+    {
+      "id": "east_edge_pine_04",
+      "kind": "pine",
+      "old": [
+        995,
+        438
+      ],
+      "new": [
+        990,
+        358
+      ]
+    },
+    {
+      "id": "east_edge_pine_05",
+      "kind": "pine",
+      "old": [
+        989,
+        594
+      ],
+      "new": [
+        1004,
+        642
+      ]
+    },
+    {
+      "id": "east_edge_pine_06",
+      "kind": "pine",
+      "old": [
+        995,
+        668
+      ],
+      "new": [
+        1004,
+        666
+      ]
+    },
+    {
+      "id": "lantern_north_bridge_e",
+      "kind": "lantern",
+      "old": [
+        194,
+        246
+      ],
+      "new": [
+        190,
+        248
+      ]
+    },
+    {
+      "id": "lantern_south_bridge_e",
+      "kind": "lantern",
+      "old": [
+        194,
+        510
+      ],
+      "new": [
+        190,
+        560
+      ]
+    },
+    {
+      "id": "lantern_north_lane",
+      "kind": "lantern",
+      "old": [
+        434,
+        251
+      ],
+      "new": [
+        366,
+        220
+      ]
+    },
+    {
+      "id": "lantern_south_lane",
+      "kind": "lantern",
+      "old": [
+        461,
+        541
+      ],
+      "new": [
+        436,
+        566
+      ]
+    },
+    {
+      "id": "ridge_rock_0",
+      "kind": "rock",
+      "old": [
+        945,
+        106
+      ],
+      "new": [
+        972,
+        194
+      ]
+    },
+    {
+      "id": "ridge_rock_1",
+      "kind": "rock",
+      "old": [
+        997,
+        138
+      ],
+      "new": [
+        1004,
+        186
+      ]
+    },
+    {
+      "id": "ridge_rock_2",
+      "kind": "rock",
+      "old": [
+        947,
+        152
+      ],
+      "new": [
+        988,
+        214
+      ]
+    },
+    {
+      "id": "ridge_rock_3",
+      "kind": "rock",
+      "old": [
+        988,
+        655
+      ],
+      "new": [
+        988,
+        662
+      ]
+    },
+    {
+      "id": "ridge_rock_4",
+      "kind": "rock",
+      "old": [
+        945,
+        670
+      ],
+      "new": [
+        988,
+        678
+      ]
+    },
+    {
+      "id": "ridge_rock_5",
+      "kind": "rock",
+      "old": [
+        906,
+        205
+      ],
+      "new": [
+        954,
+        218
+      ]
+    },
+    {
+      "id": "ridge_rock_6",
+      "kind": "rock",
+      "old": [
+        993,
+        625
+      ],
+      "new": [
+        982,
+        600
+      ]
+    },
+    {
+      "id": "farm_baskets",
+      "kind": "village-baskets",
+      "old": [
+        231,
+        524
+      ],
+      "new": [
+        402,
+        469
+      ]
+    },
+    {
+      "id": "forge_logs",
+      "kind": "village-logs",
+      "old": [
+        804,
+        237
+      ],
+      "new": [
+        842,
+        208
+      ]
+    },
+    {
+      "id": "forge_stones",
+      "kind": "village-stones",
+      "old": [
+        915,
+        231
+      ],
+      "new": [
+        984,
+        230
+      ]
+    },
+    {
+      "id": "home_d_fence_l",
+      "kind": "village-fence-h",
+      "old": [
+        240,
+        259
+      ],
+      "new": [
+        390,
+        220
+      ]
+    },
+    {
+      "id": "home_d_fence_r",
+      "kind": "village-fence-h",
+      "old": [
+        302,
+        259
+      ],
+      "new": [
+        944,
+        681
+      ]
+    },
+    {
+      "id": "home_a_fence_l",
+      "kind": "village-fence-h",
+      "old": [
+        355,
+        259
+      ],
+      "new": [
+        244,
+        171
+      ]
+    },
+    {
+      "id": "home_a_fence_r",
+      "kind": "village-fence-h",
+      "old": [
+        417,
+        259
+      ],
+      "new": [
+        332,
+        171
+      ]
+    },
+    {
+      "id": "south_yard_fence_l",
+      "kind": "village-fence-h",
+      "old": [
+        249,
+        516
+      ],
+      "new": [
+        220,
+        566
+      ]
+    },
+    {
+      "id": "south_yard_fence_r",
+      "kind": "village-fence-h",
+      "old": [
+        317,
+        516
+      ],
+      "new": [
+        372,
+        566
+      ]
+    },
+    {
+      "id": "south_yard_fence_b",
+      "kind": "village-fence-h",
+      "old": [
+        426,
+        515
+      ],
+      "new": [
+        704,
+        521
+      ]
+    },
+    {
+      "id": "natural_flowers_rear_c_0",
+      "kind": "meadow-flower-patch",
+      "old": [
+        235,
+        107
+      ],
+      "new": [
+        206,
+        110
+      ]
+    },
+    {
+      "id": "natural_flowers_rear_c_1",
+      "kind": "meadow-flower-patch",
+      "old": [
+        302,
+        110
+      ],
+      "new": [
+        366,
+        108
+      ]
+    },
+    {
+      "id": "natural_flowers_rear_f_0",
+      "kind": "meadow-flower-patch",
+      "old": [
+        350,
+        104
+      ],
+      "new": [
+        366,
+        100
+      ]
+    },
+    {
+      "id": "natural_flowers_rear_f_1",
+      "kind": "meadow-flower-patch",
+      "old": [
+        421,
+        102
+      ],
+      "new": [
+        390,
+        100
+      ]
+    },
+    {
+      "id": "natural_flowers_south_e_0",
+      "kind": "meadow-flower-patch",
+      "old": [
+        244,
+        485
+      ],
+      "new": [
+        244,
+        558
+      ]
+    },
+    {
+      "id": "natural_flowers_south_e_1",
+      "kind": "meadow-flower-patch",
+      "old": [
+        321,
+        487
+      ],
+      "new": [
+        324,
+        558
+      ]
+    },
+    {
+      "id": "natural_flowers_south_b_0",
+      "kind": "meadow-flower-patch",
+      "old": [
+        365,
+        483
+      ],
+      "new": [
+        392,
+        482
+      ]
+    },
+    {
+      "id": "natural_flowers_meadow_0",
+      "kind": "meadow-flower-patch",
+      "old": [
+        730,
+        453
+      ],
+      "new": [
+        390,
+        212
+      ]
+    },
+    {
+      "id": "natural_flowers_meadow_1",
+      "kind": "meadow-flower-patch",
+      "old": [
+        806,
+        477
+      ],
+      "new": [
+        382,
+        220
+      ]
+    },
+    {
+      "id": "natural_flowers_meadow_2",
+      "kind": "meadow-flower-patch",
+      "old": [
+        884,
+        540
+      ],
+      "new": [
+        382,
+        212
+      ]
+    },
+    {
+      "id": "natural_flowers_meadow_3",
+      "kind": "meadow-flower-patch",
+      "old": [
+        762,
+        645
+      ],
+      "new": [
+        374,
+        220
+      ]
+    },
+    {
+      "id": "natural_hedge_bamboo_0",
+      "kind": "bamboo",
+      "old": [
+        217,
+        140
+      ],
+      "new": [
+        206,
+        134
+      ]
+    },
+    {
+      "id": "natural_hedge_bamboo_1",
+      "kind": "bamboo",
+      "old": [
+        216,
+        169
+      ],
+      "new": [
+        206,
+        118
+      ]
+    },
+    {
+      "id": "natural_hedge_bamboo_2",
+      "kind": "bamboo",
+      "old": [
+        215,
+        199
+      ],
+      "new": [
+        206,
+        102
+      ]
+    },
+    {
+      "id": "natural_hedge_bamboo_3",
+      "kind": "bamboo",
+      "old": [
+        446,
+        146
+      ],
+      "new": [
+        382,
+        148
+      ]
+    },
+    {
+      "id": "natural_hedge_bamboo_4",
+      "kind": "bamboo",
+      "old": [
+        446,
+        181
+      ],
+      "new": [
+        382,
+        180
+      ]
+    },
+    {
+      "id": "natural_hedge_bamboo_9",
+      "kind": "bamboo",
+      "old": [
+        654,
+        606
+      ],
+      "new": [
+        374,
+        204
+      ]
+    },
+    {
+      "id": "natural_hedge_bamboo_10",
+      "kind": "bamboo",
+      "old": [
+        665,
+        613
+      ],
+      "new": [
+        390,
+        204
+      ]
+    },
+    {
+      "id": "natural_root_edge_0",
+      "kind": "forest-root-edge",
+      "old": [
+        478,
+        83
+      ],
+      "new": [
+        390,
+        84
+      ]
+    },
+    {
+      "id": "natural_root_edge_1",
+      "kind": "forest-root-edge",
+      "old": [
+        520,
+        72
+      ],
+      "new": [
+        390,
+        68
+      ]
+    },
+    {
+      "id": "natural_root_edge_2",
+      "kind": "forest-root-edge",
+      "old": [
+        744,
+        110
+      ],
+      "new": [
+        390,
+        108
+      ]
+    },
+    {
+      "id": "natural_root_edge_3",
+      "kind": "forest-root-edge",
+      "old": [
+        763,
+        90
+      ],
+      "new": [
+        390,
+        92
+      ]
+    },
+    {
+      "id": "natural_root_edge_4",
+      "kind": "forest-root-edge",
+      "old": [
+        755,
+        511
+      ],
+      "new": [
+        390,
+        196
+      ]
+    },
+    {
+      "id": "natural_root_edge_5",
+      "kind": "forest-root-edge",
+      "old": [
+        846,
+        627
+      ],
+      "new": [
+        382,
+        204
+      ]
+    },
+    {
+      "id": "natural_outcrop_rock_0",
+      "kind": "forest-rock-cluster",
+      "old": [
+        974,
+        121
+      ],
+      "new": [
+        972,
+        170
+      ]
+    }
+  ],
+  "note": "Actual source reauthor. World coordinates and save IDs stable. This manifest is QA reference; migration algorithm in engine must retain exact valid positions and use deterministic reachable same-bank fallback only if old coordinate is newly blocked. Ground items preserve ID and authority; no arbitrary spawn."
+}

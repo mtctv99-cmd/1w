@@ -9,7 +9,7 @@ from PIL import Image
 P=argparse.ArgumentParser()
 P.add_argument("--candidate",type=Path,default=Path(__file__).resolve().parents[1],help="candidate repo root, defaults to checkout containing this script")
 P.add_argument("--previous",type=Path,required=True)
-P.add_argument("--scope",choices=("alpha16","static-alpha","geography-expansion","production"),default="alpha16")
+P.add_argument("--scope",choices=("alpha16","static-alpha","geography-expansion","village-rebuild","production"),default="alpha16")
 P.add_argument("--evidence",type=Path,help="reviewed build-bound release evidence JSON (see docs)")
 A=P.parse_args();R=A.candidate.resolve();OLD=A.previous.resolve()
 if A.scope=="alpha16":A.scope="static-alpha"
@@ -118,7 +118,16 @@ def world(loc):
     cat=read("world/catalog.json");old=read("world/catalog.json",OLD)
     ids=[z["id"] for z in cat["zones"]];unique(ids,"catalog zones")
     active={z["id"]:z for z in cat["zones"] if z["status"]=="active"};prev={z["id"]:z for z in old["zones"] if z["status"]=="active"}
-    W={}
+    W={};rebuilt=[]
+    if A.scope=="village-rebuild":
+        capture=read("content/migrations/legacy_village_v0.json")
+        contract=read("world/room-migration-contract.json")
+        check(capture["schema_version"]==1 and capture["from_revision"]==0 and capture["to_revision"]==1,"VILLAGE_REVISION","actual migration capture revision")
+        check(set(capture["scenes"])=={"thanh_khe_thon",*contract["rooms"]},"VILLAGE_MIGRATION_COVERAGE","old village and all 12 room scenes")
+        check(len(contract["rooms"])==12 and contract["layout_revision"]=="thanh_khe_proportions_v2","VILLAGE_CONTRACT_COUNT","versioned 12 rooms")
+        for sid,row in capture["scenes"].items():
+            oldpath=safe_data(row["source_path"],OLD)
+            check(oldpath is not None and sha(oldpath)==row["source_sha256"] and json.loads(oldpath.read_text())==row["world"],"VILLAGE_LEGACY_CAPTURE_HASH",sid,"P0")
     for zid,z in active.items():
         f=safe_data(z["content_file"],R/"content")
         if not f:continue
@@ -135,7 +144,21 @@ def world(loc):
         if zid in prev:
             oldz=prev[zid];oldw=read("content/"+oldz["content_file"],OLD)
             check(z.get("exterior_origin_px")==oldz.get("exterior_origin_px") and z.get("space_id")==oldz.get("space_id"),"SAVE_SPACE_COORDS",zid,"P0")
-            check([w["width"],w["height"]]==[oldw["width"],oldw["height"]],"SAVE_ZONE_BOUNDS",zid)
+            same_bounds=[w["width"],w["height"]]==[oldw["width"],oldw["height"]]
+            # Only an explicitly versioned *interior* rebuild with exact
+            # previous source capture and authored old/new migration contract
+            # may resize an old scene. Stable exterior bounds and IDs remain
+            # non-negotiable; real old-save migration evidence still required.
+            if not same_bounds and A.scope=="village-rebuild":
+                m=w.get("interior",{});om=oldw.get("interior",{});c=contract["rooms"].get(zid)
+                check(m.get("parent_zone_id")==om.get("parent_zone_id")=="thanh_khe_thon" and c is not None
+                      and m["building_id"]==om["building_id"]==c["stable_building_id"]
+                      and m["floor"]==om["floor"]==c["floor"]
+                      and m["floor_bounds"]==c["new_floor"] and om["floor_bounds"]==c["old_floor"]
+                      and w["spawn"]==c["new_spawn"] and oldw["spawn"]==c["old_spawn"],
+                      "VILLAGE_RESIZE_CONTRACT",zid,"P0")
+                rebuilt.append(zid)
+            else:check(same_bounds,"SAVE_ZONE_BOUNDS",zid)
             for group in ("pois","mobs"):
                 a={p["id"]:p for p in w[group]}
                 for p in oldw[group]:
@@ -173,7 +196,11 @@ def world(loc):
                     if all(not blocked(w,local_x+dx,gy-oy,False) for dx in (-5,0,5)):free+=1
                 check(free==math.floor(hi-5)-math.ceil(lo+5)+1,"SEAM_COLLIDER_BLOCKED",str(t),"P0")
     MET["world"]={"active_zones":len(W),"outdoor_seams":seam_count,"linked_portals":len(used),"new_active_zones":sorted(set(active)-set(prev))}
-    if A.scope!="static-alpha":
+    if A.scope=="village-rebuild":
+        check(not MET["world"]["new_active_zones"] and set(rebuilt)==set(contract["rooms"]),
+              "VILLAGE_REBUILD_SCOPE","exactly 12 authorized existing interior bounds, no new active zones")
+        MET["world"]["approved_rebuilt_rooms"]=sorted(rebuilt)
+    elif A.scope!="static-alpha":
         for zid in MET["world"]["new_active_zones"]:
             z=active[zid]
             if z.get("space_id") and not W[zid].get("elevation"):
@@ -294,6 +321,9 @@ def evidence():
               "EVIDENCE_ARTIFACT_HASH",path)
     for k in ["independent_native","actual_wasm","actual_http","old_save_migration","browser_desktop","browser_portrait","browser_landscape","geometry_world","streaming_budget","asset_placement"]:
         check(e.get("checks",{}).get(k)=="pass","EVIDENCE_NOT_PASS",k)
+    if A.scope=="village-rebuild":
+        for k in ("actual_early_save","actual_prior_017_save","actual_prior_018_save","actual_native_backup","hosted_production_bridge","strict_building_scale"):
+            check(e.get("checks",{}).get(k)=="pass","VILLAGE_MIGRATION_EVIDENCE_NOT_PASS",k)
     if A.scope=="production":
         for k in ["physical_android","physical_ios","target_device_performance","multi_client_load","backup_restore"]:
             check(e.get("checks",{}).get(k)=="pass","PRODUCTION_EVIDENCE_MISSING",k)

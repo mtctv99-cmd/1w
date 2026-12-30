@@ -63,11 +63,36 @@ def art_size(props):
     return result
 
 
-def entity_bounds(category, value, art_dimensions=None):
+def building_art_size(buildings):
+    """Optional new facade keys preserve semantic building kind and old revisions.
+    Read actual native PNG dimensions for the renderer's w+4 feet anchor."""
+    result={}
+    for b in buildings:
+        key=b.get("art_key")
+        if not key or key in result:continue
+        if not isinstance(key,str) or not all(c.isalnum() or c in "_-" for c in key):raise ValueError("unsafe building art_key")
+        p=ROOT/"web/assets"/f"building-{key}.png"
+        if not p.is_file():raise ValueError(f"missing generated building facade {key}")
+        with p.open("rb") as f:header=f.read(24)
+        if len(header)!=24 or header[:8]!=b"\x89PNG\r\n\x1a\n" or header[12:16]!=b"IHDR":raise ValueError(f"invalid building art {p}")
+        w,h=struct.unpack(">II",header[16:24])
+        if w<=0 or h<=0:raise ValueError(f"invalid building art dimensions {p}")
+        result[key]=[w,h]
+    return result
+
+
+def entity_bounds(category, value, art_dimensions=None, building_dimensions=None):
     if category in ("buildings","paths"):
         x,y,w,h=(value[k] for k in ("x","y","w","h"))
         margin = 7 if category=="buildings" else 0
-        return [x-margin,y-margin,x+w+margin,y+h+margin],[x+w/2,y+h/2]
+        l,t,r,b=x-margin,y-margin,x+w+margin,y+h+margin
+        # Ground collider and authored draw envelope are distinct. Renderer
+        # draws art_key facade at width w+4 with bottom y+h+2; include overhang.
+        size=(building_dimensions or {}).get(value.get("art_key"))
+        if category=="buildings" and size:
+            dw=w+4;dh=math.floor(size[1]*dw/size[0]+.5)
+            l=min(l,x-4);r=max(r,x+dw);t=min(t,y+h-dh);b=max(b,y+h+4)
+        return [l,t,r,b],[x+w/2,y+h/2]
     if category in ("lots","districts","river_source","field_habitats","ground_patches"):
         x,y,w,h=value["bounds"]
         if w<=0 or h<=0: raise ValueError(f"invalid {category} bounds")
@@ -110,9 +135,10 @@ def zone_chunks(zone, world):
     records=[]
     seen=Counter()
     art_dimensions=art_size(world.get("props",[]))
+    building_dimensions=building_art_size(world.get("buildings",[]))
     for category in CATEGORIES:
         for ordinal,value in enumerate(entries(world,category)):
-            bounds,anchor=entity_bounds(category,value,art_dimensions)
+            bounds,anchor=entity_bounds(category,value,art_dimensions,building_dimensions)
             if not all(math.isfinite(v) for v in bounds+anchor) or not all(0<=v<=m for v,m in zip(anchor,[width,height])):
                 raise ValueError(f'{zone["id"]}: invalid entity footprint {category}:{ordinal}')
             base=category+":"+ (value["id"] if isinstance(value,dict) and "id" in value else digest(encoded(value))[:24])
@@ -123,7 +149,9 @@ def zone_chunks(zone, world):
             owner=[min(nx-1,int(anchor[0]//step)),min(ny-1,int(anchor[1]//step))]
             records.append({"id":entity_id,"category":category,"source_ordinal":ordinal,"bounds_px":bounds,"owner":owner,"data":value})
     chunks={}
-    revision=digest(encoded({"partition_revision":PARTITION_REVISION,"chunk_tiles":TILES,"halo":HALO,"world":world,"art_dimensions":art_dimensions}))
+    revision_inputs={"partition_revision":PARTITION_REVISION,"chunk_tiles":TILES,"halo":HALO,"world":world,"art_dimensions":art_dimensions}
+    if building_dimensions:revision_inputs["building_art_dimensions"]=building_dimensions
+    revision=digest(encoded(revision_inputs))
     for cy in range(ny):
         for cx in range(nx):
             bounds=[cx*step,cy*step,min((cx+1)*step,width),min((cy+1)*step,height)]

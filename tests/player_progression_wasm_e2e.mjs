@@ -73,9 +73,9 @@ wait(g,1);g.cmd({type:'strike',x:700,y:360});assert.equal(row(g,'weapon:sword:st
 // Craft and equip a different weapon through actual profession/resource actions.
 // The same Q slot must not carry sword technique mastery into blade technique.
 const swordQ=row(g,'weapon:sword:q').mastery_xp;
-walk(g,775,281);walk(g,959,281);walk(g,959,180);g.cmd({type:'interact'});wait(g,19);g.cmd({type:'interact'});
-walk(g,959,281);walk(g,855,281);walk(g,855,218);g.cmd({type:'craft',recipe:'blade'});g.cmd({type:'equip_weapon',weapon:'blade'});
-walk(g,855,281);walk(g,775,360);g.cmd({type:'skill',slot:'q',x:796,y:360});
+walk(g,775,281);walk(g,936,280);walk(g,936,216);walk(g,959,180);g.cmd({type:'interact'});wait(g,19);g.cmd({type:'interact'});
+walk(g,936,216);walk(g,936,280);walk(g,900,267);walk(g,908,247);walk(g,908,200);g.cmd({type:'craft',recipe:'blade'});g.cmd({type:'equip_weapon',weapon:'blade'});
+walk(g,908,247);walk(g,900,267);walk(g,900,281);walk(g,775,281);walk(g,775,360);g.cmd({type:'skill',slot:'q',x:796,y:360});
 assert.equal(row(g,'weapon:sword:q').mastery_xp,swordQ);
 assert.equal(row(g,'weapon:blade:q').mastery_xp,4);
 // Learn a universal skill via actual spirit stones, not points or class.
