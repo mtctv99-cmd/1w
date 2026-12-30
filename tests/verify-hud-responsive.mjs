@@ -105,7 +105,7 @@ try {
     }
   }
   if(desktop){
-    const toggle=p.locator('[data-ui-setting="minimapPosition"]');
+    const toggle=p.locator('[data-ui-setting="showMinimapCoordinates"]');
     await toggle.click();await p.waitForTimeout(150);const mini=await bbox(p.locator('.map-sidebar .mini'));const changed=await bbox(p.locator('#panel'));
     assert(Math.abs(changed.y-mini.y-mini.height)<1,'coordinate setting updates measured minimap alignment');
     await toggle.click();await p.waitForTimeout(150);assert.deepEqual(await geometry(),shared);

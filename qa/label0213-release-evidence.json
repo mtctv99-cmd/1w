@@ -1,0 +1,447 @@
+{
+  "scope": "Alpha0.21.3 exact combined minimap title, coordinate preference, own nametag and compact touch HUD; independent actual managed Chrome QA only",
+  "result": "PASS_NO_P0_P1",
+  "previous_release": "dd4b2c0 Alpha0.21.2",
+  "served_hashes": {
+    "game.js": "58f3bcafa5bd6114a495fc25e1eb2708a32ba9bdcebec7bd4b7091162d07c7ec",
+    "style.css": "de42de1c69bf9760b36ca32fd33ed10dff37a4587dbedd712f18d0452569dd5d",
+    "index.html": "087603f4c50d9fa09702b1d1c96aee86a5be4a2e1da839ab8ac9b38ffbf1fc6e",
+    "engine.wasm": "4acccd54a1744b78b1237f54c17a95507bfb49fb6038fa92fb5499cc85cd6d8f",
+    "local-engine.js": "1ec2ce361c6c85c0740cd8d492173664f4e42a325bc412a25b2a72f697f2bf3f"
+  },
+  "source_hashes": {
+    "client/game.ts": "231d406b3c1b1c4d8179d3dd1bcd6c9eba12510669acfae6d903f1a1290d5f64",
+    "web/game.js": "58f3bcafa5bd6114a495fc25e1eb2708a32ba9bdcebec7bd4b7091162d07c7ec",
+    "web/style.css": "de42de1c69bf9760b36ca32fd33ed10dff37a4587dbedd712f18d0452569dd5d",
+    "web/index.html": "10f51555f697efaa3cbc407b5efaf2cb60cf2176b64fce436c8704169112f8e3",
+    "web-hosted/local-engine.js": "1ec2ce361c6c85c0740cd8d492173664f4e42a325bc412a25b2a72f697f2bf3f"
+  },
+  "qa_isolation": "Actual same JS/adapter after only QA key substitution verified byte-for-byte otherwise. Genuine prior raw save fixtures, no mock engine or fake UI. Pass-through original Canvas fillText observer and non-input command counter did not modify draw parameters/return/state. Actual UI controls clicked and pointer drags tested. Root also independently ran original-key exact production preview.",
+  "fixture_sha256": {
+    "old020-west.json": "7ffe3b1bd16db4fa2f93716e3136cbba57edcd7794c11406642a97a869a2b7b7",
+    "nw-terrace.json": "89fd2c31dbf7d728c8aa1e354fd4f843d8ffe59b0773181094f5ea835c059bb5",
+    "nw-room.json": "92c4c89f49bc2a3e2f927bc5e272e126326e48622adcbbfed7ccf6f78f061b47",
+    "female_young_traveler.json": "f06b1c16ceb73b71031354882d6d813542d5245a90838c28f7c6e09b05e10770"
+  },
+  "qa_observer_sha256": "1193b8247e45ff8787e99ba808dd39a064ae7396be694b1fd6cfaf30bc76a6b9",
+  "desktop": [
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "title_rect": [
+        1446,
+        22,
+        140,
+        13
+      ],
+      "title_font": 10,
+      "map_card_hidden_coords": [
+        1438,
+        14,
+        156,
+        125.328125
+      ],
+      "panel": [
+        1192,
+        139.328125,
+        402,
+        819.984375
+      ],
+      "panel_coords_on": [
+        1192,
+        157.21875,
+        402,
+        819.984375
+      ],
+      "canvas": [
+        0,
+        0,
+        1608,
+        1230
+      ],
+      "tabs_unchanged": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "title_rect": [
+        1204,
+        22,
+        140,
+        13
+      ],
+      "title_font": 10,
+      "map_card_hidden_coords": [
+        1196,
+        14,
+        156,
+        125.328125
+      ],
+      "panel": [
+        1010.5,
+        139.328125,
+        341.5,
+        511.984375
+      ],
+      "panel_coords_on": [
+        1010.5,
+        157.21875,
+        341.5,
+        511.984375
+      ],
+      "canvas": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "map_action": "actual open/close, unchanged position"
+    }
+  ],
+  "mobile": [
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "status_card": [
+        7,
+        7,
+        198,
+        66.359375
+      ],
+      "map_card": [
+        283,
+        7,
+        100,
+        82.125
+      ],
+      "title": [
+        287,
+        11,
+        92,
+        10.796875
+      ],
+      "title_text_width": 89.765625,
+      "combat_cluster": [
+        183,
+        609,
+        200,
+        164
+      ],
+      "joystick": [
+        9,
+        689,
+        84,
+        84
+      ],
+      "fullscreen_hit": [
+        236,
+        45.125,
+        44,
+        44
+      ],
+      "quick_item_rail": [
+        335,
+        555,
+        48,
+        44
+      ],
+      "context": [
+        110.1796875,
+        98,
+        169.640625,
+        44
+      ],
+      "attack_hit": [
+        64,
+        64
+      ],
+      "six_other_hit": [
+        44,
+        44
+      ],
+      "coordinates_hidden": true,
+      "initial_control_overlap": 0,
+      "offscreen_controls": 0
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "status_card": [
+        7,
+        7,
+        198,
+        66.359375
+      ],
+      "map_card": [
+        665,
+        7,
+        108,
+        87.453125
+      ],
+      "title": [
+        669,
+        11,
+        100,
+        10.796875
+      ],
+      "title_text_width": 89.765625,
+      "combat_cluster": [
+        573,
+        219,
+        200,
+        164
+      ],
+      "joystick": [
+        9,
+        299,
+        84,
+        84
+      ],
+      "fullscreen_hit": [
+        618,
+        50.453125,
+        44,
+        44
+      ],
+      "quick_item_rail": [
+        517,
+        339,
+        48,
+        44
+      ],
+      "context": null,
+      "attack_hit": [
+        64,
+        64
+      ],
+      "six_other_hit": [
+        44,
+        44
+      ],
+      "coordinates_hidden": true,
+      "initial_control_overlap": 0,
+      "offscreen_controls": 0
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "status_card": [
+        7,
+        7,
+        198,
+        66.359375
+      ],
+      "map_card": [
+        525,
+        7,
+        108,
+        87.453125
+      ],
+      "title": [
+        529,
+        11,
+        100,
+        10.796875
+      ],
+      "title_text_width": 89.765625,
+      "combat_cluster": [
+        433,
+        189,
+        200,
+        164
+      ],
+      "joystick": [
+        9,
+        269,
+        84,
+        84
+      ],
+      "fullscreen_hit": [
+        478,
+        50.453125,
+        44,
+        44
+      ],
+      "quick_item_rail": [
+        377,
+        309,
+        48,
+        44
+      ],
+      "context": [
+        235.1796875,
+        98,
+        169.640625,
+        44
+      ],
+      "attack_hit": [
+        64,
+        64
+      ],
+      "six_other_hit": [
+        44,
+        44
+      ],
+      "coordinates_hidden": true,
+      "initial_control_overlap": 0,
+      "offscreen_controls": 0
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "status_card": [
+        7,
+        7,
+        198,
+        66.359375
+      ],
+      "map_card": [
+        253,
+        7,
+        100,
+        82.125
+      ],
+      "title": [
+        257,
+        11,
+        92,
+        10.796875
+      ],
+      "title_text_width": 89.765625,
+      "combat_cluster": [
+        153,
+        629,
+        200,
+        164
+      ],
+      "joystick": [
+        9,
+        709,
+        84,
+        84
+      ],
+      "fullscreen_hit": [
+        309,
+        91.125,
+        44,
+        44
+      ],
+      "quick_item_rail": [
+        305,
+        575,
+        48,
+        44
+      ],
+      "context": [
+        95.1796875,
+        139,
+        169.640625,
+        44
+      ],
+      "attack_hit": [
+        64,
+        64
+      ],
+      "six_other_hit": [
+        44,
+        44
+      ],
+      "coordinates_hidden": true,
+      "initial_control_overlap": 0,
+      "offscreen_controls": 0
+    },
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "status_card": [
+        7,
+        7,
+        198,
+        66.359375
+      ],
+      "map_card": [
+        213,
+        7,
+        100,
+        82.125
+      ],
+      "title": [
+        217,
+        11,
+        92,
+        10.796875
+      ],
+      "title_text_width": 89.765625,
+      "combat_cluster": [
+        113,
+        469,
+        200,
+        164
+      ],
+      "joystick": [
+        9,
+        549,
+        84,
+        84
+      ],
+      "fullscreen_hit": [
+        269,
+        91.125,
+        44,
+        44
+      ],
+      "quick_item_rail": [
+        265,
+        415,
+        48,
+        44
+      ],
+      "context": [
+        75.1796875,
+        139,
+        169.640625,
+        44
+      ],
+      "attack_hit": [
+        64,
+        64
+      ],
+      "six_other_hit": [
+        44,
+        44
+      ],
+      "coordinates_hidden": true,
+      "initial_control_overlap": 0,
+      "offscreen_controls": 0
+    }
+  ],
+  "actual_checks": {
+    "full_NW_title": "Portrait now 89.765625px actual text width inside92px box, entire Thanh Khê Tây Bắc Lộ visible; landscape100px box; desktop10px single-line. Longer room title ellipsizes on small phones while full name in title/aria/actual map.",
+    "coordinate_preference": "Legacy minimapPosition=true seed with worldLabels=false,quickCast=false,keyboardAutoAim=true -> new showMinimapCoordinates=false, playerName=true, other three preserved. Hidden rect [0,0,0,0] and card shrink exactly17.890625px; toggled true and false both persisted across reload; exact panel follows current card bottom; no gameplay command on preference toggles.",
+    "own_name": "Actual Canvas fillText Vân Du bold8px sans-serif outline1.5, fill #f4e5a6, glyph width27.56 world px; off actual Canvas label absent after observer window 900ms, HUD still Vân Du. Re-enable draws own label, hidden persists across reload, independent worldLabels. Actual non-player merchant and live NPC Lâm Yên/Hàn Du kept bold9px outline2, and actual place label persists. Indoor existing own label remains absent.",
+    "mobile_controls": "Actual joystick drag four contacts x−1256→−1291 y89 z48 seam with title update, Hộ thể E hit and real 9 qi cost/5s cooldown, quick rail open actual pill48×47.3125 / toggle44, click consumed item and disappeared, actual context entered room, tabs44px, setting60×44, panel width=scrollWidth368 (no horizontal overflow), full controls restored. All narrower 640/360/320 live rectangles compared pairwise no overlap/offscreen; 390/780 verified actual manually and measured.",
+    "combat_regression": "Desktop Space on exact final when own nametag and coordinates hidden immediately moves −1256→−1316 y89 z48 and displays cooldown; exact same engine.",
+    "save": "Actual name and coordinates UI settings persisted without game commands. Real old youth fixture, exact position after preference toggle/reload; real 0.21.3 direct dash and mobile interaction state normal.",
+    "console": "No game-origin browser errors observed in final run."
+  },
+  "limitations": [
+    "Managed browser viewports and touch-preview pointer input, not physical Android/iOS hardware or FPS guarantee.",
+    "Fullscreen target size/location verified; actual browser fullscreen not independently invoked inside QA iframe because wrapper permissions differ; no claim physical fullscreen behavior.",
+    "Combat label logic source unchanged except independent own-name check; actual NPC/POI and real combat abilities tested, no full enemy label scenario independently repeated in this narrow visual release."
+  ],
+  "independent_signoff": "PASS exact Alpha0.21.3 JS58f3bcaf CSSde42de1c, 2026-12-30; no P0/P1."
+}

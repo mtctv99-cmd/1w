@@ -194,8 +194,9 @@ type CharacterTab = "cult" | "inventory" | "skill" | "craft" | "settings";
 type PanelKind = CharacterTab | "guide" | "appearance";
 const uiSettingsKey = "1w-ui-settings-v1";
 const uiDefaults = {
-  minimapPosition: true,
+  showMinimapCoordinates: false,
   worldLabels: true,
+  playerName: true,
   quickCast: true,
   keyboardAutoAim: false,
 };
@@ -1265,11 +1266,12 @@ function label(
   t: string,
   color = "#f1e8c8",
   size = 10,
+  outline = 2,
 ) {
   c.font = `bold ${size}px sans-serif`;
   c.textAlign = "center";
   c.textBaseline = "middle";
-  c.lineWidth = 2;
+  c.lineWidth = outline;
   c.strokeStyle = "#243a2f";
   c.strokeText(t, Math.round(x), Math.round(y));
   c.fillStyle = color;
@@ -1805,7 +1807,8 @@ function render(t: number) {
       text: string,
       color: string,
       size: number,
-    ) {
+      outline = 2,
+    ): boolean {
       ctx.font = `bold ${size}px sans-serif`;
       const half = ctx.measureText(text).width / 2 + 3;
       const box = {
@@ -1819,12 +1822,22 @@ function render(t: number) {
           (o) => box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t,
         )
       )
-        return;
+        return false;
       labelRects.push(box);
-      label(ctx, x, y, text, color, size);
+      label(ctx, x, y, text, color, size, outline);
+      return true;
     }
     const indoor=!!world.interior;
-    if(!indoor) clearLabel(shownX, py(shownX,shownY)-43-(state.elevation?.clearance_px??0), state.player.name, "#f4e5a6", 10);
+    // Own nametag only: compact, still high-contrast, not an actor/target rule.
+    // Keep NPC/place preferences, mob/carry warnings and HUD name independent.
+    const playerLabelSize=8;
+    const playerLabelDrawn=uiSettings.playerName&&!indoor&&clearLabel(
+      shownX,py(shownX,shownY)-43-(state.elevation?.clearance_px??0),
+      state.player.name,"#f4e5a6",playerLabelSize,1.5,
+    );
+    cv.dataset.playerNameVisible=String(playerLabelDrawn);
+    if(playerLabelDrawn)cv.dataset.playerNameSize=String(playerLabelSize);
+    else delete cv.dataset.playerNameSize;
     if (uiSettings.worldLabels&&!indoor) {
       for (const p of pois) {
         const d = dist(shownX, shownY, p.x, p.y);
@@ -2612,7 +2625,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.21.2 · ${world.name}`;
+  document.title = `1W Alpha 0.21.3 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -4321,8 +4334,12 @@ function initSettings() {
       <div class="ui-setting"><div><b>Diện mạo</b><p>Chọn tạo hình, tóc và y phục đã hoàn thiện.</p></div><button id="openAppearanceBtn" type="button">Mở</button></div>
       <h3>Hiển thị</h3>
       <div class="ui-setting">
-        <div><b id="settingsPositionLabel">Tọa độ bản đồ nhỏ</b><p>Hiện vị trí X/Y.</p></div>
-        <button type="button" data-ui-setting="minimapPosition" aria-labelledby="settingsPositionLabel" aria-controls="pos"></button>
+        <div><b id="settingsPositionLabel">Tọa độ bản đồ nhỏ</b><p>Mặc định ẩn. Bật khi cần xem vị trí X/Y/Z.</p></div>
+        <button type="button" data-ui-setting="showMinimapCoordinates" aria-labelledby="settingsPositionLabel" aria-controls="pos"></button>
+      </div>
+      <div class="ui-setting">
+        <div><b id="settingsPlayerNameLabel">Tên trên đầu nhân vật</b><p>Ẩn/hiện tên của bạn trong cảnh. Không thay đổi tên ở chân dung, NPC hay quái.</p></div>
+        <button type="button" data-ui-setting="playerName" aria-labelledby="settingsPlayerNameLabel"></button>
       </div>
       <div class="ui-setting">
         <div><b id="settingsLabelsLabel">Tên NPC và địa điểm</b><p>Hiện tên NPC và địa điểm. Gợi ý tương tác vẫn hiển thị.</p></div>
@@ -4364,7 +4381,7 @@ function initSettings() {
     showSetting();
     button.onclick = () => {
       uiSettings[key] = !uiSettings[key];
-      if (key === "minimapPosition") $("pos").hidden = !uiSettings[key];
+      if (key === "showMinimapCoordinates") $("pos").hidden = !uiSettings[key];
       showSetting();
       try {
         localStorage.setItem(uiSettingsKey, JSON.stringify(uiSettings));
@@ -4817,7 +4834,7 @@ characterTabs.addEventListener("keydown", (e) => {
   e.preventDefault();
   selectCharacterTab(tabButtons[index]);
 });
-$("pos").hidden = !uiSettings.minimapPosition;
+$("pos").hidden = !uiSettings.showMinimapCoordinates;
 $("closePanel").onclick = closePanel;
 $("respawn").onclick = () => void send({ type: "respawn" });
 async function boot() {

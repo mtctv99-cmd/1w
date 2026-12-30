@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import prettier from 'prettier';
-const css=fs.readFileSync('web/style.css','utf8'),marker='/* Alpha 0.15 mobile action wheel.';
+const css=fs.readFileSync('web/style.css','utf8'),marker='/* Touch HUD polish';
 assert(css.includes(marker));
 const {ast}=await prettier.__debug.parse(css.slice(css.indexOf(marker)),{parser:'css'});
 const touch='html[data-control="touch"]',norm=s=>s.replace(/\s+/g,' ').trim(),has=s=>n=>n.type==='css-rule'&&norm(n.raws.selector)===norm(s);
@@ -35,7 +35,7 @@ function geometry(L){
  for(const r of objects){assert(r.w>=44&&r.h>=44);assert(r.x>=0&&r.y>=0&&r.x+r.w<=cluster[0]&&r.y+r.h<=cluster[1]);}
  for(let i=0;i<objects.length;i++)for(let j=i+1;j<objects.length;j++)assert(!overlap(objects[i],objects[j]),'authored overlap '+objects[i].name+'/'+objects[j].name);
  const [p,d,m,...arcs]=objects,center=r=>[r.x+r.w/2,r.y+r.h/2],pc=center(p),dc=center(d),mc=center(m);
- assert.equal(px(V['--wheel-utility-face'],V)/p.w,.5);
+ assert(px(V['--wheel-utility-face'],V)/p.w>=1/3&&px(V['--wheel-utility-face'],V)/p.w<=.5,'utility face is one-third to one-half of attack');
  assert(pc[0]>=cluster[0]*.70&&pc[1]>=cluster[1]*.65,'attack anchor lower-right, not symmetric arch center');
  assert(dc[0]<pc[0]&&dc[1]>pc[1]&&mc[0]>pc[0]&&mc[1]<pc[1],'Lướt SW and Ngự NE near attack');
  assert(Math.hypot(dc[0]-pc[0],dc[1]-pc[1])<=78&&Math.hypot(mc[0]-pc[0],mc[1]-pc[1])<=78,'utilities close to attack');
@@ -47,19 +47,19 @@ function geometry(L){
 }
 const portrait=geometry(false),landscape=geometry(true);
 for(const [w,h] of [[320,568],[360,640],[390,780],[430,932],[568,320],[640,360],[780,390],[844,390]]){
- const L=w>h&&h<=525,g=L?landscape:portrait,edge=w<=740?7:14,bottom=w<=740?7:13;
+ const L=w>h&&h<=525,g=L?landscape:portrait,edge=7,bottom=7;
  const x=w-edge-g.cluster[0],y=h-bottom-g.cluster[1];
- // Existing mobile controls width80 <=350, otherwise96, safe left edge.
- assert(x+Math.min(...g.objects.map(r=>r.x))>=edge+(w<=350?80:96),'wheel vs left controls authored bound');
+ // Touch compact controls width88, safe left edge.
+ assert(x+Math.min(...g.objects.map(r=>r.x))>=edge+88,'wheel vs left controls authored bound');
  assert(y>=0,'wheel remains inside viewport');
  if(L){
    // Existing shortest landscape minimap/footer was actual bottom123px
    // at 568×320. Earliest wheel target must leave a gap.
-   assert(g.cluster[1]<=176&&y+Math.min(...g.objects.map(r=>r.y))>=132);
-   assert(x>=edge+96+58+8,'room for expanded rail between controls');
+   assert(g.cluster[1]<=164&&y+Math.min(...g.objects.map(r=>r.y))>=132);
+   assert(x>=edge+88+48+8,'room for expanded rail between controls');
  }else{
    // Existing quick rail ends belt + 10px above the cluster.
-   assert(y-10<h-bottom&&g.cluster[1]<=222);
+   assert(y-10<h-bottom&&g.cluster[1]<=164);
  }
  console.log('PASS authored wheel',w,h,'cluster',g.cluster.join('×'),'attack',g.objects[0].w,'utility',g.objects[1].w,'hit');
 }
