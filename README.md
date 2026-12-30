@@ -1,6 +1,12 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.20
+# 1W — Tu Tiên Sandbox | Alpha 0.21
 
-**Bản chơi thử cục bộ với ba khu vực ngoại cảnh liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+**Bản chơi thử cục bộ với bốn khu vực ngoại cảnh liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+
+## Alpha 0.21 — Thanh Khê Tây Bắc Lộ
+- Tây Lộ tiếp nối Tây Bắc Lộ trên cùng mặt phẳng ngoại cảnh. Đường núi dry 1024×832, cao độ nối chính xác tại x−1280, y74..104; đi qua bằng WASD/joystick, không bấm F.
+- Có nhà nghỉ thật hai giường, thương nhân, ba điểm tài nguyên, một Sơn Trư và một lính canh lịch ngày/đêm. Lính canh chưa tham gia kinh tế liên vùng. Thanh Hà Trấn vẫn quy hoạch; mép tây mới chưa mở.
+- Bốn ngoại cảnh, 15 nội cảnh, 35 chunk JSON, 20 raster WebP. Client chỉ tải vùng cần và giới hạn bộ nhớ; server Rust/WASM hiện giữ nội dung đã xây dựng, chưa phải kiến trúc máy chủ streaming toàn Nhân Giới.
+- Save revision1, khóa lưu site và tiến trình/cosmetic/lướt cũ giữ nguyên.
 
 ## Alpha 0.18 — Thanh Khê Tây Lộ
 - Đi bộ trực tiếp về phía tây Thanh Khê Thôn, không portal. Đường núi, Tĩnh Sơn Hồ (hồ nội địa), Tĩnh Quán và nhà nghỉ có lối đi/vật cản/cửa thật.
@@ -49,12 +55,12 @@ Có thể dùng `cargo run -- --port 8080` để chọn cổng khác. Lưu nhân
 ## Vòng chơi thử
 
 1. Bắt đầu tại Thanh Khê Thôn, Trung Châu. Không có nhiệm vụ cốt truyện bắt buộc.
-2. Đi tới mộc nhân ở phía đông sân làng để luyện kiếm. Đánh trúng mộc nhân tăng mastery; tu vi không đổi. Tới Cổng Đông và bấm F để đi sang Thanh Khê Ngoại Vực. Ở đó có thêm hai Sơn Trư, linh thảo, linh khoáng, cầu qua suối và đài tu luyện an toàn. Đi về cổng phía tây và bấm F để trở lại làng.
+2. Đi tới mộc nhân ở phía đông sân làng để luyện kiếm. Đánh trúng mộc nhân tăng mastery; tu vi không đổi. Đi bộ theo đường qua Cổng Đông để sang Thanh Khê Ngoại Vực (không F). Ở đó có thêm hai Sơn Trư, linh thảo, linh khoáng, cầu qua suối và đài tu luyện an toàn. Đi bộ theo đường cổng phía tây để trở lại làng.
 3. Bấm C hoặc T để vận công. Linh Khê Đài tăng 50% tốc độ hấp thu. Đủ 40 tu vi có thể đột phá Phàm nhân → Luyện Khí; cần 120 tu vi cho Trúc Cơ. Đây là tham số tăng tốc alpha, không phải tốc độ game cuối.
 4. Học Linh Chấn (R) và Phong Nhận (X) trong bảng kỹ năng bằng linh thạch. Đến Luyện Khí Phường chế tạo và trang bị kiếm, đao, quạt hoặc ấn. Kỹ năng/nghề và vũ khí không bị khóa theo nhân vật; mỗi người tự luyện.
 5. Tìm linh thảo, linh thiết và dùng F để thu thập; nguyên liệu sẽ hồi phục theo thời gian. Tới Bách Thảo Đường hoặc Luyện Khí Phường để chế tạo. Đứng gần thương nhân ở trà quán để mua bán.
 6. Bấm Lưu hoặc thoát và mở lại server. Nhân vật lưu vị trí, tu vi, cảnh giới, hành trang, linh thạch và skill mastery; khu vực hiện tại và trạng thái yêu thú/tài nguyên từng khu vực. Save cũ tự chuyển đổi khi mở; trên site tiến độ lưu riêng trong trình duyệt.
-7. Mở bản đồ thế giới bằng M. Họa đồ minh họa và địa hình tọa độ chuẩn là hai lớp khác nhau. Chỉ Thanh Khê Thôn và Thanh Khê Ngoại Vực đã mở gameplay; các vùng còn lại là bản đồ quy hoạch.
+7. Mở bản đồ thế giới bằng M. Họa đồ minh họa và địa hình tọa độ chuẩn là hai lớp khác nhau. Bốn ngoại cảnh Thanh Khê Thôn, Ngoại Vực, Tây Lộ, Tây Bắc Lộ mở gameplay; Thanh Hà Trấn và các vùng còn lại vẫn quy hoạch.
 
 ## Kiến trúc
 

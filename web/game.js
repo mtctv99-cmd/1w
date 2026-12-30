@@ -17,7 +17,7 @@ import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
 import { WorldLighting, lightAt, formatWorldClock } from "./day-night.js";
 import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET } from "./player-strike-animation.js";
 import { NpcAnimationLibrary, measuredNpcSpeed } from "./npc-animation.js";
-import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf } from "./chunk-stream.js";
+import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf, isWalkSeamAnchor } from "./chunk-stream.js";
 const uiSettingsKey = "1w-ui-settings-v1";
 const uiDefaults = {
     minimapPosition: true,
@@ -206,6 +206,7 @@ const sceneAssetNames = new Set([
     "building-village-forge-proportional",
     "building-village-tea-proportional",
     "building-village-shrine-proportional",
+    "building-guest-nw-proportional",
     "building-waystation", "building-waystation-proportional", "building-guest-house-west-proportional", "prop-checkpoint-gate", "prop-checkpoint-gate-low", "prop-retaining-wall-h", "prop-retaining-wall-v", "prop-retaining-wall-h-short", "prop-retaining-wall-v-short", "prop-foothill-rock-outcrop",
     "building-tea",
     "building-herb",
@@ -1264,10 +1265,10 @@ function reportFps(t) {
     if (pos)
         setAttr(pos, "title", `${cv.dataset.worldClock || ""} · ${lastFps} FPS`);
 }
-// Keep both stable legacy POI identities in domain/content and migration.
-// A walk seam is not a portal, so draw its one visual landmark separately.
-function hideLegacySeamAnchor(p) {
-    return !!state?.exterior && ((p.zone_id === "thanh_khe_ngoai_vuc" && p.id === "field_west_gate") || (p.zone_id === "thanh_khe_thon" && ["world_gate", "town_west_path"].includes(p.id)) || (p.zone_id === "thanh_khe_tay_lo" && p.id === "tay_lo_east_path"));
+// A registered walk seam guide is not a door/portal. Manifest links retain
+// the exact authoritative IDs; landmarks are authored separately.
+function hideWalkSeamAnchor(p) {
+    return !!state?.exterior && isWalkSeamAnchor(stream.manifest, p.zone_id, p.id);
 }
 function render(t) {
     now = t;
@@ -1334,7 +1335,7 @@ function render(t) {
         const buildings = visibleRecords.filter(r => r.category === "buildings").map(r => r.data);
         const trees = visibleRecords.filter(r => r.category === "trees");
         const props = visibleRecords.filter(r => r.category === "props").map(r => r.data);
-        const pois = visibleRecords.filter(r => r.category === "pois").map(r => ({ ...r.data, zone_id: r.zone_id, origin_px: r.origin_px })).filter(p => !hideLegacySeamAnchor(p));
+        const pois = visibleRecords.filter(r => r.category === "pois").map(r => ({ ...r.data, zone_id: r.zone_id, origin_px: r.origin_px })).filter(p => !hideWalkSeamAnchor(p));
         const waitingGround = new Set();
         exteriorLiveBuildBudget = 1;
         projectionBudget = 1;
@@ -1807,7 +1808,7 @@ function rebuildMiniBase(view) {
         if (rec.category === "pois") {
             const p = rec.data;
             // Show useful landmarks, not every house door or duplicate seam anchor.
-            if (hideLegacySeamAnchor({ ...p, zone_id: rec.zone_id }) || !chunkReady(p.x, p.y) || !["altar", "apothecary", "blacksmith", "trader", "stairs_up", "stairs_down", "rest"].includes(p.kind))
+            if (hideWalkSeamAnchor({ ...p, zone_id: rec.zone_id }) || !chunkReady(p.x, p.y) || !["altar", "apothecary", "blacksmith", "trader", "stairs_up", "stairs_down", "rest"].includes(p.kind))
                 continue;
             const x = (p.x - l) * sx, y = (p.y - t) * sy;
             mbc.fillStyle = "#e5d6ab";
@@ -2145,7 +2146,7 @@ function nearestPoi() {
     return best;
 }
 function actionablePoi(p) {
-    return poiActionAvailable(state, p, !!world.interior, stream.manifest?.zones.map(z => z.zone_id) ?? [], stream.zones.map(z => z.zone_id));
+    return poiActionAvailable(state, p, !!world.interior, stream.manifest);
 }
 function nearbyTarget() {
     if (!ready || zoneLoading || !state || groundActionBlock(state))
@@ -2504,7 +2505,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = "Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-    document.title = `1W Alpha 0.20.0 · ${world.name}`;
+    document.title = `1W Alpha 0.21.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {

@@ -34,8 +34,8 @@ route([[43,129],[149,129],[149,116]]);g.cmd('interact');assert(S().player.restin
 route([[149,129],[96,129],[96,137]]);g.cmd('interact');assert.equal(S().world_id,'thanh_khe_tay_lo');assert.deepEqual([S().player.x,S().player.y],[488,244]);
 console.log('PASS actual wall collision + public guest house bed/rest without tu vi, paired return');
 route([[508,284],[544,300],[352,248],[336,208],[312,168],[288,120]]);const ore=S().player.inventory.ore??0;g.cmd('interact');assert.equal(S().player.inventory.ore,ore+1);g.cmd('interact',{},false);const timer=S().resource_timers.tay_lo_ore_ridge;assert(timer>0);await reload();assert.equal(S().resource_timers.tay_lo_ore_ridge,timer);
-route([[312,168],[336,208],[352,248],[64,224]]);push(-1,0,1.5);assert.equal(S().world_id,'thanh_khe_tay_lo');assert(S().player.x<64&&S().player.x>=5-.1,'future west edge closed');
-console.log('PASS actual ridge trail, ore/cooldown save, future west boundary closed');
+route([[312,168],[336,208],[352,248],[64,224]]);walk(-1304,89,true);assert.equal(S().world_id,'thanh_khe_tay_bac_lo');g.cmd('interact',{},false);walk(-1216,89,true);assert.equal(S().world_id,'thanh_khe_tay_lo');
+console.log('PASS actual ridge trail, ore/cooldown save, new approach seam traversable only by walking');
 route([[64,224],[352,248],[544,300],[465,380],[448,480],[447,620]]);const herb=S().player.inventory.herb??0;g.cmd('interact');assert.equal(S().player.inventory.herb,herb+1);
 const lake=worldLake();
 push(-1,0,1.5);const p=[S().player.x,S().player.y];assert(p[0]<432,'actual attempted approach to lake');

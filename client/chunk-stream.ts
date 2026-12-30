@@ -8,6 +8,12 @@ export type Zone={elevation?:ElevationSurface;interior?:InteriorMeta;zone_id:str
 export type SeamLink={id:string;travel_mode:string;status:string;global_seam_x?:number;corridor_y?:[number,number];ends:{zone_id:string;poi_id:string}[]};
 export type Manifest={schema_version:number;collision_halo_px:number;zones:Zone[];links?:SeamLink[]};
 export type RecordData={id:string;category:string;source_ordinal:number;bounds_px:Bounds;owner:number[];data:unknown};
+/** Draw and interact with seam POIs according to the actual authored link
+ * registry. A walk-seam guide is not a door; every current/future active
+ * seam endpoint must be recognized independently of the zone identifier. */
+export function isWalkSeamAnchor(manifest:Manifest|undefined,zoneId:string,poiId:string):boolean {
+ return !!manifest?.links?.some(l=>l.status==="active"&&l.travel_mode==="walk_seam"&&l.ends.some(e=>e.zone_id===zoneId&&e.poi_id===poiId));
+}
 export type Chunk=ChunkCoord&{interior?:InteriorMeta;schema_version:number;zone_id:string;source_revision:string;bounds_px:Bounds;halo_bounds_px:Bounds;owned_ids:string[];records:RecordData[];river:{x:number;width:number;bridges:number[][]}};
 const key=(c:ChunkCoord)=>c.cx+','+c.cy;
 export const overlaps=(a:Bounds,b:Bounds)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];

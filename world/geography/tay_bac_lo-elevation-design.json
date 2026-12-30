@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "revision": "tay-bac-lo-local-v1",
+  "status": "authored_candidate_awaiting_runtime_qa",
+  "zone_id": "thanh_khe_tay_bac_lo",
+  "name": "Thanh Khê Tây Bắc Lộ",
+  "space_id": "thanh_khe_exterior",
+  "parent_location_id": "thanh_khe_thon",
+  "macro_anchor_px": [6300, 4100],
+  "target_location_id_planned": "thanh_ha",
+  "target_macro_position_planned": [6100, 3940],
+  "macro_to_local_scale": null,
+  "origin_px": [-2304, -135],
+  "size_px": [1024, 832],
+  "datum": "sea_level_v1",
+  "tile_px": 16,
+  "spacing_px": 32,
+  "east_seam": {
+    "id": "tay_bac_approach_seam",
+    "travel_mode": "walk_seam",
+    "east_zone_id": "thanh_khe_tay_lo",
+    "global_seam_x": -1280,
+    "global_corridor_y": [74, 104],
+    "local_corridor_y": [209, 239],
+    "old_gate": "tay_lo_west_path",
+    "new_gate": "tay_bac_east_path",
+    "old_gate_px": [20, 224],
+    "new_gate_px": [1000, 224],
+    "old_target_spawn_px": [24, 224],
+    "new_target_spawn_px": [1000, 224],
+    "old_road_extension": [0, 209, 64, 30],
+    "edge_source": "content/tay_lo.json:elevation WEST COLUMN, ALL 27 samples"
+  },
+  "roads": [
+    {
+      "id": "tay_bac_main",
+      "kind": "dirt",
+      "width_px": 30,
+      "points": [[1024,224],[960,224],[768,192],[608,154],[416,122],[192,96],[64,96]],
+      "height_control_px": [48,48,49,50,54,61,64],
+      "max_grade": 0.35
+    },
+    {
+      "id": "tay_bac_service_branch",
+      "kind": "dirt",
+      "width_px": 20,
+      "points": [[608,154],[608,208],[608,240],[624,264],[624,424],[504,424],[504,417]],
+      "height_control_px": [50,50,50,50,50,50,50],
+      "max_grade": 0.35
+    }
+  ],
+  "service_terrace": {
+    "id": "tay_bac_service_terrace",
+    "flat_bounds": [384,224,288,256],
+    "height_px": 50,
+    "building_bounds": [416,272,176,128],
+    "entrance_px": [504,415],
+    "return_px": [504,417],
+    "service_stall_center_px": [656,320],
+    "outer_edge_ease_px": 96
+  },
+  "relief_controls": [
+    {"id":"western_foothill","center_px":[160,20],"radius_px":[230,112],"delta_z_px":38},
+    {"id":"north_midridge","center_px":[504,38],"radius_px":[180,128],"delta_z_px":32},
+    {"id":"southern_grove","center_px":[280,548],"radius_px":[168,160],"delta_z_px":14},
+    {"id":"southeast_meadow","center_px":[744,690],"radius_px":[280,240],"delta_z_px":-25}
+  ],
+  "road_grade_constraints": {
+    "player_body_radius_px": 5,
+    "max_vertex_edge_delta_px": 7.0,
+    "fixed_vertices": ["ALL_EAST_EDGE_SOURCE_SAMPLES", "service_terrace"]
+  },
+  "water": {
+    "outline": [],
+    "policy": "DRY_LOCAL_LAND_NO_WATER_AUTHORITY",
+    "macro_basin_ref": null,
+    "notes": "No survey of stream valley yet; do not infer an actual river crossing from macro planned polyline or join Tĩnh Sơn Hồ. Surface relief is actual dry terrain, drainage and coast connection unverified."
+  },
+  "future_boundary": {
+    "west": "closed",
+    "north": "closed",
+    "south": "closed",
+    "terminal_road_px": [64,96],
+    "settlement_status": "Thanh Hà Trấn planned_unbuilt",
+    "notes": "Road gradually turns toward canonical northwest Thanh Hà Trấn; local macro scaling deliberately unspecified. No portal, teleport or active new macro location."
+  }
+}

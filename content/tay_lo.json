@@ -716,6 +716,13 @@
       "w": 34,
       "h": 20,
       "kind": "stone"
+    },
+    {
+      "x": 0,
+      "y": 209,
+      "w": 64,
+      "h": 30,
+      "kind": "dirt"
     }
   ],
   "trees": [],
@@ -1870,6 +1877,19 @@
       "x": 1034,
       "y": 528,
       "description": "Dược thảo ở rìa cụm cây lá rộng."
+    },
+    {
+      "id": "tay_lo_west_path",
+      "name": "Đường đi Tây Bắc",
+      "kind": "gate",
+      "x": 20,
+      "y": 224,
+      "description": "Tiếp tục đi bộ theo Tây Bắc Lộ. Không cần dùng tương tác để qua ngoại cảnh.",
+      "target_world": "thanh_khe_tay_bac_lo",
+      "target_spawn": [
+        1000,
+        224
+      ]
     }
   ],
   "mobs": [
@@ -2772,6 +2792,21 @@
           [
             488,
             242
+          ]
+        ]
+      },
+      {
+        "id": "tay_lo_west_extension",
+        "kind": "dirt",
+        "width": 30,
+        "points": [
+          [
+            64,
+            224
+          ],
+          [
+            0,
+            224
           ]
         ]
       }

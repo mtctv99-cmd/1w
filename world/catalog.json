@@ -187,6 +187,29 @@
       "kind": "interior",
       "building_id": "tay_lo_guest_house",
       "floor": 0
+    },
+    {
+      "id": "thanh_khe_tay_bac_lo",
+      "content_file": "tay_bac_lo.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        -2304,
+        -135
+      ],
+      "macro_visibility": "parent_only"
+    },
+    {
+      "id": "thanh_khe_tay_bac_lo_guest_ground",
+      "content_file": "thanh_khe_tay_bac_lo_guest_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_tay_bac_lo",
+      "kind": "interior",
+      "building_id": "tay_bac_guest_house",
+      "floor": 0
     }
   ],
   "links": [
@@ -423,6 +446,40 @@
         {
           "zone_id": "thanh_khe_tay_lo_guest_ground",
           "poi_id": "tay_lo_guest_exit"
+        }
+      ]
+    },
+    {
+      "id": "tay_bac_approach_seam",
+      "status": "active",
+      "travel_mode": "walk_seam",
+      "global_seam_x": -1280,
+      "corridor_y": [
+        74,
+        104
+      ],
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_bac_lo",
+          "poi_id": "tay_bac_east_path"
+        },
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_west_path"
+        }
+      ]
+    },
+    {
+      "id": "tay_bac_guest_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_bac_lo",
+          "poi_id": "tay_bac_guest_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_tay_bac_lo_guest_ground",
+          "poi_id": "tay_bac_guest_exit"
         }
       ]
     }

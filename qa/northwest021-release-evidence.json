@@ -1,0 +1,158 @@
+{
+  "scope": "Alpha0.21 Northwest approach exact build; independent release QA, isolated local managed browser; no publication approval or physical device/production certification",
+  "previous_release": "2a17ee4ef917f600df731998fa516a4e8598d8b5",
+  "wasm_sha256": "4acccd54a1744b78b1237f54c17a95507bfb49fb6038fa92fb5499cc85cd6d8f",
+  "candidate_hashes": {
+    "wasm/target/wasm32-unknown-unknown/release/tu_tien_web_core.wasm": "4acccd54a1744b78b1237f54c17a95507bfb49fb6038fa92fb5499cc85cd6d8f",
+    "target/debug/tu-tien-sandbox": "5b18924f1aebae897a3b2afd59c5726a52b9337ac61ef2c7612f24e8065785b1",
+    "web/game.js": "2e2c96fdf4aed3a32cf35f7311a7ef2c715117066c78f06f58c47b5df7d12d1e",
+    "web/style.css": "b18ed2a8a9854115e1290c21b0b622b0a46bfb22f8790c862b647c55138fb31f",
+    "web/index.html": "075007e9d9e0ed061df3fe0d0f3ee9f175a58ad8255908b12daa015f34560ffc",
+    "web/world-map.html": "ddad6ae48727129e3174ccf691b8c59bd68ecfc58fc09a50427433101e114403",
+    "web/local-atlas.json": "005b180b43e573e0c24ac6f9766cce09c53e327dd3d25db23e1940ccd0e0cf41",
+    "web/chunks/index.json": "f9e80a97211c1755194dedba33568fa1c833dceba3b61f58858ceb9152836481",
+    "web/ground/index.json": "19d5b4e6fb81a8e41710110fc03daa98df884c85078175c868e8811b8fc79df1",
+    "web/appearance.js": "af7309979490e27043ef471532b459c2436cda95c09931d81c232ba0912a9b26",
+    "web/dash-gesture.js": "dff21ae14c555f6025679bf64e3b54784381f68fbdbbc3d3e6490191935b3109",
+    "web/combat-aim.js": "dabafc49f1a9d2ec4e2f725fab70530d17bde053f95fe6cf83779d98cae20a58",
+    "web/chunk-stream.js": "4c3b440762e80792d7f99d429f2896112588186be338f929d216ec55445e5969",
+    "web/ground-raster-stream.js": "1176d9796df5795fd7a0477d4e642181fa8199ae6a44b62622f0bfa26b515462",
+    "web/elevation.js": "1ff08eb7765b04edd9f5e65cc50b3041fb885dcf532f2a6c1bf0e97f072e77bd",
+    "web/minimap.js": "36efd9d39e707e7c778b0b487597eab7f73db73753ee10cd7db1236dc06b8d11",
+    "web-hosted/local-engine.js": "af4910e3ffd9c5fd595f0ebcbe0caf7b6a88f788d8fb71bb8486099c40792a43",
+    "content/player_appearance.json": "212f3556e6cc0666fb8208e462c1b7f275f692557d6d62f40b51baa41258dd0d",
+    "content/town.json": "70f8295a764eb8b42696479430b21db80e23cdf10e4fce2785ec49ebc50d64f0",
+    "content/field.json": "82167481297694d18db1061a0bb9f8ac0b05104cc533c2932010384c24df53a4",
+    "content/tay_lo.json": "94205553bfba302d70e225174492d0b4ee0a354a95a56f4c4a9e14ac5734a408",
+    "content/tay_bac_lo.json": "2f310ec30266c53bdf4c5c34ebc4c0f9a650286ea6a648f5cf7ec73bd5134463",
+    "content/thanh_khe_tay_bac_lo_guest_ground.json": "e96f165e32e3e2742c3303a2bc348b3fc297df2f57106d0dbdc3f532c2c50037",
+    "content/npcs.json": "8e891ac76881a411705968674dc617aac665d4ca58730faeb5f81fa508d9a252",
+    "content/households.json": "03e8c64995df6ca17c1e9dd1f9ca7912d95d5573afa3808eb82b7bfd0fa49c7a",
+    "content/world-catalog.json": "a22885e787e976ed0b2aeca74ba829e611c10520b5a1fea1f675ccce11397bbe",
+    "content/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+    "world/geography/master.json": "43162c96aa144d9b9917d1fb16f91e440a257a8cc54032a5c6c194068d4e02e6",
+    "world/geography/master_design.json": "ca9efb3afbd76c57b7dfc3e0bff88147230ee2b69c114d879609710a838a785a",
+    "world/geography/layers.json": "8deb31f65da52ac844ef25a20ef1ad81197bd57b272a244875cbcc25de0f3370",
+    "world/geography/tay_bac_lo-elevation-design.json": "1ab18c949c5d27ab373f6f301ce99478719d469060761c3f6cdaf3916cc4d77a",
+    "world/geography/tay_bac_lo-elevation.json": "ee708eb0962dc8f23cc9ba6529190069f6c8bde876b811a2436671fa6e30b4ab",
+    "world/geography/tay_lo-elevation.json": "7447043fc951482b7f5906ca1e19559841db59ffd240f5c0fac12a316dbb13b6",
+    "qa/art-provenance.json": "bac02d5d0c97c4e0b4aaf1d3171288f43943cf139fc8981e3a6498f8c9420ee4",
+    "qa/northwest-roadside-art-review.json": "046cc6ade3448fad01e21349146ae3cde7ae7a221821d0eaa52d6bc7505250cd",
+    "web/assets/northwest-roadside-art-manifest.json": "36d9bfe94bb5978235ed446af3f9d0290e3cfdcf0a8b91a77fbbb18c2d0e100d",
+    "web/assets/building-guest-nw-proportional.png": "2dd43c0ba4f5b2a79b83f3ae7ded97bdfe3be5b1c3eadf5fc702c4e4c0348a12",
+    "web/assets/village/village-nw-market-stall.png": "8d3be58271e9f72953ccec624adc7711a4cfbba9539da4c59810f4d4cfb2dce7",
+    "art/source/northwest-roadside/lodging-source.png": "cb2fb13a2490acb62acc239ebd409007b4c516993f1e0ddfb5bcdfbaa51b6bbd",
+    "art/source/northwest-roadside/market-stall-source.png": "f94f28563203e3af2453b652f2dca239c4ac8649c3ad891254209b7a95793c28"
+  },
+  "production_adapter_sha256": "af4910e3ffd9c5fd595f0ebcbe0caf7b6a88f788d8fb71bb8486099c40792a43",
+  "production_preview_hashes": {
+    "game.js": "2e2c96fdf4aed3a32cf35f7311a7ef2c715117066c78f06f58c47b5df7d12d1e",
+    "style.css": "b18ed2a8a9854115e1290c21b0b622b0a46bfb22f8790c862b647c55138fb31f",
+    "world-map.html": "ddad6ae48727129e3174ccf691b8c59bd68ecfc58fc09a50427433101e114403",
+    "local-atlas.json": "005b180b43e573e0c24ac6f9766cce09c53e327dd3d25db23e1940ccd0e0cf41",
+    "chunks/index.json": "f9e80a97211c1755194dedba33568fa1c833dceba3b61f58858ceb9152836481",
+    "ground/index.json": "19d5b4e6fb81a8e41710110fc03daa98df884c85078175c868e8811b8fc79df1",
+    "appearance.js": "af7309979490e27043ef471532b459c2436cda95c09931d81c232ba0912a9b26",
+    "dash-gesture.js": "dff21ae14c555f6025679bf64e3b54784381f68fbdbbc3d3e6490191935b3109",
+    "combat-aim.js": "dabafc49f1a9d2ec4e2f725fab70530d17bde053f95fe6cf83779d98cae20a58",
+    "chunk-stream.js": "4c3b440762e80792d7f99d429f2896112588186be338f929d216ec55445e5969",
+    "ground-raster-stream.js": "1176d9796df5795fd7a0477d4e642181fa8199ae6a44b62622f0bfa26b515462",
+    "elevation.js": "1ff08eb7765b04edd9f5e65cc50b3041fb885dcf532f2a6c1bf0e97f072e77bd",
+    "minimap.js": "36efd9d39e707e7c778b0b487597eab7f73db73753ee10cd7db1236dc06b8d11",
+    "index.html": "472fa9256a80b4cb11a7af04a2c5ef0b33e61b656c0786faa5e354b7e1ce26cd",
+    "engine.wasm": "4acccd54a1744b78b1237f54c17a95507bfb49fb6038fa92fb5499cc85cd6d8f",
+    "local-engine.js": "af4910e3ffd9c5fd595f0ebcbe0caf7b6a88f788d8fb71bb8486099c40792a43"
+  },
+  "checks": {
+    "independent_native": "pass",
+    "actual_wasm": "pass",
+    "actual_http": "pass",
+    "old_save_migration": "pass",
+    "browser_desktop": "pass",
+    "browser_portrait": "pass",
+    "browser_landscape": "pass",
+    "geometry_world": "pass",
+    "streaming_budget": "pass",
+    "asset_placement": "pass",
+    "actual_prior_020_save": "pass",
+    "actual_early_save": "pass",
+    "actual_tap_hold_double": "pass",
+    "actual_gesture_input": "pass",
+    "hosted_production_bridge": "pass",
+    "strict_building_scale": "pass",
+    "new_guard_old_ledger_parity": "pass",
+    "source_art_provenance": "pass",
+    "physical_android": "not_tested",
+    "physical_ios": "not_tested",
+    "target_device_performance": "not_tested",
+    "multi_client_load": "not_tested",
+    "backup_restore": "not_tested"
+  },
+  "evidence_index": {
+    "independent_native": {
+      "result": "56 native tests passed, 0 failures; 1 separately ignored previous-village fixture test; actual native HTTP and 34 real prior WASM migration fixture test pass. Actual native gameplay generated terrace/west/room fixtures; no edited save."
+    },
+    "actual_wasm": {
+      "result": "91 regression commands ultimately pass (89 initial + two corrected command/setup reruns), includes real WASM 0.20 cosmetic identity + tap/hold/double, full boar gameplay parity747 checks. Independent runtime 2134 real move ticks and 1749 terrain checks; runtime both-way seam, double blink both ways, blocked future edge no cost, actual services/bed/3 resource cooldowns/boar kill and harvest no tuvi, returned village."
+    },
+    "actual_http": {
+      "result": "Real Rust server HTTP combat, movement, interiors, quest, appearance/double dodge, migration and fail-closed smoke; delayed actual HTTP stream and decode stress. No mocks."
+    },
+    "old_save_migration": {
+      "result": "Exact actual 0.20 old engine West-edge youth raw save SHA7ffe3b1bd16db4fa2f93716e3136cbba57edcd7794c11406642a97a869a2b7b7 preserved durable fields and prior resident/ledger independent runtime; root original-key hosted load, early 0.2 genuine save and fail-closed invalid appearance with retained original raw; 34 actual 0.18 fixtures preserved/recovered 15 relocations/19 unchanged."
+    },
+    "geometry_world": {
+      "result": "Independent candidate data: 27 full edge nodes, 833 1px seam interpolations exact; 74273 plateau samples exact z50; 25047 new road+body width + 1365 original extension clear and dry; exact analytic grade main .054919, branch .001517; old West only 3 additive records. Macro 19 landmarks fixed, target Thanh Hà Trấn remains planned, 4 active exteriors, no false macro marker. General gate 19 active scenes, 3 walk seams, 36 linked portals, 35 chunk payloads/20 raster."
+    },
+    "streaming_budget": {
+      "result": "Actual real WASM travel over delayed HTTP, actual Canvas decoder: peak14 JSON / 10 raster / 7653376 decoded bytes, 2/3 concurrent, 54 HTTP requests, 28 decoded/28 disposed; no cold spawn west/NW/field requests, no hardware FPS certification."
+    },
+    "asset_placement": {
+      "result": "Measured real image pixels 30x33 door center 1px, 176x128 exterior, 160x112 interior, .7955 area ratio, 2082 connected free room cells, paired anchor; exact generated source+native both sprites; independent actual desktop and portrait facade/stall/guard visual proportions and front door context, entered actual two-bed room. Layout test corrected invocation passes 45668 road-width samples and 43187 connected world cells."
+    },
+    "browser_desktop": {
+      "reviewer": "independent QA plus root managed original-key review",
+      "result": "Actual 1363x936 desktop old 0.20 youth x−1256→−1288, Z48 same, no ghost F, map 19 canonical+4 playable, actual NW focus316%, marker and new road/house. Root x−1256→−1311→−1255 original-key, old backups unchanged; same new inn terrace z50, real entry x96/85 z50, both reviewers saw aligned facade; root bed seated tuvi0, exact return. No app-origin console errors observed."
+    },
+    "browser_portrait": {
+      "reviewer": "independent QA plus root",
+      "result": "Actual managed Chrome 390x780 same real build, touch-preview mobile controls visible and unclipped; E cooldown actual and small × visible no Hủy text; root real exterior room enter."
+    },
+    "browser_landscape": {
+      "reviewer": "independent QA plus root",
+      "result": "Actual managed Chrome 780x390 same build, old youth appearance, joystick dragged x−1256→−1290 y89 z48, title/minimap updated continuous, no visible seam gap; root landscape room persistence. Not physical device."
+    },
+    "new_guard_old_ledger_parity": {
+      "reviewer": "layout specialist exact candidate log, independently reconciled",
+      "result": "2-day 2401 old resident/household/economy snapshots exact, guard 4 transitions 0 blocked, non-town schedule not full ecology."
+    }
+  },
+  "log_hashes": {
+    "native.log": "c6fb3e9e58cce098ab7c26120928c8e8bf46d2750e7d950b8508492fca59f7a6",
+    "native-fixtures.log": "b151d62f511fb28bfa6d12d2e079b1241ed994d38848374ccda9df22db18da23",
+    "results.json": "f8d4a1ffba595e51c1e4c738853adc24f6820d2a6cac42f348e5038472190a61",
+    "local_ground_stream_rerun.log": "2bc0e84e5e68f91859a8ff5575cb7ce93a5d50de9a8d18c2ca4706afed9e9126",
+    "layout-rerun.log": "2179e0da8ce9f09de33857db00f161bf560708470a9d38c31e8ac3bd7e979012",
+    "runtime-gate.log": "229aa8d35a966999825f24d536b3d8117998f0bf51050c9505f08fcfd24a7e66",
+    "stream-gate.log": "4d9994307a198fdd1f55be9c0139b8c4d0fd7143c299ae7025b51d0a445d6d9d",
+    "candidate-geometry-gate.json": "f05076d5db7b5dfd22118d0555e64c22616f987890b36a6b259d5737417d65f7",
+    "scale-gate.json": "8378b5e5735cc01e70ad91886dd1f9276c03cd77f4ac43d3feb9ba50e1d25560",
+    "verify-northwest-roadside-art.log": "a7318d253a302313dfd55532a1fe7c4b13fa6cf26118583f7df3c6107d500ac8",
+    "double_dodge_wasm_e2e.mjs.log": "605cd7231d099d2c410b763cb9830a6535010ab52b955f3d9d9c69211d307fa5",
+    "player_appearance_wasm_e2e.mjs.log": "b5e356aaafb57a1ba2875815990f804ded1e6cd5fe7b3bd56605180e5db6bec6",
+    "hosted_appearance_mobility_persistence.mjs.log": "e5280168850b685637374ab7ba70c89237a3511f38837881d758bc1c27c0a3e4",
+    "village_migration_wasm_e2e.mjs.log": "6ce8a3bffa73084403955bf65d9cd209141fa83f8323092784f76217c8851236",
+    "village_migration_http_e2e.py.log": "9c796c329c9b90222db7db581b5adcc51c96a428260a0a9d5bec9c7212b1969d",
+    "save_migration_fail_closed_http.py.log": "6737612f8d4cc065a46a535bb895b86389c81c1fd2fff981c9f61740c378cd0a",
+    "mob_visual_prior020_full_parity.log": "213e58d183124a8cb98e4259f5e67f38ce52316487d5aafefe20fe1373bf7149"
+  },
+  "guard_specialist_log_sha256": "41757d1eaf0e79686bb97a6b2f7b48ac218e88b1c2418c0d03f8ea3970b6cf5f",
+  "known_p2": [
+    "Existing macro grade/water diagnostic debt, unchanged (46 uphill, 10 unresolved, 9 stale biome refs).",
+    "Local atlas header only Thôn/Ngoại Vực/Tây Lộ; NW accessible through macro playable list and actual atlas marker; future responsive quick-nav."
+  ],
+  "limits": [
+    "Not physical Android/iOS. Not production multi-client or server world streaming, no hardware FPS measurement. New exterior is approach only; Thanh Hà Trấn itself planned. NW resource/trader/guard only; not full settlement economy."
+  ],
+  "independent_signoff": "PASS exact Alpha0.21 locally tested candidate with no P0/P1 findings; release gate bound to hashes. Independent Northwest QC, 2026-12-30."
+}

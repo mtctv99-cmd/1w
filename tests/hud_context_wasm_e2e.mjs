@@ -11,7 +11,7 @@ function cmd(type,args={},ok=true){const r=call(e.web_command,JSON.stringify({ty
 function wait(t){for(let i=0;i<Math.ceil(t*10);i++)e.web_tick(.1)}
 function walk(x,y,global=false){for(let i=0;i<1500;i++){const s=state(),at=global?s.exterior.player_global:[s.player.x,s.player.y],dx=x-at[0],dy=y-at[1],d=Math.hypot(dx,dy);if(d<.25){cmd('input',{dx:0,dy:0});return;}cmd('input',{dx,dy});e.web_tick(Math.min(.1,d/s.traversal.speed_px_per_second));}assert.fail('actual movement blocked toward '+x+','+y);}
 const known=manifest.zones.map(z=>z.zone_id);const poi=id=>world().pois.find(p=>p.id===id);
-const avail=p=>poiActionAvailable(state(),p,!!world().interior,known,state().exterior?.visible_zones.map(z=>z.zone_id)??[]);
+const avail=p=>poiActionAvailable(state(),p,!!world().interior,manifest);
 call(e.web_init);let ore=poi('ore_a');assert(ore&&!avail(ore),'no long-distance resource affordance');
 walk(519,281);walk(936,280);walk(936,216);walk(959,180);assert(avail(ore));let count=state().player.inventory.ore??0;
 cmd('interact');assert.equal(state().player.inventory.ore,count+1);assert(!avail(ore),'hide exhausted real ore');cmd('interact',{},false);

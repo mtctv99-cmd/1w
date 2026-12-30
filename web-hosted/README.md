@@ -28,3 +28,5 @@ periodic save remain in place.
 
 The focused actual release WASM + production bridge test
 `tests/hosted_appearance_mobility_persistence.mjs` injects only a storage write failure and verifies actual rollback, successful save, and exactly-once completion persistence. It does not claim physical-device verification.
+
+Alpha 0.21 keeps all previous transaction/persistence logic and original key; sole adapter change cache bust `engine.wasm?v=0.21.0`. Native and hosted fixture diagnostics remain QA-only, never publish.

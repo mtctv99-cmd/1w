@@ -1,6 +1,6 @@
 # Nhân Giới — Master World Development / kế hoạch triển khai thế giới
 
-**Quy hoạch, không phải bản phát hành gameplay.** Giữ nguyên macro 12.000×8.000, 6 đại vực, 10 đảo, 19 địa danh, 4 dãy núi, 4 sông và tọa độ đã khóa. Bản đồ Nhân Giới là dữ liệu địa lý hư cấu có chủ đích, không phải khảo sát thực địa. Các vùng chưa xây không được hiện trạng thái đang chơi, kể cả đã có texture/anchor/tuyến quy hoạch. Hiện bản phát hành chỉ có Thanh Khê Thôn và Thanh Khê Ngoại Vực (cùng exterior plane), các tầng nhà hiện có là không gian riêng.
+**Quy hoạch, không phải bản phát hành gameplay.** Giữ nguyên macro 12.000×8.000, 6 đại vực, 10 đảo, 19 địa danh, 4 dãy núi, 4 sông và tọa độ đã khóa. Bản đồ Nhân Giới là dữ liệu địa lý hư cấu có chủ đích, không phải khảo sát thực địa. Các vùng chưa xây không được hiện trạng thái đang chơi, kể cả đã có texture/anchor/tuyến quy hoạch. Alpha 0.20 đã phát hành Thanh Khê Thôn, Thanh Khê Ngoại Vực và Thanh Khê Tây Lộ (cùng exterior plane). Các tầng nhà hiện có là không gian riêng. Alpha 0.21 candidate bổ sung **Tây Bắc Lộ**; chưa mở Thanh Hà Trấn thực sự trước khi có thị trấn đúng quy mô và QA.
 
 Đọc cùng [MASTER_GEOGRAPHY_V2.md](MASTER_GEOGRAPHY_V2.md), [WORLD_CATALOG.md](WORLD_CATALOG.md), [SEAMLESS_EXTERIOR_SPEC.md](SEAMLESS_EXTERIOR_SPEC.md).
 
@@ -27,9 +27,9 @@
 
 Asset theo quy trình ImageGen pixel cổ/Thủy Mặc, 16px terrain grid, PNG transparency/pivot/manifest provenance. Collision geometry source data độc lập ảnh. Mỗi công trình có ID, footprint, cửa/đường dẫn, nếu nội thất playable có paired entrance/exit và floor/lock policy. Art lớn tái sử dụng được nhưng không giả volume playable.
 
-## 3. Phần kế tiếp: Thanh Khê Tây Lộ (ứng viên quy hoạch đã authored)
+## 3. Phần đã triển khai: Thanh Khê Tây Lộ (phát hành 0.18)
 
-Mục tiêu vertical slice thực, không mở toàn thế giới cùng lúc. Dữ liệu kế hoạch tay_lo-elevation-design.json và tay_lo-elevation.json, tạo bằng build_tay_lo_elevation.py. Trạng thái authored_planned_local_geometry; **chỉ tích hợp/đổi active trong branch QA** khi actual scene + engine + derivatives hoàn thành, không phát hành trước QA độc lập.
+Mục tiêu vertical slice thực, không mở toàn thế giới cùng lúc. Dữ liệu kế hoạch tay_lo-elevation-design.json và tay_lo-elevation.json, tạo bằng build_tay_lo_elevation.py. Trạng thái authored_planned_local_geometry trong nguồn kế hoạch ban đầu; gameplay thực đã phát hành từ 0.18 sau engine/derivatives/QA độc lập. Giữ dữ liệu cũ trừ nối đường đi Tây Bắc additive ở 0.21 candidate.
 
 - Stable zone ID: thanh_khe_tay_lo, parent location thanh_khe_thon, same exterior space thanh_khe_exterior. Origin global local px [-1280,-135], 1280×832; existing town origin [0,0], field [1024,-135] không đổi. Macro anchor parent-only, không thêm địa danh thứ 20, không giả tỷ lệ macro/local.
 - Walk seam west of village: global x0 y266..296, Tây Lộ EAST x1280 local y401..431. IDs thanh_khe_west, town_west_path [20,281] và tay_lo_east_path [1260,416]. Dùng gate legacy catalog compatibility nhưng walk seam thật, không F, portal/loading jump. Chỉ corridor approved đi bộ; west/north/south boundary mới đóng cho pha kế tiếp. Town road x0 y266..296 đã authored.
@@ -45,7 +45,7 @@ Giữ shared world XY và thêm local Z quan hệ height surface bilinear. Engin
 
 1. Existing playable thôn/ngoại vực: giữ save, ID, nội thất, compiler/streaming, chỉnh asset/UI không thay tọa độ.
 2. Tây Lộ liền seam: temple/waystation, hồ/đồi, dốc và flight từng phần được engine support; QA collision/passage/terrain/doors/save/streaming.
-3. Thanh Hà Trấn: tiếp tục NW khi author được local extent/edge grade, river crossing thực, thị trấn có chợ/xưởng/nhà.
+3. Tây Bắc Lộ (0.21 candidate): tiếp nối đường về Tây Bắc, địa hình khô, nhà nghỉ/quầy buôn và hành lang liên thông thật; **không phải Thanh Hà Trấn**. Xem [TAY_BAC_LO_GEOGRAPHY](TAY_BAC_LO_GEOGRAPHY.md). Xa hơn mới xây Thanh Hà Trấn với approved extent, local grade, sông/cầu nếu tuyến thực cần, chợ/xưởng/nhà đúng quy mô.
 4. Vân Lạc Thành rồi Thiên Đô: survey cầu/đèo tuyến macro, thành lũy/cổng/district/economy, nội thất và NPC chức năng. Không dựng nguyên thành giả trước khi có extent.
 5. Dãy núi/tông phái (Thiên Kiếm Sơn, Phong Tuyết, Linh Dược Cốc): đường dốc/đèo, terrace, altitude/flight/landing, professions và truyền thừa.
 6. Đông Vực/cảng Hải Môn/đảo Đông Hải: coastline, bãi triều, marine layer, thuyền/ngự kiếm crossing thực, nước sâu/sea authority. Tất cả planned, không mở cùng lúc.
@@ -65,4 +65,10 @@ Giữ shared world XY và thêm local Z quan hệ height surface bilinear. Engin
     python world/geography/build_expansion_plan.py --check
     python tests/world_expansion_plan_validation.py
 
-4 test actual authored plan PASS: frozen macro and all 19 anchors, elevations/grid/edge/datum, center+road width edge grade and exact terraces, lake bed/shoreline. Đây là data validation, không phải chứng nhận world Tây Lộ đi được. Các file này không chỉnh header runtime catalog/chunks/atlas/game. Tất cả cảnh, assets, engine và test tích hợp thuộc branch world release riêng.
+4 test actual authored Tây Lộ plan PASS (giữ regression sau 0.18): frozen macro and all 19 anchors, elevations/grid/edge/datum, center+road width edge grade and exact terraces, lake bed/shoreline. Đây là data validation, không phải chứng nhận world Tây Lộ đi được. Các file này không chỉnh header runtime catalog/chunks/atlas/game. Tất cả cảnh, assets, engine và test tích hợp thuộc branch world release riêng.
+
+## 8. Alpha 0.21 candidate Tây Bắc Lộ
+
+`world/geography/expansion-plan.json` revision v2 giữ 6 vùng, 19 anchor, macro canonical SHA và quốc gia. Existing release includes Tây Lộ (0.18). `candidate_next` là Thanh Khê Tây Bắc Lộ, parent-only Thanh Khê Thôn, local origin [-2304,-135], 1024×832, seam x=-1280 y74..104, toàn bộ 27 mẫu cao độ biên giữ exact với Tây Lộ. Hành lang đi Tây Bắc từ y224 đến y96 trong vùng mới; west/north/south đều đóng ở candidate. Cao độ local và mặt bằng nhà nghỉ/quầy buôn z50 riêng, không suy tỷ lệ từ macro. Thanh Hà Trấn vẫn `planned_unbuilt`, không có mốc chơi/màn hình chuyển map giả.
+
+Nguồn geometry và lệnh kiểm tra: xem `docs/TAY_BAC_LO_GEOGRAPHY.md`. Dữ liệu candidate không thay thế QA runtime trước khi release. Mỗi phiên bản phát hành phải ghi lại actual native, WASM, browser và independent evidence riêng.

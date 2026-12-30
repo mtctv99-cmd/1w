@@ -12,6 +12,10 @@ async function open(path,save=""){
 const strip=o=>JSON.parse(JSON.stringify(o,(k,v)=>k==="visual"?undefined:v));
 const layoutChanged=process.argv.includes('--layout-changed');
 const appearanceMobility=process.argv.includes('--appearance-mobility');
+const northwestExpanded=process.argv.includes('--nw-expanded');
+const nwId='thanh_khe_tay_bac_lo',guard='tay_bac_watchman',house='tay_bac_watch_household';
+function nwState(o){const s=structuredClone(o);if(s.exterior)s.exterior.visible_zones=s.exterior.visible_zones.filter(z=>z.zone_id!==nwId);s.village_life.residents=s.village_life.residents.filter(r=>r.id!==guard);s.village_life.households=s.village_life.households.filter(r=>r.id!==house);const p=s.village_life.economy.pantries;assert.equal(p[house]??0,0);delete p[house];return s;}
+function nwSave(o){const s=structuredClone(o);delete s.npc_save.residents[guard];const p=s.npc_save.life.pantries;assert.equal(p[house]??0,0);delete p[house];return s;}
 // Alpha0.19 deliberately changes town geometry/NPC positions. Keep the full
 // original parity gate for same-layout builds, and independently scope this
 // regression to authoritative combat/movement/field state when comparing
@@ -23,11 +27,11 @@ function legacyPlayer(p){const q=structuredClone(p);if(q.appearance!==undefined)
 function legacyDodge(d){const q=structuredClone(d);for(const [key,value] of Object.entries({blink_cooldown_seconds:1.1,blink_distance_px:100,blink_stamina_cost:28,double_window_seconds:.18,pending_seconds:0,pending_tap:false,tap_max_seconds:.18})){if(key in q){assert.equal(q[key],value);delete q[key];}}return q;}
 const combat=o=>{const s=strip(o);return {player:legacyPlayer(s.player),world_id:s.world_id,mobs:s.mobs,effects:s.effects,cooldowns:s.cooldowns,ground_loot:s.ground_loot,corpses:s.corpses,resource_timers:s.resource_timers,cast_targets:s.cast_targets,traversal:s.traversal,dodge_charge:legacyDodge(s.dodge_charge)};};
 function exactPublishedParity(o){const s=structuredClone(o);s.player=legacyPlayer(s.player);s.dodge_charge=legacyDodge(s.dodge_charge);if(s.appearance_catalog!==undefined){assert(s.appearance_catalog.some(p=>p.id==="male_adult_van_du"));delete s.appearance_catalog;}delete s.appearance_reason;return s;}
-const compare=(a,b)=>assert.deepEqual(appearanceMobility?exactPublishedParity(a):layoutChanged?combat(a):strip(a),appearanceMobility?exactPublishedParity(b):layoutChanged?combat(b):b);
-const compareSave=(a,b)=>{if(appearanceMobility){const x=structuredClone(a),y=structuredClone(b);x.player=legacyPlayer(x.player);y.player=legacyPlayer(y.player);assert.deepEqual(x,y);return;}if(!layoutChanged){assert.deepEqual(a,b);return}assert.deepEqual(legacyPlayer(a.player),legacyPlayer(b.player));assert.deepEqual(a.cooldowns,b.cooldowns);assert.deepEqual(a.zone_states.thanh_khe_ngoai_vuc,b.zone_states.thanh_khe_ngoai_vuc);};
+const compare=(a,b)=>assert.deepEqual(northwestExpanded?nwState(a):appearanceMobility?exactPublishedParity(a):layoutChanged?combat(a):strip(a),northwestExpanded?nwState(b):appearanceMobility?exactPublishedParity(b):layoutChanged?combat(b):b);
+const compareSave=(a,b)=>{if(northwestExpanded){assert.deepEqual(nwSave(a),nwSave(b));return;}if(appearanceMobility){const x=structuredClone(a),y=structuredClone(b);x.player=legacyPlayer(x.player);y.player=legacyPlayer(y.player);assert.deepEqual(x,y);return;}if(!layoutChanged){assert.deepEqual(a,b);return}assert.deepEqual(legacyPlayer(a.player),legacyPlayer(b.player));assert.deepEqual(a.cooldowns,b.cooldowns);assert.deepEqual(a.zone_states.thanh_khe_ngoai_vuc,b.zone_states.thanh_khe_ngoai_vuc);};
 let a=await open(updated),b=await open(baseline),checks=0;
 function parity(){compare(a.state(),b.state());checks++;}
-function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.equal(r.ok,q.ok);if(layoutChanged||appearanceMobility){assert.equal(r.error,q.error);compare(r.state,q.state);}else assert.deepEqual(strip(r),q);checks++;return r.state;}
+function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.equal(r.ok,q.ok);if(layoutChanged||appearanceMobility||northwestExpanded){assert.equal(r.error,q.error);compare(r.state,q.state);}else assert.deepEqual(strip(r),q);checks++;return r.state;}
 function tick(dt){a.tick(dt);b.tick(dt);parity();}
 function wait(s){while(s>.0001){const dt=Math.min(.05,s);tick(dt);s-=dt;}}
 function walk(x,y,global=false){
@@ -50,7 +54,7 @@ cmd({type:"skill",slot:"q",x:m.x,y:m.y});
 m=mob();assert(m.hp>0&&m.hp<priorHp);assert.equal(m.visual.hurt_seq,first+1);assert.equal(m.visual.hurt_facing,m.visual.facing);assert(Math.abs(m.visual.hurt_remaining-.22)<.001);
 cmd({type:"skill",slot:"q",x:m.x,y:m.y},false);assert.equal(mob().visual.hurt_seq,first+1);
 const save=a.save();compareSave(save,b.save());assert(!JSON.stringify(save).includes('"visual"'));
-a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(layoutChanged||appearanceMobility?b.save():save));parity();assert.deepEqual(mob().visual,neutral);
+a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(layoutChanged||appearanceMobility||northwestExpanded?b.save():save));parity();assert.deepEqual(mob().visual,neutral);
 const beforeCult=a.state().player.cultivation;
 for(let i=0;i<6&&mob().hp>0;i++){
  wait(1.45);m=mob();cmd({type:"skill",slot:"q",x:m.x,y:m.y});

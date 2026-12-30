@@ -1,3 +1,9 @@
+/** Draw and interact with seam POIs according to the actual authored link
+ * registry. A walk-seam guide is not a door; every current/future active
+ * seam endpoint must be recognized independently of the zone identifier. */
+export function isWalkSeamAnchor(manifest, zoneId, poiId) {
+    return !!manifest?.links?.some(l => l.status === "active" && l.travel_mode === "walk_seam" && l.ends.some(e => e.zone_id === zoneId && e.poi_id === poiId));
+}
 const key = (c) => c.cx + ',' + c.cy;
 export const overlaps = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 const expand = (r, p) => [r[0] - p, r[1] - p, r[2] + p, r[3] + p];

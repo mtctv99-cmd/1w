@@ -14,7 +14,7 @@ class MacroGeography(unittest.TestCase):
   self.assertEqual(result['connected_route_nodes'],11)
   self.assertEqual(result['river_crossing_evidence'],6)
   self.assertEqual(result['ridge_crossing_evidence'],4)
-  self.assertEqual(result['interiors_excluded'],14 if (Path(__file__).resolve().parents[1]/'content/tay_lo.json').exists() else 12)
+  self.assertEqual(result['interiors_excluded'],15)
  def reject(self,mutate):
   bad=copy.deepcopy(self.bundle);mutate(bad)
   with self.assertRaises((ValueError,ValidationError)):validate(bad)

@@ -1,0 +1,22 @@
+{
+  "result": "ORIGINAL_SOURCE_NATIVE_PIXEL_PASS_BROWSER_PLACEMENT_PENDING",
+  "assets": [
+    {
+      "runtime_path": "web/assets/building-guest-nw-proportional.png",
+      "runtime_sha256": "2dd43c0ba4f5b2a79b83f3ae7ded97bdfe3be5b1c3eadf5fc702c4e4c0348a12",
+      "source_path": "art/source/northwest-roadside/lodging-source.png",
+      "source_sha256": "cb2fb13a2490acb62acc239ebd409007b4c516993f1e0ddfb5bcdfbaa51b6bbd",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/village/village-nw-market-stall.png",
+      "runtime_sha256": "8d3be58271e9f72953ccec624adc7711a4cfbba9539da4c59810f4d4cfb2dce7",
+      "source_path": "art/source/northwest-roadside/market-stall-source.png",
+      "source_sha256": "f94f28563203e3af2453b652f2dca239c4ac8649c3ad891254209b7a95793c28",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    }
+  ],
+  "errors": []
+}

@@ -28,7 +28,7 @@ let peakChunks=0,peakRasters=0,peakDecodedBytes=0,peakChunkPending=0,peakRasterP
 try{
  await stream.init();const g=await game();let state=g.state(),halfW=300,halfH=220;
  const initial=stream.manifest.zones.find(z=>z.zone_id===state.world_id);stream.reset(initial.zone_id,initial.width_px,initial.height_px);
- assert.equal(stream.zones.length,3);assert.deepEqual(stream.bounds,[-1280,-135,2304,704]);
+ assert.equal(stream.zones.length,4);assert.deepEqual(stream.bounds,[-2304,-135,2304,704]);
  function observe(){
   peakChunks=Math.max(peakChunks,stream.resident.size);peakRasters=Math.max(peakRasters,raster.residentCount);peakDecodedBytes=Math.max(peakDecodedBytes,raster.decodedBytes);peakChunkPending=Math.max(peakChunkPending,stream.pending);peakRasterPending=Math.max(peakRasterPending,raster.pendingCount);
   assert(stream.resident.size<=24,'aggregate resident JSON budget');assert(stream.pending<=4,'aggregate JSON concurrent cap');assert(raster.residentCount<=24&&raster.pendingCount<=3&&raster.decodedBytes<=12*1024*1024);
@@ -41,7 +41,7 @@ try{
   assert.fail('real HTTP visible chunks or raster did not settle');
  }
  await settle();
- assert(!access.some(p=>p.includes('thanh_khe_tay_lo/')||p.includes('thanh_khe_ngoai_vuc/')),'narrow cold spawn requests: '+JSON.stringify(access));
+ assert(!access.some(p=>p.includes('thanh_khe_tay_lo/')||p.includes('thanh_khe_ngoai_vuc/')||p.includes('thanh_khe_tay_bac_lo/')),'narrow cold spawn requests: '+JSON.stringify(access));
  halfW=500;halfH=300;
  async function walk(target,pace=6){for(let i=0;i<1500;i++){
   let s=g.state(),at=s.exterior.player_global,dx=target[0]-at[0],dy=target[1]-at[1],d=Math.hypot(dx,dy);

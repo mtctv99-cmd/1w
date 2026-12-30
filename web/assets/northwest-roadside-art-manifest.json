@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "generation": "OpenAI built-in ImageGen; original alpha PNG; source references only for perspective and palette",
+  "processing": "Exact source crop, ratio-preserving nearest-neighbor native resize; no drawn replacement pixels, no generated collision or implied interior",
+  "asset_scope": "Thanh Khê Tây Bắc approach route; no future Thanh Hà Trấn map, river, bridge or fake gate rendered",
+  "scale": "16px ground tile, adult visible32px, building renderer width=footprint+4; prop bottom-center",
+  "entries": [
+    {
+      "art_key": "guest-nw-proportional",
+      "source": "art/source/northwest-roadside/lodging-source.png",
+      "reference": "github-1w/web/assets/building-guest-house-west-proportional.png (style only)",
+      "file": "web/assets/building-guest-nw-proportional.png",
+      "crop": [
+        68,
+        48,
+        1418,
+        1008
+      ],
+      "native": [
+        180,
+        128
+      ],
+      "pivot": [
+        90,
+        127
+      ],
+      "orientation": "south front 3/4 top-down",
+      "footprint": [
+        176,
+        128
+      ],
+      "floor": [
+        160,
+        112
+      ],
+      "door": [
+        76,
+        85,
+        106,
+        118
+      ],
+      "door_size": [
+        30,
+        33
+      ],
+      "door_center_offset": 1.0,
+      "door_annotation": "Opaque near-black recessed doorway, alpha>=253 and maxRGB<=17 in the entire conservative rectangular opening. Art door is not a hole through geometry; paired scene portal must be authored.",
+      "placement_contract": {
+        "rect_local": [
+          416,
+          272,
+          176,
+          128
+        ],
+        "entrance_local": [
+          504,
+          415
+        ],
+        "terrace_z": 50
+      },
+      "visual_status": "native sprite manually inspected, in-world placement pending actual browser QA",
+      "source_sha256": "cb2fb13a2490acb62acc239ebd409007b4c516993f1e0ddfb5bcdfbaa51b6bbd",
+      "sha256": "2dd43c0ba4f5b2a79b83f3ae7ded97bdfe3be5b1c3eadf5fc702c4e4c0348a12",
+      "source_size": [
+        1487,
+        1058
+      ]
+    },
+    {
+      "art_key": "prop-village-nw-market-stall",
+      "kind": "village-nw-market-stall",
+      "source": "art/source/northwest-roadside/market-stall-source.png",
+      "reference": "github-1w/web/assets/village/village-stall.png (style only)",
+      "file": "web/assets/village/village-nw-market-stall.png",
+      "crop": [
+        161,
+        152,
+        1169,
+        1048
+      ],
+      "native": [
+        36,
+        32
+      ],
+      "pivot": [
+        18,
+        31
+      ],
+      "orientation": "south front 3/4 top-down",
+      "art_width": 36,
+      "block_size": [
+        28,
+        16
+      ],
+      "door": null,
+      "placement_contract": {
+        "center_local": [
+          656,
+          320
+        ],
+        "terrace_z": 50
+      },
+      "visual_status": "native sprite manually inspected, in-world placement pending actual browser QA",
+      "source_sha256": "f94f28563203e3af2453b652f2dca239c4ac8649c3ad891254209b7a95793c28",
+      "sha256": "8d3be58271e9f72953ccec624adc7711a4cfbba9539da4c59810f4d4cfb2dce7",
+      "source_size": [
+        1330,
+        1182
+      ]
+    }
+  ]
+}

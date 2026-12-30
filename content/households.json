@@ -48,5 +48,14 @@
       "field_ly_ve"
     ],
     "initial_meals": 0
+  },
+  {
+    "id": "tay_bac_watch_household",
+    "world_id": "thanh_khe_tay_bac_lo",
+    "home_building_id": "tay_bac_guest_house",
+    "members": [
+      "tay_bac_watchman"
+    ],
+    "initial_meals": 0
   }
 ]

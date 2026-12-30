@@ -691,6 +691,55 @@
         96,
         85
       ]
+    },
+    {
+      "id": "thanh_khe_tay_bac_lo",
+      "content_file": "tay_bac_lo.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        -2304,
+        -135
+      ],
+      "macro_visibility": "parent_only",
+      "name": "Thanh Khê Tây Bắc Lộ",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 1024,
+      "height_px": 832,
+      "tile_px": 16,
+      "spawn_px": [
+        1000,
+        224
+      ]
+    },
+    {
+      "id": "thanh_khe_tay_bac_lo_guest_ground",
+      "content_file": "thanh_khe_tay_bac_lo_guest_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_tay_bac_lo",
+      "kind": "interior",
+      "building_id": "tay_bac_guest_house",
+      "floor": 0,
+      "name": "Nhà nghỉ Tây Bắc Lộ · Phòng nghỉ",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 192,
+      "height_px": 160,
+      "tile_px": 16,
+      "spawn_px": [
+        96,
+        85
+      ]
     }
   ],
   "links": [
@@ -1214,6 +1263,76 @@
           "target_spawn_px": [
             488,
             244
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tay_bac_approach_seam",
+      "status": "active",
+      "travel_mode": "walk_seam",
+      "global_seam_x": -1280,
+      "corridor_y": [
+        74,
+        104
+      ],
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_bac_lo",
+          "poi_id": "tay_bac_east_path",
+          "position_px": [
+            1000,
+            224
+          ],
+          "target_zone_id": "thanh_khe_tay_lo",
+          "target_spawn_px": [
+            24,
+            224
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_west_path",
+          "position_px": [
+            20,
+            224
+          ],
+          "target_zone_id": "thanh_khe_tay_bac_lo",
+          "target_spawn_px": [
+            1000,
+            224
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tay_bac_guest_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_bac_lo",
+          "poi_id": "tay_bac_guest_entrance",
+          "position_px": [
+            504,
+            415
+          ],
+          "target_zone_id": "thanh_khe_tay_bac_lo_guest_ground",
+          "target_spawn_px": [
+            96,
+            85
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tay_bac_lo_guest_ground",
+          "poi_id": "tay_bac_guest_exit",
+          "position_px": [
+            96,
+            137
+          ],
+          "target_zone_id": "thanh_khe_tay_bac_lo",
+          "target_spawn_px": [
+            504,
+            417
           ]
         }
       ]

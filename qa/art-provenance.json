@@ -1,5 +1,5 @@
 {
-  "result": "INDEPENDENT_ACTIVE_APPEARANCE_ART_SOURCE_PASS_BROWSER_PENDING",
+  "result": "ACTIVE_APPEARANCE_AND_NORTHWEST_ART_SOURCE_PASS_BROWSER_PENDING",
   "assets": [
     {
       "runtime_path": "web/assets/building-waystation.png",
@@ -448,6 +448,22 @@
       "source_path": "art/source/blink-ripple/source-sheet.png",
       "source_sha256": "cd582b9edd1c126ac70c54ac0df1b40e02a136eed2a450952b98b27844403a07",
       "review_scope": "independent exact four original source alpha-cleaned crop/nearest ripple cels fixed pivot",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/building-guest-nw-proportional.png",
+      "runtime_sha256": "2dd43c0ba4f5b2a79b83f3ae7ded97bdfe3be5b1c3eadf5fc702c4e4c0348a12",
+      "source_path": "art/source/northwest-roadside/lodging-source.png",
+      "source_sha256": "cb2fb13a2490acb62acc239ebd409007b4c516993f1e0ddfb5bcdfbaa51b6bbd",
+      "review_scope": "exact original source crop/nearest and declared native pivot",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/village/village-nw-market-stall.png",
+      "runtime_sha256": "8d3be58271e9f72953ccec624adc7711a4cfbba9539da4c59810f4d4cfb2dce7",
+      "source_path": "art/source/northwest-roadside/market-stall-source.png",
+      "source_sha256": "f94f28563203e3af2453b652f2dca239c4ac8649c3ad891254209b7a95793c28",
+      "review_scope": "exact original source crop/nearest and declared native pivot",
       "placement_visual_status": "pending_actual_browser_review"
     }
   ],

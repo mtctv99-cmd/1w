@@ -1,0 +1,167 @@
+{
+  "id": "thanh_khe_tay_bac_lo_guest_ground",
+  "name": "Nhà nghỉ Tây Bắc Lộ · Phòng nghỉ",
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "width": 192,
+  "height": 160,
+  "tile_size": 16,
+  "spawn": [
+    96,
+    85
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "tay_bac_guest_bed_w",
+      "kind": "interior-bed",
+      "x": 43,
+      "y": 91,
+      "radius": 0,
+      "art_width": 44,
+      "block_size": [
+        40,
+        27
+      ]
+    },
+    {
+      "id": "tay_bac_guest_bed_e",
+      "kind": "interior-bed",
+      "x": 149,
+      "y": 91,
+      "radius": 0,
+      "art_width": 44,
+      "block_size": [
+        40,
+        27
+      ]
+    },
+    {
+      "id": "tay_bac_guest_hearth",
+      "kind": "interior-hearth",
+      "x": 96,
+      "y": 48,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        38,
+        22
+      ]
+    },
+    {
+      "id": "tay_bac_guest_shelf_w",
+      "kind": "interior-shelf",
+      "x": 43,
+      "y": 44,
+      "radius": 0,
+      "art_width": 32,
+      "block_size": [
+        30,
+        12
+      ]
+    },
+    {
+      "id": "tay_bac_guest_shelf_e",
+      "kind": "interior-shelf",
+      "x": 149,
+      "y": 44,
+      "radius": 0,
+      "art_width": 32,
+      "block_size": [
+        30,
+        12
+      ]
+    },
+    {
+      "id": "tay_bac_guest_table",
+      "kind": "interior-table",
+      "x": 96,
+      "y": 108,
+      "radius": 0,
+      "art_width": 46,
+      "block_size": [
+        30,
+        20
+      ]
+    },
+    {
+      "id": "tay_bac_guest_rug",
+      "kind": "interior-rug",
+      "x": 96,
+      "y": 126,
+      "radius": 0,
+      "art_width": 66
+    },
+    {
+      "id": "tay_bac_guest_door",
+      "kind": "interior-door-open",
+      "x": 96,
+      "y": 143,
+      "radius": 0,
+      "art_width": 36
+    }
+  ],
+  "pois": [
+    {
+      "id": "tay_bac_guest_bed_w_rest",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 43,
+      "y": 116,
+      "description": "Hồi sinh lực và linh lực, không tăng tu vi."
+    },
+    {
+      "id": "tay_bac_guest_bed_e_rest",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 149,
+      "y": 116,
+      "description": "Hồi sinh lực và linh lực, không tăng tu vi."
+    },
+    {
+      "id": "tay_bac_guest_exit",
+      "name": "Ra đường Tây Bắc Lộ",
+      "kind": "door",
+      "x": 96,
+      "y": 137,
+      "description": "Trở về lối vào nhà nghỉ.",
+      "target_world": "thanh_khe_tay_bac_lo",
+      "target_spawn": [
+        504,
+        417
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_tay_bac_lo",
+    "building_id": "tay_bac_guest_house",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      160,
+      112
+    ],
+    "access": "public_demo",
+    "resident_anchors": {
+      "tay_bac_watchman": [
+        43,
+        116
+      ]
+    },
+    "household_anchor": [
+      43,
+      116
+    ]
+  }
+}

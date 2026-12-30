@@ -4,12 +4,12 @@ import {minimapProjection,miniPoint,inMiniView,minimapArrow,MINI_SPAN_PX} from '
 import {planeZones,planeBounds,originOf} from '../web/chunk-stream.js';
 const manifest=JSON.parse(fs.readFileSync(new URL('../web/chunks/index.json',import.meta.url)));
 const exterior=planeZones(manifest,'thanh_khe_thon'),bounds=planeBounds(exterior);
-assert.deepEqual(bounds,[-1280,-135,2304,704]);assert.equal(MINI_SPAN_PX,680);
+assert.deepEqual(bounds,[-2304,-135,2304,704]);assert.equal(MINI_SPAN_PX,680);
 let checks=0,maxStep=0;
 for(const [w,h] of [[192,128],[144,99],[104,70],[66,44]]){
   for(const y of [5,203,266,281,296,600,690]){
     let prev;
-    for(let x=-1275;x<2299;x+=2){
+    for(let x=-2299;x<2299;x+=2){
       const p=minimapProjection(exterior,bounds,[x,y],w,h),q=miniPoint([x,y],p);
       assert(p.sx===p.sy&&Math.abs((p.r-p.l)*p.sx-w)<1e-7&&Math.abs((p.b-p.t)*p.sy-h)<1e-7);
       assert(q[0]>=-1e-7&&q[0]<=w+1e-7&&q[1]>=-1e-7&&q[1]<=h+1e-7,'actual actor in view');
@@ -23,6 +23,7 @@ for(const [w,h] of [[192,128],[144,99],[104,70],[66,44]]){
   assert(!inMiniView([1600,300,1700,350],town));
   const seam=minimapProjection(exterior,bounds,[1024,281],w,h);
   assert(seam.l<1024&&seam.r>1024&&seam.t>=0&&seam.b<=697+1e-7);
+  const nw=minimapProjection(exterior,bounds,[-1280,89],w,h);assert(nw.l<-1280&&nw.r>-1280);
   const west=minimapProjection(exterior,bounds,[0,281],w,h);
   assert(west.l<0&&west.r>0&&west.t>=0&&west.b<=697+1e-7);
   for(const zone of manifest.zones.filter(z=>z.interior)){

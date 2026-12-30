@@ -6,7 +6,7 @@ ROOT=P.parents[1]
 def read(p):return json.loads((ROOT/p).read_text())
 def sha(p):return hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
 def build():
- w=read('world/world-layout.json');cat=read('content/world-catalog.json');master=read('world/geography/master.json');d=read('world/geography/tay_lo-elevation-design.json')
+ w=read('world/world-layout.json');cat=read('content/world-catalog.json');master=read('world/geography/master.json');d=read('world/geography/tay_lo-elevation-design.json');nw=read('world/geography/tay_bac_lo-elevation-design.json');seam=nw['east_seam']
  types={
  'capital':'regional_capital_fortified','city':'city_fortified','town':'market_town','village':'rural_village',
  'sect':'sect_complex','port':'coastal_port','forbidden':'restricted_landmark'
@@ -19,15 +19,16 @@ def build():
     'anchors':[{'id':l['id'],'name':l['name'],'type':l['type'],'parent_location_id':l.get('parent_location_id'),'starting_country_id':l.get('starting_country_id'),'macro_position':l['world_position'],'settlement_program':types[l['type']],'status':'existing_local_playable' if l['id']=='thanh_khe_thon' else 'planned_unbuilt'} for l in ls],
     'biome_basis':'master.json fictional macro relative relief and biome; local surveyed extent unknown'})
  return {
-  'schema_version':1,'revision':'world-expansion-2026-12-30-v1','scope':'authored_planning_registry_not_runtime_availability',
-  'source_sha256':{p:sha(p) for p in ('world/world-layout.json','world/geography/master_design.json','world/geography/tay_lo-elevation-design.json','world/geography/tay_lo-elevation.json')},
+  'schema_version':1,'revision':'world-expansion-2026-12-30-v2-northwest-approach','scope':'authored_planning_registry_not_runtime_availability',
+  'source_sha256':{p:sha(p) for p in ('world/world-layout.json','world/geography/master_design.json','world/geography/tay_lo-elevation-design.json','world/geography/tay_lo-elevation.json','world/geography/tay_bac_lo-elevation-design.json','world/geography/tay_bac_lo-elevation.json')},
   'coordinate_system':{'macro_bounds':[0,0,12000,8000],'macro_units':'fictional_overview_units','macro_to_local_scale':None,'local_unit':'gameplay_px','local_height_datum':'sea_level_v1','local_height_not_macro_relief':True,'x_east_y_south':True},
   'hierarchy':{'realm_id':w['id'],'continent_id':w['continent']['id'],'countries':cat['countries'],'regions':regions,'spawn_path':w['spawn']['hierarchy'],'politics':'starting_country_only_borders_mutable_not_authoritative'},
   'macro_network':{'route_ids':[r['id'] for r in master['routes']],'status':'planned_unbuilt','bridge_pass_and_ferry':'unresolved','river_ids':[r['id'] for r in master['rivers']],'water_discharge_depth':'unknown','relief_index':'dimensionless_0_1000','biome_legend':master['biome_legend']},
-  'existing_release_exteriors':[{'zone_id':'thanh_khe_thon','origin_px':[0,0],'size_px':[1024,704],'macro_anchor':[6300,4100]},{'zone_id':'thanh_khe_ngoai_vuc','origin_px':[1024,-135],'size_px':[1280,832],'macro_anchor':[6360,4100]}],
-  'candidate_next':{'id':d['zone_id'],'name':d['name'],'status':'authored_candidate_not_released','parent_location_id':'thanh_khe_thon','macro_anchor_policy':'parent_only_no_new_macro_marker','concept_route':['thanh_khe_thon','thanh_ha','van_lac'],'space_id':d['space_id'],'origin_px':d['origin_px'],'size_px':d['size_px'],'tile_px':16,'height_source':'world/geography/tay_lo-elevation.json',
-    'links':[{'id':'thanh_khe_west','travel_mode':'walk_seam','status':'planned_until_actual_native_wasm_and_browser_QA','west_zone':d['zone_id'],'east_zone':'thanh_khe_thon','global_seam_x':0,'global_corridor_y':[266,296],'west_local_corridor_y':[401,431],'east_local_corridor_y':[266,296],'height_px':0,'west_poi':{'id':'tay_lo_east_path','point':[1260,416],'target_spawn':[24,281]},'east_poi':{'id':'town_west_path','point':[20,281],'target_spawn':[1256,416]}}],
-    'road_ids':[d['road']['id']]+[r['id'] for r in d['road_branches']],'settlement_program':['modest_temple_hall','lodging_waystation','short_checkpoint_and_retaining_wall','forest_meadow','rocky_spur','closed_basin_lake'],'water_ids':[d['lake']['id']],'macro_basin_ref':None,'future_west_boundary':'closed'},
+  'existing_release_exteriors':[{'zone_id':'thanh_khe_thon','origin_px':[0,0],'size_px':[1024,704],'macro_anchor':[6300,4100]},{'zone_id':'thanh_khe_ngoai_vuc','origin_px':[1024,-135],'size_px':[1280,832],'macro_anchor':[6360,4100]},{'zone_id':'thanh_khe_tay_lo','origin_px':d['origin_px'],'size_px':d['size_px'],'macro_anchor':[6300,4100],'released_since':'0.18.0'}],
+  'released_west_contract':{'zone_id':d['zone_id'],'height_source':'world/geography/tay_lo-elevation.json','water_ids':[d['lake']['id']],'macro_basin_ref':None,'prior_west_boundary_policy':d['road']['future_west_boundary'],'road_ids':[d['road']['id']]+[r['id'] for r in d['road_branches']]},
+  'candidate_next':{'id':nw['zone_id'],'name':nw['name'],'status':'authored_candidate_not_released','parent_location_id':nw['parent_location_id'],'macro_anchor_policy':'parent_only_no_new_macro_marker','concept_route':['thanh_khe_thon','thanh_ha','van_lac'],'space_id':nw['space_id'],'origin_px':nw['origin_px'],'size_px':nw['size_px'],'tile_px':nw['tile_px'],'height_source':'world/geography/tay_bac_lo-elevation.json',
+    'links':[{'id':seam['id'],'travel_mode':seam['travel_mode'],'status':'planned_until_actual_native_wasm_and_browser_QA','west_zone':nw['zone_id'],'east_zone':seam['east_zone_id'],'global_seam_x':seam['global_seam_x'],'global_corridor_y':seam['global_corridor_y'],'west_local_corridor_y':seam['local_corridor_y'],'east_local_corridor_y':seam['local_corridor_y'],'edge_height_policy':'exact_all_27_vertices_reused_from_old_west_edge','west_poi':{'id':seam['new_gate'],'point':seam['new_gate_px'],'target_spawn':seam['old_target_spawn_px']},'east_poi':{'id':seam['old_gate'],'point':seam['old_gate_px'],'target_spawn':seam['new_target_spawn_px']}}],
+    'road_ids':[r['id'] for r in nw['roads']], 'settlement_program':['dry_foothill_meadow_and_forest','roadside_lodging_and_trade_approach','true_terrain_elevation','one_safe_seam','future_market_town_not_active'],'water_ids':[],'macro_basin_ref':None,'future_west_boundary':nw['future_boundary']['west'],'target_canonical_anchor':{'id':nw['target_location_id_planned'],'position':nw['target_macro_position_planned'],'status':'planned_unbuilt'}},
   'placement_rules':{
     'rural_village':['dry_buildable_lots','actual_water_and_farm_access','roads_to_each_door','footprints_and_population_within_capacity'],
     'market_town':['road_network_junction','workshops_market_and_lodging','water_supply','districts_and_actual_trade'],
@@ -41,7 +42,8 @@ def build():
   },
   'delivery_phases':[
     {'id':'phase_0_existing','status':'released_partial','focus':['thanh_khe_thon','thanh_khe_ngoai_vuc'],'gates':['preserve_save_and_geometry']},
-    {'id':'phase_1_tay_lo','status':'candidate_in_progress','focus':['thanh_khe_tay_lo'],'gates':['exact_west_seam','height_and_water_authority','road_and_resource_connectivity','temple_and_lodging','native_WASM_browser_QA']},
+    {'id':'phase_1_tay_lo','status':'released_0_18','focus':['thanh_khe_tay_lo'],'gates':['exact_west_seam','height_and_water_authority','road_and_resource_connectivity','temple_and_lodging','native_WASM_browser_QA']},
+    {'id':'phase_2a_tay_bac_approach','status':'candidate_in_progress','focus':['thanh_khe_tay_bac_lo'],'gates':['exact_full_west_edge_height','road_body_clearance_and_grade','actual_lodging_trade','no_unbuilt_macro_marker','native_WASM_browser_QA']},
     {'id':'phase_2_thanh_ha','status':'planned_unbuilt','focus':['thanh_ha'],'gates':['approved_local_extent_and_shared_edges','road_grade_and_stream_crossing','market_town_building_system']},
     {'id':'phase_3_van_lac','status':'planned_unbuilt','focus':['van_lac','thien_do'],'gates':['validated_river_crossing','city_wall_gate_collision','road_network_and_economy']},
     {'id':'phase_4_sect_mountains','status':'planned_unbuilt','focus':['thien_kiem','phong_tuyet','linh_duoc'],'gates':['mountain_pass_grade','flight_and_landing','sect_hierarchy']},

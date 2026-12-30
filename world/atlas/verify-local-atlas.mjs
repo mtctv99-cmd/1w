@@ -27,15 +27,16 @@ for(const z of data.zones){
 assert.equal(G.zoneAt(data.zones,[1023,281]).id,'thanh_khe_thon');
 assert.equal(G.zoneAt(data.zones,[1024,281]).id,'thanh_khe_ngoai_vuc');
 assert.equal(G.zoneAt(data.zones,[500,-10]),undefined,'unknown area is not playable');
-if(data.zones.some(z=>z.id==='thanh_khe_tay_lo')){assert.equal(G.zoneAt(data.zones,[-1,281]).id,'thanh_khe_tay_lo');assert.equal(G.zoneAt(data.zones,[0,281]).id,'thanh_khe_thon');assert.deepEqual(data.bounds_px,[-1280,-135,2304,704]);}
+if(data.zones.some(z=>z.id==='thanh_khe_tay_lo')){assert.equal(G.zoneAt(data.zones,[-1,281]).id,'thanh_khe_tay_lo');assert.equal(G.zoneAt(data.zones,[0,281]).id,'thanh_khe_thon');assert.deepEqual(data.bounds_px,[-2304,-135,2304,704]);}
+assert.equal(G.zoneAt(data.zones,[-1281,89]).id,'thanh_khe_tay_bac_lo');assert.equal(G.zoneAt(data.zones,[-1280,89]).id,'thanh_khe_tay_lo');
 let n=0;
 const near=(a,b)=>Math.abs(a-b)<1e-8;
 for(const [w,h] of [[360,300],[390,530],[820,480],[1280,720],[1800,900]]){
   for(const z of [1,1.5,3,6,12]){
     const camera=G.make(b,w,h,1152,284,z);
     for(const p of points){const q=G.unproject(G.project(p,camera),camera);assert(near(p[0],q[0])&&near(p[1],q[1]));n++}
-    const anchor=[w*.53,h*.48],base=G.make(b,w,h,1152,284,6),p=G.unproject(anchor,base);
-    const zoomed=G.zoomAt(base,1.2,anchor),q=G.project(p,zoomed);
+    const anchor=[w*.53,h*.48],base=G.make(b,w,h,0,284,10),p=G.unproject(anchor,base);
+    const zoomed=G.zoomAt(base,1.1,anchor),q=G.project(p,zoomed);
     assert(near(q[0],anchor[0])&&near(q[1],anchor[1]),'anchor stays fixed, not clamped');
     const moved=G.pan(zoomed,25,-15),q2=G.project(p,moved);
     assert(near(q2[0],anchor[0]+25)&&near(q2[1],anchor[1]-15));

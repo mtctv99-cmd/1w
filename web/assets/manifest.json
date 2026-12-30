@@ -4375,6 +4375,28 @@
       "collision": "content/town.json authored proportional footprint",
       "source_manifest": "web/assets/village-proportional-architecture-manifest.json",
       "sha256": "5b66bf4ab6ea8219f1a08ab9272819d8a14d345d3e8f93bd672e0cfc9b3fedad"
+    },
+    {
+      "file": "building-guest-nw-proportional.png",
+      "width": 180,
+      "height": 128,
+      "alpha": true,
+      "source": "OpenAI ImageGen original northwest roadside asset",
+      "anchor": "bottom-center",
+      "collision": "content/tay_bac_lo.json authored footprint or blocker",
+      "source_manifest": "web/assets/northwest-roadside-art-manifest.json",
+      "sha256": "2dd43c0ba4f5b2a79b83f3ae7ded97bdfe3be5b1c3eadf5fc702c4e4c0348a12"
+    },
+    {
+      "file": "village/village-nw-market-stall.png",
+      "width": 36,
+      "height": 32,
+      "alpha": true,
+      "source": "OpenAI ImageGen original northwest roadside asset",
+      "anchor": "bottom-center",
+      "collision": "content/tay_bac_lo.json authored footprint or blocker",
+      "source_manifest": "web/assets/northwest-roadside-art-manifest.json",
+      "sha256": "8d3be58271e9f72953ccec624adc7711a4cfbba9539da4c59810f4d4cfb2dce7"
     }
   ]
 }

@@ -22,7 +22,7 @@ import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
 import { WorldLighting, lightAt, formatWorldClock } from "./day-night.js";
 import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET, type StrikePose, type PlayerActionKind, type StrikeFacing } from "./player-strike-animation.js";
 import { NpcAnimationLibrary, measuredNpcSpeed, type AgeGroup, type NpcMotion } from "./npc-animation.js";
-import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf, type Zone, type Bounds, type Chunk, type ChunkInterest, type InteriorMeta } from "./chunk-stream.js";
+import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf, isWalkSeamAnchor, type Zone, type Bounds, type Chunk, type ChunkInterest, type InteriorMeta } from "./chunk-stream.js";
 // The browser renders and sends intent. Rust owns movement, combat, inventory and cultivation.
 type Building = {
   id: string;
@@ -328,6 +328,7 @@ const sceneAssetNames=new Set([
   "building-village-tea-proportional",
   "building-village-shrine-proportional",
 
+  "building-guest-nw-proportional",
   "building-waystation","building-waystation-proportional","building-guest-house-west-proportional","prop-checkpoint-gate","prop-checkpoint-gate-low","prop-retaining-wall-h","prop-retaining-wall-v","prop-retaining-wall-h-short","prop-retaining-wall-v-short","prop-foothill-rock-outcrop",
   "building-tea",
   "building-herb",
@@ -1511,10 +1512,10 @@ function reportFps(t: number) {
   if (pos)
     setAttr(pos, "title", `${cv.dataset.worldClock || ""} · ${lastFps} FPS`);
 }
-// Keep both stable legacy POI identities in domain/content and migration.
-// A walk seam is not a portal, so draw its one visual landmark separately.
-function hideLegacySeamAnchor(p:{id:string;zone_id:string}):boolean{
- return !!state?.exterior&&((p.zone_id==="thanh_khe_ngoai_vuc"&&p.id==="field_west_gate")||(p.zone_id==="thanh_khe_thon"&&["world_gate","town_west_path"].includes(p.id))||(p.zone_id==="thanh_khe_tay_lo"&&p.id==="tay_lo_east_path"));
+// A registered walk seam guide is not a door/portal. Manifest links retain
+// the exact authoritative IDs; landmarks are authored separately.
+function hideWalkSeamAnchor(p:{id:string;zone_id:string}):boolean{
+ return !!state?.exterior&&isWalkSeamAnchor(stream.manifest,p.zone_id,p.id);
 }
 function render(t: number) {
   now = t;
@@ -1572,7 +1573,7 @@ function render(t: number) {
     const buildings=visibleRecords.filter(r=>r.category==="buildings").map(r=>r.data as Building);
     const trees=visibleRecords.filter(r=>r.category==="trees");
     const props=visibleRecords.filter(r=>r.category==="props").map(r=>r.data as Decor);
-    const pois=visibleRecords.filter(r=>r.category==="pois").map(r=>({...r.data as Poi,zone_id:r.zone_id,origin_px:r.origin_px})).filter(p=>!hideLegacySeamAnchor(p));
+    const pois=visibleRecords.filter(r=>r.category==="pois").map(r=>({...r.data as Poi,zone_id:r.zone_id,origin_px:r.origin_px})).filter(p=>!hideWalkSeamAnchor(p));
     const waitingGround=new Set<string>();
     exteriorLiveBuildBudget=1;projectionBudget=1;
     for(const chunk of visibleChunks){
@@ -1982,7 +1983,7 @@ function rebuildMiniBase(view:MiniProjection){
    if(rec.category==="pois"){
      const p=rec.data as Poi;
      // Show useful landmarks, not every house door or duplicate seam anchor.
-     if(hideLegacySeamAnchor({...p,zone_id:rec.zone_id})||!chunkReady(p.x,p.y)||!["altar","apothecary","blacksmith","trader","stairs_up","stairs_down","rest"].includes(p.kind))continue;
+     if(hideWalkSeamAnchor({...p,zone_id:rec.zone_id})||!chunkReady(p.x,p.y)||!["altar","apothecary","blacksmith","trader","stairs_up","stairs_down","rest"].includes(p.kind))continue;
      const x=(p.x-l)*sx,y=(p.y-t)*sy;
      mbc.fillStyle="#e5d6ab";mbc.strokeStyle="#4a5147";mbc.lineWidth=1;
      mbc.beginPath();mbc.moveTo(x,y-3);mbc.lineTo(x+3,y);mbc.lineTo(x,y+3);mbc.lineTo(x-3,y);mbc.closePath();mbc.fill();mbc.stroke();
@@ -2315,7 +2316,7 @@ function nearestPoi(): Poi | undefined {
 }
 type NearbyTarget = { kind: "poi"; object: Poi } | { kind: "npc"; object: Npc } | GroundTarget;
 function actionablePoi(p:Poi):boolean {
-  return poiActionAvailable(state,p,!!world.interior,stream.manifest?.zones.map(z=>z.zone_id)??[],stream.zones.map(z=>z.zone_id));
+  return poiActionAvailable(state,p,!!world.interior,stream.manifest);
 }
 function nearbyTarget(): NearbyTarget | undefined {
   if(!ready||zoneLoading||!state||groundActionBlock(state))return;
@@ -2611,7 +2612,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.20.0 · ${world.name}`;
+  document.title = `1W Alpha 0.21.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {

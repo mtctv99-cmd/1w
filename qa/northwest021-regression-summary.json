@@ -1,0 +1,481 @@
+{
+  "scope": "Actual Alpha0.21 candidate regression command outcomes; final stage includes both corrected test invocations. No raw logs, fixtures or build artifacts included.",
+  "engine_sha256": "4acccd54a1744b78b1237f54c17a95507bfb49fb6038fa92fb5499cc85cd6d8f",
+  "initial_suite_count": 91,
+  "initial_passed": 89,
+  "initial_raw_summary_sha256": "f8d4a1ffba595e51c1e4c738853adc24f6820d2a6cac42f348e5038472190a61",
+  "reruns": {
+    "local_ground_stream_http.mjs": {
+      "command": "node tests/local_ground_stream_http.mjs",
+      "log_sha256": "2bc0e84e5e68f91859a8ff5575cb7ce93a5d50de9a8d18c2ca4706afed9e9126",
+      "result": "PASS actual decoded raster, 2/2 concurrent decoder cap and exact cleanup; correct expanded local atlas capacity fallback at zoom4.5 and detail at zoom5",
+      "reason": "original zoom4.5 viewport requires eight chunks after geography expansion; new test explicitly verifies capacity fallback then exercises four-chunk detail"
+    },
+    "tay_bac_layout_validation": {
+      "command": "python tests/tay_bac_layout_validation.py --geo world/geography --baseline <exact prior0.20 tree>",
+      "log_sha256": "2179e0da8ce9f09de33857db00f161bf560708470a9d38c31e8ac3bd7e979012",
+      "result": "PASS 45,668 road body-width samples, zero blocked, 43,187 connected exterior and 451 room grid cells",
+      "reason": "first invocation omitted required geo/baseline CLI paths"
+    }
+  },
+  "effective_count": 91,
+  "effective_passed": 91,
+  "final_failed": 0,
+  "checks": [
+    {
+      "name": "aim_gesture_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "appearance_blink_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "asset_placement_validation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "basic_combat_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "basic_combat_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "boar_animation_wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "chunk_http_smoke.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "chunk_interest_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "chunk_manifest_validation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "combat_aim_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "combat_aim_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "combat_loot_ui_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "combat_loot_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "combat_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "dash_charge_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "dash_charge_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "day_night_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "double_dodge_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "double_dodge_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "elevation_projection_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "exterior_camera_aperture.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "exterior_seam_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "field_landscape_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "floating_joystick_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "ground_raster_stream_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "hosted_appearance_mobility_persistence.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "household_life_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "hud_action_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "hud_context_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "interior_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "interior_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "legacy_save_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "local_atlas_validation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "local_ground_stream_http.mjs",
+      "initial_exit": 1,
+      "final_exit": 0
+    },
+    {
+      "name": "local_static_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "macro_geography_validation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "master_geography_validation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "minimap_projection.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "mob_visual_prior020_full_parity",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "mob_visual_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "mount_visual_wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "natural_alpha080_save_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "npc_animation_wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "npc_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "npc_family_animation_wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "npc_quests_http_smoke.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "npc_quests_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "npc_scene_client_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "plane_stream_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "player-posture-wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "player_appearance_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "player_appearance_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "player_progression_http_smoke.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "player_progression_universal_kick_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "player_progression_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "player_strike_wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "save_migration_fail_closed.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "save_migration_fail_closed_http.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "skill_cooldown_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "storage_death_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "stream_visibility.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "sword_swing_wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "tay_bac_layout_validation",
+      "initial_exit": 2,
+      "final_exit": 0
+    },
+    {
+      "name": "tay_bac_lo_geography_validation",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "tay_lo_scene_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "traversal-quick-tap-wasm.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "traversal_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "traversal_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "validate_rooms.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-actor-art-provenance.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-avatar-appearance-art.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-blink-ripple.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-elder-appearance-art.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-northwest-roadside-art",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-player-postures.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-village-proportional-art.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify-young-appearance-art.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify_action_wheel_geometry.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify_appearance_catalog.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify_legacy_alpha02_geometry.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify_mount_art.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "verify_skill_round_art.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "village019_geometry_validation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "village_complete_interiors_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "village_migration_http_e2e.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "village_migration_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "village_v2_npc_routes.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "village_wasm_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "world_catalog_validation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "zone_e2e.mjs",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "name": "zone_native_e2e",
+      "initial_exit": 0,
+      "final_exit": 0
+    }
+  ]
+}

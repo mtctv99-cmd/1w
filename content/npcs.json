@@ -485,5 +485,52 @@
         344
       ]
     }
+  },
+  {
+    "id": "tay_bac_watchman",
+    "world_id": "thanh_khe_tay_bac_lo",
+    "name": "Tần Vệ",
+    "role": "guard",
+    "speed": 30,
+    "shift": 0.3,
+    "home": {
+      "building": "tay_bac_guest_house",
+      "offset": [
+        0,
+        17
+      ]
+    },
+    "work": {
+      "point": [
+        584,
+        256
+      ]
+    },
+    "market": {
+      "point": [
+        620,
+        344
+      ]
+    },
+    "rest": {
+      "point": [
+        504,
+        432
+      ]
+    },
+    "food": {
+      "point": [
+        620,
+        344
+      ]
+    },
+    "life": {
+      "age_years": 41,
+      "age_group": "adult",
+      "sex": "male",
+      "job": "guard",
+      "household_id": "tay_bac_watch_household",
+      "appearance_id": "adult-male-guard"
+    }
   }
 ]

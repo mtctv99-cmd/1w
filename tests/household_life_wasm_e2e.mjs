@@ -9,7 +9,7 @@ const enginePath=process.argv[2]||path.join(root,"wasm/target/wasm32-unknown-unk
 const priorPath=process.argv[3];
 const durable=n=>[n.id,n.world_id,n.household_id,n.appearance_id,n.x,n.y,n.facing,n.energy,n.hunger,n.carried_grain,n.carried_meals,n.carried_herbs,n.carried_by,n.indoors];
 const durableLife=life=>({...life,residents:life.residents.map(durable)});
-const worlds=new Map(fs.readdirSync(path.join(root,"content")).filter(n=>n==="town.json"||n==="field.json"||/^thanh_khe_.*\.json$/.test(n)).map(n=>{const w=JSON.parse(fs.readFileSync(path.join(root,"content",n)));return [w.id,w]}));
+const worlds=new Map(fs.readdirSync(path.join(root,"content")).filter(n=>["town.json","field.json","tay_lo.json","tay_bac_lo.json"].includes(n)||/^thanh_khe_.*\.json$/.test(n)).map(n=>{const w=JSON.parse(fs.readFileSync(path.join(root,"content",n)));return [w.id,w]}));
 async function open(file,save=""){
  const {instance}=await WebAssembly.instantiate(fs.readFileSync(file),{});
  const e=instance.exports,dec=new TextDecoder(),enc=new TextEncoder();
@@ -22,7 +22,7 @@ if(priorPath){
  const old=await open(priorPath);for(let i=0;i<80;i++)old.tick();
  const prior=old.save(),before=old.state();
  const migrated=await open(enginePath,JSON.stringify(prior)),s=migrated.state();
- assert.equal(s.village_life.residents.length,10);
+ assert.equal(s.village_life.residents.length,11);
  assert.deepEqual(s.player.inventory,prior.player.inventory);
  assert.equal(s.player.spirit_stones,prior.player.spirit_stones);
  assert.deepEqual(migrated.save().quest_progress,prior.quest_progress??{});
@@ -32,7 +32,7 @@ if(priorPath){
    for(const k of ["hunger","energy","carried_grain","carried_meals"])if(k in n)assert.equal(now[k],n[k],k);
  }
  if(before.village_life){
-   for(const [k,v] of Object.entries(before.village_life.economy))assert.deepEqual(s.village_life.economy[k],v,k);
+   for(const [k,v] of Object.entries(before.village_life.economy)){if(k==="pantries"){const actual={...s.village_life.economy[k]};assert.equal(actual.tay_bac_watch_household??0,0);delete actual.tay_bac_watch_household;assert.deepEqual(actual,v,k)}else assert.deepEqual(s.village_life.economy[k],v,k)}
  }
  assert.equal(s.village_life.economy.herb_ready,2);
  console.log("PASS actual prior save: legacy resident IDs/energy/hunger/carry, player/quest/household ledger and new finite herb stock");
@@ -47,8 +47,8 @@ let maxBlocked=0,last=g.state().village_life.residents;
 for(let step=0;step<10000;step++){
  g.tick();
  const s=g.state(),e=s.village_life.economy,n=s.village_life.residents;
- assert.equal(n.length,10);
- assert.equal(new Set(n.map(p=>p.id)).size,10);
+ assert.equal(n.length,11);
+ assert.equal(new Set(n.map(p=>p.id)).size,11);
  assert.deepEqual(s.npcs.map(p=>p.id),n.filter(p=>p.world_id===s.world_id).map(p=>p.id),"render snapshot only actual scene");
  for(const zone of s.exterior.visible_zones)assert.deepEqual(zone.npcs.map(p=>p.id),n.filter(p=>p.world_id===zone.zone_id).map(p=>p.id));
  const infant=n.find(p=>p.age_group==="infant"), caregiver=n.find(p=>p.id===infant.carried_by);
@@ -82,5 +82,5 @@ for(let step=0;step<10000;step++){
 const s=g.state(),e=s.village_life.economy;
 for(const k of ["crop_produced","grain_harvested","grain_delivered","grain_cooked","meals_eaten","herbs_grown","herbs_harvested","herbs_processed","remedies_taken"])assert(e[k]>0,k);
 for(const task of ["harvesting","tending_crop","transporting_crop","cooking_meal","feeding","learning","playing","preparing_remedy","taking_remedy"])assert(seen.has(task),task);
-assert.equal(entered.size,8);assert.equal(exited.size,8);assert(maxBlocked<40,"no persistent blockage over two actual days");
+assert.equal(entered.size,9);assert.equal(exited.size,9);assert(maxBlocked<40,"no persistent blockage over two actual days");
 console.log("PASS actual 20Hz two-day household indoor routing, paired doors, ledger conservation, caregiver and durable save/reload",JSON.stringify(e),{entered:entered.size,exited:exited.size,maxBlockedTicks:maxBlocked},[...seen].join(","));

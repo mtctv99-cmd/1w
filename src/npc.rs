@@ -1206,7 +1206,7 @@ mod tests {
             let before=g.npc_sim.life_view().residents;
             g.tick(0.05);
             let after=g.npc_sim.life_view().residents;
-            assert_eq!(before.len(),10);assert_eq!(after.len(),10);
+            assert_eq!(before.len(),11);assert_eq!(after.len(),11);
             for (prev,next) in before.iter().zip(after.iter()) {
                 assert_eq!(prev.id,next.id);
                 let world=&g.worlds[&next.world_id];
@@ -1234,6 +1234,8 @@ mod tests {
         }
         assert!(g.npc_sim.day()>1);
         assert!(max_blocked<40,"persistent 20Hz blockage: {} ticks",max_blocked);
+        assert!(entered.contains("tay_bac_watchman"),"new guard enters authored room");
+        assert!(exited.contains("tay_bac_watchman"),"new guard exits authored room");
         assert!(entered.len()>=7,"actual indoor entries {:?}",entered);
         assert!(exited.len()>=6,"actual indoor exits {:?}",exited);
         for a in ["guarding","tending_herbs","sleeping","resting"]{assert!(observed_activities.contains_key(a),"missing {a}");}

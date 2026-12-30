@@ -22,9 +22,9 @@ try{
  let game=await engine(),state=game.state();
  const z=stream.manifest.zones.find(z=>z.zone_id===state.world_id);
  stream.reset(z.zone_id,z.width_px,z.height_px);
- assert.deepEqual(stream.bounds,[-1280,-135,2304,704]);
+ assert.deepEqual(stream.bounds,[-2304,-135,2304,704]);
  let both=false,preload=false,westBoth=false,westPreload=false,peak=0,ownerChanges=0,oldOwner=state.world_id,visChecks=0;
- const viewOf=(s)=>{const [x,y]=s.exterior.player_global;return [Math.max(-1280,x-280),y-160,Math.max(-1280,x-280)+560,y+160]};
+ const viewOf=(s)=>{const [x,y]=s.exterior.player_global;return [Math.max(-2304,x-280),y-160,Math.max(-2304,x-280)+560,y+160]};
  async function inspect(s){
    const z=stream.manifest.zones.find(z=>z.zone_id===s.world_id);
    assert.deepEqual(originOf(z),s.exterior.origin_px);

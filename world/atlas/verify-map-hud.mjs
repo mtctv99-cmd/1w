@@ -10,12 +10,12 @@ assert(page.includes(camera)&&page.includes(ground),'runtime source geometry/sel
 const {G,T}=vm.runInNewContext(camera+ground+';({G:LOCAL_GEO,T:LOCAL_GROUND});');
 const tiles=data.ground_tiles;assert(tiles.length<=data.zones.reduce((n,z)=>n+z.chunks.length,0));
 const owners=data.zones.flatMap(z=>z.chunks.map(q=>({zone_id:z.id,cx:q.cx,cy:q.cy,bounds_px:q.bounds_px.map((v,i)=>v+z.origin_px[i%2])})));
-assert.equal(owners.length,data.zones.some(z=>z.id==='thanh_khe_tay_lo')?16:10);
+assert.equal(owners.length,20);
 let checks=0,max=0;
 for(const [w,h] of [[320,260],[390,650],[844,350],[1366,750],[1920,1080]]){
   const fit=G.make(data.bounds_px,w,h);
   assert.equal(T.wanted(tiles,fit).length,0,'no detail fetch at fit');
-  for(const zoom of [2,3,6,12])for(const [x,y] of [[300,200],[1024,281],[1800,200],[2200,625]]){
+  for(const zoom of [2,3,6,12])for(const [x,y] of [[300,200],[1024,281],[1800,200],[2200,625],[-1280,89],[-1780,282]]){
     const cam=G.make(data.bounds_px,w,h,x,y,zoom),plan=T.plan(tiles,cam,owners),visible=plan.wanted;
     if(plan.reason==='detail')assert.equal(visible.length,plan.visible,'raster detail must cover every intersecting owner');
     if(plan.reason==='capacity')assert(visible.length===0&&plan.visible>6);
@@ -30,7 +30,7 @@ for(const [w,h] of [[320,260],[390,650],[844,350],[1366,750],[1920,1080]]){
 // Exact same viewport reopen must keep off-center town position. Resize
 // previously built an initial zoom-1 camera which silently clamped to midpoint
 // before restoring zoom. Actual constrained center must be retained when valid.
-const town=G.make(data.bounds_px,1366,750,519,281,2.62);
+const town=G.make(data.bounds_px,1366,750,519,281,4);
 assert.equal(town.cx,519);assert.equal(town.cy,281);
 for(let i=0;i<3;i++){const same=G.resize(town,town.width,town.height);assert.equal(same.cx,town.cx);assert.equal(same.cy,town.cy);assert(Math.abs(same.zoom-town.zoom)<1e-9);checks++}
 const resized=G.resize(town,1280,620),reopened=G.resize(resized,town.width,town.height);
@@ -46,7 +46,7 @@ const {minimapProjection,miniPoint}=await import('../../web/minimap.js');
 const {planeZones,planeBounds}=await import('../../web/chunk-stream.js');
 const manifest=JSON.parse(fs.readFileSync(new URL('../../web/chunks/index.json',here)));
 const ex=planeZones(manifest,'thanh_khe_thon'),bounds=planeBounds(ex);
-for(const [w,h] of [[192,128],[144,99],[104,70],[66,44]])for(const pos of [[519,359],[1024,281],[1800,200]]){
+for(const [w,h] of [[192,128],[144,99],[104,70],[66,44]])for(const pos of [[519,359],[1024,281],[1800,200],[-1280,89],[-1800,282]]){
   const p=minimapProjection(ex,bounds,pos,w,h),m=miniPoint(pos,p);
   assert(p.sx===p.sy&&p.r-p.l<=680+1e-8);
   assert(m[0]>=0&&m[0]<=w&&m[1]>=0&&m[1]<=h);
