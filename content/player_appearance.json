@@ -27,7 +27,21 @@
       "dodge": "swordsman-dash.png",
       "posture": "swordsman-seated.png",
       "horse": "mount-horse.png",
-      "flying_sword": "mount-flying-sword.png"
+      "flying_sword": "mount-flying-sword.png",
+      "diagonal": {
+        "walk": "player-customization/van-du-diag-walk.png",
+        "walk_columns": 4,
+        "idle_column": 0,
+        "walk_sequence": [
+          1,
+          2,
+          3
+        ],
+        "strike": "player-customization/van-du-diag-strike.png",
+        "punch": "player-customization/van-du-diag-punch.png",
+        "kick": "player-customization/van-du-diag-kick.png",
+        "dodge": "player-customization/van-du-diag-dodge.png"
+      }
     }
   },
   {
@@ -57,7 +71,21 @@
       "dodge": "player-customization/female-sage-dodge.png",
       "posture": "player-customization/female-sage-posture.png",
       "horse": "player-customization/female-sage-horse.png",
-      "flying_sword": "player-customization/female-sage-flying-sword.png"
+      "flying_sword": "player-customization/female-sage-flying-sword.png",
+      "diagonal": {
+        "walk": "player-customization/female-sage-diag-walk.png",
+        "walk_columns": 4,
+        "idle_column": 0,
+        "walk_sequence": [
+          1,
+          2,
+          3
+        ],
+        "strike": "player-customization/female-sage-diag-strike.png",
+        "punch": "player-customization/female-sage-diag-punch.png",
+        "kick": "player-customization/female-sage-diag-kick.png",
+        "dodge": "player-customization/female-sage-diag-dodge.png"
+      }
     }
   },
   {
@@ -87,7 +115,21 @@
       "dodge": "player-customization/elder-dodge.png",
       "posture": "player-customization/elder-posture.png",
       "horse": "player-customization/elder-horse.png",
-      "flying_sword": "player-customization/elder-flying-sword.png"
+      "flying_sword": "player-customization/elder-flying-sword.png",
+      "diagonal": {
+        "walk": "player-customization/elder-diag-walk.png",
+        "walk_columns": 4,
+        "idle_column": 0,
+        "walk_sequence": [
+          1,
+          2,
+          3
+        ],
+        "strike": "player-customization/elder-diag-strike.png",
+        "punch": "player-customization/elder-diag-punch.png",
+        "kick": "player-customization/elder-diag-kick.png",
+        "dodge": "player-customization/elder-diag-dodge.png"
+      }
     }
   },
   {
@@ -117,7 +159,21 @@
       "dodge": "player-customization/young-dodge.png",
       "posture": "player-customization/young-posture.png",
       "horse": "player-customization/young-horse.png",
-      "flying_sword": "player-customization/young-flying-sword.png"
+      "flying_sword": "player-customization/young-flying-sword.png",
+      "diagonal": {
+        "walk": "player-customization/young-diag-walk.png",
+        "walk_columns": 4,
+        "idle_column": 0,
+        "walk_sequence": [
+          1,
+          2,
+          3
+        ],
+        "strike": "player-customization/young-diag-strike.png",
+        "punch": "player-customization/young-diag-punch.png",
+        "kick": "player-customization/young-diag-kick.png",
+        "dodge": "player-customization/young-diag-dodge.png"
+      }
     }
   }
 ]

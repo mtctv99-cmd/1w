@@ -33,4 +33,5 @@ for(const [w,h] of [[192,128],[144,99],[104,70],[66,44]]){
   }
 }
 assert.deepEqual(['up','right','down','left'].map(minimapArrow),[0,Math.PI/2,Math.PI,-Math.PI/2]);
+for(const [f,a] of [['up_right',Math.PI/4],['down_right',Math.PI*3/4],['down_left',-Math.PI*3/4],['up_left',-Math.PI/4]])assert(Math.abs(minimapArrow(f)-a)<1e-8);
 console.log('PASS '+checks+' actual manifest minimap projection tests, max seam step '+maxStep.toFixed(3)+' px, all interior planes, fixed 680 span, no browser mocks');

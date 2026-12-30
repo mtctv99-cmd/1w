@@ -1,14 +1,14 @@
 /** Stationary body presentation from authoritative Rust player flags only.
  * No input predicts posture and no new game action is invented. */
+import {cardinalFacing,playerRow} from "./player-direction.js";
 export type PlayerPosture="meditate"|"rest";
 export type PostureFacing="down"|"left"|"right"|"up";
-const rows:Record<PostureFacing,number>={down:0,left:1,right:2,up:3};
 export type PostureSnapshot={alive:boolean;meditating:boolean;resting?:boolean;facing:string};
 export function playerPosture(p:PostureSnapshot,moving:boolean,hasAction:boolean,mountMode?:string|null):{action:PlayerPosture;row:number;column:number}|null{
   if(!p.alive||moving||hasAction||(mountMode&&mountMode!=="ground"))return null;
   const action=p.meditating?"meditate":p.resting?"rest":null;
   if(!action)return null;
-  const row=Object.prototype.hasOwnProperty.call(rows,p.facing)?rows[p.facing as PostureFacing]:0;
+  const row=playerRow(cardinalFacing(p.facing));
   return {action,row,column:action==="meditate"?0:1};
 }
 export class PlayerPostureArt{

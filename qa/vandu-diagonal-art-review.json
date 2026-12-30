@@ -1,0 +1,46 @@
+{
+  "result": "ORIGINAL_80_DIAGONAL_CELS_SOURCE_NATIVE_PASS",
+  "assets": [
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-walk.png",
+      "runtime_sha256": "7c324d73b8848520bad07215e63758ae059177ed2c6b0d6cb7b7194dd4aedf92",
+      "source_path": "art/source/player-diagonal-vandu/walk-source.png",
+      "source_sha256": "f08421931512f552f5c9bd5d151a9fe3a7faa923821c0938809dbef0d81f0a20",
+      "review_scope": "original_diagonal_source_alpha_clean_nearest_pixel_provenance",
+      "placement_visual_status": "native inspection pass; runtime browser pending"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-strike.png",
+      "runtime_sha256": "23724e37eedc18098d9d900e859a63c0771ae01cc8cf73723036cd438bad4ed9",
+      "source_path": "art/source/player-diagonal-vandu/strike-source.png",
+      "source_sha256": "408f1f5da44215d2dd71106f7ba2e96d232bfc0a009d30caef8286f015e11bd8",
+      "review_scope": "original_diagonal_source_alpha_clean_nearest_pixel_provenance",
+      "placement_visual_status": "native inspection pass; runtime browser pending"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-punch.png",
+      "runtime_sha256": "8993fe5e1c62138452e5b4cfaed74e4ba63c650243cf176871122a27280e9245",
+      "source_path": "art/source/player-diagonal-vandu/punch-source.png",
+      "source_sha256": "c1dffc633a1105372f06bf2cd23f4be0a1d6a5899ccfa224de54417f514ef871",
+      "review_scope": "original_diagonal_source_alpha_clean_nearest_pixel_provenance",
+      "placement_visual_status": "native inspection pass; runtime browser pending"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-kick.png",
+      "runtime_sha256": "2acc6bb87b4c063a3e78cd53c9dc8ce123998d2b83f510895e5079b404f777e0",
+      "source_path": "art/source/player-diagonal-vandu/kick-source.png",
+      "source_sha256": "920de9f71c95fb9dd330b591f45a9bebd117da71074f76294f53397e8dc8f56f",
+      "review_scope": "original_diagonal_source_alpha_clean_nearest_pixel_provenance",
+      "placement_visual_status": "native inspection pass; runtime browser pending"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-dodge.png",
+      "runtime_sha256": "cf23cd3e89467b311334a2a81edbb190c14072b6bacace40e024072f7640f3d2",
+      "source_path": "art/source/player-diagonal-vandu/dodge-source.png",
+      "source_sha256": "08ee11f33188dad1d44600b69f9485522424b26cdd12c46e344d9da422ddf786",
+      "review_scope": "original_diagonal_source_alpha_clean_nearest_pixel_provenance",
+      "placement_visual_status": "native inspection pass; runtime browser pending"
+    }
+  ],
+  "errors": []
+}

@@ -30,14 +30,14 @@ function drawSample(effects,time){
  return pose;
 }
 assert.equal(clock.sample(s.effects,time),null);
-for(const [dx,dy,facing,row] of [[0,48,'down',0],[-48,0,'left',1],[48,0,'right',2],[0,-48,'up',3]]){
+for(const [dx,dy,facing,row] of [[0,48,'down',0],[-48,0,'left',1],[48,0,'right',2],[0,-48,'up',3],[48,48,'down_right',0],[-48,48,'down_left',1],[48,-48,'up_right',2],[-48,-48,'up_left',3]]){
  const prevQi=s.player.qi;
  const pass=cmd({type:'strike',x:s.player.x+dx,y:s.player.y+dy});
  assert(pass.ok, pass.error);
  s=pass.state;
  const strike=s.effects.find(f=>f.kind==='strike');
  assert(strike);
- assert.equal(s.player.facing,facing);
+ assert.equal(s.player.facing,facing);assert.equal(strike.facing,facing);
  assert.equal(s.player.qi,prevQi-4);
  assert.equal(s.player.cultivation,originalCultivation);
  assert(Math.abs(strike.ttl-.22)<.0001);
@@ -78,4 +78,4 @@ assert.equal(drawSample(q.state.effects,time),null,'Q cannot start basic sword b
 assert.deepEqual(diagnostics.latest(),lastBeforeQ);
 assert.equal(q.state.player.cultivation,originalCultivation);
 assert.equal(STRIKE_CELL,64); assert.deepEqual(STRIKE_FEET,[32,46]);
-console.log('PASS real Rust WASM: all four directions, 4 chronological body frames, no rewind, cooldown denial no new attack, game data unchanged, Q isolated; last actually drawn ID/facing/unique cel count persist without changing duration.');
+console.log('PASS real Rust WASM: all eight directions, 4 chronological body frames, no rewind, cooldown denial no new attack, game data unchanged, Q isolated; last actually drawn ID/facing/unique cel count persist without changing duration.');

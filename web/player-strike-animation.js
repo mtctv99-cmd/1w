@@ -1,13 +1,12 @@
+/** Renderer-only sampling of real Rust player attack/dash events. No input predicts an attack. */
+import { playerFacing, playerRow, effectFacing } from "./player-direction.js";
 export const SWORD_STRIKE_TTL = 0.22;
 const actionTTL = { strike: SWORD_STRIKE_TTL, punch: 0.22, kick: 0.30, dodge: 0.35 };
 function supportedAction(kind) { return Object.prototype.hasOwnProperty.call(actionTTL, kind); }
 export const STRIKE_CELL = 64;
 export const STRIKE_FEET = [32, 46];
-const rows = { down: 0, left: 1, right: 2, up: 3 };
-/** Rust dir() uses strict abs(dx)>abs(dy); preserve the vertical tie break. */
-export function strikeFacing(x, y) {
-    return Math.abs(x) > Math.abs(y) ? (x < 0 ? 'left' : 'right') : (y < 0 ? 'up' : 'down');
-}
+/** Fallback for prior effects without explicit intended facing. */
+export function strikeFacing(x, y) { return playerFacing(x, y); }
 export function strikeFrame(ttl, total = SWORD_STRIKE_TTL) {
     const phase = 1 - Math.max(0, Math.min(1, ttl / total));
     return phase < 0.2 ? 0 : phase < 0.42 ? 1 : phase < 0.73 ? 2 : 3;
@@ -31,9 +30,8 @@ export class SwordStrikeClock {
             const ttl = (deadline - now) / 1000;
             if (ttl <= 0)
                 continue;
-            const dx = e.tx - e.x, dy = e.ty - e.y;
-            const facing = (dx === 0 && dy === 0 && e.kind === 'dodge') ? fallbackFacing : strikeFacing(dx, dy);
-            const pose = { id: e.id, kind: e.kind, facing, row: rows[facing], frame: strikeFrame(ttl, total), ttl };
+            const facing = effectFacing(e, fallbackFacing);
+            const pose = { id: e.id, kind: e.kind, facing, row: playerRow(facing), frame: strikeFrame(ttl, total), ttl };
             if (!newest || pose.id > newest.id)
                 newest = pose;
         }

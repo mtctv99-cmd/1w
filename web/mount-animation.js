@@ -1,3 +1,7 @@
+/** Renderer-only mount composites from actual authored ImageGen cels.
+ * The Rust traversal snapshot controls which mode/altitude is displayed.
+ * World x/y is always the same ground collision and sort anchor. */
+import { cardinalFacing } from "./player-direction.js";
 export const MOUNT_CELL = 96;
 export const MOUNT_GROUND_FEET = [48, 76];
 export const FLYING_ART_ALTITUDE = 16;
@@ -6,7 +10,7 @@ export function mountPose(traversal, facing, moving, now) {
     const mode = traversal?.mode;
     if (mode !== "horse" && mode !== "flying_sword")
         return null;
-    const face = (Object.prototype.hasOwnProperty.call(rows, facing) ? facing : "down");
+    const face = cardinalFacing(facing);
     const altitude = mode === "flying_sword" && Number.isFinite(traversal?.altitude_px)
         ? Math.max(0, traversal.altitude_px) : 0;
     const horizontal = face === "left" || face === "right";

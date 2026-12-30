@@ -47,7 +47,7 @@ function approach(x,y){
  for(let i=0;i<points.length;){let j=i;while(j+1<points.length&&segment(w,current,points[j+1]))j++;walk(...points[j]);current=points[j];i=j+1;}
 }
 
-const {playerPosture}=await import('data:text/javascript;base64,'+fs.readFileSync(new URL('../web/player-posture.js',import.meta.url)).toString('base64'));
+const {playerPosture}=await import('../web/player-posture.js');
 const pose=()=>{const s=g.state();return playerPosture(s.player,false,false,s.traversal?.mode)};
 assert.equal(pose(),null);
 g.cmd({type:"meditate",active:true});assert(g.state().player.meditating);assert.equal(pose().action,"meditate");

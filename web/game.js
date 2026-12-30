@@ -15,6 +15,7 @@ import { drawStaticOutdoorGround, outdoorAssetFiles } from "./outdoor-ground.js"
 import { localGroundTarget, renderedGround, describeLoot, describeCorpse, lootAsset, potentialLabels, storageNames, canAllocate, groundActionBlock, equipBlock, craftBlock, } from "./combat-loot-ui.js";
 import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
 import { WorldLighting, lightAt, formatWorldClock } from "./day-night.js";
+import { cardinalFacing, effectFacing, facingVector, isDiagonalFacing, isPlayerFacing, playerRow } from "./player-direction.js";
 import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET } from "./player-strike-animation.js";
 import { NpcAnimationLibrary, measuredNpcSpeed } from "./npc-animation.js";
 import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf, isWalkSeamAnchor } from "./chunk-stream.js";
@@ -933,6 +934,9 @@ function drawMob(c, m, pose) {
 function drawChar(c, x, y, p, moving, strike, traversal) {
     delete cv.dataset.playerPostureAction;
     delete cv.dataset.playerPostureRow;
+    delete cv.dataset.playerBodyDirection;
+    delete cv.dataset.playerBodyRow;
+    delete cv.dataset.playerBodyFrame;
     const preset = confirmedPreset(), images = preset && appearances.get(preset.id);
     if (!preset || !images || appearanceBlocked) {
         delete cv.dataset.playerAppearance;
@@ -946,6 +950,9 @@ function drawChar(c, x, y, p, moving, strike, traversal) {
     const mount = mountFrame ? drawMountFrame(c, images[mountFrame.mode], mountShadows[mountFrame.mode], mountFrame, x, y) : null;
     if (mount) {
         cv.dataset.playerBodyAsset = preset.art[mount.mode];
+        cv.dataset.playerBodyDirection = mount.facing;
+        cv.dataset.playerBodyRow = String(mount.row);
+        cv.dataset.playerBodyFrame = String(mount.frame);
         cv.dataset.playerMountMode = mount.mode;
         cv.dataset.playerMountFrame = String(mount.frame);
         cv.dataset.playerMountFacing = mount.facing;
@@ -966,13 +973,18 @@ function drawChar(c, x, y, p, moving, strike, traversal) {
         [xx + 13, yy + 2],
         [xx + 10, yy - 1],
     ], "#49644a");
-    let row = { down: 0, left: 1, right: 2, up: 3 }, frame = appearanceWalk(preset, moving && !strike, now);
     // A real successful Rust action selects the corresponding authored body
-    // atlas; attacks never start from raw key/pointer intent.
-    const actionArt = strike ? images[strike.kind] : undefined;
+    // atlas. Intended facing stays explicit even when collision skews travel.
+    const actionDiagonal = !!strike && isDiagonalFacing(strike.facing) && !!images.diagonal && !!preset.art.diagonal;
+    const actionArt = strike ? (actionDiagonal ? images.diagonal[strike.kind] : images[strike.kind]) : undefined;
+    const actionFacing = strike ? (actionDiagonal ? strike.facing : cardinalFacing(strike.facing)) : "down";
     if (strike && actionArt?.complete && actionArt.naturalWidth === STRIKE_CELL * 4 && actionArt.naturalHeight === STRIKE_CELL * 4) {
-        c.drawImage(actionArt, strike.frame * STRIKE_CELL, strike.row * STRIKE_CELL, STRIKE_CELL, STRIKE_CELL, xx - STRIKE_FEET[0], yy - STRIKE_FEET[1], STRIKE_CELL, STRIKE_CELL);
-        cv.dataset.playerBodyAsset = preset.art[strike.kind];
+        const row = playerRow(actionFacing);
+        c.drawImage(actionArt, strike.frame * STRIKE_CELL, row * STRIKE_CELL, STRIKE_CELL, STRIKE_CELL, xx - STRIKE_FEET[0], yy - STRIKE_FEET[1], STRIKE_CELL, STRIKE_CELL);
+        cv.dataset.playerBodyAsset = actionDiagonal ? preset.art.diagonal[strike.kind] : preset.art[strike.kind];
+        cv.dataset.playerBodyDirection = actionFacing;
+        cv.dataset.playerBodyRow = String(row);
+        cv.dataset.playerBodyFrame = String(strike.frame);
         cv.dataset.playerAttackFrame = String(strike.frame);
         cv.dataset.playerAttackFacing = strike.facing;
         cv.dataset.playerAttackId = String(strike.id);
@@ -990,12 +1002,22 @@ function drawChar(c, x, y, p, moving, strike, traversal) {
         if (posture) {
             c.drawImage(images.posture, posture.column * 32, posture.row * 40, 32, 40, xx - 16, yy - 38, 32, 40);
             cv.dataset.playerBodyAsset = preset.art.posture;
+            cv.dataset.playerBodyDirection = cardinalFacing(p.facing);
+            cv.dataset.playerBodyRow = String(posture.row);
+            cv.dataset.playerBodyFrame = String(posture.column);
             cv.dataset.playerPostureAction = posture.action;
             cv.dataset.playerPostureRow = String(posture.row);
         }
         else {
-            c.drawImage(images.walk, frame * 32, (row[p.facing] || 0) * 40, 32, 40, xx - 16, yy - 38, 32, 40);
-            cv.dataset.playerBodyAsset = preset.art.walk;
+            const diagonal = isDiagonalFacing(p.facing) && !!images.diagonal && !!preset.art.diagonal;
+            const face = diagonal ? p.facing : cardinalFacing(p.facing);
+            const row = playerRow(face), frame = appearanceWalk(preset, moving && !strike, now, diagonal);
+            const walkArt = diagonal ? images.diagonal.walk : images.walk;
+            c.drawImage(walkArt, frame * 32, row * 40, 32, 40, xx - 16, yy - 38, 32, 40);
+            cv.dataset.playerBodyAsset = diagonal ? preset.art.diagonal.walk : preset.art.walk;
+            cv.dataset.playerBodyDirection = face;
+            cv.dataset.playerBodyRow = String(row);
+            cv.dataset.playerBodyFrame = String(frame);
         }
     }
     if (p.meditating && p.alive && !moving && !strike) {
@@ -1097,7 +1119,10 @@ function drawFxFrame(c, id, frame, x, y, angle, size) {
 // player action replaces the body cel.
 const globalFxSamples = new WeakMap();
 function effect(c, e) {
-    const dx = e.tx - e.x, dy = e.ty - e.y, range = Math.hypot(dx, dy), angle = Math.atan2(dy, dx);
+    const dx = e.tx - e.x, dy = e.ty - e.y, range = Math.hypot(dx, dy), 
+    // Directional trail follows the real projected endpoint. A fully
+    // blocked dash has no travel but still faces its intended direction.
+    fallbackVector = facingVector(e.facing ?? state.player.facing), angle = range > 0.001 ? Math.atan2(dy, dx) : Math.atan2(fallbackVector.dy, fallbackVector.dx);
     c.save();
     if (e.kind === "damage" || e.kind === "hurt") {
         c.globalAlpha = clamp(e.ttl / 0.25, 0, 1);
@@ -1120,13 +1145,18 @@ function effect(c, e) {
         const progress = 1 - clamp(e.ttl / .36, 0, 1), frame = Math.min(3, Math.floor(progress * 4));
         // A brief visual afterimage uses the real generated player cel,
         // not a second actor or damage event. Position is the actual origin.
-        const preset = confirmedPreset(), ghost = preset && appearances.get(preset.id)?.walk;
+        const preset = confirmedPreset(), images = preset && appearances.get(preset.id);
+        const intent = effectFacing(e, isPlayerFacing(state.player.facing) ? state.player.facing : "down");
+        const diagonal = isDiagonalFacing(intent) && !!images?.diagonal && !!preset?.art.diagonal;
+        const ghost = diagonal ? images.diagonal.walk : images?.walk;
         if (preset && ghost?.complete && ghost.naturalWidth && !appearanceBlocked) {
-            const row = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 2) : (dy < 0 ? 3 : 0);
+            const face = diagonal ? intent : cardinalFacing(intent), row = playerRow(face);
             c.globalAlpha = .36 * (1 - progress);
-            c.drawImage(ghost, appearanceWalk(preset, false, now) * 32, row * 40, 32, 40, Math.round(e.x) - 16, Math.round(e.y) - 38, 32, 40);
+            c.drawImage(ghost, appearanceWalk(preset, false, now, diagonal) * 32, row * 40, 32, 40, Math.round(e.x) - 16, Math.round(e.y) - 38, 32, 40);
             cv.dataset.playerBlinkAppearance = preset.id;
-            cv.dataset.playerBlinkGhostAsset = preset.art.walk;
+            cv.dataset.playerBlinkGhostAsset = diagonal ? preset.art.diagonal.walk : preset.art.walk;
+            cv.dataset.playerBlinkGhostFacing = face;
+            cv.dataset.playerBlinkGhostRow = String(row);
         }
         c.globalAlpha = clamp(e.ttl / .07, 0, 1);
         drawFxFrame(c, "fx-blink-ripple", frame, e.x, e.y - 3, 0, 64);
@@ -1303,7 +1333,7 @@ function render(t) {
             shownY += dy * blend;
         }
         const moving = Math.hypot(shownX - prevX, shownY - prevY) > 0.12;
-        const facing = state.player.facing;
+        const facing = isPlayerFacing(state.player.facing) ? state.player.facing : "down";
         renderedStrike = swordStrikeClock.sample(state.effects, t, facing);
         renderedSwordArc = swordArcClock.sample(state.effects.filter(e => e.kind === "strike"), t, facing);
         delete cv.dataset.playerAttackFrame;
@@ -2514,7 +2544,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = "Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-    document.title = `1W Alpha 0.21.3 · ${world.name}`;
+    document.title = `1W Alpha 0.22.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2575,6 +2605,7 @@ function beginZoneLoad() {
     prevVec = "";
     resetJoystick(undefined, false);
     mouse = { x: 0, y: 0 };
+    touchAimKnown = false;
     touchAim.dx = 0;
     touchAim.dy = 1;
 }
@@ -2744,9 +2775,11 @@ detectTouchControls();
 touchMedia.addEventListener("change", detectTouchControls);
 const joystick = new FloatingJoystick();
 const touchAim = { dx: 0, dy: 1 };
+let touchAimKnown = false;
 function setTouchAim(dx, dy) {
     const length = Math.hypot(dx, dy);
     if (length > 0.001) {
+        touchAimKnown = true;
         touchAim.dx = dx / length;
         touchAim.dy = dy / length;
     }
@@ -2790,8 +2823,7 @@ function fallbackDashDirection() {
     const d = rawDashDirection();
     if (Math.hypot(d.dx, d.dy) > 0)
         return d;
-    const f = state.player.facing;
-    return { dx: f === "left" ? -1 : f === "right" ? 1 : 0, dy: f === "up" ? -1 : f === "down" ? 1 : 0 };
+    return facingVector(state.player.facing);
 }
 function syncDashUi() {
     const button = document.querySelector('.skill[data-skill="dodge"]');
@@ -3001,10 +3033,10 @@ let lockedTarget = null;
 const aimCancel = $("aimCancel");
 function touchMode() { return document.documentElement.dataset.control === "touch"; }
 function currentPlayerDirection() {
-    const facing = state.player.facing;
-    if (touchMode())
+    if (touchMode() && touchAimKnown)
         return { x: touchAim.dx, y: touchAim.dy };
-    return { x: facing === "left" ? -1 : facing === "right" ? 1 : 0, y: facing === "up" ? -1 : facing === "down" ? 1 : 0 };
+    const d = facingVector(state.player.facing);
+    return { x: d.dx, y: d.dy };
 }
 function aimTarget() {
     const [ox, oy] = activeOrigin();

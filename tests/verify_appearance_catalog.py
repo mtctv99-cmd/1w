@@ -5,6 +5,7 @@ import json,hashlib
 R=Path(__file__).resolve().parents[1];A=R/'web/assets';P=A/'player-customization';rows=json.loads((R/'content/player_appearance.json').read_text());assert rows[0]['id']=='male_adult_van_du';assert len({p['id'] for p in rows})==len(rows)
 manifest_by_id={}
 for f in P.glob('*manifest.json'):
+ if '-diag' in f.name:continue
  d=json.loads(f.read_text());manifest_by_id[d['preset']['id']]=d
 for p in rows:
  art=p['art'];assert p['sex'] in ('male','female') and p['age_style'] in ('young','adult','elder')

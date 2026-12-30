@@ -418,6 +418,29 @@ fn dir(x: f32, y: f32) -> String {
     }
     .into()
 }
+// Player presentation/fallback only; NPC and mob sprites remain four-way.
+// Quantize the real vector to the nearest 45° octant; movement and attack
+// geometry retain their existing full normalized vector, never quantized.
+const PLAYER_DIAGONAL_BOUNDARY:f32=0.41421356; // tan(22.5°)
+fn player_dir(x:f32,y:f32)->String{
+    let (x,y)=(finite(x),finite(y));
+    let (a,b)=(x.abs(),y.abs());
+    if a==0. && b==0. {return "down".into();}
+    if a < b*PLAYER_DIAGONAL_BOUNDARY {return if y<0.{"up"}else{"down"}.into();}
+    if b < a*PLAYER_DIAGONAL_BOUNDARY {return if x<0.{"left"}else{"right"}.into();}
+    match (x<0.,y<0.) {
+        (false,false)=>"down_right",(true,false)=>"down_left",
+        (false,true)=>"up_right",(true,true)=>"up_left",
+    }.into()
+}
+fn player_facing_vector(facing:&str)->(f32,f32){
+    const D:f32=std::f32::consts::FRAC_1_SQRT_2;
+    match facing{
+        "left"=>(-1.,0.),"right"=>(1.,0.),"up"=>(0.,-1.),
+        "down_right"=>(D,D),"down_left"=>(-D,D),"up_right"=>(D,-D),"up_left"=>(-D,-D),
+        _=>(0.,1.),
+    }
+}
 const MAX_WEAPON_RANK: u8 = 3;
 const WEAPONS: &[&str] = &["sword", "blade", "fan", "seal"];
 const UNARMED: &str = "unarmed";
@@ -942,6 +965,10 @@ pub struct Effect {
     pub ty: f32,
     pub damage: f32,
     pub ttl: f32,
+    /// Transient intended orientation for authored player action art. The
+    /// endpoints remain actual collision-swept travel or actual cast range.
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub facing:Option<String>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Log {
@@ -1458,7 +1485,12 @@ impl Game {
             ty: p[3],
             damage,
             ttl,
+            facing:None,
         })
+    }
+    fn directional_effect(&mut self,kind:&str,p:[f32;4],damage:f32,ttl:f32){
+        self.effect(kind,p,damage,ttl);
+        if let Some(e)=self.effects.last_mut(){e.facing=Some(self.player.facing.clone());}
     }
     fn dodge_error(&self)->Option<&'static str>{
         if !self.player.alive{return Some("Nhân vật đang trọng thương.")}
@@ -1492,7 +1524,7 @@ impl Game {
     fn dodge_direction(&self,dx:f32,dy:f32)->(f32,f32){
         let d=norm(dx,dy);
         if d!=(0.,0.){return d;}
-        match self.player.facing.as_str(){"left"=>(-1.,0.),"right"=>(1.,0.),"up"=>(0.,-1.),_=>(0.,1.)}
+        player_facing_vector(&self.player.facing)
     }
     fn begin_dodge(&mut self,dx:f32,dy:f32,gesture:bool)->Result<(),String>{
         if let Some(e)=self.dodge_error(){return Err(e.into());}
@@ -1514,14 +1546,14 @@ impl Game {
         self.player.stamina=(self.player.stamina-cost).max(0.);
         self.player.resting=false;self.player.meditating=false;
         self.cooldowns.insert("dodge".into(),cooldown);
-        self.evade=evade;self.player.facing=dir(dx,dy);
+        self.evade=evade;self.player.facing=player_dir(dx,dy);
         // Collision-authoritative swept move; retain true global event origin
         // even if an allowed outdoor owner seam is crossed.
         self.move_player(dx*distance,dy*distance);
         let [x,y]=match(global_start,exterior::origin(&self.world.id)){
           (Some(p),Some((_,origin)))=>[p[0]-origin[0],p[1]-origin[1]],_=>[x,y],
         };
-        self.effect("dodge",[x,y,self.player.x,self.player.y],0.,0.35);
+        self.directional_effect("dodge",[x,y,self.player.x,self.player.y],0.,0.35);
         Ok(())
     }
     /// Plan blink on the real XY collision plane, using a continuous straight
@@ -1557,14 +1589,14 @@ impl Game {
             if !self.try_exterior_step(space,end){return Err("Không có nền hạ chân an toàn.".into());}
         }else{[self.player.x,self.player.y]=end;}
         self.player.stamina-=BLINK_COST;
-        self.player.resting=false;self.player.meditating=false;self.player.facing=dir(dx,dy);
+        self.player.resting=false;self.player.meditating=false;self.player.facing=player_dir(dx,dy);
         self.cooldowns.insert("dodge".into(),BLINK_CD);
         self.evade=BLINK_IFRAMES;
         let [x,y]=match(origin,exterior::origin(&self.world.id)){
             (Some(p),Some((_,o)))=>[p[0]-o[0],p[1]-o[1]],_=>[x,y],
         };
         // One real event, two drawn endpoint ripples, never an attack.
-        self.effect("blink",[x,y,self.player.x,self.player.y],0.,BLINK_TTL);
+        self.directional_effect("blink",[x,y,self.player.x,self.player.y],0.,BLINK_TTL);
         Ok(())
     }
     fn release_dodge_gesture(&mut self,dx:f32,dy:f32)->Result<(),String>{
@@ -1698,7 +1730,7 @@ impl Game {
             if moving {
                 self.player.meditating = false;
                 self.player.resting = false;
-                self.player.facing = dir(self.movement.0, self.movement.1);
+                self.player.facing = player_dir(self.movement.0, self.movement.1);
                 let sp = self.movement_speed();
                 self.move_player(self.movement.0 * movement_dt * sp, self.movement.1 * movement_dt * sp)
             }
@@ -2422,10 +2454,10 @@ impl Game {
         let dx=x-px;let dy=y-py;let scale=dx.abs().max(dy.abs());
         let (mut ax, mut ay) = if scale>0.001 {norm(dx/scale,dy/scale)} else {(0.,0.)};
         if ax == 0. && ay == 0. {
-            (ax, ay) = (0., 1.);
+            (ax, ay) = player_facing_vector(&self.player.facing);
         }
         if !spec.radial {
-            self.player.facing = dir(ax, ay);
+            self.player.facing = player_dir(ax, ay);
         }
         self.player.meditating = false;
         self.player.resting = false;
@@ -2485,7 +2517,7 @@ impl Game {
         } else {
             (px + ax * spec.range, py + ay * spec.range)
         };
-        self.effect(spec.effect, [px, py, tx, ty], 0., spec.ttl);
+        if spec.radial {self.effect(spec.effect,[px,py,tx,ty],0.,spec.ttl);} else {self.directional_effect(spec.effect,[px,py,tx,ty],0.,spec.ttl);}
         for (mx,my,name,dead,mkind,mob_id,carried) in hits {
             let gain=spec.mastery_gain+stats.mastery_bonus;
             self.player.add_skill_mastery(spec.skill_id,gain);
@@ -2871,6 +2903,50 @@ mod tests {
         let x = g.player.x;
         g.tick(0.2);
         assert_eq!(g.player.x, x)
+    }
+    #[test]
+    fn player_eight_facings_normalize_actual_movement_and_preserve_direction() {
+        let dirs=[(0.,1.,"down"),(-1.,0.,"left"),(1.,0.,"right"),(0.,-1.,"up"),
+            (1.,1.,"down_right"),(-1.,1.,"down_left"),(1.,-1.,"up_right"),(-1.,-1.,"up_left")];
+        for (dx,dy,face) in dirs {
+            let mut g=Game::new(World::load(),None);
+            let (x,y)=(g.player.x,g.player.y);
+            g.command(Command::Input{dx,dy}).unwrap();g.tick(0.05);
+            g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+            assert_eq!(g.player.facing,face);
+            assert!(((g.player.x-x).hypot(g.player.y-y)-4.6).abs()<0.03,"normalized movement {face}");
+            let restored=Game::new(World::load(),Some(g.save_data()));
+            assert_eq!(restored.player.facing,face);
+            assert_eq!([restored.player.x,restored.player.y],[g.player.x,g.player.y]);
+            let (ax,ay)=player_facing_vector(face);
+            assert!((ax.hypot(ay)-1.).abs()<0.00001);
+            g.command(Command::Strike{x:g.player.x+ax*48.,y:g.player.y+ay*48.}).unwrap();
+            let effect=g.effects.iter().find(|e|e.kind=="strike").unwrap();
+            assert_eq!(effect.facing.as_deref(),Some(face));
+            assert!(((effect.tx-effect.x).hypot(effect.ty-effect.y)-48.).abs()<0.001);
+        }
+        assert_eq!(dir(1.,1.),"down","legacy NPC/mob cardinal convention unchanged");
+        assert_eq!(player_dir(1.,0.1),"right");assert_eq!(player_dir(0.1,-1.),"up");
+        let mut g=Game::new(World::load(),None);
+        g.command(Command::Input{dx:1.,dy:-1.}).unwrap();g.tick(0.05);
+        g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+        let (x,y)=(g.player.x,g.player.y);
+        g.command(Command::Dodge{dx:0.,dy:0.}).unwrap();
+        let e=g.effects.iter().find(|e|e.kind=="dodge").unwrap();
+        assert_eq!(e.facing.as_deref(),Some("up_right"));
+        assert!(g.player.x>x&&g.player.y<y);
+        assert!((g.player.stamina-80.).abs()<0.01);
+    }
+    #[test]
+    fn blocked_diagonal_dash_retains_requested_facing_without_crossing_closed_edge() {
+        let mut g=Game::new(World::load(),None);
+        walk_to(&mut g,519.,281.);walk_to(&mut g,20.,281.);walk_to(&mut g,20.,315.);
+        g.command(Command::Dodge{dx:-1.,dy:0.5}).unwrap();
+        let e=g.effects.iter().find(|e|e.kind=="dodge").unwrap();
+        assert_eq!(e.facing.as_deref(),Some("down_left"));
+        assert_eq!(g.player.facing,"down_left");
+        assert_eq!(g.world.id,TOWN_ID);
+        assert!(g.player.x>=4.9,"closed perimeter remains authoritative");
     }
     // Drive actual movement commands/ticks across real production map data.
     fn walk_to(g: &mut Game, x: f32, y: f32) {

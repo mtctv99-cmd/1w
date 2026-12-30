@@ -1,0 +1,389 @@
+{
+  "result": "94_OF_94_EFFECTIVE_ACTUAL_REGRESSION_COMMANDS_PASS",
+  "initial_passed": 93,
+  "initial_failed": 1,
+  "corrected_rerun": {
+    "name": "player-posture-wasm.mjs",
+    "result": "PASS",
+    "reason": "historical data-URI test import incompatible with actual new module relative dependency; corrected real compiled module import, no runtime correction"
+  },
+  "engine_sha256": "293b60b0326d5ba2913c78fb64c86fec7415cc39d2823a24637485c120ab5c56",
+  "commands": [
+    {
+      "name": "verify_skill_round_art.py",
+      "result": "PASS"
+    },
+    {
+      "name": "verify_action_wheel_geometry.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "minimap_projection.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "hud_action_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "hud_context_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "traversal-quick-tap-wasm.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "mount_visual_wasm.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "traversal_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "ground_raster_stream_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "verify_mount_art.py",
+      "result": "PASS"
+    },
+    {
+      "name": "asset_placement_validation.py",
+      "result": "PASS"
+    },
+    {
+      "name": "local_static_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "local_atlas_validation.py",
+      "result": "PASS"
+    },
+    {
+      "name": "traversal_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "aim_gesture_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "natural_alpha080_save_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "combat_aim_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "local_ground_stream_http.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "basic_combat_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "combat_loot_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "combat_loot_ui_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "player_progression_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "player_progression_universal_kick_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "zone_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "chunk_interest_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "storage_death_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "exterior_seam_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "field_landscape_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "day_night_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "interior_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "npc_animation_wasm.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "npc_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "household_life_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "npc_family_animation_wasm.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "npc_quests_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "player_strike_wasm.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "plane_stream_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "sword_swing_wasm.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "exterior_camera_aperture.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "stream_visibility.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "npc_scene_client_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy_save_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "combat_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "village_v2_npc_routes.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "village_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "village_complete_interiors_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "basic_combat_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "combat_aim_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "interior_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "chunk_http_smoke.py",
+      "result": "PASS"
+    },
+    {
+      "name": "player_progression_http_smoke.py",
+      "result": "PASS"
+    },
+    {
+      "name": "dash_charge_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "dash_charge_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "mob_visual_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "boar_animation_wasm.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "player-posture-wasm.mjs",
+      "result": "PASS_CORRECTED_RERUN"
+    },
+    {
+      "name": "verify-player-postures.py",
+      "result": "PASS"
+    },
+    {
+      "name": "verify-actor-art-provenance.py",
+      "result": "PASS"
+    },
+    {
+      "name": "floating_joystick_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "skill_cooldown_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "save_migration_fail_closed.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "verify_legacy_alpha02_geometry.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "elevation_projection_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "world_catalog_validation.py",
+      "result": "PASS"
+    },
+    {
+      "name": "chunk_manifest_validation.py",
+      "result": "PASS"
+    },
+    {
+      "name": "macro_geography_validation.py",
+      "result": "PASS"
+    },
+    {
+      "name": "master_geography_validation.py",
+      "result": "PASS"
+    },
+    {
+      "name": "tay_lo_scene_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "zone_native_e2e",
+      "result": "PASS"
+    },
+    {
+      "name": "village_migration_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "save_migration_fail_closed_http.py",
+      "result": "PASS"
+    },
+    {
+      "name": "verify-village-proportional-art.py",
+      "result": "PASS"
+    },
+    {
+      "name": "village019_geometry_validation.py",
+      "result": "PASS"
+    },
+    {
+      "name": "validate_rooms.py",
+      "result": "PASS"
+    },
+    {
+      "name": "double_dodge_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "village_migration_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "verify-blink-ripple.py",
+      "result": "PASS"
+    },
+    {
+      "name": "double_dodge_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "appearance_blink_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "verify-avatar-appearance-art.py",
+      "result": "PASS"
+    },
+    {
+      "name": "player_appearance_wasm_e2e.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "mob_visual_prior020_full_parity",
+      "result": "PASS"
+    },
+    {
+      "name": "player_appearance_http_e2e.py",
+      "result": "PASS"
+    },
+    {
+      "name": "verify_appearance_catalog.py",
+      "result": "PASS"
+    },
+    {
+      "name": "hosted_appearance_mobility_persistence.mjs",
+      "result": "PASS"
+    },
+    {
+      "name": "npc_quests_http_smoke.py",
+      "result": "PASS"
+    },
+    {
+      "name": "tay_bac_lo_geography_validation",
+      "result": "PASS"
+    },
+    {
+      "name": "verify-elder-appearance-art.py",
+      "result": "PASS"
+    },
+    {
+      "name": "verify-northwest-roadside-art",
+      "result": "PASS"
+    },
+    {
+      "name": "mob_visual_prior0213_full_parity",
+      "result": "PASS"
+    },
+    {
+      "name": "verify-young-appearance-art.py",
+      "result": "PASS"
+    },
+    {
+      "name": "tay_bac_layout_validation",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard_dash0212_wasm_e2e",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard_dash0212_http_e2e",
+      "result": "PASS"
+    }
+  ]
+}

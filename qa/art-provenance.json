@@ -465,6 +465,201 @@
       "source_sha256": "f94f28563203e3af2453b652f2dca239c4ac8649c3ad891254209b7a95793c28",
       "review_scope": "exact original source crop/nearest and declared native pivot",
       "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-diag-walk.png",
+      "runtime_sha256": "64c2d8f83f24d48107d15c38dede22848b6179dc0603d84d7190233918029f31",
+      "source_path": "art/source/player-customization/elder-diag-walk-source.png",
+      "source_sha256": "2b6164ebd9655a8fc4380486544e0f255fd64570816411c2c9a65ab6b6f7b0d8",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-diag-strike.png",
+      "runtime_sha256": "cd3f630204aa0b0b87e44e5a0dd59dd20839c6a82037dfd4ac00dbb971a0b157",
+      "source_path": "art/source/player-customization/elder-diag-nw-corrections-source.png",
+      "source_sha256": "75466b18636f620d416b8c999d7b5881131d605e77ab22ece7e61607968752c6",
+      "additional_sources": [
+        {
+          "source_path": "art/source/player-customization/elder-diag-strike-dash-source.png",
+          "source_sha256": "bf7f8de0327f94622b9f48b501860289b05d4d6daa23a8491e30beac6d6c6211"
+        }
+      ],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-diag-dodge.png",
+      "runtime_sha256": "038463b6d57d388f71afe86bde738369f9f41797f885321ae8c421f0728cf4f8",
+      "source_path": "art/source/player-customization/elder-diag-strike-dash-source.png",
+      "source_sha256": "bf7f8de0327f94622b9f48b501860289b05d4d6daa23a8491e30beac6d6c6211",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-diag-punch.png",
+      "runtime_sha256": "2e93a3e047be6a55de04e42db206b901a25ea982a4254c65c086ab9e652ff3c6",
+      "source_path": "art/source/player-customization/elder-diag-melee-source.png",
+      "source_sha256": "3dc541c1831cc11978af89683c26ccfba773ad991df05d1a2169adcc43b92e9f",
+      "additional_sources": [
+        {
+          "source_path": "art/source/player-customization/elder-diag-nw-corrections-source.png",
+          "source_sha256": "75466b18636f620d416b8c999d7b5881131d605e77ab22ece7e61607968752c6"
+        }
+      ],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/elder-diag-kick.png",
+      "runtime_sha256": "2a7ecdc353b4c504bd6b77a98f22d118c65cfba925fd927c11e34d8e58d96e43",
+      "source_path": "art/source/player-customization/elder-diag-melee-source.png",
+      "source_sha256": "3dc541c1831cc11978af89683c26ccfba773ad991df05d1a2169adcc43b92e9f",
+      "additional_sources": [
+        {
+          "source_path": "art/source/player-customization/elder-diag-nw-corrections-source.png",
+          "source_sha256": "75466b18636f620d416b8c999d7b5881131d605e77ab22ece7e61607968752c6"
+        }
+      ],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-diag-walk.png",
+      "runtime_sha256": "e52f12bb86a28ec4231b44ba9fc9b1532997c37c28e991d2cdf23aeb10e83538",
+      "source_path": "art/source/player-customization/female-sage-diag-walk-source.png",
+      "source_sha256": "f9251160aa52d7e12c3ad0aaf218c1ecc82b2693698ebf74ef4169f90dc9236f",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-diag-punch.png",
+      "runtime_sha256": "14119db1f3eb0da16b04993c16d749f0fb6e0cdcdf13fef0f39e96b2dff75064",
+      "source_path": "art/source/player-customization/female-sage-diag-melee-source.png",
+      "source_sha256": "de14a08cfff355a4b629c76e2b28d12cee0af4d76f0f706fe73f1482b9833864",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-diag-kick.png",
+      "runtime_sha256": "a0ba75b316a35fb232b9f58c1b726bf0a95c77429832ab1e546129bb23343d69",
+      "source_path": "art/source/player-customization/female-sage-diag-melee-source.png",
+      "source_sha256": "de14a08cfff355a4b629c76e2b28d12cee0af4d76f0f706fe73f1482b9833864",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-diag-strike.png",
+      "runtime_sha256": "565786ab5d59560e0828675b4ce6a5d1d3a896144fc1ec77ef4da6bc037a9014",
+      "source_path": "art/source/player-customization/female-sage-diag-strike-dash-source.png",
+      "source_sha256": "69785ea1725728f16f5346328c343583c004bc3c4447e55e18e16d6d819661f1",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/female-sage-diag-dodge.png",
+      "runtime_sha256": "e9caf022b6b15f91a4c07f71b1726a05495aa15520f1a389b00fa31de50fa7c1",
+      "source_path": "art/source/player-customization/female-sage-diag-strike-dash-source.png",
+      "source_sha256": "69785ea1725728f16f5346328c343583c004bc3c4447e55e18e16d6d819661f1",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-walk.png",
+      "runtime_sha256": "7c324d73b8848520bad07215e63758ae059177ed2c6b0d6cb7b7194dd4aedf92",
+      "source_path": "art/source/player-diagonal-vandu/walk-source.png",
+      "source_sha256": "f08421931512f552f5c9bd5d151a9fe3a7faa923821c0938809dbef0d81f0a20",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-strike.png",
+      "runtime_sha256": "23724e37eedc18098d9d900e859a63c0771ae01cc8cf73723036cd438bad4ed9",
+      "source_path": "art/source/player-diagonal-vandu/strike-source.png",
+      "source_sha256": "408f1f5da44215d2dd71106f7ba2e96d232bfc0a009d30caef8286f015e11bd8",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-punch.png",
+      "runtime_sha256": "8993fe5e1c62138452e5b4cfaed74e4ba63c650243cf176871122a27280e9245",
+      "source_path": "art/source/player-diagonal-vandu/punch-source.png",
+      "source_sha256": "c1dffc633a1105372f06bf2cd23f4be0a1d6a5899ccfa224de54417f514ef871",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-kick.png",
+      "runtime_sha256": "2acc6bb87b4c063a3e78cd53c9dc8ce123998d2b83f510895e5079b404f777e0",
+      "source_path": "art/source/player-diagonal-vandu/kick-source.png",
+      "source_sha256": "920de9f71c95fb9dd330b591f45a9bebd117da71074f76294f53397e8dc8f56f",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/van-du-diag-dodge.png",
+      "runtime_sha256": "cf23cd3e89467b311334a2a81edbb190c14072b6bacace40e024072f7640f3d2",
+      "source_path": "art/source/player-diagonal-vandu/dodge-source.png",
+      "source_sha256": "08ee11f33188dad1d44600b69f9485522424b26cdd12c46e344d9da422ddf786",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-diag-walk.png",
+      "runtime_sha256": "00afca29b553484c18ecc32f896a928f51f5153195cd9a2eacfdb3505e17c33b",
+      "source_path": "art/source/player-customization/young-diag-walk-source.png",
+      "source_sha256": "a42092d25b8488637a44c32435ec1091184f08934d594fbd2b9c9d4ac427a49f",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-diag-punch.png",
+      "runtime_sha256": "fc30a12267877b2875ac014094407600f058da710046dcff493b22d8ace1b5ac",
+      "source_path": "art/source/player-customization/young-diag-melee-source.png",
+      "source_sha256": "2345ca67974f7e63d9ca1bc63dd66c009f85e0dd2b5d0bb964dfbbe1e603c6a1",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-diag-kick.png",
+      "runtime_sha256": "ed3045dd30d98c34995c169a2e66476f403ebfdb0f9cdfd79f8a64587bdb6f6d",
+      "source_path": "art/source/player-customization/young-diag-melee-source.png",
+      "source_sha256": "2345ca67974f7e63d9ca1bc63dd66c009f85e0dd2b5d0bb964dfbbe1e603c6a1",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-diag-strike.png",
+      "runtime_sha256": "a7418f315f0f34313fa29efaa24e330a19d1922547e69a6760f30d8bba9fbc33",
+      "source_path": "art/source/player-customization/young-diag-strike-dash-source.png",
+      "source_sha256": "5d50e5953728cae7c9c8b643037af8fb969f939d4abe1ac422a60d59f4caa94d",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/player-customization/young-diag-dodge.png",
+      "runtime_sha256": "e80e2d856ad9e4fdd1cbd79edf9f6c229882d6cd8225a23d0ed1c1b3702cb45b",
+      "source_path": "art/source/player-customization/young-diag-dodge-source.png",
+      "source_sha256": "fb44ea7304c765941aaf89738b7d8fe569b732296ac3c382db27205914928f23",
+      "additional_sources": [],
+      "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
+      "placement_visual_status": "pending_actual_browser_review"
     }
   ],
   "details": {

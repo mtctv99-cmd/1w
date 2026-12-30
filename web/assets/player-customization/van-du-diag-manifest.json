@@ -1,0 +1,2219 @@
+{
+  "schema_version": 1,
+  "appearance_id": "male_adult_van_du",
+  "rows": [
+    "down_right",
+    "down_left",
+    "up_right",
+    "up_left"
+  ],
+  "generation": "OpenAI built-in ImageGen, original new diagonal poses, no cardinal transformations",
+  "processing": "actual component source crop, fixed per-sheet nearest resize, alpha-only threshold 170 and vivid-color boundary cleanup plus disconnected matte removal, transparent padding; no new visible color pixels",
+  "status": "art candidate only, runtime/managed QA separate",
+  "walk_columns": 4,
+  "idle_column": 0,
+  "walk_sequence": [
+    1,
+    2,
+    3
+  ],
+  "sources": {
+    "art/source/player-diagonal-vandu/dodge-source.png": "08ee11f33188dad1d44600b69f9485522424b26cdd12c46e344d9da422ddf786",
+    "art/source/player-diagonal-vandu/kick-source.png": "920de9f71c95fb9dd330b591f45a9bebd117da71074f76294f53397e8dc8f56f",
+    "art/source/player-diagonal-vandu/punch-source.png": "c1dffc633a1105372f06bf2cd23f4be0a1d6a5899ccfa224de54417f514ef871",
+    "art/source/player-diagonal-vandu/strike-source.png": "408f1f5da44215d2dd71106f7ba2e96d232bfc0a009d30caef8286f015e11bd8",
+    "art/source/player-diagonal-vandu/walk-source.png": "f08421931512f552f5c9bd5d151a9fe3a7faa923821c0938809dbef0d81f0a20"
+  },
+  "assets": [
+    {
+      "kind": "walk",
+      "file": "web/assets/player-customization/van-du-diag-walk.png",
+      "sha256": "7c324d73b8848520bad07215e63758ae059177ed2c6b0d6cb7b7194dd4aedf92",
+      "cell": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        38
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            96,
+            35,
+            245,
+            332
+          ],
+          "source_support_anchor": [
+            178.5,
+            330
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            17,
+            34
+          ],
+          "offset": [
+            7,
+            4
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            347,
+            37,
+            496,
+            333
+          ],
+          "source_support_anchor": [
+            429.0,
+            331
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            17,
+            33
+          ],
+          "offset": [
+            7,
+            5
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            590,
+            35,
+            729,
+            329
+          ],
+          "source_support_anchor": [
+            668.0,
+            327
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            7,
+            5
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            839,
+            40,
+            990,
+            336
+          ],
+          "source_support_anchor": [
+            917.5,
+            334
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            17,
+            33
+          ],
+          "offset": [
+            7,
+            5
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            104,
+            393,
+            246,
+            688
+          ],
+          "source_support_anchor": [
+            168.0,
+            686
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            354,
+            396,
+            497,
+            689
+          ],
+          "source_support_anchor": [
+            417.0,
+            687
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            600,
+            396,
+            741,
+            689
+          ],
+          "source_support_anchor": [
+            661.5,
+            687
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            846,
+            396,
+            993,
+            690
+          ],
+          "source_support_anchor": [
+            919.95,
+            688
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            17,
+            33
+          ],
+          "offset": [
+            7,
+            5
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            96,
+            757,
+            241,
+            1033
+          ],
+          "source_support_anchor": [
+            175.0,
+            1031
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            31
+          ],
+          "offset": [
+            7,
+            7
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            355,
+            754,
+            492,
+            1033
+          ],
+          "source_support_anchor": [
+            427.0,
+            1031
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            15,
+            32
+          ],
+          "offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            599,
+            755,
+            733,
+            1033
+          ],
+          "source_support_anchor": [
+            668.0,
+            1031
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            15,
+            31
+          ],
+          "offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            850,
+            753,
+            999,
+            1036
+          ],
+          "source_support_anchor": [
+            927.0,
+            1034
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            17,
+            32
+          ],
+          "offset": [
+            7,
+            6
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            105,
+            1109,
+            243,
+            1396
+          ],
+          "source_support_anchor": [
+            174.0,
+            1394
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            32
+          ],
+          "offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            351,
+            1107,
+            492,
+            1399
+          ],
+          "source_support_anchor": [
+            420.5,
+            1397
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            598,
+            1109,
+            730,
+            1401
+          ],
+          "source_support_anchor": [
+            665.0,
+            1399
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            15,
+            33
+          ],
+          "offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/walk-source.png",
+          "source_crop": [
+            849,
+            1107,
+            991,
+            1401
+          ],
+          "source_support_anchor": [
+            920.0,
+            1399
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.113,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            8,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "strike",
+      "file": "web/assets/player-customization/van-du-diag-strike.png",
+      "sha256": "23724e37eedc18098d9d900e859a63c0771ae01cc8cf73723036cd438bad4ed9",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            73,
+            28,
+            243,
+            287
+          ],
+          "source_support_anchor": [
+            170.5,
+            285
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            22,
+            34
+          ],
+          "offset": [
+            19,
+            12
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            387,
+            36,
+            553,
+            288
+          ],
+          "source_support_anchor": [
+            470.0,
+            286
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            22,
+            33
+          ],
+          "offset": [
+            21,
+            13
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            679,
+            50,
+            893,
+            281
+          ],
+          "source_support_anchor": [
+            783.0,
+            279
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            28,
+            30
+          ],
+          "offset": [
+            18,
+            16
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            1023,
+            36,
+            1172,
+            292
+          ],
+          "source_support_anchor": [
+            1097.0,
+            290
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            20,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            95,
+            340,
+            259,
+            591
+          ],
+          "source_support_anchor": [
+            169.5,
+            589
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            22,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            381,
+            342,
+            565,
+            590
+          ],
+          "source_support_anchor": [
+            486.0,
+            588
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            24,
+            33
+          ],
+          "offset": [
+            18,
+            13
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            656,
+            354,
+            902,
+            588
+          ],
+          "source_support_anchor": [
+            779.0,
+            586
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            32,
+            31
+          ],
+          "offset": [
+            16,
+            15
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            1009,
+            343,
+            1184,
+            592
+          ],
+          "source_support_anchor": [
+            1098.5,
+            590
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            23,
+            33
+          ],
+          "offset": [
+            20,
+            13
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            82,
+            645,
+            243,
+            889
+          ],
+          "source_support_anchor": [
+            160.0,
+            887
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            21,
+            32
+          ],
+          "offset": [
+            22,
+            14
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            387,
+            645,
+            573,
+            889
+          ],
+          "source_support_anchor": [
+            456.05,
+            887
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            25,
+            32
+          ],
+          "offset": [
+            23,
+            14
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            676,
+            652,
+            927,
+            892
+          ],
+          "source_support_anchor": [
+            751.0,
+            890
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            33,
+            32
+          ],
+          "offset": [
+            22,
+            14
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            1029,
+            645,
+            1199,
+            892
+          ],
+          "source_support_anchor": [
+            1116.0,
+            890
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            22,
+            33
+          ],
+          "offset": [
+            21,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            93,
+            944,
+            255,
+            1211
+          ],
+          "source_support_anchor": [
+            173.5,
+            1209
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            21,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            396,
+            950,
+            580,
+            1209
+          ],
+          "source_support_anchor": [
+            485.5,
+            1207
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            24,
+            34
+          ],
+          "offset": [
+            20,
+            12
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            649,
+            959,
+            882,
+            1212
+          ],
+          "source_support_anchor": [
+            806.0,
+            1210
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            31,
+            33
+          ],
+          "offset": [
+            11,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/strike-source.png",
+          "source_crop": [
+            1033,
+            950,
+            1203,
+            1212
+          ],
+          "source_support_anchor": [
+            1107.5,
+            1210
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            22,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "punch",
+      "file": "web/assets/player-customization/van-du-diag-punch.png",
+      "sha256": "8993fe5e1c62138452e5b4cfaed74e4ba63c650243cf176871122a27280e9245",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            139,
+            22,
+            279,
+            278
+          ],
+          "source_support_anchor": [
+            210.5,
+            276
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            423,
+            21,
+            578,
+            281
+          ],
+          "source_support_anchor": [
+            500.0,
+            279
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            20,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            716,
+            24,
+            912,
+            283
+          ],
+          "source_support_anchor": [
+            801.0,
+            281
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            26,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            1037,
+            22,
+            1183,
+            276
+          ],
+          "source_support_anchor": [
+            1110.0,
+            274
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            124,
+            319,
+            265,
+            573
+          ],
+          "source_support_anchor": [
+            194.0,
+            571
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            412,
+            321,
+            574,
+            578
+          ],
+          "source_support_anchor": [
+            493.0,
+            576
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            21,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            697,
+            324,
+            903,
+            577
+          ],
+          "source_support_anchor": [
+            815.0,
+            575
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            27,
+            33
+          ],
+          "offset": [
+            17,
+            13
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            1027,
+            320,
+            1173,
+            575
+          ],
+          "source_support_anchor": [
+            1099.15,
+            573
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            121,
+            617,
+            268,
+            869
+          ],
+          "source_support_anchor": [
+            195.0,
+            867
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            19,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            404,
+            617,
+            575,
+            872
+          ],
+          "source_support_anchor": [
+            488.0,
+            870
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            23,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            698,
+            616,
+            903,
+            870
+          ],
+          "source_support_anchor": [
+            779.0,
+            868
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            27,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            1024,
+            617,
+            1173,
+            870
+          ],
+          "source_support_anchor": [
+            1098.5,
+            868
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            20,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            121,
+            914,
+            264,
+            1164
+          ],
+          "source_support_anchor": [
+            192.85,
+            1162
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            19,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            409,
+            914,
+            578,
+            1166
+          ],
+          "source_support_anchor": [
+            502.5,
+            1164
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            22,
+            33
+          ],
+          "offset": [
+            20,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            687,
+            914,
+            892,
+            1170
+          ],
+          "source_support_anchor": [
+            816.5,
+            1168
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            27,
+            34
+          ],
+          "offset": [
+            15,
+            12
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/punch-source.png",
+          "source_crop": [
+            1027,
+            916,
+            1177,
+            1164
+          ],
+          "source_support_anchor": [
+            1101.5,
+            1162
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.132,
+          "scaled_size": [
+            20,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "kick",
+      "file": "web/assets/player-customization/van-du-diag-kick.png",
+      "sha256": "2acc6bb87b4c063a3e78cd53c9dc8ce123998d2b83f510895e5079b404f777e0",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            91,
+            20,
+            233,
+            284
+          ],
+          "source_support_anchor": [
+            156.5,
+            282
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            24,
+            12
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            376,
+            20,
+            581,
+            284
+          ],
+          "source_support_anchor": [
+            447.5,
+            282
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            26,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            694,
+            21,
+            840,
+            282
+          ],
+          "source_support_anchor": [
+            769.0,
+            280
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            1009,
+            22,
+            1150,
+            282
+          ],
+          "source_support_anchor": [
+            1090.0,
+            280
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            101,
+            328,
+            242,
+            594
+          ],
+          "source_support_anchor": [
+            172.0,
+            592
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            364,
+            335,
+            567,
+            594
+          ],
+          "source_support_anchor": [
+            488.5,
+            592
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            26,
+            33
+          ],
+          "offset": [
+            16,
+            13
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            717,
+            335,
+            860,
+            594
+          ],
+          "source_support_anchor": [
+            790.55,
+            592
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            1027,
+            335,
+            1174,
+            594
+          ],
+          "source_support_anchor": [
+            1094.5,
+            592
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            19,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            80,
+            650,
+            226,
+            908
+          ],
+          "source_support_anchor": [
+            148.5,
+            906
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            19,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            369,
+            653,
+            579,
+            908
+          ],
+          "source_support_anchor": [
+            445.0,
+            906
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            27,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            696,
+            654,
+            843,
+            908
+          ],
+          "source_support_anchor": [
+            767.0,
+            906
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            19,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            1009,
+            653,
+            1149,
+            908
+          ],
+          "source_support_anchor": [
+            1085.0,
+            906
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            22,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            97,
+            966,
+            238,
+            1223
+          ],
+          "source_support_anchor": [
+            169.0,
+            1221
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            23,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            368,
+            966,
+            571,
+            1222
+          ],
+          "source_support_anchor": [
+            490.5,
+            1220
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            26,
+            33
+          ],
+          "offset": [
+            16,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            712,
+            968,
+            860,
+            1222
+          ],
+          "source_support_anchor": [
+            794.5,
+            1220
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            19,
+            33
+          ],
+          "offset": [
+            21,
+            13
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/kick-source.png",
+          "source_crop": [
+            1032,
+            968,
+            1174,
+            1223
+          ],
+          "source_support_anchor": [
+            1095.0,
+            1221
+          ],
+          "anchor_method_x": "planted-feet-band",
+          "scale": 0.129,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            24,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "dodge",
+      "file": "web/assets/player-customization/van-du-diag-dodge.png",
+      "sha256": "cf23cd3e89467b311334a2a81edbb190c14072b6bacace40e024072f7640f3d2",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            84,
+            62,
+            248,
+            297
+          ],
+          "source_support_anchor": [
+            164.5,
+            295
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            22,
+            31
+          ],
+          "offset": [
+            21,
+            15
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            388,
+            53,
+            579,
+            292
+          ],
+          "source_support_anchor": [
+            471.0,
+            290
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            26,
+            32
+          ],
+          "offset": [
+            21,
+            14
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            690,
+            91,
+            919,
+            297
+          ],
+          "source_support_anchor": [
+            797.5,
+            295
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            31,
+            28
+          ],
+          "offset": [
+            17,
+            18
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            1042,
+            42,
+            1189,
+            293
+          ],
+          "source_support_anchor": [
+            1119.5,
+            291
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            20,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            77,
+            359,
+            250,
+            595
+          ],
+          "source_support_anchor": [
+            169.0,
+            593
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            23,
+            32
+          ],
+          "offset": [
+            20,
+            14
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            387,
+            343,
+            586,
+            591
+          ],
+          "source_support_anchor": [
+            496.0,
+            589
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            27,
+            33
+          ],
+          "offset": [
+            17,
+            13
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            682,
+            394,
+            923,
+            595
+          ],
+          "source_support_anchor": [
+            810.0,
+            593
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            32,
+            27
+          ],
+          "offset": [
+            15,
+            19
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            1045,
+            337,
+            1189,
+            595
+          ],
+          "source_support_anchor": [
+            1109.0,
+            593
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            19,
+            35
+          ],
+          "offset": [
+            24,
+            11
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            80,
+            677,
+            250,
+            906
+          ],
+          "source_support_anchor": [
+            163.5,
+            904
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            23,
+            31
+          ],
+          "offset": [
+            21,
+            15
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            385,
+            658,
+            569,
+            901
+          ],
+          "source_support_anchor": [
+            468.0,
+            899
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            25,
+            33
+          ],
+          "offset": [
+            21,
+            13
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            668,
+            694,
+            926,
+            903
+          ],
+          "source_support_anchor": [
+            791.0,
+            901
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            35,
+            28
+          ],
+          "offset": [
+            15,
+            18
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            1048,
+            648,
+            1189,
+            899
+          ],
+          "source_support_anchor": [
+            1121.5,
+            897
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            76,
+            978,
+            241,
+            1205
+          ],
+          "source_support_anchor": [
+            159.0,
+            1203
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            22,
+            30
+          ],
+          "offset": [
+            21,
+            16
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            374,
+            952,
+            568,
+            1202
+          ],
+          "source_support_anchor": [
+            474.5,
+            1200
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            26,
+            34
+          ],
+          "offset": [
+            19,
+            12
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            664,
+            1000,
+            915,
+            1205
+          ],
+          "source_support_anchor": [
+            792.5,
+            1203
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            34,
+            27
+          ],
+          "offset": [
+            15,
+            19
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "art/source/player-diagonal-vandu/dodge-source.png",
+          "source_crop": [
+            1044,
+            951,
+            1189,
+            1203
+          ],
+          "source_support_anchor": [
+            1112.0,
+            1201
+          ],
+          "anchor_method_x": "lower-torso-center",
+          "scale": 0.134,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { facingVector } from "./player-direction.js";
 import { exteriorCameraY } from "./chunk-stream.js";
 // Tactical map is the real local plane, not macro geography. A uniform
 // px/world scale and fixed nearby span retain directional meaning at the seam.
@@ -19,5 +20,6 @@ export function inMiniView(b, v, pad = 0) {
 // Arrow shape is a functional position/direction map symbol; rotate around
 // actual actor coordinate, including at the true map edge.
 export function minimapArrow(facing) {
-    return facing === "up" ? 0 : facing === "right" ? Math.PI / 2 : facing === "left" ? -Math.PI / 2 : Math.PI;
+    const { dx, dy } = facingVector(facing);
+    return Math.atan2(dx, -dy);
 }

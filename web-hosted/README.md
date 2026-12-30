@@ -36,3 +36,5 @@ Alpha 0.21.1 is UI-only. Original save key and authoritative 0.21 engine bytes u
 Alpha 0.21.2 is keyboard-input-only. Exactly the same authoritative 0.21/0.21.1 WASM and original save key, with only the adapter engine fetch cache token changed to 0.21.2. The direct already-supported dodge event and existing generic successful-action save both write the same durable state; subsequent state polls and denied actions do not add writes. Delayed single/blink event persistence unchanged.
 
 Alpha 0.21.3 is display-only. Original production save key and authoritative 0.21 engine bytes unchanged; sole adapter edit is cache token 0.21.3. New boolean own-name and opt-in coordinate preferences stay in existing local UI settings key, separate from gameplay save.
+
+Alpha 0.22 adds player-only 8-way facing and actual diagonal art. New authoritative WASM required and original production save key/schema remains. Hosted fetch cache version 0.22.0. No test fixture, observer, debug page or QA key in deployment.

@@ -1,6 +1,9 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.21.3
+# 1W — Tu Tiên Sandbox | Alpha 0.22
 
 **Bản chơi thử cục bộ với bốn khu vực ngoại cảnh liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+
+## Alpha 0.22 — Di chuyển và hiệu ứng 8 hướng
+- Bốn hướng chéo cho nhân vật: di chuyển, đứng, kiếm, tay/chân, lướt và bóng dịch chuyển đúng hướng, giữ nguyên tốc độ/va chạm. NPC/quái và composite ngự hành/ngồi chưa thêm bộ chéo, vẫn dùng đúng art cũ.
 
 ## Alpha 0.21.3 — Chữ bản đồ nhỏ và tên nhân vật
 - Tên khu vực gọn một dòng trên minimap, tọa độ mặc định ẩn (có thể bật trong Cài đặt); tên trên đầu nhân vật nhỏ hơn, có thể ẩn/hiện trong Cài đặt mà không ảnh hưởng NPC, quái hoặc thông tin chân dung. HUD cảm ứng nhỏ gọn hơn, vẫn giữ vùng bấm kỹ năng tối thiểu 44px.

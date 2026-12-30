@@ -1,0 +1,3494 @@
+{
+  "schema_version": 1,
+  "generation": "OpenAI built-in ImageGen, reference identity-conditioned new original diagonal poses",
+  "processing": "alpha component crops; fixed per-sheet nearest-neighbor scales; transparent placement only; no rotated or procedurally drawn sprites",
+  "status": "asset_coverage_candidate_pending_integrated_QA",
+  "preset_id": "female_young_traveler",
+  "base": "b7dc95da",
+  "sources": {
+    "young-diag-dodge-source.png": "fb44ea7304c765941aaf89738b7d8fe569b732296ac3c382db27205914928f23",
+    "young-diag-melee-source.png": "2345ca67974f7e63d9ca1bc63dd66c009f85e0dd2b5d0bb964dfbbe1e603c6a1",
+    "young-diag-strike-dash-source.png": "5d50e5953728cae7c9c8b643037af8fb969f939d4abe1ac422a60d59f4caa94d",
+    "young-diag-walk-source.png": "a42092d25b8488637a44c32435ec1091184f08934d594fbd2b9c9d4ac427a49f"
+  },
+  "assets": [
+    {
+      "id": "young-diag-walk",
+      "file": "web/assets/player-customization/young-diag-walk.png",
+      "sha256": "00afca29b553484c18ecc32f896a928f51f5153195cd9a2eacfdb3505e17c33b",
+      "cell": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        38
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            135,
+            35,
+            232,
+            292
+          ],
+          "source_crop": [
+            133,
+            33,
+            234,
+            294
+          ],
+          "source_feet": [
+            189.5,
+            292
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            7,
+            33
+          ],
+          "scaled_size": [
+            13,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ],
+          "pixel_bounds": [
+            9,
+            5,
+            22,
+            38
+          ],
+          "tile_rgba_sha256": "ad2cb1ed9279c3d4bf736bf093c66f7eea5478aac325b6c9390d0572fc2fa362"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            425,
+            37,
+            537,
+            296
+          ],
+          "source_crop": [
+            423,
+            35,
+            539,
+            298
+          ],
+          "source_feet": [
+            516.0,
+            296
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            12,
+            33
+          ],
+          "scaled_size": [
+            15,
+            33
+          ],
+          "offset": [
+            4,
+            5
+          ],
+          "pixel_bounds": [
+            4,
+            5,
+            19,
+            38
+          ],
+          "tile_rgba_sha256": "641b303500eb260e88d9dc3ebe97c9224338de5c762bbc05a3cbf9b4d21c6cc8"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            723,
+            39,
+            819,
+            295
+          ],
+          "source_crop": [
+            721,
+            37,
+            821,
+            297
+          ],
+          "source_feet": [
+            779.0,
+            295
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            8,
+            33
+          ],
+          "scaled_size": [
+            13,
+            33
+          ],
+          "offset": [
+            8,
+            5
+          ],
+          "pixel_bounds": [
+            9,
+            5,
+            21,
+            38
+          ],
+          "tile_rgba_sha256": "dc011d992200eb50d7721e44ea9ecc20483022b74775b482978ceba330a853d6"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            1010,
+            38,
+            1134,
+            297
+          ],
+          "source_crop": [
+            1008,
+            36,
+            1136,
+            299
+          ],
+          "source_feet": [
+            1112.9,
+            297
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            13,
+            33
+          ],
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            3,
+            5
+          ],
+          "pixel_bounds": [
+            3,
+            5,
+            19,
+            38
+          ],
+          "tile_rgba_sha256": "4301180b4c06464f53b8c80dc2b1b5c8a29fd12984ecbfcb620eaf3633f8d408"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            134,
+            346,
+            229,
+            599
+          ],
+          "source_crop": [
+            132,
+            344,
+            231,
+            601
+          ],
+          "source_feet": [
+            182.0,
+            599
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            7,
+            33
+          ],
+          "scaled_size": [
+            13,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ],
+          "pixel_bounds": [
+            9,
+            5,
+            22,
+            38
+          ],
+          "tile_rgba_sha256": "2f749b661ccc21f0e82b7845ee47f79293de725532661d9967e81562f70af550"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            414,
+            346,
+            529,
+            594
+          ],
+          "source_crop": [
+            412,
+            344,
+            531,
+            596
+          ],
+          "source_feet": [
+            436.0,
+            594
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            3,
+            32
+          ],
+          "scaled_size": [
+            15,
+            32
+          ],
+          "offset": [
+            13,
+            6
+          ],
+          "pixel_bounds": [
+            13,
+            6,
+            28,
+            38
+          ],
+          "tile_rgba_sha256": "adb08419315cefbe4df0f72179a31e8d76283d7939034c3f70a23512182b613b"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            718,
+            346,
+            813,
+            598
+          ],
+          "source_crop": [
+            716,
+            344,
+            815,
+            600
+          ],
+          "source_feet": [
+            764.0,
+            598
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            6,
+            33
+          ],
+          "scaled_size": [
+            13,
+            33
+          ],
+          "offset": [
+            10,
+            5
+          ],
+          "pixel_bounds": [
+            10,
+            5,
+            23,
+            38
+          ],
+          "tile_rgba_sha256": "f34be3a4dc77d81b81a88ce3b8be2f50e2794687cf23eac987f8aceba2e45148"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            999,
+            345,
+            1122,
+            592
+          ],
+          "source_crop": [
+            997,
+            343,
+            1124,
+            594
+          ],
+          "source_feet": [
+            1056.5,
+            592
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            7,
+            32
+          ],
+          "scaled_size": [
+            16,
+            32
+          ],
+          "offset": [
+            9,
+            6
+          ],
+          "pixel_bounds": [
+            9,
+            6,
+            25,
+            38
+          ],
+          "tile_rgba_sha256": "021d020ac5b26e106180621bec07b2aecc9085a430b2bdf0757023641f63096c"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            138,
+            653,
+            232,
+            905
+          ],
+          "source_crop": [
+            136,
+            651,
+            234,
+            907
+          ],
+          "source_feet": [
+            187.5,
+            905
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            6,
+            33
+          ],
+          "scaled_size": [
+            12,
+            33
+          ],
+          "offset": [
+            10,
+            5
+          ],
+          "pixel_bounds": [
+            10,
+            5,
+            22,
+            38
+          ],
+          "tile_rgba_sha256": "c1d1c01faf39fce99831b4f387bfc37e5cc6352f114b7810f415074e817b6f5e"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            419,
+            653,
+            540,
+            903
+          ],
+          "source_crop": [
+            417,
+            651,
+            542,
+            905
+          ],
+          "source_feet": [
+            468.5,
+            903
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            7,
+            32
+          ],
+          "scaled_size": [
+            16,
+            32
+          ],
+          "offset": [
+            9,
+            6
+          ],
+          "pixel_bounds": [
+            9,
+            6,
+            25,
+            38
+          ],
+          "tile_rgba_sha256": "3c56da79f5d70a83b6e42b4ca77bff4172027b9117328581a66bce54a82d594d"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            724,
+            653,
+            819,
+            904
+          ],
+          "source_crop": [
+            722,
+            651,
+            821,
+            906
+          ],
+          "source_feet": [
+            779.0,
+            904
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            7,
+            32
+          ],
+          "scaled_size": [
+            13,
+            32
+          ],
+          "offset": [
+            9,
+            6
+          ],
+          "pixel_bounds": [
+            10,
+            6,
+            22,
+            38
+          ],
+          "tile_rgba_sha256": "e22988be8b5dbd127c859714d3a041e61a7b46479946b6eaf2b80ba0027115a1"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            1006,
+            654,
+            1128,
+            903
+          ],
+          "source_crop": [
+            1004,
+            652,
+            1130,
+            905
+          ],
+          "source_feet": [
+            1064.0,
+            903
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            8,
+            32
+          ],
+          "scaled_size": [
+            16,
+            32
+          ],
+          "offset": [
+            8,
+            6
+          ],
+          "pixel_bounds": [
+            8,
+            6,
+            24,
+            38
+          ],
+          "tile_rgba_sha256": "7564dc30d1f78684ce89187a975082a6d4268396c8a176d436e833beddd151c0"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            131,
+            965,
+            226,
+            1217
+          ],
+          "source_crop": [
+            129,
+            963,
+            228,
+            1219
+          ],
+          "source_feet": [
+            180.0,
+            1217
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            7,
+            33
+          ],
+          "scaled_size": [
+            13,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ],
+          "pixel_bounds": [
+            9,
+            5,
+            22,
+            38
+          ],
+          "tile_rgba_sha256": "30fbdfa16939ee013295a2135ed0a37f161f89fe9c0254acff77a5112967bb6c"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            418,
+            965,
+            522,
+            1215
+          ],
+          "source_crop": [
+            416,
+            963,
+            524,
+            1217
+          ],
+          "source_feet": [
+            492.0,
+            1215
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            10,
+            32
+          ],
+          "scaled_size": [
+            14,
+            32
+          ],
+          "offset": [
+            6,
+            6
+          ],
+          "pixel_bounds": [
+            6,
+            6,
+            20,
+            38
+          ],
+          "tile_rgba_sha256": "7144b526070de6e635f358868083682b71fb88cb263d452f81cb5838fb1da9bd"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            714,
+            965,
+            812,
+            1216
+          ],
+          "source_crop": [
+            712,
+            963,
+            814,
+            1218
+          ],
+          "source_feet": [
+            763.5,
+            1216
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            7,
+            32
+          ],
+          "scaled_size": [
+            13,
+            32
+          ],
+          "offset": [
+            9,
+            6
+          ],
+          "pixel_bounds": [
+            9,
+            6,
+            22,
+            38
+          ],
+          "tile_rgba_sha256": "42280f8d6f5afc43c1e2cd27ec99be19c5f3b0c4398718c2353f4b423b0eb712"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "young-diag-walk-source.png",
+          "source_bbox": [
+            1000,
+            965,
+            1108,
+            1216
+          ],
+          "source_crop": [
+            998,
+            963,
+            1110,
+            1218
+          ],
+          "source_feet": [
+            1076.0,
+            1216
+          ],
+          "scale": 0.127,
+          "scaled_feet": [
+            10,
+            32
+          ],
+          "scaled_size": [
+            14,
+            32
+          ],
+          "offset": [
+            6,
+            6
+          ],
+          "pixel_bounds": [
+            6,
+            6,
+            20,
+            38
+          ],
+          "tile_rgba_sha256": "9c62ee7f7cb957c9a17c82ad6951561321c0c9b15490c5def6cb991830ec9b45"
+        }
+      ]
+    },
+    {
+      "id": "young-diag-punch",
+      "file": "web/assets/player-customization/young-diag-punch.png",
+      "sha256": "fc30a12267877b2875ac014094407600f058da710046dcff493b22d8ace1b5ac",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            95,
+            21,
+            185,
+            216
+          ],
+          "source_crop": [
+            93,
+            19,
+            187,
+            218
+          ],
+          "source_feet": [
+            138.0,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            36
+          ],
+          "scaled_size": [
+            17,
+            36
+          ],
+          "offset": [
+            24,
+            10
+          ],
+          "pixel_bounds": [
+            24,
+            10,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "752895e41096e3dd9f1dddcb7c330dd2acbcf616bb616892770e485cd44fedd3"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            309,
+            22,
+            420,
+            216
+          ],
+          "source_crop": [
+            307,
+            20,
+            422,
+            218
+          ],
+          "source_feet": [
+            359.0,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            36
+          ],
+          "scaled_size": [
+            21,
+            36
+          ],
+          "offset": [
+            23,
+            10
+          ],
+          "pixel_bounds": [
+            23,
+            10,
+            44,
+            46
+          ],
+          "tile_rgba_sha256": "80ca59677a0e2ac09a8d7ffac44dd11cf2c43be1f04f918ed88b798e1761d425"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            512,
+            26,
+            653,
+            215
+          ],
+          "source_crop": [
+            510,
+            24,
+            655,
+            217
+          ],
+          "source_feet": [
+            575.5,
+            215
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            12,
+            35
+          ],
+          "scaled_size": [
+            26,
+            35
+          ],
+          "offset": [
+            20,
+            11
+          ],
+          "pixel_bounds": [
+            20,
+            11,
+            46,
+            46
+          ],
+          "tile_rgba_sha256": "cef399d9373481489f1979d5dc40a7e2a45f712e54202ab86edd7eb97eba8bb8"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            761,
+            21,
+            851,
+            216
+          ],
+          "source_crop": [
+            759,
+            19,
+            853,
+            218
+          ],
+          "source_feet": [
+            803.5,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            36
+          ],
+          "scaled_size": [
+            17,
+            36
+          ],
+          "offset": [
+            24,
+            10
+          ],
+          "pixel_bounds": [
+            24,
+            11,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "0fd94b00c1fdcdf0e8c0ba2cdc803532501528881695fae0082e18eee3e0ed6a"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            82,
+            243,
+            176,
+            437
+          ],
+          "source_crop": [
+            80,
+            241,
+            178,
+            439
+          ],
+          "source_feet": [
+            128.5,
+            437
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            36
+          ],
+          "scaled_size": [
+            18,
+            36
+          ],
+          "offset": [
+            23,
+            10
+          ],
+          "pixel_bounds": [
+            23,
+            10,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "b57e4749264e8fe5521dafbf446c55c5128855cfb76b657eae086a7ab0854e93"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            306,
+            246,
+            420,
+            437
+          ],
+          "source_crop": [
+            304,
+            244,
+            422,
+            439
+          ],
+          "source_feet": [
+            364.5,
+            437
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            11,
+            35
+          ],
+          "scaled_size": [
+            21,
+            35
+          ],
+          "offset": [
+            21,
+            11
+          ],
+          "pixel_bounds": [
+            21,
+            11,
+            42,
+            46
+          ],
+          "tile_rgba_sha256": "3842b2002c670b05e451e3c0517fea046e445ff995a4c9b67820ba80dfd15d2a"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            495,
+            248,
+            651,
+            435
+          ],
+          "source_crop": [
+            493,
+            246,
+            653,
+            437
+          ],
+          "source_feet": [
+            587.5,
+            435
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            17,
+            34
+          ],
+          "scaled_size": [
+            29,
+            34
+          ],
+          "offset": [
+            15,
+            12
+          ],
+          "pixel_bounds": [
+            15,
+            12,
+            44,
+            46
+          ],
+          "tile_rgba_sha256": "279cc699177533148b3ad0d7ea10cc47a9937734cd9e11b255f2b0ef67f0bf60"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            754,
+            244,
+            845,
+            438
+          ],
+          "source_crop": [
+            752,
+            242,
+            847,
+            440
+          ],
+          "source_feet": [
+            797.5,
+            438
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            36
+          ],
+          "scaled_size": [
+            17,
+            36
+          ],
+          "offset": [
+            24,
+            10
+          ],
+          "pixel_bounds": [
+            24,
+            10,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "b5537f3b27b58b6b46bdd7b342b7f83a3372b5d11b9096b69224cf14541cfbbc"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            90,
+            467,
+            183,
+            657
+          ],
+          "source_crop": [
+            88,
+            465,
+            185,
+            659
+          ],
+          "source_feet": [
+            132.5,
+            657
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            35
+          ],
+          "scaled_size": [
+            17,
+            35
+          ],
+          "offset": [
+            24,
+            11
+          ],
+          "pixel_bounds": [
+            24,
+            11,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "dca9860f37429f862ab3dc45b79516e7629581488c97f060302e0fa0b0bf2603"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            293,
+            469,
+            410,
+            656
+          ],
+          "source_crop": [
+            291,
+            467,
+            412,
+            658
+          ],
+          "source_feet": [
+            348.5,
+            656
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            34
+          ],
+          "scaled_size": [
+            22,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ],
+          "pixel_bounds": [
+            22,
+            12,
+            44,
+            46
+          ],
+          "tile_rgba_sha256": "d7c500dc0352a7a4d8bcd1fb284d7f5897a5032baca2597694310b4b3e77915c"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            510,
+            469,
+            658,
+            656
+          ],
+          "source_crop": [
+            508,
+            467,
+            660,
+            658
+          ],
+          "source_feet": [
+            566.0,
+            656
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            34
+          ],
+          "scaled_size": [
+            27,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ],
+          "pixel_bounds": [
+            22,
+            12,
+            49,
+            46
+          ],
+          "tile_rgba_sha256": "fefeb06b74ef5800b2198b85858be01b109beb8002cc5622b1e1976e703bebde"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            752,
+            469,
+            852,
+            658
+          ],
+          "source_crop": [
+            750,
+            467,
+            854,
+            660
+          ],
+          "source_feet": [
+            802.0,
+            658
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            35
+          ],
+          "scaled_size": [
+            19,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ],
+          "pixel_bounds": [
+            22,
+            11,
+            41,
+            45
+          ],
+          "tile_rgba_sha256": "ea342a923718ae096cbf6d3107e0d270efe628fb640019a2d0ed756b0e665f50"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            77,
+            685,
+            177,
+            874
+          ],
+          "source_crop": [
+            75,
+            683,
+            179,
+            876
+          ],
+          "source_feet": [
+            128.0,
+            874
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            35
+          ],
+          "scaled_size": [
+            19,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ],
+          "pixel_bounds": [
+            22,
+            11,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "62fb3e578a7ea10bf26e01df7b02cf61370304ce63c374964411499f84864758"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            290,
+            686,
+            410,
+            872
+          ],
+          "source_crop": [
+            288,
+            684,
+            412,
+            874
+          ],
+          "source_feet": [
+            349.0,
+            872
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            11,
+            34
+          ],
+          "scaled_size": [
+            22,
+            34
+          ],
+          "offset": [
+            21,
+            12
+          ],
+          "pixel_bounds": [
+            21,
+            12,
+            43,
+            46
+          ],
+          "tile_rgba_sha256": "12e5e6123f7273261909e9fafb544cdd4e9ca7e0795068adb5eb77c9dc827f16"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            497,
+            686,
+            644,
+            871
+          ],
+          "source_crop": [
+            495,
+            684,
+            646,
+            873
+          ],
+          "source_feet": [
+            581.5,
+            871
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            15,
+            34
+          ],
+          "scaled_size": [
+            27,
+            34
+          ],
+          "offset": [
+            17,
+            12
+          ],
+          "pixel_bounds": [
+            17,
+            12,
+            44,
+            46
+          ],
+          "tile_rgba_sha256": "8648c0ce8be16b2d3f2a25bd073d2ca025e19edf14a1e867642a359aa7b5e233"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            745,
+            687,
+            849,
+            874
+          ],
+          "source_crop": [
+            743,
+            685,
+            851,
+            876
+          ],
+          "source_feet": [
+            800.0,
+            874
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            34
+          ],
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ],
+          "pixel_bounds": [
+            22,
+            12,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "72b725fb5ac979b12799d826ca6a91d143d5351318420798c9cac54d358a9c13"
+        }
+      ]
+    },
+    {
+      "id": "young-diag-kick",
+      "file": "web/assets/player-customization/young-diag-kick.png",
+      "sha256": "ed3045dd30d98c34995c169a2e66476f403ebfdb0f9cdfd79f8a64587bdb6f6d",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            983,
+            22,
+            1071,
+            216
+          ],
+          "source_crop": [
+            981,
+            20,
+            1073,
+            218
+          ],
+          "source_feet": [
+            1024.0,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            36
+          ],
+          "scaled_size": [
+            17,
+            36
+          ],
+          "offset": [
+            24,
+            10
+          ],
+          "pixel_bounds": [
+            24,
+            10,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "a28d48182d40c807f0d11474b7e5b1c9e100cd64e5283102daa77bb780d62df8"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1197,
+            20,
+            1287,
+            218
+          ],
+          "source_crop": [
+            1195,
+            18,
+            1289,
+            220
+          ],
+          "source_feet": [
+            1253.0,
+            218
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            36
+          ],
+          "scaled_size": [
+            17,
+            36
+          ],
+          "offset": [
+            22,
+            10
+          ],
+          "pixel_bounds": [
+            22,
+            10,
+            39,
+            46
+          ],
+          "tile_rgba_sha256": "7b3d0c6cc60a8f4e919a50c8a31b4eec2adf97c4109a26f2683bbc3dc3693cdb"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1403,
+            22,
+            1538,
+            218
+          ],
+          "source_crop": [
+            1401,
+            20,
+            1540,
+            220
+          ],
+          "source_feet": [
+            1470.5,
+            218
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            12,
+            36
+          ],
+          "scaled_size": [
+            25,
+            36
+          ],
+          "offset": [
+            20,
+            10
+          ],
+          "pixel_bounds": [
+            20,
+            10,
+            45,
+            46
+          ],
+          "tile_rgba_sha256": "09c716a74e8d822eb33c84b9f7358d095853c3d0ebf1748f7c17c7fc44d4cb81"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1646,
+            22,
+            1737,
+            219
+          ],
+          "source_crop": [
+            1644,
+            20,
+            1739,
+            221
+          ],
+          "source_feet": [
+            1712.0,
+            219
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            12,
+            36
+          ],
+          "scaled_size": [
+            17,
+            36
+          ],
+          "offset": [
+            20,
+            10
+          ],
+          "pixel_bounds": [
+            20,
+            10,
+            37,
+            46
+          ],
+          "tile_rgba_sha256": "ce7196b387d129e2938c6540d981bd048f57301d9bbe174edd128fdb71d451d2"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            974,
+            245,
+            1064,
+            438
+          ],
+          "source_crop": [
+            972,
+            243,
+            1066,
+            440
+          ],
+          "source_feet": [
+            1016.5,
+            438
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            35
+          ],
+          "scaled_size": [
+            17,
+            35
+          ],
+          "offset": [
+            24,
+            11
+          ],
+          "pixel_bounds": [
+            24,
+            11,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "0b258488f123b4d2cde1a334b499cb030e43137153894ce42a042386a7cbb244"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1197,
+            245,
+            1282,
+            438
+          ],
+          "source_crop": [
+            1195,
+            243,
+            1284,
+            440
+          ],
+          "source_feet": [
+            1245.0,
+            438
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            35
+          ],
+          "scaled_size": [
+            16,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ],
+          "pixel_bounds": [
+            23,
+            11,
+            39,
+            46
+          ],
+          "tile_rgba_sha256": "4ec5585e644c70be65beec34548a7e8d415a26c252bd05e45aa51014441304e4"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1373,
+            245,
+            1511,
+            435
+          ],
+          "source_crop": [
+            1371,
+            243,
+            1513,
+            437
+          ],
+          "source_feet": [
+            1465.45,
+            435
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            17,
+            35
+          ],
+          "scaled_size": [
+            26,
+            35
+          ],
+          "offset": [
+            15,
+            11
+          ],
+          "pixel_bounds": [
+            15,
+            11,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "d13919f383f100f9bfbe378f881a96f271578f6574ed44e80a55c53935513de1"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1638,
+            245,
+            1730,
+            438
+          ],
+          "source_crop": [
+            1636,
+            243,
+            1732,
+            440
+          ],
+          "source_feet": [
+            1686.0,
+            438
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            35
+          ],
+          "scaled_size": [
+            17,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ],
+          "pixel_bounds": [
+            23,
+            11,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "24848f318dd7e21133d5281f60b9fbad2c9fcfe45a2ec30692e0802367bd30e8"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            982,
+            467,
+            1072,
+            658
+          ],
+          "source_crop": [
+            980,
+            465,
+            1074,
+            660
+          ],
+          "source_feet": [
+            1023.5,
+            658
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            35
+          ],
+          "scaled_size": [
+            17,
+            35
+          ],
+          "offset": [
+            24,
+            11
+          ],
+          "pixel_bounds": [
+            24,
+            11,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "d13cd81287dcbbc84902dc294a56fef1d2b99b1b3f172055faaebb3d713a41a7"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1197,
+            468,
+            1291,
+            659
+          ],
+          "source_crop": [
+            1195,
+            466,
+            1293,
+            661
+          ],
+          "source_feet": [
+            1231.5,
+            659
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            7,
+            35
+          ],
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            25,
+            11
+          ],
+          "pixel_bounds": [
+            25,
+            11,
+            43,
+            46
+          ],
+          "tile_rgba_sha256": "b956817b96fa5da474b2a3cc439d3de024774801227cdc6c5d5bb533a958f031"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1416,
+            468,
+            1562,
+            656
+          ],
+          "source_crop": [
+            1414,
+            466,
+            1564,
+            658
+          ],
+          "source_feet": [
+            1440.5,
+            656
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            5,
+            35
+          ],
+          "scaled_size": [
+            27,
+            35
+          ],
+          "offset": [
+            27,
+            11
+          ],
+          "pixel_bounds": [
+            27,
+            11,
+            54,
+            46
+          ],
+          "tile_rgba_sha256": "bf77ce8960a9cbaaf047e1c751ca95424e1d4547277d0e9979a80901c323408e"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1638,
+            468,
+            1736,
+            658
+          ],
+          "source_crop": [
+            1636,
+            466,
+            1738,
+            660
+          ],
+          "source_feet": [
+            1668.5,
+            658
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            6,
+            35
+          ],
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            26,
+            11
+          ],
+          "pixel_bounds": [
+            26,
+            11,
+            44,
+            46
+          ],
+          "tile_rgba_sha256": "c6a081c498cb489944a5436153c12dcdbb9b02463d517aaabaf519e1832cd2c3"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            967,
+            686,
+            1065,
+            874
+          ],
+          "source_crop": [
+            965,
+            684,
+            1067,
+            876
+          ],
+          "source_feet": [
+            1020.0,
+            874
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            35
+          ],
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ],
+          "pixel_bounds": [
+            22,
+            11,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "86ca6c05e72de1593a8d48884789566153559146ae1494e692493e80d583ffb5"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1186,
+            685,
+            1285,
+            878
+          ],
+          "source_crop": [
+            1184,
+            683,
+            1287,
+            880
+          ],
+          "source_feet": [
+            1244.5,
+            878
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            11,
+            35
+          ],
+          "scaled_size": [
+            19,
+            35
+          ],
+          "offset": [
+            21,
+            11
+          ],
+          "pixel_bounds": [
+            21,
+            11,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "98beee601ca4f40198f9ee4ae6b5c394ad72c5d22f76e9be79fe1ebbd29e5f48"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1374,
+            685,
+            1518,
+            879
+          ],
+          "source_crop": [
+            1372,
+            683,
+            1520,
+            881
+          ],
+          "source_feet": [
+            1464.5,
+            879
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            17,
+            36
+          ],
+          "scaled_size": [
+            27,
+            36
+          ],
+          "offset": [
+            15,
+            10
+          ],
+          "pixel_bounds": [
+            16,
+            10,
+            42,
+            46
+          ],
+          "tile_rgba_sha256": "8026ea3763938540d8e27c449df7b59480fd1aaae3463bce3a378e58fba8f41c"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "young-diag-melee-source.png",
+          "source_bbox": [
+            1636,
+            686,
+            1733,
+            873
+          ],
+          "source_crop": [
+            1634,
+            684,
+            1735,
+            875
+          ],
+          "source_feet": [
+            1686.5,
+            873
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            34
+          ],
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ],
+          "pixel_bounds": [
+            23,
+            12,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "6683d1885ed52b35069f997787ce4817fe0ca9663208b4344a9383d78372d0a2"
+        }
+      ]
+    },
+    {
+      "id": "young-diag-strike",
+      "file": "web/assets/player-customization/young-diag-strike.png",
+      "sha256": "a7418f315f0f34313fa29efaa24e330a19d1922547e69a6760f30d8bba9fbc33",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            56,
+            22,
+            199,
+            218
+          ],
+          "source_crop": [
+            54,
+            20,
+            201,
+            220
+          ],
+          "source_feet": [
+            156.0,
+            218
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            18,
+            36
+          ],
+          "scaled_size": [
+            26,
+            36
+          ],
+          "offset": [
+            14,
+            10
+          ],
+          "pixel_bounds": [
+            14,
+            10,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "65045c036f73cb2860c3a80e31c4b6183206960781babec969cc6ce4f1758a68"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            322,
+            22,
+            447,
+            221
+          ],
+          "source_crop": [
+            320,
+            20,
+            449,
+            223
+          ],
+          "source_feet": [
+            374.0,
+            221
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            10,
+            37
+          ],
+          "scaled_size": [
+            23,
+            37
+          ],
+          "offset": [
+            22,
+            9
+          ],
+          "pixel_bounds": [
+            22,
+            9,
+            45,
+            46
+          ],
+          "tile_rgba_sha256": "ece7b547adb55d495f2de0a42a67b22d61e0658c38e250c25a3a08ce2dd123fc"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            511,
+            34,
+            707,
+            214
+          ],
+          "source_crop": [
+            509,
+            32,
+            709,
+            216
+          ],
+          "source_feet": [
+            577.0,
+            214
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            12,
+            33
+          ],
+          "scaled_size": [
+            36,
+            33
+          ],
+          "offset": [
+            20,
+            13
+          ],
+          "pixel_bounds": [
+            20,
+            13,
+            55,
+            46
+          ],
+          "tile_rgba_sha256": "907f0d3eab3183c3f2e767027670e03ef509f41bf02277d6a793ebd4dee03bf9"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            741,
+            22,
+            875,
+            218
+          ],
+          "source_crop": [
+            739,
+            20,
+            877,
+            220
+          ],
+          "source_feet": [
+            835.0,
+            218
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            17,
+            36
+          ],
+          "scaled_size": [
+            25,
+            36
+          ],
+          "offset": [
+            15,
+            10
+          ],
+          "pixel_bounds": [
+            15,
+            10,
+            39,
+            46
+          ],
+          "tile_rgba_sha256": "622311ca74f75077e00b500cabf09d02bf1c97d6651a85bc97645218c5768ba3"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            60,
+            248,
+            203,
+            440
+          ],
+          "source_crop": [
+            58,
+            246,
+            205,
+            442
+          ],
+          "source_feet": [
+            160.0,
+            440
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            18,
+            35
+          ],
+          "scaled_size": [
+            26,
+            35
+          ],
+          "offset": [
+            14,
+            11
+          ],
+          "pixel_bounds": [
+            14,
+            11,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "2253ddaec2adeb5b3e9abfd4c8b9d88e69cfedbb6dbbc352fb2cb517944bfd36"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            278,
+            249,
+            417,
+            440
+          ],
+          "source_crop": [
+            276,
+            247,
+            419,
+            442
+          ],
+          "source_feet": [
+            342.5,
+            440
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            12,
+            35
+          ],
+          "scaled_size": [
+            26,
+            35
+          ],
+          "offset": [
+            20,
+            11
+          ],
+          "pixel_bounds": [
+            21,
+            11,
+            46,
+            46
+          ],
+          "tile_rgba_sha256": "3ba8fb58515cf44030c5c5c4415f7ab5b4ca0917804a813d146ec61dee9b17e2"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            473,
+            262,
+            676,
+            435
+          ],
+          "source_crop": [
+            471,
+            260,
+            678,
+            437
+          ],
+          "source_feet": [
+            605.5,
+            435
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            24,
+            32
+          ],
+          "scaled_size": [
+            37,
+            32
+          ],
+          "offset": [
+            8,
+            14
+          ],
+          "pixel_bounds": [
+            8,
+            14,
+            45,
+            46
+          ],
+          "tile_rgba_sha256": "7314d6da7ba083d205358acea71efa7e36c47b5b686722801570d45823fabb38"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            729,
+            248,
+            873,
+            440
+          ],
+          "source_crop": [
+            727,
+            246,
+            875,
+            442
+          ],
+          "source_feet": [
+            823.5,
+            440
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            18,
+            35
+          ],
+          "scaled_size": [
+            27,
+            35
+          ],
+          "offset": [
+            14,
+            11
+          ],
+          "pixel_bounds": [
+            14,
+            11,
+            41,
+            46
+          ],
+          "tile_rgba_sha256": "fe0ad684e100bab838574eb6e90d1a6f5a3d96bcd50e42d72ba3f91059792995"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            89,
+            460,
+            223,
+            652
+          ],
+          "source_crop": [
+            87,
+            458,
+            225,
+            654
+          ],
+          "source_feet": [
+            136.0,
+            652
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            35
+          ],
+          "scaled_size": [
+            25,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ],
+          "pixel_bounds": [
+            23,
+            11,
+            48,
+            46
+          ],
+          "tile_rgba_sha256": "394ea97b7087519477d366396c92a2e72a444c9d515d1cd1eedce2a91826bff6"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            311,
+            460,
+            431,
+            649
+          ],
+          "source_crop": [
+            309,
+            458,
+            433,
+            651
+          ],
+          "source_feet": [
+            357.5,
+            649
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            35
+          ],
+          "scaled_size": [
+            22,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ],
+          "pixel_bounds": [
+            23,
+            11,
+            45,
+            46
+          ],
+          "tile_rgba_sha256": "0f2678fb3fb4a5297167989d8f855aed2764df0ceb1d2ad4a1ff8485b98fd582"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            500,
+            473,
+            718,
+            652
+          ],
+          "source_crop": [
+            498,
+            471,
+            720,
+            654
+          ],
+          "source_feet": [
+            578.5,
+            652
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            15,
+            33
+          ],
+          "scaled_size": [
+            40,
+            33
+          ],
+          "offset": [
+            17,
+            13
+          ],
+          "pixel_bounds": [
+            18,
+            13,
+            56,
+            46
+          ],
+          "tile_rgba_sha256": "2f018792e43accd674c95182d230aa59c31c79fd5c4a51dd758bc8f111a589db"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            769,
+            460,
+            910,
+            652
+          ],
+          "source_crop": [
+            767,
+            458,
+            912,
+            654
+          ],
+          "source_feet": [
+            817.95,
+            652
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            35
+          ],
+          "scaled_size": [
+            26,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ],
+          "pixel_bounds": [
+            23,
+            11,
+            48,
+            46
+          ],
+          "tile_rgba_sha256": "79e17b9db6ac664cd38a60b56241e2b2679c118a8ce196b1391d0caad4d5fe31"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            86,
+            686,
+            215,
+            873
+          ],
+          "source_crop": [
+            84,
+            684,
+            217,
+            875
+          ],
+          "source_feet": [
+            129.0,
+            873
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            34
+          ],
+          "scaled_size": [
+            24,
+            34
+          ],
+          "offset": [
+            24,
+            12
+          ],
+          "pixel_bounds": [
+            24,
+            12,
+            48,
+            46
+          ],
+          "tile_rgba_sha256": "8ef653d1f925ebedc6124428c5adabe530f66c744c7038cc58196f9a0ee9cb34"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            296,
+            675,
+            407,
+            872
+          ],
+          "source_crop": [
+            294,
+            673,
+            409,
+            874
+          ],
+          "source_feet": [
+            344.5,
+            872
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            9,
+            36
+          ],
+          "scaled_size": [
+            21,
+            36
+          ],
+          "offset": [
+            23,
+            10
+          ],
+          "pixel_bounds": [
+            23,
+            11,
+            43,
+            46
+          ],
+          "tile_rgba_sha256": "9ee004b599f521cb6773e481dcee165742d50d9b7ef950d332b884b3510dcc38"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            464,
+            696,
+            678,
+            873
+          ],
+          "source_crop": [
+            462,
+            694,
+            680,
+            875
+          ],
+          "source_feet": [
+            606.5,
+            873
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            26,
+            33
+          ],
+          "scaled_size": [
+            39,
+            33
+          ],
+          "offset": [
+            6,
+            13
+          ],
+          "pixel_bounds": [
+            7,
+            13,
+            45,
+            46
+          ],
+          "tile_rgba_sha256": "74fe7e363a10ed693f619c61bc03f211ff392527ecc1a72cb9e264e353734226"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "young-diag-strike-dash-source.png",
+          "source_bbox": [
+            767,
+            686,
+            903,
+            873
+          ],
+          "source_crop": [
+            765,
+            684,
+            905,
+            875
+          ],
+          "source_feet": [
+            807.0,
+            873
+          ],
+          "scale": 0.18,
+          "scaled_feet": [
+            8,
+            34
+          ],
+          "scaled_size": [
+            25,
+            34
+          ],
+          "offset": [
+            24,
+            12
+          ],
+          "pixel_bounds": [
+            24,
+            12,
+            49,
+            46
+          ],
+          "tile_rgba_sha256": "35150b242fe4d36bae920640bebff252d914148b0a6a7e86bdab6a99bae10a12"
+        }
+      ]
+    },
+    {
+      "id": "young-diag-dodge",
+      "file": "web/assets/player-customization/young-diag-dodge.png",
+      "sha256": "e80e2d856ad9e4fdd1cbd79edf9f6c229882d6cd8225a23d0ed1c1b3702cb45b",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            109,
+            35,
+            225,
+            299
+          ],
+          "source_crop": [
+            107,
+            33,
+            227,
+            301
+          ],
+          "source_feet": [
+            169.5,
+            299
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            8,
+            35
+          ],
+          "scaled_size": [
+            16,
+            35
+          ],
+          "offset": [
+            24,
+            11
+          ],
+          "pixel_bounds": [
+            24,
+            11,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "c3a09e925e700666026e31081c681eb93b8fd65a31fb4859113c57d78de2b957"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            384,
+            45,
+            548,
+            302
+          ],
+          "source_crop": [
+            382,
+            43,
+            550,
+            304
+          ],
+          "source_feet": [
+            472.0,
+            302
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            12,
+            34
+          ],
+          "scaled_size": [
+            22,
+            34
+          ],
+          "offset": [
+            20,
+            12
+          ],
+          "pixel_bounds": [
+            20,
+            12,
+            42,
+            46
+          ],
+          "tile_rgba_sha256": "1d3a492fc0ad49674a39394eb7714b8e3f8dee67a85c6f4f53402664df2d4241"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            666,
+            76,
+            885,
+            303
+          ],
+          "source_crop": [
+            664,
+            74,
+            887,
+            305
+          ],
+          "source_feet": [
+            844.5,
+            303
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            23,
+            30
+          ],
+          "scaled_size": [
+            29,
+            30
+          ],
+          "offset": [
+            9,
+            16
+          ],
+          "pixel_bounds": [
+            9,
+            16,
+            38,
+            46
+          ],
+          "tile_rgba_sha256": "41dc9e6f2b6cf5980c8c51567ab341a7b0277e1d1331d9ed9bc729ac10e5f0e5"
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            1007,
+            39,
+            1157,
+            302
+          ],
+          "source_crop": [
+            1005,
+            37,
+            1159,
+            304
+          ],
+          "source_feet": [
+            1112.0,
+            302
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            14,
+            35
+          ],
+          "scaled_size": [
+            20,
+            35
+          ],
+          "offset": [
+            18,
+            11
+          ],
+          "pixel_bounds": [
+            18,
+            11,
+            38,
+            46
+          ],
+          "tile_rgba_sha256": "d07978816300ca4b79890dadd0adda29beeaea4115990be14a6f30e3cd92f329"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            101,
+            347,
+            226,
+            604
+          ],
+          "source_crop": [
+            99,
+            345,
+            228,
+            606
+          ],
+          "source_feet": [
+            164.1,
+            604
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            9,
+            34
+          ],
+          "scaled_size": [
+            17,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ],
+          "pixel_bounds": [
+            23,
+            12,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "726b5e468dea73236e59b320f1dc70c85a4670979e430241d7fe4c58403a3e51"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            384,
+            355,
+            547,
+            608
+          ],
+          "source_crop": [
+            382,
+            353,
+            549,
+            610
+          ],
+          "source_feet": [
+            417.5,
+            608
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            5,
+            34
+          ],
+          "scaled_size": [
+            22,
+            34
+          ],
+          "offset": [
+            27,
+            12
+          ],
+          "pixel_bounds": [
+            27,
+            12,
+            49,
+            46
+          ],
+          "tile_rgba_sha256": "a7ab53911afd907c411dd75e83ab5d229d892074c7ae99418d92f5f5ff82d425"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            672,
+            389,
+            894,
+            608
+          ],
+          "source_crop": [
+            670,
+            387,
+            896,
+            610
+          ],
+          "source_feet": [
+            698.5,
+            608
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            4,
+            29
+          ],
+          "scaled_size": [
+            30,
+            29
+          ],
+          "offset": [
+            28,
+            17
+          ],
+          "pixel_bounds": [
+            28,
+            17,
+            58,
+            46
+          ],
+          "tile_rgba_sha256": "8ebcc851c909e61701be92ba830528621ba064f50d2914a677d8f113b5ed68b6"
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            1014,
+            350,
+            1167,
+            608
+          ],
+          "source_crop": [
+            1012,
+            348,
+            1169,
+            610
+          ],
+          "source_feet": [
+            1043.0,
+            608
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            4,
+            35
+          ],
+          "scaled_size": [
+            21,
+            35
+          ],
+          "offset": [
+            28,
+            11
+          ],
+          "pixel_bounds": [
+            28,
+            11,
+            49,
+            46
+          ],
+          "tile_rgba_sha256": "ab9e45ed3d476bf4a1940e733a50108cc3ab1e19abfeaa1892cbaa98ab328c79"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            119,
+            652,
+            224,
+            920
+          ],
+          "source_crop": [
+            117,
+            650,
+            226,
+            922
+          ],
+          "source_feet": [
+            166.0,
+            920
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            6,
+            36
+          ],
+          "scaled_size": [
+            14,
+            36
+          ],
+          "offset": [
+            26,
+            10
+          ],
+          "pixel_bounds": [
+            26,
+            10,
+            40,
+            46
+          ],
+          "tile_rgba_sha256": "13cc5de72fcecf56890c757b5e743cace8978d3337dfdf44b3762e350d6f75e8"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            376,
+            661,
+            545,
+            920
+          ],
+          "source_crop": [
+            374,
+            659,
+            547,
+            922
+          ],
+          "source_feet": [
+            395.5,
+            920
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            3,
+            35
+          ],
+          "scaled_size": [
+            23,
+            35
+          ],
+          "offset": [
+            29,
+            11
+          ],
+          "pixel_bounds": [
+            29,
+            11,
+            52,
+            46
+          ],
+          "tile_rgba_sha256": "d32a07c255265e52894bbf4c33c8548b17b25776e5e06db6e061728478ec8425"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            665,
+            694,
+            878,
+            915
+          ],
+          "source_crop": [
+            663,
+            692,
+            880,
+            917
+          ],
+          "source_feet": [
+            685.0,
+            915
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            3,
+            30
+          ],
+          "scaled_size": [
+            29,
+            30
+          ],
+          "offset": [
+            29,
+            16
+          ],
+          "pixel_bounds": [
+            29,
+            16,
+            58,
+            46
+          ],
+          "tile_rgba_sha256": "1558b0237036faf6b80c0e1bffa2630b809d7aea20fb41c8408d8dffbe2f40dd"
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            1008,
+            652,
+            1157,
+            917
+          ],
+          "source_crop": [
+            1006,
+            650,
+            1159,
+            919
+          ],
+          "source_feet": [
+            1059.5,
+            917
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            7,
+            36
+          ],
+          "scaled_size": [
+            20,
+            36
+          ],
+          "offset": [
+            25,
+            10
+          ],
+          "pixel_bounds": [
+            25,
+            10,
+            45,
+            46
+          ],
+          "tile_rgba_sha256": "b6981d7cadb82ab80cfed5f7843f80c875eae628fe073e4fc3642f7d90db3e82"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            99,
+            961,
+            208,
+            1225
+          ],
+          "source_crop": [
+            97,
+            959,
+            210,
+            1227
+          ],
+          "source_feet": [
+            155.5,
+            1225
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            8,
+            35
+          ],
+          "scaled_size": [
+            15,
+            35
+          ],
+          "offset": [
+            24,
+            11
+          ],
+          "pixel_bounds": [
+            24,
+            11,
+            39,
+            46
+          ],
+          "tile_rgba_sha256": "2c331c8dff4ca9389cedffbaaec294b10616754f1e0a952b307ef4bee69d5720"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            374,
+            967,
+            535,
+            1226
+          ],
+          "source_crop": [
+            372,
+            965,
+            537,
+            1228
+          ],
+          "source_feet": [
+            497.5,
+            1226
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            17,
+            35
+          ],
+          "scaled_size": [
+            22,
+            35
+          ],
+          "offset": [
+            15,
+            11
+          ],
+          "pixel_bounds": [
+            15,
+            11,
+            37,
+            46
+          ],
+          "tile_rgba_sha256": "a7991ca7b62b3cd9300343a1cc4ccc002c21a246310865735c5d3b1fb3ea40d3"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            658,
+            999,
+            879,
+            1231
+          ],
+          "source_crop": [
+            656,
+            997,
+            881,
+            1233
+          ],
+          "source_feet": [
+            861.25,
+            1231
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            27,
+            31
+          ],
+          "scaled_size": [
+            30,
+            31
+          ],
+          "offset": [
+            5,
+            15
+          ],
+          "pixel_bounds": [
+            5,
+            15,
+            35,
+            46
+          ],
+          "tile_rgba_sha256": "02ff99e310643b470435fd7469784e90c346d4cbe32b3379194c216fa5508216"
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "young-diag-dodge-source.png",
+          "source_bbox": [
+            1012,
+            964,
+            1157,
+            1231
+          ],
+          "source_crop": [
+            1010,
+            962,
+            1159,
+            1233
+          ],
+          "source_feet": [
+            1128.5,
+            1231
+          ],
+          "scale": 0.132,
+          "scaled_feet": [
+            16,
+            36
+          ],
+          "scaled_size": [
+            20,
+            36
+          ],
+          "offset": [
+            16,
+            10
+          ],
+          "pixel_bounds": [
+            16,
+            10,
+            36,
+            46
+          ],
+          "tile_rgba_sha256": "53165dbb5d68e4e850780b10e84e3db1fd93450b30def2a4bc176a1193da9032"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    "down_right",
+    "down_left",
+    "up_right",
+    "up_left"
+  ],
+  "total_frames": 80,
+  "coverage": "walk: idle + three unique gait poses; strike/punch/kick/dodge all four unique chronological action phases; posture/mounted separate existing cardinal fallback by renderer, not newly authored here"
+}

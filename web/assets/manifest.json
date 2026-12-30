@@ -4397,6 +4397,286 @@
       "collision": "content/tay_bac_lo.json authored footprint or blocker",
       "source_manifest": "web/assets/northwest-roadside-art-manifest.json",
       "sha256": "8d3be58271e9f72953ccec624adc7711a4cfbba9539da4c59810f4d4cfb2dce7"
+    },
+    {
+      "file": "player-customization/elder-diag-walk.png",
+      "width": 128,
+      "height": 160,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        16,
+        38
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/elder-diagonal-manifest.json",
+      "sha256": "64c2d8f83f24d48107d15c38dede22848b6179dc0603d84d7190233918029f31"
+    },
+    {
+      "file": "player-customization/elder-diag-strike.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/elder-diagonal-manifest.json",
+      "sha256": "cd3f630204aa0b0b87e44e5a0dd59dd20839c6a82037dfd4ac00dbb971a0b157"
+    },
+    {
+      "file": "player-customization/elder-diag-dodge.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/elder-diagonal-manifest.json",
+      "sha256": "038463b6d57d388f71afe86bde738369f9f41797f885321ae8c421f0728cf4f8"
+    },
+    {
+      "file": "player-customization/elder-diag-punch.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/elder-diagonal-manifest.json",
+      "sha256": "2e93a3e047be6a55de04e42db206b901a25ea982a4254c65c086ab9e652ff3c6"
+    },
+    {
+      "file": "player-customization/elder-diag-kick.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/elder-diagonal-manifest.json",
+      "sha256": "2a7ecdc353b4c504bd6b77a98f22d118c65cfba925fd927c11e34d8e58d96e43"
+    },
+    {
+      "file": "player-customization/female-sage-diag-walk.png",
+      "width": 128,
+      "height": 160,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        16,
+        38
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/female-sage-diag-manifest.json",
+      "sha256": "e52f12bb86a28ec4231b44ba9fc9b1532997c37c28e991d2cdf23aeb10e83538"
+    },
+    {
+      "file": "player-customization/female-sage-diag-punch.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/female-sage-diag-manifest.json",
+      "sha256": "14119db1f3eb0da16b04993c16d749f0fb6e0cdcdf13fef0f39e96b2dff75064"
+    },
+    {
+      "file": "player-customization/female-sage-diag-kick.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/female-sage-diag-manifest.json",
+      "sha256": "a0ba75b316a35fb232b9f58c1b726bf0a95c77429832ab1e546129bb23343d69"
+    },
+    {
+      "file": "player-customization/female-sage-diag-strike.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/female-sage-diag-manifest.json",
+      "sha256": "565786ab5d59560e0828675b4ce6a5d1d3a896144fc1ec77ef4da6bc037a9014"
+    },
+    {
+      "file": "player-customization/female-sage-diag-dodge.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/female-sage-diag-manifest.json",
+      "sha256": "e9caf022b6b15f91a4c07f71b1726a05495aa15520f1a389b00fa31de50fa7c1"
+    },
+    {
+      "file": "player-customization/van-du-diag-walk.png",
+      "width": 128,
+      "height": 160,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        16,
+        38
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/van-du-diag-manifest.json",
+      "sha256": "7c324d73b8848520bad07215e63758ae059177ed2c6b0d6cb7b7194dd4aedf92"
+    },
+    {
+      "file": "player-customization/van-du-diag-strike.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/van-du-diag-manifest.json",
+      "sha256": "23724e37eedc18098d9d900e859a63c0771ae01cc8cf73723036cd438bad4ed9"
+    },
+    {
+      "file": "player-customization/van-du-diag-punch.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/van-du-diag-manifest.json",
+      "sha256": "8993fe5e1c62138452e5b4cfaed74e4ba63c650243cf176871122a27280e9245"
+    },
+    {
+      "file": "player-customization/van-du-diag-kick.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/van-du-diag-manifest.json",
+      "sha256": "2acc6bb87b4c063a3e78cd53c9dc8ce123998d2b83f510895e5079b404f777e0"
+    },
+    {
+      "file": "player-customization/van-du-diag-dodge.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/van-du-diag-manifest.json",
+      "sha256": "cf23cd3e89467b311334a2a81edbb190c14072b6bacace40e024072f7640f3d2"
+    },
+    {
+      "file": "player-customization/young-diag-walk.png",
+      "width": 128,
+      "height": 160,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        16,
+        38
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/young-diagonal-manifest.json",
+      "sha256": "00afca29b553484c18ecc32f896a928f51f5153195cd9a2eacfdb3505e17c33b"
+    },
+    {
+      "file": "player-customization/young-diag-punch.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/young-diagonal-manifest.json",
+      "sha256": "fc30a12267877b2875ac014094407600f058da710046dcff493b22d8ace1b5ac"
+    },
+    {
+      "file": "player-customization/young-diag-kick.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/young-diagonal-manifest.json",
+      "sha256": "ed3045dd30d98c34995c169a2e66476f403ebfdb0f9cdfd79f8a64587bdb6f6d"
+    },
+    {
+      "file": "player-customization/young-diag-strike.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/young-diagonal-manifest.json",
+      "sha256": "a7418f315f0f34313fa29efaa24e330a19d1922547e69a6760f30d8bba9fbc33"
+    },
+    {
+      "file": "player-customization/young-diag-dodge.png",
+      "width": 256,
+      "height": 256,
+      "alpha": true,
+      "source": "OpenAI ImageGen original diagonal poses; deterministic crop/alpha/nearest placement",
+      "anchor": [
+        32,
+        46
+      ],
+      "collision": "unchanged authoritative player footprint",
+      "source_manifest": "web/assets/player-customization/young-diagonal-manifest.json",
+      "sha256": "e80e2d856ad9e4fdd1cbd79edf9f6c229882d6cd8225a23d0ed1c1b3702cb45b"
     }
   ]
 }

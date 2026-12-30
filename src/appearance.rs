@@ -4,10 +4,17 @@ use serde::{Deserialize, Deserializer, Serialize};
 use std::sync::OnceLock;
 pub const DEFAULT_PRESET: &str = "male_adult_van_du";
 #[derive(Debug,Clone,Serialize,Deserialize)]
+pub struct DiagonalArt {
+    pub walk:String,pub walk_columns:u8,pub idle_column:u8,pub walk_sequence:Vec<u8>,
+    pub strike:String,pub punch:String,pub kick:String,pub dodge:String,
+}
+#[derive(Debug,Clone,Serialize,Deserialize)]
 pub struct AppearanceArt {
     pub portrait:String,pub walk:String,pub walk_columns:u8,pub idle_column:u8,pub walk_sequence:Vec<u8>,
     pub strike:String,pub punch:String,pub kick:String,pub dodge:String,pub posture:String,
     pub horse:String,pub flying_sword:String,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub diagonal:Option<DiagonalArt>,
 }
 #[derive(Debug,Clone,Serialize,Deserialize)]
 pub struct Preset {

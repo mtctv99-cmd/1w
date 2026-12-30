@@ -1,0 +1,2133 @@
+{
+  "schema_version": 1,
+  "preset_id": "male_elder_taoist",
+  "generation": "OpenAI built-in ImageGen",
+  "source_processing": "component crops, fixed nearest-neighbor scales, transparent anchor padding only",
+  "base_commit": "b7dc95da0070c77a1b2bded69c14ecc42f02420e",
+  "sources": {
+    "elder-diag-melee-source.png": "3dc541c1831cc11978af89683c26ccfba773ad991df05d1a2169adcc43b92e9f",
+    "elder-diag-nw-corrections-source.png": "75466b18636f620d416b8c999d7b5881131d605e77ab22ece7e61607968752c6",
+    "elder-diag-strike-dash-source.png": "bf7f8de0327f94622b9f48b501860289b05d4d6daa23a8491e30beac6d6c6211",
+    "elder-diag-walk-source.png": "2b6164ebd9655a8fc4380486544e0f255fd64570816411c2c9a65ab6b6f7b0d8"
+  },
+  "rows": [
+    "down_right",
+    "down_left",
+    "up_right",
+    "up_left"
+  ],
+  "assets": [
+    {
+      "id": "elder-diag-walk",
+      "file": "web/assets/player-customization/elder-diag-walk.png",
+      "sha256": "64c2d8f83f24d48107d15c38dede22848b6179dc0603d84d7190233918029f31",
+      "cell": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        38
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            113,
+            18,
+            246,
+            302
+          ],
+          "source_feet": [
+            182.5,
+            300
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            16,
+            34
+          ],
+          "offset": [
+            8,
+            4
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            386,
+            18,
+            529,
+            302
+          ],
+          "source_feet": [
+            476.0,
+            300
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            17,
+            34
+          ],
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            673,
+            18,
+            815,
+            298
+          ],
+          "source_feet": [
+            752.5,
+            296
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            17,
+            34
+          ],
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            954,
+            19,
+            1102,
+            304
+          ],
+          "source_feet": [
+            1068.0,
+            302
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            2,
+            4
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            96,
+            339,
+            230,
+            616
+          ],
+          "source_feet": [
+            159.5,
+            614
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            16,
+            33
+          ],
+          "offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            370,
+            339,
+            522,
+            616
+          ],
+          "source_feet": [
+            429.45,
+            614
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            665,
+            339,
+            810,
+            616
+          ],
+          "source_feet": [
+            725.9,
+            614
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            17,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            956,
+            339,
+            1102,
+            616
+          ],
+          "source_feet": [
+            1016.5,
+            614
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            9,
+            5
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            106,
+            658,
+            231,
+            929
+          ],
+          "source_feet": [
+            178.5,
+            927
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            15,
+            33
+          ],
+          "offset": [
+            7,
+            5
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            378,
+            657,
+            537,
+            921
+          ],
+          "source_feet": [
+            453.0,
+            919
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            19,
+            32
+          ],
+          "offset": [
+            7,
+            6
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            673,
+            657,
+            808,
+            925
+          ],
+          "source_feet": [
+            739.0,
+            923
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            16,
+            32
+          ],
+          "offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            966,
+            657,
+            1117,
+            929
+          ],
+          "source_feet": [
+            1008.05,
+            927
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            18,
+            33
+          ],
+          "offset": [
+            11,
+            5
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            101,
+            978,
+            237,
+            1259
+          ],
+          "source_feet": [
+            169.5,
+            1257
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            16,
+            34
+          ],
+          "offset": [
+            8,
+            4
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            376,
+            979,
+            524,
+            1263
+          ],
+          "source_feet": [
+            467.0,
+            1261
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            668,
+            979,
+            809,
+            1263
+          ],
+          "source_feet": [
+            744.6,
+            1261
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            17,
+            34
+          ],
+          "offset": [
+            7,
+            4
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "elder-diag-walk-source.png",
+          "source_crop": [
+            961,
+            979,
+            1105,
+            1266
+          ],
+          "source_feet": [
+            1052.5,
+            1264
+          ],
+          "scale": 0.12,
+          "scaled_size": [
+            17,
+            34
+          ],
+          "offset": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elder-diag-strike",
+      "file": "web/assets/player-customization/elder-diag-strike.png",
+      "sha256": "cd3f630204aa0b0b87e44e5a0dd59dd20839c6a82037dfd4ac00dbb971a0b157",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            50,
+            13,
+            181,
+            218
+          ],
+          "source_feet": [
+            107.0,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            24,
+            37
+          ],
+          "offset": [
+            22,
+            9
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            278,
+            15,
+            411,
+            215
+          ],
+          "source_feet": [
+            352.0,
+            213
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            24,
+            36
+          ],
+          "offset": [
+            19,
+            10
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            499,
+            22,
+            673,
+            214
+          ],
+          "source_feet": [
+            561.5,
+            212
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            31,
+            35
+          ],
+          "offset": [
+            21,
+            11
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            725,
+            14,
+            849,
+            218
+          ],
+          "source_feet": [
+            775.0,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            22,
+            37
+          ],
+          "offset": [
+            23,
+            9
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            32,
+            239,
+            163,
+            436
+          ],
+          "source_feet": [
+            85.5,
+            434
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            24,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            260,
+            242,
+            404,
+            433
+          ],
+          "source_feet": [
+            342.0,
+            431
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            26,
+            34
+          ],
+          "offset": [
+            17,
+            12
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            440,
+            241,
+            648,
+            433
+          ],
+          "source_feet": [
+            575.75,
+            431
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            37,
+            35
+          ],
+          "offset": [
+            8,
+            11
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            707,
+            242,
+            833,
+            435
+          ],
+          "source_feet": [
+            758.5,
+            433
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            23,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            52,
+            461,
+            193,
+            653
+          ],
+          "source_feet": [
+            128.5,
+            651
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            25,
+            35
+          ],
+          "offset": [
+            18,
+            11
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            269,
+            458,
+            400,
+            652
+          ],
+          "source_feet": [
+            324.0,
+            650
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            24,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            474,
+            465,
+            689,
+            652
+          ],
+          "source_feet": [
+            539.5,
+            650
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            39,
+            34
+          ],
+          "offset": [
+            20,
+            12
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            724,
+            462,
+            857,
+            653
+          ],
+          "source_feet": [
+            795.5,
+            651
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            24,
+            34
+          ],
+          "offset": [
+            19,
+            12
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            63,
+            29,
+            283,
+            340
+          ],
+          "source_feet": [
+            163.0,
+            338
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            25,
+            36
+          ],
+          "offset": [
+            21,
+            10
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            404,
+            30,
+            655,
+            343
+          ],
+          "source_feet": [
+            570.5,
+            341
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            29,
+            36
+          ],
+          "offset": [
+            13,
+            10
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            745,
+            33,
+            1048,
+            346
+          ],
+          "source_feet": [
+            970.5,
+            344
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            35,
+            36
+          ],
+          "offset": [
+            6,
+            10
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            1158,
+            33,
+            1391,
+            346
+          ],
+          "source_feet": [
+            1334.1,
+            344
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            27,
+            36
+          ],
+          "offset": [
+            12,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elder-diag-dodge",
+      "file": "web/assets/player-customization/elder-diag-dodge.png",
+      "sha256": "038463b6d57d388f71afe86bde738369f9f41797f885321ae8c421f0728cf4f8",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            959,
+            18,
+            1068,
+            218
+          ],
+          "source_feet": [
+            1013.0,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            20,
+            36
+          ],
+          "offset": [
+            22,
+            10
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1153,
+            36,
+            1301,
+            218
+          ],
+          "source_feet": [
+            1230.0,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            27,
+            33
+          ],
+          "offset": [
+            18,
+            13
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1362,
+            78,
+            1531,
+            217
+          ],
+          "source_feet": [
+            1433.5,
+            215
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            30,
+            25
+          ],
+          "offset": [
+            19,
+            21
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1625,
+            17,
+            1736,
+            218
+          ],
+          "source_feet": [
+            1681.5,
+            216
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            20,
+            36
+          ],
+          "offset": [
+            22,
+            10
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            953,
+            241,
+            1052,
+            435
+          ],
+          "source_feet": [
+            1000.0,
+            433
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1140,
+            258,
+            1306,
+            437
+          ],
+          "source_feet": [
+            1224.15,
+            435
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            30,
+            32
+          ],
+          "offset": [
+            17,
+            14
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1367,
+            303,
+            1539,
+            437
+          ],
+          "source_feet": [
+            1440.75,
+            435
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            31,
+            24
+          ],
+          "offset": [
+            19,
+            22
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1616,
+            241,
+            1717,
+            435
+          ],
+          "source_feet": [
+            1664.0,
+            433
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            18,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            947,
+            464,
+            1049,
+            653
+          ],
+          "source_feet": [
+            1000.5,
+            651
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            18,
+            34
+          ],
+          "offset": [
+            23,
+            12
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1141,
+            476,
+            1291,
+            651
+          ],
+          "source_feet": [
+            1196.0,
+            649
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            27,
+            32
+          ],
+          "offset": [
+            22,
+            14
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1355,
+            519,
+            1529,
+            653
+          ],
+          "source_feet": [
+            1444.5,
+            651
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            31,
+            24
+          ],
+          "offset": [
+            16,
+            22
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1616,
+            462,
+            1721,
+            653
+          ],
+          "source_feet": [
+            1668.5,
+            651
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            19,
+            34
+          ],
+          "offset": [
+            22,
+            12
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            938,
+            682,
+            1060,
+            879
+          ],
+          "source_feet": [
+            995.0,
+            877
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            22,
+            35
+          ],
+          "offset": [
+            22,
+            11
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1152,
+            692,
+            1288,
+            879
+          ],
+          "source_feet": [
+            1224.5,
+            877
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            24,
+            34
+          ],
+          "offset": [
+            19,
+            12
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1357,
+            732,
+            1531,
+            879
+          ],
+          "source_feet": [
+            1448.0,
+            877
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            31,
+            26
+          ],
+          "offset": [
+            16,
+            20
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "elder-diag-strike-dash-source.png",
+          "source_crop": [
+            1605,
+            681,
+            1726,
+            879
+          ],
+          "source_feet": [
+            1666.1,
+            877
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            22,
+            36
+          ],
+          "offset": [
+            21,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elder-diag-punch",
+      "file": "web/assets/player-customization/elder-diag-punch.png",
+      "sha256": "2e93a3e047be6a55de04e42db206b901a25ea982a4254c65c086ab9e652ff3c6",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            79,
+            17,
+            192,
+            224
+          ],
+          "source_feet": [
+            133.0,
+            222
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            20,
+            37
+          ],
+          "offset": [
+            22,
+            9
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            296,
+            17,
+            415,
+            222
+          ],
+          "source_feet": [
+            353.0,
+            220
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            21,
+            37
+          ],
+          "offset": [
+            22,
+            9
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            511,
+            20,
+            648,
+            220
+          ],
+          "source_feet": [
+            573.0,
+            218
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            25,
+            36
+          ],
+          "offset": [
+            21,
+            10
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            734,
+            18,
+            859,
+            224
+          ],
+          "source_feet": [
+            792.0,
+            222
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            22,
+            37
+          ],
+          "offset": [
+            22,
+            9
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            70,
+            238,
+            175,
+            438
+          ],
+          "source_feet": [
+            120.25,
+            436
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            19,
+            36
+          ],
+          "offset": [
+            23,
+            10
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            277,
+            238,
+            403,
+            438
+          ],
+          "source_feet": [
+            346.0,
+            436
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            23,
+            36
+          ],
+          "offset": [
+            19,
+            10
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            476,
+            239,
+            628,
+            437
+          ],
+          "source_feet": [
+            570.0,
+            435
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            27,
+            36
+          ],
+          "offset": [
+            15,
+            10
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            729,
+            239,
+            842,
+            438
+          ],
+          "source_feet": [
+            787.5,
+            436
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            20,
+            36
+          ],
+          "offset": [
+            22,
+            10
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            63,
+            458,
+            172,
+            660
+          ],
+          "source_feet": [
+            129.0,
+            658
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            20,
+            36
+          ],
+          "offset": [
+            20,
+            10
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            283,
+            458,
+            406,
+            660
+          ],
+          "source_feet": [
+            349.0,
+            658
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            22,
+            36
+          ],
+          "offset": [
+            20,
+            10
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            503,
+            458,
+            661,
+            658
+          ],
+          "source_feet": [
+            559.5,
+            656
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            28,
+            36
+          ],
+          "offset": [
+            22,
+            10
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            724,
+            459,
+            842,
+            660
+          ],
+          "source_feet": [
+            790.0,
+            658
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            21,
+            36
+          ],
+          "offset": [
+            20,
+            10
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            121,
+            392,
+            284,
+            701
+          ],
+          "source_feet": [
+            201.6,
+            699
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            19,
+            36
+          ],
+          "offset": [
+            23,
+            10
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            462,
+            395,
+            664,
+            713
+          ],
+          "source_feet": [
+            613.0,
+            711
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            23,
+            37
+          ],
+          "offset": [
+            15,
+            9
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            798,
+            397,
+            1038,
+            710
+          ],
+          "source_feet": [
+            981.5,
+            708
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            28,
+            36
+          ],
+          "offset": [
+            11,
+            10
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            1202,
+            397,
+            1383,
+            703
+          ],
+          "source_feet": [
+            1334.0,
+            701
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            21,
+            35
+          ],
+          "offset": [
+            17,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elder-diag-kick",
+      "file": "web/assets/player-customization/elder-diag-kick.png",
+      "sha256": "2a7ecdc353b4c504bd6b77a98f22d118c65cfba925fd927c11e34d8e58d96e43",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        46
+      ],
+      "rows": [
+        "down_right",
+        "down_left",
+        "up_right",
+        "up_left"
+      ],
+      "columns": 4,
+      "frames": [
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 0,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            966,
+            17,
+            1079,
+            224
+          ],
+          "source_feet": [
+            1020.0,
+            222
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            20,
+            37
+          ],
+          "offset": [
+            22,
+            9
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 1,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1180,
+            17,
+            1302,
+            224
+          ],
+          "source_feet": [
+            1250.5,
+            222
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            22,
+            37
+          ],
+          "offset": [
+            19,
+            9
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 2,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1401,
+            17,
+            1537,
+            224
+          ],
+          "source_feet": [
+            1466.5,
+            222
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            24,
+            37
+          ],
+          "offset": [
+            20,
+            9
+          ]
+        },
+        {
+          "facing": "down_right",
+          "row": 0,
+          "column": 3,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1619,
+            17,
+            1746,
+            223
+          ],
+          "source_feet": [
+            1692.0,
+            221
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            23,
+            37
+          ],
+          "offset": [
+            19,
+            9
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 0,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            958,
+            238,
+            1062,
+            439
+          ],
+          "source_feet": [
+            1008.0,
+            437
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            19,
+            36
+          ],
+          "offset": [
+            23,
+            10
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 1,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1169,
+            238,
+            1287,
+            440
+          ],
+          "source_feet": [
+            1235.5,
+            438
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            21,
+            36
+          ],
+          "offset": [
+            20,
+            10
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 2,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1357,
+            238,
+            1518,
+            441
+          ],
+          "source_feet": [
+            1455.0,
+            439
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            29,
+            37
+          ],
+          "offset": [
+            14,
+            9
+          ]
+        },
+        {
+          "facing": "down_left",
+          "row": 1,
+          "column": 3,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1617,
+            239,
+            1734,
+            441
+          ],
+          "source_feet": [
+            1676.55,
+            439
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            21,
+            36
+          ],
+          "offset": [
+            21,
+            10
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 0,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            950,
+            458,
+            1059,
+            660
+          ],
+          "source_feet": [
+            1016.0,
+            658
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            20,
+            36
+          ],
+          "offset": [
+            20,
+            10
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 1,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1168,
+            457,
+            1296,
+            662
+          ],
+          "source_feet": [
+            1223.5,
+            660
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            23,
+            37
+          ],
+          "offset": [
+            22,
+            9
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 2,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1384,
+            457,
+            1549,
+            663
+          ],
+          "source_feet": [
+            1445.0,
+            661
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            30,
+            37
+          ],
+          "offset": [
+            21,
+            9
+          ]
+        },
+        {
+          "facing": "up_right",
+          "row": 2,
+          "column": 3,
+          "source": "elder-diag-melee-source.png",
+          "source_crop": [
+            1615,
+            459,
+            1733,
+            662
+          ],
+          "source_feet": [
+            1678.5,
+            660
+          ],
+          "scale": 0.18,
+          "scaled_size": [
+            21,
+            37
+          ],
+          "offset": [
+            21,
+            9
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 0,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            120,
+            755,
+            283,
+            1063
+          ],
+          "source_feet": [
+            199.0,
+            1061
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            19,
+            35
+          ],
+          "offset": [
+            23,
+            11
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 1,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            443,
+            755,
+            640,
+            1063
+          ],
+          "source_feet": [
+            562.1,
+            1061
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            23,
+            35
+          ],
+          "offset": [
+            18,
+            11
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 2,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            771,
+            758,
+            1007,
+            1066
+          ],
+          "source_feet": [
+            925.0,
+            1064
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            27,
+            35
+          ],
+          "offset": [
+            14,
+            11
+          ]
+        },
+        {
+          "facing": "up_left",
+          "row": 3,
+          "column": 3,
+          "source": "elder-diag-nw-corrections-source.png",
+          "source_crop": [
+            1190,
+            759,
+            1368,
+            1066
+          ],
+          "source_feet": [
+            1303.0,
+            1064
+          ],
+          "scale": 0.115,
+          "scaled_size": [
+            20,
+            35
+          ],
+          "offset": [
+            19,
+            11
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "diagonal_ground_assets_candidate",
+  "notes": "All 80 source-derived diagonal cels; NW strike/punch/kick replaced with upper-left-facing corrected original generation. Existing cardinal, mount and posture assets unchanged; mount/posture diagonal fallback in renderer may use corresponding same identity cardinal."
+}
