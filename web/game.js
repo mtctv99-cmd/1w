@@ -1,3 +1,5 @@
+import { poiActionAvailable } from "./interaction-hud.js";
+import { DashGesture } from "./dash-gesture.js";
 import { minimapProjection, miniPoint, inMiniView, minimapArrow } from "./minimap.js";
 import { MountAnimationLibrary } from "./mount-animation.js";
 import { QuickTap } from "./quick-tap.js";
@@ -14,7 +16,6 @@ const uiSettingsKey = "1w-ui-settings-v1";
 const uiDefaults = {
     minimapPosition: true,
     worldLabels: true,
-    journalOnStart: false,
     quickCast: true,
     keyboardAutoAim: false,
 };
@@ -1085,7 +1086,8 @@ function render(t) {
         const [gx, gy] = playerGlobal();
         let dx = gx - shownX, dy = gy - shownY;
         let prevX = shownX, prevY = shownY;
-        if (Math.hypot(dx, dy) > 100) {
+        const actualDash = state.effects.some(e => e.kind === "dodge" && e.ttl > 0);
+        if (Math.hypot(dx, dy) > 100 && !actualDash) {
             shownX = gx;
             shownY = gy;
         }
@@ -1824,8 +1826,8 @@ const skillInfo = () => {
             key: "Space",
             icon: "dodge",
             cd: "dodge",
-            duration: 0.8,
-            description: "Lướt theo hướng di chuyển (Space), tiêu hao thể lực; né đòn trong thời gian ngắn.",
+            duration: 1.3,
+            description: "Bấm-thả lướt 60px; giữ đến 0,75s rồi thả lướt tối đa 132px. Hướng theo joystick/WASD, tiêu hao thể lực.",
         },
         mount: {
             name: state.traversal?.mode && state.traversal.mode !== "ground" ? "Xuống" : "Ngự",
@@ -1878,31 +1880,26 @@ function nearestPoi() {
         return undefined;
     let best, nearest = 34;
     for (const p of loadedLocalPois(34)) {
-        if (state.exterior && p.kind === "gate" && stream.zones.some(z => z.zone_id === p.target_world))
-            continue;
         const d = dist(state.player.x, state.player.y, p.x, p.y);
-        if (d <= nearest) {
+        if (d < nearest || (!best && d === nearest)) {
             best = p;
             nearest = d;
         }
     }
     return best;
 }
+function actionablePoi(p) {
+    return poiActionAvailable(state, p, !!world.interior, stream.manifest?.zones.map(z => z.zone_id) ?? [], stream.zones.map(z => z.zone_id));
+}
 function nearbyTarget() {
-    if (!state || groundActionBlock(state))
+    if (!ready || zoneLoading || !state || groundActionBlock(state))
         return;
-    const poi = nearestPoi();
-    if (!ready || zoneLoading || !state)
-        return undefined;
     const ground = localGroundTarget(state);
     if (ground)
         return ground;
-    let nearest = poi
-        ? dist(state.player.x, state.player.y, poi.x, poi.y)
-        : 34.001;
-    let result = poi
-        ? { kind: "poi", object: poi }
-        : undefined;
+    const rawPoi = nearestPoi(), poi = rawPoi && actionablePoi(rawPoi) ? rawPoi : undefined;
+    let nearest = poi ? dist(state.player.x, state.player.y, poi.x, poi.y) : 34.001;
+    let result = poi ? { kind: "poi", object: poi } : undefined;
     for (const npc of state.npcs || []) {
         if (!currentSceneNpc(npc, state.world_id) || npc.carried_by || npcAgeGroup(npc) === "infant")
             continue;
@@ -2024,6 +2021,7 @@ function updateHotbar() {
             cd.style.height = h;
         setText(cd, rem > 0.2 ? rem.toFixed(1) : "");
     }
+    syncDashUi();
 }
 let quickSignature = "", quickPending = false;
 const quickContacts = new Set();
@@ -2065,7 +2063,7 @@ function refreshQuickItems() {
         const tap = new QuickTap(), viewport = () => innerWidth + "x" + innerHeight;
         quickContacts.add(tap);
         button.addEventListener("pointerdown", e => {
-            if (!aimActive() && e.button === 0)
+            if (!aimActive() && !dashGesture.active && e.button === 0)
                 tap.start(e.pointerId, e.clientX, e.clientY, state.world_id, viewport(), performance.now());
         });
         button.addEventListener("pointermove", e => tap.move(e.pointerId, e.clientX, e.clientY));
@@ -2077,7 +2075,7 @@ function refreshQuickItems() {
             const keyboard = e.detail === 0 && !pointer && !fromTouch;
             if (!keyboard && !tap.commit(pointer ? e.pointerId : undefined, state.world_id, viewport(), performance.now()))
                 return;
-            if (aimActive() || panel || worldMapDialog.open || zoneLoading || quickPending || button.disabled)
+            if (aimActive() || dashGesture.active || panel || worldMapDialog.open || zoneLoading || quickPending || button.disabled)
                 return;
             quickPending = true;
             refreshQuickItems();
@@ -2123,40 +2121,60 @@ function hud() {
         setText($("worldClock"), clock.compact);
         setAttr($("worldClock"), "aria-label", clock.full);
     }
-    const nearby = nearbyTarget(), target = nearby?.object;
-    $("context").hidden = !target;
-    $("context").dataset.ground = String(nearby?.kind === "loot" || nearby?.kind === "corpse");
-    const interactText = groundActionBlock(state) ? (p.alive ? "Hạ ngự để tương tác" : "Cần hồi sinh") : nearby?.kind === "loot" ? "Nhặt" :
-        nearby?.kind === "corpse" ? "Thu lấy" :
-            nearby?.kind === "npc"
-                ? "Trò chuyện"
-                : nearby?.kind === "poi" && nearby.object.target_world
-                    ? ({ gate: "Qua cổng", door: "Qua cửa", stairs_up: "Lên tầng", stairs_down: "Xuống tầng" }[nearby.object.kind] || "Tương tác")
-                    : nearby?.kind === "poi" && nearby.object.kind === "rest"
-                        ? (p.resting ? "Ngừng nghỉ" : "Nghỉ ngơi")
-                        : "Tương tác";
-    setText($("mobileInteract"), interactText);
-    $("mobileInteract").disabled = !!groundActionBlock(state) || !target;
-    setAttr($("mobileInteract"), "aria-label", nearby?.kind === "loot" || nearby?.kind === "corpse" ? interactText : target && "name" in target ? `${interactText}: ${target.name}` : interactText);
+    // The live context is the only interaction affordance on the playfield.
+    // Nearby ground drops already carry actual Rust can_pickup/can_harvest.
+    const nearby = !panel && !worldMapDialog.open && !aimActive() ? nearbyTarget() : undefined;
+    const context = $("context");
+    context.hidden = !nearby;
+    context.dataset.ground = String(nearby?.kind === "loot" || nearby?.kind === "corpse");
+    let name = "", desc = "";
     if (nearby?.kind === "loot") {
-        setText($("contextName"), "Nhặt vật phẩm");
-        setText($("contextDesc"), describeLoot(nearby.object.payload, state.item_catalog ?? []));
+        name = "Nhặt vật phẩm";
+        desc = describeLoot(nearby.object.payload, state.item_catalog ?? []);
     }
     else if (nearby?.kind === "corpse") {
-        setText($("contextName"), "Thu lấy nguyên liệu");
-        setText($("contextDesc"), describeCorpse(nearby.object, state.item_catalog ?? []));
+        name = "Thu lấy nguyên liệu";
+        desc = describeCorpse(nearby.object, state.item_catalog ?? []);
     }
     else if (nearby?.kind === "npc") {
-        setText($("contextName"), `${nearby.object.name} · ${roleName(nearby.object)}`);
-        setText($("contextDesc"), npcActivity(nearby.object));
+        name = "Trò chuyện · " + nearby.object.name;
+        desc = npcActivity(nearby.object);
     }
     else if (nearby?.kind === "poi") {
-        const poi = nearby.object, remaining = state.resource_timers[poi.id];
-        setText($("contextName"), poi.name);
-        setText($("contextDesc"), remaining > 0
-            ? `Tài nguyên đang hồi phục · ${Math.ceil(remaining)}s`
-            : poi.description);
+        const poi = nearby.object;
+        switch (poi.kind) {
+            case "herb":
+                name = "Hái · " + poi.name;
+                break;
+            case "ore":
+                name = "Khai thác · " + poi.name;
+                break;
+            case "altar":
+                name = (p.meditating ? "Ngừng vận công" : "Vận công") + " · " + poi.name;
+                break;
+            case "rest":
+                name = p.resting ? "Ngừng nghỉ" : "Nghỉ tại giường";
+                break;
+            case "apothecary":
+                name = poi.id === "herb_npc" ? "Luyện đan · Bách Thảo Đường" : "Luyện đan";
+                break;
+            case "blacksmith":
+                name = poi.id === "forge_npc" ? "Luyện khí · Luyện Khí Phường" : "Luyện khí";
+                break;
+            case "trader":
+                name = "Giao dịch · " + (poi.name.split(" · ").at(-1) ?? poi.name);
+                break;
+            default:
+                name = poi.name;
+                break; // authored doorway/stair name already describes traversal
+        }
     }
+    setText($("contextName"), name);
+    setText($("contextDesc"), desc);
+    $("contextDesc").hidden = !desc;
+    setAttr(context, "title", nearby && "name" in nearby.object ? nearby.object.name : name);
+    context.dataset.targetKind = nearby?.kind ?? "";
+    context.dataset.targetId = nearby ? String(nearby.object.id) : "";
     $("death").hidden = p.alive;
     const deathStorage = $("deathStorage");
     if (!p.alive) {
@@ -2165,20 +2183,8 @@ function hud() {
             st?.last_drop?.cause === "death" ? storageRecoveryText(st) :
                 st && !st.artifact ? "Không có vật trữ. Có thể mua lại tại Trà Quán." : "");
     }
-    const last = state.logs.at(-1)?.id || 0;
-    if (last !== logId) {
-        logId = last;
-        const logs = $("logs");
-        const wasAtBottom = logs.scrollHeight - logs.clientHeight - logs.scrollTop < 24, priorScroll = logs.scrollTop;
-        logs.replaceChildren();
-        for (const l of state.logs.slice(-12)) {
-            const li = document.createElement("li");
-            li.className = l.kind === "item" ? "log-item" : l.kind;
-            li.textContent = l.text;
-            logs.append(li);
-        }
-        logs.scrollTop = wasAtBottom ? logs.scrollHeight : priorScroll;
-    }
+    if (panel === "guide")
+        refreshJournal();
     updateHotbar();
     refreshQuickItems();
     if (panel === "cult") {
@@ -2217,12 +2223,11 @@ function updateWorldLabels() {
     const crumb = $("zoneCrumb");
     if (crumb)
         setText(crumb, world.name);
-    setText($("zoneBadge"), world.name);
     $("zoneMini").textContent = world.name;
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = "Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-    document.title = `1W Alpha 0.15.0 · ${world.name}`;
+    document.title = `1W Alpha 0.16.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2252,6 +2257,7 @@ async function getJson(path) {
     return (await r.json());
 }
 function beginZoneLoad() {
+    cancelDashCharge();
     cancelCombatAim(true);
     mouseKnown = false;
     swordStrikeClock.clear();
@@ -2359,8 +2365,14 @@ async function setState(s) {
             miniDirty = true;
         }
     }
-    if (!state.player.alive)
+    if (!state.player.alive) {
         cancelCombatAim(true);
+        cancelDashCharge();
+    }
+    else if (state.traversal?.mode && state.traversal.mode !== "ground")
+        cancelDashCharge();
+    else if (dashGesture.active?.accepted && state.dodge_charge && !state.dodge_charge.charging)
+        cancelDashCharge(false);
     validateTargetLock();
     markConnected();
 }
@@ -2372,10 +2384,13 @@ function send(cmd, silent = false) {
     if (!ready || zoneLoading)
         return Promise.resolve(false);
     const epoch = zoneEpoch, owner = state.world_id;
+    const dashEpoch = dashInputEpoch;
     const next = commandTail.then(async () => {
         if (epoch !== zoneEpoch || zoneLoading)
             return false;
-        if (!["input", "mount", "save", "respawn"].includes(cmd.type)) {
+        if (["dodge_begin", "dodge_release"].includes(cmd.type) && dashEpoch !== dashInputEpoch)
+            return false;
+        if (!["input", "mount", "save", "respawn", "dodge_cancel"].includes(cmd.type)) {
             const why = groundActionBlock(state);
             if (why) {
                 if (!silent)
@@ -2386,7 +2401,7 @@ function send(cmd, silent = false) {
         if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse", "use_item", "mount", "equip_mount", "drop_item", "drop_equipment", "drop_storage", "buy_storage"].includes(cmd.type))
             return false;
         // A map view only allows zero movement commands (also used to poll state).
-        if (worldMapDialog.open &&
+        if (worldMapDialog.open && cmd.type !== "dodge_cancel" &&
             (cmd.type !== "input" || cmd.dx !== 0 || cmd.dy !== 0))
             return false;
         try {
@@ -2452,6 +2467,142 @@ const inputVector = () => {
     }
     return { dx, dy };
 };
+const dashGesture = new DashGesture();
+let dashInputEpoch = 0;
+const dashBeginPromises = new WeakMap();
+let dashPointerEl = null;
+let dashCommitInFlight = false;
+function dashSpace() { return state?.exterior?.space_id ?? state?.world_id ?? ""; }
+function rawDashDirection() {
+    const dx = (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0) + joystick.dx;
+    const dy = (keys.has("s") ? 1 : 0) - (keys.has("w") ? 1 : 0) + joystick.dy;
+    const n = Math.hypot(dx, dy);
+    return n > 0.001 ? { dx: dx / n, dy: dy / n } : { dx: 0, dy: 0 };
+}
+function fallbackDashDirection() {
+    const d = rawDashDirection();
+    if (Math.hypot(d.dx, d.dy) > 0)
+        return d;
+    const f = state.player.facing;
+    return { dx: f === "left" ? -1 : f === "right" ? 1 : 0, dy: f === "up" ? -1 : f === "down" ? 1 : 0 };
+}
+function syncDashUi() {
+    const button = document.querySelector('.skill[data-skill="dodge"]');
+    const meter = button?.querySelector(".dash-charge-meter");
+    const labelEl = button?.querySelector("span");
+    if (!button || !meter || !labelEl || !state)
+        return;
+    const d = state.dodge_charge, charging = !!dashGesture.active && !!d?.charging;
+    meter.hidden = !charging;
+    meter.style.setProperty("--dash-charge", String(d?.fraction ?? 0));
+    button.classList.toggle("dash-held", !!dashGesture.active);
+    if (charging) {
+        setText(labelEl, Math.round(d.distance_px) + "px");
+        button.setAttribute("aria-label", "Đang tụ lực lướt " + Math.round(d.distance_px) + " điểm");
+    }
+    else {
+        setText(labelEl, touchMode() ? "Lướt" : "Thân pháp");
+        button.setAttribute("aria-label", "Lướt · bấm-thả hoặc giữ Space");
+    }
+    if (charging) {
+        cv.dataset.dashCharging = "true";
+        cv.dataset.dashFraction = String(d.fraction);
+        cv.dataset.dashDistance = String(d.distance_px);
+        cv.dataset.dashCost = String(d.stamina_cost);
+    }
+    else {
+        delete cv.dataset.dashCharging;
+        delete cv.dataset.dashFraction;
+        delete cv.dataset.dashDistance;
+        delete cv.dataset.dashCost;
+    }
+}
+function releaseDashCapture(contact) {
+    const el = dashPointerEl;
+    dashPointerEl = null;
+    if (contact.source.kind === "pointer" && el?.hasPointerCapture(contact.source.id))
+        el.releasePointerCapture(contact.source.id);
+}
+function cancelDashCharge(notify = true) {
+    dashInputEpoch++;
+    const contact = dashGesture.cancel();
+    if (contact) {
+        releaseDashCapture(contact);
+        syncDashUi();
+    }
+    if (notify && (contact || state?.dodge_charge?.charging) && ready && !zoneLoading)
+        void send({ type: "dodge_cancel" }, true);
+}
+function startDash(source, el) {
+    if (!ready || zoneLoading || !state.player.alive || panel || worldMapDialog.open || dashCommitInFlight)
+        return false;
+    if (state.traversal?.mode && state.traversal.mode !== "ground") {
+        showToast("Xuống ngựa/kiếm trước khi lướt.");
+        return false;
+    }
+    if (state.dodge_charge && !state.dodge_charge.can_begin) {
+        showToast(state.dodge_charge.reason || "Thân pháp đang hồi.");
+        return false;
+    }
+    const d = fallbackDashDirection(), contact = dashGesture.start(source, dashSpace(), d, joystick.pointer);
+    if (!contact)
+        return false;
+    cancelCombatAim();
+    for (const q of quickContacts)
+        q.cancel();
+    if (source.kind === "pointer" && el) {
+        dashPointerEl = el;
+        try {
+            el.setPointerCapture(source.id);
+        }
+        catch {
+            cancelDashCharge(false);
+            return false;
+        }
+    }
+    const promise = state.dodge_charge ? send({ type: "dodge_begin", ...d }) : Promise.resolve(true);
+    dashBeginPromises.set(contact, promise);
+    void promise.then(ok => {
+        if (dashGesture.active !== contact)
+            return;
+        if (ok) {
+            dashGesture.accept(contact);
+            syncDashUi();
+        }
+        else
+            cancelDashCharge(false);
+    });
+    syncDashUi();
+    return true;
+}
+function releaseDash(source) {
+    const contact = dashGesture.release(source, dashSpace());
+    if (!contact)
+        return;
+    releaseDashCapture(contact);
+    const d = rawDashDirection(); // actual latest held keys/joystick; zero = Rust last charge direction
+    void (async () => {
+        const ok = await (dashBeginPromises.get(contact) ?? Promise.resolve(false));
+        if (!ok || dashGesture.active !== contact || contact.space !== dashSpace())
+            return;
+        if (!dashGesture.finish(contact))
+            return;
+        dashCommitInFlight = true;
+        syncDashUi();
+        try {
+            if (state.dodge_charge)
+                await send({ type: "dodge_release", ...d });
+            else
+                await send({ type: "dodge", ...(Math.hypot(d.dx, d.dy) > 0 ? d : contact.direction) });
+        }
+        finally {
+            dashCommitInFlight = false;
+            syncDashUi();
+        }
+    })();
+}
+function tapDash() { const source = { kind: "assistive" }; if (startDash(source))
+    releaseDash(source); }
 async function sendInput() {
     if (!ready || zoneLoading)
         return;
@@ -2501,7 +2652,7 @@ function aimTarget() {
 }
 function aimedPointer() { return { mode: "pointer", ...aimTarget() }; }
 function validCastSlot(slot, notify = true) {
-    if (!ready || zoneLoading || worldMapDialog.open || !state.player.alive)
+    if (!ready || zoneLoading || worldMapDialog.open || !state.player.alive || dashGesture.active)
         return false;
     if (state.traversal?.mode && state.traversal.mode !== "ground") {
         if (notify)
@@ -2599,6 +2750,7 @@ function useSkill(s, aim, source = "pointer") {
     if (!ready || zoneLoading || !state.player.alive || worldMapDialog.open)
         return;
     if (s === "mount") {
+        cancelDashCharge();
         if (state.traversal?.can_toggle) {
             cancelCombatAim();
             void send({ type: "mount" });
@@ -2611,20 +2763,14 @@ function useSkill(s, aim, source = "pointer") {
         showToast("Xuống ngựa/kiếm trước khi chiến đấu.");
         return;
     }
+    if (dashGesture.active && s !== "dodge")
+        return;
     if (isCastSlot(s)) {
         sendCast(s, aim ?? defaultCastAim(s, source));
         return;
     }
-    if (s === "dodge") {
-        const v = inputVector(), n = Math.hypot(v.dx, v.dy);
-        const facing = state.player.facing;
-        const dx = n ? v.dx / n : facing === "left" ? -1 : facing === "right" ? 1 : 0;
-        const dy = n ? v.dy / n : facing === "up" ? -1 : facing === "down" ? 1 : 0;
-        const [px, py] = playerGlobal();
-        if (!chunkReady(px, py) || !chunkReady(px + dx * 40, py + dy * 40))
-            return;
-        void send({ type: "dodge", dx, dy });
-    }
+    if (s === "dodge")
+        tapDash();
     else if (s === "pill")
         void send({ type: "use_item", item: "pill" });
 }
@@ -2716,7 +2862,7 @@ function drawCombatAim(c) {
     cv.dataset.aimRange = String(geo.radius);
 }
 async function interact() {
-    if (!ready || zoneLoading)
+    if (!ready || zoneLoading || panel || worldMapDialog.open || aimActive())
         return;
     const why = groundActionBlock(state);
     if (why) {
@@ -2725,7 +2871,7 @@ async function interact() {
     }
     const nearby = nearbyTarget();
     if (!nearby) {
-        showToast("Đến gần vật phẩm, xác yêu thú, NPC hoặc tài nguyên để tương tác.");
+        showToast("Không có thao tác khả dụng ở gần.");
         return;
     }
     if (nearby.kind === "loot") {
@@ -2747,16 +2893,14 @@ async function interact() {
             showToast(state.last_message);
             if ((state.npc_quests ?? []).some(quest => quest.npc_id === npcId && quest.status !== "completed")) {
                 guideNpc = npcId;
-                if (panel !== "guide")
-                    openPanel("guide");
+                openPanel("guide");
                 showGuideTasks(true);
             }
         }
         return;
     }
     const p = nearby.object;
-    if (["apothecary", "blacksmith", "trader"].includes(p.kind) &&
-        panel !== "craft")
+    if (["apothecary", "blacksmith", "trader"].includes(p.kind))
         openPanel("craft");
     await send({ type: "interact" });
 }
@@ -2793,6 +2937,7 @@ function openMap(trigger) {
     }
     if (!ready || zoneLoading)
         return;
+    cancelDashCharge();
     cancelCombatAim();
     worldMapReturnFocus = trigger ?? document.activeElement;
     keys.clear();
@@ -3639,17 +3784,43 @@ function initCraft() {
 let guideNpc = "";
 let questStructure = "";
 let pendingQuest = "";
-function showGuideTasks(tasks) {
+function refreshJournal() {
+    const logs = $("logs");
+    if (!logs)
+        return;
+    const last = state.logs.at(-1)?.id ?? 0;
+    if (last === logId)
+        return;
+    logId = last;
+    const wasAtBottom = logs.scrollHeight - logs.clientHeight - logs.scrollTop < 24, priorScroll = logs.scrollTop;
+    logs.replaceChildren();
+    for (const l of state.logs.slice(-12)) {
+        const li = document.createElement("li");
+        li.className = l.kind === "item" ? "log-item" : l.kind;
+        li.textContent = l.text;
+        logs.append(li);
+    }
+    if (!state.logs.length) {
+        const li = document.createElement("li");
+        li.textContent = "Chưa có hoạt động.";
+        logs.append(li);
+    }
+    logs.scrollTop = wasAtBottom ? logs.scrollHeight : priorScroll;
+}
+function showGuideSection(section) {
     const controls = $("guideControls");
     if (!controls)
         return;
-    controls.hidden = tasks;
-    $("guideTasks").hidden = !tasks;
-    setAttr($("guideControlsBtn"), "aria-pressed", String(!tasks));
-    setAttr($("guideTasksBtn"), "aria-pressed", String(tasks));
-    if (tasks)
+    for (const [key, id] of [["tasks", "guideTasks"], ["journal", "guideJournal"], ["controls", "guideControls"]]) {
+        $(id).hidden = key !== section;
+        setAttr($(id + "Btn"), "aria-pressed", String(key === section));
+    }
+    if (section === "tasks")
         refreshGuideTasks();
+    if (section === "journal")
+        refreshJournal();
 }
+function showGuideTasks(tasks) { showGuideSection(tasks ? "tasks" : "controls"); }
 function refreshGuideTasks() {
     const list = $("guideQuestList");
     if (!list || $("guideTasks").hidden)
@@ -3752,45 +3923,48 @@ function refreshGuideTasks() {
 }
 function initGuide() {
     $("panelBody").innerHTML = `
-    <div class="guide-tabs" role="group" aria-label="Nội dung trợ giúp">
-      <button id="guideControlsBtn" type="button" aria-controls="guideControls" aria-pressed="true">Hướng dẫn</button>
-      <button id="guideTasksBtn" type="button" aria-controls="guideTasks" aria-pressed="false">Nhiệm vụ</button>
+    <div class="guide-tabs" role="group" aria-label="Hành trình">
+      <button id="guideTasksBtn" type="button" aria-controls="guideTasks" aria-pressed="true">Nhiệm vụ</button>
+      <button id="guideJournalBtn" type="button" aria-controls="guideJournal" aria-pressed="false">Nhật ký</button>
+      <button id="guideControlsBtn" type="button" aria-controls="guideControls" aria-pressed="false">Điều khiển</button>
     </div>
-    <div id="guideControls">
-      <div class="section">
-        <h3>Điều khiển</h3>
-        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt, V ngự/xuống, 1 dùng Hồi Xuân Đan. Q, E, R, X dùng kỹ năng; Shift + chuột trái lên mục tiêu hợp lệ để khóa/bỏ khóa. Q/E/R/X ngắm chuột hoặc tùy chọn tự chọn địch trong Cài đặt; có thể giữ phím ngắm rồi thả. T vận công, M hoặc nhấn minimap để mở bản đồ. Nút cạnh minimap bật/thoát toàn màn hình nếu trình duyệt hỗ trợ. Lưu thủ công tại Chân dung → Cài đặt.</p>
-        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và bốn ô chiêu tùy chọn. Lướt và Ngự là hai nút riêng; chọn phương tiện và chiêu ở Chân dung → Kỹ năng; hạ ngự trước khi chiến đấu, tương tác hoặc vận công; dùng Hồi Xuân ở thanh vật phẩm nhanh bên phải hoặc Hành trang. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Nút cạnh minimap bật/thoát toàn màn hình nếu trình duyệt hỗ trợ. Lưu thủ công tại Chân dung → Cài đặt.</p>
-      </div>
-      <div class="section">
-        <h3>Chơi theo cách của bạn</h3>
-        <p><b>Tu luyện:</b> vận công để hấp thu linh khí; đánh quái không tăng tu vi. Linh Khê Đài và Tĩnh Mộc Đài giúp hấp thu nhanh hơn.</p>
-        <p><b>Thu thập và chế tạo:</b> đến gần dược liệu hoặc quặng rồi tương tác. Luyện đan tại Bách Thảo Đường, luyện khí tại Luyện Khí Phường, mua bán ở Trà Quán.</p>
-        <p><b>Vũ khí và kỹ năng:</b> đổi vũ khí trong Hành trang; đòn thường và Q thay đổi theo vũ khí. Mở Kỹ năng để học thêm chiêu bằng linh thạch.</p>
-        <p><b>Khám phá:</b> đi tiếp trên đường nối ngoại cảnh để sang khu khác; F chỉ dùng cho cửa, cầu thang và tương tác. Dùng đại bản đồ để xem địa danh và vùng đã mở.</p>
-      </div>
-    </div>
-    <div id="guideTasks" class="section" hidden>
-      <h3>Nhiệm vụ từ NPC</h3>
-      <p>Nhận việc khi ở gần NPC. Hoàn thành tùy ý, không mở khóa cốt truyện.</p>
+    <div id="guideTasks" class="section">
+      <p>Nhận và trả nhiệm vụ tùy ý khi ở gần NPC.</p>
       <p id="guideQuestEmpty">Hiện chưa có nhiệm vụ NPC.</p>
       <ul id="guideQuestList" class="guide-task-list"></ul>
       <p id="guideQuestAnnouncement" class="sr-only" role="status"></p>
+    </div>
+    <div id="guideJournal" class="section" hidden>
+      <h3>Hoạt động gần đây</h3>
+      <ul id="logs" class="journey-log" aria-label="Hoạt động gần đây"></ul>
+    </div>
+    <div id="guideControls" hidden>
+      <div class="section">
+        <h3>Máy tính</h3>
+        <p>WASD: di chuyển · Chuột trái/phải: đánh thường/đá · Q/E/R/X: kỹ năng · Space: chạm/giữ lướt · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
+        <p>Space giữ tối đa 0,75 giây rồi nhả để lướt xa hơn, tốn thêm thể lực. B: Hành trang · C: Tu luyện · K: Kỹ năng · J: Nghề nghiệp · M: Đại bản đồ · H: Điều khiển · L: Nhật ký.</p>
+      </div>
+      <div class="section">
+        <h3>Điện thoại</h3>
+        <p>Joystick di chuyển. Chạm gợi ý khi đến gần mục tiêu để thao tác. Chạm chiêu để tự chọn địch, giữ kéo để ngắm, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa. Chạm Lướt để né ngắn, giữ tối đa 0,75 giây rồi nhả để lướt xa hơn (tốn thêm thể lực). Ngự là nút riêng; chọn kỹ năng/phương tiện tại Chân dung → Kỹ năng.</p>
+        <p>Hạ ngự trước khi chiến đấu, thao tác hoặc vận công. Dùng vật phẩm nhanh ở thanh bên phải. Vào Chân dung → Cài đặt để lưu, hoặc nút cạnh bản đồ nhỏ để bật/thoát toàn màn hình.</p>
+      </div>
+      <div class="section">
+        <h3>Tu luyện và khám phá</h3>
+        <p>Vận công hấp thu linh khí, không tăng tu vi từ giết quái. Thu thảo dược/quặng, luyện đan và luyện khí tại các nơi tương ứng. Đi theo đường nối ngoại cảnh; cửa và cầu thang có thao tác riêng.</p>
+      </div>
     </div>`;
     questStructure = "";
-    $("guideControlsBtn").onclick = () => showGuideTasks(false);
-    $("guideTasksBtn").onclick = () => showGuideTasks(true);
+    logId = -1;
+    $("guideControlsBtn").onclick = () => showGuideSection("controls");
+    $("guideTasksBtn").onclick = () => showGuideSection("tasks");
+    $("guideJournalBtn").onclick = () => showGuideSection("journal");
+    showGuideSection("tasks");
 }
 const avatarBtn = $("avatarBtn");
 const characterTabs = $("characterTabs");
 const tabButtons = Array.from(characterTabs.querySelectorAll("[data-character-tab]"));
 let lastCharacterTab = "cult";
-function setJournalOpen(open) {
-    $("journal").hidden = !open;
-    setAttr($("journalBtn"), "aria-expanded", String(open));
-    if (open)
-        $("logs").scrollTop = $("logs").scrollHeight;
-}
 let manualSavePending = false;
 async function saveCharacter() {
     if (manualSavePending)
@@ -3873,18 +4047,18 @@ document.addEventListener("fullscreenchange", () => { refreshFullscreenSetting()
 function initSettings() {
     $("panelBody").innerHTML = `
     <div class="section ui-settings">
+      <div class="ui-setting">
+        <div><b>Hành trình</b><p>Nhiệm vụ · Nhật ký · Điều khiển</p></div>
+        <button id="openJourneyBtn" type="button" aria-label="Mở hành trình">Mở</button>
+      </div>
       <h3>Hiển thị</h3>
       <div class="ui-setting">
-        <div><b id="settingsPositionLabel">Tọa độ minimap</b><p>Hiện X và Y bên dưới bản đồ nhỏ.</p></div>
+        <div><b id="settingsPositionLabel">Tọa độ bản đồ nhỏ</b><p>Hiện vị trí X/Y.</p></div>
         <button type="button" data-ui-setting="minimapPosition" aria-labelledby="settingsPositionLabel" aria-controls="pos"></button>
       </div>
       <div class="ui-setting">
         <div><b id="settingsLabelsLabel">Tên NPC và địa điểm</b><p>Hiện tên NPC và địa điểm. Gợi ý tương tác vẫn hiển thị.</p></div>
         <button type="button" data-ui-setting="worldLabels" aria-labelledby="settingsLabelsLabel"></button>
-      </div>
-      <div class="ui-setting">
-        <div><b id="settingsJournalLabel">Mở nhật ký khi vào game</b><p>Vẫn có thể đóng hoặc mở nhật ký lúc đang chơi.</p></div>
-        <button type="button" data-ui-setting="journalOnStart" aria-labelledby="settingsJournalLabel" aria-controls="journal"></button>
       </div>
       <div class="ui-setting">
         <div><b id="quickCastLabel">Thi triển nhanh (PC)</b><p>Bật: Q/E/R/X lập tức. Tắt: giữ phím ngắm, thả để thi triển.</p></div>
@@ -3908,6 +4082,7 @@ function initSettings() {
       </div>
       <p id="manualSaveStatus" class="ui-settings-status" role="status"></p>
     </div>`;
+    $("openJourneyBtn").onclick = () => { guideNpc = ""; openPanel("guide"); };
     $("fullscreenBtn").onclick = toggleFullscreen;
     refreshFullscreenSetting();
     const save = $("saveBtn");
@@ -3924,8 +4099,6 @@ function initSettings() {
             uiSettings[key] = !uiSettings[key];
             if (key === "minimapPosition")
                 $("pos").hidden = !uiSettings[key];
-            if (key === "journalOnStart")
-                setJournalOpen(uiSettings[key]);
             showSetting();
             try {
                 localStorage.setItem(uiSettingsKey, JSON.stringify(uiSettings));
@@ -3945,6 +4118,7 @@ function openPanel(which, options = {}) {
             closePanel();
         return;
     }
+    cancelDashCharge();
     cancelCombatAim();
     if (!panel) {
         keys.clear();
@@ -3952,11 +4126,10 @@ function openPanel(which, options = {}) {
         inputQueued = false;
         void send({ type: "input", dx: 0, dy: 0 }, true);
     }
-    const isCharacter = which !== "guide";
     if (options.trigger) {
         panelReturnFocus = options.trigger;
     }
-    else if (!panel || (panel === "guide") !== (which === "guide")) {
+    else if (!panel) {
         const previousFocus = document.activeElement;
         panelReturnFocus =
             previousFocus instanceof HTMLElement &&
@@ -3965,17 +4138,16 @@ function openPanel(which, options = {}) {
                 ? previousFocus
                 : cv;
     }
-    if (isCharacter)
+    if (which !== "guide")
         lastCharacterTab = which;
     panel = which;
     $("panel").dataset.panel = which;
     $("view").dataset.openPanel = which;
     $("panel").hidden = false;
     $("panel").scrollTop = 0;
-    characterTabs.hidden = !isCharacter;
-    setAttr(avatarBtn, "aria-expanded", String(isCharacter));
-    setAttr($("guideBtn"), "aria-expanded", String(!isCharacter));
-    const activeTab = tabButtons.find((tab) => tab.dataset.characterTab === which);
+    characterTabs.hidden = false;
+    setAttr(avatarBtn, "aria-expanded", "true");
+    const activeTab = tabButtons.find((tab) => tab.dataset.characterTab === (which === "guide" ? "settings" : which));
     for (const tab of tabButtons) {
         setAttr(tab, "aria-selected", String(tab === activeTab));
         tab.tabIndex = tab === activeTab ? 0 : -1;
@@ -3998,7 +4170,7 @@ function openPanel(which, options = {}) {
     }
     else if (which === "cult") {
         $("panelTitle").textContent = "Tu luyện";
-        body.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button><p id="cultActionReason"></p></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p><p>Chỉ số được tăng tốc để kiểm thử.</p></div>`;
+        body.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button><p id="cultActionReason"></p></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p></div>`;
         initPotential();
         $("medBtn").onclick = () => void send({ type: "meditate", active: !state.player.meditating });
         $("breakBtn").onclick = async () => {
@@ -4007,11 +4179,11 @@ function openPanel(which, options = {}) {
         };
     }
     else if (which === "skill") {
-        $("panelTitle").textContent = "Kỹ năng & công pháp";
+        $("panelTitle").textContent = "Kỹ năng";
         initSkills();
     }
     else if (which === "craft") {
-        $("panelTitle").textContent = "Nghề nghiệp & thương mại";
+        $("panelTitle").textContent = "Nghề nghiệp";
         initCraft();
     }
     else if (which === "settings") {
@@ -4019,12 +4191,12 @@ function openPanel(which, options = {}) {
         initSettings();
     }
     else if (which === "guide") {
-        $("panelTitle").textContent = "Hướng dẫn & Nhiệm vụ";
+        $("panelTitle").textContent = "Hành trình";
         initGuide();
     }
     icons(body);
     hud();
-    (activeTab || $("closePanel")).focus({ preventScroll: true });
+    (which === "guide" ? $("guideTasksBtn") : activeTab || $("closePanel")).focus({ preventScroll: true });
 }
 function closePanel() {
     const wasOpen = !!panel;
@@ -4034,12 +4206,13 @@ function closePanel() {
     delete $("view").dataset.openPanel;
     characterTabs.hidden = true;
     setAttr(avatarBtn, "aria-expanded", "false");
-    setAttr($("guideBtn"), "aria-expanded", "false");
     if (wasOpen && !zoneLoading)
-        (panelReturnFocus?.isConnected ? panelReturnFocus : cv).focus({
+        (panelReturnFocus?.isConnected && panelReturnFocus.getClientRects().length ? panelReturnFocus : cv).focus({
             preventScroll: true,
         });
     panelReturnFocus = null;
+    if (ready && !zoneLoading)
+        hud();
 }
 window.addEventListener("keydown", (e) => {
     if (worldMapDialog.open) {
@@ -4050,6 +4223,11 @@ window.addEventListener("keydown", (e) => {
         return;
     const target = e.target;
     let k = e.key.toLowerCase();
+    if (k === "escape" && dashGesture.active) {
+        e.preventDefault();
+        cancelDashCharge();
+        return;
+    }
     if (k === "escape" && aimActive()) {
         e.preventDefault();
         cancelCombatAim();
@@ -4062,8 +4240,14 @@ window.addEventListener("keydown", (e) => {
     }
     if (target?.matches("input,textarea,select,[contenteditable=true]"))
         return;
-    if (k === "m" && (e.ctrlKey || e.altKey || e.metaKey))
+    if (["m", "h", "l"].includes(k) && (e.ctrlKey || e.altKey || e.metaKey))
         return;
+    if (k === " " && !panel && (!target?.closest("button") || target.closest(".skill"))) {
+        e.preventDefault();
+        if (!e.repeat)
+            startDash({ kind: "keyboard" });
+        return;
+    }
     if ((k === " " || k === "enter") && target?.closest("button"))
         return;
     if ([
@@ -4080,6 +4264,8 @@ window.addEventListener("keydown", (e) => {
         "b",
         "c",
         "m",
+        "h",
+        "l",
         "k",
         "j",
         "t",
@@ -4101,8 +4287,7 @@ window.addEventListener("keydown", (e) => {
         return;
     switch (k) {
         case " ":
-            useSkill("dodge");
-            break;
+            break; // Space uses press/release ownership above.
         case "q":
         case "e":
         case "r":
@@ -4140,6 +4325,14 @@ window.addEventListener("keydown", (e) => {
         case "1":
             useSkill("pill");
             break;
+        case "h":
+        case "l":
+            guideNpc = "";
+            if (panel !== "guide")
+                openPanel("guide");
+            showGuideSection(k === "h" ? "controls" : "journal");
+            $(k === "h" ? "guideControlsBtn" : "guideJournalBtn")?.focus({ preventScroll: true });
+            break;
         case "m":
             openMap();
             break;
@@ -4150,6 +4343,10 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => {
     const k = e.key.toLowerCase();
+    if (k === " " && dashGesture.active?.source.kind === "keyboard") {
+        e.preventDefault();
+        releaseDash({ kind: "keyboard" });
+    }
     if (keyboardAim?.key === k) {
         const chosen = keyboardAim;
         keyboardAim = null;
@@ -4178,7 +4375,7 @@ cv.addEventListener("pointermove", e => {
     readMouse(e);
 });
 cv.addEventListener("pointerdown", e => {
-    if (!ready || zoneLoading || worldMapDialog.open || aimActive())
+    if (!ready || zoneLoading || worldMapDialog.open || aimActive() || dashGesture.active)
         return;
     cv.focus();
     readMouse(e);
@@ -4206,6 +4403,36 @@ for (const el of document.querySelectorAll("[data-empty-arc]"))
     el.onclick = () => openPanel("skill");
 for (const el of skillButtons) {
     const slot = el.dataset.skill ?? "strike";
+    if (slot === "dodge") {
+        el.addEventListener("pointerdown", e => {
+            if (e.pointerType === "mouse" && e.button !== 0)
+                return;
+            e.preventDefault();
+            e.stopPropagation();
+            startDash({ kind: "pointer", id: e.pointerId }, el);
+        });
+        el.addEventListener("pointerup", e => {
+            if (dashGesture.active?.source.kind !== "pointer" || dashGesture.active.source.id !== e.pointerId)
+                return;
+            e.preventDefault();
+            e.stopPropagation();
+            releaseDash({ kind: "pointer", id: e.pointerId });
+        });
+        const cancel = (e) => {
+            const a = dashGesture.active;
+            if (a?.source.kind === "pointer" && a.source.id === e.pointerId && a.phase === "held")
+                cancelDashCharge();
+        };
+        el.addEventListener("pointercancel", cancel);
+        el.addEventListener("lostpointercapture", cancel);
+        el.addEventListener("click", e => {
+            e.preventDefault();
+            const pointer = e.pointerType, fromTouch = e.sourceCapabilities?.firesTouchEvents;
+            if (e.detail === 0 && !pointer && !fromTouch && !dashGesture.active)
+                tapDash();
+        });
+        continue;
+    }
     if (!isCastSlot(slot)) {
         let pressedEpoch = -1;
         el.addEventListener("pointerdown", () => { pressedEpoch = viewportInputEpoch; });
@@ -4223,7 +4450,7 @@ for (const el of skillButtons) {
     }
     el.addEventListener("pointerdown", e => {
         if (!ready || zoneLoading || worldMapDialog.open || !state.player.alive ||
-            (e.pointerType === "mouse" && e.button !== 0) || aimActive())
+            (e.pointerType === "mouse" && e.button !== 0) || aimActive() || dashGesture.active)
             return;
         e.preventDefault();
         // Locked skills still open their real learning page on a tap.
@@ -4319,6 +4546,7 @@ function resetJoystick(pointer, notify = true) {
 let viewportInputEpoch = 0;
 function cancelViewportInput() {
     viewportInputEpoch++;
+    cancelDashCharge();
     cancelCombatAim();
     for (const contact of quickContacts)
         contact.cancel();
@@ -4354,7 +4582,17 @@ joyBase.addEventListener("pointermove", (e) => {
 });
 for (const ev of ["pointerup", "pointercancel", "lostpointercapture"])
     joyBase.addEventListener(ev, (e) => resetJoystick(e.pointerId));
-$("mobileInteract").onclick = () => interact();
+$("context").onclick = () => {
+    // A live target can move/expire between HUD render and a tap. Never execute
+    // a different action merely because its target became nearest meanwhile.
+    const button = $("context"), target = nearbyTarget();
+    if (!target || button.hidden || target.kind !== button.dataset.targetKind || String(target.object.id) !== button.dataset.targetId) {
+        if (ready && !zoneLoading)
+            hud();
+        return;
+    }
+    void interact();
+};
 mini.onclick = () => openMap(mini);
 mini.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -4365,7 +4603,7 @@ mini.addEventListener("keydown", (e) => {
     }
 });
 avatarBtn.onclick = () => {
-    if (panel && panel !== "guide")
+    if (panel)
         closePanel();
     else
         openPanel(lastCharacterTab, { trigger: avatarBtn });
@@ -4392,13 +4630,7 @@ characterTabs.addEventListener("keydown", (e) => {
     e.preventDefault();
     selectCharacterTab(tabButtons[index]);
 });
-$("guideBtn").onclick = () => {
-    guideNpc = "";
-    openPanel("guide", { toggle: true, trigger: $("guideBtn") });
-};
-$("journalBtn").onclick = () => setJournalOpen($("journal").hidden);
 $("pos").hidden = !uiSettings.minimapPosition;
-setJournalOpen(uiSettings.journalOnStart);
 $("closePanel").onclick = closePanel;
 $("respawn").onclick = () => void send({ type: "respawn" });
 async function boot() {

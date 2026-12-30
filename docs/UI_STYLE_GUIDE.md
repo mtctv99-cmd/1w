@@ -1,6 +1,6 @@
 # 1W — UI Style Guide · Thủy Mặc
 
-**Version:** 2.3 · 30/12/2026
+**Version:** 2.4 · 30/12/2026
 **Trạng thái:** chủ dự án chọn phương án C (Thủy Mặc, xám mực, ít màu); thay thế Jade Lacquer v1.x.  
 **Tham chiếu duyệt:** `art/reference/thuy-mac-approved.png` (concept AI, không phải screenshot runtime). Ưu tiên phản hồi mới nhất: bỏ viền vàng dày, họa tiết rườm rà, chữ và thanh trang trí chiếm không gian.
 
@@ -20,7 +20,7 @@
 
 ## Layout & thao tác
 - Cụm nhân vật bên trái trên: avatar, tên, cảnh giới, HP/linh lực/thể lực và tu vi bố trí liền khối; đủ độ tương phản chữ và số, không chia thành nhiều card.
-- Minimap bên phải trên: hình chữ nhật gọn, viền mỏng, tên khu vực và tọa độ, map/save ở cùng nhóm. Tránh che khu vực đánh; không hiển thị header riêng.
+- Minimap bên phải trên: hình chữ nhật gọn, viền mỏng, tên khu vực và tọa độ, nút toàn màn hình cạnh khung, không nút map/save trùng. Tránh che khu vực đánh; không hiển thị header riêng.
 - Thanh đánh, kỹ năng, thân pháp và item nhanh cùng một dải thấp. Nhấn avatar mở bảng nhân vật chung với 5 tab Tu luyện, Hành trang, Kỹ năng, Nghề nghiệp, Cài đặt. Không đặt menu nhân vật trên thanh skill. Thanh dưới chỉ có kỹ năng chiến đấu/né/item nhanh; phím tắt vẫn hoạt động. Nhấn/khóa/hồi chiêu phân biệt rõ.
 - Hành trang desktop: lưới item có số lượng thật, mục trang bị và chi tiết món đã chọn, nút hành động thật (trang bị/dùng/...). Mobile: chọn item dễ bằng ngón tay, chi tiết và nút thao tác trong cùng panel cuộn, đóng luôn thấy. Focus keyboard rõ ràng.
 - Khung desktop và mobile có padding đủ nhưng không rườm rà. Mobile dùng vùng chạm đủ lớn, không đặt skill/menu trên vùng joystick. Cỡ tham chiếu 360/390/430 px và landscape. Không tạo chữ debug/performance thường trực trên playfield.
@@ -44,15 +44,15 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 
 ## Điều chỉnh đã duyệt (Alpha 0.4)
 - Tham chiếu toàn cảnh mới: `art/reference/approved-demo-20261230.png`. Ưu tiên địa hình thật, portrait riêng, panel hành trang dạng dock có lưới/lọc/tìm kiếm và chi tiết. Khung nhân vật desktop 280px thay vì 367px; dùng portrait 55×67 hiển thị từ PNG 96×112. Không khôi phục header/footer.
-- Minimap chiến thuật nhìn vùng quanh nhân vật (không nhồi cả Nhân Giới hoặc toàn plane), tối đa 680 px địa phương ngang, cùng tỷ lệ x/y; marker mũi tên hướng theo facing thật, tọa độ/đường/cầu/nhà và dữ liệu resident chunk thực. Không thêm request toàn-world, không bịa radar/vị trí quái. Bấm mở đại bản đồ trong game bằng dialog cùng origin, giữ vị trí nhân vật. Nhật ký bên dưới minimap, ẩn/hiện; mục Trợ giúp có Hướng dẫn và Nhiệm vụ của NPC thật.
+- Minimap chiến thuật nhìn vùng quanh nhân vật (không nhồi cả Nhân Giới hoặc toàn plane), tối đa 680 px địa phương ngang, cùng tỷ lệ x/y; marker mũi tên hướng theo facing thật, tọa độ/đường/cầu/nhà và dữ liệu resident chunk thực. Không thêm request toàn-world, không bịa radar/vị trí quái. Bấm mở đại bản đồ trong game bằng dialog cùng origin, giữ vị trí nhân vật. Từ 0.16 thay bằng Hành trình trong Chân dung → Cài đặt (Nhiệm vụ, Nhật ký, Điều khiển), không nút riêng trên HUD.
 - Giao diện chỉ hiển thị số liệu thực; không dùng ảnh minh họa 12/40 hay item mẫu làm dữ liệu. Không có chuyện bắt buộc.
 
 ### Alpha 0.4.1 – Bảng nhân vật qua avatar
-- Chỉ một panel nhân vật với tab chung; desktop hành trang dock, mobile panel cuộn. Cài đặt hiển thị lưu riêng trong key `1w-ui-settings-v1` (tọa độ, label NPC/POI, mở nhật ký khi vào game), không đụng save Rust. Nút Trợ giúp/Nhiệm vụ và bản đồ vẫn ở minimap. Icon cài đặt từ atlas portrait/menu ImageGen đã duyệt.
+- Chỉ một panel nhân vật với tab chung; desktop hành trang dock, mobile panel cuộn. Cài đặt hiển thị lưu riêng trong key `1w-ui-settings-v1` (tọa độ, label NPC/POI, mở nhật ký khi vào game), không đụng save Rust. Bản đồ vẫn mở trực tiếp từ minimap; 0.16 bỏ nút Trợ giúp/Nhiệm vụ trên HUD. Icon cài đặt từ atlas portrait/menu ImageGen đã duyệt.
 
 ### Alpha 0.4.2 – Gợi ý tương tác
 - F / tên NPC hoặc địa điểm / hoạt động hiện dưới tên khu vực ở HUD trên cùng. Mobile đặt dưới cụm HUD, không che trận đánh ở giữa hay thanh kỹ năng. Chỉ hiện khi có mục tiêu trong tầm; thông báo hệ thống tránh chồng lên gợi ý.
-- Mobile: panel ngữ cảnh nằm dưới toàn bộ cụm bản đồ/Nhật ký/Trợ giúp; không che nút tương tác và kỹ năng. Toast có khoảng cách riêng.
+- Mobile 0.16: một nút ngữ cảnh mang đúng tên thao tác/mục tiêu khi trong tầm, không nút Tương tác chung và không che kỹ năng. Toast có khoảng cách riêng.
 
 ## Thay đổi giao diện/nội thất 30-12-2026
 Đợt thêm nhà/tầng, NPC tuổi/nghề, trạng thái tải vùng/minimap phải ghi visual design + asset manifest + screenshot QA cùng change set. Giữ palette/pixel pivot/HUD, tránh panel rời rạc; không bao outdoor seam bằng loading screen/popup. Exterior camera liên tục; interior/floor context gọn, M/joystick nhất quán. Chỉ trạng thái Rust xác thực; chưa tải dark hoặc dữ liệu thật, không art giả playable. Owner-approved deviation ghi decision/date và cập nhật guideline trước phát hành.
@@ -71,7 +71,7 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 ## Ngắm chiêu (candidate)
 PC giữ dải phím kỹ năng và mobile đúng 7 mục tiêu/joystick; PC quickcast hoặc giữ phím theo cài đặt; mobile tap-auto hoặc hold-drag. Chỉ khi giữ/ngắm mới hiện vòng/sector từ range+padding/cone của Rust và nút Hủy khung Thủy Mặc; màu dịu, không thêm HUD rườm rà. Lock chỉ mục tiêu hợp lệ, dấu viền mảnh; không auto farm. Pointer IDs riêng biệt, hủy không tiêu hao; kiểm thử real WASM và browser actual, không gọi touch emulation là điện thoại thật.
 
-## Bố cục điều khiển cảm ứng — Alpha 0.15 (chốt mới nhất)
+## Bố cục điều khiển cảm ứng — Alpha 0.15 (vị trí giữ nguyên ở 0.16)
 - PC giữ dải kỹ năng compact, WASD/chuột, Q/E/R/X, Space/Lướt, V/Ngự, 1/Hồi Xuân và không joystick. Mobile joystick bên trái; cụm ngón cái phải không khung nền lớn.
 - **Một nút đánh thường tròn lớn neo góc dưới-phải** (72px dọc, 64px ngang), không đặt ở tâm một vòng cung đối xứng. Icon/tên vũ khí hiện tại hoặc Quyền pháp tay không từ State. Hai tiện ích sát đánh thường theo đường chéo: **Lướt dưới-trái** (dễ với ngón cái khi né), **Ngự/Xuống trên-phải**. Mặt nhìn thấy tròn 36px dọc/32px ngang, đúng 1/2 mặt đánh thường; mỗi nút vẫn có vùng chạm riêng 44×44 CSS px. Không xếp cùng hàng ngang hoặc xa đánh thường.
 - **Bốn ô kỹ năng tạo cung ngoài ôm phía trái nút đánh**, từ dưới-trái lên trên-trái rồi đến ngay phía trên nút đánh: ô 1, 2, 3, 4. Không tạo cung U đối xứng hai bên; không chặn hai tiện ích chéo. Mỗi ô 48px dọc/44px ngang, thành 7 mục tiêu thật tổng cộng. Cước/Q/E/R/X chỉ xuất hiện theo cấu hình thực và điều kiện học/vũ khí; ô chưa dùng được để trống rõ ràng, mở Chân dung → Kỹ năng; không tự thay skill khác. Đổi trùng hai cấu hình thì đổi chỗ như cũ. Cấu hình UI lưu local, phím PC vẫn độc lập.
@@ -86,6 +86,12 @@ PC giữ dải phím kỹ năng và mobile đúng 7 mục tiêu/joystick; PC qui
 ### Xoay màn hình và toàn màn hình
 - Canvas game theo kích thước viewport động và safe-area thiết bị; bố cục 7 nút combat và dải vật phẩm tự chuyển portrait/landscape, không ép hoặc khóa hướng máy.
 - Resize/orientation/fullscreen change hủy ngắm đang giữ, hủy tap vật phẩm chưa hoàn thành, xóa joystick và phím di chuyển giữ; gửi input dừng nếu đang di chuyển. Không đổi tọa độ hay save nhân vật. Người chơi tiếp tục bằng lần chạm mới.
-- Nút toàn màn hình nhanh 44×44 ngay cạnh Nhật ký/Trợ giúp (mobile hẹp đặt sát trái hàng để không tăng chiều cao), cùng API chuẩn với Chân dung → Cài đặt → Toàn màn hình. Click thực vào/thoát, icon/nhãn đồng bộ trạng thái native; unsupported/từ chối báo lý do thật. Không tự ép fullscreen hoặc orientation lock; xoay viewport hủy aim/joystick/tap đang giữ.
+- Nút toàn màn hình nhanh 44×44 là nút duy nhất cạnh minimap (ngang ≤410px cao đặt sát trái đáy khung để không tăng chiều cao), cùng API chuẩn với Chân dung → Cài đặt → Toàn màn hình. Click thực vào/thoát, icon/nhãn đồng bộ trạng thái native; unsupported/từ chối báo lý do thật. Không tự ép fullscreen hoặc orientation lock; xoay viewport hủy aim/joystick/tap đang giữ.
 
 - Touch portrait/landscape khi Chân dung đang mở: panel chiếm chiều cao an toàn thực tế (không chừa vùng combat dưới), chiều rộng tối đa 540px với safe gutters; HUD/cụm thao tác bị che tạm ẩn, đóng panel khôi phục. Bộ lọc/điều khiển tối thiểu 44 CSS px, toast nằm dưới. Desktop dock và logic gameplay giữ nguyên.
+
+
+## Alpha 0.16 — HUD gọn và Lướt có tụ lực (chốt mới nhất)
+- Không còn nút/khung HUD Nhật ký, Trợ giúp, Tương tác chung hay tên khu vực lặp. Chân dung → Cài đặt → Hành trình giữ ba trang Nhiệm vụ (tự chọn), Nhật ký thật và Điều khiển; H/L trên PC. Một nút ngữ cảnh có động từ + mục tiêu xuất hiện khi trong tầm và đủ điều kiện, chạm hoặc F thực hiện cùng thao tác; không lén chọn mục tiêu khác nếu nút lỗi thời.
+- Minimap player-centered giữ backing 192×128, phủ khung 3:2 đủ chiều rộng và chiều cao ở mọi hướng, không cắt/letterbox; thu gọn cả card chứ không ép canvas. Tên, đồng hồ và tọa độ thật. Fullscreen duy nhất cạnh bản đồ: ngang thấp ≤410px đặt bên trái khung, đủ 44×44.
+- Vị trí 7 nút 0.15 không đổi. Lướt hỗ trợ chạm-thả/giữ-thả bằng pointer độc lập joystick; giữ Space PC. Rust bắt đầu/tích lũy theo tick/thả/hủy; tap 60px/20 thể lực, tối đa sau 0.75 s 132px/36 thể lực (vẫn kiểm va chạm và đủ tài nguyên), hồi 0.8→1.3 s. Meter dùng art Thủy Mặc hiện thời và giá trị thật. Hủy khi rời focus/viewport/scene thực, Escape, mở bảng/bản đồ, mất pointer, chết/ngự; không tiêu hao khi hủy; không lưu trạng thái tụ lực, lưu vị trí/thể lực khi lướt thành công. Không giả định điện thoại vật lý đã kiểm thử đồng thời hai ngón. Xem DASH_CHARGE.md và HUD_SIMPLIFICATION.md.

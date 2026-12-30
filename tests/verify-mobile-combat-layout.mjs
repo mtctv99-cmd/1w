@@ -13,6 +13,7 @@ try{
    await page.goto(url);
    await page.waitForFunction(()=>document.documentElement.dataset.control==="touch"&&document.querySelector("#game")?.dataset.worldClock);
    const state=await page.evaluate(async()=>await (await fetch("/api/state",{cache:"no-store"})).json());
+   assert.equal(await page.locator("#mobileInteract,#guideBtn,#journalBtn").count(),0);
    const visible=await page.locator(".skill:visible").all();
    assert.equal(visible.length,7);
    assert.equal(await page.locator(".skill[data-arc]:visible,.skill[data-empty-arc]:visible").count(),4);
@@ -53,7 +54,7 @@ try{
    const qRect=rects.find(r=>r.id==="q");if(qRect)assert(primary.width>qRect.width);
    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++)
      assert(!overlaps(rects[i],rects[j]),`button overlap ${rects[i].id}/${rects[j].id}`);
-   for(const selector of ["#joystick","#mobileInteract",".map-sidebar","#context","#quickItems","#hudFullscreenBtn"]){
+   for(const selector of ["#joystick",".map-sidebar","#context","#quickItems","#hudFullscreenBtn"]){
      const loc=page.locator(selector);if(!(await loc.isVisible()))continue;
      const box=await loc.boundingBox();if(!box)continue;
      for(const r of rects)assert(!overlaps(r,box),`overlap ${r.id}/${selector}`);

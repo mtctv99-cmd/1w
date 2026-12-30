@@ -11,13 +11,15 @@ try {
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);await page.waitForFunction(()=>document.querySelector('#game')?.dataset.worldClock);
   const btn=page.locator('#hudFullscreenBtn'),r=await btn.boundingBox();assert(r&&r.width>=44&&r.height>=44);
-  for(const sel of ['.char','#mini','#journalBtn','#guideBtn','#joystick','.skill:visible']){
+  for(const sel of ['.char','#mini','#joystick','.skill:visible']){
    for(const loc of await page.locator(sel).all())if(await loc.isVisible())assert(!overlap(r,await loc.boundingBox()),'Fullscreen overlaps '+sel);
   }
   if(width===568)assert((await page.locator('.map-sidebar-actions').boundingBox()).y+(await page.locator('.map-sidebar-actions').boundingBox()).height<=132,'short map row enters combat arc');
-  await page.locator('#journalBtn').click();
-  assert(!overlap(r,await page.locator('#journal').boundingBox()),'journal covers fullscreen');
-  await page.locator('#journalBtn').click();
+  assert.equal(await page.locator('#journalBtn,#guideBtn,#mobileInteract').count(),0);
+  await page.locator('#avatarBtn').click();await page.locator('#settingsBtn').click();await page.locator('#openJourneyBtn').click();await page.locator('#guideJournalBtn').click();
+  assert(await page.locator('#guideJournal').isVisible());
+  if(await btn.isVisible())assert(!overlap(await btn.boundingBox(),await page.locator('#guideJournal').boundingBox()),'journal covers fullscreen');
+  await page.locator('#closePanel').click();assert(await btn.isVisible());
   const supported=await page.evaluate(()=>!!document.fullscreenEnabled&&typeof document.documentElement.requestFullscreen==='function');
   await btn.click();await page.waitForFunction(()=>document.querySelector('#hudFullscreenBtn')?.getAttribute('aria-busy')==='false');
   const active=await page.evaluate(()=>!!document.fullscreenElement);

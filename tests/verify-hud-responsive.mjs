@@ -22,27 +22,26 @@ try {
   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(url);await p.waitForFunction(()=>document.querySelector('#game')?.dataset.worldClock);
   assert.equal(await p.locator('html').getAttribute('data-control'),touch?'touch':'keyboard');
-  assert.equal(await p.locator('.zone-badge').isVisible(),false,'duplicate zone badge only once in minimap');
+  assert.equal(await p.locator('.zone-badge,#journalBtn,#guideBtn,#mobileInteract').count(),0,'redundant playfield DOM removed');
   const avatar=await bbox(p.locator('#avatarBtn')),map=await bbox(p.locator('.map-sidebar')),char=await bbox(p.locator('.char'));
   assert(avatar&&map&&char&&!overlap(char,map),'avatar and map overlap');
   const minibox=await bbox(p.locator('#mini'));
   if(touch){
    assert(avatar.width>=44&&avatar.height>=44,'avatar target');
    assert(minibox.width>=44&&minibox.height>=44,'minimap target');
-   for(const id of ['#journalBtn','#guideBtn','#mobileInteract','#hudFullscreenBtn']){
+   for(const id of ['#hudFullscreenBtn']){
     const a=await bbox(p.locator(id));assert(a&&a.width>=44&&a.height>=44,id+' tap target');
    }
    if(w>h&&h<=360){
-    const journalBtn=await bbox(p.locator('#journalBtn')),guideBtn=await bbox(p.locator('#guideBtn'));
     assert(map.y+map.height<=132+(h-320),'short landscape compact map does not reserve combat space');
     const intrinsic=await p.locator('#mini').evaluate(e=>e.width/e.height);assert(Math.abs(minibox.width/minibox.height-intrinsic)<.04,'minimap canvas intrinsic aspect retained');
-    assert(journalBtn.height>=44&&guideBtn.height>=44,'short landscape keeps 44px journal/help targets');
+    assert((await bbox(p.locator('#hudFullscreenBtn'))).height>=44,'short landscape keeps fullscreen target');
    }
    const skills=await p.locator('.skill:visible').all(),rects=[];
    for(const s of skills){const b=await bbox(s);assert(b&&b.width>=44&&b.height>=44,'skill target');rects.push(b);}
    assert.equal(skills.length,7,'4 arc + primary + dodge + mount');
    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++)assert(!overlap(rects[i],rects[j]),'skill overlap');
-   for(const sel of ['#joystick','#mobileInteract','.map-sidebar','#hudFullscreenBtn']){
+   for(const sel of ['#joystick','#context','.map-sidebar','#hudFullscreenBtn']){
     const b=await bbox(p.locator(sel));for(const a of rects)assert(!overlap(a,b),'combat overlaps '+sel);
    }
   }else assert.equal(await p.locator('#joystick').isVisible(),false);
@@ -52,11 +51,8 @@ try {
    if(touch)for(const i of await p.locator('.quick-item:visible').all()){const r=await bbox(i);assert(r.width>=44&&r.height>=44,'quick item target');}
    await shot(p,`${w}x${h}-quick`);await p.locator('#quickItemsToggle').click();
   }
-  await p.locator('#journalBtn').click();
-  const journal=await bbox(p.locator('#journal')),logs=await bbox(p.locator('#logs'));
-  assert(journal&&logs&&logs.height>=12,'journal readable body');
-  if(touch)for(const i of await p.locator('.skill:visible').all())assert(!overlap(journal,await bbox(i)),'journal overlaps combat target');
-  await shot(p,`${w}x${h}-journal`);
+  const context=await bbox(p.locator('#context'));
+  if(context){assert(context.width>=44&&context.height>=44,'available context target');assert(await p.locator('#context').getAttribute('data-target-id'));}
   await p.locator('#avatarBtn').click();
   if(touch||w<=740||h<=525){
    for(const s of ['.char','.map-sidebar','.action-belt','.quick-items'])assert.equal(await p.locator(s).isVisible(),false,'covered '+s+' must not receive tap');
@@ -64,7 +60,6 @@ try {
   await p.locator('#settingsBtn').click();
   const panel=await bbox(p.locator('#panel')),head=await bbox(p.locator('.panel-head'));
   assert(panel&&head);
-  if(!touch&&w>740&&h>525){const j=await bbox(p.locator('#journal'));assert(!overlap(j,panel),'expanded journal must not sit behind panel');}
   if(touch||w<=740||h<=525){
    assert(panel.height>=h-30,'open panel uses actual safe height');
    assert(panel.y+panel.height-head.y-head.height>=105,'readable panel body after sticky header');
@@ -73,13 +68,22 @@ try {
   await p.locator('#panel').evaluate(el=>el.scrollTop=el.scrollHeight);
   const scroll=await p.locator('#panel').evaluate(el=>({top:el.scrollTop,max:el.scrollHeight-el.clientHeight}));
   if(scroll.max>5)assert(scroll.top>0,'actual panel scroll');
+  await p.locator('#panel').evaluate(el=>el.scrollTop=0);
+  await p.locator('#openJourneyBtn').click();
+  assert.equal(await p.locator('#guideTasks').isVisible(),true,'actual NPC tasks remain accessible');
+  for(const id of ['#guideTasksBtn','#guideJournalBtn','#guideControlsBtn']){
+    const a=await bbox(p.locator(id));assert(a&&a.height>=44&&a.width>=44,id+' subpage target');
+  }
+  await p.locator('#guideJournalBtn').click();
+  const journal=await bbox(p.locator('#guideJournal')),logs=await bbox(p.locator('#logs'));
+  assert(journal&&logs&&logs.height>=12,'journal readable in panel');
+  assert.equal(await p.locator('.map-sidebar #logs').count(),0,'not separate floating HUD');
+  await shot(p,`${w}x${h}-journal`);
+  await p.locator('#guideControlsBtn').click();await shot(p,`${w}x${h}-guide`);
   await p.locator('#closePanel').click();
   assert.equal(await p.locator('#avatarBtn').isVisible(),true,'HUD restores');
   assert.equal(await p.locator('#avatarBtn').evaluate(el=>el===document.activeElement),true,'focus restores avatar');
-  if(await p.locator('#journal').isVisible())await p.locator('#journalBtn').click();
-  await p.locator('#guideBtn').click();
-  await shot(p,`${w}x${h}-guide`);await p.locator('#closePanel').click();
-  assert.equal(await p.locator('#guideBtn').evaluate(el=>el===document.activeElement),true,'focus restores guide');
+  if(!touch){await p.keyboard.press('h');assert.equal(await p.locator('#guideControls').isVisible(),true);await p.keyboard.press('l');assert.equal(await p.locator('#guideJournal').isVisible(),true);await p.locator('#closePanel').click();}
   await p.locator('#mini').click();
   const dialog=await bbox(p.locator('#worldMapDialog'));
   assert(dialog&&dialog.x>=0&&dialog.y>=0&&dialog.x+dialog.width<=w+1&&dialog.y+dialog.height<=h+1,'map stays in viewport');

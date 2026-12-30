@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory(prefix='1w-basic-combat-http-') as temp:
         s=post({'type':'dodge','dx':-1,'dy':0})
         assert s['player']['stamina']<stamina-18
         fx=next(e for e in s['effects'] if e['kind']=='dodge')
-        assert abs(fx['tx']-fx['x']+38)<.2
+        assert abs(fx['tx']-fx['x']+60)<.2
         post({'type':'dodge','dx':-1,'dy':0},False)
         s=post({'type':'save'})
         assert save.is_file()

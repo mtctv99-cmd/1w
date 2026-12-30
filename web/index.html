@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>1W Alpha 0.15.0 · Nhân Giới</title>
+    <title>1W Alpha 0.16.0 · Nhân Giới</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -69,7 +69,6 @@
             </div>
           </div>
         </section>
-        <div class="zone-badge hud"><b id="zoneBadge">Nhân Giới</b></div>
         <aside class="map-sidebar" aria-label="Bản đồ và hành trình">
         <div class="mini hud">
           <b id="zoneMini">Đang tải...</b>
@@ -88,14 +87,12 @@
               aria-label="Địa đồ quanh nhân vật · Mở đại bản đồ"
             ></canvas>
           </div>
-          <div id="pos" class="mini-pos">X 519 · Y 359</div>
+          <div id="pos" class="mini-pos">—</div>
           <span id="serverStatus" class="sr-only" role="status"
             >Kết nối...</span
           >
         </div>
           <div class="map-sidebar-actions">
-            <button id="journalBtn" type="button" aria-controls="journal" aria-expanded="false">Nhật ký</button>
-            <button id="guideBtn" type="button" aria-controls="panel" aria-expanded="false" aria-label="Hướng dẫn và nhiệm vụ">Trợ giúp</button>
             <button id="hudFullscreenBtn" type="button" aria-label="Toàn màn hình" aria-pressed="false" title="Toàn màn hình">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                 <path class="fullscreen-enter" d="M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6" />
@@ -103,17 +100,11 @@
               </svg>
             </button>
           </div>
-          <section id="journal" class="log hud" aria-labelledby="journalTitle" hidden>
-            <h2 id="journalTitle">Bản ghi hành trình</h2>
-            <ul id="logs" tabindex="0" aria-label="Hoạt động gần đây">
-              <li>Đang tải thế giới...</li>
-            </ul>
-          </section>
         </aside>
-        <div id="context" class="context" hidden>
-          <kbd>F</kbd>
-          <div><b id="contextName"></b><small id="contextDesc"></small></div>
-        </div>
+        <button id="context" type="button" class="context" hidden aria-labelledby="contextName" aria-describedby="contextDesc" aria-keyshortcuts="F">
+          <kbd aria-hidden="true">F</kbd>
+          <span class="context-copy"><b id="contextName"></b><small id="contextDesc"></small></span>
+        </button>
         <div id="toast" role="status" aria-live="polite"></div>
         <div
           id="zoneLoading"
@@ -149,7 +140,7 @@
               ><i class="cd"></i></button
             ><button class="skill" data-skill="dodge" title="Thân pháp">
               <canvas width="28" height="28" data-icon="dodge"></canvas
-              ><kbd>SPACE</kbd><span>Thân pháp</span><i class="cd"></i></button
+              ><kbd>SPACE</kbd><span>Thân pháp</span><i class="cd"></i><i class="dash-charge-meter" hidden aria-hidden="true"><b></b></i></button
             ><button class="skill" data-skill="pill" title="Hồi Xuân Đan" hidden>
               <canvas width="28" height="28" data-icon="pill"></canvas
               ><kbd>1</kbd><span>Hồi Xuân <em id="pillCount">1</em></span
@@ -212,7 +203,7 @@
           <div id="panelBody"></div>
         </section>
         <div id="death" class="death" hidden>
-          <h2>TRỌNG THƯƠNG</h2>
+          <h2>Trọng thương</h2>
           <p id="deathStorage" role="status"></p><p>Hồi sinh tại thôn.</p>
           <button id="respawn">Hồi sinh</button>
         </div>
@@ -241,7 +232,6 @@
               draggable="false"
             />
           </div>
-          <button id="mobileInteract" aria-label="Tương tác">Tương tác</button>
         </div>
       </main>
     </div>

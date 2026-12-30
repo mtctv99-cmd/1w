@@ -408,6 +408,24 @@ const MAX_WEAPON_RANK: u8 = 3;
 const WEAPONS: &[&str] = &["sword", "blade", "fan", "seal"];
 const UNARMED: &str = "unarmed";
 const DODGE_IFRAMES: f32 = 0.18;
+const DODGE_BASE_DISTANCE:f32=60.;
+const DODGE_MAX_DISTANCE:f32=132.;
+const DODGE_BASE_COST:f32=20.;
+const DODGE_MAX_COST:f32=36.;
+const DODGE_BASE_CD:f32=0.8;
+const DODGE_MAX_CD:f32=1.3;
+const DODGE_MAX_CHARGE:f32=0.75;
+const DODGE_MAX_HOLD:f32=4.;
+const DODGE_MAX_IFRAMES:f32=0.24;
+#[derive(Debug,Clone,Copy)]
+struct DodgeCharge{held:f32,direction:(f32,f32)}
+#[derive(Debug,Clone,Serialize)]
+pub struct DodgeChargeView{
+ pub charging:bool,pub held_seconds:f32,pub max_charge_seconds:f32,
+ pub held_fraction:f32,pub fraction:f32,pub distance_px:f32,pub stamina_cost:f32,
+ pub cooldown_seconds:f32,pub evade_seconds:f32,pub base_distance_px:f32,pub max_distance_px:f32,
+ pub can_begin:bool,pub reason:Option<String>,
+}
 const LEARNABLE_SKILLS: &[&str] = &["q", "e", "r", "x"];
 const PROFESSIONS: &[&str] = &["herbalism", "mining", "alchemy", "smithing", "commerce"];
 
@@ -960,6 +978,7 @@ pub struct State {
     pub player: Player,
     pub storage: storage::StorageView,
     pub traversal:traversal::TraversalView,
+    pub dodge_charge:DodgeChargeView,
     pub mobs: Vec<loot::MobView>,
     pub effects: Vec<Effect>,
     pub logs: Vec<Log>,
@@ -1009,6 +1028,9 @@ pub enum Command {
         dx: f32,
         dy: f32,
     },
+    DodgeBegin {dx:f32,dy:f32},
+    DodgeRelease {dx:f32,dy:f32},
+    DodgeCancel,
     Cast { slot: String, #[serde(default)] aim: Option<CastAim> },
     Mount,
     EquipMount{mount:traversal::MountKind},
@@ -1070,6 +1092,7 @@ pub struct Game {
     input_age: f32,
     guard: f32,
     evade: f32,
+    dodge_charge:Option<DodgeCharge>,
     guard_mastery_awarded: bool,
     worlds: BTreeMap<String, World>,
     inactive_zones: BTreeMap<String, ZoneState>,
@@ -1122,6 +1145,7 @@ impl Game {
             input_age: 1.,
             guard: 0.,
             evade: 0.,
+            dodge_charge:None,
             guard_mastery_awarded: false,
             worlds,
             inactive_zones: BTreeMap::new(),
@@ -1165,7 +1189,7 @@ impl Game {
                         "kick" => *v <= 0.56,
                         "slash" => *v <= 1.4,
                         "guard" => *v <= 5.,
-                        "dodge" => *v <= 0.8,
+                        "dodge" => *v <= DODGE_MAX_CD,
                         "burst" => *v <= 6.,
                         "wind" => *v <= 3.8,
                         _ => false,
@@ -1210,6 +1234,7 @@ impl Game {
             player: self.player.clone(),
             storage:self.storage_view(),
             traversal:self.traversal_view(),
+            dodge_charge:self.dodge_charge_view(),
             mobs: self.mobs.iter().map(loot::MobView::from_mob).collect(),
             effects: self.effects.clone(),
             logs: self.logs.clone(),
@@ -1283,6 +1308,7 @@ impl Game {
         self.effects.clear();
         self.guard = 0.;
         self.evade = 0.;
+        self.dodge_charge=None;
         self.guard_mastery_awarded = false;
         Ok(())
     }
@@ -1310,6 +1336,64 @@ impl Game {
             damage,
             ttl,
         })
+    }
+    fn dodge_error(&self)->Option<&'static str>{
+        if !self.player.alive{return Some("Nhân vật đang trọng thương.")}
+        if self.player.active_mount().is_some(){return Some("Hạ ngự trước khi lướt.")}
+        if self.cd("dodge"){return Some("Thân pháp đang hồi.")}
+        if self.player.stamina<DODGE_BASE_COST{return Some("Không đủ thể lực để lướt.")}
+        None
+    }
+    fn dodge_values(&self,held:f32)->(f32,f32,f32,f32,f32){
+        let held_fraction=(held/DODGE_MAX_CHARGE).clamp(0.,1.);
+        let affordable=((self.player.stamina-DODGE_BASE_COST)/(DODGE_MAX_COST-DODGE_BASE_COST)).clamp(0.,1.);
+        let f=held_fraction.min(affordable);
+        (f,DODGE_BASE_DISTANCE+(DODGE_MAX_DISTANCE-DODGE_BASE_DISTANCE)*f,
+         DODGE_BASE_COST+(DODGE_MAX_COST-DODGE_BASE_COST)*f,
+         DODGE_BASE_CD+(DODGE_MAX_CD-DODGE_BASE_CD)*f,
+         DODGE_IFRAMES+(DODGE_MAX_IFRAMES-DODGE_IFRAMES)*f)
+    }
+    fn dodge_charge_view(&self)->DodgeChargeView{
+        let held=self.dodge_charge.map_or(0.,|c|c.held.min(DODGE_MAX_CHARGE));
+        let (fraction,distance,cost,cooldown,evade)=self.dodge_values(held);
+        let reason=self.dodge_error().map(str::to_owned);
+        DodgeChargeView{charging:self.dodge_charge.is_some(),held_seconds:held,max_charge_seconds:DODGE_MAX_CHARGE,
+          held_fraction:(held/DODGE_MAX_CHARGE).clamp(0.,1.),fraction,distance_px:distance,stamina_cost:cost,
+          cooldown_seconds:cooldown,evade_seconds:evade,base_distance_px:DODGE_BASE_DISTANCE,max_distance_px:DODGE_MAX_DISTANCE,
+          can_begin:reason.is_none()&&self.dodge_charge.is_none(),reason}
+    }
+    fn dodge_direction(&self,dx:f32,dy:f32)->(f32,f32){
+        let d=norm(dx,dy);
+        if d!=(0.,0.){return d;}
+        match self.player.facing.as_str(){"left"=>(-1.,0.),"right"=>(1.,0.),"up"=>(0.,-1.),_=>(0.,1.)}
+    }
+    fn begin_dodge(&mut self,dx:f32,dy:f32)->Result<(),String>{
+        if let Some(e)=self.dodge_error(){return Err(e.into());}
+        if self.dodge_charge.is_some(){return Err("Đang tụ lực lướt.".into());}
+        if !dx.is_finite()||!dy.is_finite(){return Err("Hướng lướt không hợp lệ.".into());}
+        self.dodge_charge=Some(DodgeCharge{held:0.,direction:self.dodge_direction(dx,dy)});
+        self.player.meditating=false;self.player.resting=false;
+        Ok(())
+    }
+    fn perform_dodge(&mut self,dx:f32,dy:f32,held:f32)->Result<(),String>{
+        if let Some(e)=self.dodge_error(){return Err(e.into());}
+        if !dx.is_finite()||!dy.is_finite(){return Err("Hướng lướt không hợp lệ.".into());}
+        let (dx,dy)=self.dodge_direction(dx,dy);
+        let (_,distance,cost,cooldown,evade)=self.dodge_values(held);
+        let (x,y)=(self.player.x,self.player.y);
+        let global_start=exterior::to_global(&self.world.id,[x,y]);
+        self.player.stamina=(self.player.stamina-cost).max(0.);
+        self.player.resting=false;self.player.meditating=false;
+        self.cooldowns.insert("dodge".into(),cooldown);
+        self.evade=evade;self.player.facing=dir(dx,dy);
+        // Collision-authoritative swept move; retain true global event origin
+        // even if an allowed outdoor owner seam is crossed.
+        self.move_player(dx*distance,dy*distance);
+        let [x,y]=match(global_start,exterior::origin(&self.world.id)){
+          (Some(p),Some((_,origin)))=>[p[0]-origin[0],p[1]-origin[1]],_=>[x,y],
+        };
+        self.effect("dodge",[x,y,self.player.x,self.player.y],0.,0.35);
+        Ok(())
     }
     fn cd(&self, k: &str) -> bool {
         self.cooldowns.get(k).copied().unwrap_or(0.) > 0.
@@ -1351,7 +1435,9 @@ impl Game {
         true
     }
     fn move_player(&mut self, dx: f32, dy: f32) {
-        let n = (dx.abs().max(dy.abs()) / 3.).ceil().clamp(1., 24.) as u32;
+        // Max charged dash 132px still uses <=3px axis steps. Never widen
+        // substeps merely because a valid ability has a longer range.
+        let n = (dx.abs().max(dy.abs()) / 3.).ceil().clamp(1., 64.) as u32;
         if let Some((space,_))=exterior::origin(&self.world.id) {
             for _ in 0..n {
                 let p=exterior::to_global(&self.world.id,[self.player.x,self.player.y]).unwrap();
@@ -1393,6 +1479,8 @@ impl Game {
         self.guard = (self.guard - dt).max(0.);
         self.evade = (self.evade - dt).max(0.);
         self.validate_traversal();
+        if let Some(charge)=self.dodge_charge.as_mut(){charge.held+=dt;}
+        if !self.player.alive||self.player.active_mount().is_some()||self.dodge_charge.is_some_and(|c|c.held>DODGE_MAX_HOLD){self.dodge_charge=None;}
         if self.player.alive {
             let moving=self.input_age < 0.35 && self.movement!=(0.,0.);
             let (movement_dt,no_stamina_regen,no_qi_regen,exhausted)=self.mount_tick(dt,moving);
@@ -1488,6 +1576,7 @@ impl Game {
             }
         }
         if hurt > 0. {
+            self.dodge_charge=None;
             self.dismount("Bị đánh trúng, đã hạ ngự.");
             if self.guard > 0. && !self.guard_mastery_awarded {
                 let gain=2+self.player.derived_stats().mastery_bonus;
@@ -1512,20 +1601,28 @@ impl Game {
         }
     }
     pub fn command(&mut self, cmd: Command) -> Result<(), String> {
+        if matches!(cmd,Command::DodgeCancel){self.dodge_charge=None;return Ok(());}
+        if !self.player.alive{self.dodge_charge=None;}
         if !self.player.alive && !matches!(cmd, Command::Respawn | Command::Save) {
             return Err("Nhân vật đang trọng thương.".into());
         }
         self.validate_traversal();
+        if self.player.active_mount().is_some(){self.dodge_charge=None;}
         if self.player.active_mount().is_some()&&!matches!(cmd,Command::Input{..}|Command::Mount|Command::Save) {
             return Err("Hạ ngự trước khi hành động.".into());
         }
+        // A different real action interrupts preparation; continuous Input
+        // and Save are harmless, and held charge is deliberately not saved.
+        if !matches!(cmd,Command::Input{..}|Command::Save|Command::DodgeBegin{..}|Command::DodgeRelease{..}){self.dodge_charge=None;}
         match cmd {
+            Command::DodgeCancel=>Ok(()),
             Command::Mount=>self.mount_toggle(),
             Command::EquipMount{mount}=>self.equip_mount(mount),
             Command::Input { dx, dy } => {
                 self.movement = norm(dx, dy);
                 self.input_age = 0.;
                 if self.movement != (0., 0.) {
+                    if let Some(c)=self.dodge_charge.as_mut(){c.direction=self.movement;}
                     self.player.meditating = false;
                     self.player.resting = false;
                 }
@@ -1586,37 +1683,14 @@ impl Game {
                     _ => Err("Kỹ năng chưa mở.".into()),
                 }
             }
-            Command::Dodge { dx, dy } => {
-                if self.cd("dodge") || self.player.stamina < 20. {
-                    return Err("Thân pháp đang hồi hoặc không đủ thể lực.".into());
-                }
-                let (mut dx, mut dy) = norm(dx, dy);
-                if dx == 0. && dy == 0. {
-                    (dx, dy) = match self.player.facing.as_str() {
-                        "left" => (-1., 0.),
-                        "right" => (1., 0.),
-                        "up" => (0., -1.),
-                        _ => (0., 1.),
-                    }
-                }
-                let (x, y) = (self.player.x, self.player.y);
-                let global_start = exterior::to_global(&self.world.id, [x, y]);
-                self.player.stamina -= 20.;
-                self.player.resting = false;
-                self.player.meditating = false;
-                self.cooldowns.insert("dodge".into(), 0.8);
-                self.evade = DODGE_IFRAMES;
-                self.player.facing = dir(dx, dy);
-                // Uses the same swept axis steps/collision as ordinary movement.
-                // Keep the original world-space start even if the dash crosses
-                // an outdoor owner seam, then express both points in the new owner.
-                self.move_player(dx * 38., dy * 38.);
-                let [x, y] = match (global_start, exterior::origin(&self.world.id)) {
-                    (Some(p), Some((_, origin))) => [p[0] - origin[0], p[1] - origin[1]],
-                    _ => [x, y],
-                };
-                self.effect("dodge", [x, y, self.player.x, self.player.y], 0., 0.35);
-                Ok(())
+            Command::Dodge { dx, dy } => self.perform_dodge(dx,dy,0.),
+            Command::DodgeBegin{dx,dy}=>self.begin_dodge(dx,dy),
+            Command::DodgeRelease{dx,dy}=>{
+                let held=self.dodge_charge.take().ok_or("Chưa bắt đầu tụ lực lướt.")?;
+                if !dx.is_finite()||!dy.is_finite(){return Err("Hướng lướt không hợp lệ.".into());}
+                let d=norm(dx,dy);
+                let (dx,dy)=if d==(0.,0.){held.direction}else{d};
+                self.perform_dodge(dx,dy,held.held)
             }
             Command::Meditate { active } => {
                 self.player.resting = false;
@@ -3194,6 +3268,94 @@ mod tests {
     }
 
     #[test]
+    fn charged_dash_uses_tick_time_direction_cost_and_transient_save() {
+        let mut g=Game::new(World::load(),None);
+        walk_to(&mut g,519.,281.);
+        let start=g.player.x;
+        let stamina=g.player.stamina;
+        g.command(Command::DodgeBegin{dx:1.,dy:0.}).unwrap();
+        assert!(g.snapshot().dodge_charge.charging);
+        assert_eq!(g.player.stamina,stamina);
+        assert_eq!(g.evade,0.);
+        assert!(g.command(Command::DodgeBegin{dx:-1.,dy:0.}).is_err());
+        assert!(!g.effects.iter().any(|e|e.kind=="dodge"));
+        // Tap: no elapsed tick; modern begin/release and old direct dodge agree.
+        g.command(Command::DodgeRelease{dx:1.,dy:0.}).unwrap();
+        assert!((g.player.x-start-DODGE_BASE_DISTANCE).abs()<0.15);
+        assert_eq!(g.player.stamina,stamina-DODGE_BASE_COST);
+        assert!((g.cooldowns["dodge"]-DODGE_BASE_CD).abs()<0.001);
+        assert!(!g.snapshot().dodge_charge.charging);
+        assert!(g.command(Command::DodgeBegin{dx:1.,dy:0.}).is_err());
+        step_seconds(&mut g,1.4);
+        walk_to(&mut g,519.,281.);
+        // Holding while normal movement advances; release doesn't zero input
+        // or manufacture distance from client time.
+        let start=g.player.x;
+        g.command(Command::Input{dx:1.,dy:0.}).unwrap();
+        g.command(Command::DodgeBegin{dx:1.,dy:0.}).unwrap();
+        for _ in 0..4{g.command(Command::Input{dx:1.,dy:0.}).unwrap();g.tick(0.2);}
+        assert!(g.player.x>start+60.);
+        let view=g.snapshot().dodge_charge;
+        assert_eq!(view.fraction,1.);
+        assert_eq!(view.distance_px,DODGE_MAX_DISTANCE);
+        assert_eq!(g.evade,0.);
+        let pre=g.player.x;let energy=g.player.stamina;
+        g.command(Command::DodgeRelease{dx:1.,dy:0.}).unwrap();
+        assert!((g.player.x-pre-DODGE_MAX_DISTANCE).abs()<0.2);
+        assert!((g.player.stamina-energy+DODGE_MAX_COST).abs()<0.002);
+        assert!((g.cooldowns["dodge"]-DODGE_MAX_CD).abs()<0.001);
+        assert!((g.evade-DODGE_MAX_IFRAMES).abs()<0.001);
+        assert_eq!(g.movement,(1.,0.));
+        let pos=g.player.x;g.tick(0.05);assert!(g.player.x>pos);
+        g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+        let restored=Game::new(World::load(),Some(g.save_data()));
+        assert!(!restored.snapshot().dodge_charge.charging);
+        assert!(restored.cooldowns["dodge"]>1.);
+        assert_eq!(restored.evade,0.);
+        step_seconds(&mut g,1.4);
+        g.command(Command::DodgeBegin{dx:-1.,dy:0.}).unwrap();
+        g.tick(0.2);
+        let before=g.player.stamina;let pos=g.player.x;
+        let restored=Game::new(World::load(),Some(g.save_data()));
+        assert!(!restored.snapshot().dodge_charge.charging);
+        g.command(Command::DodgeCancel).unwrap();
+        assert_eq!(g.player.stamina,before);assert_eq!(g.player.x,pos);
+        assert!(g.command(Command::DodgeRelease{dx:1.,dy:0.}).is_err());
+        g.command(Command::DodgeBegin{dx:1.,dy:0.}).unwrap();
+        step_seconds(&mut g,4.2);
+        assert!(!g.snapshot().dodge_charge.charging);
+        assert!(g.command(Command::DodgeRelease{dx:1.,dy:0.}).is_err());
+    }
+
+    #[test]
+    fn full_charged_dash_stops_at_actual_water_and_offroad_seam() {
+        let mut g=Game::new(World::load(),None);
+        reach_town_gate(&mut g);
+        walk_global(&mut g,1018.,281.);
+        g.command(Command::DodgeBegin{dx:1.,dy:0.}).unwrap();
+        step_seconds(&mut g,0.8);
+        let start=g.snapshot().exterior.unwrap().player_global;
+        g.command(Command::DodgeRelease{dx:1.,dy:0.}).unwrap();
+        let end=g.snapshot().exterior.unwrap();
+        assert_eq!(g.world.id,FIELD_ID);
+        assert!((end.player_global[0]-start[0]-DODGE_MAX_DISTANCE).abs()<0.3);
+        let fx=g.effects.iter().find(|e|e.kind=="dodge").unwrap();
+        assert!((fx.x+end.origin_px[0]-start[0]).abs()<0.1);
+        step_seconds(&mut g,1.4);
+        walk_to(&mut g,160.,416.);walk_to(&mut g,420.,416.);walk_to(&mut g,420.,480.);
+        g.command(Command::DodgeBegin{dx:1.,dy:0.}).unwrap();
+        step_seconds(&mut g,0.8);
+        g.command(Command::DodgeRelease{dx:1.,dy:0.}).unwrap();
+        assert!(g.player.x<=443.01&&g.player.x>420.,"no tunnel through actual river");
+        assert!(!g.world.blocked(g.player.x,g.player.y));
+        walk_to(&mut g,420.,416.);walk_to(&mut g,160.,416.);
+        enter_town_by_walk(&mut g);walk_to(&mut g,1010.,320.);
+        g.command(Command::DodgeBegin{dx:1.,dy:0.}).unwrap();step_seconds(&mut g,0.8);
+        g.command(Command::DodgeRelease{dx:1.,dy:0.}).unwrap();
+        assert_eq!(g.world.id,TOWN_ID);assert!(g.player.x<=1019.01);
+    }
+
+    #[test]
     fn dash_uses_swept_collision_and_correct_global_effect_across_seam() {
         let mut g=Game::new(World::load(),None);
         reach_town_gate(&mut g);
@@ -3203,7 +3365,7 @@ mod tests {
         g.command(Command::Dodge{dx:10.,dy:0.}).unwrap();
         let end=g.snapshot().exterior.unwrap();
         assert_eq!(g.world.id,FIELD_ID);
-        assert!((end.player_global[0]-start[0]-38.).abs()<0.2);
+        assert!((end.player_global[0]-start[0]-DODGE_BASE_DISTANCE).abs()<0.2);
         assert_eq!(g.player.stamina,stamina-20.);
         assert_eq!(g.player.facing,"right");
         let fx=g.effects.iter().find(|e|e.kind=="dodge").unwrap();
@@ -3217,7 +3379,7 @@ mod tests {
         let x=g.player.x;
         g.command(Command::Dodge{dx:1.,dy:0.}).unwrap();
         assert_eq!(g.world.id,TOWN_ID,"off-road seam collision must block dash");
-        assert!(g.player.x-x<38.);
+        assert!(g.player.x-x<DODGE_BASE_DISTANCE);
         assert!(g.player.x<=1019.01);
     }
 
