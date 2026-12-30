@@ -2690,7 +2690,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title=`${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-  document.title = `1W Alpha 0.24 · ${world.name}`;
+  document.title = `1W Alpha 0.24.1 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -3683,10 +3683,22 @@ function refreshInventory(force = false) {
   const equipped=$<HTMLButtonElement>("equippedSlot");
   equipped.hidden=isUnarmed()||!ownedRank(p.equipped_weapon);
   equipped.disabled=equipped.hidden;
+  equipped.title=isUnarmed()?"Tay không":`${weaponName(p.equipped_weapon)} · P${ownedRank(p.equipped_weapon)}`;
+  equipped.setAttribute("aria-label",equipped.title);
+  setText($("bagWeaponBadge"),isUnarmed()?"":`P${ownedRank(p.equipped_weapon)}`);
   $("noEquipped").hidden=!equipped.hidden;
   const selectedMount=state.traversal?.options.find(o=>o.kind===state.traversal?.selected&&o.owned);
   $("equippedMount").hidden=!selectedMount;
   setText($("equippedMountName"),selectedMount?.name||"");
+  const mountIcon=$<HTMLCanvasElement>("bagMountIcon");
+  mountIcon.dataset.icon=selectedMount?.kind==="horse"?"mount-horse":selectedMount?.kind==="flying_sword"?"mount-flying-sword":"mount";
+  drawIcon(mountIcon.getContext("2d")!,mountIcon.dataset.icon);
+  setText($("bagMountLabel"),selectedMount?.kind==="horse"?"Ngựa":selectedMount?.kind==="flying_sword"?"Phi kiếm":"Ngự hành");
+  const mountSummary=$("bagMountSummary");mountSummary.title=selectedMount?`Quản lý ${selectedMount.name}`:"Chọn hoặc mua ngự hành";
+  mountSummary.setAttribute("aria-label",mountSummary.title);
+  const equippedMountIcon=$<HTMLCanvasElement>("equippedMountIcon");
+  equippedMountIcon.dataset.icon=mountIcon.dataset.icon;
+  drawIcon(equippedMountIcon.getContext("2d")!,equippedMountIcon.dataset.icon);
   refreshInventoryGearDisclosure();
   $<HTMLSelectElement>("bagFilters").value=inventoryFilter;
   $("bagReset").hidden=inventoryFilter==="all"&&!inventoryQuery;
@@ -3788,8 +3800,8 @@ function refreshStorageUi(){
   if(!st)return;
   const artifact=st.artifact;
   const icon=$<HTMLCanvasElement>("storageIcon");
-  icon.dataset.icon=artifact?`storage-${artifact.kind}`:"";icon.hidden=!artifact;
-  if(artifact)drawIcon(icon.getContext("2d")!,icon.dataset.icon!);
+  icon.dataset.icon=artifact?`storage-${artifact.kind}`:"bag";icon.hidden=false;
+  drawIcon(icon.getContext("2d")!,icon.dataset.icon!);
   const slots=`${st.used_slots}/${st.slot_capacity} ô`;
   const weight=`${carryKg(st.used_weight_grams)} / ${carryKg(st.weight_capacity_grams)}`;
 
@@ -3798,6 +3810,9 @@ function refreshStorageUi(){
   $("bagSlotCount").dataset.over=String(st.overflow_slots>0);
   setText($("bagCapacityWarning"),[st.overflow_slots>0?`Quá ${st.overflow_slots} ô`:"",st.overflow_weight_grams>0?`Quá ${carryKg(st.overflow_weight_grams)}`:""].filter(Boolean).join(" · "));
   setText($("storageTitle"),artifact?storageNames[artifact.kind]:"Túi cơ bản");
+  setText($("bagStorageLabel"),artifact?.kind==="ring"?"Nhẫn":artifact?.kind==="space"?"Không gian":"Túi");
+  const storageManage=$("storageManage");storageManage.title=artifact?`Quản lý ${storageNames[artifact.kind]}`:"Quản lý túi cơ bản";
+  storageManage.setAttribute("aria-label",storageManage.title);
   setText($("storageSummary"),artifact?`+${st.bonus_slots} ô`:"");
   $("storageSummary").title=`${slots} · ${weight}`;
   $("storageSummary").setAttribute("aria-label",$("storageSummary").title);
@@ -3831,42 +3846,46 @@ function refreshStorageUi(){
 }
 function initInventory() {
   const body = $("panelBody");
-  body.innerHTML = `<div class="inventory-content inventory-content-v3 inventory-content-v4 inventory-content-v5">
+  body.innerHTML = `<div class="inventory-content inventory-content-v3 inventory-content-v4 inventory-content-v5 inventory-content-v6">
     <div id="bagWorkspace" class="bag-workspace" data-gear-open="false">
     <section class="bag-equipped" aria-label="Nhân vật và trang bị">
       <div class="bag-equipped-row">
         <button id="bagGearToggle" type="button" aria-expanded="false" aria-controls="bagCharacterDetails" aria-label="Hiện nhân vật và trang bị" title="Hiện nhân vật và trang bị"><span>Nhân vật · Trang bị</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div id="bagCharacterDetails" class="bag-character-details" hidden>
-        <div class="bag-character-card">
-          <div class="bag-character-figure"><canvas id="bagCharacterSprite" width="96" height="120" role="img" aria-label="Diện mạo hiện tại" hidden></canvas><small id="bagCharacterSpriteStatus" hidden>Đang tải diện mạo</small></div>
-          <div class="bag-character-info">
-            <b id="bagCharacterName"></b><small id="bagCharacterAppearance"></small>
-            <div class="bag-character-meta"><small>Y phục · ngoại hình</small><span id="bagCharacterOutfit"></span></div>
-            <div class="bag-character-meta"><small>Vũ khí</small><span id="bagCharacterWeapon" class="sr-only"></span></div>
-            <button type="button" id="equippedSlot" class="equipped-slot" aria-pressed="false" hidden><canvas id="equippedIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas><span><b id="equippedName"></b><small id="equippedRank"></small></span></button>
-            <span id="noEquipped" class="bag-no-equipped">Chưa trang bị vũ khí</span>
-            <div class="bag-character-meta"><small>Ngự hành</small><span id="bagCharacterNoMount">Chưa chọn ngự hành</span></div>
-            <button id="equippedMount" type="button" class="equipped-slot" aria-pressed="false" hidden><canvas width="40" height="40" data-icon="mount" aria-hidden="true"></canvas><span><b id="equippedMountName"></b><small>Ngự hành đã chọn</small></span></button>
-          </div>
+        <div class="gear-doll" aria-label="Nhân vật đang trang bị">
+          <div class="gear-doll-name"><b id="bagCharacterName"></b><small id="bagCharacterAppearance"></small></div>
+          <div class="bag-character-figure gear-portrait"><canvas id="bagCharacterSprite" width="96" height="120" role="img" aria-label="Diện mạo hiện tại" hidden></canvas><small id="bagCharacterSpriteStatus" hidden>Đang tải diện mạo</small></div>
+          <div class="gear-outfit"><small>Y phục · ngoại hình</small><span id="bagCharacterOutfit"></span></div>
         </div>
-      <details id="bagMountManager" class="bag-mount-manager">
-        <summary>Quản lý ngự hành</summary><div id="traversalOptions" class="sc-traversal"></div>
-      </details>
-      <section id="storagePanel" class="storage-panel" hidden aria-labelledby="storageTitle">
-        <button id="storageManage" class="storage-title-row" type="button" aria-expanded="false" aria-controls="storageManageBody" title="Quản lý vật trữ">
-          <canvas id="storageIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas>
-          <span id="storageTitle">Vật trữ</span><span id="storageSummary" aria-label="Dung lượng vật trữ"></span><span class="storage-caret" aria-hidden="true">›</span>
-        </button>
-        <div id="storageManageBody" class="storage-manage" hidden>
-          <p id="storageBinding"></p>
+        <div class="gear-slot-grid" aria-label="Trang bị thực tế">
+          <div class="gear-weapon-cell">
+            <button type="button" id="equippedSlot" class="equipped-slot gear-slot" aria-pressed="false" hidden><canvas id="equippedIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas><span class="gear-slot-caption">Vũ khí</span><span id="bagWeaponBadge" class="gear-rank"></span><span class="sr-only"><b id="equippedName"></b><small id="equippedRank"></small></span></button>
+            <span id="noEquipped" class="gear-slot gear-unarmed"><canvas width="40" height="40" data-icon="punch" aria-hidden="true"></canvas><span class="gear-slot-caption">Tay không</span></span>
+            <span id="bagCharacterWeapon" class="sr-only"></span>
+          </div>
+          <details id="bagMountManager" class="bag-mount-manager gear-mount-cell">
+            <summary id="bagMountSummary" class="gear-slot"><canvas id="bagMountIcon" width="40" height="40" data-icon="mount" aria-hidden="true"></canvas><span id="bagMountLabel" class="gear-slot-caption">Ngự hành</span></summary>
+            <div class="gear-manager-body">
+              <h4>Ngự hành</h4><small id="bagCharacterNoMount">Chưa chọn ngự hành</small>
+              <button id="equippedMount" type="button" class="equipped-slot" aria-pressed="false" hidden><canvas id="equippedMountIcon" width="40" height="40" data-icon="mount" aria-hidden="true"></canvas><span><b id="equippedMountName"></b><small>Xem vật sở hữu</small></span></button>
+              <div id="traversalOptions" class="sc-traversal"></div>
+            </div>
+          </details>
+          <section id="storagePanel" class="storage-panel gear-storage-cell" hidden aria-labelledby="storageTitle">
+            <button id="storageManage" class="storage-title-row gear-slot" type="button" aria-expanded="false" aria-controls="storageManageBody" title="Quản lý vật trữ">
+              <canvas id="storageIcon" width="40" height="40" data-icon="bag" aria-hidden="true"></canvas><span id="bagStorageLabel" class="gear-slot-caption">Túi</span>
+              <span id="storageTitle" class="sr-only">Vật trữ</span><span id="storageSummary" class="sr-only" aria-label="Dung lượng vật trữ"></span>
+            </button>
+        <div id="storageManageBody" class="storage-manage gear-manager-body" hidden>
+          <h4>Vật trữ</h4><p id="storageBinding"></p>
           <div id="storageMeter" class="meter" aria-hidden="true" hidden><i id="storageFill"></i></div>
           <p id="storageRecovery"></p><p id="storageWarning" hidden>Vật trữ và đồ trong đó sẽ rơi xuống đất. Bấm xác nhận nếu muốn bỏ.</p>
           <div class="storage-controls"><button id="storageDrop" type="button" hidden>Bỏ vật trữ</button><button id="storageCancel" type="button" hidden>Giữ lại</button></div>
           <div id="storageOffers" class="storage-offers" hidden></div><p id="storageStatus" role="status"></p>
         </div>
-      </section>
-
+          </section>
+        </div>
       </div>
     </section>
     <section class="bag-items" aria-label="Vật phẩm trong túi">
@@ -3956,8 +3975,13 @@ function initInventory() {
   $("bagDetailClose").onclick=()=>closeInventoryDetail(true);
   const changePage=(delta:number)=>{inventoryPage+=delta;closeInventoryDetail(false);inventorySelected="";refreshInventory(true);};
   $("bagPrevPage").onclick=()=>changePage(-1);$("bagNextPage").onclick=()=>changePage(1);
+  $("bagMountManager").addEventListener("toggle",()=>{
+    const mountManager=$<HTMLDetailsElement>("bagMountManager");
+    if(mountManager.open&&storageManageOpen){storageManageOpen=false;storageDropArmed=null;refreshStorageUi();}
+  });
   $("storageManage").onclick=()=>{
     storageManageOpen=!storageManageOpen;
+    if(storageManageOpen)$<HTMLDetailsElement>("bagMountManager").open=false;
     if(!storageManageOpen)storageDropArmed=null;
     refreshStorageUi();
   };

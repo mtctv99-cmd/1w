@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "source_and_native_crop_verified",
+  "assets": [
+    {
+      "runtime_path": "web/assets/ui/gear-portrait-alcove.png",
+      "runtime_sha256": "928c2eb433e8a4026a142ffa7ae8afbb6ea35b3070899804d61d582f15ef5922",
+      "file": "ui/gear-portrait-alcove.png",
+      "width": 128,
+      "height": 192,
+      "alpha": false,
+      "source": "Original OpenAI ImageGen raster illustration, native nearest-neighbor crop",
+      "source_path": "art/source/gear-0241/gear-portrait-alcove-source.png",
+      "source_sha256": "37dc845fb5f55a7d903c17359ade9d6e80019d07d6239c66ea4517264aaac5cd",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "resampling": "NEAREST",
+      "anchor": "UI portrait backdrop only",
+      "collision": "none; decorative UI illustration",
+      "source_manifest": "art/source/gear-0241/manifest.json",
+      "review_scope": "source_hash_native_crop_and_visual_review",
+      "placement_visual_status": "pending_actual_browser_review",
+      "description": "Unoccupied muted ink-slate portrait alcove, no people, gear or text; actual selected identity rendered separately"
+    }
+  ]
+}

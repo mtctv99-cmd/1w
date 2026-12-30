@@ -4549,3 +4549,133 @@ html[data-control="touch"] #panel[data-panel="skill"] :is(#skillTeacherClose,.sk
 #panel[data-panel="inventory"] .bag-mount-manager .mount-option p {font-size:10px;line-height:1.35;overflow-wrap:anywhere;white-space:normal;margin:0;}
 #panel[data-panel="inventory"] .bag-mount-manager .mount-option button {width:100%;min-width:0;min-height:30px;padding:3px 1px;white-space:normal;font-size:11px;}
 html[data-control="touch"] #panel[data-panel="inventory"] .bag-mount-manager :is(summary,.mount-option button) {min-height:44px;display:grid;align-content:center;}
+
+/* 0.24.1: real paper doll. Existing original pixel-art slots/icons and the
+   committed character sprite; only the three implemented gear categories. */
+#panel[data-panel="inventory"] .inventory-content-v6 .bag-workspace[data-gear-open="true"] {
+  grid-template-columns:clamp(132px,42%,180px) minmax(0,1fr);
+}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .bag-workspace[data-gear-open="true"] {
+  grid-template-columns:clamp(132px,42%,180px) minmax(0,1fr);
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .bag-workspace[data-gear-open="true"]:has(#bagMountManager[open],#storageManage[aria-expanded="true"]) {
+  grid-template-columns:clamp(142px,47%,200px) minmax(0,1fr);
+}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .bag-workspace[data-gear-open="true"]:has(#bagMountManager[open],#storageManage[aria-expanded="true"]) {
+  grid-template-columns:clamp(142px,47%,200px) minmax(0,1fr);
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .bag-character-details {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;padding:4px 0;margin:2px 0 0;container:gear-doll / inline-size;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-doll {
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px;min-width:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-doll-name {
+  display:grid;min-width:0;max-width:100%;justify-items:center;text-align:center;gap:2px;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-doll-name b {
+  font:700 13px/1.3 var(--font-heading);color:#e8dfc8;overflow-wrap:anywhere;max-width:100%;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-doll-name small {
+  font:10px/1.3 var(--font-ui);color:#bcb9ae;max-width:100%;overflow-wrap:anywhere;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-portrait {
+  width:min(100%,128px);aspect-ratio:2/3;min-height:0;box-sizing:border-box;position:relative;
+  display:grid;place-items:center;padding:0;overflow:hidden;
+  border:1px solid #726f66;background:#262a29 url("assets/ui/gear-portrait-alcove.png") center/cover no-repeat;
+  image-rendering:pixelated;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-portrait #bagCharacterSprite {
+  width:min(80%,92px);height:auto;aspect-ratio:4/5;image-rendering:pixelated;align-self:end;margin-bottom:16%;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-portrait #bagCharacterSpriteStatus {
+  color:#bcb9ae;text-align:center;padding:4px;overflow-wrap:anywhere;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-outfit {
+  width:100%;display:grid;justify-items:center;gap:2px;padding:4px 0 5px;
+  border-bottom:1px solid #565b56;color:#e8dfc8;max-width:100%;text-align:center;font:11px/1.3 var(--font-ui);
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-outfit small {color:#bcb9ae;font-size:10px;}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-outfit span {max-width:100%;overflow-wrap:anywhere;}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:4px;min-width:0;
+}
+@container gear-doll (min-width:168px) {
+  #panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-grid>* {
+  min-width:0;margin:0;padding:0;border:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-grid :is(.gear-slot,#equippedSlot,#storageManage,#bagMountSummary) {
+  width:100%;height:58px;min-height:58px;min-width:0;box-sizing:border-box;display:grid;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  place-items:center;gap:0;position:relative;margin:0;padding:4px 2px;
+  border:1px solid transparent;border-image:none;background:var(--slot-art) center/100% 100% no-repeat,#252827;
+  color:#e8dfc8;box-shadow:none;text-align:center;line-height:1.1;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-grid :is(#equippedSlot,#storageManage,#bagMountSummary):is(:hover,:focus-visible,[aria-pressed="true"],[aria-expanded="true"]) {
+  background-image:var(--slot-active-art);border-color:#b6a57d;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-grid :is(.gear-slot,#equippedSlot,#storageManage,#bagMountSummary)>canvas {
+  width:32px;height:32px;max-width:100%;image-rendering:pixelated;grid-column:1;grid-row:1;align-self:center;justify-self:center;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-caption {
+  grid-column:1;grid-row:2;font:10px/1.15 var(--font-ui);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-rank {
+  position:absolute;top:3px;right:4px;font:700 9px/1.1 var(--font-ui);color:#d5c59d;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 #bagMountSummary {list-style:none;cursor:pointer;}
+#panel[data-panel="inventory"] .inventory-content-v6 #bagMountSummary::-webkit-details-marker {display:none;}
+#panel[data-panel="inventory"] .inventory-content-v6 #bagMountManager[open],
+#panel[data-panel="inventory"] .inventory-content-v6 #storagePanel:has(#storageManage[aria-expanded="true"]) {
+  grid-column:1/-1;order:3;min-width:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 #bagMountManager[open] #bagMountSummary,
+#panel[data-panel="inventory"] .inventory-content-v6 #storageManage[aria-expanded="true"] {
+  height:44px;min-height:44px;grid-template-rows:minmax(0,1fr);grid-template-columns:36px minmax(0,1fr);
+  background-image:var(--slot-active-art);
+}
+#panel[data-panel="inventory"] .inventory-content-v6 :is(#bagMountManager[open] #bagMountSummary,#storageManage[aria-expanded="true"]) .gear-slot-caption {grid-column:2;grid-row:1;font-size:12px;}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body {
+  margin:4px 0 0;padding:6px 3px;border:1px solid #565b56;background:#222624;min-width:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body h4 {
+  color:#e8dfc8;font:700 12px/1.3 var(--font-heading);margin:0 0 4px;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body #equippedMount {
+  width:100%;min-height:42px;grid-template-columns:32px minmax(0,1fr);text-align:left;justify-items:start;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body .mount-option {
+  grid-template-columns:30px minmax(0,1fr);align-items:start;justify-items:start;gap:4px;
+  border:0;border-bottom:1px solid #565b56;text-align:left;padding:5px 0;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body .mount-option canvas {width:28px;height:28px;}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body .mount-option button {grid-column:1/-1;width:100%;}
+#panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body .mount-option p {font-size:10px;line-height:1.35;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .gear-slot-grid :is(#equippedSlot,#storageManage,#bagMountSummary) {min-width:44px;min-height:44px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .gear-manager-body #equippedMount {min-height:44px;}
+/* Remove legacy storage header spacing inside the icon-first category grid. */
+#panel[data-panel="inventory"] .inventory-content-v6 .bag-character-details #storagePanel {
+  margin:0;padding:0;border:0;min-width:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 #bagMountManager {padding:0;border:0;}
+
+
+/* Short touch landscape: keep actual gear slots in the first fold without
+   shrinking any action target. Portrait is the same artwork/sprite, cropped
+   to its quiet centre in a shorter frame. */
+@media (orientation:landscape) and (max-height:500px) {
+  html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .gear-doll {gap:2px;}
+  html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .gear-portrait {width:100px;max-width:100%;height:100px;aspect-ratio:auto;}
+  html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .gear-portrait #bagCharacterSprite {width:64px;max-width:78%;height:auto;margin-bottom:4px;}
+  html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 .gear-outfit {padding:2px 0 3px;gap:1px;}
+}
+/* A real Không gian accessory may need two words on a compact 3-column
+   rail. Wrap its label gracefully rather than shrinking or clipping text. */
+#panel[data-panel="inventory"] .inventory-content-v6 #storageManage:not([aria-expanded="true"]) #storageIcon[data-icon="storage-space"] {
+  width:26px;height:26px;
+}
+#panel[data-panel="inventory"] .inventory-content-v6 #storageManage:not([aria-expanded="true"]) #storageIcon[data-icon="storage-space"] + #bagStorageLabel {
+  white-space:normal;overflow:visible;text-overflow:clip;line-height:1.05;text-align:center;
+}

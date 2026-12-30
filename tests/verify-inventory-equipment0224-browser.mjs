@@ -36,6 +36,10 @@ try{
   await toggle.click();
   assert.equal(await toggle.getAttribute("aria-expanded"),"true");
   assert.equal(await details.isVisible(),true);
+  assert.equal(await p.locator(".gear-slot-grid > :is(.gear-weapon-cell,#bagMountManager,#storagePanel)").count(),3,"only implemented real categories, no fake armor slots");
+  assert.equal(await p.locator(".gear-outfit small").innerText(),"Y phục · ngoại hình","outfit is cosmetic");
+  assert(await p.locator(".gear-portrait").evaluate(el=>getComputedStyle(el).backgroundImage.includes("gear-portrait-alcove.png")),"original generated alcove");
+  assert(await p.locator("#storageIcon").evaluate(c=>!c.hidden&&!!c.dataset.icon),"actual storage or base bag icon");
   assert.equal(await p.locator("#bagCharacterName").textContent(),name);
   await p.waitForFunction(()=>document.querySelector("#bagCharacterSprite")?.dataset.appearance);
   assert.equal(await p.locator("#bagCharacterSprite").getAttribute("data-appearance"),appearance);
@@ -55,6 +59,24 @@ try{
   assert.deepEqual(await box("#panel"),panel);
   assert(await details.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"expanded character has no horizontal overflow");
   // Direct weapon detail remains the existing real equipment action route.
+  if(touch)for(const selector of ["#equippedSlot","#bagMountSummary","#storageManage"]){
+    const r=await box(selector);if(await p.locator(selector).isVisible())assert(r[2]>=44&&r[3]>=44,selector+" touch target");
+  }
+  assert(await p.locator("#bagMountLabel").evaluate(el=>el.scrollWidth<=el.clientWidth+1),"mount label not truncated");
+  if(touch&&width>height&&height<=500){
+    const portrait=await box(".gear-portrait");
+    assert(portrait[3]<=100.01,"compact touch-landscape portrait");
+    const rail=await box(".bag-equipped"),slots=await box(".gear-slot-grid");
+    assert(slots[1]<rail[1]+rail[3],"gear slots start in first fold");
+  }
+  const mountSummary=p.locator("#bagMountSummary");
+  await mountSummary.click();
+  assert(await p.locator("#bagMountManager").evaluate(el=>el.open),"actual mount management via gear slot");
+  assert(await p.locator("#traversalOptions .mount-option").count()>0,"actual engine options");
+  await p.locator("#storageManage").click();
+  assert.equal(await p.locator("#bagMountManager").evaluate(el=>el.open),false,"one focused gear manager");
+  assert(await p.locator("#storageManageBody").isVisible());
+  await p.locator("#storageManage").click();
   const equipped=p.locator("#equippedSlot");
   if(await equipped.isVisible()){
    const equippedName=await p.locator("#equippedName").textContent();

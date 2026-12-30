@@ -1,0 +1,11 @@
+# Alpha 0.24.1 – Nhân vật và trang bị
+Base: exact Alpha 0.24 Git 1be1f06a970163f9754a63c36eeae3c7e6b3f55d. UI-only response to user feedback that gear was still too list-like. Engine and save migration bridge remain byte-identical.
+
+## Visual / interaction contract
+- Muted Thủy Mặc mini paper doll: actual selected character walk sprite idle frame, name, appearance and current costume clearly labeled cosmetic. Original generated portrait alcove has no painted stand-in character or fake stats. Existing original slot backgrounds and real equipment icons.
+- Three actual gear categories, not placeholder head/armor/shoe slots. Weapon icon and current rank from actual equipment; unarmed is an explicit genuine state. Click weapon opens unchanged adjacent item inspector, with real equip/unequip. Mount slot displays actual selected mount icon/name or unselected generic mount icon; opens real management and selected item's inspect route. Storage slot displays current artifact or real base-bag icon; opens actual bonus, purchase/drop/recovery/cancel controls. No new inventory items, promises or simulation.
+- Mount and storage management are focused nested disclosures: opening either closes the other; collapsed gear presents icons, not extended text lists. All existing Rust commands, eligibility, buy/craft/equip/drop and V traversal remain.
+- Expanded gear rail 132–180px; focused management 142–200px; actual 2-column slots below 168px content width and 3-column only at 168px or wider so Vietnamese labels remain complete. On touch landscape within 500px viewport height, the same portrait uses a 100px frame and real 64×80 sprite so the gear slots remain near the first fold. Preserve minimum 44px touch controls, independently scrolling left gear and right item grid, pinned true slot/kg footer and existing left detail popover. Do not modify shared canvas/minimap/outer panel or authoritative inventory logic.
+- The original Alpha 0.24 hosted engine and save bridge must remain exact. Build hosted preview from signed 0.24 tree, change only game.js/style/index and the new portrait asset; no QA fixtures or older bridge.
+- Regression: real browser game, actual starter/unarmed/weapon, real mount and storage transactions, slot and appearance/asset pixel assertions, mobile/desktop/overflow footer checks. No mock engine.
+
