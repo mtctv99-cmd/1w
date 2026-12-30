@@ -822,6 +822,53 @@ impl Player {
         1 + self.sword_xp / 20
     }
 }
+/// Presentation events only. Kept in live Mob, never persisted in SaveData.
+#[derive(Debug, Clone, Serialize, PartialEq)]
+pub struct MobVisual {
+    pub generation: u32,
+    pub facing: String,
+    pub moving: bool,
+    pub attack_seq: u32,
+    pub attack_facing: String,
+    pub attack_remaining: f32,
+    pub attack_hit: bool,
+    pub hurt_seq: u32,
+    pub hurt_facing: String,
+    pub hurt_remaining: f32,
+}
+impl Default for MobVisual {
+    fn default() -> Self {
+        Self { generation:0,facing:"down".into(),moving:false,attack_seq:0,attack_facing:"down".into(),attack_remaining:0.,attack_hit:false,hurt_seq:0,hurt_facing:"down".into(),hurt_remaining:0. }
+    }
+}
+impl MobVisual {
+    fn reset(&mut self, advance:bool) {
+        let generation=if advance {self.generation.saturating_add(1)}else{self.generation};
+        *self=Self{generation,..Self::default()};
+    }
+    fn tick(&mut self, dt:f32) {
+        self.moving=false;
+        self.attack_remaining=(self.attack_remaining-dt).max(0.);
+        self.hurt_remaining=(self.hurt_remaining-dt).max(0.);
+        if self.attack_remaining==0. {self.attack_hit=false;}
+    }
+    fn moved(&mut self, dx:f32, dy:f32) {
+        if dx!=0. || dy!=0. {self.facing=dir(dx,dy);self.moving=true;}
+    }
+    fn attempt(&mut self, dx:f32, dy:f32, hit:bool) {
+        if dx!=0. || dy!=0. {self.facing=dir(dx,dy);}
+        self.attack_facing=self.facing.clone();
+        self.attack_seq=self.attack_seq.wrapping_add(1);
+        self.attack_remaining=0.35;
+        self.attack_hit=hit;
+    }
+    fn damaged(&mut self, previous_hp:f32, hp:f32) {
+        // The authoritative corpse/dead HP owns death; never animate an
+        // additional live hurt event at the corpse position.
+        if hp<=0. {self.moving=false;self.attack_remaining=0.;self.attack_hit=false;self.hurt_remaining=0.;}
+        else if hp<previous_hp {self.hurt_facing=self.facing.clone();self.hurt_seq=self.hurt_seq.wrapping_add(1);self.hurt_remaining=0.22;}
+    }
+}
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Mob {
     pub id: String,
@@ -833,6 +880,8 @@ pub struct Mob {
     pub max_hp: f32,
     pub respawn: f32,
     pub attack_cd: f32,
+    #[serde(skip)]
+    pub visual: MobVisual,
     #[serde(default)]
     pub carried_loot:Option<loot::LootPayload>,
 }
@@ -848,6 +897,7 @@ impl Mob {
             max_hp: m.max_hp,
             respawn: 0.,
             attack_cd: 0.,
+            visual: MobVisual::default(),
             carried_loot:Some(m.loot.as_ref().map_or_else(loot::LootPayload::default,|p|p.carried.clone())),
         }
     }
@@ -952,13 +1002,15 @@ impl ZoneState {
             *v > 0.
         });
         for m in &mut self.mobs {
+            m.visual.reset(false); // inactive zones never replay old presentation events; preserve generation
             m.attack_cd = (m.attack_cd - dt).max(0.);
             if m.hp <= 0. {
                 if m.carried_loot.as_ref().is_some_and(|p|!p.empty()){continue;}
                 m.respawn -= dt;
                 if m.respawn <= 0. {
                     if let Some(def) = world.mobs.iter().find(|def| def.id == m.id) {
-                        *m = Mob::new(def);
+                        let generation=m.visual.generation.saturating_add(1);
+                        *m = Mob::new(def);m.visual.generation=generation;
                     }
                 }
             }
@@ -1284,6 +1336,7 @@ impl Game {
         }
         if self.world.id != target.id {
             // Keep each zone's actors and resource timers independent and intact.
+            for m in &mut self.mobs {m.visual.reset(true);}
             let current = ZoneState {
                 mobs: std::mem::take(&mut self.mobs),
                 resource_timers: std::mem::take(&mut self.resource_timers),
@@ -1423,6 +1476,7 @@ impl Game {
             let target=self.worlds[target_id].clone();
             let old_origin=exterior::origin(&self.world.id).unwrap().1;
             let new_origin=exterior::origin(target_id).unwrap().1;
+            for m in &mut self.mobs {m.visual.reset(true);}
             let current=ZoneState{mobs:std::mem::take(&mut self.mobs),resource_timers:std::mem::take(&mut self.resource_timers),ground_loot:std::mem::take(&mut self.ground_loot),corpses:std::mem::take(&mut self.corpses)};
             self.inactive_zones.insert(self.world.id.clone(),current);
             let next=self.inactive_zones.remove(target_id).unwrap_or_else(||ZoneState::fresh(&target));
@@ -1527,13 +1581,15 @@ impl Game {
         let mut hurt = 0.;
         let mut hurt_pos = None;
         for m in &mut self.mobs {
+            m.visual.tick(dt);
             m.attack_cd = (m.attack_cd - dt).max(0.);
             if m.hp <= 0. {
                 if m.carried_loot.as_ref().is_some_and(|p|!p.empty()){continue;}
                 m.respawn -= dt;
                 if m.respawn <= 0. {
                     if let Some(d) = self.world.mobs.iter().find(|d| d.id == m.id) {
-                        *m = Mob::new(d)
+                        let generation=m.visual.generation.saturating_add(1);
+                        *m = Mob::new(d);m.visual.generation=generation;
                     }
                 }
                 continue;
@@ -1553,7 +1609,7 @@ impl Game {
                 if let Some(target)=self.ground_loot.iter().filter(|d|d.eligible(&self.world.id,&m.id)&&distance(m.x,m.y,d.x,d.y)<80.).min_by(|a,b|distance(m.x,m.y,a.x,a.y).total_cmp(&distance(m.x,m.y,b.x,b.y))){
                     let (dx,dy)=norm(target.x-m.x,target.y-m.y);
                     let (nx,ny)=(m.x+dx*25.*dt,m.y+dy*25.*dt);
-                    if !self.world.blocked(nx,ny){m.x=nx;m.y=ny;}
+                    if !self.world.blocked(nx,ny){m.visual.moved(nx-m.x,ny-m.y);m.x=nx;m.y=ny;}
                 }
             }
             if !self.player.alive {continue;}
@@ -1561,12 +1617,14 @@ impl Game {
                 let (dx, dy) = norm(px - m.x, py - m.y);
                 let (nx, ny) = (m.x + dx * 34. * dt, m.y + dy * 34. * dt);
                 if !self.world.blocked(nx, ny) {
+                    m.visual.moved(nx-m.x,ny-m.y);
                     m.x = nx;
                     m.y = ny
                 }
             }
             if dist <= 24. && m.attack_cd <= 0. {
                 m.attack_cd = 1.2;
+                m.visual.attempt(px-m.x,py-m.y,self.evade<=0.);
                 // An evade consumes the monster's real attack opportunity, but
                 // no damage or artificial guard mastery is produced.
                 if self.evade <= 0. {
@@ -2231,7 +2289,9 @@ impl Game {
             if dist <= spec.range + 7.
                 && (spec.radial || dist < 12. || (dx * ax + dy * ay) / dist >= spec.cone)
             {
+                let previous_hp=m.hp;
                 m.hp = (m.hp - amount).max(0.);
+                m.visual.damaged(previous_hp,m.hp);
                 let dead = m.hp == 0.;
                 if dead {
                     m.respawn = if m.kind == "dummy" { 4. } else { 9. }
@@ -3381,6 +3441,51 @@ mod tests {
         assert_eq!(g.world.id,TOWN_ID,"off-road seam collision must block dash");
         assert!(g.player.x-x<DODGE_BASE_DISTANCE);
         assert!(g.player.x<=1019.01);
+    }
+
+    #[test]
+    fn mob_visual_events_from_real_combat_only_and_never_saved() {
+        let mut g=Game::new(World::load(),None);
+        reach_town_gate(&mut g);enter_field_by_walk(&mut g);
+        walk_to(&mut g,660.,416.);
+        let id="field_boar_river";
+        let boar=g.mobs.iter().find(|m|m.id==id).unwrap().clone();
+        let before_x=boar.x;let before_y=boar.y;
+        // Actual moving AI travels or attacks only from its existing code.
+        g.tick(0.05);
+        let current=g.mobs.iter().find(|m|m.id==id).unwrap();
+        let moved=before_x!=current.x||before_y!=current.y;
+        assert_eq!(current.visual.moving,moved);
+        if moved {assert_eq!(current.visual.facing,dir(current.x-before_x,current.y-before_y));}
+        // Fresh independent run reproduces real evasion action, no fabricated damage.
+        let mut g=Game::new(World::load(),None);
+        reach_town_gate(&mut g);enter_field_by_walk(&mut g);walk_to(&mut g,660.,416.);
+        let m=g.mobs.iter().find(|m|m.id==id).unwrap();let (dx,dy)=(m.x-g.player.x,m.y-g.player.y);
+        let hp=g.player.hp;let prior=m.visual.attack_seq;
+        g.command(Command::Dodge{dx,dy}).unwrap();g.tick(0.05);
+        let m=g.mobs.iter().find(|m|m.id==id).unwrap();
+        assert_eq!(g.player.hp,hp);assert_eq!(m.visual.attack_seq,prior+1);
+        assert_eq!(m.visual.attack_remaining,0.35);assert!(!m.visual.attack_hit);
+        assert_eq!(m.visual.facing,dir(g.player.x-m.x,g.player.y-m.y));assert_eq!(m.visual.attack_facing,m.visual.facing);
+        step_seconds(&mut g,0.4);
+        let m=g.mobs.iter().find(|m|m.id==id).unwrap();
+        assert_eq!(m.visual.attack_remaining,0.);assert_eq!(m.visual.attack_seq,prior+1);
+        step_seconds(&mut g,0.85);
+        let m=g.mobs.iter().find(|m|m.id==id).unwrap();
+        assert!(g.player.hp<hp);assert_eq!(m.visual.attack_seq,prior+2);
+        assert!(m.visual.attack_hit&&m.visual.attack_remaining>0.);
+        let (x,y,old_hp,old_hurt)=(m.x,m.y,m.hp,m.visual.hurt_seq);
+        g.command(Command::Skill{slot:"q".into(),x,y}).unwrap();
+        let m=g.mobs.iter().find(|m|m.id==id).unwrap();
+        assert!(m.hp>0.&&m.hp<old_hp);assert_eq!(m.visual.hurt_seq,old_hurt+1);assert_eq!(m.visual.hurt_remaining,0.22);assert_eq!(m.visual.hurt_facing,m.visual.facing);
+        assert!(g.command(Command::Skill{slot:"q".into(),x,y}).is_err());
+        assert_eq!(g.mobs.iter().find(|m|m.id==id).unwrap().visual.hurt_seq,old_hurt+1);
+        let save=serde_json::to_value(g.save_data()).unwrap();
+        let stored=&save["zone_states"][FIELD_ID]["mobs"];
+        assert!(stored.as_array().unwrap().iter().all(|m|m.get("visual").is_none()));
+        let restored=Game::new(World::load(),Some(serde_json::from_value(save).unwrap()));
+        let m=restored.mobs.iter().find(|m|m.id==id).unwrap();
+        assert_eq!(m.visual,MobVisual::default());assert!(m.attack_cd>0.);
     }
 
     #[test]

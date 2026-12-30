@@ -162,12 +162,12 @@ pub fn restore_ground(world:&World,drops:&mut Vec<GroundDrop>,corpses:&mut Vec<C
 #[derive(Debug,Clone,Serialize)]
 pub struct MobView {
     pub id:String,pub name:String,pub kind:String,pub x:f32,pub y:f32,pub hp:f32,pub max_hp:f32,
-    pub respawn:f32,pub attack_cd:f32,pub carried_units:u64,pub carried_container_count:usize,pub carried_equipment_count:usize,
+    pub respawn:f32,pub attack_cd:f32,pub visual:super::MobVisual,pub carried_units:u64,pub carried_container_count:usize,pub carried_equipment_count:usize,
 }
 impl MobView {
     pub fn from_mob(m:&super::Mob)->Self {
         let payload=m.carried_loot.as_ref();
-        Self{id:m.id.clone(),name:m.name.clone(),kind:m.kind.clone(),x:m.x,y:m.y,hp:m.hp,max_hp:m.max_hp,respawn:m.respawn,attack_cd:m.attack_cd,
+        Self{id:m.id.clone(),name:m.name.clone(),kind:m.kind.clone(),x:m.x,y:m.y,hp:m.hp,max_hp:m.max_hp,respawn:m.respawn,attack_cd:m.attack_cd,visual:m.visual.clone(),
             carried_units:payload.map_or(0,LootPayload::units),carried_container_count:payload.map_or(0,|p|p.containers.len()),carried_equipment_count:payload.map_or(0,|p|p.equipment.len())}
     }
 }

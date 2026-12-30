@@ -4276,6 +4276,39 @@
       "rendering": "nearest-neighbor",
       "collision": "none; visual only",
       "approval_status": "isolated generated candidate"
+    },
+    {
+      "file": "monster-animations/boar-move.png",
+      "width": 192,
+      "height": 160,
+      "alpha": true,
+      "source": "OpenAI ImageGen original species reference and 4-direction sheets",
+      "anchor": "48x40 frame ground pixel [24,34]",
+      "collision": "visual only; existing Mob position/collider unchanged",
+      "source_manifest": "art/source/monster-boar/manifest.json",
+      "sha256": "abdb4456f94ed8234e5c5aed77fe5f7566041dce9c1bd9452539126c7141e36c"
+    },
+    {
+      "file": "monster-animations/boar-combat.png",
+      "width": 192,
+      "height": 160,
+      "alpha": true,
+      "source": "OpenAI ImageGen original species reference and 4-direction sheets",
+      "anchor": "48x40 frame ground pixel [24,34]",
+      "collision": "visual only; existing Mob position/collider unchanged",
+      "source_manifest": "art/source/monster-boar/manifest.json",
+      "sha256": "8f759f8677f9eff0ba354d57780e58b28e0f620bfd0188979f105f08150d5d7a"
+    },
+    {
+      "file": "swordsman-seated.png",
+      "width": 64,
+      "height": 160,
+      "alpha": true,
+      "source": "OpenAI ImageGen original player identity matched static meditation/rest cels",
+      "anchor": "32x40 frame [16,38] ground",
+      "collision": "visual only; existing player state unchanged",
+      "source_manifest": "web/assets/player-postures-manifest.json",
+      "sha256": "53f6f9c2712ed9b12da1ba4f1124b74a993841c3c87a52c594e588164863f288"
     }
   ]
 }

@@ -1,0 +1,1517 @@
+{
+  "player": {
+    "swordsman.png": {
+      "width": [
+        14,
+        17
+      ],
+      "height": [
+        30,
+        33
+      ],
+      "bottom": [
+        38,
+        38
+      ]
+    },
+    "swordsman-strike.png": {
+      "width": [
+        16,
+        36
+      ],
+      "height": [
+        28,
+        34
+      ],
+      "bottom": [
+        46,
+        48
+      ]
+    },
+    "swordsman-punch.png": {
+      "width": [
+        16,
+        28
+      ],
+      "height": [
+        32,
+        36
+      ],
+      "bottom": [
+        46,
+        46
+      ]
+    },
+    "swordsman-kick.png": {
+      "width": [
+        16,
+        27
+      ],
+      "height": [
+        32,
+        34
+      ],
+      "bottom": [
+        46,
+        46
+      ]
+    },
+    "swordsman-dash.png": {
+      "width": [
+        18,
+        31
+      ],
+      "height": [
+        29,
+        34
+      ],
+      "bottom": [
+        46,
+        46
+      ]
+    },
+    "mount-horse.png": {
+      "width": [
+        20,
+        34
+      ],
+      "height": [
+        41,
+        50
+      ],
+      "bottom": [
+        76,
+        76
+      ]
+    },
+    "mount-flying-sword.png": {
+      "width": [
+        16,
+        27
+      ],
+      "height": [
+        36,
+        45
+      ],
+      "bottom": [
+        66,
+        68
+      ]
+    }
+  },
+  "npc": {
+    "villager": {
+      "idle": {
+        "width": [
+          24,
+          25
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          24,
+          26
+        ],
+        "height": [
+          36,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "run": {
+        "width": [
+          25,
+          28
+        ],
+        "height": [
+          35,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2,
+          "left": 2,
+          "right": 2,
+          "up": 2
+        }
+      },
+      "jump": {
+        "width": [
+          24,
+          26
+        ],
+        "height": [
+          32,
+          36
+        ],
+        "bottom": [
+          42,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 3,
+          "right": 3,
+          "up": 3
+        }
+      },
+      "work": {
+        "width": [
+          23,
+          25
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_trade": {
+        "width": [
+          23,
+          25
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "rest": {
+        "width": [
+          23,
+          23
+        ],
+        "height": [
+          31,
+          31
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "talk": {
+        "width": [
+          23,
+          26
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_farm": {
+        "width": [
+          23,
+          25
+        ],
+        "height": [
+          30,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_harvest": {
+        "width": [
+          21,
+          26
+        ],
+        "height": [
+          25,
+          35
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_transport": {
+        "width": [
+          18,
+          18
+        ],
+        "height": [
+          35,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      }
+    },
+    "herbalist": {
+      "idle": {
+        "width": [
+          19,
+          20
+        ],
+        "height": [
+          36,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          19,
+          21
+        ],
+        "height": [
+          36,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "run": {
+        "width": [
+          20,
+          24
+        ],
+        "height": [
+          35,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2,
+          "left": 2,
+          "right": 2,
+          "up": 2
+        }
+      },
+      "jump": {
+        "width": [
+          19,
+          27
+        ],
+        "height": [
+          30,
+          37
+        ],
+        "bottom": [
+          42,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 3,
+          "right": 3,
+          "up": 3
+        }
+      },
+      "work": {
+        "width": [
+          23,
+          24
+        ],
+        "height": [
+          28,
+          34
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_gather": {
+        "width": [
+          23,
+          24
+        ],
+        "height": [
+          28,
+          34
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "rest": {
+        "width": [
+          19,
+          19
+        ],
+        "height": [
+          32,
+          32
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "talk": {
+        "width": [
+          20,
+          25
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "feeding": {
+        "width": [
+          17,
+          23
+        ],
+        "height": [
+          35,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "eating": {
+        "width": [
+          16,
+          16
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "deliver": {
+        "width": [
+          15,
+          15
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "carry_idle": {
+        "width": [
+          14,
+          15
+        ],
+        "height": [
+          36,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "carry_walk": {
+        "width": [
+          14,
+          17
+        ],
+        "height": [
+          35,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "carry": {
+        "width": [
+          14,
+          15
+        ],
+        "height": [
+          36,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      }
+    },
+    "guard": {
+      "idle": {
+        "width": [
+          18,
+          18
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          18,
+          20
+        ],
+        "height": [
+          35,
+          38
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "run": {
+        "width": [
+          20,
+          24
+        ],
+        "height": [
+          33,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2,
+          "left": 2,
+          "right": 2,
+          "up": 2
+        }
+      },
+      "jump": {
+        "width": [
+          18,
+          25
+        ],
+        "height": [
+          31,
+          36
+        ],
+        "bottom": [
+          42,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 3,
+          "right": 3,
+          "up": 3
+        }
+      },
+      "work": {
+        "width": [
+          20,
+          22
+        ],
+        "height": [
+          35,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_guard": {
+        "width": [
+          20,
+          22
+        ],
+        "height": [
+          35,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "rest": {
+        "width": [
+          22,
+          22
+        ],
+        "height": [
+          30,
+          30
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "talk": {
+        "width": [
+          18,
+          24
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_smith": {
+        "width": [
+          20,
+          27
+        ],
+        "height": [
+          32,
+          41
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 3,
+          "left": 3
+        }
+      },
+      "eating": {
+        "width": [
+          17,
+          19
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "deliver": {
+        "width": [
+          16,
+          17
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      }
+    },
+    "wanderer": {
+      "idle": {
+        "width": [
+          16,
+          18
+        ],
+        "height": [
+          35,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          16,
+          18
+        ],
+        "height": [
+          35,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "run": {
+        "width": [
+          21,
+          24
+        ],
+        "height": [
+          34,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2,
+          "left": 2,
+          "right": 2,
+          "up": 2
+        }
+      },
+      "jump": {
+        "width": [
+          16,
+          27
+        ],
+        "height": [
+          30,
+          37
+        ],
+        "bottom": [
+          42,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 3,
+          "right": 3,
+          "up": 3
+        }
+      },
+      "work": {
+        "width": [
+          24,
+          26
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work_labor": {
+        "width": [
+          24,
+          26
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "rest": {
+        "width": [
+          23,
+          23
+        ],
+        "height": [
+          30,
+          30
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "talk": {
+        "width": [
+          20,
+          25
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      }
+    },
+    "adult-female-cook": {
+      "idle": {
+        "width": [
+          16,
+          19
+        ],
+        "height": [
+          35,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          16,
+          20
+        ],
+        "height": [
+          35,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "run": {
+        "width": [
+          22,
+          23
+        ],
+        "height": [
+          34,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2,
+          "left": 2,
+          "right": 2,
+          "up": 2
+        }
+      },
+      "jump": {
+        "width": [
+          16,
+          30
+        ],
+        "height": [
+          31,
+          37
+        ],
+        "bottom": [
+          44,
+          49
+        ],
+        "directions": {
+          "down": 3,
+          "left": 3,
+          "right": 3,
+          "up": 3
+        }
+      },
+      "work_cook": {
+        "width": [
+          17,
+          19
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work": {
+        "width": [
+          17,
+          19
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "eating": {
+        "width": [
+          18,
+          18
+        ],
+        "height": [
+          30,
+          30
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "deliver": {
+        "width": [
+          14,
+          14
+        ],
+        "height": [
+          37,
+          37
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "rest": {
+        "width": [
+          18,
+          18
+        ],
+        "height": [
+          30,
+          30
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      }
+    },
+    "child-female": {
+      "idle": {
+        "width": [
+          14,
+          16
+        ],
+        "height": [
+          25,
+          25
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          13,
+          17
+        ],
+        "height": [
+          24,
+          26
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "run": {
+        "width": [
+          15,
+          17
+        ],
+        "height": [
+          24,
+          25
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2,
+          "left": 2,
+          "right": 2,
+          "up": 2
+        }
+      },
+      "jump": {
+        "width": [
+          14,
+          20
+        ],
+        "height": [
+          22,
+          25
+        ],
+        "bottom": [
+          44,
+          49
+        ],
+        "directions": {
+          "down": 3,
+          "left": 3,
+          "right": 3,
+          "up": 3
+        }
+      },
+      "play": {
+        "width": [
+          15,
+          19
+        ],
+        "height": [
+          24,
+          26
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "learn": {
+        "width": [
+          14,
+          15
+        ],
+        "height": [
+          21,
+          21
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "eating": {
+        "width": [
+          14,
+          14
+        ],
+        "height": [
+          21,
+          21
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "rest": {
+        "width": [
+          14,
+          14
+        ],
+        "height": [
+          20,
+          20
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      }
+    },
+    "elder-male": {
+      "idle": {
+        "width": [
+          17,
+          19
+        ],
+        "height": [
+          32,
+          34
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          17,
+          22
+        ],
+        "height": [
+          32,
+          34
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "eating": {
+        "width": [
+          21,
+          21
+        ],
+        "height": [
+          27,
+          28
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "talk": {
+        "width": [
+          21,
+          25
+        ],
+        "height": [
+          27,
+          27
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "rest": {
+        "width": [
+          20,
+          20
+        ],
+        "height": [
+          28,
+          28
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      }
+    },
+    "youth-male-apprentice": {
+      "idle": {
+        "width": [
+          13,
+          14
+        ],
+        "height": [
+          29,
+          31
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      },
+      "walk": {
+        "width": [
+          13,
+          15
+        ],
+        "height": [
+          28,
+          31
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 4,
+          "left": 4,
+          "right": 4,
+          "up": 4
+        }
+      },
+      "run": {
+        "width": [
+          14,
+          19
+        ],
+        "height": [
+          28,
+          30
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2,
+          "left": 2,
+          "right": 2,
+          "up": 2
+        }
+      },
+      "jump": {
+        "width": [
+          13,
+          21
+        ],
+        "height": [
+          25,
+          31
+        ],
+        "bottom": [
+          44,
+          49
+        ],
+        "directions": {
+          "down": 3,
+          "left": 3,
+          "right": 3,
+          "up": 3
+        }
+      },
+      "work_smith": {
+        "width": [
+          17,
+          19
+        ],
+        "height": [
+          29,
+          31
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "work": {
+        "width": [
+          17,
+          19
+        ],
+        "height": [
+          29,
+          31
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "learn": {
+        "width": [
+          18,
+          18
+        ],
+        "height": [
+          26,
+          26
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 2
+        }
+      },
+      "eating": {
+        "width": [
+          18,
+          18
+        ],
+        "height": [
+          26,
+          26
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      },
+      "rest": {
+        "width": [
+          18,
+          18
+        ],
+        "height": [
+          26,
+          26
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1
+        }
+      }
+    },
+    "infant-male": {
+      "carried": {
+        "width": [
+          9,
+          9
+        ],
+        "height": [
+          13,
+          13
+        ],
+        "bottom": [
+          49,
+          49
+        ],
+        "directions": {
+          "down": 1,
+          "left": 1,
+          "right": 1,
+          "up": 1
+        }
+      }
+    }
+  }
+}

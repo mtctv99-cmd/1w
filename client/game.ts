@@ -1,3 +1,5 @@
+import { PlayerPostureArt } from "./player-posture.js";
+import { BoarAnimationArt, type MobVisualSnapshot, type BoarPose } from "./boar-animation.js";
 import { poiActionAvailable } from "./interaction-hud.js";
 import { DashGesture, type DashSource, type DashContact, type DashDirection } from "./dash-gesture.js";
 import { minimapProjection, miniPoint, inMiniView, minimapArrow, type MiniProjection } from "./minimap.js";
@@ -86,6 +88,7 @@ type Mob = {
   hp: number;
   max_hp: number;
   respawn: number;
+  visual?: MobVisualSnapshot;
   carried_units?:number;
   carried_container_count?:number;
   carried_equipment_count?:number;
@@ -985,7 +988,10 @@ function npc(c: CanvasRenderingContext2D, p: Poi) {
     role, speed: 0, moving: false, activity: "", talking: false,
   }, now)) drawNpcFrame(c, p.x, p.y, role, "down");
 }
-function drawMob(c: CanvasRenderingContext2D, m: Mob) {
+const boarAnimations=new BoarAnimationArt();
+const drawnBoarVisuals:string[]=[];
+let lastBoarAttack:{key:string;frames:Set<number>}|null=null;
+function drawMob(c: CanvasRenderingContext2D, m: Mob, pose?:BoarPose|null) {
   if (m.hp <= 0) return;
   const x = Math.round(m.x),
     y = Math.round(m.y);
@@ -1000,18 +1006,20 @@ function drawMob(c: CanvasRenderingContext2D, m: Mob) {
       fill(c, x - 5, y - 12, 11, 8, "#b38d55");
     }
   } else if (m.kind === "boar") {
-    c.save();
-    if (
-      playerGlobal()[0] > x &&
-      dist(...playerGlobal(), x, y) < 104
-    ) {
-      c.translate(x, 0);
-      c.scale(-1, 1);
-      asset(c, "mob-boar", 0, y + 2);
-    } else {
-      asset(c, "mob-boar", x, y + 2);
+    if(pose&&boarAnimations.draw(c,x,y,pose)){
+      // Diagnostics report actual generated cel draw and real authority event; never drive game state.
+      drawnBoarVisuals.push(`${m.id}:${pose.action}:${pose.facing}:${pose.column}:${pose.attackSeq}:${pose.action==="attack"?(pose.attackHit?"hit":"whiff"):"none"}:${pose.hurtSeq}`);
+      if(pose.action==="attack"){
+        const key=`${m.id}:${pose.attackSeq}:${pose.facing}:${pose.attackHit?"hit":"whiff"}`;
+        if(lastBoarAttack?.key!==key)lastBoarAttack={key,frames:new Set()};
+        lastBoarAttack.frames.add(pose.column);cv.dataset.mobLastAttack=`${key}:${lastBoarAttack.frames.size}`;
+      }else if(pose.action==="hurt")cv.dataset.mobLastHurt=`${m.id}:${pose.hurtSeq}:${pose.facing}`;
+    }else{
+      c.save();
+      if(pose?.facing==="right"){c.translate(x,0);c.scale(-1,1);asset(c,"mob-boar",0,y+2);}
+      else asset(c,"mob-boar",x,y+2);
+      c.restore();
     }
-    c.restore();
   }
   if (m.hp < m.max_hp) {
     fill(c, x - 13, y - 33, 26, 3, "#283b30");
@@ -1019,6 +1027,7 @@ function drawMob(c: CanvasRenderingContext2D, m: Mob) {
   }
 }
 const mountAnimations=new MountAnimationLibrary();
+const postureArt=new PlayerPostureArt();
 function drawChar(
   c: CanvasRenderingContext2D,
   x: number,
@@ -1028,6 +1037,7 @@ function drawChar(
   strike: StrikePose | null,
   traversal: MountTraversal | undefined,
 ) {
+  delete cv.dataset.playerPostureAction;delete cv.dataset.playerPostureRow;
   const mount=mountAnimations.draw(c,x,y,traversal,p.facing,moving,now);
   if(mount){
     cv.dataset.playerMountMode=mount.mode;
@@ -1073,7 +1083,10 @@ function drawChar(
     cv.dataset.playerAttackLastKind=strike.kind;
     cv.dataset.playerAttackLastFacing=last.facing!;
     cv.dataset.playerAttackLastFrameCount=String(last.frameCount);
-  } else if (sprite.complete && sprite.naturalWidth)
+  } else {
+    const posture=postureArt.draw(c,xx,yy,p,moving,!!strike,traversal?.mode);
+    if(posture){cv.dataset.playerPostureAction=posture.action;cv.dataset.playerPostureRow=String(posture.row);}
+    else if (sprite.complete && sprite.naturalWidth)
     c.drawImage(
       sprite,
       frame * 32,
@@ -1094,7 +1107,8 @@ function drawChar(
       y: yy,
       description: "",
     });
-  if (p.meditating) {
+  }
+  if (p.meditating&&p.alive&&!moving&&!strike) {
     c.save();
     c.globalAlpha = 0.55 + 0.15 * Math.sin(now / 200);
     drawFxFrame(c, "fx-linh-chan", 1, xx, yy - 5, 0, 42);
@@ -1632,11 +1646,20 @@ function render(t: number) {
     }
     cv.dataset.groundLootCount=String(ground.loot.length);
     cv.dataset.corpseCount=String(ground.corpses.length);
-    const activeMobs=globalActors(z=>z.mobs);
-    activeMobs.forEach((m) => {
-      if (m.hp > 0 && visiblePoint(m.x, m.y))
-        layers.push({ y: m.y, fn: () => drawMob(ctx, m) });
-    });
+    // Stable per-zone identity; inactive neighbors are neutral, and expired/dead
+    // actors never replay an old transient attack when crossing a seam or reloading.
+    const boarKeys=new Set<string>();drawnBoarVisuals.length=0;
+    const activeMobDraws=actorZones().flatMap(z=>z.mobs.map(m=>{
+      const key=`${z.zone_id}:${m.id}`;let pose:BoarPose|null=null;
+      if(m.kind==="boar"){
+        boarKeys.add(key);pose=boarAnimations.clock.sample(key,m.visual,m.hp>0,z.zone_id===state.world_id,now);
+      }
+      return {m:{...m,x:m.x+z.origin_px[0],y:m.y+z.origin_px[1]},pose};
+    }));
+    boarAnimations.clock.retain(boarKeys);
+    for(const {m,pose} of activeMobDraws)if(m.hp>0&&(m.kind!=="boar"||pose)&&visiblePoint(m.x,m.y))
+      layers.push({y:m.y,fn:()=>drawMob(ctx,m,pose)});
+    const activeMobs=activeMobDraws.map(r=>r.m);
     const activeNpcs = visibleSceneNpcs(state);
     const npcIds = new Set(activeNpcs.map((n) => n.id));
     for (const id of npcShown.keys()) if (!npcIds.has(id)) {
@@ -1672,6 +1695,7 @@ function render(t: number) {
       fn: () => drawChar(ctx, shownX, shownY, state.player, moving, renderedStrike, state.traversal),
     });
     layers.sort((a, b) => a.y - b.y).forEach((l) => l.fn());
+    cv.dataset.mobVisuals=drawnBoarVisuals.join(";");
     cv.dataset.visibleSprites = String(layers.length);
     // Lighting affects visible world pixels, never the HTML HUD, names,
     // map controls, skill effects or unloaded-terrain placeholder.
@@ -2460,7 +2484,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.16.0 · ${world.name}`;
+  document.title = `1W Alpha 0.17.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2553,6 +2577,7 @@ async function setState(s: State) {
     centerWorldCamera();
     npcShown.clear();
     npcAnimations.clear();
+    boarAnimations.clock.clear();lastBoarAttack=null;delete cv.dataset.mobLastAttack;delete cv.dataset.mobLastHurt;
     npcTalkUntil.clear();
     stream.update(cameraRect(),s.chunk_interest);
     rebuildMiniBase(miniTransform());

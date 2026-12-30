@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "source": "art/source/player-postures/player-seated-sheet.png",
+  "source_sha256": "b5e647f64be520a7da67bc2a1acbb40fcce9528b17d5a0c8c77dc69d0a07b8e6",
+  "reference": "web/assets/swordsman.png (existing player identity)",
+  "generated_with": "OpenAI built-in ImageGen",
+  "processing": "exact crop, consistent 1:10 nearest-neighbor resize and transparent cell placement; no drawn pixels",
+  "file": "web/assets/swordsman-seated.png",
+  "sha256": "53f6f9c2712ed9b12da1ba4f1124b74a993841c3c87a52c594e588164863f288",
+  "cell": [
+    32,
+    40
+  ],
+  "feet": [
+    16,
+    38
+  ],
+  "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "columns": [
+    "meditate",
+    "rest"
+  ],
+  "poses": [
+    {
+      "action": "meditate",
+      "facing": "down",
+      "row": 0,
+      "column": 0,
+      "source_crop": [
+        190,
+        141,
+        373,
+        402
+      ],
+      "scaled_size": [
+        18,
+        26
+      ],
+      "cell_offset": [
+        7,
+        12
+      ]
+    },
+    {
+      "action": "rest",
+      "facing": "down",
+      "row": 0,
+      "column": 1,
+      "source_crop": [
+        601,
+        141,
+        778,
+        408
+      ],
+      "scaled_size": [
+        18,
+        27
+      ],
+      "cell_offset": [
+        7,
+        11
+      ]
+    },
+    {
+      "action": "meditate",
+      "facing": "left",
+      "row": 1,
+      "column": 0,
+      "source_crop": [
+        190,
+        509,
+        359,
+        755
+      ],
+      "scaled_size": [
+        17,
+        25
+      ],
+      "cell_offset": [
+        8,
+        13
+      ]
+    },
+    {
+      "action": "rest",
+      "facing": "left",
+      "row": 1,
+      "column": 1,
+      "source_crop": [
+        604,
+        509,
+        755,
+        757
+      ],
+      "scaled_size": [
+        15,
+        25
+      ],
+      "cell_offset": [
+        9,
+        13
+      ]
+    },
+    {
+      "action": "meditate",
+      "facing": "right",
+      "row": 2,
+      "column": 0,
+      "source_crop": [
+        206,
+        862,
+        374,
+        1106
+      ],
+      "scaled_size": [
+        17,
+        24
+      ],
+      "cell_offset": [
+        8,
+        14
+      ]
+    },
+    {
+      "action": "rest",
+      "facing": "right",
+      "row": 2,
+      "column": 1,
+      "source_crop": [
+        617,
+        862,
+        770,
+        1109
+      ],
+      "scaled_size": [
+        15,
+        25
+      ],
+      "cell_offset": [
+        9,
+        13
+      ]
+    },
+    {
+      "action": "meditate",
+      "facing": "up",
+      "row": 3,
+      "column": 0,
+      "source_crop": [
+        190,
+        1221,
+        374,
+        1457
+      ],
+      "scaled_size": [
+        18,
+        24
+      ],
+      "cell_offset": [
+        7,
+        14
+      ]
+    },
+    {
+      "action": "rest",
+      "facing": "up",
+      "row": 3,
+      "column": 1,
+      "source_crop": [
+        609,
+        1221,
+        772,
+        1464
+      ],
+      "scaled_size": [
+        16,
+        24
+      ],
+      "cell_offset": [
+        8,
+        14
+      ]
+    }
+  ]
+}

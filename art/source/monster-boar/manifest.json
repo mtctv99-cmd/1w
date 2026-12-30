@@ -1,0 +1,964 @@
+{
+  "schema_version": 1,
+  "species_id": "boar",
+  "display_name": "Sơn Trư",
+  "runtime_kind": "boar",
+  "generated_by": "OpenAI ImageGen built-in, original alpha source with project identity reference",
+  "references": {
+    "web/assets/mob-boar.png": "b286f65e21798c320ca2e850db0427b10f4eec874bb0810a8511f5457c5659c8"
+  },
+  "frame_width": 48,
+  "frame_height": 40,
+  "anchor": [
+    24,
+    34
+  ],
+  "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "move_columns": [
+    "idle",
+    "stride_a",
+    "stride_b",
+    "stride_c"
+  ],
+  "combat_columns": [
+    "release",
+    "follow_through",
+    "recovery",
+    "hurt"
+  ],
+  "timing": {
+    "walk_fps": 8,
+    "attack_duration_s": 0.35,
+    "attack_frame_thresholds_s": [
+      0,
+      0.12,
+      0.24
+    ],
+    "hurt_duration_s": 0.22
+  },
+  "scale": 0.13333333333333333,
+  "collision": "visual only; same authoritative Mob position/depth anchor and collider, no timing/damage change",
+  "assets": [
+    {
+      "file": "web/assets/monster-animations/boar-move.png",
+      "width": 192,
+      "height": 160,
+      "sha256": "abdb4456f94ed8234e5c5aed77fe5f7566041dce9c1bd9452539126c7141e36c",
+      "source": "art/source/monster-boar/boar-move.png",
+      "source_sha256": "f11a8fba3b9d87b8023e53e93da60576d1c1873c849276961e6d1db05eb5b416",
+      "cels": [
+        {
+          "row": 0,
+          "col": 0,
+          "direction": "down",
+          "source_rect": [
+            0,
+            0,
+            314,
+            314
+          ],
+          "source_alpha_bbox": [
+            86,
+            71,
+            248,
+            258
+          ],
+          "output_alpha_bbox": [
+            15,
+            9,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "direction": "down",
+          "source_rect": [
+            314,
+            0,
+            627,
+            314
+          ],
+          "source_alpha_bbox": [
+            75,
+            72,
+            247,
+            261
+          ],
+          "output_alpha_bbox": [
+            13,
+            9,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "direction": "down",
+          "source_rect": [
+            627,
+            0,
+            940,
+            314
+          ],
+          "source_alpha_bbox": [
+            70,
+            79,
+            250,
+            261
+          ],
+          "output_alpha_bbox": [
+            12,
+            10,
+            37,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "direction": "down",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            314
+          ],
+          "source_alpha_bbox": [
+            70,
+            72,
+            241,
+            261
+          ],
+          "output_alpha_bbox": [
+            12,
+            9,
+            35,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "direction": "left",
+          "source_rect": [
+            0,
+            314,
+            314,
+            627
+          ],
+          "source_alpha_bbox": [
+            41,
+            79,
+            279,
+            250
+          ],
+          "output_alpha_bbox": [
+            8,
+            11,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "left",
+          "source_rect": [
+            314,
+            314,
+            627,
+            627
+          ],
+          "source_alpha_bbox": [
+            34,
+            76,
+            275,
+            253
+          ],
+          "output_alpha_bbox": [
+            8,
+            10,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "direction": "left",
+          "source_rect": [
+            627,
+            314,
+            940,
+            627
+          ],
+          "source_alpha_bbox": [
+            33,
+            76,
+            274,
+            250
+          ],
+          "output_alpha_bbox": [
+            7,
+            10,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "direction": "left",
+          "source_rect": [
+            940,
+            314,
+            1254,
+            627
+          ],
+          "source_alpha_bbox": [
+            37,
+            76,
+            277,
+            250
+          ],
+          "output_alpha_bbox": [
+            8,
+            10,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "direction": "right",
+          "source_rect": [
+            0,
+            627,
+            314,
+            940
+          ],
+          "source_alpha_bbox": [
+            52,
+            69,
+            279,
+            241
+          ],
+          "output_alpha_bbox": [
+            10,
+            11,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "direction": "right",
+          "source_rect": [
+            314,
+            627,
+            627,
+            940
+          ],
+          "source_alpha_bbox": [
+            44,
+            72,
+            270,
+            241
+          ],
+          "output_alpha_bbox": [
+            9,
+            12,
+            39,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "direction": "right",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_alpha_bbox": [
+            40,
+            75,
+            273,
+            241
+          ],
+          "output_alpha_bbox": [
+            8,
+            12,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "direction": "right",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_alpha_bbox": [
+            40,
+            69,
+            272,
+            234
+          ],
+          "output_alpha_bbox": [
+            8,
+            12,
+            39,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            3
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "direction": "up",
+          "source_rect": [
+            0,
+            940,
+            314,
+            1254
+          ],
+          "source_alpha_bbox": [
+            87,
+            60,
+            248,
+            247
+          ],
+          "output_alpha_bbox": [
+            15,
+            9,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            1
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "direction": "up",
+          "source_rect": [
+            314,
+            940,
+            627,
+            1254
+          ],
+          "source_alpha_bbox": [
+            84,
+            55,
+            236,
+            253
+          ],
+          "output_alpha_bbox": [
+            14,
+            7,
+            35,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "direction": "up",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_alpha_bbox": [
+            75,
+            58,
+            232,
+            251
+          ],
+          "output_alpha_bbox": [
+            14,
+            8,
+            34,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "direction": "up",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_alpha_bbox": [
+            82,
+            52,
+            231,
+            248
+          ],
+          "output_alpha_bbox": [
+            14,
+            8,
+            34,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "file": "web/assets/monster-animations/boar-combat.png",
+      "width": 192,
+      "height": 160,
+      "sha256": "8f759f8677f9eff0ba354d57780e58b28e0f620bfd0188979f105f08150d5d7a",
+      "source": "art/source/monster-boar/boar-combat.png",
+      "source_sha256": "334441ece8b3e77bd78a842002a56e1cb1e887e4c7e422ed8ee3123bc97a60e2",
+      "cels": [
+        {
+          "row": 0,
+          "col": 0,
+          "direction": "down",
+          "source_rect": [
+            0,
+            0,
+            314,
+            314
+          ],
+          "source_alpha_bbox": [
+            80,
+            68,
+            250,
+            265
+          ],
+          "output_alpha_bbox": [
+            14,
+            8,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "direction": "down",
+          "source_rect": [
+            314,
+            0,
+            627,
+            314
+          ],
+          "source_alpha_bbox": [
+            59,
+            74,
+            250,
+            272
+          ],
+          "output_alpha_bbox": [
+            11,
+            8,
+            37,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -2
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "direction": "down",
+          "source_rect": [
+            627,
+            0,
+            940,
+            314
+          ],
+          "source_alpha_bbox": [
+            67,
+            71,
+            249,
+            265
+          ],
+          "output_alpha_bbox": [
+            12,
+            8,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "direction": "down",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            314
+          ],
+          "source_alpha_bbox": [
+            73,
+            71,
+            247,
+            262
+          ],
+          "output_alpha_bbox": [
+            13,
+            8,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "direction": "left",
+          "source_rect": [
+            0,
+            314,
+            314,
+            627
+          ],
+          "source_alpha_bbox": [
+            22,
+            83,
+            278,
+            252
+          ],
+          "output_alpha_bbox": [
+            6,
+            11,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "left",
+          "source_rect": [
+            314,
+            314,
+            627,
+            627
+          ],
+          "source_alpha_bbox": [
+            21,
+            83,
+            278,
+            253
+          ],
+          "output_alpha_bbox": [
+            6,
+            11,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "direction": "left",
+          "source_rect": [
+            627,
+            314,
+            940,
+            627
+          ],
+          "source_alpha_bbox": [
+            23,
+            73,
+            275,
+            252
+          ],
+          "output_alpha_bbox": [
+            6,
+            10,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "direction": "left",
+          "source_rect": [
+            940,
+            314,
+            1254,
+            627
+          ],
+          "source_alpha_bbox": [
+            50,
+            71,
+            279,
+            246
+          ],
+          "output_alpha_bbox": [
+            10,
+            11,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            1
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "direction": "right",
+          "source_rect": [
+            0,
+            627,
+            314,
+            940
+          ],
+          "source_alpha_bbox": [
+            47,
+            70,
+            285,
+            238
+          ],
+          "output_alpha_bbox": [
+            9,
+            11,
+            41,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "direction": "right",
+          "source_rect": [
+            314,
+            627,
+            627,
+            940
+          ],
+          "source_alpha_bbox": [
+            37,
+            73,
+            281,
+            238
+          ],
+          "output_alpha_bbox": [
+            8,
+            12,
+            41,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "direction": "right",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_alpha_bbox": [
+            35,
+            66,
+            273,
+            235
+          ],
+          "output_alpha_bbox": [
+            8,
+            11,
+            40,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "direction": "right",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_alpha_bbox": [
+            41,
+            63,
+            265,
+            234
+          ],
+          "output_alpha_bbox": [
+            8,
+            11,
+            38,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            3
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "direction": "up",
+          "source_rect": [
+            0,
+            940,
+            314,
+            1254
+          ],
+          "source_alpha_bbox": [
+            86,
+            54,
+            250,
+            253
+          ],
+          "output_alpha_bbox": [
+            15,
+            7,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "direction": "up",
+          "source_rect": [
+            314,
+            940,
+            627,
+            1254
+          ],
+          "source_alpha_bbox": [
+            74,
+            60,
+            247,
+            258
+          ],
+          "output_alpha_bbox": [
+            13,
+            7,
+            36,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "direction": "up",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_alpha_bbox": [
+            67,
+            54,
+            237,
+            259
+          ],
+          "output_alpha_bbox": [
+            12,
+            6,
+            35,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "direction": "up",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_alpha_bbox": [
+            72,
+            51,
+            234,
+            253
+          ],
+          "output_alpha_bbox": [
+            13,
+            7,
+            34,
+            34
+          ],
+          "source_scale": 0.13333333333333333,
+          "paste_offset": [
+            3,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
