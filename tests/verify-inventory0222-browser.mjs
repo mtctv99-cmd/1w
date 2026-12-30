@@ -6,7 +6,7 @@ const url=process.argv[2];
 assert(url,"Actual game URL required");
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 const sizes=[
-  [1608,1230,false], [1366,768,false], [390,780,true],
+  [1358,860,false], [1358,860,true], [1608,1230,false], [1366,768,false], [390,780,true],
   [780,390,true], [320,568,true],
 ];
 try {
@@ -28,7 +28,14 @@ try {
     const live=await p.evaluate(async()=>await (await fetch("/api/state")).json());
     assert.equal(await wallet.locator("em").innerText(),String(live.player.spirit_stones));
     const equipment=await rect(".bag-equipped"),grid=await rect("#inventoryGrid");
-    assert(equipment[1]<grid[1],"compact disclosure before grid");
+    assert(equipment[0]+equipment[2]<=grid[0],"gear disclosure is vertically left of grid");
+    assert.equal(await p.locator("#bagCapacityMini").count(),0,"duplicate capacity mini removed");
+    const footer=await rect("#bagCapacityFooter"),workspace=await rect("#bagWorkspace");
+    assert(footer[1]>=workspace[1]+workspace[3]-1,"capacity below both scroll columns");
+    const bodyRect=await rect("#panelBody");
+    assert(footer[1]+footer[3]<=bodyRect[1]+bodyRect[3]+1,"footer entirely inside panel body");
+    assert(await p.locator("#panelBody").evaluate(el=>el.scrollHeight<=el.clientHeight+1),"body remains bounded");
+    assert(await p.locator("#bagSlotCount").isVisible(),"actual slot count visible");
     assert.equal(await p.locator("#equippedSlot").isVisible(),false,"standalone weapon card removed");
     assert.equal(await p.locator("#storageManage").isVisible(),false,"standalone storage title removed");
     const list=p.locator("#inventoryGrid .bag-slot");
@@ -44,20 +51,22 @@ try {
     assert.equal(await p.locator("#inventoryGrid .bag-slot .bag-item-name").count(),count);
     const columns=await p.locator("#inventoryGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
     if(touch && width>height) {
-      assert.ok(columns>=6,"compact landscape inventory columns");
+      assert.ok(columns>=4,"compact landscape inventory columns");
       const tile=await rect("#inventoryGrid .bag-slot:first-child");assert(tile[2]>=44&&tile[2]<=64.01,"landscape tiles stay 44–64px");
-    } else assert.equal(columns,touch?(width<=380?4:5):6,"compact actual inventory columns");
+    } else assert.ok(columns>=3,"responsive actual inventory columns beside rail");
     assert.equal(await p.locator("#inventoryGrid .bag-display-cell").count(),0,"no fake capacity slots");
     const overflow=await p.locator("#panelBody").evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
     assert(overflow.scroll<=overflow.client+1,"no horizontal overflow");
     if(touch){
-      for(const selector of ["#bagSearch","#bagFilters",".bag-slot","#bagGearToggle","#bagCapacityMini"]){
+      for(const selector of ["#bagSearch","#bagFilters",".bag-slot","#bagGearToggle"]){
         const target=selector === ".bag-slot" ? "#inventoryGrid .bag-slot:first-child" : selector;
         if(!(await p.locator(target).isVisible()))continue;
         const r=await rect(target);
         assert(r[2]>=44&&r[3]>=44,selector+" touch target");
       }
     }
+    const searchBounds=await rect("#bagSearch");
+    assert(searchBounds[3]<=(touch?44:24.1),"compact search");
     await wallet.click();
     assert.equal(await p.locator("#bagDetailName").innerText(),"Linh thạch");
     assert((await p.locator("#bagDetailQuantity").innerText()).includes(String(live.player.spirit_stones)));
@@ -76,6 +85,10 @@ try {
     assert(await p.locator("#panel").isVisible());
     assert.equal(await p.locator("#panelBody").evaluate(el=>el.inert),false);
     await p.locator("#bagGearToggle").click();
+    assert.deepEqual(await rect("#bagCapacityFooter"),footer,"footer stays fixed on gear expand");
+    assert(await p.locator("#panelBody").evaluate(el=>el.scrollHeight<=el.clientHeight+1),"expanded body remains bounded");
+    const expandedGear=await rect(".bag-equipped"),expandedItems=await rect(".bag-items");
+    assert(expandedGear[2]>equipment[2]&&expandedGear[0]+expandedGear[2]<=expandedItems[0],"expanded gear left of item column");
     const equipped=p.locator("#equippedSlot");
     if(await equipped.isVisible()){
       const name=await p.locator("#equippedName").innerText();
@@ -109,6 +122,7 @@ try {
     await p.locator("#bagDetailClose").click();
     await p.locator("#bagSearch").fill("zz-no-match-0222");
     assert.equal(await list.count(),0);
+    assert.equal(await p.locator("#bagSlotCount").innerText(),`${live.storage.used_slots} / ${live.storage.slot_capacity} ô`,"filter never changes capacity counter");
     assert.equal(await p.locator("#inventoryGrid .bag-empty-cell").count(),0,"no physical empty cells in filtered no-match");
     assert(await p.locator(".bag-empty").isVisible());
     await p.locator("#bagReset").click();

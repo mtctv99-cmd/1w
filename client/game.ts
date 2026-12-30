@@ -2666,7 +2666,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title=`${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-  document.title = `1W Alpha 0.23.1 · ${world.name}`;
+  document.title = `1W Alpha 0.23.2 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -3696,7 +3696,7 @@ function refreshInventory(force = false) {
     const empty=document.createElement("p");empty.className="bag-empty";
     empty.textContent=projection.filtered?"Không có vật phẩm phù hợp.":"Chưa nhận được dung lượng hành trang.";grid.prepend(empty);
   }
-  setText($("bagSlotCount"),projection.filtered?`${projection.occupied} ô phù hợp`:`${projection.st?.used_slots??0} / ${projection.st?.slot_capacity??0} ô`);
+  setText($("bagSlotCount"),`${projection.st?.used_slots??0} / ${projection.st?.slot_capacity??0} ô`);
   $("bagPagination").hidden=pages<=1;
   setText($("bagPageLabel"),`${inventoryPage+1} / ${pages}`);
   $<HTMLButtonElement>("bagPrevPage").disabled=inventoryPage===0;
@@ -3723,6 +3723,7 @@ function refreshInventoryGearDisclosure(){
   const toggle=$<HTMLButtonElement>("bagGearToggle"),details=$("bagCharacterDetails");
   const label=inventoryGearOpen?"Ẩn nhân vật và trang bị":"Hiện nhân vật và trang bị";
   toggle.setAttribute("aria-expanded",String(inventoryGearOpen));
+  $("bagWorkspace").dataset.gearOpen=String(inventoryGearOpen);
   toggle.setAttribute("aria-label",label);toggle.title=label;
   if(!inventoryGearOpen&&details.contains(document.activeElement))toggle.focus({preventScroll:true});
   details.hidden=!inventoryGearOpen;
@@ -3763,24 +3764,20 @@ function storageRecoveryText(st:StorageState):string{
 function refreshStorageUi(){
   const st=state.storage,section=$("storagePanel"),why=groundActionBlock(state);
   if(!section)return;section.hidden=!st;
-  const mini=$<HTMLButtonElement>("bagCapacityMini");mini.hidden=!st;
   if(!st)return;
   const artifact=st.artifact;
   const icon=$<HTMLCanvasElement>("storageIcon");
   icon.dataset.icon=artifact?`storage-${artifact.kind}`:"";icon.hidden=!artifact;
   if(artifact)drawIcon(icon.getContext("2d")!,icon.dataset.icon!);
-  const miniIcon=$<HTMLCanvasElement>("bagCapacityMiniIcon");miniIcon.dataset.icon=artifact?`storage-${artifact.kind}`:"bag";
-  drawIcon(miniIcon.getContext("2d")!,miniIcon.dataset.icon);
   const slots=`${st.used_slots}/${st.slot_capacity} ô`;
   const weight=`${carryKg(st.used_weight_grams)} / ${carryKg(st.weight_capacity_grams)}`;
-  setText($("bagCapacityMiniCount"),slots);
-  mini.setAttribute("aria-label",`Quản lý dung lượng: ${slots}, ${weight}`);
+
   setText($("bagWeightCount"),weight);
   $("bagWeightCount").dataset.over=String(st.overflow_weight_grams>0);
-  $("bagCapacityMiniCount").dataset.over=String(st.overflow_slots>0);
+  $("bagSlotCount").dataset.over=String(st.overflow_slots>0);
   setText($("bagCapacityWarning"),[st.overflow_slots>0?`Quá ${st.overflow_slots} ô`:"",st.overflow_weight_grams>0?`Quá ${carryKg(st.overflow_weight_grams)}`:""].filter(Boolean).join(" · "));
   setText($("storageTitle"),artifact?storageNames[artifact.kind]:"Túi cơ bản");
-  setText($("storageSummary"),slots);
+  setText($("storageSummary"),artifact?`+${st.bonus_slots} ô`:"");
   $("storageSummary").title=`${slots} · ${weight}`;
   $("storageSummary").setAttribute("aria-label",$("storageSummary").title);
   setText($("storageBinding"),`Cơ bản: ${st.base_slots} ô / ${carryKg(st.base_weight_grams)} · Tu vi +${carryKg(st.cultivation_bonus_grams)}${artifact?` · Pháp bảo +${st.bonus_slots} ô / +${carryKg(st.bonus_weight_grams)} · ${artifact.bound?"Đã nhận chủ":"Chưa nhận chủ"}`:""}`);
@@ -3813,11 +3810,11 @@ function refreshStorageUi(){
 }
 function initInventory() {
   const body = $("panelBody");
-  body.innerHTML = `<div class="inventory-content inventory-content-v3 inventory-content-v4">
+  body.innerHTML = `<div class="inventory-content inventory-content-v3 inventory-content-v4 inventory-content-v5">
+    <div id="bagWorkspace" class="bag-workspace" data-gear-open="false">
     <section class="bag-equipped" aria-label="Nhân vật và trang bị">
       <div class="bag-equipped-row">
-        <button id="bagGearToggle" type="button" aria-expanded="false" aria-controls="bagCharacterDetails" aria-label="Hiện nhân vật và trang bị" title="Hiện nhân vật và trang bị"><span>Nhân vật · Trang bị</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" id="bagCapacityMini" title="Quản lý vật trữ" hidden><canvas id="bagCapacityMiniIcon" width="24" height="24" data-icon="" aria-hidden="true"></canvas><span id="bagCapacityMiniCount"></span></button>
+        <button id="bagGearToggle" type="button" aria-expanded="false" aria-controls="bagCharacterDetails" aria-label="Hiện nhân vật và trang bị" title="Hiện nhân vật và trang bị"><span>Nhân vật · Trang bị</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div id="bagCharacterDetails" class="bag-character-details" hidden>
         <div class="bag-character-card">
@@ -3849,8 +3846,6 @@ function initInventory() {
       </div>
     </section>
     <section class="bag-items" aria-label="Vật phẩm trong túi">
-      <div class="bag-load-summary"><small id="bagSlotCount" role="status"></small><small id="bagWeightCount"></small></div>
-      <small id="bagCapacityWarning" role="status"></small>
       <div class="bag-browse">
         <div class="bag-search-row">
           <label class="sr-only" for="bagSearch">Tìm vật phẩm trong túi</label>
@@ -3865,7 +3860,11 @@ function initInventory() {
       <div id="inventoryGrid" class="inventory-grid" role="group" aria-label="Ô hành trang vật lý"></div>
       <div id="bagPagination" class="bag-pagination" hidden><button id="bagPrevPage" type="button" aria-label="Trang trước">‹</button><small id="bagPageLabel"></small><button id="bagNextPage" type="button" aria-label="Trang sau">›</button></div>
     </section>
-
+    </div>
+    <footer id="bagCapacityFooter" class="bag-capacity-footer" aria-label="Dung lượng hành trang">
+      <div class="bag-load-summary"><small id="bagSlotCount" role="status"></small><small id="bagWeightCount"></small></div>
+      <small id="bagCapacityWarning" role="status"></small>
+    </footer>
   </div>`;
   $("view").insertAdjacentHTML("beforeend",`
     <section id="bagDetail" class="bag-detail bag-floating-detail" role="dialog" aria-labelledby="bagDetailName" hidden>
@@ -3924,10 +3923,6 @@ function initInventory() {
     inventoryGearOpen=!inventoryGearOpen;
     // Do not rebuild the bag grid or alter the selection/filter/storage.
     refreshInventoryGearDisclosure();
-  };
-  $("bagCapacityMini").onclick=()=>{
-    inventoryGearOpen=true;storageManageOpen=true;
-    refreshInventoryGearDisclosure();refreshStorageUi();
   };
   $("equippedSlot").onclick=()=>showEquipped(selectedEquippedEntry()?.key??"",$("equippedSlot"));
   $("equippedMount").onclick=()=>{

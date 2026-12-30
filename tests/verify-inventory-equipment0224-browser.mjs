@@ -23,9 +23,9 @@ try{
   assert.equal(await toggle.getAttribute("aria-controls"),"bagCharacterDetails");
   assert.equal(await details.isVisible(),false);
   const [,,w,h]=await box("#bagGearToggle");
-  assert(w>=44&&h>=(touch?44:28),"compact desktop and 44px touch target");
+  assert(w>=(touch?44:26)&&h>=90,"slim vertical desktop rail and 44px touch target");
   const row=await box(".bag-equipped-row");
-  assert(row[3]>=(touch?44:28)&&row[3]<=48,"collapsed row remains compact");
+  assert(row[3]>=90&&row[2]<=(touch?44:32),"collapsed vertical rail remains compact");
   await p.locator("#bagFilters").selectOption("consumable");
   const slots=p.locator("#inventoryGrid .bag-slot");
   const count=await slots.count();assert(count>=1,"real owned starter pill");
@@ -77,7 +77,7 @@ try{
   assert.equal(await toggle.evaluate(el=>el===document.activeElement),true);
   assert.deepEqual(await box("#game"),canvas);
   assert.deepEqual(await box("#panel"),panel);
-  assert((await box(".bag-equipped-row"))[3]<=48,"collapsed restores compact row");
+  assert((await box(".bag-equipped-row"))[2]<=(touch?44:32),"collapsed restores compact rail");
   assert.deepEqual(errors,[]);
   await ctx.close();console.log("PASS actual inventory equipment disclosure",width,height,touch?"touch":"keyboard");
  }

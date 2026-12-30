@@ -4399,3 +4399,112 @@ html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v4 
 #panel[data-panel="craft"] .sc-profession-choice {min-height:44px;}
 #panel[data-panel="craft"] .sc-profession-choice .sc-ref-row-name {display:grid;min-width:0;gap:2px;}
 #panel[data-panel="craft"] .sc-profession-choice progress {width:100%;min-width:0;height:4px;accent-color:#819b82;}
+
+/* 0.23.2 annotated inventory: independent left gear rail, scrollable item
+   area, one stable bottom capacity footer. The shared panel remains fixed. */
+#panel[data-panel="inventory"] #panelBody {overflow:hidden;scrollbar-gutter:auto;}
+#panel[data-panel="inventory"] .inventory-content-v5 {
+  display:grid;grid-template-rows:minmax(0,1fr) auto;flex:1 1 0;min-height:0;gap:5px;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-workspace {
+  display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px;min-height:0;min-width:0;overflow:hidden;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-workspace[data-gear-open="true"] {
+  grid-template-columns:clamp(104px,35%,144px) minmax(0,1fr);
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-equipped,
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-items {
+  min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;padding:0;margin:0;align-content:start;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-equipped {
+  display:block;border-right:1px solid #726f66;padding-right:4px;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-equipped-row {
+  display:block;min-height:0;width:100%;padding:0;margin:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagGearToggle {
+  width:100%;min-height:115px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:5px;padding:4px 2px;text-align:center;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagGearToggle span {writing-mode:vertical-rl;letter-spacing:.4px;white-space:nowrap;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagGearToggle[aria-expanded="true"] {min-height:30px;flex-direction:row;padding:3px 4px;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagGearToggle[aria-expanded="true"] span {writing-mode:horizontal-tb;white-space:normal;letter-spacing:0;overflow-wrap:anywhere;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagGearToggle[aria-expanded="true"] svg {transform:rotate(180deg);}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-character-details {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:3px 0;margin-top:3px;border:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-character-card {grid-template-columns:minmax(0,1fr);gap:4px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-character-figure {min-height:0;padding:2px;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagCharacterSprite {width:64px;height:80px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-character-info {min-width:0;gap:4px;overflow-wrap:anywhere;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-character-meta {display:grid;gap:1px;}
+#panel[data-panel="inventory"] .inventory-content-v5 :is(#equippedSlot,#equippedMount) {grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;min-width:0;padding:3px 2px;gap:2px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .storage-title-row {grid-template-columns:minmax(0,1fr) 10px;gap:2px;padding:2px;min-width:0;white-space:normal;}
+#panel[data-panel="inventory"] .inventory-content-v5 .storage-title-row #storageIcon {grid-column:1;justify-self:center;}
+#panel[data-panel="inventory"] .inventory-content-v5 .storage-title-row #storageTitle {grid-column:1;overflow-wrap:anywhere;white-space:normal;font-size:11px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .storage-title-row #storageSummary {grid-column:1;overflow-wrap:anywhere;}
+#panel[data-panel="inventory"] .inventory-content-v5 .storage-title-row .storage-caret {grid-column:2;grid-row:1;}
+#panel[data-panel="inventory"] .inventory-content-v5 .storage-controls {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .storage-offer {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;}
+#panel[data-panel="inventory"] .inventory-content-v5 :is(.storage-manage,.storage-offer,.storage-controls) :is(p,button,span) {min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-items {display:flex;flex-direction:column;gap:4px;container:bag-items / inline-size;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-items>* {flex:0 0 auto;min-width:0;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-search-row {gap:3px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-search-row :is(#bagSearch,#bagFilters,#bagClearSearch) {min-height:24px;height:24px;padding:1px 4px;font-size:11px;min-width:0;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagClearSearch {width:24px;flex:0 0 24px;font-size:15px;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagReset {min-height:24px;padding:2px 4px;font-size:11px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .inventory-grid {grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-capacity-footer {
+  min-width:0;border-top:1px solid #726f66;padding:5px 2px 0;margin:0;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-load-summary {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px 6px;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagSlotCount {position:static;width:auto;height:auto;clip-path:none;overflow:visible;white-space:nowrap;}
+#panel[data-panel="inventory"] .inventory-content-v5 #bagWeightCount {white-space:nowrap;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 .bag-workspace {grid-template-columns:44px minmax(0,1fr);}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 .bag-workspace[data-gear-open="true"] {grid-template-columns:clamp(104px,35%,144px) minmax(0,1fr);}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 .bag-equipped {padding-right:0;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 #bagGearToggle {min-height:115px;min-width:44px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 #bagGearToggle[aria-expanded="true"] {min-height:44px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 .bag-search-row :is(#bagSearch,#bagFilters,#bagClearSearch),
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 #bagReset {min-height:44px;height:44px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 #bagSearch {font-size:16px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 #bagClearSearch {width:44px;flex-basis:44px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 .inventory-grid {grid-template-columns:repeat(auto-fill,minmax(44px,1fr));}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 :is(.storage-offer,.storage-controls) button {min-height:44px;}
+@media (orientation:landscape) {
+  html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 .inventory-grid {grid-template-columns:repeat(auto-fill,minmax(44px,64px));justify-content:start;}
+}
+@container bag-items (max-width:194px) {
+  #panel[data-panel="inventory"] .inventory-content-v5 .bag-search-row {flex-wrap:wrap;}
+  #panel[data-panel="inventory"] .inventory-content-v5 .bag-search-row #bagSearch {flex:1 1 60%;}
+  #panel[data-panel="inventory"] .inventory-content-v5 .bag-search-row #bagFilters {flex:1 0 100%;max-width:none;}
+}
+/* Keep the 44px touch interaction zone while reducing its visible field to
+   32px. At touch desktops and phones the same compact graphic applies. */
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v5 .bag-search-row :is(#bagSearch,#bagFilters,#bagClearSearch) {
+  border-width:6px 1px;border-color:transparent;background:#2b2d2c padding-box;
+  box-shadow:inset 0 0 0 1px #726f66;
+}
+html:not([data-control="touch"]) #panel[data-panel="inventory"] #panelBody {overflow:hidden;scrollbar-gutter:auto;}
+
+/* A definite viewport for both inner scrollers. The absolute inset is
+   intentional: a long 40/80-slot grid must never enlarge the flex body's
+   intrinsic contribution or push a multi-line overload footer off-screen. */
+#panel[data-panel="inventory"] #panelBody {position:relative;overflow:hidden;}
+#panel[data-panel="inventory"] .inventory-content-v5 {
+  position:absolute;inset:5px 6px 6px;
+  min-height:0;min-width:0;height:auto;max-height:none;overflow:hidden;
+  grid-template-rows:minmax(0,1fr) max-content;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 .bag-workspace {
+  grid-template-rows:minmax(0,1fr);align-items:stretch;
+}
+#panel[data-panel="inventory"] .inventory-content-v5 :is(.bag-equipped,.bag-items) {
+  min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;
+}
+/* The desktop shared-panel contract formerly imposed min-height:100% on
+   every inventory layout. Let the v5 inset define its actual available size. */
+html:not([data-control="touch"]) #panel[data-panel="inventory"] .inventory-content-v5 {
+  min-height:0;box-sizing:border-box;flex:none;
+}

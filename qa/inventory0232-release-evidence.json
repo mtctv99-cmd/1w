@@ -1,0 +1,367 @@
+{
+  "release": "Alpha 0.23.2 inventory layout",
+  "baseline_git": "e884ab94d2f0ce64a880d025d4035dadd1cb06ef",
+  "status": "PASS",
+  "signed_by": "northwest_qa independent",
+  "P0": [],
+  "P1": [],
+  "candidate_hashes": {
+    "engine.wasm": "b4b25b924091706d46612149a2ac1b4503c994b50812ce93379e9bd2180b075b",
+    "game.js": "9d943798606a802463be25940116a3af9d168836a698be6cf2f89e6dea766d51",
+    "style.css": "071795b6096d0a0456bb0137b2b29e677f7b83bf46143ceb1430b03331144846",
+    "local-engine.js": "9bf9128cedab11cc66a2a3654b99f61d6b5b2b4e34fe26a2c3c2950d0b697179",
+    "index.html": "8ae9db9fd1c331a94c8d73dd12125c699a6b9af0144d1cfb936c0b037fdca33a",
+    "combat-loot-ui.js": "3544fcd08491f87106b8f39fa5de988fcff304fdb757c3c89d45f0231b69f96c",
+    "interaction-hud.js": "11901488ae1c9f3163ba597f3483be04304956193fcf91f09db2715ca3ec3576",
+    "minimap.js": "962fdaf1cb4dd9a42f94ac2fd44bb6a8acb3a323a7cc1341d032339f3897b54a"
+  },
+  "exact_diff": {
+    "game.js": [
+      "779d572ef530623ccd2ef3d390ef1fb72b456b0c7cde438da3929fd87c571901",
+      "9d943798606a802463be25940116a3af9d168836a698be6cf2f89e6dea766d51"
+    ],
+    "index.html": [
+      "53b9a2f008b0834e6b5af009356a8f9d2d1d21630c87d6f3bc9567b68f8dbbe1",
+      "8ae9db9fd1c331a94c8d73dd12125c699a6b9af0144d1cfb936c0b037fdca33a"
+    ],
+    "style.css": [
+      "c6dc89126a4a400f6e25cc33bf0655479b34fbe0d649296e08b146340c4ecdf4",
+      "071795b6096d0a0456bb0137b2b29e677f7b83bf46143ceb1430b03331144846"
+    ]
+  },
+  "identical_assets_ground_chunks_atlas_count": 477,
+  "identical_domain_source_content_wasm_count": 49,
+  "engine_save_contract": "Exact engine.wasm and local-engine.js bridges identical prior, all Rust and content source hashes equal, no game mechanics or save migration changed. Original UI save/load keys unchanged. QA wrappers/fixtures isolated under preview only, not production source.",
+  "method": "Actual prior 0.23.1 official compiled WASM generated all prior0231 fixtures via real commands and actual original saves. Managed preview actual index and runtime, three isolated localStorage key substitutions verified byte-wise only; pass-through fetch/Canvas/storage/mutation observer. Six final actual viewports, actual desktop and touch-preview controls. No official file modifications or production publish.",
+  "fixtures": {
+    "prior0231-old-overweight-ring.json": "5f637dde947348d6bd34414110a811a92f897c51ef2d2284c1aa7a05e4aa381b",
+    "prior0231-trader.json": "4c2f0366b65f1ed133be6e5c6dccfcd683d176a4fce0c8d50883d50ee009bdb8",
+    "prior0231-prior023-herb-xp-150.json": "2c9436c1876e9cf188ca271eeec9f64f9689e8c00c81503141112d66f92ab3c8",
+    "prior0231-old-selected-horse.json": "bae5c85bf2534c4dc65704490e51186fb9730c76847eac39c675ffbeba1571e7",
+    "prior0231-nw-terrace.json": "b74cd1473dd7d895b4229046287eed844b51e0ad25beac3492883ceb324880e0",
+    "prior0231-fresh.json": "18bbb21dca0f605d71a9766470a63f2c7afb43871efd7d4ff97eefaa66c5205c",
+    "prior0231-new-slot-full.json": "15f966c8ecc0750d3549f0d0dc3e82737257768e736583587141fa04fc9a0e77",
+    "prior0231-forge-progression.json": "39e934402980253845a161538ddf08dc7373be751075de81db1f043f97873ccd",
+    "prior0231-empty.json": "e341e0809d0208e5c17f3ad87cad8e19b8530c51e3a043a9d958c412f2459280",
+    "prior0231-old-slot-pressure.json": "848435e8d4f44030e54f047b0dcb16170d36b663cdeaefe8bfa760d4f7e107f0"
+  },
+  "qa_source_hashes": {
+    "prepare-browser.sh": "a5d96b9b05bbea2f381126fd707b2d84705db7dffda70cbb3dba3855905fa89a",
+    "observe.html": "4e4bfa54df04cd431cf6ccff2f8faeb608f7610a6534dca8aa6786028e12ba25",
+    "runtime.mjs": "064b1ac6b1197326c1aee4b218431df8469ef16b59db8e9d570316a382d2e4b4"
+  },
+  "resolved_P1": [
+    {
+      "candidate_css": "eec13cd349a772a3134195dc17e8a461e618bcef7e48050c3ed5653327cf2b0f",
+      "finding": "Actual 1366×768 40-slot ring expands workspace606px pushing footer y791 beyond panel bottom629.98; collapse partially clipped warnings, hidden body overflow. Requested constraints and inner independent scrollers."
+    },
+    {
+      "candidate_css": "91f600827bada2e487df7796de697e6ee61bc4a84fd1b72b300cd9ae97bc56a3",
+      "finding": "Footer stabilized but bottom extended 5px past body (1px past outer), due previous desktop specificity min-height:100%. Requested safe 6px inset."
+    },
+    {
+      "final_css": "071795b6096d0a0456bb0137b2b29e677f7b83bf46143ceb1430b03331144846",
+      "resolution": "Final real ring 40 closed/open #panelBody sh==ch453, actual footer y580.796875 h39.1875, bottom619.984 body625.984 exact6px inset; right scroller content421→593 in398 viewport, left430/398. Warning fully visible. Final all 6 viewports body equal scroll/client and footer gap6px closed/open."
+    }
+  ],
+  "final_layouts": [
+    {
+      "viewport": [
+        1358,
+        860
+      ],
+      "fixture": "prior0231-empty",
+      "panel": [
+        1004.5,
+        118,
+        339.5,
+        573.328125
+      ],
+      "slots": "0/10",
+      "weight_grams": [
+        1200,
+        5000
+      ],
+      "physical": 10,
+      "occupied": 0,
+      "empty": 10,
+      "rail_collapsed": [
+        27,
+        133.078125
+      ],
+      "gear_expanded_width": 106.8125,
+      "search_filter_h": [
+        24,
+        24
+      ],
+      "footer": [
+        1014.5,
+        661.03125,
+        319.5,
+        20.296875
+      ],
+      "footer_inset": 6,
+      "body_sh_ch": [
+        514,
+        514
+      ],
+      "min_cell_closed_open": [
+        43.578125,
+        47.421875
+      ]
+    },
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "fixture": "prior0231-forge-progression",
+      "panel": [
+        1192,
+        118,
+        402,
+        819.984375
+      ],
+      "slots": "4/10",
+      "weight_grams": [
+        6050,
+        9000
+      ],
+      "rail_collapsed_width": 27,
+      "gear_expanded_width": 128.6875,
+      "search_filter_h": [
+        24,
+        24
+      ],
+      "footer": [
+        1202,
+        907.6875,
+        382,
+        20.296875
+      ],
+      "footer_inset": 6,
+      "body_sh_ch": [
+        761,
+        761
+      ],
+      "min_cell_closed_open": [
+        45.703125,
+        45.25
+      ]
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "fixture": "prior0231-old-overweight-ring",
+      "panel": [
+        1010.5,
+        118,
+        341.5,
+        511.984375
+      ],
+      "slots": "5/40",
+      "weight_grams": [
+        26550,
+        20000
+      ],
+      "warn": "Quá 6,55 kg",
+      "rail_collapsed_width": 27,
+      "footer": [
+        1020.5,
+        580.796875,
+        321.5,
+        39.1875
+      ],
+      "footer_inset": 6,
+      "body_sh_ch": [
+        453,
+        453
+      ],
+      "right_content_view_expanded": [
+        593,
+        398
+      ],
+      "left_content_view_expanded": [
+        430,
+        398
+      ]
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "fixture": "prior0231-prior023-herb-xp-150",
+      "slots": "9/80",
+      "weight_grams": [
+        15950,
+        40000
+      ],
+      "page1": 60,
+      "page2": 20,
+      "actual_indices": [
+        61,
+        80
+      ],
+      "footer": [
+        1020.5,
+        599.6875,
+        321.5,
+        20.296875
+      ],
+      "footer_inset": 6,
+      "body_sh_ch": [
+        453,
+        453
+      ],
+      "right_content_view_expanded": [
+        879,
+        417
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "fixture": "prior0231-nw-terrace",
+      "panel": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "slots": "1/10",
+      "weight_grams": [
+        1250,
+        5000
+      ],
+      "rail_collapsed_width": 44,
+      "gear_expanded_width": 123.59375,
+      "search_filter_h": [
+        44,
+        44
+      ],
+      "footer": [
+        17,
+        742.703125,
+        356,
+        20.296875
+      ],
+      "footer_inset": 6,
+      "body_sh_ch": [
+        707,
+        707
+      ],
+      "min_cell_closed_open": [
+        47.65625,
+        53.34375
+      ],
+      "actual_sprite": "female_young_traveler"
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "fixture": "prior0231-prior023-herb-xp-150",
+      "panel": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "slots": "9/80",
+      "weight_grams": [
+        15950,
+        40000
+      ],
+      "rail_collapsed_width": 44,
+      "gear_expanded_width": 133,
+      "search_filter_h": [
+        44,
+        44
+      ],
+      "footer": [
+        243,
+        352.703125,
+        520,
+        20.296875
+      ],
+      "footer_inset": 6,
+      "body_sh_ch": [
+        317,
+        317
+      ],
+      "min_cell_closed_open": [
+        64,
+        64
+      ],
+      "right_content_view_expanded": [
+        1011,
+        281
+      ],
+      "left_content_view_expanded": [
+        397,
+        281
+      ],
+      "page1": 60,
+      "page2": 20,
+      "actual_indices": [
+        61,
+        80
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "fixture": "prior0231-old-slot-pressure",
+      "panel": [
+        7,
+        7,
+        306,
+        554
+      ],
+      "slots": "11/10",
+      "weight_grams": [
+        8720,
+        9000
+      ],
+      "warning": "Quá 1 ô",
+      "rail_collapsed_width": 44,
+      "gear_expanded_width": 103,
+      "search_filter_h": [
+        44,
+        44
+      ],
+      "footer": [
+        17,
+        511.8125,
+        286,
+        39.1875
+      ],
+      "footer_inset": 6,
+      "body_sh_ch": [
+        495,
+        495
+      ],
+      "min_cell_closed_open": [
+        44,
+        56
+      ]
+    }
+  ],
+  "actual_checks": {
+    "annotation_visual": "Exact user screenshot 1358×860 reproduced with genuine prior save 0/10 cells and 1.2kg active sword, 12 wallet. Vertical left gear label writing-mode vertical-rl, right compact search/filter, 10 real empty cells, single bottom actual count/weight. #bagCapacityMini DOM count0 every viewport. Collapsible rail renders actual portrait/weapon/mount/storage, no fake gear slots; expanded fields legible. PC 24px search/filter, touch44px hit with 6px top/bottom transparent border actual visible interior32px, narrow expanded320 search wraps separate filter row. No horizontal clipping except normal1px scrollWidth of touch rail border; all cells >=44 mobile.",
+    "unchanged_game": "All final 6 actual widths outer panel / canvas / minimap rect identical across gear closed/open, fixed body and footer. Actual Skills→Inventory at1358 returning same rect and expanded session gear state. Footer y unchanged across gear toggle, filtering, detail, actual actions and page changes. All warnings entirely visible, body scrollHeight=clientHeight, independent left/right columns with content overflow. Actual page2 20 cells indices61–80 with no left scroll move, mobile right scroll186 while footer exact.",
+    "equip_wallet": "Actual user-size prior empty wallet tile opens left detail270px 12 linh thạch, hidden action/drop, Esc closes. Actual equipped sword detail1200g active, unequip true 0→1 physical slots and1200g unchanged, equip true1→0. Stable footer and no viewport shift. Actual touch selected horse gear row Ngựa, direct Khế Ước Ngựa overlay, selected action, mobile Close44, body inert and cleared on close, left scroll168 and right scroll0, footer unchanged.",
+    "filters_actions": "Actual prior ring-overweight49+ test initial50 ore; category material/search linh thiet displays20+20+10, selected actual Linh Thiết left detail. Gear open/close retains search/filter/selection, zero grid DOM child changes, zero storage writes, zero engine commands. Actual drop_item one ore50→49, grams26550→26050, warning6550→6050, footer stays5/40. Reset restores all. Storage disclosure on left, real ring confirmation preserved collapse/reopen, cancel, no drop_storage command. Actual left scroll while right unchanged and footer pinned.",
+    "storage_purchase": "Actual 320×568 trader fixture near actual service: left gear storage offers true buttons83×44, ring8 stones enabled, pouch/space disabled, real buy_storage ok 40 slots20kg wallet12→4, weight1250g, footer1/40 remains bottom. No redundant top capacity button. Space actual bound storage80 slots pagination60+20 verified on desktop and mobile.",
+    "console": "Actual Chrome final dev log sampled extension metadata errors only (chrome-extension URLs), no game-origin console error observed."
+  },
+  "limitations": "Actual managed touch-preview, not physical device. Used same real engine as previous, no new engine regression claims beyond byte equality and real UI action results; prior broad native/WASM unchanged. Separate root verifies actual production entry point. A long-running field fixture died naturally to boar during idle UI test (unchanged engine); short initial slot-overflow geometry measured before death; used safe town fixtures for functional final actual tests. No production publish by QA."
+}

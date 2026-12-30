@@ -166,3 +166,6 @@ The default is now ten actual logical item slots and 5,000 grams of carry capaci
 ### Alpha 0.23.1 — Learnable professions and real mastery
 
 A new character begins with no learned professions. Learn any of the five existing professions at a real same-scene mentor or service, with no class lock and no free XP. Common gathering and trade still work before learning; alchemy, weapon crafting and flying-sword crafting require the appropriate known profession. Successful learned actions accumulate XP, ranking at 0/10/30/75/150. Legacy positive XP becomes learned, exact physical inventory is retained, and independent versioned backups preserve old saves. See [profession learning and progression](docs/PROFESSIONS_023_SPEC.md).
+
+### Alpha 0.23.2 — Inventory layout annotations
+Inventory character/gear effectively moves into a collapsible left rail, duplicate capacity control removed, compact search, and true slot/kg capacity pinned at the bottom. See [inventory layout contract](docs/INVENTORY_LAYOUT_0232.md). Engine, save and carrying rules remain identical to 0.23.1.
