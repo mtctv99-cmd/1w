@@ -30,7 +30,7 @@ local_meta={'sha256':hashlib.sha256(local_path.read_bytes()).hexdigest(),'chunk_
 loader=(p/'tile-layer.mjs').read_text().replace('export function ', 'function ').replace('export class ', 'class ')
 const=lambda n,v:f'const {n}={json.dumps(v,ensure_ascii=False,separators=(",",":"))};\n'
 geometry=(p/'atlas-geometry.js').read_text()
-script=const('WORLD',world)+const('CATALOG',catalog)+const('TILES',tiles)+const('MASTER',master)+const('LOCAL_ATLAS_META',local_meta)+loader+'\n'+'// GEOMETRY_START\n'+geometry+'// GEOMETRY_END\n'+(p/'atlas-render.js').read_text()+(p/'local-camera.js').read_text()+(p/'local-atlas.js').read_text()+(p/'atlas-interaction.js').read_text()
+script=const('WORLD',world)+const('CATALOG',catalog)+const('TILES',tiles)+const('MASTER',master)+const('LOCAL_ATLAS_META',local_meta)+loader+'\n'+'// GEOMETRY_START\n'+geometry+'// GEOMETRY_END\n'+(p/'atlas-render.js').read_text()+(p/'local-camera.js').read_text()+(p/'local-ground.js').read_text()+(p/'local-atlas.js').read_text()+(p/'atlas-interaction.js').read_text()
 prefix=(p/'template-prefix.html').read_text()
 for name in ('button','button-active','frame-panel','title'):
     embedded=base64.b64encode((p/'ui'/f'{name}.png').read_bytes()).decode('ascii')

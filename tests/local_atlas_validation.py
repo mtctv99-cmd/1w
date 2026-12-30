@@ -12,6 +12,15 @@ class Atlas(unittest.TestCase):
         self.assertEqual(sum(len(z['chunks']) for z in M['zones']),10)
         self.assertEqual(M['links'],[l for l in INDEX['links'] if l['travel_mode']=='walk_seam'])
         for path,digest in M['texture_sources'].items():self.assertEqual(hashlib.sha256((ROOT/'web'/path).read_bytes()).hexdigest(),digest)
+    def test_ground_derivative_binding(self):
+        ground=read('web/ground/index.json');entries={(e['zone_id'],e['cx'],e['cy']):e for e in ground['entries']}
+        self.assertEqual(len(M['ground_tiles']),10)
+        for tile in M['ground_tiles']:
+            z=next(z for z in M['zones'] if z['id']==tile['zone_id']); c=next(c for c in z['chunks'] if (c['cx'],c['cy'])==(tile['cx'],tile['cy']));e=entries[(z['id'],tile['cx'],tile['cy'])]
+            for k in ('source_revision','chunk_sha256','renderer_revision','sha256','bytes','width_px','height_px'):self.assertEqual(tile[k],e[k])
+            self.assertEqual(tile['source_revision'],z['source_revision']);self.assertEqual(tile['chunk_sha256'],c['sha256'])
+            x,y,r,b=c['bounds_px'];ox,oy=z['origin_px'];self.assertEqual(tile['bounds_px'],[x+ox,y+oy,r+ox,b+oy]);self.assertEqual([tile['width_px'],tile['height_px']],[r-x,b-y])
+            image=ROOT/'web/ground'/tile['path'];self.assertEqual(image.stat().st_size,tile['bytes']);self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(),tile['sha256'])
     def test_exact_source_objects(self):
         for z,path in zip(M['zones'],['content/town.json','content/field.json']):
             source=read(path);manifest=next(x for x in INDEX['zones'] if x['zone_id']==z['id'])

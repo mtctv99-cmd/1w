@@ -3,7 +3,7 @@ import { QuickTap } from "./quick-tap.js";
 import { AimGesture, castAimMode, isCastSlot, eligibleIds, nearestSelectable, autoAim, direction, previewGeometry, inBox } from "./combat-aim.js";
 import { GroundRasterStream, groundRenderPolicy } from "./ground-raster-stream.js";
 import { drawStaticOutdoorGround, outdoorAssetFiles } from "./outdoor-ground.js";
-import { localGroundTarget, renderedGround, describeLoot, describeCorpse, lootAsset, potentialLabels, storageNames, canAllocate, } from "./combat-loot-ui.js";
+import { localGroundTarget, renderedGround, describeLoot, describeCorpse, lootAsset, potentialLabels, storageNames, canAllocate, groundActionBlock, equipBlock, craftBlock, } from "./combat-loot-ui.js";
 import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
 import { WorldLighting, lightAt, formatWorldClock } from "./day-night.js";
 import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET } from "./player-strike-animation.js";
@@ -55,15 +55,7 @@ function usableLoadout(id) {
     return !!row?.learned && row.available && !(id === "q" && isUnarmed());
 }
 function effectiveLoadout() {
-    const result = mobileLoadout.map(id => usableLoadout(id) ? id : "");
-    mobileLoadout.forEach((id, i) => {
-        if (id === "q" && !result[i]) {
-            const spare = loadoutSlots.find(v => usableLoadout(v) && !result.includes(v));
-            if (spare)
-                result[i] = spare;
-        }
-    });
-    return result;
+    return mobileLoadout.map(id => usableLoadout(id) ? id : "");
 }
 function setLoadout(index, id) {
     if (id && !usableLoadout(id))
@@ -1436,7 +1428,12 @@ function render(t) {
     }
     requestAnimationFrame(render);
 }
-function miniTransform() { const [l, t, r, b] = stream.bounds; return { l, t, sx: mini.width / (r - l), sy: mini.height / (b - t) }; }
+function miniTransform() {
+    // Same aspect for east/west and north/south as the local atlas. Letterbox
+    // unknown space instead of stretching the wide continuous exterior plane.
+    const [l, t, r, b] = stream.bounds, s = Math.min(mini.width / (r - l), mini.height / (b - t));
+    return { l: (l + r) / 2 - mini.width / (2 * s), t: (t + b) / 2 - mini.height / (2 * s), sx: s, sy: s };
+}
 function rebuildMiniBase() {
     miniBase.width = mini.width;
     miniBase.height = mini.height;
@@ -1619,13 +1616,13 @@ const itemCatalog = {
 function catalogInfo(id) {
     const base = itemCatalog[id];
     const item = state.item_catalog?.find(d => d.id === id);
-    const category = item?.kind === "material" || item?.kind === "consumable" || item?.kind === "equipment"
+    const category = item?.kind === "material" || item?.kind === "consumable" || item?.kind === "equipment" || item?.kind === "mount"
         ? item.kind : base?.category ?? "other";
     const key = item?.icon_key?.replace(/^ui\//, "").replace(/\.png$/, "");
     const icon = base?.icon || (key && itemUiIcons.has(key) ? key : itemUiIcons.has("item-" + id) ? "item-" + id : undefined);
     return { name: item?.name ?? base?.name ?? id, category, icon,
-        description: base?.description ?? (category === "material" ? "Nguyên liệu." : "Vật phẩm sở hữu."),
-        usable: !!base?.usable, known: !!item, canDrop: !!item && !item.quest_exclusive && item.kind !== "equipment" };
+        description: base?.description ?? (category === "material" ? "Nguyên liệu." : item?.kind === "mount" ? (id === "mount_horse" ? "Khế ước gọi ngựa. Chọn rồi dùng Ngự (V); mất khế ước thì không thể cưỡi." : "Pháp khí phi kiếm riêng biệt, yêu cầu Trúc Cơ. Chọn rồi dùng Ngự (V); hiện bay thấp theo nền đi được.") : "Vật phẩm sở hữu."),
+        usable: item ? item.quick_action === "use_item" : !!base?.usable, known: !!item, canDrop: !!item && !item.quest_exclusive && item.kind !== "equipment" };
 }
 const professionLabels = {
     herbalism: "Hái dược",
@@ -1751,16 +1748,19 @@ function setWidth(el, value) {
     if (el.style.width !== v)
         el.style.width = v;
 }
+function loadedLocalPois(range) {
+    if (!ready || zoneLoading || !world || !state)
+        return [];
+    const { x, y } = state.player, [ox, oy] = activeOrigin();
+    const cells = stream.visible([x + ox - range - 1, y + oy - range - 1, x + ox + range + 1, y + oy + range + 1]).map(e => stream.get(e)).filter((c) => !!c);
+    return planeRecords(cells, stream.zones).filter(r => r.category === "pois" && r.zone_id === state.world_id).map(r => { const q = r.data; return { ...q, x: q.x - ox, y: q.y - oy }; }).filter(p => chunkReady(p.x + ox, p.y + oy));
+}
 function nearestPoi() {
     if (!ready || zoneLoading || !world || !state)
         return undefined;
     let best, nearest = 34;
-    const { x, y } = state.player, [ox, oy] = activeOrigin();
-    const nearbyChunks = stream.visible([x + ox - 35, y + oy - 35, x + ox + 35, y + oy + 35]).map(e => stream.get(e)).filter((c) => !!c);
-    for (const p of planeRecords(nearbyChunks, stream.zones).filter(r => r.category === "pois" && r.zone_id === state.world_id).map(r => { const q = r.data; return { ...q, x: q.x - ox, y: q.y - oy }; })) {
+    for (const p of loadedLocalPois(34)) {
         if (state.exterior && p.kind === "gate" && stream.zones.some(z => z.zone_id === p.target_world))
-            continue;
-        if (!chunkReady(p.x + ox, p.y + oy))
             continue;
         const d = dist(state.player.x, state.player.y, p.x, p.y);
         if (d <= nearest) {
@@ -1771,6 +1771,8 @@ function nearestPoi() {
     return best;
 }
 function nearbyTarget() {
+    if (!state || groundActionBlock(state))
+        return;
     const poi = nearestPoi();
     if (!ready || zoneLoading || !state)
         return undefined;
@@ -1961,9 +1963,11 @@ function refreshQuickItems() {
                 return;
             quickPending = true;
             refreshQuickItems();
-            await send({ type: "use_item", item: it.id });
+            const ok = await send({ type: "use_item", item: it.id });
             quickPending = false;
             refreshQuickItems();
+            if (ok)
+                showToast(state.last_message);
         };
         list.append(button);
     }
@@ -2001,11 +2005,10 @@ function hud() {
         setText($("worldClock"), clock.compact);
         setAttr($("worldClock"), "aria-label", clock.full);
     }
-    const mounted = !!state.traversal?.mode && state.traversal.mode !== "ground";
-    const nearby = mounted ? undefined : nearbyTarget(), target = nearby?.object;
+    const nearby = nearbyTarget(), target = nearby?.object;
     $("context").hidden = !target;
     $("context").dataset.ground = String(nearby?.kind === "loot" || nearby?.kind === "corpse");
-    const interactText = nearby?.kind === "loot" ? "Nhặt" :
+    const interactText = groundActionBlock(state) ? (p.alive ? "Hạ ngự để tương tác" : "Cần hồi sinh") : nearby?.kind === "loot" ? "Nhặt" :
         nearby?.kind === "corpse" ? "Thu lấy" :
             nearby?.kind === "npc"
                 ? "Trò chuyện"
@@ -2014,9 +2017,9 @@ function hud() {
                     : nearby?.kind === "poi" && nearby.object.kind === "rest"
                         ? (p.resting ? "Ngừng nghỉ" : "Nghỉ ngơi")
                         : "Tương tác";
-    $("mobileInteract").disabled = mounted;
-    setText($("mobileInteract"), mounted ? "Xuống để tương tác" : interactText);
-    setAttr($("mobileInteract"), "aria-label", mounted ? "Xuống ngựa hoặc kiếm để tương tác" : nearby?.kind === "loot" || nearby?.kind === "corpse" ? interactText : target && "name" in target ? `${interactText}: ${target.name}` : interactText);
+    setText($("mobileInteract"), interactText);
+    $("mobileInteract").disabled = !!groundActionBlock(state) || !target;
+    setAttr($("mobileInteract"), "aria-label", nearby?.kind === "loot" || nearby?.kind === "corpse" ? interactText : target && "name" in target ? `${interactText}: ${target.name}` : interactText);
     if (nearby?.kind === "loot") {
         setText($("contextName"), "Nhặt vật phẩm");
         setText($("contextDesc"), describeLoot(nearby.object.payload, state.item_catalog ?? []));
@@ -2048,6 +2051,7 @@ function hud() {
     if (last !== logId) {
         logId = last;
         const logs = $("logs");
+        const wasAtBottom = logs.scrollHeight - logs.clientHeight - logs.scrollTop < 24, priorScroll = logs.scrollTop;
         logs.replaceChildren();
         for (const l of state.logs.slice(-12)) {
             const li = document.createElement("li");
@@ -2055,7 +2059,7 @@ function hud() {
             li.textContent = l.text;
             logs.append(li);
         }
-        logs.scrollTop = logs.scrollHeight;
+        logs.scrollTop = wasAtBottom ? logs.scrollHeight : priorScroll;
     }
     updateHotbar();
     refreshQuickItems();
@@ -2063,8 +2067,13 @@ function hud() {
         setWidth($("pCult"), (p.cultivation / state.breakthrough_need) * 100);
         setText($("pCultText"), `${p.cultivation.toFixed(1)} / ${state.breakthrough_need}`);
         setText($("medBtn"), p.meditating ? "Ngừng vận công (T)" : "Bắt đầu vận công (T)");
-        $("breakBtn").disabled =
-            p.cultivation + 0.001 < state.breakthrough_need || p.realm >= 2;
+        const why = groundActionBlock(state);
+        const med = $("medBtn"), br = $("breakBtn");
+        med.disabled = !!why;
+        med.title = why;
+        br.disabled = !!why || p.cultivation + 0.001 < state.breakthrough_need || p.realm >= 2;
+        br.title = why || (p.realm >= 2 ? "Cảnh giới tiếp theo chưa mở." : "Chưa đủ tu vi.");
+        setText($("cultActionReason"), why || (p.realm >= 2 ? "Cảnh giới tiếp theo chưa mở." : ""));
     }
     if (panel === "cult")
         refreshPotential();
@@ -2094,8 +2103,8 @@ function updateWorldLabels() {
     $("zoneMini").textContent = world.name;
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
-    mini.title = "Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-    document.title = `1W Alpha 0.12.0 · ${world.name}`;
+    mini.title = "Mở bản đồ · M; vùng chưa tải hiển thị màu tối";
+    document.title = `1W Alpha 0.13.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2248,7 +2257,15 @@ function send(cmd, silent = false) {
     const next = commandTail.then(async () => {
         if (epoch !== zoneEpoch || zoneLoading)
             return false;
-        if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse", "use_item", "mount", "equip_mount"].includes(cmd.type))
+        if (!["input", "mount", "save", "respawn"].includes(cmd.type)) {
+            const why = groundActionBlock(state);
+            if (why) {
+                if (!silent)
+                    showToast(why);
+                return false;
+            }
+        }
+        if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse", "use_item", "mount", "equip_mount", "drop_item", "drop_equipment", "drop_storage", "buy_storage"].includes(cmd.type))
             return false;
         // A map view only allows zero movement commands (also used to poll state).
         if (worldMapDialog.open &&
@@ -2583,8 +2600,9 @@ function drawCombatAim(c) {
 async function interact() {
     if (!ready || zoneLoading)
         return;
-    if (state.traversal?.mode && state.traversal.mode !== "ground") {
-        showToast("Xuống ngựa hoặc kiếm để tương tác.");
+    const why = groundActionBlock(state);
+    if (why) {
+        showToast(why);
         return;
     }
     const nearby = nearbyTarget();
@@ -2630,6 +2648,26 @@ let worldMapReturnFocus = null;
 function setMapExpanded(open) {
     mini.setAttribute("aria-expanded", String(open));
 }
+function syncAtlasContext() {
+    const atlas = worldMapFrame.contentDocument;
+    if (!atlas?.getElementById("map"))
+        return;
+    // Read-only snapshot in local-plane px; never invent a macro player point.
+    const exterior = state.exterior?.space_id === "thanh_khe_exterior";
+    const localZone = exterior ? state.world_id : "";
+    atlas.body.dataset.localMapVisible = "true";
+    atlas.body.dataset.localMapZone = localZone;
+    atlas.body.dataset.localMapPosition = exterior ? JSON.stringify(playerGlobal()) : "";
+    atlas.dispatchEvent(new CustomEvent("local-map-context"));
+}
+function backFromLocalAtlas() {
+    const atlas = worldMapFrame.contentDocument;
+    const local = atlas?.getElementById("localAtlas");
+    if (!local || local.hidden)
+        return false;
+    atlas?.getElementById("localBack")?.click();
+    return true;
+}
 function openMap(trigger) {
     if (worldMapDialog.open) {
         worldMapDialog.close();
@@ -2650,6 +2688,8 @@ function openMap(trigger) {
     // Reuse the same frame so zoom and selection survive closing/reopening.
     if (!worldMapFrame.hasAttribute("src"))
         worldMapFrame.src = "./world-map.html";
+    else
+        syncAtlasContext();
 }
 function mapCloseKey(e) {
     const k = e.key.toLowerCase();
@@ -2660,14 +2700,23 @@ function mapCloseKey(e) {
         (k !== "m" || editing || e.repeat || e.ctrlKey || e.altKey || e.metaKey))
         return;
     e.preventDefault();
+    if (k === "escape" && backFromLocalAtlas())
+        return;
     if (worldMapDialog.open)
         worldMapDialog.close();
 }
 $("worldMapClose").onclick = () => worldMapDialog.close();
+worldMapDialog.addEventListener("cancel", e => { if (backFromLocalAtlas())
+    e.preventDefault(); });
 worldMapDialog.addEventListener("close", () => {
     if (worldMapDialog.open)
         return;
     setMapExpanded(false);
+    const atlas = worldMapFrame.contentDocument;
+    if (atlas?.getElementById("map")) {
+        atlas.body.dataset.localMapVisible = "false";
+        atlas.dispatchEvent(new CustomEvent("local-map-context"));
+    }
     const target = worldMapReturnFocus;
     worldMapReturnFocus = null;
     (target?.isConnected && target !== document.body ? target : cv).focus();
@@ -2679,6 +2728,8 @@ worldMapFrame.addEventListener("load", () => {
     if (!atlas?.getElementById("map"))
         return;
     atlas.addEventListener("keydown", mapCloseKey, true);
+    if (worldMapDialog.open)
+        syncAtlasContext();
     const nav = atlas.querySelector("header");
     if (nav)
         nav.style.display = "none";
@@ -2696,6 +2747,7 @@ const bagFilters = [
     ["equipment", "Trang bị"],
     ["material", "Nguyên liệu"],
     ["consumable", "Tiêu hao"],
+    ["mount", "Ngự hành"],
 ];
 let inventorySelected = "", inventorySignature = "", inventoryBusy = false, inventoryFilter = "all", inventoryQuery = "";
 function bagSearchKey(value) {
@@ -2790,9 +2842,13 @@ function refreshInventoryDetails() {
     const action = $("bagAction");
     action.hidden = true;
     action.disabled = true;
+    action.title = "";
+    setText($("bagActionHint"), "");
     const drop = $("bagDrop");
     drop.hidden = true;
     drop.disabled = true;
+    drop.title = "";
+    const why = groundActionBlock(state);
     const icon = $("bagDetailIcon");
     if (!entry) {
         setText($("bagDetailName"), "Chưa chọn vật phẩm");
@@ -2815,22 +2871,37 @@ function refreshInventoryDetails() {
     if (entry.kind === "weapon") {
         action.hidden = false;
         const equipped = equippedEntry(entry);
-        action.disabled = inventoryBusy || !state.player.alive;
+        const reason = equipBlock(state, equipped ? "unarmed" : entry.id);
+        action.disabled = inventoryBusy || !!reason;
+        action.title = reason;
         setText(action, equipped ? "Tháo vũ khí" : "Trang bị loại này (phẩm cao nhất)");
         drop.hidden = !entry.instanceId || entry.instanceId === "equipment:starter-sword" || state.player.equipped_weapon === entry.id;
-        drop.disabled = drop.hidden || inventoryBusy || !state.player.alive;
+        drop.disabled = drop.hidden || inventoryBusy || !!why;
+        drop.title = why;
         setText(drop, "Bỏ trang bị");
+    }
+    else if (entry.category === "mount") {
+        const option = state.traversal?.options.find(o => o.item_id === entry.id);
+        if (option) {
+            action.hidden = false;
+            action.disabled = inventoryBusy || !!why || !option.can_select || state.traversal?.selected === option.kind;
+            setText(action, state.traversal?.selected === option.kind ? "Đã chọn ngự hành" : "Chọn ngự hành");
+            action.title = why || (!option.unlocked ? "Cần Trúc Cơ." : "");
+        }
     }
     else if (catalogInfo(entry.id).usable) {
         action.hidden = false;
-        action.disabled = inventoryBusy || !state.player.alive || entry.quantity < 1;
+        action.disabled = inventoryBusy || !!why || entry.quantity < 1;
+        action.title = why;
         setText(action, `Dùng 1 viên · còn ${entry.quantity}`);
     }
     if (entry.kind === "item" && catalogInfo(entry.id).canDrop && entry.quantity > 0) {
         drop.hidden = false;
-        drop.disabled = inventoryBusy || !state.player.alive;
-        setText(drop, "Bỏ 1");
+        drop.disabled = inventoryBusy || !!why;
+        drop.title = why;
+        setText(drop, "Bỏ 1 xuống đất");
     }
+    setText($("bagActionHint"), why || (!action.hidden && action.disabled ? action.title : ""));
 }
 function refreshInventory(force = false) {
     if (panel !== "inventory")
@@ -2841,7 +2912,7 @@ function refreshInventory(force = false) {
         p.inventory,
         p.weapons,
         p.weapon_xp,
-        p.spirit_stones, p.equipment_instances, state.storage, state.item_catalog, p.alive, inventoryBusy,
+        p.spirit_stones, p.equipment_instances, state.storage, state.item_catalog, p.alive, state.traversal, inventoryBusy,
         inventoryFilter,
         inventoryQuery,
     ]);
@@ -2899,7 +2970,7 @@ function refreshInventory(force = false) {
 }
 let storageDropArmed = null, storageOfferSignature = "";
 async function performInventoryAction(cmd, status) {
-    if (inventoryBusy || panel !== "inventory")
+    if (inventoryBusy || panel !== "inventory" || groundActionBlock(state))
         return;
     inventoryBusy = true;
     refreshInventory(true);
@@ -2920,7 +2991,7 @@ function storageRecoveryText(st) {
     return `Vị trí rơi lần cuối: ${zone} (${Math.round(drop.x)}, ${Math.round(drop.y)}). Có thể đã bị thu nhặt hoặc mất theo thời gian.`;
 }
 function refreshStorageUi() {
-    const st = state.storage, section = $("storagePanel");
+    const st = state.storage, section = $("storagePanel"), why = groundActionBlock(state);
     if (!section)
         return;
     section.hidden = !st;
@@ -2937,18 +3008,19 @@ function refreshStorageUi() {
     $("storageMeter").hidden = !artifact || st.capacity < 1;
     setWidth($("storageFill"), st.capacity > 0 ? 100 * st.used_units / st.capacity : 0);
     setText($("storageRecovery"), storageRecoveryText(st));
-    if (storageDropArmed !== artifact?.id)
+    if (storageDropArmed !== artifact?.id || why)
         storageDropArmed = null;
     const armed = !!artifact && storageDropArmed === artifact.id;
     const drop = $("storageDrop");
     drop.hidden = !st.can_drop;
-    drop.disabled = inventoryBusy;
+    drop.disabled = inventoryBusy || !!why;
+    drop.title = why;
     setText(drop, armed ? "Xác nhận bỏ vật trữ" : "Bỏ vật trữ");
     $("storageWarning").hidden = !armed;
     $("storageCancel").hidden = !armed;
     const offers = $("storageOffers");
     offers.hidden = !st.can_buy;
-    const signature = JSON.stringify([st.can_buy, st.offers, inventoryBusy]);
+    const signature = JSON.stringify([st.can_buy, st.offers, inventoryBusy, why]);
     if (signature !== storageOfferSignature) {
         storageOfferSignature = signature;
         offers.replaceChildren();
@@ -2961,7 +3033,8 @@ function refreshStorageUi() {
                 const button = document.createElement("button");
                 button.type = "button";
                 button.textContent = `Mua · ${offer.price} linh thạch`;
-                button.disabled = inventoryBusy || !offer.can_buy;
+                button.disabled = inventoryBusy || !offer.can_buy || !!why;
+                button.title = why || (!offer.can_buy ? "Không đủ linh thạch, dung lượng hoặc không phải nâng cấp hợp lệ." : "");
                 button.onclick = () => {
                     const current = state.storage?.offers.find(o => o.kind === offer.kind);
                     if (current?.can_buy && !inventoryBusy)
@@ -3007,7 +3080,7 @@ function initInventory() {
         <canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
         <h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small>
         <p id="bagDetailDescription"></p><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button></div>
-        <p id="bagStatus" role="status" aria-live="polite"></p>
+        <small id="bagActionHint"></small><p id="bagStatus" role="status" aria-live="polite"></p>
       </section>
     </div>
     <div class="bag-wallet"><img src="assets/ui/icon-stone.png" alt=""><span>Linh thạch</span><strong id="pStones"></strong></div>
@@ -3054,16 +3127,22 @@ function initInventory() {
         setSearch("");
     });
     $("bagAction").addEventListener("click", async () => {
-        if (inventoryBusy || panel !== "inventory")
+        if (inventoryBusy || panel !== "inventory" || groundActionBlock(state))
             return;
         const action = $("bagAction");
         const restoreFocus = document.activeElement === action;
         const entry = visibleInventoryEntries(inventoryEntries()).find((x) => x.key === inventorySelected);
-        if (!entry)
+        if (!entry || action.disabled)
             return;
         let cmd;
         if (entry.kind === "weapon")
             cmd = { type: "equip_weapon", weapon: equippedEntry(entry) ? "unarmed" : entry.id };
+        else if (entry.category === "mount") {
+            const o = state.traversal?.options.find(o => o.item_id === entry.id);
+            if (!o?.can_select)
+                return;
+            cmd = { type: "equip_mount", mount: o.kind };
+        }
         else if (entry.kind === "item" &&
             catalogInfo(entry.id).usable &&
             entry.quantity > 0)
@@ -3090,7 +3169,7 @@ function initInventory() {
         }
     });
     $("bagDrop").onclick = async () => {
-        if (inventoryBusy || !state.player.alive || panel !== "inventory")
+        if (inventoryBusy || groundActionBlock(state) || panel !== "inventory")
             return;
         const entry = inventoryEntries().find(e => e.key === inventorySelected);
         if (!entry)
@@ -3111,7 +3190,7 @@ function initInventory() {
     $("storageDrop").onclick = async () => {
         const st = state.storage;
         const artifact = st?.artifact;
-        if (!artifact || !st?.can_drop || inventoryBusy)
+        if (!artifact || !st?.can_drop || inventoryBusy || groundActionBlock(state))
             return;
         if (storageDropArmed !== artifact.id) {
             storageDropArmed = artifact.id;
@@ -3172,7 +3251,7 @@ function initPotential() {
         button.textContent = "+";
         button.onclick = async () => {
             const data = state.progression, attribute = key;
-            if (allocatingPotential || !canAllocate(data, attribute, state.player.alive) || !data)
+            if (allocatingPotential || groundActionBlock(state) || !canAllocate(data, attribute, state.player.alive) || !data)
                 return;
             allocatingPotential = true;
             refreshPotential();
@@ -3205,7 +3284,8 @@ function refreshPotential() {
     for (const button of $("potentialRows").querySelectorAll("[data-potential]")) {
         const attribute = button.dataset.potential;
         setText($(`potential-${attribute}`), `${data.attributes[attribute]}/${data.stat_cap}`);
-        button.disabled = allocatingPotential || !canAllocate(data, attribute, state.player.alive);
+        button.disabled = allocatingPotential || !!groundActionBlock(state) || !canAllocate(data, attribute, state.player.alive);
+        button.title = groundActionBlock(state);
     }
 }
 let learningSkill = "";
@@ -3218,6 +3298,7 @@ function refreshSkills() {
     setText($("pWeapon"), weaponName(p.equipped_weapon));
     setText($("pWeaponXp"), String(p.weapon_xp?.[p.equipped_weapon] || 0));
     setText($("pSkillStones"), String(p.spirit_stones));
+    setText($("skillActionReason"), groundActionBlock(state));
     for (const id of ["strike", "kick", "q", "e", "r", "x"]) {
         const active = learned(id), row = currentTechnique(id);
         $(`skill-entry-${id}`).hidden = false;
@@ -3231,7 +3312,8 @@ function refreshSkills() {
         if (button) {
             const cost = row?.learn_cost_stones ?? 2;
             button.hidden = active;
-            button.disabled = !!learningSkill || !p.alive || p.spirit_stones < cost;
+            button.disabled = !!learningSkill || !!groundActionBlock(state) || p.spirit_stones < cost;
+            button.title = groundActionBlock(state) || (p.spirit_stones < cost ? "Không đủ linh thạch." : "");
             setText(button, `Học · ${cost} linh thạch`);
         }
     }
@@ -3281,7 +3363,13 @@ function refreshLoadout() {
         select.append(new Option("Để trống", ""));
         for (const value of choices)
             select.append(new Option(defs[value].name, value));
-        select.value = actual[i];
+        const configured = mobileLoadout[i];
+        if (configured && !usableLoadout(configured)) {
+            const unavailable = new Option(defs[configured].name + " (chưa dùng được)", configured);
+            unavailable.disabled = true;
+            select.append(unavailable);
+        }
+        select.value = configured;
         select.onchange = () => setLoadout(i, select.value);
         label.append(select);
         controls.append(label);
@@ -3313,12 +3401,13 @@ function refreshTraversal() {
         const name = document.createElement("b");
         name.textContent = o.name;
         const detail = document.createElement("p");
-        detail.textContent = o.owned ? (o.unlocked ? "Đã sở hữu" : "Chưa đạt cảnh giới yêu cầu " + o.realm_required) : (o.price_stones > 0 ? o.price_stones + " linh thạch" : o.recipe_ore + " quặng");
+        detail.textContent = (o.owned ? (o.unlocked ? "Đã sở hữu" : "Cần Trúc Cơ") : (o.price_stones > 0 ? o.price_stones + " linh thạch tại Trà Quán" : o.recipe_ore + " Linh Thiết tại Luyện Khí Phường · Trúc Cơ")) + " · " + (o.kind === "horse" ? "Tốn thể lực" : "Tốn linh lực, bay thấp theo nền đi được");
         txt.append(name, detail);
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = t?.selected === o.kind ? "Đã chọn" : o.owned ? "Chọn" : o.kind === "horse" ? "Mua" : "Luyện";
         button.disabled = mountPending || (o.owned ? (!o.can_select || t?.selected === o.kind) : !o.can_acquire);
+        button.title = groundActionBlock(state) || (!o.unlocked ? "Cần Trúc Cơ." : !o.owned && !o.can_acquire ? "Đến đúng nơi và đủ vật liệu, linh thạch, vật trữ." : "");
         button.onclick = async () => {
             if (button.disabled || mountPending)
                 return;
@@ -3336,8 +3425,8 @@ function refreshTraversal() {
 }
 function initSkills() {
     $("panelBody").innerHTML =
-        `<div class="section"><div class="row"><span>Vũ khí</span><b id="pWeapon"></b></div><div class="row"><span>Thuần thục vũ khí</span><b id="pWeaponXp"></b></div><div class="row"><span>Linh thạch</span><b id="pSkillStones"></b></div><p>Học kỹ năng tự do, mỗi kỹ thuật tăng thuần thục riêng khi sử dụng thành công. Tiềm năng được cộng ở bảng Tu luyện.</p></div>
-  <div class="section"><h3>Bốn ô chiêu (điện thoại)</h3><p>Chọn chiêu đã học. Ô trống mở bảng này. Đổi ô không đổi phím PC.</p><div id="mobileLoadout"></div></div>
+        `<div class="section"><div class="row"><span>Vũ khí</span><b id="pWeapon"></b></div><div class="row"><span>Thuần thục vũ khí</span><b id="pWeaponXp"></b></div><div class="row"><span>Linh thạch</span><b id="pSkillStones"></b></div><p>Học kỹ năng tự do, mỗi kỹ thuật tăng thuần thục riêng khi sử dụng thành công. Tiềm năng được cộng ở bảng Tu luyện.</p><p id="skillActionReason"></p></div>
+  <div class="section"><h3>Bốn ô chiêu (điện thoại)</h3><p>Chọn chiêu đã học. Ô không dùng được hoặc để trống mở bảng này. Đổi ô không đổi phím PC.</p><div id="mobileLoadout"></div></div>
   <div class="section"><h3>Ngự · V</h3><p>Chọn phương tiện đã sở hữu. Đứng cạnh nơi mua hoặc luyện đúng yêu cầu.</p><div id="traversalOptions"></div></div>
   <div id="skillList">${["strike", "kick", "q", "e", "r", "x"].map(id => `<div class="section skill-entry" id="skill-entry-${id}"><h3 id="skill-name-${id}"></h3><p id="skill-desc-${id}"></p><p id="skill-xp-${id}"></p>${["r", "x"].includes(id) ? `<button type="button" id="learn-${id}" data-learn="${id}">Học</button>` : ""}</div>`).join("")}</div>
   <div class="section" id="otherTechniques" hidden></div><div class="section"><h3>Thân pháp</h3><p>Space · Lướt theo hướng di chuyển, tiêu hao thể lực.</p><p id="learnStatus" role="status" aria-live="polite"></p></div>`;
@@ -3348,7 +3437,7 @@ function initSkills() {
     for (const btn of $("skillList").querySelectorAll("button[data-learn]"))
         btn.onclick = async () => {
             const skill = btn.dataset.learn;
-            if (learningSkill || learned(skill))
+            if (learningSkill || learned(skill) || btn.disabled || groundActionBlock(state))
                 return;
             learningSkill = skill;
             refreshSkills();
@@ -3368,7 +3457,8 @@ let craftPending = false;
 function refreshCraft() {
     if (panel !== "craft")
         return;
-    const p = state.player;
+    const p = state.player, pois = loadedLocalPois(42);
+    const gate = (id, type, recipe) => { const b = $(id), reason = craftBlock(state, pois, type, recipe); b.disabled = craftPending || !!reason; b.title = reason; };
     for (const id of ["herb", "ore"])
         setText($("craft-" + id), String(p.inventory[id] || 0));
     for (const id of Object.keys(weaponCatalog)) {
@@ -3378,20 +3468,27 @@ function refreshCraft() {
             : rank === 0
                 ? `Chế tạo ${weaponName(id)} · 2 quặng`
                 : `Nâng phẩm ${weaponName(id)} ${rank} → ${rank + 1} · 2 quặng`);
-        btn.disabled = craftPending || rank >= 3 || (p.inventory.ore || 0) < 2;
+        gate("craft-" + id, "craft", id);
     }
-    $("craftPill").disabled =
-        craftPending || (p.inventory.herb || 0) < 2;
-    $("sellHerb").disabled =
-        craftPending || (p.inventory.herb || 0) < 1;
-    $("buyPill").disabled =
-        craftPending || p.spirit_stones < 5;
+    gate("craftPill", "craft", "pill");
+    gate("sellHerb", "trade", "sell_herb");
+    gate("buyPill", "trade", "buy_pill");
+    const near = (kind) => pois.some(poi => poi.kind === kind && Math.hypot(poi.x - p.x, poi.y - p.y) <= 42);
+    const why = groundActionBlock(state);
+    setText($("craftPillReason"), craftBlock(state, pois, "craft", "pill") || "Có thể luyện.");
+    setText($("craftForgeReason"), why || (!near("blacksmith") ? "Đến gần Luyện Khí Phường." : (p.inventory.ore || 0) < 2 ? "Cần 2 Linh Thiết cho mỗi lần chế tạo/nâng phẩm." : "Chọn vũ khí chưa đạt phẩm 3."));
+    setText($("craftTradeReason"), why || (!near("trader") ? "Đến gần thương nhân (Trà Quán)." : ([craftBlock(state, pois, "trade", "sell_herb"), craftBlock(state, pois, "trade", "buy_pill")].filter(Boolean).join(" · ") || "Có thể giao dịch.")));
     for (const [id, label] of Object.entries(professionLabels))
         setText($("profession-" + id), `${label}: ${p.profession_xp?.[id] || 0}`);
 }
 async function craftAction(cmd) {
     if (craftPending)
         return;
+    const reason = craftBlock(state, loadedLocalPois(42), cmd.type, String(cmd.recipe ?? cmd.action ?? ""));
+    if (reason) {
+        setText($("craftStatus"), reason);
+        return;
+    }
     craftPending = true;
     refreshCraft();
     setText($("craftStatus"), "Đang xử lý...");
@@ -3409,11 +3506,11 @@ function initCraft() {
         `<div class="section"><h3>Nghề nghiệp tự do</h3>${Object.keys(professionLabels)
             .map((id) => `<p id="profession-${id}"></p>`)
             .join("")}</div>
-  <div class="section"><h3>Luyện đan · Bách Thảo Đường</h3><p>Thanh Linh Thảo: <b id="craft-herb"></b></p><button id="craftPill">Hồi Xuân Đan · 2 dược liệu</button><p>Đứng cạnh đan sư để luyện đan.</p></div>
+  <div class="section"><h3>Luyện đan · Bách Thảo Đường</h3><p>Thanh Linh Thảo: <b id="craft-herb"></b></p><button id="craftPill">Hồi Xuân Đan · 2 dược liệu</button><p id="craftPillReason"></p></div>
   <div class="section"><h3>Luyện khí · Luyện Khí Phường</h3><p>Linh Thiết: <b id="craft-ore"></b></p>${Object.keys(weaponCatalog)
             .map((id) => `<button id="craft-${id}" data-recipe="${id}"></button>`)
-            .join("")}<p>Đứng cạnh luyện khí sư để chế tạo. Vật phẩm hoàn thành được đưa vào túi; không tự đổi vũ khí đang trang bị.</p></div>
-  <div class="section"><h3>Thương nhân</h3><button id="sellHerb">Bán 1 linh thảo · +3 linh thạch</button><button id="buyPill">Mua 1 Hồi Xuân Đan · −5 linh thạch</button><p>Giao dịch tại Trà Quán.</p><p id="craftStatus" role="status" aria-live="polite"></p></div>`;
+            .join("")}<p id="craftForgeReason"></p><p>Vật phẩm hoàn thành được đưa vào túi; không tự đổi vũ khí đang trang bị.</p></div>
+  <div class="section"><h3>Thương nhân</h3><button id="sellHerb">Bán 1 linh thảo · +3 linh thạch</button><button id="buyPill">Mua 1 Hồi Xuân Đan · −5 linh thạch</button><p id="craftTradeReason"></p><p id="craftStatus" role="status" aria-live="polite"></p></div>`;
     $("craftPill").onclick = () => void craftAction({ type: "craft", recipe: "pill" });
     for (const b of $("panelBody").querySelectorAll("button[data-recipe]"))
         b.onclick = () => void craftAction({ type: "craft", recipe: b.dataset.recipe });
@@ -3516,7 +3613,7 @@ function refreshGuideTasks() {
         const q = quests[i], card = cards[i];
         if (!card)
             continue;
-        const item = q.required_item === "herb" ? "Thanh Linh Thảo" : "Linh Thiết";
+        const item = catalogInfo(q.required_item).name;
         setText(card.querySelector("[data-quest-progress]"), q.status === "completed"
             ? `Đã giao ${q.required_count} ${item}`
             : `${item}: ${Math.min(q.inventory_count, q.required_count)}/${q.required_count}`);
@@ -3524,15 +3621,14 @@ function refreshGuideTasks() {
         const hint = card.querySelector("[data-quest-hint]");
         if (!action || !hint)
             continue;
-        action.disabled = !!pendingQuest ||
+        action.disabled = !!pendingQuest || !!groundActionBlock(state) ||
             !(q.status === "available" ? q.can_accept : q.can_turn_in);
-        setText(hint, !state.player.alive
-            ? "Cần hồi sinh để tiếp tục."
-            : q.status === "accepted" && q.inventory_count < q.required_count
+        setText(hint, groundActionBlock(state)
+            || (q.status === "accepted" && q.inventory_count < q.required_count
                 ? "Chưa đủ vật phẩm để giao."
                 : (q.status === "available" ? q.can_accept : q.can_turn_in)
                     ? ""
-                    : `Đến gần ${q.npc_name} để ${q.status === "available" ? "nhận" : "trả"} nhiệm vụ.`);
+                    : `Đến gần ${q.npc_name} để ${q.status === "available" ? "nhận" : "trả"} nhiệm vụ.`));
         hint.hidden = !hint.textContent;
     }
 }
@@ -3546,14 +3642,14 @@ function initGuide() {
       <div class="section">
         <h3>Điều khiển</h3>
         <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt, V ngự/xuống, 1 dùng Hồi Xuân Đan. Q, E, R, X dùng kỹ năng; Shift + chuột trái lên mục tiêu hợp lệ để khóa/bỏ khóa. Q/E/R/X ngắm chuột hoặc tùy chọn tự chọn địch trong Cài đặt; có thể giữ phím ngắm rồi thả. T vận công, M hoặc nhấn minimap để mở bản đồ. Lưu thủ công tại Chân dung → Cài đặt.</p>
-        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và bốn ô chiêu tùy chọn. Lướt và Ngự là hai nút riêng; chọn phương tiện và chiêu ở Chân dung → Kỹ năng; dùng Hồi Xuân trong Hành trang. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và bốn ô chiêu tùy chọn. Lướt và Ngự là hai nút riêng; chọn phương tiện và chiêu ở Chân dung → Kỹ năng; hạ ngự trước khi chiến đấu, tương tác hoặc vận công; dùng Hồi Xuân ở thanh vật phẩm nhanh bên phải hoặc Hành trang. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
       </div>
       <div class="section">
         <h3>Chơi theo cách của bạn</h3>
         <p><b>Tu luyện:</b> vận công để hấp thu linh khí; đánh quái không tăng tu vi. Linh Khê Đài và Tĩnh Mộc Đài giúp hấp thu nhanh hơn.</p>
         <p><b>Thu thập và chế tạo:</b> đến gần dược liệu hoặc quặng rồi tương tác. Luyện đan tại Bách Thảo Đường, luyện khí tại Luyện Khí Phường, mua bán ở Trà Quán.</p>
         <p><b>Vũ khí và kỹ năng:</b> đổi vũ khí trong Hành trang; đòn thường và Q thay đổi theo vũ khí. Mở Kỹ năng để học thêm chiêu bằng linh thạch.</p>
-        <p><b>Khám phá:</b> tương tác với cổng để đi khu khác. Dùng đại bản đồ để xem địa danh và vùng đã mở.</p>
+        <p><b>Khám phá:</b> đi tiếp trên đường nối ngoại cảnh để sang khu khác; F chỉ dùng cho cửa, cầu thang và tương tác. Dùng đại bản đồ để xem địa danh và vùng đã mở.</p>
       </div>
     </div>
     <div id="guideTasks" class="section" hidden>
@@ -3591,7 +3687,7 @@ async function saveCharacter() {
     if (current)
         current.disabled = false;
     const status = $("manualSaveStatus");
-    if (status)
+    if (current === button && status)
         setText(status, ok ? "Đã lưu nhân vật." : "Chưa lưu được. Thử lại sau.");
     if (ok)
         showToast("Đã lưu nhân vật.");
@@ -3704,6 +3800,12 @@ function openPanel(which, options = {}) {
         return;
     }
     cancelCombatAim();
+    if (!panel) {
+        keys.clear();
+        resetJoystick(undefined, false);
+        inputQueued = false;
+        void send({ type: "input", dx: 0, dy: 0 }, true);
+    }
     const isCharacter = which !== "guide";
     if (options.trigger) {
         panelReturnFocus = options.trigger;
@@ -3750,7 +3852,7 @@ function openPanel(which, options = {}) {
     }
     else if (which === "cult") {
         $("panelTitle").textContent = "Tu luyện";
-        body.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p><p>Chỉ số được tăng tốc để kiểm thử.</p></div>`;
+        body.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button><p id="cultActionReason"></p></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p><p>Chỉ số được tăng tốc để kiểm thử.</p></div>`;
         initPotential();
         $("medBtn").onclick = () => void send({ type: "meditate", active: !state.player.meditating });
         $("breakBtn").onclick = async () => {

@@ -232,7 +232,7 @@ function selectLocation(p,doFocus=false){
   $('focusSelected').onclick=()=>focusPlace(p,ready?12:5);$('viewRegion').onclick=()=>selectRegion(r);
   if(ready&&['thanh_khe_thon','thanh_khe_ngoai_vuc'].includes(p.id)){
     const row=document.createElement('div'),btn=document.createElement('button');row.className='local-detail-entry';
-    btn.textContent='Xem địa đồ địa phương';btn.onclick=()=>LOCAL_ATLAS.open(p.id,btn);row.append(btn);$('detail').append(row);
+    btn.textContent='Xem địa đồ địa phương';btn.onclick=()=>LOCAL_ATLAS.open(p.id,btn,true);row.append(btn);$('detail').append(row);
   }
 
   if(doFocus)focusPlace(p,ready?12:4.5);updateRegions();schedule();

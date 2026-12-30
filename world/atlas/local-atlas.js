@@ -5,7 +5,10 @@ const LOCAL_ATLAS=(()=>{
   const back=document.getElementById('localBack'),detail=document.getElementById('localDetail'),trigger=document.getElementById('localRetry');
   let data=null,loading=null,cam=null,raf=0,epoch=0,returnFocus=null,selected=null,entryZone=null;
   let dpr=1,pointers=new Map(),start=null,pinch=null,drag=false;
-  const art=new Map(),macroSiblings=[...panel.parentElement.children].filter(el=>el!==panel);
+  const art=new Map(),macroSiblings=[...document.querySelectorAll('header,.layout')];
+  let priorScroll=[0,0];
+  const playerLegend=document.getElementById('localPlayerLegend');
+  const ground=LOCAL_GROUND.create(schedule);
   const setMacroInert=on=>{for(const el of macroSiblings)el.inert=on};
   const requestArt=path=>{
     if(art.has(path))return art.get(path);
@@ -24,24 +27,40 @@ const LOCAL_ATLAS=(()=>{
     }).finally(()=>loading=null);
     return loading;
   }
-  function schedule(){if(panel.hidden||!cam||raf)return;raf=requestAnimationFrame(()=>{raf=0;draw()})}
+  function visible(){return !panel.hidden&&document.body.dataset.localMapVisible!=='false'&&(!window.frameElement?.closest('dialog')||window.frameElement.closest('dialog').open)}
+  function schedule(){if(!visible()||!cam||raf)return;raf=requestAnimationFrame(()=>{raf=0;draw()})}
   function size(){
-    if(panel.hidden||!data)return;
+    if(!visible()||!data)return;
     const r=cv.getBoundingClientRect();if(r.width<1||r.height<1)return;
     cam=cam?LOCAL_GEO.resize(cam,r.width,r.height):LOCAL_GEO.make(data.bounds_px,r.width,r.height);
     dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);schedule();
   }
   function clearSelection(){selected=null;detail.textContent='Chạm điểm địa danh để xem tên · chỉ hiển thị địa hình tĩnh đã xây.'}
-  function close(){if(panel.hidden)return;epoch++;panel.hidden=true;setMacroInert(false);cam=null;pointers.clear();pinch=null;start=null;drag=false;if(raf)cancelAnimationFrame(raf);raf=0;(returnFocus?.isConnected?returnFocus:document.getElementById('map')).focus();}
-  async function open(zone,source){
+  function close(){if(panel.hidden)return;epoch++;panel.hidden=true;setMacroInert(false);ground.release();window.scrollTo(...priorScroll);cam=null;pointers.clear();pinch=null;start=null;drag=false;if(raf)cancelAnimationFrame(raf);raf=0;(returnFocus?.isConnected?returnFocus:document.getElementById('map')).focus({preventScroll:true});}
+  async function open(zone,source,focus=false){
     if(!['thanh_khe_thon','thanh_khe_ngoai_vuc'].includes(zone))return;
-    const ticket=++epoch;entryZone=zone;returnFocus=source||document.activeElement;panel.hidden=false;setMacroInert(true);back.focus();panel.scrollIntoView({block:'nearest'});
+    const ticket=++epoch;entryZone=zone;if(panel.hidden){priorScroll=[window.scrollX,window.scrollY];returnFocus=source||document.activeElement;}panel.hidden=false;setMacroInert(true);back.focus({preventScroll:true});
     status.textContent='Đang đọc địa hình đã xây…';trigger.hidden=true;clearSelection();
     try{await fetchData();if(ticket!==epoch||panel.hidden)return;cam=null;size();
       status.textContent='Đã xây · 2 vùng ngoại cảnh liền nhau · đơn vị px địa phương';
-      cv.focus();schedule();
+      if(focus)focusZone(zone);cv.focus({preventScroll:true});schedule();
     }catch(e){if(ticket!==epoch||panel.hidden)return;status.textContent='Không tải được bản đồ địa phương.';trigger.hidden=false;}
   }
+  function preferred(){const zone=document.body.dataset.localMapZone;return ['thanh_khe_thon','thanh_khe_ngoai_vuc'].includes(zone)?zone:'thanh_khe_thon'}
+  function openPreferred(source){return open(preferred(),source,true)}
+  function playerSnapshot(){try{const p=JSON.parse(document.body.dataset.localMapPosition||'null'),zone=document.body.dataset.localMapZone;return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&LOCAL_GEO.zoneAt(data.zones,p)?.id===zone?p:null}catch{return null}}
+  document.addEventListener('local-map-context',()=>{
+    if(document.body.dataset.localMapVisible==='false'){
+      if(raf)cancelAnimationFrame(raf);raf=0;ground.release();pointers.clear();pinch=null;start=null;drag=false;
+      return; // Preserve the local camera/selection but release hidden detail images.
+    }
+    size();schedule();
+  });
+  window.addEventListener('pagehide',()=>ground.release());
+  // Fixed layer preserves macro dimensions/scrollbar and exact camera; block
+  // scroll gestures that would otherwise move the hidden macro page.
+  panel.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+  panel.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
   function canvasPoint(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cam.width/r.width,(e.clientY-r.top)*cam.height/r.height]}
   function focusZone(id){if(!cam)return;const z=data.zones.find(z=>z.id===id);if(!z)return;const [w,h]=z.size_px,p=LOCAL_GEO.global(z,[w/2,h/2]);const fit=Math.min(cam.width/w,cam.height/h)*.9;cam=LOCAL_GEO.make(data.bounds_px,cam.width,cam.height,...p,Math.max(1,fit/cam.fit));entryZone=id;schedule()}
   const surfaceColors={forest_floor:'#71866a',shrine_ground:'#b3a58b',grass:'#a0ad80',rocky_ground:'#a6a399',scree:'#a7a18e',riparian_grass:'#93aa8c',natural_grass:'#9bad80',natural_meadow:'#a5b481',natural_earth:'#bfab87',natural_forest:'#809374',meadow:'#a9b58a',stone:'#b9b19d',packed_earth:'#c2ae8d',stone_wear:'#b8b29e',water:'#739ea1'};
@@ -51,9 +70,10 @@ const LOCAL_ATLAS=(()=>{
     const im=requestArt(path);if(!im.complete||!im.naturalWidth)return;
     const pattern=c.createPattern(im,'repeat');if(!pattern)return;c.save();c.globalAlpha=alpha;c.fillStyle=pattern;c.fill();c.restore();
   }
-  function paintWorld(z){
+  function paintWorld(z,rasterMode){
     const [ox,oy]=z.origin_px,[w,h]=z.size_px,s=cam.fit*cam.zoom,r=z.records;
     c.save();c.translate(ox,oy);c.beginPath();c.rect(0,0,w,h);c.clip();
+    if(rasterMode){ground.draw(c,z)}else{
     c.fillStyle='#a0ad83';c.fillRect(0,0,w,h);
     c.beginPath();c.rect(0,0,w,h);fillTexture('./assets/terrain/natural-grass.png',.24);
     for(const p of [...(r.ground_patches||[]),...(r.field_habitats||[])]){
@@ -67,6 +87,8 @@ const LOCAL_ATLAS=(()=>{
     const rv=z.river;c.fillStyle='#739ea1';c.fillRect(rv.x,0,rv.width,h);c.beginPath();c.rect(rv.x,0,rv.width,h);fillTexture('./assets/terrain/water.png',.22);
     c.strokeStyle='#b9cdca';c.lineWidth=Math.max(1,1/s);c.beginPath();c.moveTo(rv.x,0);c.lineTo(rv.x,h);c.moveTo(rv.x+rv.width,0);c.lineTo(rv.x+rv.width,h);c.stroke();
     for(const [a,b] of rv.bridges){c.fillStyle='#ab9472';c.fillRect(rv.x,a,rv.width,b-a);c.strokeStyle='#e0c7a2';c.lineWidth=Math.max(1,1/s);c.strokeRect(rv.x,a,rv.width,b-a)}
+    } // Never blend an incomplete set of raster chunks over schematic ground.
+    // Footprints and symbols remain the same actual owner geometry in both modes.
     for(const p of [...(r.trees||[]),...(r.props||[])]){
       const rock=p.kind?.includes('rock')||p.kind?.includes('boulder');const radius=Math.max(3,Math.min(15,p.radius||6));
       c.fillStyle=rock?'#777b74':'#617c5c';c.strokeStyle=rock?'#a3a298':'#445e49';c.lineWidth=Math.max(.5,.55/s);
@@ -85,10 +107,16 @@ const LOCAL_ATLAS=(()=>{
     c.font='600 '+size+'px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#293c36';c.lineWidth=2.8;c.strokeText(text,x,y);c.fillStyle=color;c.fillText(text,x,y)
   }
   function draw(){
-    if(!cam||!data)return;const s=cam.fit*cam.zoom;
+    if(!visible()||!cam||!data)return;const s=cam.fit*cam.zoom;
+    const owners=data.zones.flatMap(z=>z.chunks.map(q=>({zone_id:z.id,cx:q.cx,cy:q.cy,bounds_px:q.bounds_px.map((v,i)=>v+z.origin_px[i%2])})));
+    const gs=ground.update(data.ground_tiles||[],cam,owners);
+    for(const [k,v] of Object.entries(gs))cv.dataset['ground'+k[0].toUpperCase()+k.slice(1)]=String(v);
+    cv.dataset.cameraWorldX=cam.cx.toFixed(4);cv.dataset.cameraWorldY=cam.cy.toFixed(4);cv.dataset.cameraScale=s.toFixed(6);
+    status.textContent='Đã xây · '+(gs.mode==='raster'?'Địa hình chi tiết':gs.reason==='loading'?'Địa đồ · đang tải chi tiết':'Địa đồ tổng quan')+' · px địa phương';
     c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#26332e';c.fillRect(0,0,cam.width,cam.height);
     c.save();c.translate(cam.width/2-cam.cx*s,cam.height/2-cam.cy*s);c.scale(s,s);c.imageSmoothingEnabled=false;
-    for(const z of data.zones)paintWorld(z);
+    const [l,t]=LOCAL_GEO.unproject([0,0],cam),[right,bottom]=LOCAL_GEO.unproject([cam.width,cam.height],cam);
+    for(const z of data.zones){const [x,y]=z.origin_px,[w,h]=z.size_px;if(x<right&&x+w>l&&y<bottom&&y+h>t)paintWorld(z,gs.mode==='raster')}
     // Mark only the known continuous walk aperture, no portal or route jump.
     for(const l of data.links){const x=l.global_seam_x,[a,b]=l.corridor_y;c.strokeStyle='#f0dfb8';c.lineWidth=1.6/s;c.setLineDash([3/s,3/s]);c.beginPath();c.moveTo(x,a);c.lineTo(x,b);c.stroke();c.setLineDash([])}
     c.restore();
@@ -113,6 +141,8 @@ const LOCAL_ATLAS=(()=>{
         if(active)label(p.name,x,y-13,'#fff0d2',12);
       }
     }
+    const snapshot=playerSnapshot();playerLegend.hidden=!snapshot;
+    if(snapshot){const [x,y]=LOCAL_GEO.project(snapshot,cam);if(x>=0&&x<=cam.width&&y>=0&&y<=cam.height){c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle='#f8e8a9';c.fill();c.lineWidth=1.7;c.strokeStyle='#36463f';c.stroke();label('Bạn',x,y-12,'#fff0c6',11)}}
     const maxLen=Math.min(128,Math.max(16,Math.floor(90/s/16)*16));const px=maxLen*s;
     c.strokeStyle='#dad9c9';c.lineWidth=1.5;c.beginPath();c.moveTo(12,cam.height-15);c.lineTo(12+px,cam.height-15);c.moveTo(12,cam.height-19);c.lineTo(12,cam.height-11);c.moveTo(12+px,cam.height-19);c.lineTo(12+px,cam.height-11);c.stroke();
     label(maxLen+' px',12+px/2,cam.height-26,'#e1dfcd',10);read.textContent=Math.round(cam.zoom*100)+'%';
@@ -139,7 +169,8 @@ const LOCAL_ATLAS=(()=>{
   document.getElementById('localOut').onclick=()=>{if(cam){cam=LOCAL_GEO.zoomAt(cam,1/1.4,[cam.width/2,cam.height/2]);schedule()}};
   document.getElementById('localFit').onclick=()=>{if(cam){cam=LOCAL_GEO.make(data.bounds_px,cam.width,cam.height);schedule()}};
   document.getElementById('localTown').onclick=()=>focusZone('thanh_khe_thon');document.getElementById('localField').onclick=()=>focusZone('thanh_khe_ngoai_vuc');
-  back.onclick=close;trigger.onclick=()=>open(entryZone,returnFocus);
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();close()}else if(e.target!==cv&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key))e.preventDefault()});
+  back.onclick=close;trigger.onclick=()=>open(entryZone,returnFocus,true);
   new ResizeObserver(size).observe(cv);
-  return {open,close,isOpen:()=>!panel.hidden};
+  return {open,openPreferred,close,isOpen:()=>!panel.hidden};
 })();

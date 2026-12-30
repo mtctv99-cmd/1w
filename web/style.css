@@ -2047,3 +2047,143 @@ html[data-control="touch"] #view[data-open-panel] #toast {
   transform: translateX(-50%);
   max-width: min(490px, calc(100% - var(--hud-left) - var(--hud-right) - 12px));
 }
+
+/* 0.13 HUD audit: one compact HUD, gameplay canvas first.
+   These are layout-only corrections; aim/cast/joystick handlers are unchanged. */
+#view { --map-sidebar-w: 156px; --hud-gap: 8px; }
+.map-sidebar { width: var(--map-sidebar-w); }
+/* Zone name is already live above the minimap; don't repeat it over play. */
+.zone-badge { display: none; }
+#game:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* The logged amounts grow with realm and equipment; don't make a fixed
+   39px slot clip the true value. Keep the bar flexible. */
+.vital { grid-template-columns: 36px minmax(8px, 1fr) minmax(39px, max-content); }
+.vital-amount { font-size: 10px; }
+@media (max-width: 740px) {
+  #view { --map-sidebar-w: 104px; --hud-gap: 5px; }
+  .char {
+    width: min(242px, calc(100% - var(--hud-left) - var(--hud-right) - var(--map-sidebar-w) - var(--hud-gap)));
+  }
+  .character-name { min-width: 0; gap: 3px; }
+  .character-name b { white-space: nowrap; text-overflow: ellipsis; }
+  .realm { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .vital { grid-template-columns: 34px minmax(5px, 1fr) minmax(39px, max-content); }
+  .vital-label,.vital-amount { font-size: 9px; }
+}
+/* Top center is now free on large desktop. Don't shift this over the HUD on
+   small widths or while the inventory shrinks the actual play aperture. */
+@media (min-width: 1051px) {
+  #view:not([data-open-panel]) .context { top: var(--hud-top); }
+  #view:not([data-open-panel]) #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 56px); }
+}
+/* 50px with the frame/padding left only 38px for a tap item.
+   58px keeps a 46px content rail without changing its use/scroll mechanics. */
+.quick-items { width: 58px; align-items: stretch; }
+.quick-items > button { width: 100%; min-width: 44px; }
+.quick-item { min-width: 44px; }
+#quickItemsList { scrollbar-width: none; }
+#quickItemsList::-webkit-scrollbar { display: none; }
+html[data-control="touch"] .skill span { font-size: 10px; }
+html[data-control="touch"] .skill[data-skill="strike"] span { font-size: 11px; }
+html[data-control="touch"] .aim-cancel { height: 48px; }
+@media (orientation: portrait), (min-height: 526px) {
+  html[data-control="touch"] .skill:is([data-arc="2"],[data-empty-arc="2"]) { top: 72px; }
+  html[data-control="touch"] .skill[data-skill="dodge"] { top: 128px; }
+  html[data-control="touch"] .skill[data-skill="mount"] { top: 178px; }
+}
+@media (orientation: landscape) and (max-height: 525px) {
+  html[data-control="touch"] .skill span { font-size: 9px; }
+  html[data-control="touch"] .skill[data-skill="strike"] span { font-size: 10px; }
+  html[data-control="touch"] .aim-cancel { bottom: calc(var(--hud-bottom) + var(--combat-cluster-h) / 2 - 24px); }
+}
+/* On a very narrow mouse/keyboard window use the same safe overlay; mouse
+   and keyboard controls are still available on closing, with no joystick. */
+@media (max-width: 740px), (max-height: 525px) {
+  html:not([data-control="touch"]) #view[data-open-panel] :is(.char,.map-sidebar,.action-belt,.quick-items,.context) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  html:not([data-control="touch"]) .panel:not([hidden]) {
+    top: var(--hud-top);
+    bottom: var(--hud-bottom);
+    width: calc(100% - var(--hud-left) - var(--hud-right));
+  }
+}
+/* Desktop journal stays under its map normally. While a non-docked panel
+   occupies that column, re-dock the expanded log just to its left so both
+   surfaces are readable. Inventory's existing play-cut already moves map. */
+@media (min-width: 741px) and (min-height: 526px) {
+  html:not([data-control="touch"]) #view[data-open-panel] .map-sidebar .log:not([hidden]) {
+    position: absolute;
+    top: 102px;
+    right: calc(clamp(337px, 34vw, 490px) + var(--hud-gap));
+    width: min(226px, calc(100vw - 375px));
+    margin: 0;
+  }
+  html:not([data-control="touch"]) #view[data-open-panel="inventory"] .map-sidebar .log:not([hidden]) {
+    right: calc(var(--inventory-w) + var(--hud-gap));
+  }
+  html:not([data-control="touch"]) #view[data-open-panel]:has(#journal:not([hidden])) .context { visibility: hidden; }
+}
+@media (min-width: 1120px) and (min-height: 600px) {
+  /* Actual dock is active only at this breakpoint. */
+  html:not([data-control="touch"]) #view[data-open-panel="inventory"] .map-sidebar .log:not([hidden]) {
+    position: relative;
+    inset: auto;
+    width: min(226px, 62vw);
+    margin: 5px 0 0 auto;
+    margin-left: min(0px, calc(156px - min(226px, 62vw)));
+  }
+}
+/* The small landscape journal cannot physically fit between the compact
+   minimap and the combat cluster. Leave the two controls below the map, but
+   make the expanded log a short side-dock adjacent to the map, never over a
+   combat action or the left joystick. Journal retains its live scroll. */
+@media (orientation: landscape) and (max-height: 410px) {
+  html[data-control="touch"] .map-sidebar { max-height: none; }
+  html[data-control="touch"] .map-sidebar .log:not([hidden]) {
+    position: absolute;
+    top: 0;
+    right: calc(100% + var(--hud-gap));
+    width: min(226px, calc(100vw - var(--hud-left) - var(--hud-right) - var(--map-sidebar-w) - 254px - 2 * var(--hud-gap)));
+    min-width: 102px;
+    max-height: min(144px, calc(100dvh - var(--hud-top) - var(--hud-bottom) - 176px));
+    margin: 0;
+  }
+  html[data-control="touch"] .map-sidebar .log ul { max-height: none; overflow-y: auto; }
+}
+/* A narrow portrait log expands towards the middle. Prioritize it instead
+   of superimposing a second prompt over log text; mobileInteract still
+   displays the current real action. Place transient messages above the left
+   movement controls, not on the map/log or the combat arc. */
+html[data-control="touch"] #view:has(#journal:not([hidden])) .context { visibility: hidden; }
+html[data-control="touch"] #view:not([data-open-panel]):has(#journal:not([hidden])) #toast {
+  top: auto;
+  bottom: calc(var(--hud-bottom) + 155px);
+  left: var(--hud-left);
+  transform: none;
+  max-width: min(180px, 50vw);
+}
+html[data-control="touch"] .map-sidebar .log ul { touch-action: pan-y; }
+/* Real notch/fullscreen safe insets also apply to the map native modal. */
+.world-map-dialog {
+  inset: var(--hud-top) var(--hud-right) var(--hud-bottom) var(--hud-left);
+  width: min(1220px, calc(100vw - var(--hud-left) - var(--hud-right)));
+  height: calc(100dvh - var(--hud-top) - var(--hud-bottom));
+}
+
+/* At the shortest touch landscape, the journal/help row must end above
+   the fixed 44px combat arc. Keep actual map aspect and tap area, not the
+   redundant coordinates line (detailed coordinates remain in the atlas). */
+@media (orientation: landscape) and (max-height: 360px) {
+  html[data-control="touch"] .map-sidebar .mini { padding: 2px; }
+  html[data-control="touch"] .map-sidebar #zoneMini {
+    margin: 0 0 2px; line-height: 12px; font-size: 10px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-control="touch"] .map-sidebar .mini-map canvas {
+    height: 44px; max-height: 44px; width: auto;
+  }
+  html[data-control="touch"] .map-sidebar .mini-pos { display: none; }
+  html[data-control="touch"] .map-sidebar-actions { margin-top: 2px; }
+}

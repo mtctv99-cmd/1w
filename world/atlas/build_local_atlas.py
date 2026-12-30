@@ -35,7 +35,22 @@ def build():
     bounds=[min(z['origin_px'][0] for z in zones),min(z['origin_px'][1] for z in zones),max(z['origin_px'][0]+z['size_px'][0] for z in zones),max(z['origin_px'][1]+z['size_px'][1] for z in zones)]
     links=[l for l in manifest['links'] if l['travel_mode']=='walk_seam' and all(e['zone_id'] in {z['id'] for z in zones} for e in l['ends'])]
     assert len(links)==1
-    return {'schema_version':1,'status':'actual_authored_exterior_geometry_static','space_id':'thanh_khe_exterior','units':'local_gameplay_px','origin_orientation':'x_east_y_south','macro_scale':None,'bounds_px':bounds,'chunk_manifest_sha256':sha(index),'zones':zones,'links':links,'texture_sources':{f'./assets/terrain/{name}.png':sha(ROOT/f'web/assets/terrain/{name}.png') for name in ('natural-grass','natural-forest','natural-earth','water')}}
+    # Optional visual derivative only. Never substitute mismatched/stale ground
+    # images for source cartography. Index is compact; no raster reads in macro UI.
+    ground_path=ROOT/'web/ground/index.json';ground_tiles=[]
+    if ground_path.is_file():
+        ground=read(ground_path);by={(z['id'],c['cx'],c['cy']):(z,c) for z in zones for c in z['chunks']}
+        assert ground.get('schema_version')==1
+        inputs_current=all((ROOT/p).is_file() and sha(ROOT/p)==digest for p,digest in ground.get('renderer_inputs',[])) and bool(ground.get('renderer_inputs'))
+        for e in ground['entries'] if inputs_current else []:
+            pair=by.get((e['zone_id'],e['cx'],e['cy']))
+            if not pair:continue
+            z,c=pair;x,y,r,b=c['bounds_px']
+            if e['source_revision']!=z['source_revision'] or e['chunk_sha256']!=c['sha256'] or e['renderer_revision']!=ground['renderer_revision']:continue
+            image=ROOT/'web/ground'/e['path']
+            if not image.is_file() or image.stat().st_size!=e['bytes'] or sha(image)!=e['sha256'] or [e['width_px'],e['height_px']]!=[r-x,b-y]:continue
+            ground_tiles.append({**{k:e[k] for k in ('zone_id','cx','cy','path','sha256','bytes','width_px','height_px','source_revision','chunk_sha256','renderer_revision')},'bounds_px':[x+z['origin_px'][0],y+z['origin_px'][1],r+z['origin_px'][0],b+z['origin_px'][1]]})
+    return {'schema_version':1,'status':'actual_authored_exterior_geometry_static','space_id':'thanh_khe_exterior','units':'local_gameplay_px','origin_orientation':'x_east_y_south','macro_scale':None,'bounds_px':bounds,'chunk_manifest_sha256':sha(index),'zones':zones,'links':links,'ground_tiles':ground_tiles,'texture_sources':{f'./assets/terrain/{name}.png':sha(ROOT/f'web/assets/terrain/{name}.png') for name in ('natural-grass','natural-forest','natural-earth','water')}}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
     path=ROOT/'web/local-atlas.json';blob=json.dumps(build(),ensure_ascii=False,separators=(',',':'))+'\n'

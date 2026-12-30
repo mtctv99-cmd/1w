@@ -9,7 +9,7 @@ const LOCAL_GEO=(()=>{
     return {...c,cx:2*hw>=x1-x0?(x0+x1)/2:clamp(c.cx,x0+hw,x1-hw),cy:2*hh>=y1-y0?(y0+y1)/2:clamp(c.cy,y0+hh,y1-hh)};
   };
   const make=(bounds,width,height,cx=(bounds[0]+bounds[2])/2,cy=(bounds[1]+bounds[3])/2,zoom=1)=>constrained({bounds,width,height,cx,cy,zoom:clamp(zoom,1,12),fit:Math.min(width/(bounds[2]-bounds[0]),height/(bounds[3]-bounds[1]))*.94});
-  const resize=(c,width,height)=>{if(width<1||height<1)return c;const next=make(c.bounds,width,height,c.cx,c.cy);return constrained({...next,zoom:c.zoom===1?1:clamp(c.fit*c.zoom/next.fit,1,12)})};
+  const resize=(c,width,height)=>{if(width<1||height<1)return c;const next=make(c.bounds,width,height,c.cx,c.cy);return constrained({...next,cx:c.cx,cy:c.cy,zoom:c.zoom===1?1:clamp(c.fit*c.zoom/next.fit,1,12)})};
   const pan=(c,dx,dy)=>constrained({...c,cx:c.cx-dx/(c.fit*c.zoom),cy:c.cy-dy/(c.fit*c.zoom)});
   const zoomAt=(c,factor,anchor,oldAnchor=anchor)=>{if(!Number.isFinite(factor)||factor<=0)return c;const p=unproject(oldAnchor,c),next={...c,zoom:clamp(c.zoom*factor,1,12)},q=unproject(anchor,next);return constrained({...next,cx:next.cx+p[0]-q[0],cy:next.cy+p[1]-q[1]})};
   const global=(zone,p)=>[zone.origin_px[0]+p[0],zone.origin_px[1]+p[1]];

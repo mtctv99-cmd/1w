@@ -1,0 +1,22 @@
+# HUD functional audit (Alpha 0.12 → candidate 0.13)
+
+Scope: client interaction correctness, not redesign or new systems. Uses actual Rust commands, item definitions, storage, traversal DTO, world POIs and quest flags. No source-domain or generated art changes. CSS/mobile geometry are a separate candidate.
+
+| Severity | Alpha 0.12 evidence | Candidate change |
+|---|---|---|
+| High | Mounted Rust rejects every command except movement, mount toggle and save; inventory, cult, commerce, quest, context looked actionable. | Shared groundActionBlock from live alive/mode state; mounted/dead operations disabled with explicit dismount/revive reason. Queue guard rechecks latest state and location on dispatch. Ground loot/corpse selection no longer suggests unavailable actions. Server remains authoritative. |
+| High | Forge, pharmacy and trade buttons enabled remotely whenever ingredients/currency satisfied. Storage capacity and mount/death state ignored. | Loaded current-scene POIs within actual 42px radius; separate craftBlock and storageBlock mirrors material/price, capacity after consumption and location. Inline reason, button readiness and command recheck. No invented service NPC. |
+| High | Mount chooser always toasted previous last_message after rejection, including old success. Owned mount artifact rendered in unfilterable other category, unusable from bag. | Toast only on successful server reply; actual Ngự hành filter, item descriptions, select action uses equip_mount with actual option authority, explicit price/realm/location/energy/low-hover restriction. Still must toggle Ngự; no automatic acquisition. |
+| Medium | Equip/unequip UI ignored carried-gear capacity delta and bag absence. | equipBlock derives protected gear rule from real equipment instances (permanent starter and current weapon type don't count) and storage DTO. No simulated transfer. |
+| Medium | Inventory quick-use relied on hardcoded base catalog; right-side rail used real quick_action but no success feedback. | Actual item_catalog.quick_action governs inventory and rail; Hồi Xuân Đan consumes one real item; feedback only on successful reply. No fabricated talismans/treasures. |
+| Medium | Mobile loadout silently filled unavailable Q with another skill while config remained Q. | Configured selection visible as unavailable, runtime slot stays empty until user changes it or Q becomes usable; no implicit swap. User-selected duplicates still swap as existing. |
+| Medium | Guide said interact with outdoor gates despite seamless movement. No quick-rail/mobile dismount explanation. | Accurate outdoor walking, interior F, actual quick rail, mounted action restrictions; NPC quests use real item catalog names and mounted gate. |
+| Medium | Opening character panel could carry residual movement; queued drop/sale could resolve in new owner scene. | Clear prior movement and send stop on newly opened panel; no simulation pause. Fresh explicit controls still work. Ground record actions validate queued scene owner. |
+| Low | Journal always auto-scrolled on each event and manual save could repaint status in reopened panel. | Preserve reader scroll unless at bottom; write save result to originating live control only. |
+
+## Verification
+
+- Strict TypeScript build passed; actual Alpha 0.12 WASM no seeded/mocked state (node tests/hud_action_wasm_e2e.mjs <actual WASM>): real remote rejection, legitimate trader purchase, real pill consumption, actual forge craft, equip/unarmed, bag drop/recovery, actual mount purchase/selection/toggle and mounted rejection for real commands; mounted ground loot no longer advertises pickup.
+- Existing combat_loot_ui_wasm_e2e.mjs passed using same actual engine: ground/corpse projection, same-scene range, actual carrying/death/loot, storage capacity checks.
+- Browser checklist: desktop and touch open avatar/craft remotely → disabled with location; walk to trader → enables affordable trade; select inventory mounts; mount → cult/inventory/quest/craft disabled; dismount; quick item click reduces exact inventory once; configure unavailable Q → empty slot; read old journal events while new logs arrive; Help accurate seam copy. Browser launch in this command environment failed because system Chromium wrapper executable missing. No claim of live browser-click validation here. Integration/root browser should run checklist in managed browser.
+- UI bitmap assets and CSS untouched. Layout agent handles density, placement, phone geometry separately.

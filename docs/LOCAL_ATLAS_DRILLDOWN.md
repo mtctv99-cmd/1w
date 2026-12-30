@@ -1,6 +1,6 @@
 # Địa đồ Thanh Khê (macro → local)
 
-**Candidate** trên Alpha 0.9.0, không phải vùng gameplay mới; chưa phát hành. Chỉ hai ngoại cảnh đã xây được xem ở độ chi tiết local. Chọn Thanh Khê Thôn hoặc Thanh Khê Ngoại Vực trên đại bản đồ rồi **Xem địa đồ địa phương**. Không chuyển trang, không teleport, không đụng state/save/collision của game. Địa đồ tĩnh không phải radar vị trí người chơi/NPC/quái, không báo resource đang hồi hay cửa đang mở.
+**Candidate** trên Alpha 0.9.0, không phải vùng gameplay mới. Audit 0.12 tiếp nối ở [MAP_HUD_AUDIT.md](MAP_HUD_AUDIT.md). Chỉ hai ngoại cảnh đã xây được xem ở độ chi tiết local. Chọn Thanh Khê Thôn hoặc Thanh Khê Ngoại Vực trên đại bản đồ rồi **Xem địa đồ địa phương**. Không chuyển trang, không teleport, không đụng state/save/collision của game. Địa đồ tĩnh (0.12 candidate có snapshot vị trí người chơi khi mở) không phải radar realtime vị trí người chơi/NPC/quái, không báo resource đang hồi hay cửa đang mở.
 
 ## Authority và tọa độ
 
@@ -15,7 +15,7 @@
 - Tái hiện 263 path surface rectangles, 11 building footprints, 53 authored habitat/ground patch outlines, 202 tree/rock symbols theo vị trí source, 28 static POIs (legacy gate không vẽ như portal; door ký hiệu theo zoom). Cartographic marks là biểu tượng, không phải collider/radius art. Bốn texture gốc tạo bằng ImageGen đã có trong game (`natural-grass`, `natural-forest`, `natural-earth`, `water`) dùng low-alpha làm nền. Không dựng ảnh giả địa hình; footprint/habitat/path authoritative.
 - Canvas riêng với camera local độc lập, zoom 100–1200% theo fit local, wheel anchored, pinch hai ngón, kéo, phím mũi tên/+/-/Home. Toàn cảnh 2 zone, nút Thôn/Ngoại Vực để focus extent. Compass bắc, thước px, cursor global-local px (tên zone nếu nằm trong footprint). Tap địa danh/nhà để xem tên/vị trí tĩnh, không tương tác gameplay.
 - Thủy Mặc, panel nằm trong atlas cùng trang/iframe, quay lại Nhân Giới giữ nguyên camera macro, selected marker. Macro controls nằm dưới local được inert khi open, sidebar vẫn dùng đổi địa danh. Mobile open scroll tới panel. Escape/M trong game vẫn đóng world-map overlay như hiện có; local back trên panel riêng trả về macro. Chưa thêm save hay navigation mới.
-- Candidate 0.11 ground prebake là visual runtime derivative riêng; có thể tùy chọn dùng thumbnail sau khi cùng source revision, không đổi geometry authoritative, không eager-load 10 terrain images vào atlas.
+- Candidate 0.12 kiểm chứng ground prebake cùng source revision, chỉ tải đúng viewport ở zoom chi tiết, cap 6 / concurrency 2, no ground at fit; không đổi geometry authoritative, không eager-load 10 terrain images vào atlas.
 
 ## Rebuild / QA
 
