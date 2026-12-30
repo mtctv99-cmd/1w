@@ -144,3 +144,6 @@ Mặt nút phủ mực theo vòng hồi chiêu và số thời gian còn lại t
 Avatar → Cài đặt → Diện mạo, chọn tổ hợp đã hoàn thiện đầy đủ art; xem rồi áp dụng, giữ tu vi/nghề/vũ khí. Bản lưu cũ giữ đúng Vân Du. [Thiết kế](docs/PLAYER_APPEARANCE_SPEC.md).
 
 Xem [Lướt ba thao tác](docs/DOUBLE_DODGE_GESTURES.md) và [Hủy ngắm ×](docs/COMBAT_AIM.md). Chạm nhanh hai lần dùng chung hồi chiêu Thân pháp; một lần dịch chuyển thật, một phí thể lực, không vượt vật cản. Dấu × hủy ngắm nhỏ nhưng vùng thao tác không thu nhỏ.
+
+### Alpha 0.22.1 — Compact avatar tabs
+Single graphite tab strip with existing icons and full labels, no redundant visible panel title; 44px corner close target. All shared panel content scrolls below the fixed strip; nested appearance and journey retain explicit return. See [docs/AVATAR_TABS_0221.md](docs/AVATAR_TABS_0221.md).

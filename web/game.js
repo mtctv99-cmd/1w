@@ -2544,7 +2544,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = "Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-    document.title = `1W Alpha 0.22.0 · ${world.name}`;
+    document.title = `1W Alpha 0.22.1 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -4367,6 +4367,7 @@ function refreshGuideTasks() {
 }
 function initGuide() {
     $("panelBody").innerHTML = `
+    <div class="panel-route"><button id="guideBackBtn" type="button" class="appearance-back">‹ Cài đặt</button><h3>Hành trình</h3></div>
     <div class="guide-tabs" role="group" aria-label="Hành trình">
       <button id="guideTasksBtn" type="button" aria-controls="guideTasks" aria-pressed="true">Nhiệm vụ</button>
       <button id="guideJournalBtn" type="button" aria-controls="guideJournal" aria-pressed="false">Nhật ký</button>
@@ -4400,6 +4401,7 @@ function initGuide() {
     </div>`;
     questStructure = "";
     logId = -1;
+    $("guideBackBtn").onclick = () => openPanel("settings");
     $("guideControlsBtn").onclick = () => showGuideSection("controls");
     $("guideTasksBtn").onclick = () => showGuideSection("tasks");
     $("guideJournalBtn").onclick = () => showGuideSection("journal");
@@ -4538,7 +4540,7 @@ function initAppearance() {
     appearancePreviewError = "";
     const body = $("panelBody");
     body.innerHTML = `<div class="section appearance-section">
-  <button id="appearanceBackBtn" type="button" class="appearance-back">‹ Cài đặt</button>
+  <div class="panel-route"><button id="appearanceBackBtn" type="button" class="appearance-back">‹ Cài đặt</button><h3>Diện mạo</h3></div>
   <div class="appearance-preview"><canvas id="appearancePreview" width="184" height="112" aria-label="Ảnh chân dung và tạo hình pixel xem thử"></canvas><div><b id="appearanceName"></b><p id="appearanceDetails"></p></div></div>
   <div class="appearance-filters"><label>Nam / nữ<select id="appearanceSex"><option value="">Tất cả</option></select></label><label>Tuổi diện mạo<select id="appearanceAge"><option value="">Tất cả</option></select></label><label>Kiểu tóc<select id="appearanceHair"><option value="">Tất cả</option></select></label><label>Y phục<select id="appearanceOutfit"><option value="">Tất cả</option></select></label></div>
   <div id="appearanceChoices" class="appearance-choices" role="group" aria-label="Đồng bộ tóc và y phục"></div>
@@ -4730,7 +4732,7 @@ function openPanel(which, options = {}) {
     const body = $("panelBody");
     if (activeTab) {
         setAttr(body, "role", "tabpanel");
-        setAttr(body, "aria-labelledby", activeTab.id);
+        setAttr(body, "aria-labelledby", which === "guide" || which === "appearance" ? "panelTitle" : activeTab.id);
         body.tabIndex = 0;
     }
     else {

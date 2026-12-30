@@ -38,3 +38,5 @@ Alpha 0.21.2 is keyboard-input-only. Exactly the same authoritative 0.21/0.21.1 
 Alpha 0.21.3 is display-only. Original production save key and authoritative 0.21 engine bytes unchanged; sole adapter edit is cache token 0.21.3. New boolean own-name and opt-in coordinate preferences stay in existing local UI settings key, separate from gameplay save.
 
 Alpha 0.22 adds player-only 8-way facing and actual diagonal art. New authoritative WASM required and original production save key/schema remains. Hosted fetch cache version 0.22.0. No test fixture, observer, debug page or QA key in deployment.
+
+Alpha 0.22.1 is an avatar-window UI-only revision; original 0.22 engine and production save key retained, fetch cache token advanced. New single tab rail, fixed corner close, body-scroll and accessible nested routes.

@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>1W Alpha 0.22.0 · Nhân Giới</title>
+    <title>1W Alpha 0.22.1 · Nhân Giới</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -168,10 +168,7 @@
           hidden
         >
           <div class="panel-head">
-            <div class="panel-title">
-              <h2 id="panelTitle">Nhân vật</h2>
-              <button id="closePanel" type="button" aria-label="Đóng bảng">×</button>
-            </div>
+            <h2 id="panelTitle" class="sr-only">Nhân vật</h2>
             <nav id="characterTabs" class="character-tabs" role="tablist" aria-label="Bảng nhân vật" hidden>
               <button id="cultBtn" type="button" role="tab" data-character-tab="cult"
                 aria-selected="false" aria-controls="panelBody" tabindex="-1" aria-keyshortcuts="C">
@@ -199,6 +196,7 @@
                 <span>Cài đặt</span>
               </button>
             </nav>
+            <button id="closePanel" type="button" aria-label="Đóng bảng" title="Đóng bảng (Esc)"><span aria-hidden="true">×</span></button>
           </div>
           <div id="panelBody"></div>
         </section>

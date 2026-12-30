@@ -1,0 +1,592 @@
+{
+  "release": "Alpha 0.22.1",
+  "result": "PASS_FINAL_EXACT_ACTUAL_MANAGED",
+  "qa": "independent",
+  "utc": "2026-12-30T09:25:08.363563+00:00",
+  "candidate_hashes": {
+    "engine.wasm": "293b60b0326d5ba2913c78fb64c86fec7415cc39d2823a24637485c120ab5c56",
+    "game.js": "93d9d1accd6972a12922c094f46624d66854ba208af8f27c6380216cf0341f08",
+    "style.css": "173ba6cffa07c3f45010071cc3c6e1caff40943a39260e0fd372965a86e2f0a6",
+    "local-engine.js": "0a8797698f01c29ded5c0bef05ad9bbea80f5023991717e9aa43f599606ab66a",
+    "index.html": "5a0016d4e3c14531eb378f6c2f8f088aedfd8657dccf3bf3946f29d15804f4a6"
+  },
+  "source_hashes": {
+    "client/game.ts": "b0fb6fe3650e888e251c192af1aa5ba8a56fe2bd3ff915e78d220a680cef2b2c",
+    "web/game.js": "93d9d1accd6972a12922c094f46624d66854ba208af8f27c6380216cf0341f08",
+    "web/style.css": "173ba6cffa07c3f45010071cc3c6e1caff40943a39260e0fd372965a86e2f0a6",
+    "web/index.html": "49a0f12bb9aef59e8d1d3023ab3a500cf5454e483512c6286df08f5958b0e85d",
+    "web-hosted/local-engine.js": "0a8797698f01c29ded5c0bef05ad9bbea80f5023991717e9aa43f599606ab66a"
+  },
+  "P0": [],
+  "P1": [],
+  "resolved_P1": [
+    {
+      "initial_css": "dd48f31e2dead9bbcae0428f14f802c75238783c9f962cb1612cea1636fd3dc1",
+      "reproduction": "1608x1230 Appearance nested route H3 squashed into width 10px, vertical text and 8px horizontal overflow (scroll392/client384)",
+      "fix": "back button width auto, heading flex1 min-width0, final CSS173ba6cf",
+      "recheck": "actual 1608 + 3 mobile sizes route heading one line/no overflow/explicit return"
+    }
+  ],
+  "method": "Actual hosted Rust WASM, managed Chromium browser, old020-west legacy youth save from genuine old engine, wrapper changes only isolated save/UI key and viewport; no mocks, no production save",
+  "fixture_sha256": "7ffe3b1bd16db4fa2f93716e3136cbba57edcd7794c11406642a97a869a2b7b7",
+  "qa_wrapper_sha256": "46eb938fe259042ed516775a64e983c405f95d4bb03a8ac6e86e56778d2a2090",
+  "layout_25_tab_checks": [
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "tab_ids": [
+        "cultBtn",
+        "inventoryBtn",
+        "skillBtn",
+        "craftBtn",
+        "settingsBtn"
+      ],
+      "panel_rect_all_tabs": [
+        1192,
+        139.328125,
+        402,
+        819.984375
+      ],
+      "rail_rect_all_tabs": [
+        1196,
+        143.328125,
+        394,
+        51
+      ],
+      "close_rect_all_tabs": [
+        1546,
+        143.328125,
+        44,
+        44
+      ],
+      "tab_target_px": [
+        70,
+        50
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        1608,
+        1230
+      ],
+      "title_rect_size": [
+        1,
+        1
+      ],
+      "body_client_widths_px": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "body_scroll_widths_px": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "body_scroll_heights_px": [
+        761,
+        761,
+        1455,
+        761,
+        761
+      ],
+      "body_viewport_height_px": 761,
+      "stable_actual_minimap_and_player_position_all_tabs": true,
+      "one_selected_tab_focus_same_tab": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab_ids": [
+        "cultBtn",
+        "inventoryBtn",
+        "skillBtn",
+        "craftBtn",
+        "settingsBtn"
+      ],
+      "panel_rect_all_tabs": [
+        1010.5,
+        139.328125,
+        341.5,
+        511.984375
+      ],
+      "rail_rect_all_tabs": [
+        1014.5,
+        143.328125,
+        333.5,
+        51
+      ],
+      "close_rect_all_tabs": [
+        1304,
+        143.328125,
+        44,
+        44
+      ],
+      "tab_target_px": [
+        57.890625,
+        50
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "title_rect_size": [
+        1,
+        1
+      ],
+      "body_client_widths_px": [
+        324,
+        324,
+        324,
+        324,
+        324
+      ],
+      "body_scroll_widths_px": [
+        324,
+        324,
+        324,
+        324,
+        324
+      ],
+      "body_scroll_heights_px": [
+        648,
+        453,
+        1522,
+        748,
+        753
+      ],
+      "body_viewport_height_px": 453,
+      "stable_actual_minimap_and_player_position_all_tabs": true,
+      "one_selected_tab_focus_same_tab": true
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "tab_ids": [
+        "cultBtn",
+        "inventoryBtn",
+        "skillBtn",
+        "craftBtn",
+        "settingsBtn"
+      ],
+      "panel_rect_all_tabs": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "rail_rect_all_tabs": [
+        11,
+        11,
+        368,
+        51
+      ],
+      "close_rect_all_tabs": [
+        335,
+        11,
+        44,
+        44
+      ],
+      "tab_target_px": [
+        64.796875,
+        50
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        390,
+        780
+      ],
+      "title_rect_size": [
+        1,
+        1
+      ],
+      "body_client_widths_px": [
+        358,
+        368,
+        358,
+        358,
+        358
+      ],
+      "body_scroll_widths_px": [
+        358,
+        368,
+        358,
+        358,
+        358
+      ],
+      "body_scroll_heights_px": [
+        712,
+        707,
+        1523,
+        804,
+        756
+      ],
+      "body_viewport_height_px": 707,
+      "stable_actual_minimap_and_player_position_all_tabs": true,
+      "one_selected_tab_focus_same_tab": true
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "tab_ids": [
+        "cultBtn",
+        "inventoryBtn",
+        "skillBtn",
+        "craftBtn",
+        "settingsBtn"
+      ],
+      "panel_rect_all_tabs": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "rail_rect_all_tabs": [
+        237,
+        11,
+        532,
+        51
+      ],
+      "close_rect_all_tabs": [
+        725,
+        11,
+        44,
+        44
+      ],
+      "tab_target_px": [
+        97.59375,
+        50
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        780,
+        390
+      ],
+      "title_rect_size": [
+        1,
+        1
+      ],
+      "body_client_widths_px": [
+        522,
+        522,
+        522,
+        522,
+        522
+      ],
+      "body_scroll_widths_px": [
+        522,
+        522,
+        522,
+        522,
+        522
+      ],
+      "body_scroll_heights_px": [
+        677,
+        374,
+        1401,
+        786,
+        729
+      ],
+      "body_viewport_height_px": 317,
+      "stable_actual_minimap_and_player_position_all_tabs": true,
+      "one_selected_tab_focus_same_tab": true
+    },
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "tab_ids": [
+        "cultBtn",
+        "inventoryBtn",
+        "skillBtn",
+        "craftBtn",
+        "settingsBtn"
+      ],
+      "panel_rect_all_tabs": [
+        7,
+        7,
+        306,
+        626
+      ],
+      "rail_rect_all_tabs": [
+        11,
+        11,
+        298,
+        51
+      ],
+      "close_rect_all_tabs": [
+        265,
+        11,
+        44,
+        44
+      ],
+      "tab_target_px": [
+        50.796875,
+        50
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        320,
+        640
+      ],
+      "title_rect_size": [
+        1,
+        1
+      ],
+      "body_client_widths_px": [
+        288,
+        298,
+        288,
+        288,
+        288
+      ],
+      "body_scroll_widths_px": [
+        288,
+        298,
+        288,
+        288,
+        288
+      ],
+      "body_scroll_heights_px": [
+        729,
+        567,
+        1608,
+        810,
+        828
+      ],
+      "body_viewport_height_px": 567,
+      "stable_actual_minimap_and_player_position_all_tabs": true,
+      "one_selected_tab_focus_same_tab": true
+    }
+  ],
+  "nested_routes": [
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "appearance": {
+        "back_size": [
+          77.84375,
+          36.1875
+        ],
+        "heading_size": [
+          278.15625,
+          15
+        ],
+        "scroll_width": [
+          384,
+          384
+        ]
+      },
+      "journey": {
+        "back_size": [
+          85.484375,
+          38.890625
+        ],
+        "heading_size": [
+          270.515625,
+          16.1875
+        ],
+        "scroll_width": [
+          384,
+          384
+        ]
+      }
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "appearance": {
+        "back_size": [
+          77.84375,
+          44
+        ],
+        "heading_size": [
+          262.15625,
+          15
+        ],
+        "scroll_width": [
+          368,
+          368
+        ]
+      },
+      "journey": {
+        "back_size": [
+          85.484375,
+          44
+        ],
+        "heading_size": [
+          254.515625,
+          16.1875
+        ],
+        "scroll_width": [
+          368,
+          368
+        ]
+      }
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "appearance": {
+        "back_size": [
+          77.84375,
+          44
+        ],
+        "heading_size": [
+          416.15625,
+          15
+        ],
+        "scroll_width": [
+          522,
+          522
+        ]
+      },
+      "journey": {
+        "back_size": [
+          85.484375,
+          44
+        ],
+        "heading_size": [
+          408.515625,
+          16.1875
+        ],
+        "scroll_width": [
+          522,
+          522
+        ]
+      }
+    },
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "appearance": {
+        "back_size": [
+          77.84375,
+          44
+        ],
+        "heading_size": [
+          182.15625,
+          15
+        ],
+        "scroll_width": [
+          288,
+          288
+        ]
+      },
+      "journey": {
+        "back_size": [
+          85.484375,
+          44
+        ],
+        "heading_size": [
+          184.515625,
+          16.1875
+        ],
+        "scroll_width": [
+          298,
+          298
+        ]
+      }
+    }
+  ],
+  "behavior": {
+    "desktop_1608_keyboard": [
+      "ArrowRight settings→cult",
+      "ArrowLeft cult→settings",
+      "Home→cult",
+      "End→settings"
+    ],
+    "desktop_1608_x_close": {
+      "focus": "avatarBtn",
+      "aria_expanded": false,
+      "hidden": true
+    },
+    "desktop_1366_actual_inventory": [
+      "equipped direct row reveals Tháo vũ khí",
+      "real unequip shows Tay không",
+      "grid sword action reequips Thanh Phong Kiếm phẩm1",
+      "Hồi Xuân Đan count1, actual Dùng 1 viên leaves count0, stable panel geometry"
+    ],
+    "desktop_1366_settings": [
+      "playerName toggled off actual data-player-name-visible=false, back on true",
+      "coordinates on/off panel and map remain aligned (recomputed)",
+      "map opened actual dialog, closed actual dialog"
+    ],
+    "desktop_1366_real_body_scroll": {
+      "before_top": 0,
+      "after_top": 1069,
+      "body_scroll_h": 1522,
+      "body_client_h": 453,
+      "outer_panel_top": 0,
+      "head_unchanged": true
+    },
+    "mobile_390_real_body_scroll": {
+      "before_top": 0,
+      "after_top": 816,
+      "body_scroll_h": 1523,
+      "body_client_h": 707,
+      "outer_panel_top": 0,
+      "head_unchanged": true
+    },
+    "mobile_390_close": {
+      "focus": "avatarBtn",
+      "aria_expanded": false,
+      "hidden": true,
+      "joystick_display": "block",
+      "controls_display": "grid"
+    },
+    "mobile_390_actual_joystick_after_close": {
+      "before_facing": "left",
+      "after_facing": "up_right",
+      "map_marker_before": [
+        "96.00",
+        "63.25"
+      ],
+      "map_marker_after": [
+        "96.00",
+        "62.65"
+      ]
+    },
+    "mobile_390_actual_skill_after_close": {
+      "skill": "Hộ thể",
+      "css": "skill cooling",
+      "cooldown_remaining_seconds": 5
+    },
+    "mobile_320_close": {
+      "focus": "avatarBtn",
+      "aria_expanded": false,
+      "hidden": true
+    },
+    "nested_returns": "all checked explicit buttons returned focus settingsBtn; body heading no duplicate visible title."
+  },
+  "limitations": [
+    "Managed touch-preview browser pointer input, not physical devices. 5 selected tabs individually clicked in all 5 sizes. Not repeated old assets/engine physics gate, engine hash identical to Alpha 0.22 already audited. Mobile body client width can differ by 10px when scrollbar appears, outer panel/rail/canvas invariant; no horizontal overflow. Fullscreen action not invoked in iframe."
+  ],
+  "decision": "PASS exact final hash only; no publication by independent QA."
+}

@@ -81,8 +81,7 @@ body {
 .hud,
 .context,
 .zone-loading,
-#toast,
-.panel-title {
+#toast {
   border: 4px solid transparent;
   border-image: var(--panel-art) 4 fill / 4px stretch;
   background: var(--ink);
@@ -468,33 +467,6 @@ kbd {
   scrollbar-color: #6e675c var(--ink);
   scrollbar-width: thin;
 }
-.panel-title {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin: -1px 0 0;
-  padding: 5px 9px;
-}
-.panel-title h2 {
-  margin: 0;
-  color: var(--text);
-  font:
-    bold 18px/1.2 Georgia,
-    serif;
-}
-.panel-title button {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
-  padding: 0;
-  font:
-    20px/1 system-ui,
-    sans-serif;
-}
 #panelBody {
   padding: 7px 10px 10px;
 }
@@ -763,11 +735,6 @@ html[data-control="touch"] .context {
 html[data-control="touch"] .log {
   display: none;
 }
-html[data-control="touch"] .panel-title button {
-  width: 44px;
-  height: 44px;
-  flex-basis: 44px;
-}
 html[data-control="touch"] .section button {
   min-height: 44px;
 }
@@ -839,9 +806,6 @@ html[data-control="touch"] .section button {
   .panel {
     top: calc(var(--hud-top) + 145px);
     width: min(490px, calc(100% - var(--hud-left) - var(--hud-right)));
-  }
-  .panel-title h2 {
-    font-size: 16px;
   }
   .skill {
     padding: 3px 1px 2px;
@@ -936,9 +900,6 @@ button:not(.skill):not(.bag-slot):not(.character-tabs button)[aria-pressed="true
    no visual placeholders for slots that do not exist in the save. */
 .panel[data-panel="inventory"] {
   width: clamp(390px, 34vw, 556px);
-}
-.panel[data-panel="inventory"] .panel-title {
-  padding-inline: 12px;
 }
 .bag-browse {
   display: grid;
@@ -1057,9 +1018,6 @@ button:not(.skill):not(.bag-slot):not(.character-tabs button)[aria-pressed="true
 .panel[data-panel="inventory"] .inventory-content {
   display: flex;
   flex-direction: column;
-}
-.panel[data-panel="inventory"] .panel-title {
-  flex: 0 0 auto;
 }
 .panel[data-panel="inventory"] #panelBody {
   flex: 1 0 auto;
@@ -1193,20 +1151,6 @@ button:not(.skill):not(.bag-slot):not(.character-tabs button)[aria-pressed="true
     var(--inventory-w),
     calc(100% - var(--hud-left) - var(--hud-right))
   );
-}
-.panel[data-panel="inventory"] .panel-title {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 32px;
-  justify-items: center;
-  padding: 4px 7px;
-}
-.panel[data-panel="inventory"] .panel-title h2 {
-  grid-column: 2;
-  font-size: 25px;
-  color: var(--accent);
-}
-.panel[data-panel="inventory"] .panel-title button {
-  grid-column: 3;
 }
 .inventory-content {
   gap: 8px;
@@ -1389,9 +1333,6 @@ button:not(.skill):not(.bag-slot):not(.character-tabs button)[aria-pressed="true
     display: block;
     clear: both;
   }
-}
-html[data-control="touch"] .panel[data-panel="inventory"] .panel-title {
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
 }
 @media (orientation: landscape) and (max-height: 525px) {
   #toast {
@@ -1629,47 +1570,139 @@ button.portrait[aria-expanded="true"] {
 button.portrait canvas {
   pointer-events: none;
 }
-.panel-head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  flex: none;
-}
-.panel-head .panel-title {
-  position: static;
-}
-.character-tabs {
+/* Compact avatar tab rail: existing generated icons on one quiet graphite
+   strip. A separate corner cell keeps the close target off tab hit boxes. */
+#panel .panel-head {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 3px;
-  padding: 3px;
-  border: 4px solid transparent;
-  border-image: var(--panel-art) 4 fill / 4px stretch;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: start;
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
   background: var(--ink);
-  background-clip: padding-box;
+  border-bottom: 1px solid var(--line);
+  z-index: 2;
 }
-.character-tabs button {
+#panel .character-tabs {
   display: grid;
-  place-content: center;
-  place-items: center;
-  gap: 1px;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+#panel .character-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  height: 50px;
+  min-height: 44px;
   padding: 3px 1px;
   border: 0;
-  background: var(--slot-art) center/100% 100% no-repeat;
-  font-size: clamp(10px, 2.8vw, 12px);
-  line-height: 1.1;
-  min-height: 44px;
+  border-image: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.03;
   text-align: center;
 }
-.character-tabs button:hover:not(:disabled),
-.character-tabs button[aria-selected="true"] {
-  background-image: var(--slot-active-art);
+#panel .character-tabs button span {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+#panel .character-tabs button:hover:not(:disabled) {
+  background: #2a2e2e;
   color: var(--text);
 }
-.character-tabs img {
-  width: 23px;
-  height: 23px;
+#panel .character-tabs button[aria-selected="true"] {
+  background: #343938;
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+#panel .character-tabs img {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
   image-rendering: pixelated;
+}
+#panel #closePanel {
+  justify-self: end;
+  align-self: start;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  border-left: 1px solid var(--line);
+  color: var(--text);
+  background: none;
+  display: grid;
+  place-items: center;
+  font: 22px/1 system-ui, sans-serif;
+}
+#panel #closePanel:hover:not(:disabled) {
+  color: var(--text);
+  background: #343938;
+}
+#panel :is(.character-tabs button,#closePanel):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* Every shared tab scrolls only its body, not the fixed rail. This also
+   applies to the narrow keyboard fallback and the touch overlay. */
+#view #panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+#panel #panelBody {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#panel .bag-detail { scroll-margin-top: 6px; }
+.panel-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 5px;
+}
+.panel-route h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: normal;
+}
+#panel .panel-route .appearance-back {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  min-height: 36px;
+}
+html[data-control="touch"] #panel .panel-route .appearance-back {
+  min-height: 44px;
 }
 #panelBody:focus-visible {
   outline: 1px solid var(--accent);
@@ -2020,7 +2053,6 @@ html[data-control="touch"] .panel:not([hidden]) {
   touch-action: pan-y pinch-zoom;
 }
 html[data-control="touch"] .panel-head { background: var(--ink); }
-html[data-control="touch"] .panel-title h2 { overflow-wrap: anywhere; }
 html[data-control="touch"] .panel .character-tabs button { min-height: 44px; }
 html[data-control="touch"] .panel .section button { min-height: 44px; }
 html[data-control="touch"] .panel :is(.bag-filters button,#bagSearch,#bagClearSearch) { min-height: 44px; }
@@ -2312,13 +2344,6 @@ html[data-control="touch"] .skill.cooling span {position:relative;z-index:3;}
 html[data-control="touch"] .skill span {text-shadow:0 1px 2px #111214;}
 /* Skill panel: one external generated frame, then flat rows and subtle
    dividers; no double frame around every technique or selector. */
-.panel[data-panel="skill"] .character-tabs {
-  border:0;
-  border-bottom:1px solid #53524e;
-  border-image:none;
-  padding:3px 4px 5px;
-  background:var(--ink);
-}
 .panel[data-panel="skill"] #panelBody > .section,
 .panel[data-panel="skill"] #skillList .skill-entry {
   border:0;
@@ -2547,10 +2572,6 @@ html[data-control=touch] .appearance-back{min-height:44px}
   }
   html:not([data-control="touch"]) #panel :is(.character-tabs button,.section,.row,.storage-heading,.storage-offer,.bag-detail,.bag-items,.bag-wallet,.equipped-slot,.bag-actions,.appearance-section,.appearance-preview,.appearance-choices,.ui-setting) {
     min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  html:not([data-control="touch"]) #panel .character-tabs button span {
-    white-space: normal;
     overflow-wrap: anywhere;
   }
   html:not([data-control="touch"]) #panel .inventory-content {
@@ -2821,10 +2842,6 @@ html[data-control="touch"] #view:not([data-open-panel]) #context:not([hidden]) ~
   top:calc(var(--hud-top) + 145px);
 }
 
-/* Compact tab surfaces retain the existing reading panel scroller. */
-html[data-control="touch"] #panel .character-tabs {padding:1px; gap:2px; border-width:2px; border-image-width:2px;}
-html[data-control="touch"] #panel .character-tabs img {width:18px;height:18px;}
-html[data-control="touch"] #panel .character-tabs button {padding:2px 1px;font-size:10px;}
 @media (orientation:landscape) and (max-height:525px) {
   html[data-control="touch"] #view {--map-sidebar-w:108px;}
   html[data-control="touch"] .quick-items {

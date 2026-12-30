@@ -111,7 +111,7 @@ try {
     await toggle.click();await p.waitForTimeout(150);assert.deepEqual(await geometry(),shared);
   }
   await shot(p,`${w}x${h}-settings`);
-  const scroller=p.locator(desktop?'#panelBody':'#panel');
+  const scroller=p.locator('#panelBody');
   await scroller.evaluate(el=>el.scrollTop=el.scrollHeight);
   const scroll=await scroller.evaluate(el=>({top:el.scrollTop,max:el.scrollHeight-el.clientHeight}));
   if(scroll.max>5)assert(scroll.top>0,'actual panel scroll');
