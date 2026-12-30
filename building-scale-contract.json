@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scale": {
+    "fictional_unit": "1 tile =16 ground px; 1 adult reference visual height =2 tiles (32px); not real-world metres",
+    "tile_px": 16,
+    "adult_px": 32,
+    "adult_visible_px_range": [30,38],
+    "radius_px": 5,
+    "wall_margin_px": 8,
+    "domestic_visual_door_min": [20,30],
+    "public_visual_door_min": [24,32],
+    "door_center_tolerance_px": 4,
+    "large_gate_clear_min_px": 46,
+    "basis": "x/y ground coordinates and sprite scale distinct; wall margin 8px each side is a proposed design target, not current engine collision"
+  },
+  "art": {
+    "tea": {"size":[116,102],"door_rect_native":[45,63,72,87],"eave_y_native":57,"visible_storeys":2},
+    "herb": {"size":[115,82],"door_rect_native":[49,46,67,73],"eave_y_native":40,"visible_storeys":1},
+    "forge": {"size":[114,104],"door_rect_native":[43,65,64,95],"eave_y_native":55,"visible_storeys":1},
+    "home_a": {"size":[100,73],"door_rect_native":[49,40,64,65],"eave_y_native":34,"visible_storeys":1},
+    "home_b": {"size":[100,69],"door_rect_native":[54,39,67,62],"eave_y_native":34,"visible_storeys":1},
+    "shrine": {"size":[102,99],"door_rect_native":[39,44,64,75],"eave_y_native":39,"visible_storeys":1},
+    "waystation": {"size":[112,87],"door_rect_native":[48,51,64,74],"eave_y_native":43,"visible_storeys":1}
+  },
+  "annotation_note": "Door rects and eave Y are conservative manual visual annotations, not machine-measured opacity/gates; generation artwork is opaque recess except checkpoint. No world metres inferred.",
+  "instances": {
+    "thanh_khe_thon/tea":"tea",
+    "thanh_khe_thon/apothecary":"herb",
+    "thanh_khe_thon/forge":"forge",
+    "thanh_khe_thon/home_a":"home_a",
+    "thanh_khe_thon/home_b":"home_b",
+    "thanh_khe_thon/sect_shrine":"shrine",
+    "thanh_khe_thon/home_c":"home_a",
+    "thanh_khe_thon/home_d":"home_b",
+    "thanh_khe_thon/home_e":"home_b",
+    "thanh_khe_thon/home_f":"home_a",
+    "thanh_khe_ngoai_vuc/field_old_pavilion":"shrine",
+    "thanh_khe_tay_lo/tay_lo_tinh_quan":"waystation",
+    "thanh_khe_tay_lo/tay_lo_guest_house":"home_a"
+  }
+}

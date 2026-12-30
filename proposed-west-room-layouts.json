@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "design_candidate_only_not_content_not_migrated",
+  "radius": 5,
+  "rooms": [
+    {
+      "id":"thanh_khe_tay_lo_tinh_quan_ground",
+      "parent_building":"tay_lo_tinh_quan",
+      "proposed_exterior_size":[128,96],
+      "proposed_same_center_exterior_rect":[642,194,128,96],
+      "proposed_scene_size":[144,128],
+      "floor_bounds":[16,32,112,80],
+      "spawn":[72,66],
+      "pois":[{"id":"tay_lo_hall_altar","point":[72,44]},{"id":"tay_lo_tinh_quan_exit","point":[72,105],"target_world":"thanh_khe_tay_lo","existing_exterior_target":[706,306]}],
+      "props":[{"id":"tay_lo_hall_shelf_left","point":[36,44],"block":[32,13]},{"id":"tay_lo_hall_shelf_right","point":[108,44],"block":[32,13]},{"id":"tay_lo_hall_candle_left","point":[42,67],"block":[8,8]},{"id":"tay_lo_hall_candle_right","point":[102,67],"block":[8,8]}],
+      "nonblocking_art_remap":"rug center[72,75] width≤88; door open bottom[72,111] width36; entry rug center[72,98] width40. Need new composition of actual hall art. Keep exterior approach x706,y305 and old return x706,y306 until scene lead approves revised return point."
+    },
+    {
+      "id":"thanh_khe_tay_lo_guest_ground",
+      "parent_building":"tay_lo_guest_house",
+      "proposed_exterior_size":[176,128],
+      "proposed_scene_size":[192,160],
+      "floor_bounds":[16,32,160,112],
+      "spawn":[96,85],
+      "pois":[{"id":"tay_lo_guest_bed_w_rest","point":[43,116]},{"id":"tay_lo_guest_bed_e_rest","point":[149,116]},{"id":"tay_lo_guest_exit","point":[96,137],"target_world":"thanh_khe_tay_lo","existing_exterior_target":[525,280]}],
+      "props":[{"id":"tay_lo_guest_bed_w","point":[43,91],"block":[40,27]},{"id":"tay_lo_guest_bed_e","point":[149,91],"block":[40,27]},{"id":"tay_lo_guest_hearth","point":[96,48],"block":[38,22]},{"id":"tay_lo_guest_shelf_w","point":[43,44],"block":[30,12]},{"id":"tay_lo_guest_shelf_e","point":[149,44],"block":[30,12]},{"id":"tay_lo_guest_table","point":[96,108],"block":[30,20]}],
+      "nonblocking_art_remap":"rug center[96,126] width66; door open bottom[96,143] width36. Two beds retained. Current lot 90×64 cannot contain planned room; new exterior lot must be surveyed farther west to avoid courtyard wall at x600, roads and terrain. Do not invent coordinates or retain exterior return blindly after relocation. Design-only logical door ID and services preserved."
+    }
+  ]
+}

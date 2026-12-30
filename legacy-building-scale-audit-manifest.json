@@ -1,0 +1,2028 @@
+{
+  "schema_version": 1,
+  "scope": "legacy",
+  "basis": "actual published legacy town/field only; no certification of physical scale",
+  "total_buildings": 11,
+  "enterable_buildings": 10,
+  "floors": 12,
+  "mismatch_buildings": 11,
+  "contract": {
+    "fictional_unit": "1 tile =16 ground px; 1 adult reference visual height =2 tiles (32px); not real-world metres",
+    "tile_px": 16,
+    "adult_px": 32,
+    "adult_visible_px_range": [
+      30,
+      38
+    ],
+    "radius_px": 5,
+    "wall_margin_px": 8,
+    "domestic_visual_door_min": [
+      20,
+      30
+    ],
+    "public_visual_door_min": [
+      24,
+      32
+    ],
+    "door_center_tolerance_px": 4,
+    "large_gate_clear_min_px": 46,
+    "basis": "x/y ground coordinates and sprite scale distinct; wall margin 8px each side is a proposed design target, not current engine collision"
+  },
+  "buildings": [
+    {
+      "zone": "thanh_khe_ngoai_vuc",
+      "id": "field_old_pavilion",
+      "kind": "shrine",
+      "source_content": "content/field.json",
+      "content_sha256": "82167481297694d18db1061a0bb9f8ac0b05104cc533c2932010384c24df53a4",
+      "footprint": [
+        175,
+        222,
+        98,
+        64
+      ],
+      "approx_collision_box": [
+        180,
+        242,
+        88,
+        46
+      ],
+      "art_id": "shrine",
+      "art_sha256": "d31db2c365110eb534e0401ec26ef86126ef2ca61fef6657288e6617f2d261cc",
+      "native_size": [
+        102,
+        99
+      ],
+      "render_rect": [
+        173,
+        189,
+        102,
+        99
+      ],
+      "visual_height_adult_ratio": 3.094,
+      "manual_door_rect_native": [
+        39,
+        44,
+        64,
+        75
+      ],
+      "visual_door_size_drawn": [
+        25.0,
+        31.0
+      ],
+      "visual_door_center_x": 224.5,
+      "visual_eave_height_from_threshold": 36.0,
+      "floor_budget": [
+        82,
+        48
+      ],
+      "floors": [],
+      "mismatches": [
+        "visual_door_smaller_than_target"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "tea",
+      "kind": "tea",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        448,
+        112,
+        112,
+        74
+      ],
+      "approx_collision_box": [
+        453,
+        132,
+        102,
+        56
+      ],
+      "art_id": "tea",
+      "art_sha256": "e316db03c094d143256ee4cc2482e0201042efcd754e9ec1434ab3a16ecd860f",
+      "native_size": [
+        116,
+        102
+      ],
+      "render_rect": [
+        446,
+        86,
+        116,
+        102
+      ],
+      "visual_height_adult_ratio": 3.188,
+      "manual_door_rect_native": [
+        45,
+        63,
+        72,
+        87
+      ],
+      "visual_door_size_drawn": [
+        27.0,
+        24.0
+      ],
+      "visual_door_center_x": 504.5,
+      "visual_eave_height_from_threshold": 30.0,
+      "floor_budget": [
+        96,
+        58
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_tea_ground",
+          "source": "content/thanh_khe_tea_ground.json",
+          "content_sha256": "aecc1c1a904b9cf38379a03a7c8066fc21e83397ec6d704b5c3a76382f886eea",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            288,
+            208
+          ],
+          "scene_size": [
+            320,
+            256
+          ],
+          "ratio_width": 2.571,
+          "ratio_depth": 2.811,
+          "ratio_area_to_declared_footprint": 7.228,
+          "minimum_exterior_if_room_retained_tile16": [
+            304,
+            224
+          ],
+          "door_and_stairs": [
+            {
+              "id": "tea_exit",
+              "kind": "door",
+              "point": [
+                160,
+                231
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                472,
+                218
+              ]
+            },
+            {
+              "id": "tea_stair_up",
+              "kind": "stairs_up",
+              "point": [
+                264,
+                106
+              ],
+              "target": "thanh_khe_tea_second",
+              "spawn": [
+                202,
+                129
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "tea_counter",
+              "block_size": [
+                48,
+                24
+              ],
+              "point": [
+                60,
+                80
+              ]
+            },
+            {
+              "id": "tea_shelf",
+              "block_size": [
+                50,
+                12
+              ],
+              "point": [
+                60,
+                48
+              ]
+            },
+            {
+              "id": "tea_table_a",
+              "block_size": [
+                42,
+                24
+              ],
+              "point": [
+                82,
+                144
+              ]
+            },
+            {
+              "id": "tea_chair_a",
+              "block_size": [
+                15,
+                13
+              ],
+              "point": [
+                40,
+                144
+              ]
+            },
+            {
+              "id": "tea_table_b",
+              "block_size": [
+                42,
+                24
+              ],
+              "point": [
+                238,
+                150
+              ]
+            },
+            {
+              "id": "tea_chair_b",
+              "block_size": [
+                14,
+                13
+              ],
+              "point": [
+                280,
+                150
+              ]
+            },
+            {
+              "id": "tea_stairs_0",
+              "block_size": [
+                50,
+                16
+              ],
+              "point": [
+                264,
+                82
+              ]
+            }
+          ]
+        },
+        {
+          "room_id": "thanh_khe_tea_second",
+          "source": "content/thanh_khe_tea_second.json",
+          "content_sha256": "4445ede6530588ab7f1cdacac5b1636de461c5ab12b7cb3db1a4655dc338176c",
+          "floor": 1,
+          "floor_bounds": [
+            16,
+            32,
+            224,
+            176
+          ],
+          "scene_size": [
+            256,
+            224
+          ],
+          "ratio_width": 2.0,
+          "ratio_depth": 2.378,
+          "ratio_area_to_declared_footprint": 4.757,
+          "minimum_exterior_if_room_retained_tile16": [
+            240,
+            192
+          ],
+          "door_and_stairs": [
+            {
+              "id": "tea_stair_down",
+              "kind": "stairs_down",
+              "point": [
+                202,
+                90
+              ],
+              "target": "thanh_khe_tea_ground",
+              "spawn": [
+                226,
+                106
+              ]
+            },
+            {
+              "id": "tea_stair_attic",
+              "kind": "stairs_up",
+              "point": [
+                52,
+                90
+              ],
+              "target": "thanh_khe_tea_attic",
+              "spawn": [
+                202,
+                129
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "tea_stairs_down_1",
+              "block_size": [
+                48,
+                16
+              ],
+              "point": [
+                202,
+                66
+              ]
+            },
+            {
+              "id": "tea_stairs_up_1",
+              "block_size": [
+                48,
+                16
+              ],
+              "point": [
+                52,
+                68
+              ]
+            },
+            {
+              "id": "tea_bed_1",
+              "block_size": [
+                48,
+                32
+              ],
+              "point": [
+                62,
+                174
+              ]
+            },
+            {
+              "id": "tea_bed_2",
+              "block_size": [
+                48,
+                32
+              ],
+              "point": [
+                186,
+                174
+              ]
+            },
+            {
+              "id": "tea_chest_1",
+              "block_size": [
+                32,
+                15
+              ],
+              "point": [
+                124,
+                65
+              ]
+            }
+          ]
+        },
+        {
+          "room_id": "thanh_khe_tea_attic",
+          "source": "content/thanh_khe_tea_attic.json",
+          "content_sha256": "57bc401de590a7b5afac7341be810f40342b7bd25ac705b361f7a93a44bf060a",
+          "floor": 2,
+          "floor_bounds": [
+            16,
+            32,
+            224,
+            176
+          ],
+          "scene_size": [
+            256,
+            224
+          ],
+          "ratio_width": 2.0,
+          "ratio_depth": 2.378,
+          "ratio_area_to_declared_footprint": 4.757,
+          "minimum_exterior_if_room_retained_tile16": [
+            240,
+            192
+          ],
+          "door_and_stairs": [
+            {
+              "id": "tea_attic_down",
+              "kind": "stairs_down",
+              "point": [
+                202,
+                90
+              ],
+              "target": "thanh_khe_tea_second",
+              "spawn": [
+                52,
+                130
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "tea_stairs_down_2",
+              "block_size": [
+                48,
+                16
+              ],
+              "point": [
+                202,
+                66
+              ]
+            },
+            {
+              "id": "tea_attic_shelf_a",
+              "block_size": [
+                44,
+                15
+              ],
+              "point": [
+                51,
+                60
+              ]
+            },
+            {
+              "id": "tea_attic_shelf_b",
+              "block_size": [
+                44,
+                15
+              ],
+              "point": [
+                115,
+                62
+              ]
+            },
+            {
+              "id": "tea_attic_chest_a",
+              "block_size": [
+                43,
+                20
+              ],
+              "point": [
+                52,
+                166
+              ]
+            },
+            {
+              "id": "tea_attic_chest_b",
+              "block_size": [
+                34,
+                16
+              ],
+              "point": [
+                105,
+                166
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "tea_entrance",
+        "point": [
+          504,
+          198
+        ],
+        "target": "thanh_khe_tea_ground",
+        "spawn": [
+          160,
+          192
+        ],
+        "art_center_offset_x": -0.5,
+        "distance_in_front_of_base": 12,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "storey_note": "Two visibly built levels + attic under roof; current 224×176 attic cannot fit; physical headroom/roof slope not modeled.",
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "floor_0_beyond_footprint",
+        "floor_1_beyond_footprint",
+        "floor_2_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "apothecary",
+      "kind": "herb",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        584,
+        120,
+        111,
+        75
+      ],
+      "approx_collision_box": [
+        589,
+        140,
+        101,
+        57
+      ],
+      "art_id": "herb",
+      "art_sha256": "9be55cb9adc2b2c986784952ed1503763864cc007d3fa1b174fc6f12f3b5a733",
+      "native_size": [
+        115,
+        82
+      ],
+      "render_rect": [
+        582,
+        115,
+        115,
+        82
+      ],
+      "visual_height_adult_ratio": 2.562,
+      "manual_door_rect_native": [
+        49,
+        46,
+        67,
+        73
+      ],
+      "visual_door_size_drawn": [
+        18.0,
+        27.0
+      ],
+      "visual_door_center_x": 640.0,
+      "visual_eave_height_from_threshold": 33.0,
+      "floor_budget": [
+        95,
+        59
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_apothecary_ground",
+          "source": "content/thanh_khe_apothecary_ground.json",
+          "content_sha256": "497674ff26c1f321dcfbcf57aaea71651bb4b6f94b3858690495ecb113e5ce9e",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            224,
+            176
+          ],
+          "scene_size": [
+            256,
+            224
+          ],
+          "ratio_width": 2.018,
+          "ratio_depth": 2.347,
+          "ratio_area_to_declared_footprint": 4.736,
+          "minimum_exterior_if_room_retained_tile16": [
+            240,
+            192
+          ],
+          "door_and_stairs": [
+            {
+              "id": "apothecary_exit",
+              "kind": "door",
+              "point": [
+                128.0,
+                201
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                610,
+                241
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "apoth_medicine",
+              "block_size": [
+                44,
+                14
+              ],
+              "point": [
+                53,
+                64
+              ]
+            },
+            {
+              "id": "apoth_drying_rack",
+              "block_size": [
+                40,
+                16
+              ],
+              "point": [
+                107,
+                56
+              ]
+            },
+            {
+              "id": "apoth_ingredients",
+              "block_size": [
+                30,
+                12
+              ],
+              "point": [
+                206,
+                66
+              ]
+            },
+            {
+              "id": "apoth_mortar",
+              "block_size": [
+                44,
+                24
+              ],
+              "point": [
+                180,
+                94
+              ]
+            },
+            {
+              "id": "apoth_table",
+              "block_size": [
+                40,
+                22
+              ],
+              "point": [
+                62,
+                126
+              ]
+            },
+            {
+              "id": "apoth_sacks",
+              "block_size": [
+                27,
+                13
+              ],
+              "point": [
+                44,
+                166
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "apothecary_entrance",
+        "point": [
+          640,
+          211
+        ],
+        "target": "thanh_khe_apothecary_ground",
+        "spawn": [
+          128.0,
+          160
+        ],
+        "art_center_offset_x": 0.0,
+        "distance_in_front_of_base": 16,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "forge",
+      "kind": "forge",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        800,
+        104,
+        110,
+        82
+      ],
+      "approx_collision_box": [
+        805,
+        124,
+        100,
+        64
+      ],
+      "art_id": "forge",
+      "art_sha256": "a2aeb1388e85a880248a0d82556c38d2d665e5f96012c24686a57e000418eadb",
+      "native_size": [
+        114,
+        104
+      ],
+      "render_rect": [
+        798,
+        84,
+        114,
+        104
+      ],
+      "visual_height_adult_ratio": 3.25,
+      "manual_door_rect_native": [
+        43,
+        65,
+        64,
+        95
+      ],
+      "visual_door_size_drawn": [
+        21.0,
+        30.0
+      ],
+      "visual_door_center_x": 851.5,
+      "visual_eave_height_from_threshold": 40.0,
+      "floor_budget": [
+        94,
+        66
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_forge_ground",
+          "source": "content/thanh_khe_forge_ground.json",
+          "content_sha256": "c9232e09f08598bcfce1404a02ca6a50c51dcef70088736730cb2b807a4521da",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            224,
+            176
+          ],
+          "scene_size": [
+            256,
+            224
+          ],
+          "ratio_width": 2.036,
+          "ratio_depth": 2.146,
+          "ratio_area_to_declared_footprint": 4.371,
+          "minimum_exterior_if_room_retained_tile16": [
+            240,
+            192
+          ],
+          "door_and_stairs": [
+            {
+              "id": "forge_exit",
+              "kind": "door",
+              "point": [
+                128.0,
+                201
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                855,
+                241
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "forge_indoor_hearth",
+              "block_size": [
+                42,
+                20
+              ],
+              "point": [
+                204,
+                65
+              ]
+            },
+            {
+              "id": "forge_tool_rack",
+              "block_size": [
+                32,
+                14
+              ],
+              "point": [
+                119,
+                65
+              ]
+            },
+            {
+              "id": "forge_ores",
+              "block_size": [
+                40,
+                18
+              ],
+              "point": [
+                49,
+                61
+              ]
+            },
+            {
+              "id": "forge_anvil",
+              "block_size": [
+                34,
+                20
+              ],
+              "point": [
+                192,
+                92
+              ]
+            },
+            {
+              "id": "forge_workbench",
+              "block_size": [
+                50,
+                24
+              ],
+              "point": [
+                112,
+                106
+              ]
+            },
+            {
+              "id": "forge_indoor_sacks",
+              "block_size": [
+                28,
+                14
+              ],
+              "point": [
+                42,
+                164
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "forge_entrance",
+        "point": [
+          855,
+          202
+        ],
+        "target": "thanh_khe_forge_ground",
+        "spawn": [
+          128.0,
+          160
+        ],
+        "art_center_offset_x": 3.5,
+        "distance_in_front_of_base": 16,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "home_a",
+      "kind": "home",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        336,
+        138,
+        96,
+        70
+      ],
+      "approx_collision_box": [
+        341,
+        158,
+        86,
+        52
+      ],
+      "art_id": "home_a",
+      "art_sha256": "1b20aafdd75c1d092ab0fa868ff0ed77665f3502606ebae358afb162915b19ce",
+      "native_size": [
+        100,
+        73
+      ],
+      "render_rect": [
+        334,
+        137,
+        100,
+        73
+      ],
+      "visual_height_adult_ratio": 2.281,
+      "manual_door_rect_native": [
+        49,
+        40,
+        64,
+        65
+      ],
+      "visual_door_size_drawn": [
+        15.0,
+        25.0
+      ],
+      "visual_door_center_x": 390.5,
+      "visual_eave_height_from_threshold": 31.0,
+      "floor_budget": [
+        80,
+        54
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_home_a_ground",
+          "source": "content/thanh_khe_home_a_ground.json",
+          "content_sha256": "8cd1a18a15bee8d0f7c25990862bda55475deaaf9876cba26ceb15dee1620ee0",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            160,
+            144
+          ],
+          "scene_size": [
+            192,
+            192
+          ],
+          "ratio_width": 1.667,
+          "ratio_depth": 2.057,
+          "ratio_area_to_declared_footprint": 3.429,
+          "minimum_exterior_if_room_retained_tile16": [
+            176,
+            160
+          ],
+          "door_and_stairs": [
+            {
+              "id": "home_a_exit",
+              "kind": "door",
+              "point": [
+                96.0,
+                169
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                384,
+                264
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "home_a_bed",
+              "block_size": [
+                36,
+                24
+              ],
+              "point": [
+                44,
+                90
+              ]
+            },
+            {
+              "id": "home_a_shelf",
+              "block_size": [
+                28,
+                10
+              ],
+              "point": [
+                44,
+                58
+              ]
+            },
+            {
+              "id": "home_a_hearth",
+              "block_size": [
+                36,
+                16
+              ],
+              "point": [
+                144,
+                57
+              ]
+            },
+            {
+              "id": "home_a_table",
+              "block_size": [
+                32,
+                18
+              ],
+              "point": [
+                142,
+                109
+              ]
+            },
+            {
+              "id": "home_a_chair",
+              "block_size": [
+                13,
+                11
+              ],
+              "point": [
+                168,
+                110
+              ]
+            },
+            {
+              "id": "home_a_chest",
+              "block_size": [
+                26,
+                14
+              ],
+              "point": [
+                48,
+                149
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "home_a_entrance",
+        "point": [
+          384,
+          226
+        ],
+        "target": "thanh_khe_home_a_ground",
+        "spawn": [
+          96.0,
+          128
+        ],
+        "art_center_offset_x": -6.5,
+        "distance_in_front_of_base": 18,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "visual_entry_offset",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "home_b",
+      "kind": "home",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        354,
+        404,
+        96,
+        70
+      ],
+      "approx_collision_box": [
+        359,
+        424,
+        86,
+        52
+      ],
+      "art_id": "home_b",
+      "art_sha256": "3aace4ee36c937cf97d70557400bd78117c6570dba269338d34f6cef6c362c61",
+      "native_size": [
+        100,
+        69
+      ],
+      "render_rect": [
+        352,
+        407,
+        100,
+        69
+      ],
+      "visual_height_adult_ratio": 2.156,
+      "manual_door_rect_native": [
+        54,
+        39,
+        67,
+        62
+      ],
+      "visual_door_size_drawn": [
+        13.0,
+        23.0
+      ],
+      "visual_door_center_x": 412.5,
+      "visual_eave_height_from_threshold": 28.0,
+      "floor_budget": [
+        80,
+        54
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_home_b_ground",
+          "source": "content/thanh_khe_home_b_ground.json",
+          "content_sha256": "e72f2f3c9c73e40545ca3c79e51321a9ac62488f708d12fc3c0f2079480f04cc",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            192,
+            160
+          ],
+          "scene_size": [
+            224,
+            208
+          ],
+          "ratio_width": 2.0,
+          "ratio_depth": 2.286,
+          "ratio_area_to_declared_footprint": 4.571,
+          "minimum_exterior_if_room_retained_tile16": [
+            208,
+            176
+          ],
+          "door_and_stairs": [
+            {
+              "id": "home_b_exit",
+              "kind": "door",
+              "point": [
+                112.0,
+                185
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                402,
+                531
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "home_b_bed_left",
+              "block_size": [
+                36,
+                24
+              ],
+              "point": [
+                52,
+                96
+              ]
+            },
+            {
+              "id": "home_b_bed_right",
+              "block_size": [
+                36,
+                24
+              ],
+              "point": [
+                172,
+                96
+              ]
+            },
+            {
+              "id": "home_b_cradle",
+              "block_size": [
+                30,
+                16
+              ],
+              "point": [
+                174,
+                50
+              ]
+            },
+            {
+              "id": "home_b_shelf",
+              "block_size": [
+                28,
+                12
+              ],
+              "point": [
+                48,
+                58
+              ]
+            },
+            {
+              "id": "home_b_table",
+              "block_size": [
+                34,
+                18
+              ],
+              "point": [
+                112,
+                76
+              ]
+            },
+            {
+              "id": "home_b_herb_storage",
+              "block_size": [
+                28,
+                14
+              ],
+              "point": [
+                48,
+                160
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "home_b_entrance",
+        "point": [
+          402,
+          492
+        ],
+        "target": "thanh_khe_home_b_ground",
+        "spawn": [
+          112.0,
+          144
+        ],
+        "art_center_offset_x": -10.5,
+        "distance_in_front_of_base": 18,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "visual_entry_offset",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "sect_shrine",
+      "kind": "shrine",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        512,
+        536,
+        98,
+        64
+      ],
+      "approx_collision_box": [
+        517,
+        556,
+        88,
+        46
+      ],
+      "art_id": "shrine",
+      "art_sha256": "d31db2c365110eb534e0401ec26ef86126ef2ca61fef6657288e6617f2d261cc",
+      "native_size": [
+        102,
+        99
+      ],
+      "render_rect": [
+        510,
+        503,
+        102,
+        99
+      ],
+      "visual_height_adult_ratio": 3.094,
+      "manual_door_rect_native": [
+        39,
+        44,
+        64,
+        75
+      ],
+      "visual_door_size_drawn": [
+        25.0,
+        31.0
+      ],
+      "visual_door_center_x": 561.5,
+      "visual_eave_height_from_threshold": 36.0,
+      "floor_budget": [
+        82,
+        48
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_sect_shrine_ground",
+          "source": "content/thanh_khe_sect_shrine_ground.json",
+          "content_sha256": "2d8f2e1442042cf4e182c3db1129b8ce233e7e73dfd531078d7f24f96771b1c5",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            192,
+            144
+          ],
+          "scene_size": [
+            224,
+            192
+          ],
+          "ratio_width": 1.959,
+          "ratio_depth": 2.25,
+          "ratio_area_to_declared_footprint": 4.408,
+          "minimum_exterior_if_room_retained_tile16": [
+            208,
+            160
+          ],
+          "door_and_stairs": [
+            {
+              "id": "sect_shrine_exit",
+              "kind": "door",
+              "point": [
+                112.0,
+                169
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                561,
+                660
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "shrine_shelf_left",
+              "block_size": [
+                32,
+                13
+              ],
+              "point": [
+                44,
+                58
+              ]
+            },
+            {
+              "id": "shrine_shelf_right",
+              "block_size": [
+                32,
+                13
+              ],
+              "point": [
+                180,
+                58
+              ]
+            },
+            {
+              "id": "shrine_candle_left",
+              "block_size": [
+                8,
+                8
+              ],
+              "point": [
+                74,
+                83
+              ]
+            },
+            {
+              "id": "shrine_candle_right",
+              "block_size": [
+                8,
+                8
+              ],
+              "point": [
+                150,
+                83
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "sect_shrine_entrance",
+        "point": [
+          561,
+          618
+        ],
+        "target": "thanh_khe_sect_shrine_ground",
+        "spawn": [
+          112.0,
+          128
+        ],
+        "art_center_offset_x": -0.5,
+        "distance_in_front_of_base": 18,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "home_c",
+      "kind": "home",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        216,
+        30,
+        96,
+        70
+      ],
+      "approx_collision_box": [
+        221,
+        50,
+        86,
+        52
+      ],
+      "art_id": "home_a",
+      "art_sha256": "1b20aafdd75c1d092ab0fa868ff0ed77665f3502606ebae358afb162915b19ce",
+      "native_size": [
+        100,
+        73
+      ],
+      "render_rect": [
+        214,
+        29,
+        100,
+        73
+      ],
+      "visual_height_adult_ratio": 2.281,
+      "manual_door_rect_native": [
+        49,
+        40,
+        64,
+        65
+      ],
+      "visual_door_size_drawn": [
+        15.0,
+        25.0
+      ],
+      "visual_door_center_x": 270.5,
+      "visual_eave_height_from_threshold": 31.0,
+      "floor_budget": [
+        80,
+        54
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_home_c_ground",
+          "source": "content/thanh_khe_home_c_ground.json",
+          "content_sha256": "3018290cfa145af622f52da44ff01e2990b16ddc1d9bc338b608ec0cd0ec2858",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            160,
+            144
+          ],
+          "scene_size": [
+            192,
+            192
+          ],
+          "ratio_width": 1.667,
+          "ratio_depth": 2.057,
+          "ratio_area_to_declared_footprint": 3.429,
+          "minimum_exterior_if_room_retained_tile16": [
+            176,
+            160
+          ],
+          "door_and_stairs": [
+            {
+              "id": "home_c_exit",
+              "kind": "door",
+              "point": [
+                96.0,
+                169
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                304,
+                116
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "home_c_bed",
+              "block_size": [
+                36,
+                24
+              ],
+              "point": [
+                44,
+                90
+              ]
+            },
+            {
+              "id": "home_c_shelf",
+              "block_size": [
+                28,
+                10
+              ],
+              "point": [
+                44,
+                58
+              ]
+            },
+            {
+              "id": "home_c_hearth",
+              "block_size": [
+                36,
+                16
+              ],
+              "point": [
+                144,
+                57
+              ]
+            },
+            {
+              "id": "home_c_table",
+              "block_size": [
+                32,
+                18
+              ],
+              "point": [
+                142,
+                109
+              ]
+            },
+            {
+              "id": "home_c_chair",
+              "block_size": [
+                13,
+                11
+              ],
+              "point": [
+                168,
+                110
+              ]
+            },
+            {
+              "id": "home_c_chest",
+              "block_size": [
+                26,
+                14
+              ],
+              "point": [
+                48,
+                149
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "home_c_entrance",
+        "point": [
+          264,
+          116
+        ],
+        "target": "thanh_khe_home_c_ground",
+        "spawn": [
+          96.0,
+          128
+        ],
+        "art_center_offset_x": -6.5,
+        "distance_in_front_of_base": 16,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "visual_entry_offset",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "home_d",
+      "kind": "home",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        224,
+        152,
+        96,
+        70
+      ],
+      "approx_collision_box": [
+        229,
+        172,
+        86,
+        52
+      ],
+      "art_id": "home_b",
+      "art_sha256": "3aace4ee36c937cf97d70557400bd78117c6570dba269338d34f6cef6c362c61",
+      "native_size": [
+        100,
+        69
+      ],
+      "render_rect": [
+        222,
+        155,
+        100,
+        69
+      ],
+      "visual_height_adult_ratio": 2.156,
+      "manual_door_rect_native": [
+        54,
+        39,
+        67,
+        62
+      ],
+      "visual_door_size_drawn": [
+        13.0,
+        23.0
+      ],
+      "visual_door_center_x": 282.5,
+      "visual_eave_height_from_threshold": 28.0,
+      "floor_budget": [
+        80,
+        54
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_home_d_ground",
+          "source": "content/thanh_khe_home_d_ground.json",
+          "content_sha256": "5a8d37b666a4ee961e1515d6c38895d910985bf4f1f6bdb515cbcf803a71d25b",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            160,
+            144
+          ],
+          "scene_size": [
+            192,
+            192
+          ],
+          "ratio_width": 1.667,
+          "ratio_depth": 2.057,
+          "ratio_area_to_declared_footprint": 3.429,
+          "minimum_exterior_if_room_retained_tile16": [
+            176,
+            160
+          ],
+          "door_and_stairs": [
+            {
+              "id": "home_exit",
+              "kind": "door",
+              "point": [
+                96,
+                169
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                272,
+                275
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "home_bed",
+              "block_size": [
+                42,
+                28
+              ],
+              "point": [
+                42,
+                102
+              ]
+            },
+            {
+              "id": "home_hearth",
+              "block_size": [
+                38,
+                22
+              ],
+              "point": [
+                144,
+                66
+              ]
+            },
+            {
+              "id": "home_table",
+              "block_size": [
+                32,
+                20
+              ],
+              "point": [
+                140,
+                122
+              ]
+            },
+            {
+              "id": "home_shelf",
+              "block_size": [
+                40,
+                13
+              ],
+              "point": [
+                45,
+                58
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "home_d_entrance",
+        "point": [
+          272,
+          240
+        ],
+        "target": "thanh_khe_home_d_ground",
+        "spawn": [
+          96,
+          130
+        ],
+        "art_center_offset_x": -10.5,
+        "distance_in_front_of_base": 18,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "visual_entry_offset",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "home_e",
+      "kind": "home",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        236,
+        408,
+        96,
+        70
+      ],
+      "approx_collision_box": [
+        241,
+        428,
+        86,
+        52
+      ],
+      "art_id": "home_b",
+      "art_sha256": "3aace4ee36c937cf97d70557400bd78117c6570dba269338d34f6cef6c362c61",
+      "native_size": [
+        100,
+        69
+      ],
+      "render_rect": [
+        234,
+        411,
+        100,
+        69
+      ],
+      "visual_height_adult_ratio": 2.156,
+      "manual_door_rect_native": [
+        54,
+        39,
+        67,
+        62
+      ],
+      "visual_door_size_drawn": [
+        13.0,
+        23.0
+      ],
+      "visual_door_center_x": 294.5,
+      "visual_eave_height_from_threshold": 28.0,
+      "floor_budget": [
+        80,
+        54
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_home_e_ground",
+          "source": "content/thanh_khe_home_e_ground.json",
+          "content_sha256": "f4ed4d7c3cda40c8f96472b148b2ac23af1e226a5858618370cfa00d3e2d8f8a",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            192,
+            160
+          ],
+          "scene_size": [
+            224,
+            208
+          ],
+          "ratio_width": 2.0,
+          "ratio_depth": 2.286,
+          "ratio_area_to_declared_footprint": 4.571,
+          "minimum_exterior_if_room_retained_tile16": [
+            208,
+            176
+          ],
+          "door_and_stairs": [
+            {
+              "id": "home_e_exit",
+              "kind": "door",
+              "point": [
+                112.0,
+                185
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                284,
+                536
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "home_e_bed_left",
+              "block_size": [
+                36,
+                24
+              ],
+              "point": [
+                52,
+                94
+              ]
+            },
+            {
+              "id": "home_e_bed_right",
+              "block_size": [
+                36,
+                24
+              ],
+              "point": [
+                172,
+                94
+              ]
+            },
+            {
+              "id": "home_e_hearth",
+              "block_size": [
+                36,
+                16
+              ],
+              "point": [
+                174,
+                51
+              ]
+            },
+            {
+              "id": "home_e_shelf",
+              "block_size": [
+                28,
+                10
+              ],
+              "point": [
+                48,
+                58
+              ]
+            },
+            {
+              "id": "home_e_table",
+              "block_size": [
+                34,
+                18
+              ],
+              "point": [
+                112,
+                72
+              ]
+            },
+            {
+              "id": "home_e_chest",
+              "block_size": [
+                28,
+                14
+              ],
+              "point": [
+                48,
+                160
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "home_e_entrance",
+        "point": [
+          284,
+          496
+        ],
+        "target": "thanh_khe_home_e_ground",
+        "spawn": [
+          112.0,
+          144
+        ],
+        "art_center_offset_x": -10.5,
+        "distance_in_front_of_base": 18,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "visual_entry_offset",
+        "floor_0_beyond_footprint"
+      ]
+    },
+    {
+      "zone": "thanh_khe_thon",
+      "id": "home_f",
+      "kind": "home",
+      "source_content": "content/town.json",
+      "content_sha256": "cd81de2f4596f4f17b141daf597ea6e83b32e4a34cd8a7fe4112551e110f9539",
+      "footprint": [
+        342,
+        24,
+        96,
+        70
+      ],
+      "approx_collision_box": [
+        347,
+        44,
+        86,
+        52
+      ],
+      "art_id": "home_a",
+      "art_sha256": "1b20aafdd75c1d092ab0fa868ff0ed77665f3502606ebae358afb162915b19ce",
+      "native_size": [
+        100,
+        73
+      ],
+      "render_rect": [
+        340,
+        23,
+        100,
+        73
+      ],
+      "visual_height_adult_ratio": 2.281,
+      "manual_door_rect_native": [
+        49,
+        40,
+        64,
+        65
+      ],
+      "visual_door_size_drawn": [
+        15.0,
+        25.0
+      ],
+      "visual_door_center_x": 396.5,
+      "visual_eave_height_from_threshold": 31.0,
+      "floor_budget": [
+        80,
+        54
+      ],
+      "floors": [
+        {
+          "room_id": "thanh_khe_home_f_ground",
+          "source": "content/thanh_khe_home_f_ground.json",
+          "content_sha256": "da20516d1db0530509d5a0d6d1a94588888ef874b471a34fe4e70aca09505ea9",
+          "floor": 0,
+          "floor_bounds": [
+            16,
+            32,
+            160,
+            144
+          ],
+          "scene_size": [
+            192,
+            192
+          ],
+          "ratio_width": 1.667,
+          "ratio_depth": 2.057,
+          "ratio_area_to_declared_footprint": 3.429,
+          "minimum_exterior_if_room_retained_tile16": [
+            176,
+            160
+          ],
+          "door_and_stairs": [
+            {
+              "id": "home_f_exit",
+              "kind": "door",
+              "point": [
+                96.0,
+                169
+              ],
+              "target": "thanh_khe_thon",
+              "spawn": [
+                431,
+                114
+              ]
+            }
+          ],
+          "fixture_block_sizes": [
+            {
+              "id": "home_f_bed",
+              "block_size": [
+                36,
+                24
+              ],
+              "point": [
+                44,
+                90
+              ]
+            },
+            {
+              "id": "home_f_shelf",
+              "block_size": [
+                28,
+                10
+              ],
+              "point": [
+                44,
+                58
+              ]
+            },
+            {
+              "id": "home_f_hearth",
+              "block_size": [
+                36,
+                16
+              ],
+              "point": [
+                144,
+                57
+              ]
+            },
+            {
+              "id": "home_f_table",
+              "block_size": [
+                32,
+                18
+              ],
+              "point": [
+                142,
+                109
+              ]
+            },
+            {
+              "id": "home_f_chair",
+              "block_size": [
+                13,
+                11
+              ],
+              "point": [
+                168,
+                110
+              ]
+            },
+            {
+              "id": "home_f_chest",
+              "block_size": [
+                26,
+                14
+              ],
+              "point": [
+                48,
+                149
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "id": "home_f_entrance",
+        "point": [
+          390,
+          112
+        ],
+        "target": "thanh_khe_home_f_ground",
+        "spawn": [
+          96.0,
+          128
+        ],
+        "art_center_offset_x": -6.5,
+        "distance_in_front_of_base": 18,
+        "switch": "actual F interaction radius34; no physical doorway hole through building collider"
+      },
+      "mismatches": [
+        "visual_door_smaller_than_target",
+        "visual_entry_offset",
+        "floor_0_beyond_footprint"
+      ]
+    }
+  ],
+  "gate": null
+}
