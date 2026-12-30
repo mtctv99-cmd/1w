@@ -54,3 +54,5 @@ Alpha 0.23.2 is a UI-only inventory layout revision; reuse the exact 0.23.1 engi
 Alpha 0.24 introduces real skill mentorship, skill learning revision 1 and exact legacy skill backup with the same save key. Build a new Rust WASM, use the 0.24 cache tokens, and preserve the existing village/inventory/profession rollback copies. Skills panel only shows actual accessible skills; mount UI belongs to inventory.
 
 Alpha 0.24.1 changes only gear presentation. Use the exact signed Alpha 0.24 engine WASM and local-engine bridge (including skill migration backup); do not copy an older preview bridge or QA fixture directories. The hosted game/style/title may use the 0.24.1 cache token.
+
+Alpha 0.24.2 changes only desktop/touch layout and UI preference. Reuse exact signed Alpha 0.24.1 engine/bridge (all save migrations unchanged), replacing only game.js/style.css/index.html with cache tag 0.24.2. See docs/DESKTOP_LAYOUT_0242.md.

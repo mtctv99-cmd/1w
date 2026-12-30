@@ -175,3 +175,6 @@ Fresh characters start with only normal attack and dash. Cước pháp, weapon a
 
 ### Alpha 0.24.1 — Paper-doll gear view
 The inventory gear rail now shows the real character sprite and three implemented icon-first equipment categories, with focused mount/storage management. No fictitious armor slots or engine changes. See [gear visual contract](docs/GEAR_PAPER_DOLL_0241.md).
+
+### Alpha 0.24.2 — Distinct PC and touch HUD
+PC uses a compact key-labelled dock and desktop vitals/minimap; touch keeps joystick and four arc slots. Actual capabilities and real input select Auto; Cài đặt offers a persistent explicit PC/Cảm ứng override. See [desktop layout contract](docs/DESKTOP_LAYOUT_0242.md).

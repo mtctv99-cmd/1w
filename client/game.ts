@@ -2690,7 +2690,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title=`${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-  document.title = `1W Alpha 0.24.1 · ${world.name}`;
+  document.title = `1W Alpha 0.24.2 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2862,25 +2862,108 @@ function send(cmd: Cmd, silent = false, before?:()=>Promise<boolean>): Promise<b
   );
   return next;
 }
-// Keep the joystick touch-only; a narrow desktop browser still uses keyboard.
-const touchMedia = window.matchMedia("(hover: none) and (pointer: coarse)");
+// UI preference is independent of game saves; never infer a phone solely
+// from a small embedded viewport, a mobile-looking UA or a coarse primary
+// pointer on a touch-capable laptop.
+type ControlPreference = "auto" | "keyboard" | "touch";
+const controlPreferenceKey = "1w-control-layout-v1";
+const primaryTouch = window.matchMedia("(hover: none) and (pointer: coarse)");
+const primaryDesktop = window.matchMedia("(hover: hover) and (pointer: fine)");
+const anyFine = window.matchMedia("(any-pointer: fine)");
+const anyHover = window.matchMedia("(any-hover: hover)");
 const localTouchPreview =
   ["127.0.0.1", "localhost"].includes(location.hostname) &&
   new URLSearchParams(location.search).get("preview") === "touch";
+function loadControlPreference(): ControlPreference {
+  try {
+    const value = localStorage.getItem(controlPreferenceKey);
+    if (value === "keyboard" || value === "touch") return value;
+  } catch { /* Private browsing or a blocked storage area: session only. */ }
+  return "auto";
+}
+let controlPreference = loadControlPreference();
+let observedDesktopInput = false;
+let observedTouchInput = false;
+function autoControlLayout(): "keyboard" | "touch" {
+  if (localTouchPreview) return "touch";
+  if (observedDesktopInput || primaryDesktop.matches || (anyFine.matches && anyHover.matches))
+    return "keyboard";
+  // A real coarse contact is enough if capability APIs under-report touch.
+  // Without a touchscreen, ambiguous pointer:none hosts remain PC.
+  if (observedTouchInput || (navigator.maxTouchPoints > 0 &&
+      (primaryTouch.matches || !anyFine.matches))) return "touch";
+  return "keyboard";
+}
+function controlModeName(mode: string) { return mode === "touch" ? "Cảm ứng" : "PC"; }
+function syncControlPreferenceUi() {
+  const actual = document.documentElement.dataset.control || "keyboard";
+  for (const select of document.querySelectorAll<HTMLSelectElement>("[data-control-preference]")) {
+    const auto = select.querySelector<HTMLOptionElement>('option[value="auto"]');
+    if (auto) auto.textContent = `Tự động · ${controlModeName(actual)}`;
+    select.value = controlPreference;
+    select.title = `Bố cục hiện tại: ${controlModeName(actual)}`;
+  }
+  const text = document.getElementById("controlModeStatus");
+  if (text) text.textContent = `Đang dùng bố cục ${controlModeName(actual)}.`;
+}
 function detectTouchControls() {
-  const touch =
-    localTouchPreview ||
-    touchMedia.matches ||
-    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  document.documentElement.dataset.control = touch ? "touch" : "keyboard";
-  if(!touch&&ready)resetJoystick();
-  cv.setAttribute(
-    "aria-label",
-    `Game ${world?.name || "Nhân Giới"}, dùng ${touch ? "joystick" : "WASD"} để di chuyển`,
-  );
+  const mode = controlPreference === "auto" ? autoControlLayout() : controlPreference;
+  const changed = document.documentElement.dataset.control !== mode;
+  // Switching modes relinquishes old pointer captures/movement. Repeated
+  // world-label refreshes do not interrupt a live joystick or skill gesture.
+  if (changed && ready) cancelViewportInput();
+  document.documentElement.dataset.control = mode;
+  cv.setAttribute("aria-label",
+    `Game ${world?.name || "Nhân Giới"}, dùng ${mode === "touch" ? "joystick" : "WASD"} để di chuyển`);
+  syncControlPreferenceUi();
+  if (changed && ready) {
+    updateHotbar();
+    requestAnimationFrame(positionInventoryDetail);
+  }
+}
+function setControlPreference(value: string) {
+  if (value !== "auto" && value !== "keyboard" && value !== "touch") return;
+  controlPreference = value;
+  if (value === "auto") {
+    observedDesktopInput = false;
+    observedTouchInput = false;
+  }
+  try { localStorage.setItem(controlPreferenceKey, value); } catch { /* session only */ }
+  detectTouchControls();
+}
+function bindControlPreference(id: string) {
+  const select = document.getElementById(id) as HTMLSelectElement | null;
+  if (select) select.onchange = () => setControlPreference(select.value);
+  syncControlPreferenceUi();
 }
 detectTouchControls();
-touchMedia.addEventListener("change", detectTouchControls);
+bindControlPreference("hudControlMode");
+for (const media of [primaryTouch, primaryDesktop, anyFine, anyHover])
+  media.addEventListener("change", detectTouchControls);
+// Auto evidence is session-sticky: a real keyboard command or mouse on the
+// playfield selects desktop, and incidental touches never flip a laptop back.
+// No reflow under a pressed HUD button, an active aim, or a joystick contact.
+window.addEventListener("keydown", e => {
+  if (controlPreference !== "auto" || localTouchPreview || !e.isTrusted ||
+      e.ctrlKey || e.altKey || e.metaKey || e.repeat || panel || worldMapDialog.open ||
+      (e.target instanceof HTMLElement && e.target.matches("input,textarea,select,[contenteditable=true]"))) return;
+  if (!["w","a","s","d","q","e","r","x"," ","f","v"].includes(e.key.toLowerCase())) return;
+  if (!observedDesktopInput) { observedDesktopInput = true; detectTouchControls(); }
+}, {capture: true});
+function observeFieldPointer(e: PointerEvent) {
+  if (controlPreference !== "auto" || localTouchPreview || !e.isTrusted || !ready ||
+      panel || worldMapDialog.open || aimActive() || dashGesture.active || joystick.pointer !== null) return;
+  if (e.pointerType === "mouse" && (e.type === "pointerdown" || (!e.buttons &&
+      (Math.abs(e.movementX) + Math.abs(e.movementY) > 1)))) {
+    if (!observedDesktopInput) { observedDesktopInput = true; detectTouchControls(); }
+  } else if (e.type === "pointerdown" && e.pointerType === "touch" && !observedDesktopInput &&
+      !primaryDesktop.matches && !(anyFine.matches && anyHover.matches) && !observedTouchInput) {
+    observedTouchInput = true;
+    detectTouchControls();
+  }
+}
+cv.addEventListener("pointerdown", observeFieldPointer, {capture: true});
+cv.addEventListener("pointermove", observeFieldPointer, {capture: true});
 const joystick = new FloatingJoystick();
 const touchAim = { dx: 0, dy: 1 };
 let touchAimKnown=false;
@@ -4962,7 +5045,13 @@ function initSettings() {
       </div>
     </section>
     <section class="section settings-group settings-switches">
-      <h3>Điều khiển máy tính</h3>
+      <h3>Điều khiển</h3>
+      <div class="ui-setting">
+        <div class="settings-row-text"><b id="controlModeLabel">Bố cục điều khiển</b><p id="controlModeStatus" role="status"></p></div>
+        <select id="settingsControlMode" data-control-preference aria-labelledby="controlModeLabel">
+          <option value="auto">Tự động</option><option value="keyboard">PC</option><option value="touch">Cảm ứng</option>
+        </select>
+      </div>
       <div class="ui-setting">
         <div class="settings-row-text"><b id="quickCastLabel">Thi triển nhanh (PC)</b><p>Bật: dùng ngay. Tắt: giữ phím ngắm rồi thả.</p></div>
         <button type="button" data-ui-setting="quickCast" aria-labelledby="quickCastLabel"></button>
@@ -4985,6 +5074,7 @@ function initSettings() {
       <p>Tiến độ được tự động lưu khi chơi.</p>
       <p id="manualSaveStatus" class="ui-settings-status" role="status"></p>
     </section>`;
+  bindControlPreference("settingsControlMode");
   $("openAppearanceBtn").onclick=()=>openPanel("appearance");
   $("openJourneyBtn").onclick=()=>{guideNpc="";openPanel("guide");};
   $<HTMLButtonElement>("fullscreenBtn").onclick=toggleFullscreen;refreshFullscreenSetting();

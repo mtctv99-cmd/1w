@@ -29,6 +29,11 @@ try{
  for(const viewport of [{width:320,height:568},{width:390,height:780},{width:568,height:320},{width:780,height:390}]){
   const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:1});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(url);await p.waitForFunction(()=>document.documentElement.dataset.control==='touch'&&document.querySelector('#game')?.dataset.worldClock);
+  // Keyboard is only a route setup; explicitly retain touch mode before using
+  // a physical-like keyboard input which Auto now correctly recognizes.
+  await p.locator('#avatarBtn').tap();await p.locator('#settingsBtn').tap();
+  await p.locator('#settingsControlMode').selectOption('touch');await p.locator('#closePanel').tap();
+  assert.equal(await p.locator('html').getAttribute('data-control'),'touch');
   await walkRoad(p);const cdp=await ctx.newCDPSession(p);const rest=await box(p.locator('#joystick')),before=(await state(p)).player;
   const first=await startBlank(p,cdp);const movedBase=await box(p.locator('#joystick')),play=await box(p.locator('#game'));
   assert(!sameBox(rest,movedBase),'blank playfield moved base away from default');

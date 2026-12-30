@@ -18,6 +18,10 @@ async function walk(x,y){
 try{
  await p.goto(url);await p.waitForFunction(()=>document.querySelector('#game')?.dataset.worldClock);
  assert.equal(await p.locator('#journalBtn,#guideBtn,#mobileInteract').count(),0);
+ // Keyboard is only a path setup, so explicitly select the real touch HUD.
+ await p.locator('#avatarBtn').tap();await p.locator('#settingsBtn').tap();
+ await p.locator('#settingsControlMode').selectOption('touch');await p.locator('#closePanel').tap();
+ assert.equal(await p.locator('html').getAttribute('data-control'),'touch');
  // Actual clear road then actual ore location/collision, not a simulated target.
  await walk(519,281);await walk(959,281);await walk(959,180);
  await p.waitForFunction(()=>document.querySelector('#context')?.dataset.targetId==='ore_a'&&!document.querySelector('#context').hidden);

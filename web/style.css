@@ -4679,3 +4679,166 @@ html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v6 
 #panel[data-panel="inventory"] .inventory-content-v6 #storageManage:not([aria-expanded="true"]) #storageIcon[data-icon="storage-space"] + #bagStorageLabel {
   white-space:normal;overflow:visible;text-overflow:clip;line-height:1.05;text-align:center;
 }
+
+/* Alpha 0.24.2 — PC is a separate keyboard-and-mouse layout.
+   The scene, authored pixel slot sprites and actual game controls are shared;
+   the bottom touch arc and joystick never participate in desktop layout. */
+#hudControlMode {
+  display:none;
+  color:var(--text);
+  background:#252928;
+  border:1px solid #726f66;
+  font:11px/1.2 var(--font-ui);
+  padding:2px 4px;
+  cursor:pointer;
+  max-width:100%;
+}
+#settingsControlMode {
+  color:var(--text);
+  background:#252928;
+  border:1px solid #726f66;
+  min-width:86px;
+  max-width:100%;
+  min-height:32px;
+  padding:4px;
+  font:12px/1.2 var(--font-ui);
+}
+:is(#hudControlMode,#settingsControlMode):focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+html[data-control="touch"] #settingsControlMode {min-height:44px;font-size:16px;}
+html[data-control="keyboard"] {
+  --slot-size:58px;
+  --belt-height:60px;
+}
+html[data-control="keyboard"] .mobile-controls,
+html[data-control="keyboard"] .skill[data-empty-arc] {display:none !important;}
+html[data-control="keyboard"] .action-belt {
+  inset:auto auto var(--hud-bottom) var(--play-center);
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - var(--hud-left) - var(--hud-right));
+  height:auto;
+  flex-direction:row;
+  gap:0;
+  padding:3px;
+  border-width:3px;
+  background:#202523;
+  border-image-width:3px;
+  justify-content:center;
+  z-index:2;
+}
+html[data-control="keyboard"] .skillbar {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:3px;
+}
+html[data-control="keyboard"] .skill {
+  position:relative;
+  inset:auto;
+  transform:none;
+  display:flex;
+  flex-flow:column;
+  flex:0 0 var(--slot-size);
+  width:var(--slot-size);
+  height:48px;
+  padding:5px 2px 3px;
+  border-radius:2px;
+  gap:0;
+  background:var(--slot-art) center/100% 100% no-repeat;
+  box-shadow:none;
+}
+html[data-control="keyboard"] .skill:hover:not(:disabled),
+html[data-control="keyboard"] .skill:focus-visible {background-image:var(--slot-active-art);}
+html[data-control="keyboard"] .skill canvas {width:25px;height:25px;}
+html[data-control="keyboard"] .skill span {
+  font:10px/1.2 var(--font-ui);
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+html[data-control="keyboard"] .skill kbd {
+  position:absolute;display:block;top:3px;left:3px;
+  color:#e9e4d8;font:700 8px/1.05 var(--font-mono);
+  background:#202523e8;border:1px solid #676b60;padding:1px 2px;
+  border-radius:2px;z-index:3;
+}
+html[data-control="keyboard"] .skill[data-skill="dodge"] .dash-charge-meter {
+  left:5px;right:5px;bottom:4px;
+}
+html[data-control="keyboard"] .context kbd {display:inline-block;}
+html[data-control="keyboard"] .quick-items {width:52px;padding:2px;gap:2px;}
+html[data-control="keyboard"] .quick-items>button {width:44px;min-height:32px;font-size:10px;}
+html[data-control="keyboard"] .quick-item {min-height:40px;}
+html[data-control="keyboard"] .quick-item canvas {width:22px;height:22px;}
+/* Desktop HUD reserves less visual space for repeated bars. Keep the shared
+   quarter-screen panel anchored to the real minimap, as in 0.21.1. */
+@media (min-width:741px) and (min-height:526px) {
+  html[data-control="keyboard"] #view {--map-sidebar-w:172px;}
+  html[data-control="keyboard"] .char {
+    width:308px;grid-template-columns:61px minmax(0,1fr);
+    padding:4px;gap:5px;
+  }
+  html[data-control="keyboard"] .portrait {width:61px;height:72px;}
+  html[data-control="keyboard"] .portrait canvas {width:59px;height:69px;}
+  html[data-control="keyboard"] .charstats {display:block;}
+  html[data-control="keyboard"] .character-name {
+    display:flex;justify-content:flex-start;align-items:baseline;
+    gap:5px;margin:0 0 3px;
+  }
+  html[data-control="keyboard"] .character-name b {
+    font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  html[data-control="keyboard"] .character-name .realm {font-size:10px;}
+  html[data-control="keyboard"] #cultState {
+    margin:0 0 0 auto;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  html[data-control="keyboard"] .vital {
+    grid-template-columns:38px minmax(12px,1fr) max-content;
+    gap:4px;font-size:10px;line-height:1.15;
+  }
+  html[data-control="keyboard"] .vital + .vital {margin-top:2px;}
+  html[data-control="keyboard"] .vital-amount {font-size:10px;}
+  html[data-control="keyboard"] .meter {height:8px;}
+  html[data-control="keyboard"] #hudControlMode {display:block;width:100px;min-height:32px;}
+  html[data-control="keyboard"] .map-sidebar-actions {min-height:44px;gap:4px;}
+  html[data-control="keyboard"] #hudFullscreenBtn {
+    border:0;background:none;box-shadow:none;position:relative;
+  }
+  html[data-control="keyboard"] #hudFullscreenBtn::before {
+    content:"";position:absolute;inset:6px;
+    background:var(--button-art) center/100% 100% no-repeat;
+    pointer-events:none;
+  }
+  html[data-control="keyboard"] #hudFullscreenBtn:hover:not(:disabled)::before,
+  html[data-control="keyboard"] #hudFullscreenBtn[aria-pressed="true"]::before {background-image:var(--button-active-art);}
+  html[data-control="keyboard"] #hudFullscreenBtn svg {position:relative;width:18px;height:18px;}
+  html[data-control="keyboard"] #view[data-open-panel] .map-sidebar .map-sidebar-actions {width:148px;}
+}
+@media (min-width:1000px) and (min-height:526px) {
+  /* If an embedded wide PC is misidentified as touch, the direct override
+     remains visible beside its fullscreen shortcut. On actual small phones
+     the same selector stays in Cài đặt to avoid occupying the combat HUD. */
+  html[data-control="touch"] #hudControlMode {
+    display:block;width:100px;min-height:44px;
+  }
+  html[data-control="touch"] .map-sidebar .map-sidebar-actions {width:148px;}
+}
+@media (max-width:600px) {
+  html[data-control="keyboard"] {--slot-size:48px;}
+  html[data-control="keyboard"] .skill {height:44px;}
+  html[data-control="keyboard"] .skill canvas {width:21px;height:21px;}
+  html[data-control="keyboard"] .skill span {font-size:9px;}
+}
+@media (max-width:430px) {
+  html[data-control="keyboard"] .action-belt {
+    --belt-height:102px;
+    width:max-content;
+    max-width:calc(100% - var(--hud-left) - var(--hud-right));
+  }
+  html[data-control="keyboard"] .skillbar {display:grid;grid-template-columns:repeat(4,var(--slot-size));}
+  html[data-control="keyboard"] .quick-items {bottom:calc(var(--hud-bottom) + 105px);}
+}
