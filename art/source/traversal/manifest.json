@@ -1,0 +1,1032 @@
+{
+  "schema_version": 1,
+  "generator": "OpenAI built-in ImageGen using actual Vân Du swordsman sheet and existing approved pixel UI icon atlas; original transparent source atlases preserved. Crop, alpha cleanup, nearest-neighbor scaling, hand-measured stable anchor placement only.",
+  "references": [
+    "art/source/swordsman-sheet.png",
+    "art/source/combat-loot/source/icons.png"
+  ],
+  "reference_sha256": {
+    "art/source/swordsman-sheet.png": "482f488fce73963bec4ae2cd1b2bb343395782475af7c051bf206453fd946d6a",
+    "art/source/combat-loot/source/icons.png": "227ed22c9790894a0f76f25edae5938cd63137aaf4fbb0a8ffdb5d1906d9fa8d"
+  },
+  "sources": [
+    {
+      "file": "source/horse.png",
+      "sha256": "293ae1d9c5481365051481b2fbc8177085ba97bd1f640c07c7feddf24c5a56d7",
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "file": "source/flying-sword.png",
+      "sha256": "1b16f6a665c75b79ec1bcebe511a98dd8d475827ab116403a72a41177043f855",
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "file": "source/mount-icons.png",
+      "sha256": "db505984346441c9524b5b45997cb9e9a683794924df86740ea41bdf2ada2d2c",
+      "dimensions": [
+        1774,
+        887
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "mount-horse",
+      "file": "mount-horse.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "source": "source/horse.png",
+      "sha256": "2747dbc8905c71986b9eac8682a5e7d72d3624e6e19f995905b10b0c2518f3a9",
+      "type": "mount-composite",
+      "collision": "none; art only",
+      "cell": [
+        96,
+        96
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "idle",
+        "travel-a",
+        "travel-b",
+        "travel-c"
+      ],
+      "ground_pivot_xy": [
+        48,
+        76
+      ],
+      "platform_pivot_xy": [
+        48,
+        76
+      ],
+      "native_altitude_px": 0,
+      "scale": 0.155,
+      "rendering": "nearest-neighbor",
+      "frames": [
+        {
+          "row": 0,
+          "col": 0,
+          "direction": "down",
+          "phase": "idle",
+          "source_bounds": [
+            102,
+            22,
+            243,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            173,
+            339
+          ],
+          "scaled_dims": [
+            22,
+            49
+          ],
+          "placement_xy": [
+            37,
+            27
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "direction": "down",
+          "phase": "travel-a",
+          "source_bounds": [
+            375,
+            22,
+            511,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            444,
+            339
+          ],
+          "scaled_dims": [
+            21,
+            49
+          ],
+          "placement_xy": [
+            37,
+            27
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "direction": "down",
+          "phase": "travel-b",
+          "source_bounds": [
+            625,
+            32,
+            761,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            693,
+            339
+          ],
+          "scaled_dims": [
+            21,
+            48
+          ],
+          "placement_xy": [
+            37,
+            28
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "direction": "down",
+          "phase": "travel-c",
+          "source_bounds": [
+            881,
+            25,
+            1013,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            949,
+            339
+          ],
+          "scaled_dims": [
+            20,
+            49
+          ],
+          "placement_xy": [
+            37,
+            27
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "direction": "left",
+          "phase": "idle",
+          "source_bounds": [
+            44,
+            381,
+            262,
+            660
+          ],
+          "source_ground_or_platform_anchor": [
+            168,
+            660
+          ],
+          "scaled_dims": [
+            34,
+            43
+          ],
+          "placement_xy": [
+            29,
+            33
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "left",
+          "phase": "travel-a",
+          "source_bounds": [
+            315,
+            382,
+            529,
+            659
+          ],
+          "source_ground_or_platform_anchor": [
+            434,
+            659
+          ],
+          "scaled_dims": [
+            33,
+            43
+          ],
+          "placement_xy": [
+            30,
+            33
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "direction": "left",
+          "phase": "travel-b",
+          "source_bounds": [
+            572,
+            385,
+            782,
+            659
+          ],
+          "source_ground_or_platform_anchor": [
+            684,
+            659
+          ],
+          "scaled_dims": [
+            33,
+            42
+          ],
+          "placement_xy": [
+            31,
+            34
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "direction": "left",
+          "phase": "travel-c",
+          "source_bounds": [
+            827,
+            385,
+            1047,
+            659
+          ],
+          "source_ground_or_platform_anchor": [
+            944,
+            659
+          ],
+          "scaled_dims": [
+            34,
+            42
+          ],
+          "placement_xy": [
+            30,
+            34
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "direction": "right",
+          "phase": "idle",
+          "source_bounds": [
+            63,
+            711,
+            277,
+            987
+          ],
+          "source_ground_or_platform_anchor": [
+            169,
+            987
+          ],
+          "scaled_dims": [
+            33,
+            43
+          ],
+          "placement_xy": [
+            32,
+            33
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "direction": "right",
+          "phase": "travel-a",
+          "source_bounds": [
+            326,
+            711,
+            535,
+            981
+          ],
+          "source_ground_or_platform_anchor": [
+            430,
+            981
+          ],
+          "scaled_dims": [
+            32,
+            42
+          ],
+          "placement_xy": [
+            32,
+            34
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "direction": "right",
+          "phase": "travel-b",
+          "source_bounds": [
+            587,
+            717,
+            795,
+            981
+          ],
+          "source_ground_or_platform_anchor": [
+            696,
+            981
+          ],
+          "scaled_dims": [
+            32,
+            41
+          ],
+          "placement_xy": [
+            31,
+            35
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "direction": "right",
+          "phase": "travel-c",
+          "source_bounds": [
+            837,
+            712,
+            1049,
+            980
+          ],
+          "source_ground_or_platform_anchor": [
+            943,
+            980
+          ],
+          "scaled_dims": [
+            33,
+            42
+          ],
+          "placement_xy": [
+            32,
+            34
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "direction": "up",
+          "phase": "idle",
+          "source_bounds": [
+            99,
+            1038,
+            229,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            164,
+            1361
+          ],
+          "scaled_dims": [
+            20,
+            50
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "direction": "up",
+          "phase": "travel-a",
+          "source_bounds": [
+            362,
+            1038,
+            490,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            426,
+            1361
+          ],
+          "scaled_dims": [
+            20,
+            50
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "direction": "up",
+          "phase": "travel-b",
+          "source_bounds": [
+            619,
+            1044,
+            747,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            684,
+            1361
+          ],
+          "scaled_dims": [
+            20,
+            49
+          ],
+          "placement_xy": [
+            38,
+            27
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "direction": "up",
+          "phase": "travel-c",
+          "source_bounds": [
+            873,
+            1038,
+            1006,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            940,
+            1361
+          ],
+          "scaled_dims": [
+            21,
+            50
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mount-flying-sword",
+      "file": "mount-flying-sword.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "source": "source/flying-sword.png",
+      "sha256": "f77a514943c7827cff498eed7a4416f71c55506aadb4fe2555b511105a473117",
+      "type": "mount-composite",
+      "collision": "none; art only",
+      "cell": [
+        96,
+        96
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "idle",
+        "travel-a",
+        "travel-b",
+        "travel-c"
+      ],
+      "ground_pivot_xy": [
+        48,
+        76
+      ],
+      "platform_pivot_xy": [
+        48,
+        60
+      ],
+      "native_altitude_px": 16,
+      "scale": 0.14,
+      "rendering": "nearest-neighbor",
+      "frames": [
+        {
+          "row": 0,
+          "col": 0,
+          "direction": "down",
+          "phase": "idle",
+          "source_bounds": [
+            104,
+            40,
+            219,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            162,
+            285
+          ],
+          "scaled_dims": [
+            16,
+            42
+          ],
+          "placement_xy": [
+            40,
+            26
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "direction": "down",
+          "phase": "travel-a",
+          "source_bounds": [
+            350,
+            45,
+            495,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            422,
+            285
+          ],
+          "scaled_dims": [
+            20,
+            41
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "direction": "down",
+          "phase": "travel-b",
+          "source_bounds": [
+            601,
+            49,
+            768,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            685,
+            285
+          ],
+          "scaled_dims": [
+            23,
+            41
+          ],
+          "placement_xy": [
+            36,
+            27
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "direction": "down",
+          "phase": "travel-c",
+          "source_bounds": [
+            889,
+            48,
+            1024,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            955,
+            285
+          ],
+          "scaled_dims": [
+            19,
+            41
+          ],
+          "placement_xy": [
+            39,
+            27
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "direction": "left",
+          "phase": "idle",
+          "source_bounds": [
+            50,
+            401,
+            235,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            140,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            38
+          ],
+          "placement_xy": [
+            35,
+            28
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "left",
+          "phase": "travel-a",
+          "source_bounds": [
+            317,
+            404,
+            503,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            420,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            37
+          ],
+          "placement_xy": [
+            34,
+            29
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "direction": "left",
+          "phase": "travel-b",
+          "source_bounds": [
+            586,
+            414,
+            774,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            685,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            36
+          ],
+          "placement_xy": [
+            34,
+            30
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "direction": "left",
+          "phase": "travel-c",
+          "source_bounds": [
+            855,
+            405,
+            1042,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            953,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            37
+          ],
+          "placement_xy": [
+            34,
+            29
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "direction": "right",
+          "phase": "idle",
+          "source_bounds": [
+            61,
+            754,
+            250,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            145,
+            982
+          ],
+          "scaled_dims": [
+            26,
+            38
+          ],
+          "placement_xy": [
+            36,
+            28
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "direction": "right",
+          "phase": "travel-a",
+          "source_bounds": [
+            321,
+            760,
+            508,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            407,
+            982
+          ],
+          "scaled_dims": [
+            26,
+            37
+          ],
+          "placement_xy": [
+            36,
+            29
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "direction": "right",
+          "phase": "travel-b",
+          "source_bounds": [
+            583,
+            768,
+            772,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            680,
+            982
+          ],
+          "scaled_dims": [
+            26,
+            36
+          ],
+          "placement_xy": [
+            34,
+            30
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "direction": "right",
+          "phase": "travel-c",
+          "source_bounds": [
+            853,
+            760,
+            1043,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            955,
+            982
+          ],
+          "scaled_dims": [
+            27,
+            37
+          ],
+          "placement_xy": [
+            34,
+            29
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "direction": "up",
+          "phase": "idle",
+          "source_bounds": [
+            96,
+            1082,
+            207,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            150,
+            1346
+          ],
+          "scaled_dims": [
+            16,
+            45
+          ],
+          "placement_xy": [
+            40,
+            23
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "direction": "up",
+          "phase": "travel-a",
+          "source_bounds": [
+            341,
+            1088,
+            481,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            411,
+            1347
+          ],
+          "scaled_dims": [
+            20,
+            44
+          ],
+          "placement_xy": [
+            38,
+            24
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "direction": "up",
+          "phase": "travel-b",
+          "source_bounds": [
+            599,
+            1088,
+            762,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            680,
+            1347
+          ],
+          "scaled_dims": [
+            23,
+            44
+          ],
+          "placement_xy": [
+            37,
+            24
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "direction": "up",
+          "phase": "travel-c",
+          "source_bounds": [
+            883,
+            1088,
+            1015,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            950,
+            1347
+          ],
+          "scaled_dims": [
+            18,
+            44
+          ],
+          "placement_xy": [
+            39,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icon-mount-horse",
+      "file": "ui/icon-mount-horse.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        82,
+        99,
+        406,
+        409
+      ],
+      "sha256": "d08676a417b0128fb016aecaca212ceb14f096c9650ba5a139e44848d1a486e1",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    },
+    {
+      "id": "icon-mount-flying-sword",
+      "file": "ui/icon-mount-flying-sword.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        506,
+        99,
+        811,
+        426
+      ],
+      "sha256": "361893914092dda493ae00864050f917c18d07637dccc82921430ca51d6a34cb",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    },
+    {
+      "id": "icon-mount",
+      "file": "ui/icon-mount.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        938,
+        123,
+        1269,
+        413
+      ],
+      "sha256": "b7a1be278862c4c1f7155a77c2658f73f6370511b7f3eddcb4ed711f15181f29",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    },
+    {
+      "id": "icon-dismount",
+      "file": "ui/icon-dismount.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        1391,
+        133,
+        1708,
+        400
+      ],
+      "sha256": "584d50470c94b82327b6ae4cf736283df8e8676a1342a156ef67811f15cb2260",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    },
+    {
+      "id": "item-mount_horse",
+      "file": "ui/item-mount_horse.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        61,
+        520,
+        383,
+        814
+      ],
+      "sha256": "3fbbdadb18709ad24810927c2111c69053fdc1965fad24267dc4dbe83f881425",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    },
+    {
+      "id": "item-flying_sword",
+      "file": "ui/item-flying_sword.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        506,
+        503,
+        815,
+        834
+      ],
+      "sha256": "27ccddb51b6a1b214d43b1d58a13774f1f80fccb723fa1458c1bd82b0f0d67cb",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    },
+    {
+      "id": "mount-horse-shadow",
+      "file": "mount-horse-shadow.png",
+      "width": 60,
+      "height": 14,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        953,
+        638,
+        1268,
+        712
+      ],
+      "sha256": "a7c0c47b72ae11c94c8de50caa36fa587fdcc5814e8459aa6ae711cea19a3866",
+      "type": "ground-shadow",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    },
+    {
+      "id": "mount-flying-sword-shadow",
+      "file": "mount-flying-sword-shadow.png",
+      "width": 48,
+      "height": 10,
+      "mode": "RGBA",
+      "source": "source/mount-icons.png",
+      "source_bounds": [
+        1431,
+        656,
+        1675,
+        702
+      ],
+      "sha256": "a8a376adebb725cad8cad4572f12e6bd6b926f240448ee6b7e6014bba5166c75",
+      "type": "ground-shadow",
+      "rendering": "nearest-neighbor",
+      "anchor": "center"
+    }
+  ]
+}

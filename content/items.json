@@ -1,14 +1,87 @@
 [
- {"id":"herb","name":"Thanh Linh Thảo","kind":"material","icon_key":"item-herb"},
- {"id":"ore","name":"Linh Thiết","kind":"material","icon_key":"item-ore"},
- {"id":"pill","name":"Hồi Xuân Đan","kind":"consumable","icon_key":"item-pill"},
- {"id":"boar_meat","name":"Thịt Sơn Trư","kind":"material","icon_key":"item-boar_meat"},
- {"id":"boar_bone","name":"Xương Sơn Trư","kind":"material","icon_key":"item-boar_bone"},
- {"id":"boar_tusk","name":"Nanh Sơn Trư","kind":"material","icon_key":"item-boar_tusk"},
- {"id":"spirit_stone","name":"Linh Thạch","kind":"currency","icon_key":"item-spirit_stone"},
- {"id":"demon_core","name":"Yêu Đan","kind":"material","icon_key":"item-demon_core"},
- {"id":"sword","name":"Thanh Phong Kiếm","kind":"equipment","icon_key":"item-sword"},
- {"id":"blade","name":"Trảm Phong Đao","kind":"equipment","icon_key":"item-blade"},
- {"id":"fan","name":"Linh Vũ Phiến","kind":"equipment","icon_key":"item-fan"},
- {"id":"seal","name":"Huyền Linh Ấn","kind":"equipment","icon_key":"item-seal"}
+ {
+  "id": "herb",
+  "name": "Thanh Linh Thảo",
+  "kind": "material",
+  "icon_key": "item-herb"
+ },
+ {
+  "id": "ore",
+  "name": "Linh Thiết",
+  "kind": "material",
+  "icon_key": "item-ore"
+ },
+ {
+  "id": "pill",
+  "name": "Hồi Xuân Đan",
+  "kind": "consumable",
+  "icon_key": "item-pill",
+  "quick_action": "use_item"
+ },
+ {
+  "id": "boar_meat",
+  "name": "Thịt Sơn Trư",
+  "kind": "material",
+  "icon_key": "item-boar_meat"
+ },
+ {
+  "id": "boar_bone",
+  "name": "Xương Sơn Trư",
+  "kind": "material",
+  "icon_key": "item-boar_bone"
+ },
+ {
+  "id": "boar_tusk",
+  "name": "Nanh Sơn Trư",
+  "kind": "material",
+  "icon_key": "item-boar_tusk"
+ },
+ {
+  "id": "spirit_stone",
+  "name": "Linh Thạch",
+  "kind": "currency",
+  "icon_key": "item-spirit_stone"
+ },
+ {
+  "id": "demon_core",
+  "name": "Yêu Đan",
+  "kind": "material",
+  "icon_key": "item-demon_core"
+ },
+ {
+  "id": "sword",
+  "name": "Thanh Phong Kiếm",
+  "kind": "equipment",
+  "icon_key": "item-sword"
+ },
+ {
+  "id": "blade",
+  "name": "Trảm Phong Đao",
+  "kind": "equipment",
+  "icon_key": "item-blade"
+ },
+ {
+  "id": "fan",
+  "name": "Linh Vũ Phiến",
+  "kind": "equipment",
+  "icon_key": "item-fan"
+ },
+ {
+  "id": "seal",
+  "name": "Huyền Linh Ấn",
+  "kind": "equipment",
+  "icon_key": "item-seal"
+ },
+ {
+  "id": "mount_horse",
+  "name": "Khế Ước Ngựa",
+  "kind": "mount",
+  "icon_key": "item-mount_horse"
+ },
+ {
+  "id": "flying_sword",
+  "name": "Phi Kiếm Ngự Hành",
+  "kind": "mount",
+  "icon_key": "item-flying_sword"
+ }
 ]

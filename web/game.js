@@ -1,3 +1,5 @@
+import { MountAnimationLibrary } from "./mount-animation.js";
+import { QuickTap } from "./quick-tap.js";
 import { AimGesture, castAimMode, isCastSlot, eligibleIds, nearestSelectable, autoAim, direction, previewGeometry, inBox } from "./combat-aim.js";
 import { GroundRasterStream, groundRenderPolicy } from "./ground-raster-stream.js";
 import { drawStaticOutdoorGround, outdoorAssetFiles } from "./outdoor-ground.js";
@@ -33,6 +35,53 @@ function loadUiSettings() {
     return settings;
 }
 const uiSettings = loadUiSettings();
+const loadoutKey = "1w-mobile-loadout-v1";
+const loadoutSlots = ["kick", "q", "e", "r", "x"];
+const defaultLoadout = ["kick", "q", "e", "r"];
+function loadLoadout() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(loadoutKey) || "null");
+        if (Array.isArray(saved) && saved.length === 4 && saved.every(x => x === "" || loadoutSlots.includes(x)) && new Set(saved.filter(Boolean)).size === saved.filter(Boolean).length)
+            return saved;
+    }
+    catch { }
+    return [...defaultLoadout];
+}
+let mobileLoadout = loadLoadout();
+function usableLoadout(id) {
+    if (!id)
+        return false;
+    const row = currentTechnique(id);
+    return !!row?.learned && row.available && !(id === "q" && isUnarmed());
+}
+function effectiveLoadout() {
+    const result = mobileLoadout.map(id => usableLoadout(id) ? id : "");
+    mobileLoadout.forEach((id, i) => {
+        if (id === "q" && !result[i]) {
+            const spare = loadoutSlots.find(v => usableLoadout(v) && !result.includes(v));
+            if (spare)
+                result[i] = spare;
+        }
+    });
+    return result;
+}
+function setLoadout(index, id) {
+    if (id && !usableLoadout(id))
+        return;
+    cancelCombatAim();
+    const duplicate = id ? mobileLoadout.indexOf(id) : -1;
+    if (duplicate >= 0 && duplicate !== index)
+        mobileLoadout[duplicate] = mobileLoadout[index];
+    mobileLoadout[index] = id;
+    try {
+        localStorage.setItem(loadoutKey, JSON.stringify(mobileLoadout));
+    }
+    catch { }
+    hotbarLegend = "";
+    loadoutSignature = "";
+    updateHotbar();
+    refreshSkills();
+}
 const $ = (id) => document.getElementById(id);
 const cv = $("game"), ctx = cv.getContext("2d");
 const worldLighting = new WorldLighting();
@@ -102,6 +151,7 @@ const sceneAssetNames = new Set([
     "prop-lantern",
     "prop-dummy",
     "prop-gate",
+    "prop-seam-gate",
     "prop-herb",
     "prop-ore",
     "prop-altar",
@@ -728,7 +778,21 @@ function drawMob(c, m) {
         fill(c, x - 12, y - 32, (24 * m.hp) / m.max_hp, 1, "#d07a66");
     }
 }
-function drawChar(c, x, y, p, moving, strike) {
+const mountAnimations = new MountAnimationLibrary();
+function drawChar(c, x, y, p, moving, strike, traversal) {
+    const mount = mountAnimations.draw(c, x, y, traversal, p.facing, moving, now);
+    if (mount) {
+        cv.dataset.playerMountMode = mount.mode;
+        cv.dataset.playerMountFrame = String(mount.frame);
+        cv.dataset.playerMountFacing = mount.facing;
+        cv.dataset.playerMountAltitude = String(mount.altitudePx);
+        cv.dataset.playerMountGroundY = String(Math.round(y));
+        cv.dataset.playerMountPlatformY = String(mount.platformY);
+        cv.dataset.playerMountShadow = String(mount.shadowDrawn);
+        return;
+    }
+    if (traversal?.mode && traversal.mode !== "ground")
+        strike = null;
     const xx = Math.round(x), yy = Math.round(y);
     poly(c, [
         [xx - 10, yy - 1],
@@ -938,8 +1002,13 @@ function effect(c, e) {
     }
     c.restore();
 }
+let lastCanvasViewport = "";
 function resize() {
     const r = cv.getBoundingClientRect();
+    const nextViewport = r.width + "x" + r.height;
+    if (lastCanvasViewport && lastCanvasViewport !== nextViewport && ready)
+        cancelViewportInput();
+    lastCanvasViewport = nextViewport;
     const exterior = !!state?.exterior;
     pxScale = r.width >= 1100 ? (exterior ? 1.8 : 2.3) : r.width >= 700 ? (exterior ? 1.7 : 2) : 1.5;
     if (world?.interior) {
@@ -1003,10 +1072,10 @@ function reportFps(t) {
     if (pos)
         setAttr(pos, "title", `${cv.dataset.worldClock || ""} · ${lastFps} FPS`);
 }
-// Keep the stable POI identity in domain/content and migration. Only hide the
-// old duplicate return-gate artwork/label: it is not an outdoor portal.
+// Keep both stable legacy POI identities in domain/content and migration.
+// A walk seam is not a portal, so draw its one visual landmark separately.
 function hideLegacySeamAnchor(p) {
-    return !!state?.exterior && p.zone_id === "thanh_khe_ngoai_vuc" && p.id === "field_west_gate";
+    return !!state?.exterior && ((p.zone_id === "thanh_khe_ngoai_vuc" && p.id === "field_west_gate") || (p.zone_id === "thanh_khe_thon" && p.id === "world_gate"));
 }
 function render(t) {
     now = t;
@@ -1040,6 +1109,13 @@ function render(t) {
         delete cv.dataset.playerAttackFacing;
         delete cv.dataset.playerAttackId;
         delete cv.dataset.playerAttackKind;
+        delete cv.dataset.playerMountMode;
+        delete cv.dataset.playerMountFrame;
+        delete cv.dataset.playerMountFacing;
+        delete cv.dataset.playerMountAltitude;
+        delete cv.dataset.playerMountGroundY;
+        delete cv.dataset.playerMountPlatformY;
+        delete cv.dataset.playerMountShadow;
         centerWorldCamera();
         ctx.fillStyle = world.interior ? "#242523" : "#263433";
         ctx.fillRect(0, 0, viewW, viewH);
@@ -1165,13 +1241,31 @@ function render(t) {
             if (visiblePoint(p[0], p[1] + 9))
                 layers.push({ y: p[1] + 9, fn: () => tree(ctx, p[0], p[1], i) });
         });
+        // The shared road is continuous, not a pair of doors. The single gate
+        // belongs to the authored seam line, not either legacy POI approximation.
+        const seam = state.exterior && stream.manifest?.links?.find(l => l.id === "thanh_khe_east" && l.travel_mode === "walk_seam" && l.status === "active" && l.ends.every(e => stream.zones.some(z => z.zone_id === e.zone_id)));
+        if (seam && seam.global_seam_x !== undefined && seam.corridor_y) {
+            const x = seam.global_seam_x, y = seam.corridor_y[1] + 4;
+            if (visiblePoint(x, y, 130))
+                layers.push({ y, fn: () => asset(ctx, "prop-seam-gate", x, y) });
+        }
         props.forEach((p) => {
             if (p.kind === "interior-rug")
                 return;
             if (visiblePoint(p.x, p.y))
                 layers.push({
                     y: p.y,
-                    fn: () => asset(ctx, `prop-${p.kind}`, p.x, p.y, p.art_width),
+                    fn: () => {
+                        if (p.kind === "village-fence-h" && (p.art_width ?? 96) <= 32) {
+                            const im = sceneArt("prop-village-fence-short");
+                            if (im?.complete && im.naturalWidth) {
+                                const w = p.art_width ?? 32, h = 28;
+                                ctx.drawImage(im, Math.round(p.x - w / 2), Math.round(p.y - h + 1), w, h);
+                            }
+                        }
+                        else
+                            asset(ctx, `prop-${p.kind}`, p.x, p.y, p.art_width);
+                    },
                 });
         });
         pois.forEach((p) => {
@@ -1265,7 +1359,7 @@ function render(t) {
         }
         layers.push({
             y: shownY,
-            fn: () => drawChar(ctx, shownX, shownY, state.player, moving, renderedStrike),
+            fn: () => drawChar(ctx, shownX, shownY, state.player, moving, renderedStrike, state.traversal),
         });
         layers.sort((a, b) => a.y - b.y).forEach((l) => l.fn());
         cv.dataset.visibleSprites = String(layers.length);
@@ -1436,9 +1530,9 @@ for (const type of [
     uiIconImages[type] = im;
     im.addEventListener("load", () => icons(document));
 }
-const itemUiIcons = new Set(["item-boar_meat", "item-boar_bone", "item-boar_tusk", "item-spirit_stone", "item-demon_core"]);
+const itemUiIcons = new Set(["item-boar_meat", "item-boar_bone", "item-boar_tusk", "item-spirit_stone", "item-demon_core", "item-mount_horse", "item-flying_sword"]);
 function extraUiIcon(type) {
-    if (!itemUiIcons.has(type) && !["punch", "kick", "storage-pouch", "storage-ring", "storage-space"].includes(type))
+    if (!itemUiIcons.has(type) && !["punch", "kick", "storage-pouch", "storage-ring", "storage-space", "mount", "dismount", "mount-horse", "mount-flying-sword"].includes(type))
         return;
     if (!uiIconImages[type]) {
         const im = new Image();
@@ -1618,6 +1712,12 @@ const skillInfo = () => {
             duration: 0.8,
             description: "Lướt theo hướng di chuyển (Space), tiêu hao thể lực; né đòn trong thời gian ngắn.",
         },
+        mount: {
+            name: state.traversal?.mode && state.traversal.mode !== "ground" ? "Xuống" : "Ngự",
+            key: "V", icon: state.traversal?.mode && state.traversal.mode !== "ground" ? "dismount" : "mount",
+            cd: "none", duration: 1,
+            description: state.traversal?.reason || "Ngự cưỡi thú hoặc ngự kiếm đã chọn. Chọn trong bảng Kỹ năng.",
+        },
         pill: {
             name: "Hồi Xuân",
             key: "1",
@@ -1746,26 +1846,34 @@ function setMeter(id, v, max, t) {
     setText($(id + "Text"), t);
 }
 let logId = -1, hotbarLegend = "";
-const skillButtons = Array.from(document.querySelectorAll(".skill"));
+const skillButtons = Array.from(document.querySelectorAll(".skill[data-skill]"));
 function updateHotbar() {
     const defs = skillInfo();
+    const touch = touchMode(), arc = effectiveLoadout(), mounted = state.traversal?.mode !== undefined && state.traversal.mode !== "ground";
     const currentLegend = JSON.stringify([
-        state.player.equipped_weapon, state.player.learned_skills, document.documentElement.dataset.control,
+        state.player.equipped_weapon, state.player.learned_skills, document.documentElement.dataset.control, arc, state.traversal?.mode, state.traversal?.selected, state.traversal?.can_toggle, state.traversal?.reason,
         state.techniques?.map(t => [t.id, t.label, t.learned, t.available, t.cost, t.cooldown_seconds]),
     ]);
     if (currentLegend !== hotbarLegend) {
         hotbarLegend = currentLegend;
         for (const el of skillButtons) {
-            const id = el.dataset.skill || "strike", def = defs[id], active = learned(id);
-            if (id === "kick")
-                el.hidden = false;
-            if (id === "q")
-                el.hidden = isUnarmed();
+            const id = el.dataset.skill || "strike", def = defs[id], active = id === "mount" ? !!state.traversal?.can_toggle : learned(id);
+            const arcIndex = arc.indexOf(id);
+            el.hidden = id === "pill" || (touch && loadoutSlots.includes(id) && arcIndex < 0) || (!touch && id === "q" && isUnarmed());
+            if (touch && arcIndex >= 0)
+                el.dataset.arc = String(arcIndex);
+            else
+                delete el.dataset.arc;
+            el.disabled = id === "mount" ? !state.traversal?.can_toggle : !!mounted;
+            if (id === "mount")
+                el.classList.toggle("mount-active", !!mounted);
             el.classList.toggle("locked", !active);
             setAttr(el, "aria-label", active
                 ? `${def.name} · ${def.key}`
                 : `${def.name} · Chưa học, mở bảng kỹ năng`);
-            el.title = active ? def.description : "Chưa học. Mở bảng kỹ năng để học.";
+            el.title = id === "mount" ? def.description : mounted ? "Xuống ngựa/kiếm trước khi chiến đấu." : active ? def.description : "Chưa học. Mở bảng kỹ năng để học.";
+            if (id === "mount")
+                setAttr(el, "aria-label", def.name + " (V) · " + def.description);
             const canvas = el.querySelector("canvas[data-icon]");
             canvas.dataset.icon = def.icon || "";
             canvas.hidden = !def.icon;
@@ -1773,7 +1881,7 @@ function updateHotbar() {
                 drawIcon(canvas.getContext("2d"), def.icon);
             if (id !== "pill") {
                 const mobilePrimary = id === "strike" && document.documentElement.dataset.control === "touch" && !isUnarmed();
-                const label = mobilePrimary ? weaponName(state.player.equipped_weapon) : def.name;
+                const label = mobilePrimary ? weaponName(state.player.equipped_weapon) : touch && id === "dodge" ? "Lướt" : def.name;
                 setText(el.querySelector("span"), label);
                 if (mobilePrimary)
                     setAttr(el, "aria-label", `${label} · Đánh thường`);
@@ -1782,6 +1890,10 @@ function updateHotbar() {
             if (lock)
                 lock.hidden = active;
         }
+    }
+    for (const el of document.querySelectorAll("[data-empty-arc]")) {
+        el.hidden = !touch || !!arc[Number(el.dataset.emptyArc)];
+        el.disabled = !!mounted;
     }
     for (const el of skillButtons) {
         const def = defs[el.dataset.skill || "strike"];
@@ -1793,6 +1905,74 @@ function updateHotbar() {
         setText(cd, rem > 0.2 ? rem.toFixed(1) : "");
     }
 }
+let quickSignature = "", quickPending = false;
+const quickContacts = new Set();
+function refreshQuickItems() {
+    const rail = $("quickItems"), list = $("quickItemsList");
+    const items = (state.item_catalog ?? []).filter(it => it.quick_action === "use_item" && Number(state.player.inventory[it.id] ?? 0) > 0);
+    rail.hidden = items.length === 0;
+    const mounted = state.traversal?.mode && state.traversal.mode !== "ground";
+    const signature = JSON.stringify([items.map(it => [it.id, it.name, state.player.inventory[it.id]]), state.player.alive, mounted, quickPending]);
+    if (signature === quickSignature)
+        return;
+    quickSignature = signature;
+    for (const contact of quickContacts)
+        contact.cancel();
+    quickContacts.clear();
+    list.replaceChildren();
+    for (const it of items) {
+        const info = catalogInfo(it.id), button = document.createElement("button");
+        button.type = "button";
+        button.className = "quick-item";
+        const count = state.player.inventory[it.id] ?? 0;
+        const reason = !state.player.alive ? "Cần hồi sinh" : mounted ? "Xuống ngựa/kiếm để dùng" : quickPending ? "Đang dùng" : "";
+        button.disabled = !!reason;
+        button.title = it.name + " · " + count + (reason ? " · " + reason : "");
+        button.setAttribute("aria-label", button.title);
+        if (info.icon) {
+            const icon = document.createElement("canvas");
+            icon.width = 28;
+            icon.height = 28;
+            icon.dataset.icon = info.icon;
+            drawIcon(icon.getContext("2d"), info.icon);
+            button.append(icon);
+        }
+        const label = document.createElement("span");
+        label.textContent = it.name;
+        const amount = document.createElement("b");
+        amount.textContent = String(count);
+        button.append(label, amount);
+        const tap = new QuickTap(), viewport = () => innerWidth + "x" + innerHeight;
+        quickContacts.add(tap);
+        button.addEventListener("pointerdown", e => {
+            if (!aimActive() && e.button === 0)
+                tap.start(e.pointerId, e.clientX, e.clientY, state.world_id, viewport(), performance.now());
+        });
+        button.addEventListener("pointermove", e => tap.move(e.pointerId, e.clientX, e.clientY));
+        button.addEventListener("pointerup", e => tap.release(e.pointerId, e.clientX, e.clientY));
+        button.addEventListener("pointercancel", e => tap.cancel(e.pointerId));
+        button.onclick = async (e) => {
+            const pointer = e.pointerType;
+            const fromTouch = e.sourceCapabilities?.firesTouchEvents;
+            const keyboard = e.detail === 0 && !pointer && !fromTouch;
+            if (!keyboard && !tap.commit(pointer ? e.pointerId : undefined, state.world_id, viewport(), performance.now()))
+                return;
+            if (aimActive() || panel || worldMapDialog.open || zoneLoading || quickPending || button.disabled)
+                return;
+            quickPending = true;
+            refreshQuickItems();
+            await send({ type: "use_item", item: it.id });
+            quickPending = false;
+            refreshQuickItems();
+        };
+        list.append(button);
+    }
+}
+$("quickItemsToggle").onclick = () => {
+    const list = $("quickItemsList"), open = list.hidden;
+    list.hidden = !open;
+    setAttr($("quickItemsToggle"), "aria-expanded", String(open));
+};
 function hud() {
     const p = state.player;
     setText($("playerName"), p.name);
@@ -1821,7 +2001,8 @@ function hud() {
         setText($("worldClock"), clock.compact);
         setAttr($("worldClock"), "aria-label", clock.full);
     }
-    const nearby = nearbyTarget(), target = nearby?.object;
+    const mounted = !!state.traversal?.mode && state.traversal.mode !== "ground";
+    const nearby = mounted ? undefined : nearbyTarget(), target = nearby?.object;
     $("context").hidden = !target;
     $("context").dataset.ground = String(nearby?.kind === "loot" || nearby?.kind === "corpse");
     const interactText = nearby?.kind === "loot" ? "Nhặt" :
@@ -1833,8 +2014,9 @@ function hud() {
                     : nearby?.kind === "poi" && nearby.object.kind === "rest"
                         ? (p.resting ? "Ngừng nghỉ" : "Nghỉ ngơi")
                         : "Tương tác";
-    setText($("mobileInteract"), interactText);
-    setAttr($("mobileInteract"), "aria-label", nearby?.kind === "loot" || nearby?.kind === "corpse" ? interactText : target && "name" in target ? `${interactText}: ${target.name}` : interactText);
+    $("mobileInteract").disabled = mounted;
+    setText($("mobileInteract"), mounted ? "Xuống để tương tác" : interactText);
+    setAttr($("mobileInteract"), "aria-label", mounted ? "Xuống ngựa hoặc kiếm để tương tác" : nearby?.kind === "loot" || nearby?.kind === "corpse" ? interactText : target && "name" in target ? `${interactText}: ${target.name}` : interactText);
     if (nearby?.kind === "loot") {
         setText($("contextName"), "Nhặt vật phẩm");
         setText($("contextDesc"), describeLoot(nearby.object.payload, state.item_catalog ?? []));
@@ -1876,6 +2058,7 @@ function hud() {
         logs.scrollTop = logs.scrollHeight;
     }
     updateHotbar();
+    refreshQuickItems();
     if (panel === "cult") {
         setWidth($("pCult"), (p.cultivation / state.breakthrough_need) * 100);
         setText($("pCultText"), `${p.cultivation.toFixed(1)} / ${state.breakthrough_need}`);
@@ -1885,8 +2068,10 @@ function hud() {
     }
     if (panel === "cult")
         refreshPotential();
-    if (panel === "skill")
+    if (panel === "skill") {
         refreshSkills();
+        refreshTraversal();
+    }
     if (panel === "inventory")
         refreshInventory();
     if (panel === "craft")
@@ -1910,7 +2095,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
     mini.title = "Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-    document.title = `1W Alpha 0.11.0 · ${world.name}`;
+    document.title = `1W Alpha 0.12.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -1950,6 +2135,13 @@ function beginZoneLoad() {
     delete cv.dataset.playerAttackFacing;
     delete cv.dataset.playerAttackId;
     delete cv.dataset.playerAttackKind;
+    delete cv.dataset.playerMountMode;
+    delete cv.dataset.playerMountFrame;
+    delete cv.dataset.playerMountFacing;
+    delete cv.dataset.playerMountAltitude;
+    delete cv.dataset.playerMountGroundY;
+    delete cv.dataset.playerMountPlatformY;
+    delete cv.dataset.playerMountShadow;
     zoneLoading = true;
     zoneEpoch++;
     stream.abort();
@@ -2056,7 +2248,7 @@ function send(cmd, silent = false) {
     const next = commandTail.then(async () => {
         if (epoch !== zoneEpoch || zoneLoading)
             return false;
-        if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse"].includes(cmd.type))
+        if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse", "use_item", "mount", "equip_mount"].includes(cmd.type))
             return false;
         // A map view only allows zero movement commands (also used to poll state).
         if (worldMapDialog.open &&
@@ -2176,6 +2368,11 @@ function aimedPointer() { return { mode: "pointer", ...aimTarget() }; }
 function validCastSlot(slot, notify = true) {
     if (!ready || zoneLoading || worldMapDialog.open || !state.player.alive)
         return false;
+    if (state.traversal?.mode && state.traversal.mode !== "ground") {
+        if (notify)
+            showToast("Xuống ngựa/kiếm trước khi chiến đấu.");
+        return false;
+    }
     if (slot === "q" && isUnarmed()) {
         if (notify)
             showToast("Trang bị vũ khí để dùng kỹ năng Q.");
@@ -2266,6 +2463,19 @@ function sendCast(slot, aim) {
 function useSkill(s, aim, source = "pointer") {
     if (!ready || zoneLoading || !state.player.alive || worldMapDialog.open)
         return;
+    if (s === "mount") {
+        if (state.traversal?.can_toggle) {
+            cancelCombatAim();
+            void send({ type: "mount" });
+        }
+        else
+            showToast(state.traversal?.reason || "Chọn phương tiện tại Chân dung → Kỹ năng.");
+        return;
+    }
+    if (state.traversal?.mode && state.traversal.mode !== "ground") {
+        showToast("Xuống ngựa/kiếm trước khi chiến đấu.");
+        return;
+    }
     if (isCastSlot(s)) {
         sendCast(s, aim ?? defaultCastAim(s, source));
         return;
@@ -2373,6 +2583,10 @@ function drawCombatAim(c) {
 async function interact() {
     if (!ready || zoneLoading)
         return;
+    if (state.traversal?.mode && state.traversal.mode !== "ground") {
+        showToast("Xuống ngựa hoặc kiếm để tương tác.");
+        return;
+    }
     const nearby = nearbyTarget();
     if (!nearby) {
         showToast("Đến gần vật phẩm, xác yêu thú, NPC hoặc tài nguyên để tương tác.");
@@ -2999,6 +3213,7 @@ let techniqueSignature = "";
 function refreshSkills() {
     if (panel !== "skill")
         return;
+    refreshLoadout();
     const p = state.player, defs = skillInfo();
     setText($("pWeapon"), weaponName(p.equipped_weapon));
     setText($("pWeaponXp"), String(p.weapon_xp?.[p.equipped_weapon] || 0));
@@ -3046,12 +3261,90 @@ function refreshSkills() {
         }
     }
 }
+let loadoutSignature = "", traversalSignature = "";
+function refreshLoadout() {
+    const controls = $("mobileLoadout");
+    if (!controls)
+        return;
+    const choices = loadoutSlots.filter(usableLoadout), defs = skillInfo(), actual = effectiveLoadout();
+    const signature = JSON.stringify([mobileLoadout, actual, choices.map(v => [v, defs[v].name])]);
+    if (signature === loadoutSignature)
+        return;
+    loadoutSignature = signature;
+    controls.replaceChildren();
+    for (let i = 0; i < 4; i++) {
+        const label = document.createElement("label");
+        label.className = "loadout-row";
+        label.textContent = "Ô " + (i + 1);
+        const select = document.createElement("select");
+        select.setAttribute("aria-label", "Kỹ năng ô " + (i + 1));
+        select.append(new Option("Để trống", ""));
+        for (const value of choices)
+            select.append(new Option(defs[value].name, value));
+        select.value = actual[i];
+        select.onchange = () => setLoadout(i, select.value);
+        label.append(select);
+        controls.append(label);
+    }
+}
+let mountPending = false;
+function refreshTraversal() {
+    const root = $("traversalOptions");
+    if (!root)
+        return;
+    const t = state.traversal;
+    const signature = JSON.stringify([t?.mode, t?.selected, t?.reason, t?.options, mountPending]);
+    if (signature === traversalSignature)
+        return;
+    traversalSignature = signature;
+    root.replaceChildren();
+    const status = document.createElement("p");
+    status.textContent = t ? ("Hiện tại: " + (t.mode === "ground" ? "Đi bộ" : t.options.find(o => o.kind === t.mode)?.name ?? t.mode) + (t.reason ? " · " + t.reason : "")) : "Phiên bản này chưa hỗ trợ phương tiện.";
+    root.append(status);
+    for (const o of t?.options ?? []) {
+        const row = document.createElement("div");
+        row.className = "mount-option";
+        const icon = document.createElement("canvas");
+        icon.width = 40;
+        icon.height = 40;
+        icon.dataset.icon = o.kind === "horse" ? "mount-horse" : "mount-flying-sword";
+        drawIcon(icon.getContext("2d"), icon.dataset.icon);
+        const txt = document.createElement("div");
+        const name = document.createElement("b");
+        name.textContent = o.name;
+        const detail = document.createElement("p");
+        detail.textContent = o.owned ? (o.unlocked ? "Đã sở hữu" : "Chưa đạt cảnh giới yêu cầu " + o.realm_required) : (o.price_stones > 0 ? o.price_stones + " linh thạch" : o.recipe_ore + " quặng");
+        txt.append(name, detail);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = t?.selected === o.kind ? "Đã chọn" : o.owned ? "Chọn" : o.kind === "horse" ? "Mua" : "Luyện";
+        button.disabled = mountPending || (o.owned ? (!o.can_select || t?.selected === o.kind) : !o.can_acquire);
+        button.onclick = async () => {
+            if (button.disabled || mountPending)
+                return;
+            mountPending = true;
+            refreshTraversal();
+            const ok = await send(o.owned ? { type: "equip_mount", mount: o.kind } : o.kind === "horse" ? { type: "trade", action: "buy_horse" } : { type: "craft", recipe: "flying_sword" });
+            mountPending = false;
+            refreshTraversal();
+            if (ok)
+                showToast(state.last_message);
+        };
+        row.append(icon, txt, button);
+        root.append(row);
+    }
+}
 function initSkills() {
     $("panelBody").innerHTML =
         `<div class="section"><div class="row"><span>Vũ khí</span><b id="pWeapon"></b></div><div class="row"><span>Thuần thục vũ khí</span><b id="pWeaponXp"></b></div><div class="row"><span>Linh thạch</span><b id="pSkillStones"></b></div><p>Học kỹ năng tự do, mỗi kỹ thuật tăng thuần thục riêng khi sử dụng thành công. Tiềm năng được cộng ở bảng Tu luyện.</p></div>
+  <div class="section"><h3>Bốn ô chiêu (điện thoại)</h3><p>Chọn chiêu đã học. Ô trống mở bảng này. Đổi ô không đổi phím PC.</p><div id="mobileLoadout"></div></div>
+  <div class="section"><h3>Ngự · V</h3><p>Chọn phương tiện đã sở hữu. Đứng cạnh nơi mua hoặc luyện đúng yêu cầu.</p><div id="traversalOptions"></div></div>
   <div id="skillList">${["strike", "kick", "q", "e", "r", "x"].map(id => `<div class="section skill-entry" id="skill-entry-${id}"><h3 id="skill-name-${id}"></h3><p id="skill-desc-${id}"></p><p id="skill-xp-${id}"></p>${["r", "x"].includes(id) ? `<button type="button" id="learn-${id}" data-learn="${id}">Học</button>` : ""}</div>`).join("")}</div>
   <div class="section" id="otherTechniques" hidden></div><div class="section"><h3>Thân pháp</h3><p>Space · Lướt theo hướng di chuyển, tiêu hao thể lực.</p><p id="learnStatus" role="status" aria-live="polite"></p></div>`;
     techniqueSignature = "";
+    loadoutSignature = "";
+    traversalSignature = "";
+    refreshTraversal();
     for (const btn of $("skillList").querySelectorAll("button[data-learn]"))
         btn.onclick = async () => {
             const skill = btn.dataset.learn;
@@ -3252,8 +3545,8 @@ function initGuide() {
     <div id="guideControls">
       <div class="section">
         <h3>Điều khiển</h3>
-        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt. Q, E, R, X dùng kỹ năng; Shift + chuột trái lên mục tiêu hợp lệ để khóa/bỏ khóa. Q/E/R/X ngắm chuột hoặc tùy chọn tự chọn địch trong Cài đặt; có thể giữ phím ngắm rồi thả. T vận công, M hoặc nhấn minimap để mở bản đồ. Lưu thủ công tại Chân dung → Cài đặt.</p>
-        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và Cước pháp để đánh. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt, V ngự/xuống, 1 dùng Hồi Xuân Đan. Q, E, R, X dùng kỹ năng; Shift + chuột trái lên mục tiêu hợp lệ để khóa/bỏ khóa. Q/E/R/X ngắm chuột hoặc tùy chọn tự chọn địch trong Cài đặt; có thể giữ phím ngắm rồi thả. T vận công, M hoặc nhấn minimap để mở bản đồ. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và bốn ô chiêu tùy chọn. Lướt và Ngự là hai nút riêng; chọn phương tiện và chiêu ở Chân dung → Kỹ năng; dùng Hồi Xuân trong Hành trang. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
       </div>
       <div class="section">
         <h3>Chơi theo cách của bạn</h3>
@@ -3303,6 +3596,38 @@ async function saveCharacter() {
     if (ok)
         showToast("Đã lưu nhân vật.");
 }
+function refreshFullscreenSetting(message = "") {
+    const button = $("fullscreenBtn"), status = $("fullscreenStatus");
+    if (!button || !status)
+        return;
+    const active = !!document.fullscreenElement;
+    const supported = active ? typeof document.exitFullscreen === "function" :
+        document.fullscreenEnabled && typeof document.documentElement.requestFullscreen === "function";
+    button.disabled = !supported;
+    setText(button, active ? "Thoát toàn màn hình" : "Toàn màn hình");
+    setText(status, message || (!supported ? "Trình duyệt này không hỗ trợ toàn màn hình. Bạn vẫn có thể xoay điện thoại bình thường." : active ? "Đang sử dụng toàn màn hình; xoay máy để đổi bố cục." : "Xoay điện thoại theo ý muốn; không khóa hướng màn hình."));
+}
+async function toggleFullscreen() {
+    // Browser permission requires this call directly from the player's click.
+    try {
+        if (document.fullscreenElement) {
+            if (typeof document.exitFullscreen !== "function")
+                return refreshFullscreenSetting("Không thể thoát bằng nút này. Dùng điều khiển của trình duyệt.");
+            await document.exitFullscreen();
+        }
+        else {
+            if (!document.fullscreenEnabled || typeof document.documentElement.requestFullscreen !== "function")
+                return refreshFullscreenSetting();
+            await document.documentElement.requestFullscreen();
+        }
+        refreshFullscreenSetting();
+    }
+    catch {
+        refreshFullscreenSetting("Trình duyệt không cho đổi toàn màn hình. Bạn vẫn có thể xoay điện thoại.");
+    }
+}
+document.addEventListener("fullscreenchange", () => { refreshFullscreenSetting(); if (ready)
+    cancelViewportInput(); });
 function initSettings() {
     $("panelBody").innerHTML = `
     <div class="section ui-settings">
@@ -3327,6 +3652,10 @@ function initSettings() {
         <div><b id="autoAimLabel">Tự chọn địch (PC)</b><p>Chỉ áp dụng cho phím kỹ năng thi triển nhanh; chuột vẫn ngắm thủ công.</p></div>
         <button type="button" data-ui-setting="keyboardAutoAim" aria-labelledby="autoAimLabel"></button>
       </div>
+      <div class="ui-setting">
+        <div><b>Toàn màn hình</b><p id="fullscreenStatus" role="status"></p></div>
+        <button id="fullscreenBtn" type="button">Toàn màn hình</button>
+      </div>
       <p id="uiSettingsStatus" class="ui-settings-status" role="status">Tùy chọn chỉ áp dụng trên trình duyệt này.</p>
     </div>
     <div class="section ui-settings">
@@ -3337,6 +3666,8 @@ function initSettings() {
       </div>
       <p id="manualSaveStatus" class="ui-settings-status" role="status"></p>
     </div>`;
+    $("fullscreenBtn").onclick = toggleFullscreen;
+    refreshFullscreenSetting();
     const save = $("saveBtn");
     save.disabled = manualSavePending;
     save.onclick = saveCharacter;
@@ -3505,6 +3836,7 @@ window.addEventListener("keydown", (e) => {
         "j",
         "t",
         "1",
+        "v",
         "escape",
     ].includes(k))
         e.preventDefault();
@@ -3554,6 +3886,9 @@ window.addEventListener("keydown", (e) => {
         case "t":
             void send({ type: "meditate", active: !state.player.meditating });
             break;
+        case "v":
+            useSkill("mount");
+            break;
         case "1":
             useSkill("pill");
             break;
@@ -3577,16 +3912,10 @@ window.addEventListener("keyup", (e) => {
     if (keys.delete(k))
         void sendInput();
 });
-window.addEventListener("blur", () => {
-    cancelCombatAim();
-    keys.clear();
-    resetJoystick();
-});
+window.addEventListener("blur", () => cancelViewportInput());
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-        cancelCombatAim();
-        keys.clear();
-        resetJoystick();
+        cancelViewportInput();
     }
 });
 function readMouse(e) {
@@ -3625,10 +3954,23 @@ cv.addEventListener("pointerdown", e => {
     }
 });
 cv.addEventListener("contextmenu", e => e.preventDefault());
+for (const el of document.querySelectorAll("[data-empty-arc]"))
+    el.onclick = () => openPanel("skill");
 for (const el of skillButtons) {
     const slot = el.dataset.skill ?? "strike";
     if (!isCastSlot(slot)) {
-        el.onclick = () => useSkill(slot);
+        let pressedEpoch = -1;
+        el.addEventListener("pointerdown", () => { pressedEpoch = viewportInputEpoch; });
+        el.addEventListener("pointercancel", () => { pressedEpoch = -1; });
+        el.onclick = e => {
+            const pointer = e.pointerType;
+            const fromTouch = e.sourceCapabilities?.firesTouchEvents;
+            const keyboard = e.detail === 0 && !pointer && !fromTouch;
+            if (!keyboard && pressedEpoch !== viewportInputEpoch)
+                return;
+            pressedEpoch = -1;
+            useSkill(slot);
+        };
         continue;
     }
     el.addEventListener("pointerdown", e => {
@@ -3726,6 +4068,23 @@ function resetJoystick(pointer, notify = true) {
     if (notify)
         void sendInput();
 }
+let viewportInputEpoch = 0;
+function cancelViewportInput() {
+    viewportInputEpoch++;
+    cancelCombatAim();
+    for (const contact of quickContacts)
+        contact.cancel();
+    mouseKnown = false;
+    const moving = keys.size > 0 || joystick.pointer !== null || !!joystick.dx || !!joystick.dy;
+    keys.clear();
+    resetJoystick(undefined, moving);
+}
+const viewportChanged = () => { if (ready)
+    cancelViewportInput(); };
+window.addEventListener("resize", viewportChanged, { passive: true });
+window.addEventListener("orientationchange", viewportChanged, { passive: true });
+screen.orientation?.addEventListener("change", viewportChanged);
+window.visualViewport?.addEventListener("resize", viewportChanged, { passive: true });
 joyBase.addEventListener("pointerdown", (e) => {
     if (!ready ||
         zoneLoading ||

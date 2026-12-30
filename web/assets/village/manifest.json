@@ -1,7 +1,7 @@
 {
   "source": "source/village-props-sheet.png",
   "generator": "OpenAI ImageGen transparent 4x3 atlas; generated using existing pixel prop sheet style reference",
-  "notes": "Ground center pivot. Prop bottom center pivot. Bridge decking runs north-south in source art. Short vertical fence is an upright two-post variant, not a true side-on connector. Orchard is floor only.",
+  "notes": "Ground center pivot. Prop bottom center pivot. Bridge replaced with genuine east-west generated source art; original north-south atlas remains source only. Short yard fence is a crop of the original real fence, not a squeezed whole segment. Short vertical fence is an upright two-post variant, not a true side-on connector. Orchard is floor only.",
   "assets": [
     {
       "id": "village-rice",
@@ -248,23 +248,41 @@
     {
       "id": "village-bridge",
       "file": "village-bridge.png",
-      "worldWidth": 96,
-      "worldHeight": 60,
+      "worldWidth": 104,
+      "worldHeight": 36,
+      "layer": "ground",
+      "pivot": {
+        "x": 52,
+        "y": 18
+      },
+      "sourceCrop": [
+        160,
+        780,
+        1190,
+        1160
+      ],
+      "mode": "RGBA",
+      "source_manifest": "art/source/placement-audit/manifest.json",
+      "sha256": "5ca971b44ace4c4f547ef209e5df8c138ebe4a30192da521829b0502122dda62"
+    },
+    {
+      "id": "village-fence-short",
+      "file": "village-fence-short.png",
+      "worldWidth": 54,
+      "worldHeight": 40,
       "layer": "prop",
       "pivot": {
-        "x": 48,
-        "y": 60
+        "x": 27,
+        "y": 40
       },
-      "sourceCell": [
-        3,
-        2
-      ],
       "sourceCrop": [
-        14,
-        55,
-        340,
-        249
+        0,
+        0,
+        54,
+        40
       ],
+      "source_manifest": "art/source/placement-audit/manifest.json",
+      "sha256": "2350bd3f5541cee7347e08806452f98979218664191c33a5ef156d7c7411aa34",
       "mode": "RGBA"
     }
   ],

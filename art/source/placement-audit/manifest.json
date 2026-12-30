@@ -1,0 +1,110 @@
+{
+  "source": "OpenAI ImageGen; original generated sprites style references; fence is a crop from existing generated prop",
+  "entries": [
+    {
+      "file": "prop-seam-gate.png",
+      "source": "oblique-side-gate-source.png",
+      "sourceCrop": [
+        100,
+        0,
+        970,
+        1430
+      ],
+      "width": 50,
+      "height": 100,
+      "alpha": true,
+      "sha256": "84b9d50b5808564b1f7d40c39fd6154880213f481e368a5146600486bdba9281",
+      "source_sha256": "a29a8c0a684c416449f52e2f5905ae3987a9b921b90f2dbdc6a743d635fe5d9d"
+    },
+    {
+      "file": "village/village-bridge.png",
+      "source": "gate-bridge-source.png",
+      "sourceCrop": [
+        160,
+        780,
+        1190,
+        1160
+      ],
+      "width": 104,
+      "height": 36,
+      "alpha": true,
+      "sha256": "5ca971b44ace4c4f547ef209e5df8c138ebe4a30192da521829b0502122dda62",
+      "source_sha256": "19b05749ec092753419c7ee53eb5d9dba46f6ec21308ec1a0dcedbdbf0f5f501"
+    },
+    {
+      "file": "building-home_a.png",
+      "source": "centered-buildings-source.png",
+      "sourceCrop": [
+        50,
+        10,
+        710,
+        440
+      ],
+      "width": 100,
+      "height": 73,
+      "alpha": true,
+      "sha256": "1b20aafdd75c1d092ab0fa868ff0ed77665f3502606ebae358afb162915b19ce",
+      "source_sha256": "5429ede5ce87e624cff6c9d881e242d9356178b7fd38f23a115d1fe4a6a3b839"
+    },
+    {
+      "file": "building-home_b.png",
+      "source": "centered-buildings-source.png",
+      "sourceCrop": [
+        720,
+        10,
+        1410,
+        440
+      ],
+      "width": 100,
+      "height": 69,
+      "alpha": true,
+      "sha256": "3aace4ee36c937cf97d70557400bd78117c6570dba269338d34f6cef6c362c61",
+      "source_sha256": "5429ede5ce87e624cff6c9d881e242d9356178b7fd38f23a115d1fe4a6a3b839"
+    },
+    {
+      "file": "building-forge.png",
+      "source": "centered-buildings-source.png",
+      "sourceCrop": [
+        25,
+        440,
+        710,
+        1040
+      ],
+      "width": 114,
+      "height": 104,
+      "alpha": true,
+      "sha256": "a2aeb1388e85a880248a0d82556c38d2d665e5f96012c24686a57e000418eadb",
+      "source_sha256": "5429ede5ce87e624cff6c9d881e242d9356178b7fd38f23a115d1fe4a6a3b839"
+    },
+    {
+      "file": "building-herb.png",
+      "source": "centered-buildings-source.png",
+      "sourceCrop": [
+        760,
+        530,
+        1425,
+        1040
+      ],
+      "width": 115,
+      "height": 82,
+      "alpha": true,
+      "sha256": "9be55cb9adc2b2c986784952ed1503763864cc007d3fa1b174fc6f12f3b5a733",
+      "source_sha256": "5429ede5ce87e624cff6c9d881e242d9356178b7fd38f23a115d1fe4a6a3b839"
+    },
+    {
+      "file": "village/village-fence-short.png",
+      "source": "fence-h-source.png",
+      "sourceCrop": [
+        0,
+        0,
+        54,
+        40
+      ],
+      "width": 54,
+      "height": 40,
+      "alpha": true,
+      "sha256": "2350bd3f5541cee7347e08806452f98979218664191c33a5ef156d7c7411aa34",
+      "source_sha256": "f2c4aafb1c32763461bb5fbd46cb4e5e8bdc9ff90e360d78c041eda0ea756604"
+    }
+  ]
+}

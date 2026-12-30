@@ -14,7 +14,7 @@ export type Corpse = {
   id:number;zone_id:string;mob_id:string;species_id:string;x:number;y:number;expires_in:number;harvested:boolean;
   materials:Stack;can_harvest:boolean;
 };
-export type ItemDefinition = {id:string;name:string;kind:string;icon_key:string;quest_exclusive?:boolean};
+export type ItemDefinition = {id:string;name:string;kind:string;icon_key:string;quest_exclusive?:boolean;quick_action?:"use_item"};
 export type StorageArtifact = {id:string;kind:StorageKind;bound:boolean;capacity:number};
 export type StorageState = {
   artifact:StorageArtifact|null;used_units:number;capacity:number;can_buy:boolean;can_drop:boolean;

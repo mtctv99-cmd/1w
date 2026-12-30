@@ -653,6 +653,132 @@
       },
       "approval_status": "verified candidate; actual browser QA pending",
       "style": "thuy_mac_v2"
+    },
+    {
+      "id": "icon-mount-horse",
+      "file": "icon-mount-horse.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        82,
+        99,
+        406,
+        409
+      ],
+      "sha256": "d08676a417b0128fb016aecaca212ceb14f096c9650ba5a139e44848d1a486e1",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "icon-mount-flying-sword",
+      "file": "icon-mount-flying-sword.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        506,
+        99,
+        811,
+        426
+      ],
+      "sha256": "361893914092dda493ae00864050f917c18d07637dccc82921430ca51d6a34cb",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "icon-mount",
+      "file": "icon-mount.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        938,
+        123,
+        1269,
+        413
+      ],
+      "sha256": "b7a1be278862c4c1f7155a77c2658f73f6370511b7f3eddcb4ed711f15181f29",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "icon-dismount",
+      "file": "icon-dismount.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        1391,
+        133,
+        1708,
+        400
+      ],
+      "sha256": "584d50470c94b82327b6ae4cf736283df8e8676a1342a156ef67811f15cb2260",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "item-mount_horse",
+      "file": "item-mount_horse.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        61,
+        520,
+        383,
+        814
+      ],
+      "sha256": "3fbbdadb18709ad24810927c2111c69053fdc1965fad24267dc4dbe83f881425",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "item-flying_sword",
+      "file": "item-flying_sword.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        506,
+        503,
+        815,
+        834
+      ],
+      "sha256": "27ccddb51b6a1b214d43b1d58a13774f1f80fccb723fa1458c1bd82b0f0d67cb",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
     }
   ]
 }

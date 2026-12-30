@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
     />
-    <title>1W Alpha 0.11.0 · Nhân Giới</title>
+    <title>1W Alpha 0.12.0 · Nhân Giới</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -144,13 +144,24 @@
             ><button class="skill" data-skill="dodge" title="Thân pháp">
               <canvas width="28" height="28" data-icon="dodge"></canvas
               ><kbd>SPACE</kbd><span>Thân pháp</span><i class="cd"></i></button
-            ><button class="skill" data-skill="pill" title="Hồi Xuân Đan">
+            ><button class="skill" data-skill="pill" title="Hồi Xuân Đan" hidden>
               <canvas width="28" height="28" data-icon="pill"></canvas
               ><kbd>1</kbd><span>Hồi Xuân <em id="pillCount">1</em></span
               ><i class="cd"></i>
             </button>
+            <button class="skill" data-skill="mount" title="Ngự (V)" disabled>
+              <canvas width="28" height="28" data-icon="mount"></canvas><kbd>V</kbd><span>Ngự</span><i class="cd"></i>
+            </button>
+<button type="button" class="skill skill-empty" data-empty-arc="0" aria-label="Chọn kỹ năng ô 1" hidden><span>+ Ô 1</span></button>
+<button type="button" class="skill skill-empty" data-empty-arc="1" aria-label="Chọn kỹ năng ô 2" hidden><span>+ Ô 2</span></button>
+<button type="button" class="skill skill-empty" data-empty-arc="2" aria-label="Chọn kỹ năng ô 3" hidden><span>+ Ô 3</span></button>
+<button type="button" class="skill skill-empty" data-empty-arc="3" aria-label="Chọn kỹ năng ô 4" hidden><span>+ Ô 4</span></button>
           </section>
         </div>
+        <aside id="quickItems" class="quick-items hud" aria-label="Vật phẩm dùng nhanh" hidden>
+          <button id="quickItemsToggle" type="button" aria-expanded="false" aria-controls="quickItemsList">Đồ</button>
+          <div id="quickItemsList" hidden></div>
+        </aside>
         <div id="aimCancel" class="aim-cancel hud" hidden aria-hidden="true">Hủy</div>
         <section
           id="panel"

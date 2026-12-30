@@ -6,36 +6,44 @@
       "width": 114,
       "height": 104,
       "alpha": true,
-      "source": "generated for 1W",
+      "source": "OpenAI ImageGen original source art (placement audit)",
       "anchor": "bottom-center",
-      "collision": "content/town.json footprint"
+      "collision": "content/town.json footprint unchanged",
+      "source_manifest": "art/source/placement-audit/manifest.json",
+      "sha256": "a2aeb1388e85a880248a0d82556c38d2d665e5f96012c24686a57e000418eadb"
     },
     {
       "file": "building-herb.png",
       "width": 115,
       "height": 82,
       "alpha": true,
-      "source": "generated for 1W",
+      "source": "OpenAI ImageGen original source art (placement audit)",
       "anchor": "bottom-center",
-      "collision": "content/town.json footprint"
+      "collision": "content/town.json footprint unchanged",
+      "source_manifest": "art/source/placement-audit/manifest.json",
+      "sha256": "9be55cb9adc2b2c986784952ed1503763864cc007d3fa1b174fc6f12f3b5a733"
     },
     {
       "file": "building-home_a.png",
       "width": 100,
       "height": 73,
       "alpha": true,
-      "source": "generated for 1W",
+      "source": "OpenAI ImageGen original source art (placement audit)",
       "anchor": "bottom-center",
-      "collision": "content/town.json footprint"
+      "collision": "content/town.json footprint unchanged",
+      "source_manifest": "art/source/placement-audit/manifest.json",
+      "sha256": "1b20aafdd75c1d092ab0fa868ff0ed77665f3502606ebae358afb162915b19ce"
     },
     {
       "file": "building-home_b.png",
       "width": 100,
       "height": 69,
       "alpha": true,
-      "source": "generated for 1W",
+      "source": "OpenAI ImageGen original source art (placement audit)",
       "anchor": "bottom-center",
-      "collision": "content/town.json footprint"
+      "collision": "content/town.json footprint unchanged",
+      "source_manifest": "art/source/placement-audit/manifest.json",
+      "sha256": "3aace4ee36c937cf97d70557400bd78117c6570dba269338d34f6cef6c362c61"
     },
     {
       "file": "building-shrine.png",
@@ -3151,6 +3159,1039 @@
       "collision": "None; texture overlay only",
       "approval_status": "authored isolated candidate",
       "source_manifest": "art/source/natural-terrain/manifest.json"
+    },
+    {
+      "file": "prop-seam-gate.png",
+      "width": 50,
+      "height": 100,
+      "alpha": true,
+      "source": "OpenAI ImageGen original source art (placement audit)",
+      "source_manifest": "art/source/placement-audit/manifest.json",
+      "sha256": "84b9d50b5808564b1f7d40c39fd6154880213f481e368a5146600486bdba9281",
+      "anchor": "bottom-center",
+      "collision": "visual seam landmark; corridor/geometry unchanged"
+    },
+    {
+      "id": "mount-horse",
+      "file": "mount-horse.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/horse.png",
+      "sha256": "2747dbc8905c71986b9eac8682a5e7d72d3624e6e19f995905b10b0c2518f3a9",
+      "type": "mount-composite",
+      "collision": "none; art only",
+      "cell": [
+        96,
+        96
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "idle",
+        "travel-a",
+        "travel-b",
+        "travel-c"
+      ],
+      "ground_pivot_xy": [
+        48,
+        76
+      ],
+      "platform_pivot_xy": [
+        48,
+        76
+      ],
+      "native_altitude_px": 0,
+      "scale": 0.155,
+      "rendering": "nearest-neighbor",
+      "frames": [
+        {
+          "row": 0,
+          "col": 0,
+          "direction": "down",
+          "phase": "idle",
+          "source_bounds": [
+            102,
+            22,
+            243,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            173,
+            339
+          ],
+          "scaled_dims": [
+            22,
+            49
+          ],
+          "placement_xy": [
+            37,
+            27
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "direction": "down",
+          "phase": "travel-a",
+          "source_bounds": [
+            375,
+            22,
+            511,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            444,
+            339
+          ],
+          "scaled_dims": [
+            21,
+            49
+          ],
+          "placement_xy": [
+            37,
+            27
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "direction": "down",
+          "phase": "travel-b",
+          "source_bounds": [
+            625,
+            32,
+            761,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            693,
+            339
+          ],
+          "scaled_dims": [
+            21,
+            48
+          ],
+          "placement_xy": [
+            37,
+            28
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "direction": "down",
+          "phase": "travel-c",
+          "source_bounds": [
+            881,
+            25,
+            1013,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            949,
+            339
+          ],
+          "scaled_dims": [
+            20,
+            49
+          ],
+          "placement_xy": [
+            37,
+            27
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "direction": "left",
+          "phase": "idle",
+          "source_bounds": [
+            44,
+            381,
+            262,
+            660
+          ],
+          "source_ground_or_platform_anchor": [
+            168,
+            660
+          ],
+          "scaled_dims": [
+            34,
+            43
+          ],
+          "placement_xy": [
+            29,
+            33
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "left",
+          "phase": "travel-a",
+          "source_bounds": [
+            315,
+            382,
+            529,
+            659
+          ],
+          "source_ground_or_platform_anchor": [
+            434,
+            659
+          ],
+          "scaled_dims": [
+            33,
+            43
+          ],
+          "placement_xy": [
+            30,
+            33
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "direction": "left",
+          "phase": "travel-b",
+          "source_bounds": [
+            572,
+            385,
+            782,
+            659
+          ],
+          "source_ground_or_platform_anchor": [
+            684,
+            659
+          ],
+          "scaled_dims": [
+            33,
+            42
+          ],
+          "placement_xy": [
+            31,
+            34
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "direction": "left",
+          "phase": "travel-c",
+          "source_bounds": [
+            827,
+            385,
+            1047,
+            659
+          ],
+          "source_ground_or_platform_anchor": [
+            944,
+            659
+          ],
+          "scaled_dims": [
+            34,
+            42
+          ],
+          "placement_xy": [
+            30,
+            34
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "direction": "right",
+          "phase": "idle",
+          "source_bounds": [
+            63,
+            711,
+            277,
+            987
+          ],
+          "source_ground_or_platform_anchor": [
+            169,
+            987
+          ],
+          "scaled_dims": [
+            33,
+            43
+          ],
+          "placement_xy": [
+            32,
+            33
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "direction": "right",
+          "phase": "travel-a",
+          "source_bounds": [
+            326,
+            711,
+            535,
+            981
+          ],
+          "source_ground_or_platform_anchor": [
+            430,
+            981
+          ],
+          "scaled_dims": [
+            32,
+            42
+          ],
+          "placement_xy": [
+            32,
+            34
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "direction": "right",
+          "phase": "travel-b",
+          "source_bounds": [
+            587,
+            717,
+            795,
+            981
+          ],
+          "source_ground_or_platform_anchor": [
+            696,
+            981
+          ],
+          "scaled_dims": [
+            32,
+            41
+          ],
+          "placement_xy": [
+            31,
+            35
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "direction": "right",
+          "phase": "travel-c",
+          "source_bounds": [
+            837,
+            712,
+            1049,
+            980
+          ],
+          "source_ground_or_platform_anchor": [
+            943,
+            980
+          ],
+          "scaled_dims": [
+            33,
+            42
+          ],
+          "placement_xy": [
+            32,
+            34
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "direction": "up",
+          "phase": "idle",
+          "source_bounds": [
+            99,
+            1038,
+            229,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            164,
+            1361
+          ],
+          "scaled_dims": [
+            20,
+            50
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "direction": "up",
+          "phase": "travel-a",
+          "source_bounds": [
+            362,
+            1038,
+            490,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            426,
+            1361
+          ],
+          "scaled_dims": [
+            20,
+            50
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "direction": "up",
+          "phase": "travel-b",
+          "source_bounds": [
+            619,
+            1044,
+            747,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            684,
+            1361
+          ],
+          "scaled_dims": [
+            20,
+            49
+          ],
+          "placement_xy": [
+            38,
+            27
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "direction": "up",
+          "phase": "travel-c",
+          "source_bounds": [
+            873,
+            1038,
+            1006,
+            1361
+          ],
+          "source_ground_or_platform_anchor": [
+            940,
+            1361
+          ],
+          "scaled_dims": [
+            21,
+            50
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        }
+      ],
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "mount-flying-sword",
+      "file": "mount-flying-sword.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/flying-sword.png",
+      "sha256": "f77a514943c7827cff498eed7a4416f71c55506aadb4fe2555b511105a473117",
+      "type": "mount-composite",
+      "collision": "none; art only",
+      "cell": [
+        96,
+        96
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "idle",
+        "travel-a",
+        "travel-b",
+        "travel-c"
+      ],
+      "ground_pivot_xy": [
+        48,
+        76
+      ],
+      "platform_pivot_xy": [
+        48,
+        60
+      ],
+      "native_altitude_px": 16,
+      "scale": 0.14,
+      "rendering": "nearest-neighbor",
+      "frames": [
+        {
+          "row": 0,
+          "col": 0,
+          "direction": "down",
+          "phase": "idle",
+          "source_bounds": [
+            104,
+            40,
+            219,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            162,
+            285
+          ],
+          "scaled_dims": [
+            16,
+            42
+          ],
+          "placement_xy": [
+            40,
+            26
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "direction": "down",
+          "phase": "travel-a",
+          "source_bounds": [
+            350,
+            45,
+            495,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            422,
+            285
+          ],
+          "scaled_dims": [
+            20,
+            41
+          ],
+          "placement_xy": [
+            38,
+            26
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "direction": "down",
+          "phase": "travel-b",
+          "source_bounds": [
+            601,
+            49,
+            768,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            685,
+            285
+          ],
+          "scaled_dims": [
+            23,
+            41
+          ],
+          "placement_xy": [
+            36,
+            27
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "direction": "down",
+          "phase": "travel-c",
+          "source_bounds": [
+            889,
+            48,
+            1024,
+            339
+          ],
+          "source_ground_or_platform_anchor": [
+            955,
+            285
+          ],
+          "scaled_dims": [
+            19,
+            41
+          ],
+          "placement_xy": [
+            39,
+            27
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "direction": "left",
+          "phase": "idle",
+          "source_bounds": [
+            50,
+            401,
+            235,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            140,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            38
+          ],
+          "placement_xy": [
+            35,
+            28
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "left",
+          "phase": "travel-a",
+          "source_bounds": [
+            317,
+            404,
+            503,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            420,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            37
+          ],
+          "placement_xy": [
+            34,
+            29
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "direction": "left",
+          "phase": "travel-b",
+          "source_bounds": [
+            586,
+            414,
+            774,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            685,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            36
+          ],
+          "placement_xy": [
+            34,
+            30
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "direction": "left",
+          "phase": "travel-c",
+          "source_bounds": [
+            855,
+            405,
+            1042,
+            670
+          ],
+          "source_ground_or_platform_anchor": [
+            953,
+            628
+          ],
+          "scaled_dims": [
+            26,
+            37
+          ],
+          "placement_xy": [
+            34,
+            29
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "direction": "right",
+          "phase": "idle",
+          "source_bounds": [
+            61,
+            754,
+            250,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            145,
+            982
+          ],
+          "scaled_dims": [
+            26,
+            38
+          ],
+          "placement_xy": [
+            36,
+            28
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "direction": "right",
+          "phase": "travel-a",
+          "source_bounds": [
+            321,
+            760,
+            508,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            407,
+            982
+          ],
+          "scaled_dims": [
+            26,
+            37
+          ],
+          "placement_xy": [
+            36,
+            29
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "direction": "right",
+          "phase": "travel-b",
+          "source_bounds": [
+            583,
+            768,
+            772,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            680,
+            982
+          ],
+          "scaled_dims": [
+            26,
+            36
+          ],
+          "placement_xy": [
+            34,
+            30
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "direction": "right",
+          "phase": "travel-c",
+          "source_bounds": [
+            853,
+            760,
+            1043,
+            1024
+          ],
+          "source_ground_or_platform_anchor": [
+            955,
+            982
+          ],
+          "scaled_dims": [
+            27,
+            37
+          ],
+          "placement_xy": [
+            34,
+            29
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "direction": "up",
+          "phase": "idle",
+          "source_bounds": [
+            96,
+            1082,
+            207,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            150,
+            1346
+          ],
+          "scaled_dims": [
+            16,
+            45
+          ],
+          "placement_xy": [
+            40,
+            23
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "direction": "up",
+          "phase": "travel-a",
+          "source_bounds": [
+            341,
+            1088,
+            481,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            411,
+            1347
+          ],
+          "scaled_dims": [
+            20,
+            44
+          ],
+          "placement_xy": [
+            38,
+            24
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "direction": "up",
+          "phase": "travel-b",
+          "source_bounds": [
+            599,
+            1088,
+            762,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            680,
+            1347
+          ],
+          "scaled_dims": [
+            23,
+            44
+          ],
+          "placement_xy": [
+            37,
+            24
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "direction": "up",
+          "phase": "travel-c",
+          "source_bounds": [
+            883,
+            1088,
+            1015,
+            1400
+          ],
+          "source_ground_or_platform_anchor": [
+            950,
+            1347
+          ],
+          "scaled_dims": [
+            18,
+            44
+          ],
+          "placement_xy": [
+            39,
+            24
+          ]
+        }
+      ],
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "icon-mount-horse",
+      "file": "ui/icon-mount-horse.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        82,
+        99,
+        406,
+        409
+      ],
+      "sha256": "d08676a417b0128fb016aecaca212ceb14f096c9650ba5a139e44848d1a486e1",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "icon-mount-flying-sword",
+      "file": "ui/icon-mount-flying-sword.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        506,
+        99,
+        811,
+        426
+      ],
+      "sha256": "361893914092dda493ae00864050f917c18d07637dccc82921430ca51d6a34cb",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "icon-mount",
+      "file": "ui/icon-mount.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        938,
+        123,
+        1269,
+        413
+      ],
+      "sha256": "b7a1be278862c4c1f7155a77c2658f73f6370511b7f3eddcb4ed711f15181f29",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "icon-dismount",
+      "file": "ui/icon-dismount.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        1391,
+        133,
+        1708,
+        400
+      ],
+      "sha256": "584d50470c94b82327b6ae4cf736283df8e8676a1342a156ef67811f15cb2260",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "item-mount_horse",
+      "file": "ui/item-mount_horse.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        61,
+        520,
+        383,
+        814
+      ],
+      "sha256": "3fbbdadb18709ad24810927c2111c69053fdc1965fad24267dc4dbe83f881425",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "item-flying_sword",
+      "file": "ui/item-flying_sword.png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        506,
+        503,
+        815,
+        834
+      ],
+      "sha256": "27ccddb51b6a1b214d43b1d58a13774f1f80fccb723fa1458c1bd82b0f0d67cb",
+      "type": "ui-icon",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "mount-horse-shadow",
+      "file": "mount-horse-shadow.png",
+      "width": 60,
+      "height": 14,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        953,
+        638,
+        1268,
+        712
+      ],
+      "sha256": "a7c0c47b72ae11c94c8de50caa36fa587fdcc5814e8459aa6ae711cea19a3866",
+      "type": "ground-shadow",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
+    },
+    {
+      "id": "mount-flying-sword-shadow",
+      "file": "mount-flying-sword-shadow.png",
+      "width": 48,
+      "height": 10,
+      "mode": "RGBA",
+      "source": "art/source/traversal/source/mount-icons.png",
+      "source_bounds": [
+        1431,
+        656,
+        1675,
+        702
+      ],
+      "sha256": "a8a376adebb725cad8cad4572f12e6bd6b926f240448ee6b7e6014bba5166c75",
+      "type": "ground-shadow",
+      "rendering": "nearest-neighbor",
+      "anchor": "center",
+      "source_manifest": "art/source/traversal/manifest.json",
+      "alpha": true,
+      "approval_status": "generated candidate; actual runtime QA pending"
     }
   ]
 }

@@ -240,7 +240,12 @@ function drawOutdoorTerrain() {
     if (deck?.complete && deck.naturalWidth) {
       bc.save();
       bc.beginPath();bc.rect(bridge.x, start, bridge.w, end-start);bc.clip();
-      bc.drawImage(deck,bridge.x,start,bridge.w,end-start);
+      // Preserve the generated rail height at both edges and expand only
+      // the horizontal open deck to fill the actual collision corridor.
+      const sh=deck.naturalHeight,rail=Math.min(11,Math.floor(sh/3)),rim=8;
+      bc.drawImage(deck,0,0,deck.naturalWidth,rail,bridge.x,start,bridge.w,rim);
+      bc.drawImage(deck,0,rail,deck.naturalWidth,sh-rail*2,bridge.x,start+rim,bridge.w,end-start-rim*2);
+      bc.drawImage(deck,0,sh-rail,deck.naturalWidth,rail,bridge.x,end-rim,bridge.w,rim);
       bc.restore();
     }
     // Generated stone abutments on each outer corner, not inside the route.

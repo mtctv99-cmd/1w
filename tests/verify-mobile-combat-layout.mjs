@@ -14,21 +14,23 @@ try{
    await page.waitForFunction(()=>document.documentElement.dataset.control==="touch"&&document.querySelector("#game")?.dataset.worldClock);
    const state=await page.evaluate(async()=>await (await fetch("/api/state",{cache:"no-store"})).json());
    const visible=await page.locator(".skill:visible").all();
-   assert.equal(visible.length,state.player.equipped_weapon==="unarmed"?7:8);
+   assert.equal(visible.length,7);
+   assert.equal(await page.locator(".skill[data-arc]:visible,.skill[data-empty-arc]:visible").count(),4);
+   assert.equal(await page.locator(".skill[data-skill=pill]").isVisible(),false);
    const rects=[];
    for(const button of visible){
-     const id=await button.getAttribute("data-skill"),box=await button.boundingBox();
+     const id=await button.getAttribute("data-skill")??"empty-"+await button.getAttribute("data-empty-arc"),box=await button.boundingBox();
      assert(box&&box.width>=44&&box.height>=44,"target small: "+id);
      assert(box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1,"outside safe viewport: "+id);
      rects.push({id,...box});
    }
    const primary=rects.find(r=>r.id==="strike");
    assert(primary&&primary.width>=64&&primary.height>=64);
-   assert(primary.width>rects.find(r=>r.id==="kick").width);
+   assert(primary.width>rects.find(r=>r.id==="dodge").width);
    const qRect=rects.find(r=>r.id==="q");if(qRect)assert(primary.width>qRect.width);
    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++)
      assert(!overlaps(rects[i],rects[j]),`button overlap ${rects[i].id}/${rects[j].id}`);
-   for(const selector of ["#joystick","#mobileInteract",".map-sidebar","#context"]){
+   for(const selector of ["#joystick","#mobileInteract",".map-sidebar","#context","#quickItems"]){
      const loc=page.locator(selector);if(!(await loc.isVisible()))continue;
      const box=await loc.boundingBox();if(!box)continue;
      for(const r of rects)assert(!overlaps(r,box),`overlap ${r.id}/${selector}`);
@@ -37,7 +39,7 @@ try{
    const wanted=state.player.equipped_weapon==="unarmed"?"Quyền pháp":state.item_catalog.find(d=>d.id===state.player.equipped_weapon).name;
    assert.equal(label.replace(/\s+/g," "),wanted,"actual equipped weapon label");
    assert.deepEqual(errors,[]);
-   console.log(`PASS visible 8/7 actions, ${viewport.width}×${viewport.height}, primary ${primary.width}×${primary.height}, ${label}; touch targets/non-overlap`);
+   console.log(`PASS visible seven actions, ${viewport.width}×${viewport.height}, primary ${primary.width}×${primary.height}, ${label}; touch targets/non-overlap`);
    await ctx.close();
  }
  const pc=await browser.newContext({viewport:{width:1366,height:768},hasTouch:false});

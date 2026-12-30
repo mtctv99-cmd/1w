@@ -16,13 +16,14 @@ const MAX_MONSTER_UNITS:u64=64;
 pub struct ItemDefinition {
     pub id:String,pub name:String,pub kind:String,pub icon_key:String,
     #[serde(default)]pub quest_exclusive:bool,
+    #[serde(default,skip_serializing_if="Option::is_none")]pub quick_action:Option<String>,
 }
 pub fn catalog()->&'static [ItemDefinition]{
     static ITEMS:OnceLock<Vec<ItemDefinition>>=OnceLock::new();
     ITEMS.get_or_init(||{
         let items:Vec<ItemDefinition>=serde_json::from_str(include_str!("../content/items.json")).expect("valid item definitions");
         let mut ids=BTreeSet::new();
-        for i in &items {assert!(!i.id.is_empty()&&ids.insert(&i.id)&&matches!(i.kind.as_str(),"material"|"consumable"|"currency"|"equipment"));}
+        for i in &items {assert!(!i.id.is_empty()&&ids.insert(&i.id)&&matches!(i.kind.as_str(),"material"|"consumable"|"currency"|"equipment"|"mount"));assert!(i.quick_action.as_deref().is_none()||(i.id=="pill"&&i.quick_action.as_deref()==Some("use_item")));}
         items
     })
 }

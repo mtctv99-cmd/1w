@@ -1943,3 +1943,107 @@ html[data-control="touch"] .aim-cancel {
     bottom:calc(var(--hud-bottom) + var(--combat-cluster-h) / 2 - 21px);
   }
 }
+
+/* Four actual learned mobile skills on the fixed outer arc. Empty positions
+   retain a 44px selector, and utilities are never counted as combat slots. */
+html[data-control="touch"] {
+  --combat-cluster-w:214px;
+  --combat-cluster-h:214px;
+}
+html[data-control="touch"] .skill[data-arc],
+html[data-control="touch"] .skill[data-empty-arc] {width:50px;height:50px;}
+html[data-control="touch"] .skill:is([data-arc="0"],[data-empty-arc="0"]) {left:151px;top:4px;}
+html[data-control="touch"] .skill:is([data-arc="1"],[data-empty-arc="1"]) {left:92px;top:18px;}
+html[data-control="touch"] .skill:is([data-arc="2"],[data-empty-arc="2"]) {left:43px;top:70px;}
+html[data-control="touch"] .skill:is([data-arc="3"],[data-empty-arc="3"]) {left:83px;top:126px;}
+html[data-control="touch"] .skill[data-skill="strike"] {left:142px;top:142px;}
+html[data-control="touch"] .skill[data-skill="dodge"] {left:27px;top:126px;}
+html[data-control="touch"] .skill[data-skill="mount"] {left:27px;top:180px;height:44px;transform:translateY(-10px);}
+/* Keep utility boxes separated, Ngự underneath the left arc (not joystick). */
+html[data-control="touch"] .skill[data-skill="dodge"] {left:20px;top:121px;width:50px;height:44px;}
+html[data-control="touch"] .skill[data-skill="mount"] {left:20px;top:177px;transform:none;height:44px;}
+html[data-control="touch"] {--combat-cluster-h:222px;}
+.skill.mount-active {background-image:var(--slot-active-art);}
+.skill-empty {color:var(--muted);}
+.skill:disabled {opacity:.55;}
+.loadout-row {display:flex;align-items:center;gap:8px;justify-content:space-between;margin:5px 0;}
+.mount-option {display:grid;grid-template-columns:40px minmax(0,1fr) max-content;align-items:center;gap:8px;margin:5px 0;}
+.loadout-row select {min-height:44px;max-width:75%;background:#242525;color:var(--text);}
+.mount-option canvas {width:40px;height:40px;image-rendering:pixelated;flex:none;}
+.mount-option div {min-width:0;overflow-wrap:anywhere;}
+.mount-option p {margin:3px 0;}
+.mount-option button {width:auto;min-width:64px;max-width:82px;min-height:44px;padding:6px;white-space:normal;margin:0;}
+.quick-items {
+  position:absolute;right:calc(var(--hud-right) + var(--play-cut));
+  bottom:calc(var(--hud-bottom) + var(--belt-height) + 10px);
+  width:50px;display:flex;flex-direction:column;gap:3px;z-index:3;
+  padding:2px;pointer-events:auto;
+}
+.quick-items > button {min-height:44px;width:44px;font-size:11px;}
+#quickItemsList {max-height:126px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;gap:3px;}
+.quick-item {min-height:52px;flex:none;position:relative;padding:2px;display:flex;flex-direction:column;align-items:center;gap:1px;touch-action:pan-y;}
+.quick-item canvas {width:24px;height:24px;image-rendering:pixelated;}
+.quick-item span {font-size:8px;line-height:1.02;white-space:normal;text-align:center;}
+.quick-item b {position:absolute;right:2px;top:2px;font-size:10px;}
+/* Cancel and journal are prioritized; a collapsed quick-item rail returns as
+   soon as normal field input resumes. No scroll/use target under aim cancel. */
+#view:has(#aimCancel:not([hidden])) .quick-items,
+#view:has(#journal:not([hidden])) .quick-items,
+#view[data-open-panel] .quick-items {visibility:hidden;pointer-events:none;}
+@media (orientation: landscape) and (max-height:525px) {
+  html[data-control="touch"] {--combat-cluster-w:215px;--combat-cluster-h:168px;}
+  html[data-control="touch"] .skill[data-arc],
+  html[data-control="touch"] .skill[data-empty-arc] {width:44px;height:44px;}
+  html[data-control="touch"] .skill:is([data-arc="0"],[data-empty-arc="0"]) {left:164px;top:0;}
+  html[data-control="touch"] .skill:is([data-arc="1"],[data-empty-arc="1"]) {left:112px;top:5px;}
+  html[data-control="touch"] .skill:is([data-arc="2"],[data-empty-arc="2"]) {left:60px;top:32px;}
+  html[data-control="touch"] .skill:is([data-arc="3"],[data-empty-arc="3"]) {left:100px;top:88px;}
+  html[data-control="touch"] .skill[data-skill="strike"] {left:151px;top:104px;}
+  html[data-control="touch"] .skill[data-skill="dodge"] {left:49px;top:112px;width:44px;height:44px;}
+  html[data-control="touch"] .skill[data-skill="mount"] {left:0;top:112px;width:44px;height:44px;}
+  html[data-control="touch"] .quick-items {right:calc(var(--hud-right) + var(--combat-cluster-w) + 8px);bottom:var(--hud-bottom);}
+  html[data-control="touch"] #quickItemsList {max-height:106px;}
+}
+
+/* Device rotation is responsive, not orientation-locked. Safe-area vars
+   keep buttons outside notches when viewport-fit=cover and fullscreen. */
+#app,#view {height:100vh;height:100dvh;}
+#view {min-height:0;}
+html[data-control="touch"] #quickItemsList {
+  max-height:max(52px,min(126px,calc(100dvh - var(--hud-top) - var(--hud-bottom) - var(--combat-cluster-h) - 215px)));
+}
+@media (orientation:landscape) and (max-height:525px){
+  html[data-control="touch"] #quickItemsList {
+    max-height:max(52px,min(106px,calc(100dvh - var(--hud-top) - var(--hud-bottom) - 100px)));
+  }
+}
+#fullscreenBtn {min-width:88px;min-height:44px;}
+
+/* Critical rotation fix: open character panels need usable reading area,
+   not the sliver between map and combat controls. Keep desktop dock intact. */
+html[data-control="touch"] #view[data-open-panel] :is(.char,.map-sidebar,.action-belt,.mobile-controls,.quick-items,.context) {
+  visibility: hidden;
+  pointer-events: none;
+}
+html[data-control="touch"] .panel:not([hidden]) {
+  top: var(--hud-top);
+  bottom: var(--hud-bottom);
+  width: min(540px, calc(100% - var(--hud-left) - var(--hud-right)));
+  max-height: none;
+  min-height: 0;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+html[data-control="touch"] .panel-head { background: var(--ink); }
+html[data-control="touch"] .panel-title h2 { overflow-wrap: anywhere; }
+html[data-control="touch"] .panel .character-tabs button { min-height: 44px; }
+html[data-control="touch"] .panel .section button { min-height: 44px; }
+html[data-control="touch"] .panel :is(.bag-filters button,#bagSearch,#bagClearSearch) { min-height: 44px; }
+html[data-control="touch"] #bagSearch { font-size: 16px; }
+html[data-control="touch"] #view[data-open-panel] #toast {
+  top: auto;
+  bottom: calc(var(--hud-bottom) + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(490px, calc(100% - var(--hud-left) - var(--hud-right) - 12px));
+}

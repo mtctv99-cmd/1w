@@ -20,6 +20,8 @@ use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 
 #[path="storage.rs"]
 mod storage;
+#[path="traversal.rs"]
+mod traversal;
 
 pub const MAX_HP: f32 = 100.0;
 pub const MAX_QI: f32 = 100.0;
@@ -572,6 +574,7 @@ pub struct Player {
     #[serde(default)]
     pub resting: bool,
     pub alive: bool,
+    #[serde(default)] pub traversal:traversal::TraversalState,
 }
 impl Player {
     fn new(spawn: [f32; 2]) -> Self {
@@ -606,6 +609,7 @@ impl Player {
             meditating: false,
             resting: false,
             alive: true,
+            traversal:traversal::TraversalState::default(),
         }
     }
     fn restore_equipment(&mut self) {
@@ -955,6 +959,7 @@ pub struct State {
     pub world_day: u32,
     pub player: Player,
     pub storage: storage::StorageView,
+    pub traversal:traversal::TraversalView,
     pub mobs: Vec<loot::MobView>,
     pub effects: Vec<Effect>,
     pub logs: Vec<Log>,
@@ -1005,6 +1010,8 @@ pub enum Command {
         dy: f32,
     },
     Cast { slot: String, #[serde(default)] aim: Option<CastAim> },
+    Mount,
+    EquipMount{mount:traversal::MountKind},
     Interact,
     PickupLoot{drop_id:u64},
     HarvestCorpse{corpse_id:u64},
@@ -1135,6 +1142,7 @@ impl Game {
             } else { !g.world.blocked(g.player.x,g.player.y) };
             if s.world_id != g.world.id || !local_valid {
                 [g.player.x, g.player.y] = g.world.spawn;
+                g.player.traversal.active=false;
             }
             let active = ZoneState::restore(&g.world, s.zone_states.remove(&g.world.id));
             g.mobs = active.mobs;
@@ -1169,6 +1177,7 @@ impl Game {
         g.corpses.retain(|c|used.insert(c.id));
         for zone in g.inactive_zones.values_mut(){zone.ground_loot.retain(|d|used.insert(d.id));zone.corpses.retain(|c|used.insert(c.id));}
         if let Some(max)=used.iter().next_back(){g.next_id=g.next_id.max(*max);}
+        g.validate_traversal();
         if g.logs.is_empty() {
             g.note(
                 &format!("Bước vào {}. Đạo đồ do chính bạn quyết định.", g.world.name),
@@ -1179,7 +1188,7 @@ impl Game {
     }
     pub fn snapshot(&self) -> State {
         let speed = if self.player.alive && self.input_age < 0.35 {
-            92. + self.player.realm as f32 * 7.
+            self.movement_speed()
         } else {
             0.
         };
@@ -1200,6 +1209,7 @@ impl Game {
             world_day: self.npc_sim.day(),
             player: self.player.clone(),
             storage:self.storage_view(),
+            traversal:self.traversal_view(),
             mobs: self.mobs.iter().map(loot::MobView::from_mob).collect(),
             effects: self.effects.clone(),
             logs: self.logs.clone(),
@@ -1264,6 +1274,7 @@ impl Game {
             self.ground_loot=next.ground_loot;self.corpses=next.corpses;
             self.world = target.clone();
         }
+        self.player.traversal.active=false;
         [self.player.x, self.player.y] = spawn;
         self.player.meditating = false;
         self.player.resting = false;
@@ -1381,13 +1392,16 @@ impl Game {
         });
         self.guard = (self.guard - dt).max(0.);
         self.evade = (self.evade - dt).max(0.);
+        self.validate_traversal();
         if self.player.alive {
-            if self.input_age < 0.35 && (self.movement.0 != 0. || self.movement.1 != 0.) {
+            let moving=self.input_age < 0.35 && self.movement!=(0.,0.);
+            let (movement_dt,no_stamina_regen,no_qi_regen,exhausted)=self.mount_tick(dt,moving);
+            if moving {
                 self.player.meditating = false;
                 self.player.resting = false;
                 self.player.facing = dir(self.movement.0, self.movement.1);
-                let sp = 92. + self.player.realm as f32 * 7.;
-                self.move_player(self.movement.0 * dt * sp, self.movement.1 * dt * sp)
+                let sp = self.movement_speed();
+                self.move_player(self.movement.0 * movement_dt * sp, self.movement.1 * movement_dt * sp)
             }
             if self.player.resting && self.world.nearby(self.player.x,self.player.y,Some("rest"),34.).is_none() {
                 self.player.resting = false;
@@ -1409,10 +1423,11 @@ impl Game {
                     .min(self.player.breakthrough_need());
                 self.player.qi = (self.player.qi + 12. * dt).min(self.player.max_qi());
                 self.player.hp = (self.player.hp + 2. * dt).min(self.player.max_hp())
-            } else {
+            } else if !no_qi_regen {
                 self.player.qi = (self.player.qi + 2.5 * dt).min(self.player.max_qi())
             }
-            self.player.stamina = (self.player.stamina + 16. * dt).min(self.player.max_stamina())
+            if !no_stamina_regen{self.player.stamina = (self.player.stamina + 16. * dt).min(self.player.max_stamina());}
+            if exhausted{self.dismount("Cạn thể lực/linh lực, tự hạ ngự tại nền an toàn.");}
         }
         let pending:Vec<_>=self.mobs.iter().filter(|m|m.hp<=0.&&m.carried_loot.as_ref().is_some_and(|p|!p.empty())).map(|m|(m.id.clone(),m.x,m.y,m.carried_loot.as_ref().unwrap().clone())).collect();
         for (id,x,y,payload) in pending{
@@ -1473,6 +1488,7 @@ impl Game {
             }
         }
         if hurt > 0. {
+            self.dismount("Bị đánh trúng, đã hạ ngự.");
             if self.guard > 0. && !self.guard_mastery_awarded {
                 let gain=2+self.player.derived_stats().mastery_bonus;
                 self.player.add_skill_mastery("e",gain);
@@ -1491,6 +1507,7 @@ impl Game {
                     "danger",
                 );
                 self.storage_on_death();
+                self.validate_traversal();
             }
         }
     }
@@ -1498,7 +1515,13 @@ impl Game {
         if !self.player.alive && !matches!(cmd, Command::Respawn | Command::Save) {
             return Err("Nhân vật đang trọng thương.".into());
         }
+        self.validate_traversal();
+        if self.player.active_mount().is_some()&&!matches!(cmd,Command::Input{..}|Command::Mount|Command::Save) {
+            return Err("Hạ ngự trước khi hành động.".into());
+        }
         match cmd {
+            Command::Mount=>self.mount_toggle(),
+            Command::EquipMount{mount}=>self.equip_mount(mount),
             Command::Input { dx, dy } => {
                 self.movement = norm(dx, dy);
                 self.input_age = 0.;
@@ -1639,7 +1662,7 @@ impl Game {
             Command::Interact => self.interact(),
             Command::PickupLoot{drop_id}=>self.pickup_loot(drop_id),
             Command::HarvestCorpse{corpse_id}=>self.harvest_corpse(corpse_id),
-            Command::DropItem{item_id,quantity}=>self.drop_item(&item_id,quantity),
+            Command::DropItem{item_id,quantity}=>{self.drop_item(&item_id,quantity)?;self.validate_traversal();Ok(())},
             Command::DropEquipment{instance_id}=>self.drop_equipment(&instance_id),
             Command::TalkNpc { npc_id } => {
                 let status =
@@ -1679,6 +1702,7 @@ impl Game {
                         self.note("Bán 1 Thanh Linh Thảo, nhận 3 linh thạch.", "trade");
                         Ok(())
                     }
+                    "buy_horse"=>self.acquire_mount(traversal::MountKind::Horse),
                     "buy_pill" => {
                         if self.player.spirit_stones < 5 {
                             return Err("Không đủ linh thạch.".into());
@@ -1693,7 +1717,7 @@ impl Game {
                 }
             }
             Command::BuyStorage{kind}=>self.buy_storage(kind),
-            Command::DropStorage=>self.drop_active_storage("manual"),
+            Command::DropStorage=>{self.drop_active_storage("manual")?;self.validate_traversal();Ok(())},
             Command::Respawn => {
                 if self.player.alive {
                     return Err("Nhân vật chưa tử vong.".into());
@@ -1886,6 +1910,7 @@ impl Game {
     }
     fn craft(&mut self, recipe: &str) -> Result<(), String> {
         match recipe {
+            "flying_sword"=>self.acquire_mount(traversal::MountKind::FlyingSword),
             "pill" => {
                 if self
                     .world
@@ -2027,7 +2052,7 @@ impl Game {
         out
     }
     fn cast_targets(&self)->BTreeMap<String,Vec<String>>{
-        if !self.player.alive{return BTreeMap::new();}
+        if !self.player.alive||self.player.active_mount().is_some(){return BTreeMap::new();}
         ["strike","kick","q","x"].into_iter().filter_map(|slot|self.directed_spec(slot).map(|spec|
             (slot.to_string(),self.eligible_targets(spec).iter().map(|m|m.id.clone()).collect()))).collect()
     }
@@ -2217,6 +2242,35 @@ mod tests {
         let attrs=g.player.potential.attributes;
         let g=Game::new(World::load(),Some(serde_json::from_slice(&serde_json::to_vec(&g.save_data()).unwrap()).unwrap()));
         assert_eq!(g.player.potential.attributes,attrs);assert_eq!(g.snapshot().progression.unspent_points,0);
+    }
+    #[test]
+    fn actual_horse_purchase_mount_energy_and_storage_transfer(){
+        let mut g=Game::new(World::load(),None);
+        use traversal::MountKind;
+        assert!(g.command(Command::Mount).is_err());
+        assert!(g.command(Command::EquipMount{mount:MountKind::Horse}).is_err());
+        assert!(g.command(Command::Trade{action:"buy_horse".into()}).is_err());
+        walk_to(&mut g,519.,281.);walk_to(&mut g,504.,218.);
+        g.command(Command::Trade{action:"buy_horse".into()}).unwrap();
+        assert_eq!(g.player.spirit_stones,4);assert_eq!(g.player.inventory["mount_horse"],1);
+        assert!(g.command(Command::Trade{action:"buy_horse".into()}).is_err());
+        g.command(Command::EquipMount{mount:MountKind::Horse}).unwrap();
+        walk_to(&mut g,519.,281.);
+        g.command(Command::Mount).unwrap();
+        assert_eq!(g.snapshot().traversal.mode,"horse");
+        let x=g.player.x;let stamina=g.player.stamina;
+        g.command(Command::Input{dx:1.,dy:0.}).unwrap();g.tick(0.1);
+        assert!((g.player.x-x-92.*1.65*0.1).abs()<0.1);
+        assert!((g.player.stamina-stamina+1.2).abs()<0.001);
+        assert!(g.command(Command::Dodge{dx:1.,dy:0.}).is_err());
+        assert!(g.command(Command::DropStorage).is_err());
+        let mut g=Game::new(World::load(),Some(g.save_data()));assert_eq!(g.snapshot().traversal.mode,"horse");
+        g.command(Command::Mount).unwrap();g.command(Command::DropStorage).unwrap();
+        assert_eq!(g.snapshot().traversal.selected,None);
+        let drop=g.ground_loot.iter().find(|d|d.payload.containers.iter().any(|c|c.contents.get("mount_horse")==Some(&1))).unwrap().id;
+        g.command(Command::PickupLoot{drop_id:drop}).unwrap();
+        assert!(g.command(Command::PickupLoot{drop_id:drop}).is_err());
+        assert_eq!(g.player.inventory["mount_horse"],1);
     }
     #[test]
     fn actual_cast_aim_is_finite_scene_scoped_and_preserves_motion(){
