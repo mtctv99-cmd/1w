@@ -4555,7 +4555,7 @@
   "realm_id": "nhan_gioi",
   "schema_version": 1,
   "source_sha256": {
-    "content/field.json": "ee2c4a9bc041e95efd92fec7d1fbf9916348db44ee37a9b390b1a9e1f8ce5adf",
+    "content/field.json": "cc3b8cbf980e5b9a8dc9c519c1662cbfb8ae0d00cb7f603daaa74b29f4d4cca0",
     "content/town.json": "58a958918918d9e3669a2daffb2464bfd924e7b232a9546ffd3715d98b28a637",
     "content/world-catalog.json": "af053a874e80bc56dfebbeb4e4336667ac13be9795e8c4d1fe61e432a9a4b8ee",
     "content/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",

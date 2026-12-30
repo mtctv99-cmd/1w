@@ -1,5 +1,5 @@
 //! One continuous local outdoor plane, with stable persisted zone-local coordinates.
-use super::{Mob, World, npc, world_registry};
+use super::{World, npc, world_registry, loot};
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -10,8 +10,10 @@ pub struct ExteriorZoneView {
     pub zone_id: String,
     pub origin_px: [f32; 2],
     pub npcs: Vec<npc::NpcView>,
-    pub mobs: Vec<Mob>,
+    pub mobs: Vec<loot::MobView>,
     pub resource_timers: BTreeMap<String, f32>,
+    pub ground_loot:Vec<loot::GroundDropView>,
+    pub corpses:Vec<loot::CorpseView>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct ExteriorView {

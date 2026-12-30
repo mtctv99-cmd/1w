@@ -54,21 +54,21 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 - Chủ dự án chọn concept C. Tạo atlas ImageGen 8 khung/slot/nút/meter + 2 PNG joystick; viền mảnh graphite, không viền vàng dày, không header/footer/dòng hướng dẫn cố định. Cụm nhân vật + tu vi, minimap/map/lưu, action belt và menu liền khối. Hành trang lưới + chi tiết theo item thực, không có nút giả. Label trên map tránh chồng nhau.
 - Bản browser **WASM thật** từ site preview: save alpha trước load đúng Phàm nhân 30/40 tu vi, tọa độ (731,359). Chọn Hồi Xuân Đan trong túi, dùng 1→0, nhật ký cập nhật; học Linh Chấn linh thạch 12→10; thi triển Linh Chấn hiện vòng effect PNG, linh lực 100→78, cooldown 5.9s. Save xác nhận; load lại trong viewport mobile giữ skill, đan 0, linh thạch 10, tu vi 30/40.
 - Mobile mô phỏng 390×780 dùng joystick Thủy Mặc mới: giữ phải 1000ms (731,359)→(823,359), nhả position giữ nguyên khi mở hành trang. Nút Đóng thấy và chạy, item/chi tiết đúng dữ liệu, joystick và cụm 7 kỹ năng/menu không chồng lên nhau. Desktop ẩn joystick.
-- Đại bản đồ dùng cùng skin, giữ dữ liệu chuẩn và họa tiết ImageGen; 11760 phép đổi tọa độ xác thực, trình duyệt chọn Ngoại Vực định vị 1200% tại X6360/Y4100. 
+- Đại bản đồ dùng cùng skin, giữ dữ liệu chuẩn và họa tiết ImageGen; 11760 phép đổi tọa độ xác thực, trình duyệt chọn Ngoại Vực định vị 1200% tại X6360/Y4100.
 - Chưa test trên Android/iOS vật lý hoặc multiplayer. Giới hạn NPC: mô phỏng tự hành theo lịch, năng lượng và pathfinding, không phải LLM.
 
 
 ## Alpha 0.4 — theo ảnh duyệt của chủ dự án
 - Cảnh làng thật: 4 texture generated (cỏ, đất, đá, nước) và 3 sprite địa hình (đá, bờ, thác). Tinh chỉnh hình dáng đường/làng, 10 công trình cũ, tọa độ POI/cổng/spawn/đại bản đồ không đổi. Lõi Rust kiểm tra va chạm; không dùng ảnh nền toàn màn hình thay thế gameplay.
 - UI: ảnh portrait riêng, biểu tượng menu mới, HUD nhân vật giảm desktop 367→280px theo phản hồi; túi đồ dock khi desktop, thu gọn mobile; 4 nhóm lọc và tìm không dấu, chỉ hiện item/số lượng thật. Nhật ký dưới minimap có nút ẩn/hiện; Trợ giúp gồm điều khiển và nhiệm vụ NPC. Không có cốt truyện bắt buộc.
-- Map: lazy iframe mở trong dialog trò chơi, M/minimap/nút Bản đồ; đóng và giữ vị trí. Nhà nước bản đồ canonical 12000×8000 không đổi. 
+- Map: lazy iframe mở trong dialog trò chơi, M/nhấn minimap; đóng và giữ vị trí. Nhà nước bản đồ canonical 12000×8000 không đổi.
 - VFX: đòn kiếm thường dùng PNG ImageGen 4 cel, xoay theo hướng đánh, thời gian sống Rust 0.22s và tầm 48, tốn 4 linh lực; kỹ năng khác giữ nguyên.
 - Hai optional NPC quests do Mộc Nhi/Châu Sơn thực hiện; điều kiện đứng gần NPC thật, trừ đúng 2 vật liệu thật và +8/+10 linh thạch một lần, persistence save cũ.
 ### Kiểm thử thực tế
 - Native Rust 19/19 cho phiên bản có nhiệm vụ; kiểm thử Axum thật đầy đủ giao/nhận Mộc Nhi, từ chối khi xa/thiếu item, thu vật liệu, thưởng một lần và process restart. Compiled WASM E2E cả 2 nhiệm vụ, save từ WASM cũ, trạng thái qua zone/reload và từ chối duplicate. Các suite zone, combat, village, NPC và legacy trên terrain build cũng đạt.
 - Browser thực WASM: mở và đóng nhật ký dưới minimap; bảng Trợ giúp hiển thị 2 nhiệm vụ thật và nút nhận vô hiệu khi xa. Map mở trong cùng tab, zoom 100→140%, định vị Ngoại Vực 1200% (X6360,Y4100), đóng giữ (519,359). Đòn kiếm thường thực tế tiêu 4 linh lực; asset riêng 4 frame kiểm tra alpha, test Rust xác nhận sát thương 15/tu vi không đổi. Desktop HUD thu 280px quan sát được.
 - Mobile mô phỏng 390×780: joystick, menu không chồng vùng; nhật ký bật/tắt; map phủ tràn màn hình, nút đóng rõ, đóng giữ (519,359), di chuyển joystick 650ms → (579,359). Không dùng mock API; file QA riêng và key lưu riêng, không đóng gói vào bản live.
-- Chưa kiểm thử Android/iOS vật lý, multiplayer/LLM NPC, chưa có hệ thống nhiệm vụ đa bước, chưa tạo animation thân nhân vật vung kiếm riêng. 
+- Chưa kiểm thử Android/iOS vật lý, multiplayer/LLM NPC, chưa có hệ thống nhiệm vụ đa bước, chưa tạo animation thân nhân vật vung kiếm riêng.
 
 ### Alpha 0.4.1 – gộp nhân vật vào avatar và debug
 - Avatar là nút truy cập 5 tab Tu luyện, Hành trang, Kỹ năng, Nghề nghiệp, Cài đặt. Phím C/B/K/J vẫn mở trực tiếp. Chỉ skills chiến đấu/né/đan nhanh trên belt dưới.
@@ -116,3 +116,13 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 - Ngoại vực: 16 habitat, đồng cỏ, rừng, lối đi, hai cầu, 6 điểm tài nguyên thật và 2 lợn rừng; địa hình cùng vị trí quy hoạch, không chuyển cảnh khi qua biên ngoài trời. 22 chunk tải theo camera; server vẫn mô phỏng cả vùng. Chi tiết cao độ/đường macro chưa khảo sát không tự bịa.
 - Đồng hồ Rust (4 phút thực/ngày Alpha), màu sáng bình minh/ban ngày/hoàng hôn/đêm, bóng và đèn từ vật thể thật, nội thất ánh sáng riêng; HUD không bị tối.
 - Kiểm thử thực tế: Rust 26/26; WASM E2E 10 cửa/12 tầng, chuyển cảnh, lưu cũ, 2 ngày kinh tế (0 mẫu bị kẹt), 46.300 kiểm tra halo/chunk, 2 lần qua nửa đêm. Browser desktop đi từ thôn sang ngoại vực qua cầu (0 chunk thiếu), đêm 9 đèn, nhà dân mở vào nội thất; mobile 390×780 hồi sinh, joystick và NPC bế em, không dùng mock. Chưa đo thiết bị vật lý; combat/storage/loot và PvP chưa thuộc bản này.
+
+### Alpha 0.8.0 – Vòng chơi chiến đấu, thu hoạch xác, trữ vật và tiềm năng
+- Đòn thường theo vũ khí, tháo vũ khí để đấm tay không, chuột phải/cước pháp dùng được cả khi cầm vũ khí, Space lướt 38px có va chạm và khoảng né 0,18s. Animation ImageGen 4 hướng × 4 pose cho đấm/đá/lướt, 3 hiệu ứng va chạm, cùng event authoritative.
+- Quái nhặt vật phẩm ở đất và giữ payload thật; khi chết rơi đúng linh thạch/trang bị đã mang, không tự cộng vào túi, xác thu hoạch riêng một lần. Sơn Trư phàm rơi thịt/nanh/xương; không có Yêu đan nếu không phải yêu thú hợp lệ. Hình nhân không rơi loot. Người chơi giết quái không tăng tu vi; kỹ năng thuần thục theo hành động thật.
+- Pháp khí trữ vật: túi 24, nhẫn 96, không gian 256 đơn vị. Túi/nhẫn chưa nhận chủ rơi nguyên payload khi chết PvE; quái có thể nhặt đúng vật trữ và người chơi thu hồi. Không gian đã nhận chủ giữ đồ. Bảo hộ trang bị đang sử dụng, kiếm khởi đầu và vật phẩm nhiệm vụ riêng; rơi/truy xuất nguyên tử, chống nhặt trùng, migration save cũ không mất vật phẩm. Không phải PvP multiplayer.
+- 5 điểm tiềm năng mỗi đột phá, phân vào thể chất, sức mạnh, thân pháp, linh lực, ngộ tính; giới hạn và công thức thật do Rust, tu vi vẫn do vận công. Thuần thục tách theo vũ khí/kỹ năng, không khóa nghề/class.
+- Minimap chỉ còn click trực tiếp để mở đại bản đồ, không nút Bản đồ/Lưu trùng; lưu thủ công Avatar > Cài đặt, giữ auto-save. Bản đồ tổng vẫn đúng anchor; cảnh quan đất đai còn cần tinh chỉnh tự nhiên trong milestone tiếp theo.
+- Native Rust 40/40. Real WASM c1fca6e26878011f8e89ce8ce0118e9b2007ceccad2bbe3c9645e92aed5493c1: loot/gear identity, scavenge, corpse, expiry, no tu vi, storage bound/unbound/death/capacity/migration/reclaim, potential CAS/caps, mastery, old real save, day/night, NPC, doors, seam/chunks đều được kiểm thử. Browser: desktop đánh/đá 4 frame, damage cước 12/9 stamina, lướt 38px, rơi/nhặt lại túi và Hồi Xuân Đan, nhặt loot và xác; mobile mô phỏng 390×780 8 slot, joystick +9px và lướt +38px; click minimap mở atlas cùng trang, đóng giữ tọa độ và Cài đặt lưu thành công. Không mock; chưa phải MMO, chưa đo mobile vật lý.
+- Tiêu chuẩn nghiệm thu dài hạn: docs/PRODUCTION_QUALITY_GATE.md.
+- Gate tích hợp cuối: 34 bộ E2E/hồi quy actual native HTTP/WASM/data/client đều đạt; bao gồm nhiệm vụ NPC thật di chuyển, hai lần thu dược thật, thưởng một lần và restart native; 40/40 Rust. WASM rebuild cuối có SHA trùng. Mỗi lần publish kiểm lại bản lưu, không dùng save/fixture QA trên live.

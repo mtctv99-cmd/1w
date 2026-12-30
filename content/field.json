@@ -188,7 +188,17 @@
       "kind": "boar",
       "x": 720,
       "y": 440,
-      "max_hp": 60
+      "max_hp": 60,
+      "loot": {
+        "species_id": "boar",
+        "classification": "beast",
+        "cultivation_rank": 0,
+        "carried": {
+          "stacks": {
+            "spirit_stone": 1
+          }
+        }
+      }
     },
     {
       "id": "field_boar_east",
@@ -196,7 +206,15 @@
       "kind": "boar",
       "x": 1050,
       "y": 568,
-      "max_hp": 85
+      "max_hp": 85,
+      "loot": {
+        "species_id": "boar",
+        "classification": "beast",
+        "cultivation_rank": 0,
+        "carried": {
+          "stacks": {}
+        }
+      }
     }
   ],
   "props": [

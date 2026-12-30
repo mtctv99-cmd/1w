@@ -26,8 +26,9 @@ class CatalogValidation(unittest.TestCase):
         self.assertEqual(places["thanh_khe_thon"]["parent_location_id"],"thanh_ha")
         self.assertEqual(places["thanh_ha"]["parent_location_id"],"van_lac")
         self.assertEqual(places["van_lac"]["starting_country_id"],"dai_chu_quoc")
-        self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},{"thanh_khe_thon","thanh_khe_ngoai_vuc","thanh_khe_tea_ground","thanh_khe_tea_second","thanh_khe_tea_attic","thanh_khe_home_d_ground"})
-        self.assertEqual(len(out["links"]),5)
+        self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},{"thanh_khe_thon","thanh_khe_ngoai_vuc","thanh_khe_tea_ground","thanh_khe_tea_second","thanh_khe_tea_attic","thanh_khe_home_a_ground","thanh_khe_home_b_ground","thanh_khe_home_c_ground","thanh_khe_home_d_ground","thanh_khe_home_e_ground","thanh_khe_home_f_ground","thanh_khe_apothecary_ground","thanh_khe_forge_ground","thanh_khe_sect_shrine_ground"})
+        self.assertEqual(len(out["links"]),13)
+        self.assertEqual(out["links"][0]["travel_mode"],"walk_seam")
         self.assertEqual(out["links"][0]["ends"][0]["target_spawn_px"],[72,416])
         self.assertEqual(out["links"][0]["ends"][1]["target_spawn_px"],[955,281])
         for path, data in module.outputs().items():

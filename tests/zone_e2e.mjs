@@ -202,7 +202,7 @@ async function scenario(){
   assert(state.player.x>world.river.x+world.river.width,'player physically crossed bridge');
   let mob=state.mobs.filter(m=>m.kind==='boar').sort((a,b)=>distance(a,state.player)-distance(b,state.player))[0];
   assert(mob && mob.hp>0 && distance(mob,state.player)<135,'living boar within sword qi range');
-  const targetId=mob.id,xp=state.player.sword_xp,ore0=state.player.inventory.ore||0;
+  const targetId=mob.id,xp=state.player.sword_xp,ore0=state.player.inventory.ore||0,wallet0=state.player.spirit_stones;
   for(let i=0;i<6;i++){
     state=await engine.state();mob=state.mobs.find(m=>m.id===targetId);
     if(mob.hp<=0)break;
@@ -215,7 +215,13 @@ async function scenario(){
   assert.equal(state.mobs.find(m=>m.id===targetId).hp,0,'actual boar defeated');
   assert(state.player.sword_xp>xp,'combat increases skill mastery');
   assert.equal(state.player.cultivation,cult,'combat never grants cultivation');
-  assert.equal(state.player.inventory.ore,ore0+1,'boar loot belongs to inventory');
+  assert.equal(state.player.inventory.ore,ore0,'kill never grants fictitious ore');
+  const corpse=state.corpses.find(c=>c.mob_id===targetId);assert(corpse&&!corpse.harvested);
+  const drop=state.ground_loot.find(d=>d.payload.stacks.spirit_stone);
+  if(drop){await moveTo(drop,20);state=await ok({type:'pickup_loot',drop_id:drop.id});assert.equal(state.player.spirit_stones,wallet0+1);}
+  await moveTo(corpse,20);state=await ok({type:'harvest_corpse',corpse_id:corpse.id});assert.equal(state.player.inventory.boar_meat,2);
+  assert(!(await engine.cmd({type:'harvest_corpse',corpse_id:corpse.id})).ok,'corpse harvested once');
+
   report('real boar combat and loot',`sword XP ${xp} → ${state.player.sword_xp}; tu vi ${cult.toFixed(2)} unchanged`);
   const progress={herb:state.player.inventory.herb,ore:state.player.inventory.ore,xp:state.player.sword_xp,cult};
   await route([[560,416],[420,416],[224,416],[72,416],[43,416]]);

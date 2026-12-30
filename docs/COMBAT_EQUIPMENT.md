@@ -46,3 +46,10 @@ R/X scale with their own skill mastery and realm, not the equipped weapon. No we
 ## Boundaries
 
 This foundation models one owned item per supported weapon type with a rank; future crafting will expand to individual item IDs, materials/provenance, modifiers, and user-designed modular skills and training recipes. It does not claim those systems yet. The private hosted game still uses the shared Rust WASM rules locally; authoritative multiplayer, player-driven economic transactions and remote persistence are distinct future work.
+
+## Candidate Alpha 0.7.x: ordinary unarmed and dash
+Owner requested punch/kick with no class locks. See `BASIC_COMBAT.md` for authority, cost, collision, persistence and test evidence. Unarmed is a valid equipment state, not an item; punch and kick use stamina and independent mastery on actual hits. Q remains equipped-weapon technique, E/R/X universal. Existing weapon numbers unchanged. Space dash validates actual geometry and consumes stamina; transient evade protects against ordinary incoming hits for 0.18s, not the whole cooldown. No kills increase cultivation.
+
+## Alpha 0.8.0 merged contract (browser QA pending)
+
+Normal attack uses the equipped weapon, or innate punch while unarmed. Kick is universally available with/without equipped weapon; stamina-based, own skill:kick mastery, zero weapon proficiency gain, independent cooldown with body-pose overlap guard. Q remains weapon-specific and unavailable when unarmed; E/R/X remain universal. Individual equipment instances now own rank/identity; old weapon map and sword rank/XP are compatibility projections. See [COMBAT_LOOT](COMBAT_LOOT.md), [STORAGE_DEATH](STORAGE_DEATH.md), and [PLAYER_PROGRESSION](PLAYER_PROGRESSION.md). Unequipping a nonstarter item validates storage capacity; no starter duplication or free XP. Combat does not award cultivation.

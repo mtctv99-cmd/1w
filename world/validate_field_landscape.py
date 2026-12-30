@@ -29,7 +29,14 @@ def blocked(w,x,y):
 def validate():
  w=read('content/field.json');lock=read('world/field_layout_lock.json');cat=read('content/world-catalog.json');g=read('world/world-layout.json')
  for k in lock:
-    if k!='props':need(w[k]==lock[k],'existing field identity/geometry moved: '+k)
+    if k=='mobs':
+        # Loot metadata is additive; preserve authored geometry/stat/identity fields.
+        need([{a:b for a,b in m.items() if a!='loot'} for m in w[k]]==lock[k],'existing field mob identity/geometry moved')
+        for m in w[k]:
+            p=m.get('loot',{})
+            need(p.get('species_id')=='boar' and p.get('classification')=='beast' and p.get('cultivation_rank')==0,'actual ordinary boar profile')
+    elif k!='props':
+        need(w[k]==lock[k],'existing field identity/geometry moved: '+k)
  for p in lock['props']:need(p in w['props'],'legacy prop removed or moved '+p['id'])
  need(w['macro_position']==[6360,4100] and w['spawn']==[72,416],'field macro/spawn drift')
  z=next(z for z in cat['zones'] if z['id']==w['id']);edge=next(l for l in cat['links'] if l['id']=='thanh_khe_east')

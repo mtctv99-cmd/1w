@@ -273,17 +273,6 @@ kbd {
     monospace;
   color: var(--muted);
 }
-.mini-actions {
-  display: flex;
-  gap: 3px;
-}
-.mini-actions button {
-  flex: 1;
-  min-width: 0;
-  padding: 2px 0;
-  font-size: 11px;
-  min-height: 26px;
-}
 .action-belt {
   position: absolute;
   left: 50%;
@@ -778,9 +767,6 @@ html[data-control="touch"] .context {
 html[data-control="touch"] .log {
   display: none;
 }
-html[data-control="touch"] .mini-actions button {
-  min-height: 39px;
-}
 html[data-control="touch"] .panel-title button {
   width: 44px;
   height: 44px;
@@ -846,9 +832,6 @@ html[data-control="touch"] .section button {
     padding: 3px;
   }
   #zoneMini {
-    font-size: 10px;
-  }
-  .mini-actions button {
     font-size: 10px;
   }
 }
@@ -1763,12 +1746,12 @@ button.portrait canvas {
   #view[data-open-panel="inventory"] #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
 }
 @media (max-width: 740px) {
-  /* A two-line zone title plus coordinates, map/save and 44px
-     journey controls takes about 204px at mobile widths. */
+  /* A two-line zone title, coordinates and 44px journey controls.
+     Minimap itself opens the atlas; save now lives in Cài đặt. */
   .context,
-  #toast { top: calc(var(--hud-top) + 216px); }
+  #toast { top: calc(var(--hud-top) + 178px); }
   .context { max-width: min(300px, calc(100% - 22px)); }
-  #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 271px); }
+  #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 233px); }
 }
 @media (orientation: landscape) and (max-height: 410px) {
   /* Leave the central strip open between the side HUD/joystick/skills. */
@@ -1794,3 +1777,43 @@ button.portrait canvas {
   pointer-events: none;
   text-shadow: 1px 1px #171918, -1px -1px #171918;
 }
+
+/* Compact combat/loot additions, same generated Thủy Mặc controls. No extra HUD. */
+.context[data-ground="true"] small {
+  display: block;
+  max-width: 255px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#deathStorage {
+  max-width: min(340px, 88vw);
+  text-align: center;
+  margin: 8px 0 2px;
+}
+#deathStorage:empty { display:none; }
+.potential-row,.storage-heading,.storage-offer {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:6px;
+  align-items:center;
+}
+.potential-rows {display:grid;gap:3px;}
+.potential-row button {min-width:38px;min-height:34px;padding:2px 5px;}
+.potential-row b {font-size:12px;}
+.technique-summary {font-size:11px;gap:5px;}
+.storage-panel {padding:4px 0 7px;}
+.storage-heading {grid-template-columns:32px minmax(0,1fr) auto;}
+.storage-heading canvas {width:30px;height:30px;image-rendering:pixelated;}
+.storage-heading h3,.storage-heading p,.storage-panel p {margin:2px 0;font-size:11px;}
+.storage-heading h3 {font-size:13px;}
+.storage-heading button,.storage-offer button {font-size:10px;padding:3px 5px;min-height:30px;}
+.storage-offers {display:grid;gap:4px;margin-top:4px;}
+.storage-offer {grid-template-columns:minmax(0,1fr) auto;font-size:11px;}
+#storageFill {background:var(--cult);}
+#storageWarning {color:#d3a09b;}
+.bag-actions {display:flex;gap:4px;flex-wrap:wrap;}
+.bag-actions button {min-height:34px;}
+html[data-control="touch"] .potential-row button,
+html[data-control="touch"] .storage-heading button,
+html[data-control="touch"] .storage-offer button,
+html[data-control="touch"] .bag-actions button {min-height:44px;}

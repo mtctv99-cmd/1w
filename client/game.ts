@@ -1,6 +1,12 @@
+import {
+ localGroundTarget, renderedGround, describeLoot, describeCorpse, lootAsset,
+ potentialLabels, storageNames, canAllocate,
+ type GroundLoot,type Corpse,type ItemDefinition,type GearInstance,
+ type StorageState,type StorageKind,type PotentialState,type PotentialAttribute,type GroundTarget,
+} from "./combat-loot-ui.js";
 import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
 import { WorldLighting, lightAt, formatWorldClock } from "./day-night.js";
-import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET, type StrikePose } from "./player-strike-animation.js";
+import { SwordStrikeClock, DrawnStrikeDiagnostics, STRIKE_CELL, STRIKE_FEET, type StrikePose, type PlayerActionKind, type StrikeFacing } from "./player-strike-animation.js";
 import { NpcAnimationLibrary, measuredNpcSpeed, type AgeGroup, type NpcMotion } from "./npc-animation.js";
 import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf, type Zone, type Bounds, type Chunk, type ChunkInterest, type InteriorMeta } from "./chunk-stream.js";
 // The browser renders and sends intent. Rust owns movement, combat, inventory and cultivation.
@@ -52,6 +58,7 @@ type Player = {
   aptitude: string;
   spirit_stones: number;
   inventory: Record<string, number>;
+  equipment_instances?:GearInstance[];
   sword_rank: number;
   equipped_weapon: string;
   weapons: Record<string, number>;
@@ -72,6 +79,9 @@ type Mob = {
   hp: number;
   max_hp: number;
   respawn: number;
+  carried_units?:number;
+  carried_container_count?:number;
+  carried_equipment_count?:number;
 };
 type Fx = {
   id: number;
@@ -121,11 +131,23 @@ type NpcQuest = {
   can_accept: boolean;
   can_turn_in: boolean;
 };
+type TechniqueView = {
+  id:string;label:string;slot:string;weapon_id:string|null;available:boolean;learned:boolean;
+  mastery_xp:number;mastery_rank:number;mastery_damage_bonus:number;
+  cost:number;resource:"qi"|"stamina";cooldown_seconds:number;range:number;base_damage:number;
+  learn_cost_stones:number;element:string|null;affinity:"neutral"|"compatible"|"unmatched";
+};
 type State = {
   world_id: string;
   chunk_interest?: ChunkInterest;
-  exterior?: {space_id:string;origin_px:[number,number];player_global:[number,number];visible_zones:{zone_id:string;origin_px:[number,number];npcs:Npc[];mobs:Mob[];resource_timers:Record<string,number>}[]}|null;
+  exterior?: {space_id:string;origin_px:[number,number];player_global:[number,number];visible_zones:{zone_id:string;origin_px:[number,number];npcs:Npc[];mobs:Mob[];resource_timers:Record<string,number>;ground_loot?:GroundLoot[];corpses?:Corpse[]}[]}|null;
   player: Player;
+  ground_loot?: GroundLoot[];
+  corpses?: Corpse[];
+  item_catalog?: ItemDefinition[];
+  storage?: StorageState;
+  progression?: PotentialState;
+  techniques?: TechniqueView[];
   mobs: Mob[];
   npcs?: Npc[];
   npc_quests?: NpcQuest[];
@@ -190,7 +212,15 @@ const sprite = new Image();
 sprite.src = "assets/swordsman.png";
 const strikeSprite = new Image();
 strikeSprite.src = "assets/swordsman-strike.png";
+const playerActionArt:Record<PlayerActionKind,HTMLImageElement>={
+  strike:strikeSprite,punch:new Image(),kick:new Image(),dodge:new Image(),
+};
+playerActionArt.punch.src="assets/swordsman-punch.png";
+playerActionArt.kick.src="assets/swordsman-kick.png";
+playerActionArt.dodge.src="assets/swordsman-dash.png";
 const swordStrikeClock = new SwordStrikeClock();
+const swordArcClock = new SwordStrikeClock();
+let renderedSwordArc:StrikePose|null=null;
 const drawnStrikeDiagnostics = new DrawnStrikeDiagnostics();
 let renderedStrike: StrikePose | null = null;
 const artAssets: Record<string, HTMLImageElement> = {};
@@ -219,6 +249,10 @@ const sceneAssetNames=new Set([
   "prop-ore",
   "prop-altar",
   "mob-boar",
+  "ground-loot",
+  "ground-spirit-stone",
+  "ground-equipment",
+  "corpse-boar",
   "fx-linh-chan",
   "fx-phong-nhan",
   "fx-sword-swing",
@@ -1119,18 +1153,21 @@ function drawChar(
   );
   let row: Record<string, number> = { down: 0, left: 1, right: 2, up: 3 },
     frame = moving && !strike ? [0, 1, 2, 1][Math.floor(now / 105) % 4] : 1;
-  // Only a successful Rust basic sword strike has this event kind. Real
-  // full-body cel replaces locomotion for exactly the shared effect lifetime.
-  if (strike && strikeSprite.complete && strikeSprite.naturalWidth === STRIKE_CELL * 4) {
-    c.drawImage(strikeSprite, strike.frame * STRIKE_CELL, strike.row * STRIKE_CELL,
+  // A real successful Rust action selects the corresponding authored body
+  // atlas; attacks never start from raw key/pointer intent.
+  const actionArt=strike?playerActionArt[strike.kind]:undefined;
+  if (strike && actionArt?.complete && actionArt.naturalWidth === STRIKE_CELL * 4 && actionArt.naturalHeight === STRIKE_CELL * 4) {
+    c.drawImage(actionArt, strike.frame * STRIKE_CELL, strike.row * STRIKE_CELL,
       STRIKE_CELL, STRIKE_CELL, xx - STRIKE_FEET[0], yy - STRIKE_FEET[1], STRIKE_CELL, STRIKE_CELL);
     cv.dataset.playerAttackFrame=String(strike.frame);
     cv.dataset.playerAttackFacing=strike.facing;
     cv.dataset.playerAttackId=String(strike.id);
+    cv.dataset.playerAttackKind=strike.kind;
     // Last actually drawn generated pose remains inspectable after the
     // active 220ms event expires. These attributes do not control timing.
     const last=drawnStrikeDiagnostics.record(strike);
     cv.dataset.playerAttackLastId=String(last.id);
+    cv.dataset.playerAttackLastKind=strike.kind;
     cv.dataset.playerAttackLastFacing=last.facing!;
     cv.dataset.playerAttackLastFrameCount=String(last.frameCount);
   } else if (sprite.complete && sprite.naturalWidth)
@@ -1284,7 +1321,8 @@ function drawFxFrame(
   );
   c.restore();
 }
-// Both the body and arc consume the same sampled Rust strike pose.
+// Sword arc samples the same authoritative strike timing even if a newer
+// player action replaces the body cel.
 const globalFxSamples = new WeakMap<Fx,Fx>();
 function effect(c: CanvasRenderingContext2D, e: Fx) {
   const dx = e.tx - e.x,
@@ -1331,7 +1369,7 @@ function effect(c: CanvasRenderingContext2D, e: Fx) {
       frame = Math.min(3, Math.floor(progress * 4));
     drawFxFrame(c, "fx-linh-chan", frame, e.x, e.y - 10, 0, 96);
   } else if (e.kind === "strike") {
-    const strike = renderedStrike;
+    const strike = renderedSwordArc;
     if (strike?.id === e.id) {
       const {ttl,frame} = strike;
       const size = range * 1.26;
@@ -1490,10 +1528,13 @@ function render(t: number) {
       shownY += dy * blend;
     }
     const moving = Math.hypot(shownX - prevX, shownY - prevY) > 0.12;
-    renderedStrike = swordStrikeClock.sample(state.effects, t);
+    const facing = state.player.facing as StrikeFacing;
+    renderedStrike = swordStrikeClock.sample(state.effects, t, facing);
+    renderedSwordArc = swordArcClock.sample(state.effects.filter(e=>e.kind==="strike"), t, facing);
     delete cv.dataset.playerAttackFrame;
     delete cv.dataset.playerAttackFacing;
     delete cv.dataset.playerAttackId;
+    delete cv.dataset.playerAttackKind;
     centerWorldCamera();
     ctx.fillStyle = world.interior ? "#242523" : "#263433";
     ctx.fillRect(0, 0, viewW, viewH);
@@ -1624,6 +1665,16 @@ function render(t: number) {
         },
       });
     });
+    const ground = renderedGround(state);
+    for(const drop of ground.loot)if(visiblePoint(drop.x,drop.y,45)&&chunkReady(drop.x,drop.y)){
+      layers.push({y:drop.y,fn:()=>asset(ctx,lootAsset(drop),drop.x,drop.y)});
+    }
+    for(const corpse of ground.corpses)if(visiblePoint(corpse.x,corpse.y,45)&&chunkReady(corpse.x,corpse.y)){
+      if(corpse.species_id==="boar"||corpse.species_id==="son_tru")
+        layers.push({y:corpse.y,fn:()=>asset(ctx,"corpse-boar",corpse.x,corpse.y)});
+    }
+    cv.dataset.groundLootCount=String(ground.loot.length);
+    cv.dataset.corpseCount=String(ground.corpses.length);
     const activeMobs=globalActors(z=>z.mobs);
     activeMobs.forEach((m) => {
       if (m.hp > 0 && visiblePoint(m.x, m.y))
@@ -1725,7 +1776,7 @@ function render(t: number) {
         clearLabel(
           m.x,
           m.y - 37,
-          m.name,
+          (m.carried_container_count??0)>0?`${m.name} · Mang vật trữ`:(m.carried_units??0)+(m.carried_equipment_count??0)>0?`${m.name} · Mang vật phẩm`:m.name,
           m.kind === "boar" ? "#e7b89a" : "#e6d4aa",
           9,
         );
@@ -1829,6 +1880,16 @@ for (const type of [
   uiIconImages[type] = im;
   im.addEventListener("load", () => icons(document));
 }
+const itemUiIcons=new Set(["item-boar_meat","item-boar_bone","item-boar_tusk","item-spirit_stone","item-demon_core"]);
+function extraUiIcon(type:string):HTMLImageElement|undefined{
+  if(!itemUiIcons.has(type)&&!["punch","kick","storage-pouch","storage-ring","storage-space"].includes(type))return;
+  if(!uiIconImages[type]){
+    const im=new Image();uiIconImages[type]=im;
+    im.addEventListener("load",()=>icons(document),{once:true});
+    im.src=`assets/ui/${itemUiIcons.has(type)?type:"icon-"+type}.png`;
+  }
+  return uiIconImages[type];
+}
 function drawIcon(c: CanvasRenderingContext2D, type: string) {
   const w = c.canvas.width,
     h = c.canvas.height;
@@ -1853,7 +1914,7 @@ function drawIcon(c: CanvasRenderingContext2D, type: string) {
     }
     return;
   }
-  const art = uiIconImages[type];
+  const art = uiIconImages[type] ?? extraUiIcon(type);
   if (!art?.complete || !art.naturalWidth) return;
   const k = Math.min((w - 2) / art.naturalWidth, (h - 2) / art.naturalHeight),
     iw = Math.round(art.naturalWidth * k),
@@ -1936,6 +1997,17 @@ const itemCatalog: Record<
     usable: true,
   },
 };
+function catalogInfo(id:string){
+  const base=itemCatalog[id];
+  const item=state.item_catalog?.find(d=>d.id===id);
+  const category:BagCategory=item?.kind==="material"||item?.kind==="consumable"||item?.kind==="equipment"
+    ? item.kind : base?.category??"other";
+  const key=item?.icon_key?.replace(/^ui\//,"").replace(/\.png$/,"");
+  const icon=base?.icon||(key&&itemUiIcons.has(key)?key:itemUiIcons.has("item-"+id)?"item-"+id:undefined);
+  return {name:item?.name??base?.name??id,category,icon,
+    description:base?.description??(category==="material"?"Nguyên liệu.":"Vật phẩm sở hữu."),
+    usable:!!base?.usable,known:!!item,canDrop:!!item&&!item.quest_exclusive&&item.kind!=="equipment"};
+}
 const professionLabels: Record<string, string> = {
   herbalism: "Hái dược",
   mining: "Khai khoáng",
@@ -1943,22 +2015,40 @@ const professionLabels: Record<string, string> = {
   smithing: "Luyện khí",
   commerce: "Giao thương",
 };
+const isUnarmed = () => state.player.equipped_weapon === "unarmed";
 const weaponName = (id: string) =>
-  weaponCatalog[id]?.name || id || "Chưa trang bị";
+  id==="unarmed"?"Tay không":state?.item_catalog?.find(d=>d.id===id)?.name||weaponCatalog[id]?.name||id||"Chưa trang bị";
 const ownedRank = (id: string) => state.player.weapons?.[id] || 0;
-const learned = (id: string) =>
-  ["strike", "dodge", "pill"].includes(id) ||
-  (state.player.learned_skills || []).includes(id);
+function currentTechnique(slot:string):TechniqueView|undefined {
+  const equipped=state.player.equipped_weapon;
+  const rows=state.techniques??[];
+  // Kick is a physical technique even when a weapon is equipped.
+  if(slot==="kick")return rows.find(t=>t.slot==="kick"&&(t.weapon_id==="unarmed"||t.weapon_id===null));
+  return rows.find(t=>(t.slot===slot||(slot==="strike"&&isUnarmed()&&t.slot==="punch"))&&t.weapon_id===equipped)
+    ?? rows.find(t=>t.slot===slot&&t.weapon_id===null);
+}
+const learned = (id:string) => {
+  if(id==="kick")return true;
+  if(id==="q"&&isUnarmed())return false;
+  const entry=currentTechnique(id);
+  if(entry)return entry.learned;
+  return ["strike","dodge","pill"].includes(id)||(state.player.learned_skills||[]).includes(id);
+};
 const skillInfo = () => {
-  const w = weaponCatalog[state.player.equipped_weapon] || weaponCatalog.sword;
-  return {
+  const w = isUnarmed()?{ordinary:"Quyền pháp",technique:"Cần vũ khí",icon:"punch"}:
+    weaponCatalog[state.player.equipped_weapon] || weaponCatalog.sword;
+  const info = {
     strike: {
       name: w.ordinary,
       key: "Chuột trái",
       icon: w.icon,
       cd: "strike",
-      duration: 0.34,
-      description: "Đòn thường của vũ khí đang trang bị.",
+      duration: isUnarmed()?0.30:0.34,
+      description: isUnarmed()?"Đấm bằng tay không.":"Đòn thường của vũ khí đang trang bị.",
+    },
+    kick: {
+      name:"Cước pháp",key:"Chuột phải",icon:"kick",cd:"kick",duration:0.56,
+      description:"Đá bằng cước pháp, dùng được khi cầm vũ khí.",
     },
     q: {
       name: w.technique,
@@ -1966,7 +2056,7 @@ const skillInfo = () => {
       icon: state.player.equipped_weapon === "sword" ? "slash" : w.icon,
       cd: "slash",
       duration: 1.4,
-      description: "Kỹ năng chính mang đặc tính vũ khí đang trang bị.",
+      description: isUnarmed()?"Trang bị vũ khí để dùng kỹ năng Q.":"Kỹ năng chính mang đặc tính vũ khí đang trang bị.",
     },
     e: {
       name: "Hộ thể",
@@ -2000,7 +2090,7 @@ const skillInfo = () => {
       icon: "dodge",
       cd: "dodge",
       duration: 0.8,
-      description: "Né theo hướng di chuyển, tiêu hao thể lực.",
+      description: "Lướt theo hướng di chuyển (Space), tiêu hao thể lực; né đòn trong thời gian ngắn.",
     },
     pill: {
       name: "Hồi Xuân",
@@ -2021,6 +2111,15 @@ const skillInfo = () => {
       description: string;
     }
   >;
+  for(const [slot,def] of Object.entries(info)){
+    const row=currentTechnique(slot);
+    if(!row)continue;
+    def.name=row.label;
+    def.duration=row.cooldown_seconds;
+    const energy=row.resource==="qi"?"linh lực":"thể lực";
+    def.description=`Tiêu hao ${row.cost} ${energy} · Tầm ${row.range} · Hồi ${row.cooldown_seconds}s`;
+  }
+  return info;
 };
 function setText(el: HTMLElement, value: string) {
   if (el.textContent !== value) el.textContent = value;
@@ -2049,10 +2148,12 @@ function nearestPoi(): Poi | undefined {
   }
   return best;
 }
-type NearbyTarget = { kind: "poi"; object: Poi } | { kind: "npc"; object: Npc };
+type NearbyTarget = { kind: "poi"; object: Poi } | { kind: "npc"; object: Npc } | GroundTarget;
 function nearbyTarget(): NearbyTarget | undefined {
   const poi = nearestPoi();
   if (!ready || zoneLoading || !state) return undefined;
+  const ground=localGroundTarget(state);
+  if(ground)return ground;
   let nearest = poi
     ? dist(state.player.x, state.player.y, poi.x, poi.y)
     : 34.001;
@@ -2129,8 +2230,8 @@ const skillButtons = Array.from(
 function updateHotbar() {
   const defs = skillInfo();
   const currentLegend = JSON.stringify([
-    state.player.equipped_weapon,
-    state.player.learned_skills,
+    state.player.equipped_weapon,state.player.learned_skills,
+    state.techniques?.map(t=>[t.id,t.label,t.learned,t.available,t.cost,t.cooldown_seconds]),
   ]);
   if (currentLegend !== hotbarLegend) {
     hotbarLegend = currentLegend;
@@ -2138,6 +2239,8 @@ function updateHotbar() {
       const id = el.dataset.skill || "strike",
         def = defs[id],
         active = learned(id);
+      if(id==="kick")el.hidden=false;
+      if(id==="q")el.hidden=isUnarmed();
       el.classList.toggle("locked", !active);
       setAttr(
         el,
@@ -2170,9 +2273,11 @@ function hud() {
   const p = state.player;
   setText($("playerName"), p.name);
   setText($("realm"), state.realm_name);
-  setMeter("hp", p.hp, 100, `${Math.ceil(p.hp)}/100`);
-  setMeter("qi", p.qi, 100, `${Math.floor(p.qi)}/100`);
-  setMeter("stamina", p.stamina, 100, `${Math.floor(p.stamina)}/100`);
+  const derived=state.progression?.derived;
+  const hpMax=derived?.max_hp??100,qiMax=derived?.max_qi??100,staminaMax=derived?.max_stamina??100;
+  setMeter("hp", p.hp, hpMax, `${Math.ceil(p.hp)}/${hpMax}`);
+  setMeter("qi", p.qi, qiMax, `${Math.floor(p.qi)}/${qiMax}`);
+  setMeter("stamina", p.stamina, staminaMax, `${Math.floor(p.stamina)}/${staminaMax}`);
   setWidth($("cult"), (p.cultivation / state.breakthrough_need) * 100);
   setText(
     $("cultText"),
@@ -2200,7 +2305,10 @@ function hud() {
   const nearby = nearbyTarget(),
     target = nearby?.object;
   $("context").hidden = !target;
+  $("context").dataset.ground=String(nearby?.kind==="loot"||nearby?.kind==="corpse");
   const interactText =
+    nearby?.kind==="loot"?"Nhặt":
+    nearby?.kind==="corpse"?"Thu lấy":
     nearby?.kind === "npc"
       ? "Trò chuyện"
       : nearby?.kind === "poi" && nearby.object.target_world
@@ -2212,9 +2320,15 @@ function hud() {
   setAttr(
     $("mobileInteract"),
     "aria-label",
-    target ? `${interactText}: ${target.name}` : interactText,
+    nearby?.kind==="loot"||nearby?.kind==="corpse"?interactText:target&&"name" in target?`${interactText}: ${target.name}`:interactText,
   );
-  if (nearby?.kind === "npc") {
+  if(nearby?.kind==="loot"){
+    setText($("contextName"),"Nhặt vật phẩm");
+    setText($("contextDesc"),describeLoot(nearby.object.payload,state.item_catalog??[]));
+  }else if(nearby?.kind==="corpse"){
+    setText($("contextName"),"Thu lấy nguyên liệu");
+    setText($("contextDesc"),describeCorpse(nearby.object,state.item_catalog??[]));
+  }else if (nearby?.kind === "npc") {
     setText(
       $("contextName"),
       `${nearby.object.name} · ${roleName(nearby.object)}`,
@@ -2232,6 +2346,13 @@ function hud() {
     );
   }
   $("death").hidden = p.alive;
+  const deathStorage=$("deathStorage");
+  if(!p.alive){
+    const st=state.storage;
+    setText(deathStorage,st?.artifact?.bound?"Vật trữ đã nhận chủ còn giữ lại.":
+      st?.last_drop?.cause==="death"?storageRecoveryText(st):
+      st&&!st.artifact?"Không có vật trữ. Có thể mua lại tại Trà Quán.":"");
+  }
   const last = state.logs.at(-1)?.id || 0;
   if (last !== logId) {
     logId = last;
@@ -2259,6 +2380,7 @@ function hud() {
     $<HTMLButtonElement>("breakBtn").disabled =
       p.cultivation + 0.001 < state.breakthrough_need || p.realm >= 2;
   }
+  if (panel === "cult") refreshPotential();
   if (panel === "skill") refreshSkills();
   if (panel === "inventory") refreshInventory();
   if (panel === "craft") refreshCraft();
@@ -2279,7 +2401,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
   mini.title="Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-  document.title = `1W Alpha 0.7.0 · ${world.name}`;
+  document.title = `1W Alpha 0.8.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2308,10 +2430,13 @@ async function getJson<T>(path: string): Promise<T> {
 }
 function beginZoneLoad() {
   swordStrikeClock.clear();
+  swordArcClock.clear();
+  renderedSwordArc = null;
   renderedStrike = null;
   delete cv.dataset.playerAttackFrame;
   delete cv.dataset.playerAttackFacing;
   delete cv.dataset.playerAttackId;
+  delete cv.dataset.playerAttackKind;
   zoneLoading = true;
   zoneEpoch++;
   stream.abort();releaseGround();
@@ -2398,7 +2523,7 @@ function send(cmd: Cmd, silent = false): Promise<boolean> {
   const epoch = zoneEpoch,owner=state.world_id;
   const next = commandTail.then(async () => {
     if (epoch !== zoneEpoch || zoneLoading) return false;
-    if(owner!==state.world_id&&["strike","skill","interact","talk_npc","accept_quest","turn_in_quest","craft","trade"].includes(cmd.type))return false;
+    if(owner!==state.world_id&&["strike","kick","skill","interact","talk_npc","accept_quest","turn_in_quest","craft","trade","pickup_loot","harvest_corpse"].includes(cmd.type))return false;
     // A map view only allows zero movement commands (also used to poll state).
     if (
       worldMapDialog.open &&
@@ -2497,7 +2622,11 @@ function aimTarget(){
 }
 function useSkill(s: string) {
   if (!ready || zoneLoading) return;
-  if (!learned(s)) {
+  if(s==="q" && state.player.equipped_weapon==="unarmed"){
+    showToast("Trang bị vũ khí để dùng kỹ năng Q.");
+    return;
+  }
+  if (s!=="kick" && !learned(s)) {
     if (panel !== "skill") openPanel("skill");
     const learnBtn = $<HTMLButtonElement>(`learn-${s}`);
     if (learnBtn && !learnBtn.hidden) learnBtn.focus();
@@ -2505,6 +2634,7 @@ function useSkill(s: string) {
   }
   const a = aimTarget();
   if (s === "strike") void send({ type: "strike", ...a });
+  else if (s === "kick") void send({ type: "kick", ...a });
   else if (["q", "e", "r", "x"].includes(s))
     void send({ type: "skill", slot: s, ...a });
   else if (s === "dodge") {
@@ -2521,7 +2651,15 @@ async function interact() {
   if (!ready || zoneLoading) return;
   const nearby = nearbyTarget();
   if (!nearby) {
-    showToast("Đến gần NPC hoặc tài nguyên để tương tác.");
+    showToast("Đến gần vật phẩm, xác yêu thú, NPC hoặc tài nguyên để tương tác.");
+    return;
+  }
+  if(nearby.kind==="loot"){
+    if(await send({type:"pickup_loot",drop_id:nearby.object.id}))showToast(state.last_message);
+    return;
+  }
+  if(nearby.kind==="corpse"){
+    if(await send({type:"harvest_corpse",corpse_id:nearby.object.id}))showToast(state.last_message);
     return;
   }
   if (nearby.kind === "npc") {
@@ -2551,7 +2689,6 @@ const worldMapFrame = $<HTMLIFrameElement>("worldMapFrame");
 let worldMapReturnFocus: HTMLElement | null = null;
 
 function setMapExpanded(open: boolean) {
-  $("mapBtn").setAttribute("aria-expanded", String(open));
   mini.setAttribute("aria-expanded", String(open));
 }
 function openMap(trigger?: HTMLElement) {
@@ -2622,6 +2759,7 @@ type BagEntry = {
   icon?: string;
   quantity: number;
   rank?: number;
+  instanceId?:string;
 };
 const bagFilters = [
   ["all", "Tất cả"],
@@ -2656,32 +2794,27 @@ function visibleInventoryEntries(entries: BagEntry[]) {
 let panelReturnFocus: HTMLElement | null = null;
 function inventoryEntries(): BagEntry[] {
   const p = state.player;
-  const weapons = Object.entries(p.weapons || {})
-    .filter(([, rank]) => rank > 0)
-    .map(([id, rank]) => ({
-      key: `weapon:${id}`,
-      id,
-      kind: "weapon" as const,
-      category: "equipment" as const,
-      name: weaponName(id),
-      description: weaponCatalog[id]?.description || "Vũ khí sở hữu.",
-      icon: weaponCatalog[id]?.icon,
-      quantity: 1,
-      rank,
-    }));
-  const items = Object.entries(p.inventory)
-    .filter(([, quantity]) => quantity > 0)
-    .map(([id, quantity]) => ({
-      key: `item:${id}`,
-      id,
-      kind: "item" as const,
-      category: itemCatalog[id]?.category ?? "other",
-      name: itemCatalog[id]?.name || id,
-      description: itemCatalog[id]?.description || "Vật phẩm chưa có mô tả.",
-      icon: itemCatalog[id]?.icon,
-      quantity,
-    }));
-  return [...weapons, ...items];
+  const gear=p.equipment_instances;
+  const weapons:BagEntry[]=gear?gear.map(g=>({
+    key:`gear:${g.id}`,id:g.item_id,kind:"weapon",category:"equipment",instanceId:g.id,
+    name:weaponName(g.item_id),description:weaponCatalog[g.item_id]?.description||"Vũ khí sở hữu.",
+    icon:weaponCatalog[g.item_id]?.icon,quantity:1,rank:g.rank,
+  })):Object.entries(p.weapons||{}).filter(([id,rank])=>id!=="unarmed"&&rank>0).map(([id,rank])=>({
+    key:`weapon:${id}`,id,kind:"weapon",category:"equipment",name:weaponName(id),
+    description:weaponCatalog[id]?.description||"Vũ khí sở hữu.",icon:weaponCatalog[id]?.icon,quantity:1,rank,
+  }));
+  const items:BagEntry[]=Object.entries(p.inventory).filter(([,quantity])=>quantity>0).map(([id,quantity])=>{
+    const info=catalogInfo(id);
+    return {key:`item:${id}`,id,kind:"item",category:info.category,name:info.name,
+      description:info.description,icon:info.icon,quantity};
+  });
+  return [...weapons,...items];
+}
+function equippedEntry(entry:BagEntry):boolean{
+  return entry.kind==="weapon"&&entry.id===state.player.equipped_weapon;
+}
+function selectedEquippedEntry():BagEntry|undefined{
+  return inventoryEntries().filter(e=>equippedEntry(e)).sort((a,b)=>(b.rank??0)-(a.rank??0))[0];
 }
 function makeIcon(icon?: string): HTMLCanvasElement {
   const c = document.createElement("canvas");
@@ -2704,10 +2837,10 @@ function inventoryButton(entry: BagEntry): HTMLButtonElement {
   const title = document.createElement("small");
   title.textContent = entry.name;
   btn.append(badge, makeIcon(entry.icon), title);
-  if (entry.kind === "weapon" && state.player.equipped_weapon === entry.id) {
+  if (equippedEntry(entry)) {
     const equipped = document.createElement("small");
     equipped.className = "equipped-tag";
-    equipped.textContent = "Đang dùng";
+    equipped.textContent = "Loại đang dùng";
     btn.append(equipped);
   }
   btn.setAttribute(
@@ -2738,11 +2871,12 @@ function refreshInventoryDetails() {
     );
   $("equippedSlot").setAttribute(
     "aria-pressed",
-    String(inventorySelected === `weapon:${state.player.equipped_weapon}`),
+    String(inventorySelected === selectedEquippedEntry()?.key),
   );
   const action = $<HTMLButtonElement>("bagAction");
   action.hidden = true;
   action.disabled = true;
+  const drop=$<HTMLButtonElement>("bagDrop");drop.hidden=true;drop.disabled=true;
   const icon = $<HTMLCanvasElement>("bagDetailIcon");
   if (!entry) {
     setText($("bagDetailName"), "Chưa chọn vật phẩm");
@@ -2769,13 +2903,19 @@ function refreshInventoryDetails() {
   setText($("bagDetailDescription"), entry.description);
   if (entry.kind === "weapon") {
     action.hidden = false;
-    const equipped = state.player.equipped_weapon === entry.id;
-    action.disabled = inventoryBusy || equipped;
-    setText(action, equipped ? "Đã trang bị" : "Trang bị");
-  } else if (itemCatalog[entry.id]?.usable) {
+    const equipped = equippedEntry(entry);
+    action.disabled = inventoryBusy || !state.player.alive;
+    setText(action, equipped ? "Tháo vũ khí" : "Trang bị loại này (phẩm cao nhất)");
+    drop.hidden=!entry.instanceId||entry.instanceId==="equipment:starter-sword"||state.player.equipped_weapon===entry.id;
+    drop.disabled=drop.hidden||inventoryBusy||!state.player.alive;
+    setText(drop,"Bỏ trang bị");
+  } else if (catalogInfo(entry.id).usable) {
     action.hidden = false;
-    action.disabled = inventoryBusy || entry.quantity < 1;
+    action.disabled = inventoryBusy || !state.player.alive || entry.quantity < 1;
     setText(action, `Dùng 1 viên · còn ${entry.quantity}`);
+  }
+  if(entry.kind==="item"&&catalogInfo(entry.id).canDrop&&entry.quantity>0){
+    drop.hidden=false;drop.disabled=inventoryBusy||!state.player.alive;setText(drop,"Bỏ 1");
   }
 }
 function refreshInventory(force = false) {
@@ -2788,7 +2928,7 @@ function refreshInventory(force = false) {
     p.inventory,
     p.weapons,
     p.weapon_xp,
-    p.spirit_stones,
+    p.spirit_stones,p.equipment_instances,state.storage,state.item_catalog,p.alive,inventoryBusy,
     inventoryFilter,
     inventoryQuery,
   ]);
@@ -2805,16 +2945,17 @@ function refreshInventory(force = false) {
         ?.key ||
       entries[0]?.key ||
       "";
+  refreshStorageUi();
   setText($("pStones"), String(p.spirit_stones));
   setText($("equippedName"), weaponName(p.equipped_weapon));
   setText(
     $("equippedRank"),
-    p.equipped_weapon
+    isUnarmed()?"Không trang bị vũ khí":p.equipped_weapon
       ? `Phẩm ${ownedRank(p.equipped_weapon)}`
       : "Ô vũ khí trống",
   );
   const eqIcon = $<HTMLCanvasElement>("equippedIcon");
-  eqIcon.dataset.icon = weaponCatalog[p.equipped_weapon]?.icon || "";
+  eqIcon.dataset.icon = isUnarmed()?"punch":weaponCatalog[p.equipped_weapon]?.icon||"";
   eqIcon.hidden = !eqIcon.dataset.icon;
   if (!eqIcon.hidden) drawIcon(eqIcon.getContext("2d")!, eqIcon.dataset.icon!);
   $<HTMLButtonElement>("equippedSlot").disabled = !ownedRank(p.equipped_weapon);
@@ -2856,9 +2997,64 @@ function refreshInventory(force = false) {
     ).focus();
   }
 }
+let storageDropArmed:string|null=null,storageOfferSignature="";
+async function performInventoryAction(cmd:Cmd,status:HTMLElement){
+  if(inventoryBusy||panel!=="inventory")return;
+  inventoryBusy=true;refreshInventory(true);setText(status,"Đang xử lý...");
+  const ok=await send(cmd);inventoryBusy=false;
+  if(panel==="inventory"){refreshInventory(true);if(status.isConnected)setText(status,ok?state.last_message||"Đã thực hiện.":"Không thực hiện được. Xem thông báo game.");}
+}
+function storageRecoveryText(st:StorageState):string{
+  const drop=st.last_drop;
+  if(!drop)return st.artifact?"":"Không có vật trữ. Nhặt lại vật đã rơi hoặc mua vật trữ ở Trà Quán.";
+  const zone=stream.manifest?.zones.find(z=>z.zone_id===drop.zone_id)?.name||drop.zone_id;
+  return `Vị trí rơi lần cuối: ${zone} (${Math.round(drop.x)}, ${Math.round(drop.y)}). Có thể đã bị thu nhặt hoặc mất theo thời gian.`;
+}
+function refreshStorageUi(){
+  const st=state.storage,section=$("storagePanel");
+  if(!section)return;section.hidden=!st;if(!st)return;
+  const artifact=st.artifact;
+  const icon=$<HTMLCanvasElement>("storageIcon");
+  icon.dataset.icon=artifact?`storage-${artifact.kind}`:"";icon.hidden=!artifact;
+  if(artifact)drawIcon(icon.getContext("2d")!,icon.dataset.icon!);
+  setText($("storageTitle"),artifact?storageNames[artifact.kind]:"Chưa có vật trữ");
+  setText($("storageSummary"),artifact?`${st.used_units}/${st.capacity} đơn vị · ${artifact.bound?"Đã nhận chủ":"Chưa nhận chủ"}`:"Không còn nơi chứa vật phẩm thông thường");
+  $("storageMeter").hidden=!artifact||st.capacity<1;
+  setWidth($("storageFill"),st.capacity>0?100*st.used_units/st.capacity:0);
+  setText($("storageRecovery"),storageRecoveryText(st));
+  if(storageDropArmed!==artifact?.id)storageDropArmed=null;
+  const armed=!!artifact&&storageDropArmed===artifact.id;
+  const drop=$<HTMLButtonElement>("storageDrop");
+  drop.hidden=!st.can_drop;drop.disabled=inventoryBusy;
+  setText(drop,armed?"Xác nhận bỏ vật trữ":"Bỏ vật trữ");
+  $("storageWarning").hidden=!armed;$("storageCancel").hidden=!armed;
+  const offers=$("storageOffers");
+  offers.hidden=!st.can_buy;
+  const signature=JSON.stringify([st.can_buy,st.offers,inventoryBusy]);
+  if(signature!==storageOfferSignature){
+    storageOfferSignature=signature;offers.replaceChildren();
+    if(st.can_buy)for(const offer of st.offers){
+      const row=document.createElement("div");row.className="storage-offer";
+      const title=document.createElement("span");title.textContent=`${offer.name} · ${offer.capacity} đơn vị · ${offer.bound?"Nhận chủ":"Chưa nhận chủ"}`;
+      const button=document.createElement("button");button.type="button";button.textContent=`Mua · ${offer.price} linh thạch`;
+      button.disabled=inventoryBusy||!offer.can_buy;
+      button.onclick=()=>{const current=state.storage?.offers.find(o=>o.kind===offer.kind);if(current?.can_buy&&!inventoryBusy)
+        void performInventoryAction({type:"buy_storage",kind:offer.kind},$("storageStatus"))};
+      row.append(title,button);offers.append(row);
+    }
+  }
+}
 function initInventory() {
   const body = $("panelBody");
   body.innerHTML = `<div class="inventory-content">
+    <section id="storagePanel" class="section storage-panel" hidden aria-labelledby="storageTitle">
+      <div class="storage-heading"><canvas id="storageIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas>
+      <div><h3 id="storageTitle">Vật trữ</h3><p id="storageSummary"></p></div><button id="storageDrop" type="button" hidden>Bỏ vật trữ</button></div>
+      <div id="storageMeter" class="meter" aria-hidden="true" hidden><i id="storageFill"></i></div>
+      <p id="storageRecovery"></p><p id="storageWarning" hidden>Vật trữ và đồ trong đó sẽ rơi xuống đất. Bấm xác nhận nếu muốn bỏ.</p>
+      <button id="storageCancel" type="button" hidden>Giữ lại</button>
+      <div id="storageOffers" class="storage-offers" hidden></div><p id="storageStatus" role="status"></p>
+    </section>
     <div class="bag-browse">
       <div id="bagFilters" class="bag-filters" role="group" aria-label="Nhóm vật phẩm">
         ${bagFilters.map(([id, label]) => `<button type="button" data-bag-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("")}
@@ -2882,13 +3078,14 @@ function initInventory() {
       <section id="bagDetail" class="bag-detail" aria-labelledby="bagDetailName">
         <canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
         <h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small>
-        <p id="bagDetailDescription"></p><button type="button" id="bagAction" hidden></button>
+        <p id="bagDetailDescription"></p><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button></div>
         <p id="bagStatus" role="status" aria-live="polite"></p>
       </section>
     </div>
     <div class="bag-wallet"><img src="assets/ui/icon-stone.png" alt=""><span>Linh thạch</span><strong id="pStones"></strong></div>
   </div>`;
   inventorySignature = "";
+  storageOfferSignature="";storageDropArmed=null;
   inventoryFilter = "all";
   inventoryQuery = "";
   const search = $<HTMLInputElement>("bagSearch");
@@ -2924,7 +3121,7 @@ function initInventory() {
   $("equippedSlot").addEventListener("click", () => {
     inventoryFilter = "equipment";
     search.value = "";
-    inventorySelected = `weapon:${state.player.equipped_weapon}`;
+    inventorySelected = selectedEquippedEntry()?.key??"";
     setSearch("");
   });
   $("bagAction").addEventListener("click", async () => {
@@ -2936,11 +3133,11 @@ function initInventory() {
     );
     if (!entry) return;
     let cmd: Cmd;
-    if (entry.kind === "weapon" && entry.id !== state.player.equipped_weapon)
-      cmd = { type: "equip_weapon", weapon: entry.id };
+    if (entry.kind === "weapon")
+      cmd = { type: "equip_weapon", weapon: equippedEntry(entry)?"unarmed":entry.id };
     else if (
       entry.kind === "item" &&
-      itemCatalog[entry.id]?.usable &&
+      catalogInfo(entry.id).usable &&
       entry.quantity > 0
     )
       cmd = { type: "use_item", item: entry.id };
@@ -2973,6 +3170,26 @@ function initInventory() {
       }
     }
   });
+  $("bagDrop").onclick=async()=>{
+    if(inventoryBusy||!state.player.alive||panel!=="inventory")return;
+    const entry=inventoryEntries().find(e=>e.key===inventorySelected);if(!entry)return;
+    let cmd:Cmd;
+    if(entry.kind==="weapon"){
+      if(!entry.instanceId||entry.instanceId==="equipment:starter-sword"||entry.id===state.player.equipped_weapon)return;
+      cmd={type:"drop_equipment",instance_id:entry.instanceId};
+    }else{
+      if(!catalogInfo(entry.id).canDrop||entry.quantity<1)return;
+      cmd={type:"drop_item",item_id:entry.id,quantity:1};
+    }
+    await performInventoryAction(cmd,$("bagStatus"));
+  };
+  $("storageDrop").onclick=async()=>{
+    const st=state.storage;const artifact=st?.artifact;
+    if(!artifact||!st?.can_drop||inventoryBusy)return;
+    if(storageDropArmed!==artifact.id){storageDropArmed=artifact.id;refreshStorageUi();return}
+    storageDropArmed=null;await performInventoryAction({type:"drop_storage"},$("storageStatus"));
+  };
+  $("storageCancel").onclick=()=>{storageDropArmed=null;refreshStorageUi()};
   $("inventoryGrid").addEventListener("keydown", (e) => {
     const btns = Array.from(
       $("inventoryGrid").querySelectorAll<HTMLButtonElement>(
@@ -3007,52 +3224,108 @@ function initInventory() {
   });
   refreshInventory(true);
 }
+let allocatingPotential = false;
+function initPotential() {
+  const section=document.createElement("section");
+  section.className="section potential-section";
+  section.id="potentialSection";
+  section.innerHTML=`<h3>Tiềm năng</h3><p id="potentialSummary"></p><div id="potentialRows" class="potential-rows"></div><p id="potentialDerived"></p><p id="potentialStatus" role="status"></p>`;
+  const body=$("panelBody");body.insertBefore(section,body.children[1]??null);
+  for(const [key,label] of Object.entries(potentialLabels)){
+    const row=document.createElement("div");row.className="potential-row";
+    const title=document.createElement("span");title.textContent=label;
+    const score=document.createElement("b");score.id=`potential-${key}`;
+    const button=document.createElement("button");button.type="button";
+    button.setAttribute("aria-label",`Tăng ${label} 1 điểm`);button.dataset.potential=key;button.textContent="+";
+    button.onclick=async()=>{
+      const data=state.progression,attribute=key as PotentialAttribute;
+      if(allocatingPotential||!canAllocate(data,attribute,state.player.alive)||!data)return;
+      allocatingPotential=true;refreshPotential();
+      const ok=await send({type:"allocate_potential",attribute,amount:1,
+        expected_unspent:data.unspent_points,expected_allocated:data.attributes[attribute]});
+      allocatingPotential=false;
+      if(panel==="cult"){
+        refreshPotential();setText($("potentialStatus"),ok?state.last_message||"Đã tăng tiềm năng.":"Không thể tăng. Xem thông báo game.");
+      }
+    };
+    row.append(title,score,button);$("potentialRows").append(row);
+  }
+  refreshPotential();
+}
+function refreshPotential(){
+  const section=$("potentialSection"),data=state.progression;
+  if(!section)return;
+  $("potentialRows").hidden=!data;
+  $("potentialDerived").hidden=!data;
+  if(!data){setText($("potentialSummary"),"Chưa có dữ liệu tiềm năng.");return}
+  setText($("potentialSummary"),`Còn ${data.unspent_points} / ${data.total_earned} điểm · mỗi lần đột phá +${data.points_per_breakthrough}`);
+  const d=data.derived;
+  setText($("potentialDerived"),`Sinh lực tối đa ${d.max_hp} · Linh lực ${d.max_qi} · Thể lực ${d.max_stamina} · Công vật lý +${d.physical_bonus} · Thuần thục +${d.mastery_bonus}`);
+  for(const button of $("potentialRows").querySelectorAll<HTMLButtonElement>("[data-potential]")){
+    const attribute=button.dataset.potential as PotentialAttribute;
+    setText($(`potential-${attribute}`),`${data.attributes[attribute]}/${data.stat_cap}`);
+    button.disabled=allocatingPotential||!canAllocate(data,attribute,state.player.alive);
+  }
+}
 let learningSkill = "";
+let techniqueSignature="";
 function refreshSkills() {
   if (panel !== "skill") return;
-  const p = state.player,
-    defs = skillInfo();
+  const p = state.player, defs = skillInfo();
   setText($("pWeapon"), weaponName(p.equipped_weapon));
   setText($("pWeaponXp"), String(p.weapon_xp?.[p.equipped_weapon] || 0));
   setText($("pSkillStones"), String(p.spirit_stones));
-  for (const id of ["strike", "q", "e", "r", "x"]) {
-    const active = learned(id);
-    setText($(`skill-name-${id}`), `${defs[id].name} · ${defs[id].key}`);
+  for (const id of ["strike","kick","q","e","r","x"]) {
+    const active=learned(id),row=currentTechnique(id);
+    $<HTMLElement>(`skill-entry-${id}`).hidden=false;
+    setText($(`skill-name-${id}`),`${defs[id].name} · ${defs[id].key}`);
     setText($(`skill-desc-${id}`), defs[id].description);
-    setText(
-      $(`skill-xp-${id}`),
-      active ? `Thuần thục: ${p.skill_mastery?.[id] || 0}` : "Chưa học",
-    );
-    const button = $<HTMLButtonElement>(`learn-${id}`);
-    if (button) {
-      button.hidden = active;
-      button.disabled = !!learningSkill || p.spirit_stones < 2;
+    setText($(`skill-xp-${id}`),row&&active
+      ? `Bậc ${row.mastery_rank} · Thuần thục ${row.mastery_xp} · Sát thương cơ sở ${row.base_damage} · Thưởng thuần thục +${row.mastery_damage_bonus}`
+      : id==="q"&&isUnarmed()?"Trang bị vũ khí để thi triển."
+      : active?`Thuần thục: ${p.skill_mastery?.[id]||0}`:"Chưa học");
+    const button=$<HTMLButtonElement>(`learn-${id}`);
+    if(button){
+      const cost=row?.learn_cost_stones??2;
+      button.hidden=active;
+      button.disabled=!!learningSkill||!p.alive||p.spirit_stones<cost;
+      setText(button,`Học · ${cost} linh thạch`);
+    }
+  }
+  // Actual owned techniques are independently tracked, even when another
+  // weapon is equipped. No class selection or fictitious spendable XP.
+  const rows=(state.techniques??[]).filter(t=>t.weapon_id!==null&&t.weapon_id!==p.equipped_weapon&&t.slot!=="kick"&&t.learned&&t.available);
+  const sig=JSON.stringify(rows);
+  if(sig!==techniqueSignature){
+    techniqueSignature=sig;
+    const ledger=$("otherTechniques");ledger.replaceChildren();
+    ledger.hidden=!rows.length;
+    if(rows.length){
+      const heading=document.createElement("h3");heading.textContent="Kỹ thuật vũ khí khác";ledger.append(heading);
+      for(const row of rows){
+        const line=document.createElement("div");line.className="row technique-summary";
+        const name=document.createElement("span");name.textContent=`${weaponName(row.weapon_id??"")} · ${row.label}`;
+        const xp=document.createElement("b");xp.textContent=`Bậc ${row.mastery_rank} · ${row.mastery_xp} XP`;
+        line.append(name,xp);ledger.append(line);
+      }
     }
   }
 }
 function initSkills() {
   $("panelBody").innerHTML =
-    `<div class="section"><div class="row"><span>Vũ khí</span><b id="pWeapon"></b></div><div class="row"><span>Thuần thục vũ khí</span><b id="pWeaponXp"></b></div><div class="row"><span>Linh thạch</span><b id="pSkillStones"></b></div><p>Kỹ năng học tự do, không khóa theo nghề hay vũ khí. Sức mạnh đòn thường và Q phụ thuộc vũ khí đang dùng.</p></div>
-  <div id="skillList">${["strike", "q", "e", "r", "x"].map((id) => `<div class="section skill-entry"><h3 id="skill-name-${id}"></h3><p id="skill-desc-${id}"></p><p id="skill-xp-${id}"></p>${["r", "x"].includes(id) ? `<button type="button" id="learn-${id}" data-learn="${id}">Học · 2 linh thạch</button>` : ""}</div>`).join("")}</div><div class="section"><h3>Thân pháp</h3><p>Space · Né tránh bằng thể lực.</p><p id="learnStatus" role="status" aria-live="polite"></p></div>`;
-  for (const btn of $("skillList").querySelectorAll<HTMLButtonElement>(
-    "button[data-learn]",
-  ))
+    `<div class="section"><div class="row"><span>Vũ khí</span><b id="pWeapon"></b></div><div class="row"><span>Thuần thục vũ khí</span><b id="pWeaponXp"></b></div><div class="row"><span>Linh thạch</span><b id="pSkillStones"></b></div><p>Học kỹ năng tự do, mỗi kỹ thuật tăng thuần thục riêng khi sử dụng thành công. Tiềm năng được cộng ở bảng Tu luyện.</p></div>
+  <div id="skillList">${["strike","kick","q","e","r","x"].map(id=>`<div class="section skill-entry" id="skill-entry-${id}"><h3 id="skill-name-${id}"></h3><p id="skill-desc-${id}"></p><p id="skill-xp-${id}"></p>${["r","x"].includes(id)?`<button type="button" id="learn-${id}" data-learn="${id}">Học</button>`:""}</div>`).join("")}</div>
+  <div class="section" id="otherTechniques" hidden></div><div class="section"><h3>Thân pháp</h3><p>Space · Lướt theo hướng di chuyển, tiêu hao thể lực.</p><p id="learnStatus" role="status" aria-live="polite"></p></div>`;
+  techniqueSignature="";
+  for (const btn of $("skillList").querySelectorAll<HTMLButtonElement>("button[data-learn]"))
     btn.onclick = async () => {
       const skill = btn.dataset.learn!;
       if (learningSkill || learned(skill)) return;
-      learningSkill = skill;
-      refreshSkills();
-      setText($("learnStatus"), "Đang học...");
-      const ok = await send({ type: "learn_skill", skill });
-      learningSkill = "";
+      learningSkill = skill;refreshSkills();setText($("learnStatus"), "Đang học...");
+      const ok = await send({ type: "learn_skill", skill });learningSkill = "";
       if (panel === "skill") {
         refreshSkills();
-        setText(
-          $("learnStatus"),
-          ok
-            ? state.last_message || "Đã học kỹ năng."
-            : "Không thể học. Xem thông báo game.",
-        );
+        setText($("learnStatus"),ok?state.last_message||"Đã học kỹ năng.":"Không thể học. Xem thông báo game.");
         if (ok) showToast(state.last_message || "Đã học kỹ năng.");
       }
     };
@@ -3256,8 +3529,8 @@ function initGuide() {
     <div id="guideControls">
       <div class="section">
         <h3>Điều khiển</h3>
-        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường, F tương tác, Space né. Q, E, R, X dùng kỹ năng; T vận công, M mở bản đồ.</p>
-        <p><b>Điện thoại:</b> kéo cần di chuyển, nhấn nút tương tác hoặc kỹ năng. Chạm chân dung để mở Tu luyện và vận công; chạm minimap hoặc nút Bản đồ để xem Nhân Giới.</p>
+        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt. Q, E, R, X dùng kỹ năng; T vận công, M hoặc nhấn minimap để mở bản đồ. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Điện thoại:</b> kéo cần di chuyển, nhấn nút tương tác hoặc kỹ năng; nút Cước pháp dùng để đá. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
       </div>
       <div class="section">
         <h3>Chơi theo cách của bạn</h3>
@@ -3289,6 +3562,20 @@ function setJournalOpen(open: boolean) {
   setAttr($("journalBtn"), "aria-expanded", String(open));
   if (open) $("logs").scrollTop = $("logs").scrollHeight;
 }
+let manualSavePending=false;
+async function saveCharacter(){
+  if(manualSavePending)return;
+  manualSavePending=true;
+  const button=$<HTMLButtonElement>("saveBtn");
+  if(button)button.disabled=true;
+  const ok=await send({type:"save"});
+  manualSavePending=false;
+  const current=$<HTMLButtonElement>("saveBtn");
+  if(current)current.disabled=false;
+  const status=$("manualSaveStatus");
+  if(status)setText(status,ok?"Đã lưu nhân vật.":"Chưa lưu được. Thử lại sau.");
+  if(ok)showToast("Đã lưu nhân vật.");
+}
 function initSettings() {
   $("panelBody").innerHTML = `
     <div class="section ui-settings">
@@ -3306,7 +3593,17 @@ function initSettings() {
         <button type="button" data-ui-setting="journalOnStart" aria-labelledby="settingsJournalLabel" aria-controls="journal"></button>
       </div>
       <p id="uiSettingsStatus" class="ui-settings-status" role="status">Tùy chọn chỉ áp dụng trên trình duyệt này.</p>
+    </div>
+    <div class="section ui-settings">
+      <h3>Lưu tiến độ</h3>
+      <div class="ui-setting">
+        <div><b>Lưu nhân vật</b><p>Tiến độ vẫn được lưu tự động khi chơi.</p></div>
+        <button id="saveBtn" type="button">Lưu ngay</button>
+      </div>
+      <p id="manualSaveStatus" class="ui-settings-status" role="status"></p>
     </div>`;
+  const save=$<HTMLButtonElement>("saveBtn");
+  save.disabled=manualSavePending;save.onclick=saveCharacter;
   for (const button of $("panelBody").querySelectorAll<HTMLButtonElement>("[data-ui-setting]")) {
     const key = button.dataset.uiSetting as UiSetting;
     const showSetting = () => {
@@ -3380,6 +3677,7 @@ function openPanel(
   } else if (which === "cult") {
     $("panelTitle").textContent = "Tu luyện";
     body.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p><p>Chỉ số được tăng tốc để kiểm thử.</p></div>`;
+    initPotential();
     $("medBtn").onclick = () =>
       void send({ type: "meditate", active: !state.player.meditating });
     $("breakBtn").onclick = async () => {
@@ -3534,6 +3832,7 @@ cv.addEventListener("pointerdown", (e) => {
     setTouchAim(camX + mouse.x - shownX, camY + mouse.y - shownY);
   }
   if (e.button === 0) useSkill("strike");
+  else if (e.button === 2) { e.preventDefault(); useSkill("kick"); }
 });
 cv.addEventListener("contextmenu", (e) => e.preventDefault());
 for (const el of document.querySelectorAll<HTMLButtonElement>(".skill"))
@@ -3596,7 +3895,6 @@ joyBase.addEventListener("pointermove", (e) => {
 for (const ev of ["pointerup", "pointercancel", "lostpointercapture"] as const)
   joyBase.addEventListener(ev, (e) => resetJoystick(e.pointerId));
 $("mobileInteract").onclick = () => interact();
-$("mapBtn").onclick = () => openMap($("mapBtn"));
 mini.onclick = () => openMap(mini);
 mini.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
@@ -3636,9 +3934,6 @@ $("journalBtn").onclick = () => setJournalOpen($("journal").hidden);
 $("pos").hidden = !uiSettings.minimapPosition;
 setJournalOpen(uiSettings.journalOnStart);
 $("closePanel").onclick = closePanel;
-$("saveBtn").onclick = async () => {
-  if (await send({ type: "save" })) showToast("Đã lưu nhân vật trên máy chủ.");
-};
 $("respawn").onclick = () => void send({ type: "respawn" });
 async function boot() {
   try {

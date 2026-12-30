@@ -243,6 +243,416 @@
       "alpha": true,
       "source": "art/source/combat-atlas.png",
       "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "item-boar_meat",
+      "file": "item-boar_meat.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "7e513e212ae17c279be63337a2d39bcb81eb619569056c5ecdfa13eddd921af3",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        68,
+        162,
+        348,
+        388
+      ],
+      "source_row": 0,
+      "source_col": 0,
+      "scale": 0.1357142857142857,
+      "placement_xy": [
+        1,
+        5
+      ],
+      "scaled_dims": [
+        38,
+        31
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "item-boar_bone",
+      "file": "item-boar_bone.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "4187228e650794cc090e40efd574deb7a211344d481d9d339ca321f01dbd93b8",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        429,
+        136,
+        678,
+        402
+      ],
+      "source_row": 0,
+      "source_col": 1,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        2,
+        1
+      ],
+      "scaled_dims": [
+        36,
+        38
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "item-boar_tusk",
+      "file": "item-boar_tusk.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "11196d0ca0a9111b23841e64b1f0911c9a1a5fce84d11888af1ca85f7256a437",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        762,
+        155,
+        1002,
+        395
+      ],
+      "source_row": 0,
+      "source_col": 2,
+      "scale": 0.15833333333333333,
+      "placement_xy": [
+        1,
+        1
+      ],
+      "scaled_dims": [
+        38,
+        38
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "item-spirit_stone",
+      "file": "item-spirit_stone.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "af6dca5c663b04d1dc8bd3de7b4a6c72952a679259089ca34c0ce66c49a0982a",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        1127,
+        136,
+        1322,
+        402
+      ],
+      "source_row": 0,
+      "source_col": 3,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        6,
+        1
+      ],
+      "scaled_dims": [
+        28,
+        38
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "item-demon_core",
+      "file": "item-demon_core.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "1492fac3288a49cc9aa83e95886dbff2e28bf3b2118d4d4c58c5cd9b3f5a6f1f",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        1449,
+        150,
+        1693,
+        395
+      ],
+      "source_row": 0,
+      "source_col": 4,
+      "scale": 0.15510204081632653,
+      "placement_xy": [
+        1,
+        1
+      ],
+      "scaled_dims": [
+        38,
+        38
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "icon-storage-pouch",
+      "file": "icon-storage-pouch.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "2ba751360f30326ad660c85490a01886f79495ba2f6ed01a263b4f341c993963",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        82,
+        486,
+        322,
+        749
+      ],
+      "source_row": 1,
+      "source_col": 0,
+      "scale": 0.1444866920152091,
+      "placement_xy": [
+        3,
+        1
+      ],
+      "scaled_dims": [
+        35,
+        38
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "icon-storage-ring",
+      "file": "icon-storage-ring.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "c9177bd6193d7c0e21025e29272c02d35b5df6dfd353cc835a0bf3577ccaafd7",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        421,
+        515,
+        665,
+        735
+      ],
+      "source_row": 1,
+      "source_col": 1,
+      "scale": 0.1557377049180328,
+      "placement_xy": [
+        1,
+        3
+      ],
+      "scaled_dims": [
+        38,
+        34
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "icon-storage-space",
+      "file": "icon-storage-space.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "a15a29c15078d7e8238d8ec2d65375a785a5a71faf84118023f599255e853c2e",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        737,
+        489,
+        1009,
+        744
+      ],
+      "source_row": 1,
+      "source_col": 2,
+      "scale": 0.13970588235294118,
+      "placement_xy": [
+        1,
+        2
+      ],
+      "scaled_dims": [
+        38,
+        36
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "icon-punch",
+      "file": "icon-punch.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "2084ffd9ee49a1ef3b00c86d2fd4d47b3882b785b8fe81b48d483a6f3be2f489",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        1083,
+        500,
+        1349,
+        746
+      ],
+      "source_row": 1,
+      "source_col": 3,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        1,
+        3
+      ],
+      "scaled_dims": [
+        38,
+        35
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
+    },
+    {
+      "id": "icon-kick",
+      "file": "icon-kick.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "df7f73b9ea9df84303090339074b2414fd658c707fd5a864eeeb57a9fc55fa62",
+      "source": "art/source/combat-loot/source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; authoritative Rust domain owns actions/drop collision",
+      "source_rect_xyxy": [
+        1427,
+        488,
+        1693,
+        745
+      ],
+      "source_row": 1,
+      "source_col": 4,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        1,
+        2
+      ],
+      "scaled_dims": [
+        38,
+        37
+      ],
+      "alpha": true,
+      "source_manifest": "art/source/combat-loot/manifest.json",
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "approval_status": "verified candidate; actual browser QA pending",
+      "style": "thuy_mac_v2"
     }
   ]
 }

@@ -10,9 +10,16 @@ mod world_registry;
 mod chunks;
 #[path="exterior.rs"]
 mod exterior;
+#[path="progression.rs"]
+mod progression;
 #[path="landscape.rs"]
 mod landscape;
+#[path="loot.rs"]
+mod loot;
 use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
+
+#[path="storage.rs"]
+mod storage;
 
 pub const MAX_HP: f32 = 100.0;
 pub const MAX_QI: f32 = 100.0;
@@ -71,6 +78,8 @@ pub struct MobDef {
     pub x: f32,
     pub y: f32,
     pub max_hp: f32,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub loot:Option<loot::CreatureLootProfile>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Decor {
@@ -189,6 +198,14 @@ impl World {
         let world: Self = serde_json::from_str(json).expect("valid world content");
         assert_eq!(world.id, id, "world content ID must match registry");
         world.validate_habitats();
+        for m in &world.mobs {
+            if m.kind=="dummy" {assert!(m.loot.is_none(),"training dummy never has loot");}
+            if let Some(p)=&m.loot {
+                assert!(matches!(p.classification.as_str(),"beast"|"demon_beast")&&(p.classification=="demon_beast"||p.cultivation_rank==0));
+                assert!(p.carried.equipment.is_empty()&&p.carried.containers.is_empty(),"spawn seeds only stack inventory; unique equipment is acquired from ground");
+                assert!(p.carried.validate().is_ok()&&!p.anatomical_materials().is_empty(),"valid creature loot data");
+            }
+        }
         world.validate_interior();
         if let Some(landscape)=&world.landscape {landscape.validate(&world);}
         Some(world)
@@ -324,6 +341,8 @@ fn dir(x: f32, y: f32) -> String {
 }
 const MAX_WEAPON_RANK: u8 = 3;
 const WEAPONS: &[&str] = &["sword", "blade", "fan", "seal"];
+const UNARMED: &str = "unarmed";
+const DODGE_IFRAMES: f32 = 0.18;
 const LEARNABLE_SKILLS: &[&str] = &["q", "e", "r", "x"];
 const PROFESSIONS: &[&str] = &["herbalism", "mining", "alchemy", "smithing", "commerce"];
 
@@ -339,6 +358,7 @@ fn weapon_name(id: &str) -> &'static str {
         "blade" => "Trảm Phong Đao",
         "fan" => "Linh Vũ Phiến",
         "seal" => "Huyền Linh Ấn",
+        UNARMED => "Tay không",
         _ => "Vũ khí",
     }
 }
@@ -349,6 +369,7 @@ struct AttackSpec {
     effect: &'static str,
     cooldown: &'static str,
     cost: f32,
+    stamina_cost: bool,
     recovery: f32,
     range: f32,
     damage: f32,
@@ -378,6 +399,7 @@ impl AttackSpec {
             effect,
             cooldown: if q { "slash" } else { "strike" },
             cost,
+            stamina_cost: false,
             recovery: if q { 1.4 } else { 0.34 },
             range,
             damage,
@@ -388,6 +410,24 @@ impl AttackSpec {
             radial: false,
         })
     }
+    fn unarmed_attack(kick: bool) -> Self {
+        // Innate physical abilities, independent from equipped weapon rank or XP.
+        Self {
+            skill_id: if kick { "kick" } else { "punch" },
+            effect: if kick { "kick" } else { "punch" },
+            cooldown: if kick { "kick" } else { "strike" },
+            cost: if kick { 9. } else { 4. },
+            stamina_cost: true,
+            recovery: if kick { 0.56 } else { 0.30 },
+            range: if kick { 36. } else { 26. },
+            damage: if kick { 12. } else { 8. },
+            cone: if kick { 0.72 } else { 0.60 },
+            ttl: if kick { 0.30 } else { 0.22 },
+            mastery_gain: 2,
+            weapon_bound: false,
+            radial: false,
+        }
+    }
     fn universal(skill_id: &str) -> Option<Self> {
         match skill_id {
             "r" => Some(Self {
@@ -395,6 +435,7 @@ impl AttackSpec {
                 effect: "burst",
                 cooldown: "burst",
                 cost: 22.,
+                stamina_cost: false,
                 recovery: 6.,
                 range: 88.,
                 damage: 20.,
@@ -409,6 +450,7 @@ impl AttackSpec {
                 effect: "wind",
                 cooldown: "wind",
                 cost: 18.,
+                stamina_cost: false,
                 recovery: 3.8,
                 range: 155.,
                 damage: 22.,
@@ -438,17 +480,29 @@ pub struct Player {
     pub aptitude: String,
     pub spirit_stones: u32,
     pub inventory: BTreeMap<String, u32>,
+    #[serde(default="storage::starter_storage")]
+    pub storage: Option<loot::StorageArtifact>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub last_storage_drop: Option<storage::StorageLoss>,
     pub sword_rank: u8,
     #[serde(default = "default_weapon")]
     pub equipped_weapon: String,
     #[serde(default)]
     pub weapons: BTreeMap<String, u8>,
     #[serde(default)]
+    pub equipment_instances:Vec<loot::EquipmentInstance>,
+    #[serde(default)]
     pub weapon_xp: BTreeMap<String, u32>,
     #[serde(default = "default_learned_skills")]
     pub learned_skills: Vec<String>,
     #[serde(default)]
     pub skill_mastery: BTreeMap<String, u32>,
+    #[serde(default)]
+    pub potential: progression::Potential,
+    #[serde(default)]
+    pub technique_mastery: BTreeMap<String,u32>,
+    #[serde(default)]
+    pub technique_mastery_version:u8,
     #[serde(default)]
     pub profession_xp: BTreeMap<String, u32>,
     pub meditating: bool,
@@ -473,12 +527,18 @@ impl Player {
             aptitude: "Ngộ tính sơ hiện".into(),
             spirit_stones: 12,
             inventory: BTreeMap::from([("herb".into(), 0), ("ore".into(), 0), ("pill".into(), 1)]),
+            storage:storage::starter_storage(),
+            last_storage_drop:None,
             sword_rank: 1,
             equipped_weapon: default_weapon(),
             weapons: BTreeMap::from([("sword".into(), 1)]),
+            equipment_instances:vec![loot::EquipmentInstance{id:"equipment:starter-sword".into(),item_id:"sword".into(),rank:1}],
             weapon_xp: BTreeMap::from([("sword".into(), 0)]),
             learned_skills: default_learned_skills(),
             skill_mastery: BTreeMap::new(),
+            potential:progression::Potential::default(),
+            technique_mastery:BTreeMap::new(),
+            technique_mastery_version:1,
             profession_xp: BTreeMap::new(),
             meditating: false,
             resting: false,
@@ -487,22 +547,25 @@ impl Player {
     }
     fn restore_equipment(&mut self) {
         // Original Alpha saves only had sword_rank and sword_xp.
-        self.weapons
-            .retain(|id, rank| WEAPONS.contains(&id.as_str()) && *rank > 0);
-        for rank in self.weapons.values_mut() {
-            *rank = (*rank).min(MAX_WEAPON_RANK);
+        if self.equipment_instances.is_empty() {
+            self.weapons.retain(|id,rank|WEAPONS.contains(&id.as_str())&&*rank>0);
+            self.weapons.entry("sword".into()).or_insert(self.sword_rank.clamp(1,MAX_WEAPON_RANK));
+            self.equipment_instances=self.weapons.iter().map(|(id,rank)|loot::EquipmentInstance{
+                id:if id=="sword"{"equipment:starter-sword".to_owned()}else{format!("equipment:legacy-{id}")},
+                item_id:id.clone(),rank:(*rank).clamp(1,MAX_WEAPON_RANK)
+            }).collect();
+        } else {
+            let mut ids=std::collections::BTreeSet::new();
+            self.equipment_instances.retain(|e|e.valid()&&ids.insert(e.id.clone()));
         }
-        self.weapons
-            .entry("sword".into())
-            .or_insert(self.sword_rank.clamp(1, MAX_WEAPON_RANK));
-        self.sword_rank = self.weapons["sword"];
+        self.rebuild_weapon_projection();
         self.weapon_xp
             .retain(|id, _| WEAPONS.contains(&id.as_str()));
         self.weapon_xp
             .entry("sword".into())
             .or_insert(self.sword_xp);
         self.sword_xp = self.weapon_xp["sword"];
-        if !self.weapons.contains_key(&self.equipped_weapon) {
+        if self.equipped_weapon != UNARMED && !self.weapons.contains_key(&self.equipped_weapon) {
             self.equipped_weapon = default_weapon();
         }
         self.learned_skills
@@ -515,9 +578,114 @@ impl Player {
         self.learned_skills.sort();
         self.learned_skills.dedup();
         self.skill_mastery
-            .retain(|id, _| id == "strike" || LEARNABLE_SKILLS.contains(&id.as_str()));
+            .retain(|id, _| matches!(id.as_str(), "strike" | "punch" | "kick") || LEARNABLE_SKILLS.contains(&id.as_str()));
         self.profession_xp
             .retain(|id, _| PROFESSIONS.contains(&id.as_str()));
+    }
+    pub(super) fn rebuild_weapon_projection(&mut self){
+        self.weapons.clear();
+        for e in &self.equipment_instances{
+            let rank=self.weapons.entry(e.item_id.clone()).or_default();
+            *rank=(*rank).max(e.rank);
+        }
+        self.sword_rank=self.weapons.get("sword").copied().unwrap_or(1);
+        if self.equipped_weapon!="unarmed"&&!self.weapons.contains_key(&self.equipped_weapon) {
+            self.equipped_weapon=self.weapons.keys().next().cloned().unwrap_or_else(||"unarmed".into());
+        }
+    }
+    pub(super) fn receive_equipment_instances(&mut self,items:&[loot::EquipmentInstance])->Result<(),String>{
+        let mut ids=self.equipment_instances.iter().map(|e|e.id.as_str()).collect::<std::collections::BTreeSet<_>>();
+        for e in items {
+            if !e.valid()||!ids.insert(e.id.as_str()){return Err("Trang bị không hợp lệ hoặc đã tồn tại.".into());}
+        }
+        self.equipment_instances.extend_from_slice(items);
+        self.rebuild_weapon_projection();
+        Ok(())
+    }
+    pub(super) fn record_crafted_weapon(&mut self,item_id:&str,rank:u8,instance_id:String){
+        if let Some(existing)=self.equipment_instances.iter_mut().filter(|e|e.item_id==item_id).max_by_key(|e|e.rank){
+            existing.rank=rank;
+        } else {self.equipment_instances.push(loot::EquipmentInstance{id:instance_id,item_id:item_id.into(),rank});}
+        self.rebuild_weapon_projection();
+    }
+    pub(super) fn receive_loot(&mut self,payload:&loot::LootPayload)->Result<(),String>{
+        payload.validate()?;
+        let mut staged=self.clone();
+        // Open only the actual recovered container, then process any items
+        // carried beside it. All checks finish before the caller removes drop/corpse.
+        if payload.containers.len()>1{return Err("Chỉ có thể mang một pháp khí trữ vật đang dùng.".into());}
+        if let Some(container)=payload.containers.first(){staged.receive_storage_container(container)?;}
+        let material_units=payload.stacks.iter().filter(|(id,_)|id.as_str()!="spirit_stone"&&!loot::stack_is_protected(id)).map(|(_,n)|u64::from(*n)).sum::<u64>();
+        let additional=material_units+payload.equipment.len() as u64;
+        if additional>0 {
+            let units=u32::try_from(additional).map_err(|_|"Số lượng quá lớn.")?;
+            staged.check_storage_add(units)?;
+        }
+        for (id,n) in &payload.stacks {
+            if id=="spirit_stone" {
+                staged.spirit_stones=staged.spirit_stones.checked_add(*n).ok_or("Không thể chứa thêm linh thạch.")?;
+            }else{
+                let q=staged.inventory.entry(id.clone()).or_default();
+                *q=q.checked_add(*n).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
+            }
+        }
+        staged.receive_equipment_instances(&payload.equipment)?;
+        *self=staged;Ok(())
+    }
+    fn restore_progression(&mut self){
+        self.potential.normalize(self.realm);
+        // Old Q/strike slot XP may contain multiple weapons: do not invent a
+        // history or split it arbitrarily. Exact universal counters migrate once.
+        if self.technique_mastery_version==0 {
+            for slot in ["e","r","x","punch","kick"]{
+                if let Some(xp)=self.skill_mastery.get(slot){self.technique_mastery.entry(progression::technique_id(None,slot)).or_insert(*xp);}
+            }
+            self.technique_mastery_version=1;
+        }
+        self.technique_mastery.retain(|id,_|{
+            ["e","r","x","punch","kick"].iter().any(|slot|*id==progression::technique_id(None,slot))||
+                WEAPONS.iter().any(|weapon|["strike","q"].iter().any(|slot|*id==progression::technique_id(Some(weapon),slot)))
+        });
+        self.hp=finite(self.hp).clamp(0.,self.max_hp());
+        self.qi=finite(self.qi).clamp(0.,self.max_qi());
+        self.stamina=finite(self.stamina).clamp(0.,self.max_stamina());
+    }
+    pub fn derived_stats(&self)->progression::DerivedStats {self.potential.derived(MAX_HP,MAX_QI,MAX_STAMINA)}
+    fn max_hp(&self)->f32{self.derived_stats().max_hp}
+    fn max_qi(&self)->f32{self.derived_stats().max_qi}
+    fn max_stamina(&self)->f32{self.derived_stats().max_stamina}
+    fn technique_xp(&self,id:&str)->u32{self.technique_mastery.get(id).copied().unwrap_or(0)}
+    fn add_technique_mastery(&mut self,id:&str,amount:u32){let xp=self.technique_mastery.entry(id.into()).or_default();*xp=xp.saturating_add(amount);}
+    fn technique_views(&self)->Vec<progression::TechniqueView>{
+        let mut out=Vec::new();
+        for weapon in WEAPONS {
+            for q in [false,true]{
+                let Some(spec)=AttackSpec::weapon_attack(weapon,q) else{continue};
+                let slot=spec.skill_id;
+                let id=progression::technique_id(Some(weapon),slot);
+                let xp=self.technique_xp(&id);
+                let label=match (*weapon,q){("sword",false)=>"Kiếm pháp",("sword",true)=>"Kiếm khí",("blade",false)=>"Đao pháp",("blade",true)=>"Đao khí",("fan",false)=>"Phiến pháp",("fan",true)=>"Linh phong",("seal",false)=>"Ấn pháp",("seal",true)=>"Pháp ấn",_=>"Vũ kỹ"};
+                let learned=!q||self.learned_skills.iter().any(|s|s==slot);
+                out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:Some((*weapon).into()),available:learned&&self.weapons.contains_key(*weapon),learned,
+                    mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:progression::weapon_technique_bonus(xp),cost:spec.cost,resource:"qi",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
+            }
+        }
+        // Unarmed is innate, not a crafted weapon or class. Specs are from the
+        // actual unarmed attack constructor in the combat module integration.
+        for kick in [false,true] {
+            let spec=AttackSpec::unarmed_attack(kick);
+            let slot=spec.skill_id;let id=progression::technique_id(None,slot);let xp=self.technique_xp(&id);
+            let bonus=(self.skill_mastery.get(slot).copied().unwrap_or(0)/20).min(30) as f32*2.;
+            out.push(progression::TechniqueView{id,label:if kick{"Cước pháp".into()}else{"Quyền pháp".into()},slot:slot.into(),weapon_id:if kick{None}else{Some("unarmed".into())},available:true,learned:true,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost:spec.cost,resource:"stamina",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
+        }
+        for (slot,label) in [("e","Hộ thể"),("r","Linh Chấn"),("x","Phong Nhận")] {
+            let id=progression::technique_id(None,slot);let xp=self.technique_xp(&id);
+            let learned=self.learned_skills.iter().any(|s|s==slot);
+            let (cost,cooldown_seconds,range,base_damage)=if let Some(spec)=AttackSpec::universal(slot){(spec.cost,spec.recovery,spec.range,spec.damage)}else{(9.,5.,0.,0.)};
+            let bonus=if slot=="e"{0.}else{(self.skill_mastery.get(slot).copied().unwrap_or(0)/20).min(30) as f32*2.};
+            out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:None,available:learned,learned,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost,resource:"qi",cooldown_seconds,range,base_damage,learn_cost_stones:if slot=="e"{0}else{2},element:None,affinity:progression::affinity(&self.roots,None)});
+        }
+        out
     }
     fn equipped_rank(&self) -> u8 {
         self.weapons
@@ -580,6 +748,8 @@ pub struct Mob {
     pub max_hp: f32,
     pub respawn: f32,
     pub attack_cd: f32,
+    #[serde(default)]
+    pub carried_loot:Option<loot::LootPayload>,
 }
 impl Mob {
     fn new(m: &MobDef) -> Self {
@@ -593,6 +763,7 @@ impl Mob {
             max_hp: m.max_hp,
             respawn: 0.,
             attack_cd: 0.,
+            carried_loot:Some(m.loot.as_ref().map_or_else(loot::LootPayload::default,|p|p.carried.clone())),
         }
     }
 }
@@ -635,12 +806,15 @@ pub struct SaveData {
 pub struct ZoneState {
     pub mobs: Vec<Mob>,
     pub resource_timers: BTreeMap<String, f32>,
+    #[serde(default)]pub ground_loot:Vec<loot::GroundDrop>,
+    #[serde(default)]pub corpses:Vec<loot::Corpse>,
 }
 impl ZoneState {
     fn fresh(world: &World) -> Self {
         Self {
             mobs: world.mobs.iter().map(Mob::new).collect(),
             resource_timers: BTreeMap::new(),
+            ground_loot:vec![],corpses:vec![],
         }
     }
     fn restore(world: &World, saved: Option<Self>) -> Self {
@@ -659,6 +833,10 @@ impl ZoneState {
                 fresh.hp = finite(prior.hp).clamp(0., def.max_hp);
                 fresh.respawn = finite(prior.respawn).clamp(0., 9.);
                 fresh.attack_cd = finite(prior.attack_cd).clamp(0., 1.2);
+                if def.kind!="dummy" {
+                    if let Some(carried)=prior.carried_loot.as_ref().filter(|p|p.validate().is_ok()) {fresh.carried_loot=Some(carried.clone());}
+                    else if fresh.hp<=0. {fresh.carried_loot=Some(loot::LootPayload::default());}
+                } else {fresh.carried_loot=Some(loot::LootPayload::default());}
                 if def.kind != "dummy" && !world.blocked(prior.x, prior.y) {
                     fresh.x = prior.x;
                     fresh.y = prior.y;
@@ -675,12 +853,15 @@ impl ZoneState {
                     .iter()
                     .any(|p| &p.id == id && matches!(p.kind.as_str(), "herb" | "ore"))
         });
+        loot::restore_ground(world,&mut saved.ground_loot,&mut saved.corpses);
         Self {
             mobs,
             resource_timers: saved.resource_timers,
+            ground_loot:saved.ground_loot,corpses:saved.corpses,
         }
     }
     fn tick_inactive(&mut self, world: &World, dt: f32) {
+        loot::tick_ground(&mut self.ground_loot,&mut self.corpses,dt);
         self.resource_timers.retain(|_, v| {
             *v = (*v - dt).max(0.);
             *v > 0.
@@ -688,6 +869,7 @@ impl ZoneState {
         for m in &mut self.mobs {
             m.attack_cd = (m.attack_cd - dt).max(0.);
             if m.hp <= 0. {
+                if m.carried_loot.as_ref().is_some_and(|p|!p.empty()){continue;}
                 m.respawn -= dt;
                 if m.respawn <= 0. {
                     if let Some(def) = world.mobs.iter().find(|def| def.id == m.id) {
@@ -709,14 +891,20 @@ pub struct State {
     pub world_hour: f32,
     pub world_day: u32,
     pub player: Player,
-    pub mobs: Vec<Mob>,
+    pub storage: storage::StorageView,
+    pub mobs: Vec<loot::MobView>,
     pub effects: Vec<Effect>,
     pub logs: Vec<Log>,
     pub cooldowns: BTreeMap<String, f32>,
     pub resource_timers: BTreeMap<String, f32>,
+    pub ground_loot:Vec<loot::GroundDropView>,
+    pub corpses:Vec<loot::CorpseView>,
+    pub item_catalog:Vec<loot::ItemDefinition>,
     pub realm_name: String,
     pub breakthrough_need: f32,
     pub skill_rank: u32,
+    pub progression:progression::ProgressionView,
+    pub techniques:Vec<progression::TechniqueView>,
     pub time: f32,
     pub last_message: String,
 }
@@ -731,6 +919,10 @@ pub enum Command {
         x: f32,
         y: f32,
     },
+    Kick {
+        x: f32,
+        y: f32,
+    },
     Skill {
         slot: String,
         x: f32,
@@ -741,6 +933,10 @@ pub enum Command {
         dy: f32,
     },
     Interact,
+    PickupLoot{drop_id:u64},
+    HarvestCorpse{corpse_id:u64},
+    DropItem{item_id:String,quantity:u32},
+    DropEquipment{instance_id:String},
     TalkNpc {
         npc_id: String,
     },
@@ -755,6 +951,7 @@ pub enum Command {
         active: bool,
     },
     Breakthrough,
+    AllocatePotential {attribute:String,amount:u32,expected_unspent:u32,expected_allocated:u32},
     Craft {
         recipe: String,
     },
@@ -770,6 +967,8 @@ pub enum Command {
     Trade {
         action: String,
     },
+    BuyStorage { kind:loot::StorageKind },
+    DropStorage,
     Respawn,
     Save,
 }
@@ -782,12 +981,15 @@ pub struct Game {
     pub effects: Vec<Effect>,
     pub cooldowns: BTreeMap<String, f32>,
     pub resource_timers: BTreeMap<String, f32>,
+    pub ground_loot:Vec<loot::GroundDrop>,
+    pub corpses:Vec<loot::Corpse>,
     pub time: f32,
     pub next_id: u64,
     pub last_message: String,
     movement: (f32, f32),
     input_age: f32,
     guard: f32,
+    evade: f32,
     guard_mastery_awarded: bool,
     worlds: BTreeMap<String, World>,
     inactive_zones: BTreeMap<String, ZoneState>,
@@ -832,12 +1034,14 @@ impl Game {
             effects: vec![],
             cooldowns: BTreeMap::new(),
             resource_timers: BTreeMap::new(),
+            ground_loot:vec![],corpses:vec![],
             time: 0.,
             next_id: 1,
             last_message: String::new(),
             movement: (0., 0.),
             input_age: 1.,
             guard: 0.,
+            evade: 0.,
             guard_mastery_awarded: false,
             worlds,
             inactive_zones: BTreeMap::new(),
@@ -847,6 +1051,8 @@ impl Game {
         if let Some(mut s) = save {
             g.player = s.player;
             g.player.restore_equipment();
+            g.player.restore_storage();
+            g.player.restore_progression();
             g.player.meditating = false;
             g.player.resting = false;
             g.logs = s.logs;
@@ -860,6 +1066,7 @@ impl Game {
             let active = ZoneState::restore(&g.world, s.zone_states.remove(&g.world.id));
             g.mobs = active.mobs;
             g.resource_timers = active.resource_timers;
+            g.ground_loot=active.ground_loot;g.corpses=active.corpses;
             for (id, world) in &g.worlds {
                 if id != &g.world.id {
                     if let Some(zone) = s.zone_states.remove(id) {
@@ -874,6 +1081,7 @@ impl Game {
                     && *v > 0.
                     && match id.as_str() {
                         "strike" => *v <= 0.34,
+                        "kick" => *v <= 0.56,
                         "slash" => *v <= 1.4,
                         "guard" => *v <= 5.,
                         "dodge" => *v <= 0.8,
@@ -883,6 +1091,11 @@ impl Game {
                     }
             });
         }
+        let mut used=std::collections::BTreeSet::new();
+        g.ground_loot.retain(|d|used.insert(d.id));
+        g.corpses.retain(|c|used.insert(c.id));
+        for zone in g.inactive_zones.values_mut(){zone.ground_loot.retain(|d|used.insert(d.id));zone.corpses.retain(|c|used.insert(c.id));}
+        if let Some(max)=used.iter().next_back(){g.next_id=g.next_id.max(*max);}
         if g.logs.is_empty() {
             g.note(
                 &format!("Bước vào {}. Đạo đồ do chính bạn quyết định.", g.world.name),
@@ -913,14 +1126,20 @@ impl Game {
             world_hour: self.npc_sim.hour(),
             world_day: self.npc_sim.day(),
             player: self.player.clone(),
-            mobs: self.mobs.clone(),
+            storage:self.storage_view(),
+            mobs: self.mobs.iter().map(loot::MobView::from_mob).collect(),
             effects: self.effects.clone(),
             logs: self.logs.clone(),
             cooldowns: self.cooldowns.clone(),
             resource_timers: self.resource_timers.clone(),
+            ground_loot:loot::ground_views(&self.ground_loot,&self.world.id,Some(&self.player)),
+            corpses:loot::corpse_views(&self.corpses,&self.world.id,Some(&self.player)),
+            item_catalog:loot::catalog().to_vec(),
             realm_name: self.player.realm_name().into(),
             breakthrough_need: self.player.breakthrough_need(),
             skill_rank: self.player.skill_rank(),
+            progression:self.player.potential.view(self.player.realm,MAX_HP,MAX_QI,MAX_STAMINA),
+            techniques:self.player.technique_views(),
             time: self.time,
             last_message: self.last_message.clone(),
         }
@@ -932,6 +1151,7 @@ impl Game {
             ZoneState {
                 mobs: self.mobs.clone(),
                 resource_timers: self.resource_timers.clone(),
+                ground_loot:self.ground_loot.clone(),corpses:self.corpses.clone(),
             },
         );
         SaveData {
@@ -958,6 +1178,7 @@ impl Game {
             let current = ZoneState {
                 mobs: std::mem::take(&mut self.mobs),
                 resource_timers: std::mem::take(&mut self.resource_timers),
+                ground_loot:std::mem::take(&mut self.ground_loot),corpses:std::mem::take(&mut self.corpses),
             };
             self.inactive_zones.insert(self.world.id.clone(), current);
             let next = self
@@ -966,6 +1187,7 @@ impl Game {
                 .unwrap_or_else(|| ZoneState::fresh(target));
             self.mobs = next.mobs;
             self.resource_timers = next.resource_timers;
+            self.ground_loot=next.ground_loot;self.corpses=next.corpses;
             self.world = target.clone();
         }
         [self.player.x, self.player.y] = spawn;
@@ -975,6 +1197,7 @@ impl Game {
         self.input_age = 1.;
         self.effects.clear();
         self.guard = 0.;
+        self.evade = 0.;
         self.guard_mastery_awarded = false;
         Ok(())
     }
@@ -1016,7 +1239,12 @@ impl Game {
             } else if let Some(state)=self.inactive_zones.get(*id) {
                 (state.mobs.clone(),state.resource_timers.clone())
             } else { (w.mobs.iter().map(Mob::new).collect(),BTreeMap::new()) };
-            Some(exterior::ExteriorZoneView{zone_id:(*id).to_owned(),origin_px:*o,npcs:self.npc_sim.snapshot(id),mobs,resource_timers})
+            let (ground_loot,corpses)=if self.world.id==*id {
+                (loot::ground_views(&self.ground_loot,id,Some(&self.player)),loot::corpse_views(&self.corpses,id,Some(&self.player)))
+            } else if let Some(state)=self.inactive_zones.get(*id){
+                (loot::ground_views(&state.ground_loot,id,None),loot::corpse_views(&state.corpses,id,None))
+            }else{(vec![],vec![])};
+            Some(exterior::ExteriorZoneView{zone_id:(*id).to_owned(),origin_px:*o,npcs:self.npc_sim.snapshot(id),mobs:mobs.iter().map(loot::MobView::from_mob).collect(),resource_timers,ground_loot,corpses})
         }).collect();
         Some(exterior::ExteriorView{space_id:space.to_owned(),origin_px:origin,player_global:global,visible_zones})
     }
@@ -1026,10 +1254,10 @@ impl Game {
             let target=self.worlds[target_id].clone();
             let old_origin=exterior::origin(&self.world.id).unwrap().1;
             let new_origin=exterior::origin(target_id).unwrap().1;
-            let current=ZoneState{mobs:std::mem::take(&mut self.mobs),resource_timers:std::mem::take(&mut self.resource_timers)};
+            let current=ZoneState{mobs:std::mem::take(&mut self.mobs),resource_timers:std::mem::take(&mut self.resource_timers),ground_loot:std::mem::take(&mut self.ground_loot),corpses:std::mem::take(&mut self.corpses)};
             self.inactive_zones.insert(self.world.id.clone(),current);
             let next=self.inactive_zones.remove(target_id).unwrap_or_else(||ZoneState::fresh(&target));
-            self.mobs=next.mobs;self.resource_timers=next.resource_timers;
+            self.mobs=next.mobs;self.resource_timers=next.resource_timers;self.ground_loot=next.ground_loot;self.corpses=next.corpses;
             self.world=target;
             // Existing casts retain global position across a seamless zone handoff.
             for e in &mut self.effects {e.x+=old_origin[0]-new_origin[0];e.y+=old_origin[1]-new_origin[1];e.tx+=old_origin[0]-new_origin[0];e.ty+=old_origin[1]-new_origin[1];}
@@ -1057,6 +1285,7 @@ impl Game {
     pub fn tick(&mut self, dt: f32) {
         let dt = finite(dt).clamp(0., 0.2);
         self.time += dt;
+        loot::tick_ground(&mut self.ground_loot,&mut self.corpses,dt);
         self.npc_sim.tick(&self.worlds, dt);
         self.input_age += dt;
         for (id, zone) in &mut self.inactive_zones {
@@ -1077,6 +1306,7 @@ impl Game {
             e.ttl > 0.
         });
         self.guard = (self.guard - dt).max(0.);
+        self.evade = (self.evade - dt).max(0.);
         if self.player.alive {
             if self.input_age < 0.35 && (self.movement.0 != 0. || self.movement.1 != 0.) {
                 self.player.meditating = false;
@@ -1089,8 +1319,8 @@ impl Game {
                 self.player.resting = false;
             }
             if self.player.resting {
-                self.player.qi=(self.player.qi+8.*dt).min(MAX_QI);
-                self.player.hp=(self.player.hp+5.*dt).min(MAX_HP);
+                self.player.qi=(self.player.qi+8.*dt).min(self.player.max_qi());
+                self.player.hp=(self.player.hp+5.*dt).min(self.player.max_hp());
             } else if self.player.meditating {
                 let bonus = if self
                     .world
@@ -1103,12 +1333,18 @@ impl Game {
                 };
                 self.player.cultivation = (self.player.cultivation + 4. * dt * bonus)
                     .min(self.player.breakthrough_need());
-                self.player.qi = (self.player.qi + 12. * dt).min(MAX_QI);
-                self.player.hp = (self.player.hp + 2. * dt).min(MAX_HP)
+                self.player.qi = (self.player.qi + 12. * dt).min(self.player.max_qi());
+                self.player.hp = (self.player.hp + 2. * dt).min(self.player.max_hp())
             } else {
-                self.player.qi = (self.player.qi + 2.5 * dt).min(MAX_QI)
+                self.player.qi = (self.player.qi + 2.5 * dt).min(self.player.max_qi())
             }
-            self.player.stamina = (self.player.stamina + 16. * dt).min(MAX_STAMINA)
+            self.player.stamina = (self.player.stamina + 16. * dt).min(self.player.max_stamina())
+        }
+        let pending:Vec<_>=self.mobs.iter().filter(|m|m.hp<=0.&&m.carried_loot.as_ref().is_some_and(|p|!p.empty())).map(|m|(m.id.clone(),m.x,m.y,m.carried_loot.as_ref().unwrap().clone())).collect();
+        for (id,x,y,payload) in pending{
+            if self.drop_payload(payload,x,y,Some("player".into()),loot::KILL_GRACE).is_ok() {
+                if let Some(m)=self.mobs.iter_mut().find(|m|m.id==id){m.carried_loot=Some(loot::LootPayload::default());}
+            }
         }
         let (px, py) = (self.player.x, self.player.y);
         let mut hurt = 0.;
@@ -1116,6 +1352,7 @@ impl Game {
         for m in &mut self.mobs {
             m.attack_cd = (m.attack_cd - dt).max(0.);
             if m.hp <= 0. {
+                if m.carried_loot.as_ref().is_some_and(|p|!p.empty()){continue;}
                 m.respawn -= dt;
                 if m.respawn <= 0. {
                     if let Some(d) = self.world.mobs.iter().find(|d| d.id == m.id) {
@@ -1124,10 +1361,25 @@ impl Game {
                 }
                 continue;
             }
-            if m.kind != "boar" || !self.player.alive {
-                continue;
+            if m.kind != "boar" {continue;}
+            // Actual monster position, same zone, eligible unlocked ground record. No
+            // autocollect across the map or duplicate inventory transfer.
+            if dt>0. {
+                if let Some(index)=self.ground_loot.iter().position(|d|d.eligible(&self.world.id,&m.id)&&distance(m.x,m.y,d.x,d.y)<=loot::MONSTER_PICKUP_RANGE) {
+                    if m.carried_loot.get_or_insert_with(loot::LootPayload::default).try_merge_monster(&self.ground_loot[index].payload){
+                        self.ground_loot.remove(index);
+                    }
+                }
             }
             let dist = distance(px, py, m.x, m.y);
+            if !self.player.alive||dist>=104. {
+                if let Some(target)=self.ground_loot.iter().filter(|d|d.eligible(&self.world.id,&m.id)&&distance(m.x,m.y,d.x,d.y)<80.).min_by(|a,b|distance(m.x,m.y,a.x,a.y).total_cmp(&distance(m.x,m.y,b.x,b.y))){
+                    let (dx,dy)=norm(target.x-m.x,target.y-m.y);
+                    let (nx,ny)=(m.x+dx*25.*dt,m.y+dy*25.*dt);
+                    if !self.world.blocked(nx,ny){m.x=nx;m.y=ny;}
+                }
+            }
+            if !self.player.alive {continue;}
             if dist < 104. && dist > 19. {
                 let (dx, dy) = norm(px - m.x, py - m.y);
                 let (nx, ny) = (m.x + dx * 34. * dt, m.y + dy * 34. * dt);
@@ -1138,13 +1390,19 @@ impl Game {
             }
             if dist <= 24. && m.attack_cd <= 0. {
                 m.attack_cd = 1.2;
-                hurt += if self.guard > 0. { 2. } else { 9. };
-                hurt_pos = Some((m.x, m.y))
+                // An evade consumes the monster's real attack opportunity, but
+                // no damage or artificial guard mastery is produced.
+                if self.evade <= 0. {
+                    hurt += if self.guard > 0. { 2. } else { 9. };
+                    hurt_pos = Some((m.x, m.y));
+                }
             }
         }
         if hurt > 0. {
             if self.guard > 0. && !self.guard_mastery_awarded {
-                self.player.add_skill_mastery("e", 2);
+                let gain=2+self.player.derived_stats().mastery_bonus;
+                self.player.add_skill_mastery("e",gain);
+                self.player.add_technique_mastery(&progression::technique_id(None,"e"),gain);
                 self.guard_mastery_awarded = true;
             }
             self.player.meditating = false;
@@ -1157,7 +1415,8 @@ impl Game {
                 self.note(
                     "Trọng thương. Bản thử nghiệm cho phép hồi sinh tại thôn.",
                     "danger",
-                )
+                );
+                self.storage_on_death();
             }
         }
     }
@@ -1177,10 +1436,17 @@ impl Game {
             }
             Command::Strike { x, y } => {
                 self.player.resting = false;
-                let spec = AttackSpec::weapon_attack(&self.player.equipped_weapon, false)
-                    .ok_or("Vũ khí đang trang bị không hợp lệ.")?;
+                let spec = if self.player.equipped_weapon == UNARMED {
+                    AttackSpec::unarmed_attack(false)
+                } else {
+                    AttackSpec::weapon_attack(&self.player.equipped_weapon, false)
+                        .ok_or("Vũ khí đang trang bị không hợp lệ.")?
+                };
                 self.attack(spec, x, y)
             }
+            // Cước pháp is physically independent of equipment; shared weapon_bound=false
+            // attack spec keeps stamina cost and XP on skill:kick, not current gear.
+            Command::Kick { x, y } => self.attack(AttackSpec::unarmed_attack(true), x, y),
             Command::Skill { slot, x, y } => {
                 self.player.resting = false;
                 if !self.player.learned_skills.contains(&slot) {
@@ -1188,6 +1454,9 @@ impl Game {
                 }
                 match slot.as_str() {
                     "q" => {
+                        if self.player.equipped_weapon == UNARMED {
+                            return Err("Kỹ năng Q cần vũ khí đang trang bị.".into());
+                        }
                         let spec = AttackSpec::weapon_attack(&self.player.equipped_weapon, true)
                             .ok_or("Vũ khí đang trang bị không hợp lệ.")?;
                         self.attack(spec, x, y)
@@ -1233,11 +1502,21 @@ impl Game {
                     }
                 }
                 let (x, y) = (self.player.x, self.player.y);
+                let global_start = exterior::to_global(&self.world.id, [x, y]);
                 self.player.stamina -= 20.;
                 self.player.resting = false;
                 self.player.meditating = false;
                 self.cooldowns.insert("dodge".into(), 0.8);
+                self.evade = DODGE_IFRAMES;
+                self.player.facing = dir(dx, dy);
+                // Uses the same swept axis steps/collision as ordinary movement.
+                // Keep the original world-space start even if the dash crosses
+                // an outdoor owner seam, then express both points in the new owner.
                 self.move_player(dx * 38., dy * 38.);
+                let [x, y] = match (global_start, exterior::origin(&self.world.id)) {
+                    (Some(p), Some((_, origin))) => [p[0] - origin[0], p[1] - origin[1]],
+                    _ => [x, y],
+                };
                 self.effect("dodge", [x, y, self.player.x, self.player.y], 0., 0.35);
                 Ok(())
             }
@@ -1263,8 +1542,8 @@ impl Game {
                 self.player.realm += 1;
                 self.player.cultivation = 0.;
                 self.player.meditating = false;
-                self.player.hp = MAX_HP;
-                self.player.qi = MAX_QI;
+                self.player.hp = self.player.max_hp();
+                self.player.qi = self.player.max_qi();
                 self.effect(
                     "breakthrough",
                     [self.player.x, self.player.y, self.player.x, self.player.y],
@@ -1272,12 +1551,21 @@ impl Game {
                     2.,
                 );
                 self.note(
-                    &format!("Đột phá thành công: {}!", self.player.realm_name()),
+                    &format!("Đột phá thành công: {}! +{} điểm tiềm năng.", self.player.realm_name(), progression::POINTS_PER_BREAKTHROUGH),
                     "cultivation",
                 );
                 Ok(())
             }
+            Command::AllocatePotential{attribute,amount,expected_unspent,expected_allocated}=>{
+                self.player.potential.allocate(self.player.realm,&attribute,amount,expected_unspent,expected_allocated)?;
+                self.note("Đã phân bổ điểm tiềm năng.","cultivation");
+                Ok(())
+            }
             Command::Interact => self.interact(),
+            Command::PickupLoot{drop_id}=>self.pickup_loot(drop_id),
+            Command::HarvestCorpse{corpse_id}=>self.harvest_corpse(corpse_id),
+            Command::DropItem{item_id,quantity}=>self.drop_item(&item_id,quantity),
+            Command::DropEquipment{instance_id}=>self.drop_equipment(&instance_id),
             Command::TalkNpc { npc_id } => {
                 let status =
                     self.npc_sim
@@ -1295,8 +1583,8 @@ impl Game {
                     return Err("Vật phẩm chưa sử dụng được.".into());
                 }
                 self.spend("pill", 1)?;
-                self.player.hp = (self.player.hp + 40.).min(MAX_HP);
-                self.player.qi = (self.player.qi + 25.).min(MAX_QI);
+                self.player.hp = (self.player.hp + 40.).min(self.player.max_hp());
+                self.player.qi = (self.player.qi + 25.).min(self.player.max_qi());
                 self.note("Dùng Hồi Xuân Đan: hồi sinh lực và linh lực.", "item");
                 Ok(())
             }
@@ -1320,8 +1608,8 @@ impl Game {
                         if self.player.spirit_stones < 5 {
                             return Err("Không đủ linh thạch.".into());
                         }
+                        self.give("pill", 1)?;
                         self.player.spirit_stones -= 5;
-                        self.give("pill", 1);
                         self.player.add_profession_xp("commerce", 1);
                         self.note("Mua 1 Hồi Xuân Đan, tốn 5 linh thạch.", "trade");
                         Ok(())
@@ -1329,14 +1617,16 @@ impl Game {
                     _ => Err("Giao dịch chưa hỗ trợ.".into()),
                 }
             }
+            Command::BuyStorage{kind}=>self.buy_storage(kind),
+            Command::DropStorage=>self.drop_active_storage("manual"),
             Command::Respawn => {
                 if self.player.alive {
                     return Err("Nhân vật chưa tử vong.".into());
                 }
                 let spawn = self.worlds[TOWN_ID].spawn;
                 self.enter_world(TOWN_ID, spawn)?;
-                self.player.hp = MAX_HP;
-                self.player.qi = MAX_QI;
+                self.player.hp = self.player.max_hp();
+                self.player.qi = self.player.max_qi();
                 self.player.alive = true;
                 self.note("Hồi sinh tại Thanh Khê Thôn (luật thử nghiệm).", "world");
                 Ok(())
@@ -1393,9 +1683,63 @@ impl Game {
         self.note(&message, "quest");
         Ok(())
     }
-    fn give(&mut self, id: &str, n: u32) {
-        let q = self.player.inventory.entry(id.into()).or_default();
-        *q = q.saturating_add(n)
+    pub(super) fn drop_payload(&mut self,payload:loot::LootPayload,x:f32,y:f32,owner_id:Option<String>,exclusive_seconds:f32)->Result<u64,String>{
+        payload.validate()?;
+        if payload.empty(){return Err("Không có vật phẩm để đặt xuống.".into());}
+        if !x.is_finite()||!y.is_finite()||x<0.||y<0.||x>=self.world.width||y>=self.world.height||self.world.blocked_geometry(x,y){return Err("Vị trí chiến lợi phẩm không hợp lệ.".into());}
+        if let Some(i)=&self.world.interior {
+            let [a,b,w,h]=i.floor_bounds;
+            if x<a||y<b||x>a+w||y>b+h{return Err("Vị trí nằm ngoài phòng.".into());}
+        }
+        let ttl=if payload.containers.is_empty(){loot::DROP_TTL}else{loot::CONTAINER_TTL};
+        self.next_id=self.next_id.checked_add(1).ok_or("Không thể tạo ID vật phẩm.")?;
+        let id=self.next_id;
+        self.ground_loot.push(loot::GroundDrop{id,zone_id:self.world.id.clone(),x,y,owner_id,exclusive_remaining:finite(exclusive_seconds).clamp(0.,ttl),expires_in:ttl,payload});
+        Ok(id)
+    }
+    fn pickup_loot(&mut self,id:u64)->Result<(),String>{
+        let i=self.ground_loot.iter().position(|d|d.id==id).ok_or("Chiến lợi phẩm không còn ở đây.")?;
+        let d=&self.ground_loot[i];
+        if !d.eligible(&self.world.id,"player")||distance(self.player.x,self.player.y,d.x,d.y)>loot::PICKUP_RANGE{return Err("Cần đến gần chiến lợi phẩm hoặc chờ quyền nhặt.".into());}
+        let message=format!("Nhặt {}",d.payload.label());
+        self.player.receive_loot(&d.payload)?;
+        self.ground_loot.remove(i);
+        self.note(&message,"item");Ok(())
+    }
+    fn harvest_corpse(&mut self,id:u64)->Result<(),String>{
+        let i=self.corpses.iter().position(|c|c.id==id).ok_or("Thi thể không còn ở đây.")?;
+        let c=&self.corpses[i];
+        if c.harvested||c.materials.is_empty()||c.expires_in<=0.||c.zone_id!=self.world.id||distance(self.player.x,self.player.y,c.x,c.y)>loot::PICKUP_RANGE{return Err("Cần đến gần thi thể chưa thu thập.".into());}
+        if c.exclusive_remaining>0.&&c.owner_id.as_deref().is_some_and(|o|o!="player"){return Err("Chưa có quyền thu thập.".into());}
+        let payload=loot::LootPayload{stacks:c.materials.clone(),..loot::LootPayload::default()};
+        self.player.receive_loot(&payload)?;
+        self.corpses[i].materials.clear();self.corpses[i].harvested=true;
+        self.note(&format!("Thu thập nguyên liệu: {}.",payload.label()),"item");Ok(())
+    }
+    fn drop_item(&mut self,item_id:&str,quantity:u32)->Result<(),String>{
+        if !loot::stack_item(item_id)||loot::stack_is_protected(item_id)||quantity==0{return Err("Vật phẩm hoặc số lượng không hợp lệ.".into());}
+        let have=if item_id=="spirit_stone"{self.player.spirit_stones}else{self.player.inventory.get(item_id).copied().unwrap_or(0)};
+        if have<quantity{return Err("Không đủ vật phẩm để đặt xuống.".into());}
+        let payload=loot::LootPayload::single(item_id,quantity);
+        self.drop_payload(payload,self.player.x,self.player.y,None,0.)?;
+        if item_id=="spirit_stone"{self.player.spirit_stones-=quantity;}else{*self.player.inventory.get_mut(item_id).unwrap()-=quantity;}
+        self.note("Đã đặt vật phẩm xuống đất.","item");Ok(())
+    }
+    fn drop_equipment(&mut self,instance_id:&str)->Result<(),String>{
+        let i=self.player.equipment_instances.iter().position(|e|e.id==instance_id).ok_or("Không sở hữu trang bị này.")?;
+        let e=&self.player.equipment_instances[i];
+        if e.id=="equipment:starter-sword"||e.item_id==self.player.equipped_weapon{return Err("Không thể bỏ trang bị khởi đầu hoặc đang dùng.".into());}
+        let payload=loot::LootPayload{equipment:vec![e.clone()],..loot::LootPayload::default()};
+        self.drop_payload(payload,self.player.x,self.player.y,None,0.)?;
+        self.player.equipment_instances.remove(i);self.player.rebuild_weapon_projection();
+        self.note("Đã đặt trang bị xuống đất.","item");Ok(())
+    }
+    fn give(&mut self, id: &str, n: u32) -> Result<(),String> {
+        if !loot::stack_is_protected(id){self.player.check_storage_add(n)?;}
+        let old=self.player.inventory.get(id).copied().unwrap_or(0);
+        let new=old.checked_add(n).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
+        self.player.inventory.insert(id.to_owned(),new);
+        Ok(())
     }
     fn spend(&mut self, id: &str, n: u32) -> Result<(), String> {
         let q = self.player.inventory.entry(id.into()).or_default();
@@ -1416,8 +1760,8 @@ impl Game {
                 if self.resource_timers.contains_key(&p.id) {
                     return Err("Tài nguyên đang hồi phục.".into());
                 }
+                self.give(&p.kind, 1)?;
                 self.resource_timers.insert(p.id.clone(), 18.);
-                self.give(&p.kind, 1);
                 self.player.add_profession_xp(
                     if p.kind == "herb" {
                         "herbalism"
@@ -1475,8 +1819,10 @@ impl Game {
                 {
                     return Err("Cần đứng tại Bách Thảo Đường.".into());
                 }
+                self.player.check_storage_after(2,1)?;
+                self.player.inventory.get("pill").copied().unwrap_or(0).checked_add(1).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
                 self.spend("herb", 2)?;
-                self.give("pill", 1);
+                self.give("pill", 1)?;
                 self.player.add_profession_xp("alchemy", 3);
                 self.note("Luyện thành Hồi Xuân Đan từ 2 dược liệu.", "profession");
                 Ok(())
@@ -1493,9 +1839,15 @@ impl Game {
                 if rank >= MAX_WEAPON_RANK {
                     return Err("Vũ khí đã đạt phẩm chất tối đa.".into());
                 }
+                // A first spare weapon adds one unit. The permanent starter
+                // sword and equipped weapon do not consume storage capacity.
+                let extra=if rank==0 && recipe!="sword" && recipe!=self.player.equipped_weapon {1} else {0};
+                self.player.check_storage_after(2,extra)?;
                 self.spend("ore", 2)?;
                 let new_rank = rank + 1;
                 self.player.weapons.insert(recipe.into(), new_rank);
+                self.next_id+=1;
+                self.player.record_crafted_weapon(recipe,new_rank,format!("equipment:{}",self.next_id));
                 if recipe == "sword" {
                     self.player.sword_rank = new_rank;
                 }
@@ -1518,6 +1870,22 @@ impl Game {
         }
     }
     fn equip_weapon(&mut self, weapon: &str) -> Result<(), String> {
+        if weapon == UNARMED {
+            if self.player.equipped_weapon != UNARMED {
+                // Unequipping moves any nonstarter active gear into carried
+                // storage. Validate the same capacity delta as a weapon switch.
+                let mut candidate=self.player.clone();
+                candidate.equipped_weapon=UNARMED.into();
+                if candidate.storage_units()>self.player.storage_units() {
+                    let added=(candidate.storage_units()-self.player.storage_units()).min(u64::from(u32::MAX)) as u32;
+                    self.player.check_storage_add(added)?;
+                }
+                self.player.equipped_weapon = UNARMED.into();
+                self.player.meditating = false;
+                self.note("Tháo vũ khí · tay không.", "item");
+            }
+            return Ok(());
+        }
         if !WEAPONS.contains(&weapon) {
             return Err("Loại vũ khí không hợp lệ.".into());
         }
@@ -1525,6 +1893,12 @@ impl Game {
             return Err("Chưa sở hữu vũ khí này.".into());
         }
         if self.player.equipped_weapon != weapon {
+            let mut candidate=self.player.clone();
+            candidate.equipped_weapon=weapon.into();
+            if candidate.storage_units()>self.player.storage_units() {
+                let added=(candidate.storage_units()-self.player.storage_units()).min(u64::from(u32::MAX)) as u32;
+                self.player.check_storage_add(added)?;
+            }
             self.player.equipped_weapon = weapon.into();
             self.player.meditating = false;
             self.note(&format!("Trang bị {}.", weapon_name(weapon)), "item");
@@ -1544,6 +1918,7 @@ impl Game {
         self.player.spirit_stones -= 2;
         self.player.learned_skills.push(skill.into());
         self.player.skill_mastery.entry(skill.into()).or_default();
+        if skill!="q"{self.player.technique_mastery.entry(progression::technique_id(None,skill)).or_default();}
         let name = if skill == "r" {
             "Linh Chấn"
         } else {
@@ -1559,7 +1934,16 @@ impl Game {
         if self.cd(spec.cooldown) {
             return Err("Kỹ năng đang hồi.".into());
         }
-        if self.player.qi < spec.cost {
+        // Resource selection and body-overlap gating happen before spending
+        // anything. Existing Qi-based casts keep their resource and cooldown.
+        if spec.stamina_cost {
+            if self.player.stamina < spec.cost {
+                return Err("Không đủ thể lực.".into());
+            }
+            if self.effects.iter().any(|e| matches!(e.kind.as_str(), "punch" | "kick") && e.ttl > 0.) {
+                return Err("Đòn tay không đang thi triển.".into());
+            }
+        } else if self.player.qi < spec.cost {
             return Err("Không đủ linh lực.".into());
         }
         if !x.is_finite() || !y.is_finite() {
@@ -1574,9 +1958,18 @@ impl Game {
             self.player.facing = dir(ax, ay);
         }
         self.player.meditating = false;
-        self.player.qi -= spec.cost;
+        self.player.resting = false;
+        if spec.stamina_cost {
+            self.player.stamina -= spec.cost;
+        } else {
+            self.player.qi -= spec.cost;
+        }
         self.cooldowns.insert(spec.cooldown.into(), spec.recovery);
-        let amount = spec.damage
+        let stats=self.player.derived_stats();
+        let technique=progression::technique_id(if spec.weapon_bound{Some(&self.player.equipped_weapon)}else{None},spec.skill_id);
+        let technique_bonus=if spec.weapon_bound{progression::weapon_technique_bonus(self.player.technique_xp(&technique))}else{0.};
+        let physical_bonus=if spec.weapon_bound||matches!(spec.skill_id,"punch"|"kick"){stats.physical_bonus}else{0.};
+        let amount = spec.damage+physical_bonus+technique_bonus
             + self.player.realm as f32 * 4.
             + if spec.weapon_bound {
                 (self.player.equipped_rank() - 1) as f32 * 5.
@@ -1608,7 +2001,8 @@ impl Game {
                 if dead {
                     m.respawn = if m.kind == "dummy" { 4. } else { 9. }
                 }
-                hits.push((m.x, m.y, m.name.clone(), dead, m.kind.clone()));
+                let carried=if dead&&m.kind!="dummy"{std::mem::take(m.carried_loot.get_or_insert_with(loot::LootPayload::default))}else{loot::LootPayload::default()};
+                hits.push((m.x,m.y,m.name.clone(),dead,m.kind.clone(),m.id.clone(),carried));
             }
         }
         let (tx, ty) = if spec.radial {
@@ -1617,20 +2011,31 @@ impl Game {
             (px + ax * spec.range, py + ay * spec.range)
         };
         self.effect(spec.effect, [px, py, tx, ty], 0., spec.ttl);
-        for (mx, my, name, dead, mkind) in hits {
-            self.player
-                .add_skill_mastery(spec.skill_id, spec.mastery_gain);
+        for (mx,my,name,dead,mkind,mob_id,carried) in hits {
+            let gain=spec.mastery_gain+stats.mastery_bonus;
+            self.player.add_skill_mastery(spec.skill_id,gain);
+            self.player.add_technique_mastery(&technique,gain);
             if spec.weapon_bound {
                 self.player.add_weapon_mastery(spec.mastery_gain);
             }
             self.effect("damage", [mx, my, mx, my], amount, 0.65);
             if dead {
-                if mkind == "boar" {
-                    self.give("ore", 1);
-                    self.note(
-                        &format!("Hạ {}. Thu chiến lợi phẩm; tu vi không đổi.", name),
-                        "combat",
-                    )
+                if mkind != "dummy" {
+                    if !carried.empty() {
+                        // Inventory was moved out exactly once from the dead mob.
+                        if self.drop_payload(carried.clone(),mx,my,Some("player".into()),loot::KILL_GRACE).is_err() {
+                            // Retain exact pending inventory; no respawn until a safe drop exists.
+                            if let Some(m)=self.mobs.iter_mut().find(|m|m.id==mob_id){m.carried_loot=Some(carried);}
+                        }
+                    }
+                    if let Some(profile)=self.world.mobs.iter().find(|m|m.id==mob_id).and_then(|m|m.loot.as_ref()){
+                        let materials=profile.anatomical_materials();
+                        if !materials.is_empty(){
+                            self.next_id+=1;
+                            self.corpses.push(loot::Corpse{id:self.next_id,zone_id:self.world.id.clone(),mob_id:mob_id.clone(),species_id:profile.species_id.clone(),x:mx,y:my,expires_in:loot::CORPSE_TTL,harvested:false,materials,owner_id:Some("player".into()),exclusive_remaining:loot::KILL_GRACE});
+                        }
+                    }
+                    self.note(&format!("Hạ {}. Chiến lợi phẩm trên mặt đất; tu vi không đổi.",name),"combat");
                 } else {
                     self.note(
                         "Mộc nhân hồi phục sau vài giây. Kỹ năng đã tăng thuần thục.",
@@ -1645,6 +2050,70 @@ impl Game {
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn cultivate_breakthrough(g:&mut Game){
+        g.command(Command::Meditate{active:true}).unwrap();
+        for _ in 0..1000{if g.player.cultivation+0.001>=g.player.breakthrough_need(){break}g.tick(0.2)}
+        g.command(Command::Breakthrough).unwrap();
+    }
+    fn allocate(g:&mut Game,attribute:&str,amount:u32){
+        let p=g.snapshot().progression;
+        let count=match attribute{"constitution"=>p.attributes.constitution,"strength"=>p.attributes.strength,"agility"=>p.attributes.agility,"spirit"=>p.attributes.spirit,"insight"=>p.attributes.insight,_=>panic!()};
+        g.command(Command::AllocatePotential{attribute:attribute.into(),amount,expected_unspent:p.unspent_points,expected_allocated:count}).unwrap();
+    }
+    #[test]
+    fn potential_budget_allocates_once_and_changes_actual_caps(){
+        let mut g=Game::new(World::load(),None);
+        assert_eq!(g.snapshot().progression.unspent_points,0);
+        assert!(g.command(Command::AllocatePotential{attribute:"strength".into(),amount:1,expected_unspent:0,expected_allocated:0}).is_err());
+        cultivate_breakthrough(&mut g);assert_eq!(g.player.realm,1);assert_eq!(g.snapshot().progression.total_earned,5);
+        let cmd=||Command::AllocatePotential{attribute:"constitution".into(),amount:2,expected_unspent:5,expected_allocated:0};
+        g.command(cmd()).unwrap();assert!(g.command(cmd()).is_err());
+        assert_eq!(g.player.max_hp(),110.);assert_eq!(g.player.hp,100.); // no free heal
+        assert!(g.command(Command::AllocatePotential{attribute:"strength".into(),amount:0,expected_unspent:3,expected_allocated:0}).is_err());
+        allocate(&mut g,"strength",2);allocate(&mut g,"spirit",1);assert_eq!(g.snapshot().progression.unspent_points,0);
+        assert_eq!(g.player.max_qi(),105.);assert_eq!(g.player.qi,100.);
+        g.tick(0.2); // regen uses the real cap, not a visual max
+        assert!(g.player.qi>100.);
+        cultivate_breakthrough(&mut g);assert_eq!(g.player.realm,2);assert_eq!(g.player.hp,110.);assert_eq!(g.player.qi,105.);
+        allocate(&mut g,"agility",3);allocate(&mut g,"insight",2);
+        assert_eq!(g.player.max_stamina(),115.);assert_eq!(g.player.derived_stats().mastery_bonus,1);assert_eq!(g.snapshot().progression.unspent_points,0);
+        for _ in 0..10{g.tick(0.2)}assert_eq!(g.player.stamina,115.);
+        let attrs=g.player.potential.attributes;
+        let g=Game::new(World::load(),Some(serde_json::from_slice(&serde_json::to_vec(&g.save_data()).unwrap()).unwrap()));
+        assert_eq!(g.player.potential.attributes,attrs);assert_eq!(g.snapshot().progression.unspent_points,0);
+    }
+    #[test]
+    fn real_attack_uses_stat_bonus_and_independent_technique_mastery(){
+        let mut g=Game::new(World::load(),None);cultivate_breakthrough(&mut g);
+        allocate(&mut g,"strength",2);allocate(&mut g,"insight",2);
+        walk_to(&mut g,519.,281.);walk_to(&mut g,775.,281.);walk_to(&mut g,775.,360.);
+        let before=g.player.cultivation;let qi=g.player.qi;let hp=g.mobs.iter().find(|m|m.id=="dummy").unwrap().hp;
+        g.command(Command::Strike{x:796.,y:360.}).unwrap();
+        // base strike 15 + realm*4 + 2 strength, no prior XP bonus.
+        assert_eq!(g.mobs.iter().find(|m|m.id=="dummy").unwrap().hp,hp-21.);
+        assert_eq!(g.player.qi,qi-4.);assert_eq!(g.player.cultivation,before);
+        assert_eq!(g.player.technique_xp("weapon:sword:strike"),3);
+        assert_eq!(g.player.technique_xp("weapon:sword:q"),0);
+        assert_eq!(g.player.weapon_xp["sword"],2);
+        g.command(Command::Skill{slot:"q".into(),x:796.,y:360.}).unwrap();
+        assert_eq!(g.player.technique_xp("weapon:sword:q"),4);assert_eq!(g.player.technique_xp("weapon:sword:strike"),3);
+        assert_eq!(g.player.cultivation,before);assert_eq!(g.snapshot().progression.unspent_points,1);
+        for _ in 0..3{g.tick(0.2)}
+        let xp=g.player.technique_xp("weapon:sword:strike");g.command(Command::Strike{x:700.,y:360.}).unwrap();assert_eq!(g.player.technique_xp("weapon:sword:strike"),xp);
+        let saved=g.save_data();let restored=Game::new(World::load(),Some(saved));assert_eq!(restored.player.technique_xp("weapon:sword:q"),4);
+    }
+    #[test]
+    fn potential_and_technique_legacy_migration_is_idempotent(){
+        let mut g=Game::new(World::load(),None);cultivate_breakthrough(&mut g);
+        let mut legacy=serde_json::to_value(g.save_data()).unwrap();
+        let old=legacy["player"].as_object_mut().unwrap();old.remove("potential");old.remove("technique_mastery");old.remove("technique_mastery_version");
+        // Serialized pre-schema fixture: universal mastery is unambiguous; old Q slots are not.
+        old.insert("skill_mastery".into(),serde_json::json!({"q":20,"e":4,"r":11,"strike":12}));
+        let mut migrated=Game::new(World::load(),Some(serde_json::from_value(legacy).unwrap()));
+        assert_eq!(migrated.snapshot().progression.unspent_points,5);assert_eq!(migrated.player.technique_xp("skill:r"),11);assert_eq!(migrated.player.technique_xp("weapon:sword:q"),0);assert_eq!(migrated.player.skill_mastery["q"],20);
+        allocate(&mut migrated,"agility",2);let saved=migrated.save_data();let restored=Game::new(World::load(),Some(saved));
+        assert_eq!(restored.snapshot().progression.unspent_points,3);assert_eq!(restored.player.technique_xp("skill:r"),11);
+    }
     #[test]
     fn village_complete_all_ground_floor_doors_and_return_coordinates() {
         let town=World::load();
@@ -1809,7 +2278,7 @@ mod tests {
     #[test]
     fn crafting_requires_location_and_resources() {
         let mut g = Game::new(World::load(), None);
-        g.give("herb", 2);
+        g.give("herb", 2).unwrap();
         assert!(
             g.command(Command::Craft {
                 recipe: "pill".into()
@@ -2031,6 +2500,83 @@ mod tests {
     }
 
     #[test]
+    fn real_loot_pickup_corpse_harvest_expiry_and_monster_carry() {
+        let mut g=Game::new(World::load(),None);
+        let wallet=g.player.spirit_stones;
+        g.command(Command::DropItem{item_id:"spirit_stone".into(),quantity:1}).unwrap();
+        let id=g.ground_loot[0].id;
+        assert_eq!(g.player.spirit_stones,wallet-1);
+        assert!(g.snapshot().ground_loot[0].can_pickup);
+        g.command(Command::PickupLoot{drop_id:id}).unwrap();
+        assert!(g.command(Command::PickupLoot{drop_id:id}).is_err());
+        assert_eq!(g.player.spirit_stones,wallet);
+        g.command(Command::DropItem{item_id:"spirit_stone".into(),quantity:1}).unwrap();
+        let old=g.ground_loot[0].id;
+        for _ in 0..225 {g.tick(0.2);}
+        let mut g=Game::new(World::load(),Some(g.save_data()));
+        assert!(g.ground_loot.iter().any(|d|d.id==old&&d.expires_in>40.&&d.expires_in<50.));
+        for _ in 0..230 {g.tick(0.2);}
+        assert!(g.command(Command::PickupLoot{drop_id:old}).is_err());
+        // Actual outdoor combat and player deliberate ground offer.
+        reach_town_gate(&mut g);enter_field_by_walk(&mut g);walk_to(&mut g,630.,416.);
+        let before_cult=g.player.cultivation;let before_wallet=g.player.spirit_stones;
+        let mob_id="field_boar_river";
+        g.command(Command::DropItem{item_id:"spirit_stone".into(),quantity:2}).unwrap();
+        let offered=g.ground_loot.last().unwrap().id;
+        for _ in 0..60 {
+            g.tick(0.1);
+            if !g.ground_loot.iter().any(|d|d.id==offered){break;}
+        }
+        assert!(!g.ground_loot.iter().any(|d|d.id==offered),"real live monster picked exact offered loot");
+        let monster=g.mobs.iter().find(|m|m.id==mob_id).unwrap();
+        assert_eq!(monster.carried_loot.as_ref().unwrap().stacks["spirit_stone"],3);
+        let mut g=Game::new(World::load(),Some(g.save_data()));
+        assert_eq!(g.mobs.iter().find(|m|m.id==mob_id).unwrap().carried_loot.as_ref().unwrap().stacks["spirit_stone"],3);
+        for _ in 0..4 {
+            let m=g.mobs.iter().find(|m|m.id==mob_id).unwrap();
+            if m.hp==0.{break;}
+            g.command(Command::Skill{slot:"q".into(),x:m.x,y:m.y}).unwrap();
+            if g.mobs.iter().find(|m|m.id==mob_id).unwrap().hp==0.{break;}
+            for _ in 0..8{g.tick(0.2);}
+        }
+        assert_eq!(g.player.cultivation,before_cult);
+        assert_eq!(g.player.spirit_stones,before_wallet-2);
+        let drop=g.ground_loot.iter().find(|d|d.payload.stacks.get("spirit_stone")==Some(&3)).unwrap().clone();
+        let corpse=g.corpses.iter().find(|c|c.mob_id==mob_id).unwrap().clone();
+        assert_eq!(corpse.materials["boar_meat"],2);assert_eq!(corpse.materials["boar_bone"],1);assert_eq!(corpse.materials["boar_tusk"],1);
+        assert!(!corpse.materials.contains_key("demon_core"));
+        walk_to(&mut g,drop.x,drop.y);
+        let mut g=Game::new(World::load(),Some(g.save_data()));
+        g.command(Command::PickupLoot{drop_id:drop.id}).unwrap();
+        assert_eq!(g.player.spirit_stones,before_wallet+1);
+        assert!(g.command(Command::PickupLoot{drop_id:drop.id}).is_err());
+        g.command(Command::HarvestCorpse{corpse_id:corpse.id}).unwrap();
+        assert_eq!(g.player.inventory["boar_meat"],2);
+        assert!(g.command(Command::HarvestCorpse{corpse_id:corpse.id}).is_err());
+        let restored=Game::new(World::load(),Some(g.save_data()));
+        assert!(restored.corpses.iter().find(|c|c.id==corpse.id).unwrap().harvested);
+        assert!(!restored.ground_loot.iter().any(|d|d.id==drop.id));
+    }
+
+    #[test]
+    fn equipment_instances_and_repeated_pickup_are_atomic() {
+        let mut g=Game::new(World::load(),None);
+        let blade=loot::EquipmentInstance{id:"equipment:test-blade".into(),item_id:"blade".into(),rank:2};
+        // Focused validation of authoritative transfer; actual player crafting
+        // and equipment drop/pickup are exercised by real WASM regression.
+        g.player.receive_equipment_instances(&[blade.clone()]).unwrap();
+        assert_eq!(g.player.weapons["blade"],2);
+        assert!(g.player.receive_equipment_instances(&[blade.clone()]).is_err());
+        g.command(Command::DropEquipment{instance_id:blade.id.clone()}).unwrap();
+        let d=g.ground_loot.last().unwrap().id;
+        assert!(!g.player.weapons.contains_key("blade"));
+        g.command(Command::PickupLoot{drop_id:d}).unwrap();
+        assert_eq!(g.player.equipment_instances.iter().find(|e|e.id==blade.id),Some(&blade));
+        assert!(g.command(Command::PickupLoot{drop_id:d}).is_err());
+        assert!(g.command(Command::DropEquipment{instance_id:"equipment:starter-sword".into()}).is_err());
+    }
+
+    #[test]
     fn inactive_zone_mob_respawn_and_save() {
         let mut g = Game::new(World::load(), None);
         reach_town_gate(&mut g);
@@ -2063,7 +2609,9 @@ mod tests {
         assert_eq!(g.mobs.iter().find(|m| m.id == id).unwrap().hp, 0.);
         assert!(g.player.sword_xp > before_sword_xp);
         assert_eq!(g.player.cultivation, before_cultivation);
-        assert_eq!(g.player.inventory["ore"], before_ore + 1);
+        assert_eq!(g.player.inventory["ore"], before_ore,"kill does not create direct inventory ore");
+        assert!(g.ground_loot.iter().any(|d|d.payload.stacks.get("spirit_stone")==Some(&1)));
+        assert!(g.corpses.iter().any(|c|c.mob_id==id&&!c.harvested));
         let return_gate = g
             .world
             .pois
@@ -2092,6 +2640,8 @@ mod tests {
             .find(|m| m.id == id)
             .unwrap();
         assert_eq!(mob.hp, mob.max_hp);
+        assert_eq!(restored.inactive_zones[FIELD_ID].corpses.iter().filter(|c|c.mob_id==id).count(),1,"respawn never duplicates old corpse");
+        assert_eq!(restored.inactive_zones[FIELD_ID].ground_loot.len(),1,"inactive respawn does not duplicate prior carried drop");
     }
 
     fn step_seconds(g: &mut Game, seconds: f32) {
@@ -2332,6 +2882,146 @@ mod tests {
     }
 
     #[test]
+    fn unarmed_punch_kick_cost_mastery_and_save_are_independent() {
+        let mut g=Game::new(World::load(),None);
+        let (x,y)=(g.player.x,g.player.y);
+        // An armed kick is innate and consumes stamina; missing grants no XP.
+        g.command(Command::Kick{x:x+36.,y}).unwrap();
+        assert_eq!(g.player.stamina,91.);
+        assert_eq!(g.player.qi,100.);
+        assert_eq!(g.player.weapon_xp["sword"],0);
+        assert!(!g.player.skill_mastery.contains_key("kick"));
+        step_seconds(&mut g,1.);
+        assert_eq!(g.player.stamina,100.);
+        let weapons=g.player.weapons.clone();
+        g.command(Command::EquipWeapon{weapon:UNARMED.into()}).unwrap();
+        assert_eq!(g.player.weapons,weapons);
+        assert!(g.command(Command::Skill{slot:"q".into(),x,y}).is_err());
+        g.command(Command::Strike{x:x+26.,y}).unwrap();
+        assert_eq!(g.player.stamina,96.);
+        assert_eq!(g.player.qi,100.);
+        assert_eq!(g.player.skill_mastery.get("punch"),None,"miss does not train technique");
+        assert!(g.command(Command::Strike{x,y}).is_err());
+        assert!(g.command(Command::Kick{x,y}).is_err(),"active body pose cannot overlap");
+        assert_eq!(g.player.stamina,96.);
+        step_seconds(&mut g,0.4);
+        let target=g.mobs.iter().find(|m|m.id=="dummy").unwrap().clone();
+        walk_to(&mut g,target.x-22.,target.y);
+        let stamina=g.player.stamina;
+        let qi=g.player.qi;
+        g.command(Command::Strike{x:target.x,y:target.y}).unwrap();
+        assert_eq!(g.player.stamina,stamina-4.);
+        assert_eq!(g.player.qi,qi);
+        assert_eq!(g.mobs.iter().find(|m|m.id=="dummy").unwrap().hp,target.hp-8.);
+        assert_eq!(g.player.skill_mastery["punch"],2);
+        assert_eq!(g.player.weapon_xp["sword"],0);
+        assert_eq!(g.player.cultivation,0.);
+        let effect=g.effects.iter().find(|e|e.kind=="punch").unwrap();
+        assert!((effect.ttl-0.22).abs()<0.001);
+        assert!((distance(effect.x,effect.y,effect.tx,effect.ty)-26.).abs()<0.001);
+        step_seconds(&mut g,0.31);
+        let stamina=g.player.stamina;
+        g.command(Command::Kick{x:target.x,y:target.y}).unwrap();
+        assert_eq!(g.player.stamina,stamina-9.);
+        assert_eq!(g.mobs.iter().find(|m|m.id=="dummy").unwrap().hp,target.hp-8.-12.);
+        assert_eq!(g.player.skill_mastery["kick"],2);
+        let effect=g.effects.iter().find(|e|e.kind=="kick").unwrap();
+        assert!((effect.ttl-0.30).abs()<0.001);
+        assert!((distance(effect.x,effect.y,effect.tx,effect.ty)-36.).abs()<0.001);
+        assert!(g.command(Command::Kick{x:target.x,y:target.y}).is_err());
+        let restored=Game::new(World::load(),Some(g.save_data()));
+        assert_eq!(restored.player.equipped_weapon,UNARMED);
+        assert_eq!(restored.player.weapons,weapons);
+        assert_eq!(restored.player.skill_mastery["punch"],2);
+        assert_eq!(restored.player.skill_mastery["kick"],2);
+        assert!(restored.cooldowns.contains_key("kick"));
+        assert_eq!(restored.player.cultivation,0.);
+        assert_eq!(restored.evade,0.);
+        assert!(!restored.player.weapons.contains_key(UNARMED));
+    }
+
+    #[test]
+    fn universal_kick_does_not_train_or_change_equipped_weapon() {
+        let mut g=Game::new(World::load(),None);
+        let target=g.mobs.iter().find(|m|m.id=="dummy").unwrap().clone();
+        walk_to(&mut g,target.x-22.,target.y);
+        let weapon_xp=g.player.weapon_xp.clone();
+        let stamina=g.player.stamina;
+        let qi=g.player.qi;
+        g.command(Command::Kick{x:target.x,y:target.y}).unwrap();
+        assert_eq!(g.mobs.iter().find(|m|m.id=="dummy").unwrap().hp,target.hp-12.);
+        assert_eq!(g.player.stamina,stamina-9.);
+        assert_eq!(g.player.qi,qi);
+        assert_eq!(g.player.equipped_weapon,"sword");
+        assert_eq!(g.player.weapon_xp,weapon_xp);
+        assert_eq!(g.player.sword_xp,0);
+        assert_eq!(g.player.skill_mastery["kick"],2);
+        assert_eq!(g.player.cultivation,0.);
+        assert!(g.command(Command::Kick{x:target.x,y:target.y}).is_err());
+        // Unequipping cannot reset universal kick's cooldown or mastery.
+        g.command(Command::EquipWeapon{weapon:UNARMED.into()}).unwrap();
+        assert!(g.command(Command::Kick{x:target.x,y:target.y}).is_err());
+        step_seconds(&mut g,0.57);
+        g.command(Command::Kick{x:target.x,y:target.y}).unwrap();
+        assert_eq!(g.mobs.iter().find(|m|m.id=="dummy").unwrap().hp,target.hp-24.);
+        assert_eq!(g.player.skill_mastery["kick"],4);
+        assert_eq!(g.player.weapon_xp,weapon_xp);
+        assert_eq!(g.player.cultivation,0.);
+    }
+
+    #[test]
+    fn dash_uses_swept_collision_and_correct_global_effect_across_seam() {
+        let mut g=Game::new(World::load(),None);
+        reach_town_gate(&mut g);
+        walk_global(&mut g,1018.,281.);
+        let start=g.snapshot().exterior.unwrap().player_global;
+        let stamina=g.player.stamina;
+        g.command(Command::Dodge{dx:10.,dy:0.}).unwrap();
+        let end=g.snapshot().exterior.unwrap();
+        assert_eq!(g.world.id,FIELD_ID);
+        assert!((end.player_global[0]-start[0]-38.).abs()<0.2);
+        assert_eq!(g.player.stamina,stamina-20.);
+        assert_eq!(g.player.facing,"right");
+        let fx=g.effects.iter().find(|e|e.kind=="dodge").unwrap();
+        assert!((fx.x+end.origin_px[0]-start[0]).abs()<0.1);
+        assert!((fx.tx+end.origin_px[0]-end.player_global[0]).abs()<0.1);
+        assert!(g.command(Command::Dodge{dx:1.,dy:0.}).is_err());
+        assert_eq!(g.player.stamina,stamina-20.);
+        step_seconds(&mut g,1.);
+        enter_town_by_walk(&mut g);
+        walk_to(&mut g,1010.,320.);
+        let x=g.player.x;
+        g.command(Command::Dodge{dx:1.,dy:0.}).unwrap();
+        assert_eq!(g.world.id,TOWN_ID,"off-road seam collision must block dash");
+        assert!(g.player.x-x<38.);
+        assert!(g.player.x<=1019.01);
+    }
+
+    #[test]
+    fn dash_evasion_is_transient_and_does_not_award_guard_mastery() {
+        let mut g=Game::new(World::load(),None);
+        reach_town_gate(&mut g);
+        enter_field_by_walk(&mut g);
+        walk_to(&mut g,660.,416.);
+        // Real production boar approaching player's actual field position.
+        // Set the desired dashed direction toward it from actual world coordinates.
+        let m=g.mobs.iter().find(|m|m.id=="field_boar_river").unwrap();
+        let (dx,dy)=(m.x-g.player.x,m.y-g.player.y);
+        assert!(dx.hypot(dy)>18. && dx.hypot(dy)<70.);
+        let hp=g.player.hp;
+        g.command(Command::Dodge{dx,dy}).unwrap();
+        assert!((g.evade-DODGE_IFRAMES).abs()<0.001);
+        g.tick(0.05);
+        assert_eq!(g.player.hp,hp,"ordinary attack during active iframe is evaded");
+        assert!(g.mobs.iter().any(|m|m.kind=="boar"&&m.attack_cd>0.),"real boar attempted attack");
+        assert_eq!(g.player.skill_mastery.get("e"),None);
+        step_seconds(&mut g,0.2);
+        assert_eq!(g.evade,0.);
+        step_seconds(&mut g,1.3);
+        assert!(g.player.hp<hp,"ordinary hits resume after transient evade");
+    }
+
+    #[test]
     fn guard_mastery_requires_absorbing_real_mob_attack() {
         let mut g = Game::new(World::load(), None);
         g.command(Command::Skill {
@@ -2368,10 +3058,16 @@ mod tests {
         for field in [
             "equipped_weapon",
             "weapons",
+            "equipment_instances",
             "weapon_xp",
             "learned_skills",
             "skill_mastery",
             "profession_xp",
+            "storage",
+            "last_storage_drop",
+            "potential",
+            "technique_mastery",
+            "technique_mastery_version",
         ] {
             player.remove(field);
         }
@@ -2385,6 +3081,17 @@ mod tests {
             .command(Command::LearnSkill { skill: "r".into() })
             .unwrap();
         assert!(restored.player.learned_skills.contains(&"r".into()));
+    }
+
+    #[test]
+    fn concrete_equipment_instance_beats_stale_legacy_rank_mirror() {
+        let g = Game::new(World::load(), None);
+        let mut value = serde_json::to_value(g.save_data()).unwrap();
+        value["player"]["sword_rank"]=3.into();
+        let restored = Game::new(World::load(), Some(serde_json::from_value(value).unwrap()));
+        assert_eq!(restored.player.equipment_instances[0].rank,1);
+        assert_eq!(restored.player.weapons["sword"],1);
+        assert_eq!(restored.player.sword_rank,1);
     }
 
     #[test]

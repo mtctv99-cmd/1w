@@ -53,7 +53,7 @@ def dist(a,b): return math.dist(a,b)
 def navigate(world,start,goal,radius=19):
     def blocked(p):
         x,y=p; r=5; river=world['river']
-        return x<r or y<r or x>world['width']-r or y>world['height']-r or (x+r>river['x'] and x-r<river['x']+river['width'] and not any(y-r>lo and y+r<hi for lo,hi in river['bridges'])) or any(x+r>b['x']+5 and x-r<b['x']+b['w']-5 and y+r>b['y']+20 and y-r<b['y']+b['h']+2 for b in world['buildings']) or any(dist(p,(x,y+9))<9 for x,y in world['trees']) or any(v['radius'] and dist(p,coordinate(v))<v['radius']+3 for v in world['props'])
+        return x<r or y<r or x>world['width']-r or y>world['height']-r or (x+r>river['x'] and x-r<river['x']+river['width'] and not any(y-r>lo and y+r<hi for lo,hi in river['bridges'])) or any(x+r>b['x']+5 and x-r<b['x']+b['w']-5 and y+r>b['y']+20 and y-r<b['y']+b['h']+2 for b in world['buildings']) or any(dist(p,(x,y+9))<9 for x,y in world['trees']) or any((abs(x-v['x'])<v['block_size'][0]/2+r and abs(y-v['y'])<v['block_size'][1]/2+r) if v.get('block_size') else (v['radius']>0 and dist(p,coordinate(v))<v['radius']+3) for v in world['props'])
     def clear(a,b):
         n=max(1,math.ceil(dist(a,b)))
         return not any(blocked((a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)) for i in range(1,n+1))
@@ -87,18 +87,31 @@ def walk(goal):
         time.sleep(.1 if d>10 else .035)
     raise RuntimeError(('blocked',p,goal))
 
-def approach(goal):
-    for p in navigate(world,coordinate(state()['player']),goal):
+def approach(goal,radius=15):
+    for p in navigate(world,coordinate(state()['player']),goal,radius):
         walk(p)
 
 def quest():
     return next(q for q in state()['npc_quests'] if q['id']==qid)
 def live(flag):
-    for _ in range(16):
-        if quest()[flag]: return
-        npc=next(n for n in state()['npcs'] if n['id']=='town_moc_nhi')
-        approach(coordinate(npc))
-    assert quest()[flag],state()
+    for _ in range(240):
+        current=state()
+        q=next(q for q in current['npc_quests'] if q['id']==qid)
+        npc=next((n for n in current['npcs'] if n['id']=='town_moc_nhi'),None)
+        if npc is None: time.sleep(.25); continue  # actual resident may be indoors
+        if q[flag] and dist(coordinate(current['player']),coordinate(npc))<=18:return
+        approach(coordinate(npc),10)
+    raise AssertionError(('cannot approach actual quest giver',flag,quest()))
+def quest_action(kind,flag):
+    # GET/POST uses a ticking native server; a moving NPC may legitimately
+    # leave range between a snapshot and the command. Re-approach only on
+    # the real proximity denial, never ignore an inventory/quest failure.
+    for _ in range(12):
+        live(flag)
+        code,result=request('/api/command',{'type':kind,'quest_id':qid})
+        if code==200 and result['ok']:return
+        assert code==422 and 'đến gần NPC' in result.get('error',''),result.get('error')
+    raise AssertionError(('NPC kept moving out of interaction range',kind,quest()))
 
 qid='moc_nhi_thanh_linh_thao'
 with tempfile.TemporaryDirectory() as temp:
@@ -107,21 +120,24 @@ with tempfile.TemporaryDirectory() as temp:
         world=request('/api/world')[1]
         assert quest()['status']=='available'
         cmd('accept_quest',422,quest_id=qid)
-        live('can_accept')
-        cmd('accept_quest',quest_id=qid)
+        quest_action('accept_quest','can_accept')
         cmd('turn_in_quest',422,quest_id=qid)
         cmd('save')
         assert json.loads(save.read_text())['quest_progress'][qid]=='accepted'
         print('PASS real HTTP proximity, accept, missing inventory, native save',flush=True)
     with server(save):
         assert quest()['status']=='accepted'
-        for id in ['herb_b','herb_a']:
+        for id in ['herb_b','herb_west_bank']:
+            # The 0.7 home_b entrance is now close to herb_a. Use two
+            # authored resource sites clear of doors, and verify each real gain.
             p=next(p for p in world['pois'] if p['id']==id)
-            approach(coordinate(p))
-            cmd('interact')
+            before=state()['player']['inventory'].get('herb',0)
+            approach(coordinate(p),12)
+            after=cmd('interact')['player']['inventory'].get('herb',0)
+            assert after==before+1, (id,before,after,state()['world_id'])
         assert quest()['inventory_count']==2
-        live('can_turn_in')
-        cmd('turn_in_quest',quest_id=qid)
+        print('PASS real HTTP two authored herb harvests and inventory count',flush=True)
+        quest_action('turn_in_quest','can_turn_in')
         cmd('turn_in_quest',422,quest_id=qid)
         cmd('save')
     with server(save):

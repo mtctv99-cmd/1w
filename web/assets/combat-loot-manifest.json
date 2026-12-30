@@ -1,0 +1,1850 @@
+{
+  "schema_version": 1,
+  "source_method": "Built-in ImageGen original pixel art; deterministic alpha trim, crop, fixed anchor and uniform nearest-neighbor resizing only.",
+  "sources": [
+    {
+      "file": "source/dash.png",
+      "sha256": "857d654cb8752f7070319f2835fa66c25d226ae1904dfcef5b66ec303e76d2c1",
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "source/ground.png",
+      "sha256": "c151ba8e4ea12ce2156cdb4983f7127c5405f8177e6073541a08de073d30e8ab",
+      "dimensions": [
+        1316,
+        1195
+      ]
+    },
+    {
+      "file": "source/icons.png",
+      "sha256": "227ed22c9790894a0f76f25edae5938cd63137aaf4fbb0a8ffdb5d1906d9fa8d",
+      "dimensions": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "source/impact.png",
+      "sha256": "ecbe82571ac72962225f8b7edf652428f0770fb1a34d62333546ad49fb91ac01",
+      "dimensions": [
+        2172,
+        724
+      ]
+    },
+    {
+      "file": "source/kick.png",
+      "sha256": "ca7cfdc54a8dab7bcb24aaf4aa0e124ef2a88fb6d4a7bf435c593ffd06e2d369",
+      "dimensions": [
+        1263,
+        1246
+      ]
+    },
+    {
+      "file": "source/punch.png",
+      "sha256": "bfac6f0169b6c8ecbabff4c90bb8c250e663e64b50f4bc2175f16a8654ed43f7",
+      "dimensions": [
+        1244,
+        1264
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "swordsman-punch",
+      "file": "swordsman-punch.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "f96bc9f106d00e2eee84f5bc880087c4ce465e486806ff9d28e544221fcd08be",
+      "source": "source/punch.png",
+      "rendering": "nearest-neighbor",
+      "type": "body-animation",
+      "frame_width": 64,
+      "frame_height": 64,
+      "columns": 4,
+      "rows": 4,
+      "anchor_xy": [
+        32,
+        46
+      ],
+      "directions": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 10,
+          "loop": false
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 10,
+          "loop": false
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            130,
+            72,
+            243,
+            289
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            23,
+            11
+          ],
+          "scaled_dims": [
+            18,
+            35
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            423,
+            70,
+            529,
+            293
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            11
+          ],
+          "scaled_dims": [
+            17,
+            35
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "down",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            705,
+            70,
+            820,
+            294
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            23,
+            10
+          ],
+          "scaled_dims": [
+            18,
+            36
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "down",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1002,
+            68,
+            1113,
+            289
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            23,
+            11
+          ],
+          "scaled_dims": [
+            18,
+            35
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "left",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            128,
+            376,
+            244,
+            578
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            22,
+            14
+          ],
+          "scaled_dims": [
+            18,
+            32
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "left",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            380,
+            375,
+            553,
+            577
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            14,
+            14
+          ],
+          "scaled_dims": [
+            28,
+            32
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "left",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            700,
+            376,
+            840,
+            579
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            19,
+            14
+          ],
+          "scaled_dims": [
+            22,
+            32
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "left",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1009,
+            375,
+            1112,
+            578
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            23,
+            14
+          ],
+          "scaled_dims": [
+            16,
+            32
+          ]
+        },
+        {
+          "index": 8,
+          "direction": "right",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            128,
+            664,
+            238,
+            867
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            14
+          ],
+          "scaled_dims": [
+            17,
+            32
+          ]
+        },
+        {
+          "index": 9,
+          "direction": "right",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            407,
+            664,
+            566,
+            869
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            13
+          ],
+          "scaled_dims": [
+            25,
+            33
+          ]
+        },
+        {
+          "index": 10,
+          "direction": "right",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            700,
+            663,
+            827,
+            866
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            23,
+            14
+          ],
+          "scaled_dims": [
+            20,
+            32
+          ]
+        },
+        {
+          "index": 11,
+          "direction": "right",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1010,
+            664,
+            1115,
+            866
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            14
+          ],
+          "scaled_dims": [
+            17,
+            32
+          ]
+        },
+        {
+          "index": 12,
+          "direction": "up",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            126,
+            959,
+            235,
+            1171
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            12
+          ],
+          "scaled_dims": [
+            17,
+            34
+          ]
+        },
+        {
+          "index": 13,
+          "direction": "up",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            412,
+            957,
+            540,
+            1172
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            12
+          ],
+          "scaled_dims": [
+            20,
+            34
+          ]
+        },
+        {
+          "index": 14,
+          "direction": "up",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            706,
+            957,
+            823,
+            1172
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            12
+          ],
+          "scaled_dims": [
+            19,
+            34
+          ]
+        },
+        {
+          "index": 15,
+          "direction": "up",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1004,
+            958,
+            1110,
+            1170
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.15903614457831325,
+          "placement_xy": [
+            24,
+            12
+          ],
+          "scaled_dims": [
+            17,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swordsman-kick",
+      "file": "swordsman-kick.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "5d137e4bcfb033cc977359ed164fba0433f0a83ebe7212a16cdd87a1fb4a9bc5",
+      "source": "source/kick.png",
+      "rendering": "nearest-neighbor",
+      "type": "body-animation",
+      "frame_width": 64,
+      "frame_height": 64,
+      "columns": 4,
+      "rows": 4,
+      "anchor_xy": [
+        32,
+        46
+      ],
+      "directions": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 10,
+          "loop": false
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 10,
+          "loop": false
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            127,
+            40,
+            255,
+            276
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            24,
+            12
+          ],
+          "scaled_dims": [
+            19,
+            34
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            396,
+            40,
+            581,
+            276
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            17,
+            12
+          ],
+          "scaled_dims": [
+            27,
+            34
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "down",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            712,
+            40,
+            840,
+            276
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            22,
+            12
+          ],
+          "scaled_dims": [
+            19,
+            34
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "down",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1006,
+            40,
+            1125,
+            276
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            23,
+            12
+          ],
+          "scaled_dims": [
+            17,
+            34
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "left",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            129,
+            350,
+            250,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            22,
+            13
+          ],
+          "scaled_dims": [
+            18,
+            33
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "left",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            375,
+            349,
+            562,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            14,
+            13
+          ],
+          "scaled_dims": [
+            27,
+            33
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "left",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            713,
+            349,
+            834,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            23,
+            13
+          ],
+          "scaled_dims": [
+            18,
+            33
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "left",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1007,
+            349,
+            1122,
+            573
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            23,
+            14
+          ],
+          "scaled_dims": [
+            17,
+            32
+          ]
+        },
+        {
+          "index": 8,
+          "direction": "right",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            124,
+            642,
+            244,
+            866
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            24,
+            14
+          ],
+          "scaled_dims": [
+            17,
+            32
+          ]
+        },
+        {
+          "index": 9,
+          "direction": "right",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            392,
+            643,
+            575,
+            866
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            22,
+            14
+          ],
+          "scaled_dims": [
+            27,
+            32
+          ]
+        },
+        {
+          "index": 10,
+          "direction": "right",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            709,
+            645,
+            834,
+            866
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            23,
+            14
+          ],
+          "scaled_dims": [
+            18,
+            32
+          ]
+        },
+        {
+          "index": 11,
+          "direction": "right",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1008,
+            644,
+            1120,
+            865
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            24,
+            14
+          ],
+          "scaled_dims": [
+            16,
+            32
+          ]
+        },
+        {
+          "index": 12,
+          "direction": "up",
+          "phase": "windup",
+          "source_rect_xyxy": [
+            119,
+            944,
+            241,
+            1176
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            25,
+            12
+          ],
+          "scaled_dims": [
+            18,
+            34
+          ]
+        },
+        {
+          "index": 13,
+          "direction": "up",
+          "phase": "contact",
+          "source_rect_xyxy": [
+            390,
+            948,
+            561,
+            1176
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            20,
+            13
+          ],
+          "scaled_dims": [
+            25,
+            33
+          ]
+        },
+        {
+          "index": 14,
+          "direction": "up",
+          "phase": "follow_through",
+          "source_rect_xyxy": [
+            709,
+            944,
+            835,
+            1176
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            23,
+            12
+          ],
+          "scaled_dims": [
+            18,
+            34
+          ]
+        },
+        {
+          "index": 15,
+          "direction": "up",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1007,
+            945,
+            1125,
+            1176
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.14505494505494507,
+          "placement_xy": [
+            23,
+            12
+          ],
+          "scaled_dims": [
+            17,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swordsman-dash",
+      "file": "swordsman-dash.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "c29b110bfa83d3b8b10f599244523f9b94e470a8af812c4a44ef14b0cb0ab8b3",
+      "source": "source/dash.png",
+      "rendering": "nearest-neighbor",
+      "type": "body-animation",
+      "frame_width": 64,
+      "frame_height": 64,
+      "columns": 4,
+      "rows": 4,
+      "anchor_xy": [
+        32,
+        46
+      ],
+      "directions": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 12,
+          "loop": false
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "phase": "load",
+          "source_rect_xyxy": [
+            122,
+            100,
+            246,
+            284
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            23,
+            17
+          ],
+          "scaled_dims": [
+            20,
+            29
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "phase": "launch",
+          "source_rect_xyxy": [
+            401,
+            89,
+            545,
+            290
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            22,
+            14
+          ],
+          "scaled_dims": [
+            23,
+            32
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "down",
+          "phase": "stride",
+          "source_rect_xyxy": [
+            687,
+            91,
+            860,
+            301
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            19,
+            12
+          ],
+          "scaled_dims": [
+            28,
+            34
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "down",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1019,
+            76,
+            1135,
+            284
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            23,
+            13
+          ],
+          "scaled_dims": [
+            19,
+            33
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "left",
+          "phase": "load",
+          "source_rect_xyxy": [
+            97,
+            395,
+            240,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            19,
+            17
+          ],
+          "scaled_dims": [
+            23,
+            29
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "left",
+          "phase": "launch",
+          "source_rect_xyxy": [
+            373,
+            386,
+            527,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            17,
+            16
+          ],
+          "scaled_dims": [
+            25,
+            30
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "left",
+          "phase": "stride",
+          "source_rect_xyxy": [
+            669,
+            389,
+            846,
+            572
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            15,
+            17
+          ],
+          "scaled_dims": [
+            28,
+            29
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "left",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1012,
+            373,
+            1129,
+            577
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            22,
+            13
+          ],
+          "scaled_dims": [
+            19,
+            33
+          ]
+        },
+        {
+          "index": 8,
+          "direction": "right",
+          "phase": "load",
+          "source_rect_xyxy": [
+            111,
+            688,
+            247,
+            873
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            24,
+            16
+          ],
+          "scaled_dims": [
+            22,
+            30
+          ]
+        },
+        {
+          "index": 9,
+          "direction": "right",
+          "phase": "launch",
+          "source_rect_xyxy": [
+            394,
+            676,
+            550,
+            870
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            21,
+            15
+          ],
+          "scaled_dims": [
+            25,
+            31
+          ]
+        },
+        {
+          "index": 10,
+          "direction": "right",
+          "phase": "stride",
+          "source_rect_xyxy": [
+            684,
+            681,
+            876,
+            870
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            20,
+            16
+          ],
+          "scaled_dims": [
+            31,
+            30
+          ]
+        },
+        {
+          "index": 11,
+          "direction": "right",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1023,
+            674,
+            1139,
+            874
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            23,
+            14
+          ],
+          "scaled_dims": [
+            19,
+            32
+          ]
+        },
+        {
+          "index": 12,
+          "direction": "up",
+          "phase": "load",
+          "source_rect_xyxy": [
+            111,
+            997,
+            227,
+            1184
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            23,
+            16
+          ],
+          "scaled_dims": [
+            19,
+            30
+          ]
+        },
+        {
+          "index": 13,
+          "direction": "up",
+          "phase": "launch",
+          "source_rect_xyxy": [
+            404,
+            976,
+            539,
+            1187
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            22,
+            12
+          ],
+          "scaled_dims": [
+            22,
+            34
+          ]
+        },
+        {
+          "index": 14,
+          "direction": "up",
+          "phase": "stride",
+          "source_rect_xyxy": [
+            687,
+            965,
+            873,
+            1180
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            18,
+            12
+          ],
+          "scaled_dims": [
+            30,
+            34
+          ]
+        },
+        {
+          "index": 15,
+          "direction": "up",
+          "phase": "recovery",
+          "source_rect_xyxy": [
+            1027,
+            967,
+            1139,
+            1179
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.16019417475728157,
+          "placement_xy": [
+            23,
+            12
+          ],
+          "scaled_dims": [
+            18,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item-boar_meat",
+      "file": "ui/item-boar_meat.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "7e513e212ae17c279be63337a2d39bcb81eb619569056c5ecdfa13eddd921af3",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        68,
+        162,
+        348,
+        388
+      ],
+      "source_row": 0,
+      "source_col": 0,
+      "scale": 0.1357142857142857,
+      "placement_xy": [
+        1,
+        5
+      ],
+      "scaled_dims": [
+        38,
+        31
+      ]
+    },
+    {
+      "id": "item-boar_bone",
+      "file": "ui/item-boar_bone.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "4187228e650794cc090e40efd574deb7a211344d481d9d339ca321f01dbd93b8",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        429,
+        136,
+        678,
+        402
+      ],
+      "source_row": 0,
+      "source_col": 1,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        2,
+        1
+      ],
+      "scaled_dims": [
+        36,
+        38
+      ]
+    },
+    {
+      "id": "item-boar_tusk",
+      "file": "ui/item-boar_tusk.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "11196d0ca0a9111b23841e64b1f0911c9a1a5fce84d11888af1ca85f7256a437",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        762,
+        155,
+        1002,
+        395
+      ],
+      "source_row": 0,
+      "source_col": 2,
+      "scale": 0.15833333333333333,
+      "placement_xy": [
+        1,
+        1
+      ],
+      "scaled_dims": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "item-spirit_stone",
+      "file": "ui/item-spirit_stone.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "af6dca5c663b04d1dc8bd3de7b4a6c72952a679259089ca34c0ce66c49a0982a",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        1127,
+        136,
+        1322,
+        402
+      ],
+      "source_row": 0,
+      "source_col": 3,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        6,
+        1
+      ],
+      "scaled_dims": [
+        28,
+        38
+      ]
+    },
+    {
+      "id": "item-demon_core",
+      "file": "ui/item-demon_core.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "1492fac3288a49cc9aa83e95886dbff2e28bf3b2118d4d4c58c5cd9b3f5a6f1f",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        1449,
+        150,
+        1693,
+        395
+      ],
+      "source_row": 0,
+      "source_col": 4,
+      "scale": 0.15510204081632653,
+      "placement_xy": [
+        1,
+        1
+      ],
+      "scaled_dims": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "icon-storage-pouch",
+      "file": "ui/icon-storage-pouch.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "2ba751360f30326ad660c85490a01886f79495ba2f6ed01a263b4f341c993963",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        82,
+        486,
+        322,
+        749
+      ],
+      "source_row": 1,
+      "source_col": 0,
+      "scale": 0.1444866920152091,
+      "placement_xy": [
+        3,
+        1
+      ],
+      "scaled_dims": [
+        35,
+        38
+      ]
+    },
+    {
+      "id": "icon-storage-ring",
+      "file": "ui/icon-storage-ring.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "c9177bd6193d7c0e21025e29272c02d35b5df6dfd353cc835a0bf3577ccaafd7",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        421,
+        515,
+        665,
+        735
+      ],
+      "source_row": 1,
+      "source_col": 1,
+      "scale": 0.1557377049180328,
+      "placement_xy": [
+        1,
+        3
+      ],
+      "scaled_dims": [
+        38,
+        34
+      ]
+    },
+    {
+      "id": "icon-storage-space",
+      "file": "ui/icon-storage-space.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "a15a29c15078d7e8238d8ec2d65375a785a5a71faf84118023f599255e853c2e",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        737,
+        489,
+        1009,
+        744
+      ],
+      "source_row": 1,
+      "source_col": 2,
+      "scale": 0.13970588235294118,
+      "placement_xy": [
+        1,
+        2
+      ],
+      "scaled_dims": [
+        38,
+        36
+      ]
+    },
+    {
+      "id": "icon-punch",
+      "file": "ui/icon-punch.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "2084ffd9ee49a1ef3b00c86d2fd4d47b3882b785b8fe81b48d483a6f3be2f489",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        1083,
+        500,
+        1349,
+        746
+      ],
+      "source_row": 1,
+      "source_col": 3,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        1,
+        3
+      ],
+      "scaled_dims": [
+        38,
+        35
+      ]
+    },
+    {
+      "id": "icon-kick",
+      "file": "ui/icon-kick.png",
+      "width": 40,
+      "height": 40,
+      "mode": "RGBA",
+      "sha256": "df7f73b9ea9df84303090339074b2414fd658c707fd5a864eeeb57a9fc55fa62",
+      "source": "source/icons.png",
+      "rendering": "nearest-neighbor",
+      "type": "inventory-icon",
+      "anchor_xy": [
+        20,
+        20
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        1427,
+        488,
+        1693,
+        745
+      ],
+      "source_row": 1,
+      "source_col": 4,
+      "scale": 0.14285714285714285,
+      "placement_xy": [
+        1,
+        2
+      ],
+      "scaled_dims": [
+        38,
+        37
+      ]
+    },
+    {
+      "id": "ground-loot",
+      "file": "ground-loot.png",
+      "width": 24,
+      "height": 20,
+      "mode": "RGBA",
+      "sha256": "7f0c433e40f8f0e7ca6013e358c65b404fc2e6089e695d9781e8f6451103ac77",
+      "source": "source/ground.png",
+      "rendering": "nearest-neighbor",
+      "type": "ground-prop",
+      "anchor_xy": [
+        12,
+        19
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        293,
+        301,
+        505,
+        540
+      ],
+      "source_row": 0,
+      "source_col": 0,
+      "scale": 0.07531380753138076,
+      "placement_xy": [
+        4,
+        1
+      ],
+      "scaled_dims": [
+        16,
+        18
+      ]
+    },
+    {
+      "id": "ground-spirit-stone",
+      "file": "ground-spirit-stone.png",
+      "width": 20,
+      "height": 18,
+      "mode": "RGBA",
+      "sha256": "02b300cf460691d91b812186949b3fa3f3d6c14177a4f768c5285431a7e84af4",
+      "source": "source/ground.png",
+      "rendering": "nearest-neighbor",
+      "type": "ground-prop",
+      "anchor_xy": [
+        10,
+        17
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        832,
+        321,
+        1030,
+        548
+      ],
+      "source_row": 0,
+      "source_col": 1,
+      "scale": 0.07048458149779736,
+      "placement_xy": [
+        3,
+        1
+      ],
+      "scaled_dims": [
+        14,
+        16
+      ]
+    },
+    {
+      "id": "ground-equipment",
+      "file": "ground-equipment.png",
+      "width": 40,
+      "height": 22,
+      "mode": "RGBA",
+      "sha256": "a63b73332fabfd0f13ece971c2e218d439508c4f7b9d8fe1e2d446da8ab1b3ca",
+      "source": "source/ground.png",
+      "rendering": "nearest-neighbor",
+      "type": "ground-prop",
+      "anchor_xy": [
+        20,
+        21
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        179,
+        763,
+        543,
+        1064
+      ],
+      "source_row": 1,
+      "source_col": 0,
+      "scale": 0.0664451827242525,
+      "placement_xy": [
+        8,
+        1
+      ],
+      "scaled_dims": [
+        24,
+        20
+      ]
+    },
+    {
+      "id": "corpse-boar",
+      "file": "corpse-boar.png",
+      "width": 44,
+      "height": 28,
+      "mode": "RGBA",
+      "sha256": "ce2425043b3813b0430be55d7e703dd6f151847b3db4c86cb7f568e0c440305e",
+      "source": "source/ground.png",
+      "rendering": "nearest-neighbor",
+      "type": "ground-prop",
+      "anchor_xy": [
+        22,
+        27
+      ],
+      "collision": "visual only; domain owns actual drop/corpse semantics",
+      "source_rect_xyxy": [
+        686,
+        801,
+        1165,
+        1058
+      ],
+      "source_row": 1,
+      "source_col": 1,
+      "scale": 0.08768267223382047,
+      "placement_xy": [
+        1,
+        4
+      ],
+      "scaled_dims": [
+        42,
+        23
+      ]
+    },
+    {
+      "id": "fx-unarmed-impact",
+      "file": "fx-unarmed-impact.png",
+      "width": 192,
+      "height": 64,
+      "mode": "RGBA",
+      "sha256": "487e4d5d945db5f1e25e545a83c146bfd4494b52e8bbff154cfc49395015b67d",
+      "source": "source/impact.png",
+      "rendering": "nearest-neighbor",
+      "type": "effect-animation",
+      "frame_width": 64,
+      "frame_height": 64,
+      "columns": 3,
+      "rows": 1,
+      "anchor_xy": [
+        32,
+        32
+      ],
+      "fps": 14,
+      "loop": false,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "contact",
+          "source_rect_xyxy": [
+            289,
+            305,
+            427,
+            427
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.15019762845849802,
+          "placement_xy": [
+            22,
+            23
+          ],
+          "scaled_dims": [
+            21,
+            18
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "expansion",
+          "source_rect_xyxy": [
+            954,
+            257,
+            1176,
+            467
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.15019762845849802,
+          "placement_xy": [
+            16,
+            16
+          ],
+          "scaled_dims": [
+            33,
+            32
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "fade",
+          "source_rect_xyxy": [
+            1631,
+            241,
+            1884,
+            491
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.15019762845849802,
+          "placement_xy": [
+            13,
+            13
+          ],
+          "scaled_dims": [
+            38,
+            38
+          ]
+        }
+      ],
+      "visual_only": true
+    }
+  ]
+}

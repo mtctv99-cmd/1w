@@ -8,7 +8,7 @@
 - Art khung, icon, hoa văn, nút/slot, joystick và texture được tạo bằng ImageGen, lưu atlas gốc và PNG đã cắt. HTML/CSS/Canvas chỉ bố trí, hiển thị, chia slice và xử lý tương tác/trạng thái thật. Không dùng ảnh concept chứa chữ/số giả làm một panel runtime.
 - Nền đồ họa cổ trang tu tiên 2D pixel, màu đồ vật/hiệu ứng được giữ nhận diện; UI trung tính không cạnh tranh với môi trường. Không mô phỏng giống một game thương mại cụ thể.
 - Máy tính WASD, ẩn joystick hoàn toàn; mobile joystick tròn, phải dừng khi nhả hoặc hủy chạm. Không dùng D-pad.
-- Game full-bleed, bỏ thanh tiêu đề trên, footer dưới và dòng hướng dẫn phím thường trực. Lưu và Bản đồ nằm cùng cụm minimap; không xóa chức năng.
+- Game full-bleed, bỏ thanh tiêu đề trên, footer dưới và dòng hướng dẫn phím thường trực. Nhấn minimap hoặc M mở đại bản đồ; Lưu thủ công ở Chân dung → Cài đặt (giữ tự động lưu).
 - Mọi control hiển thị chức năng có thật trong Rust. Không bịa số lượng vật phẩm, túi đồ 40 ô, nút Bỏ, thiết lập quickbar, hoặc quyền sử dụng chưa triển khai.
 
 ## DNA hình ảnh
@@ -63,3 +63,7 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 - Lớp ánh sáng chỉ tác động Canvas game (world terrain/sprite); tên, skill effect, UI, HUD, minimap và vùng tải chưa hoàn tất vẫn rõ. Không thêm banner hoặc khung giờ lớn. Đồng hồ Ngày/giờ gọn ở góc trong minimap, không tăng chiều cao HUD.
 - Kỹ thuật: mask camera-sized, hai kernel chiếu sáng có giới hạn, không allocate map lớn; dùng silhouette cache yếu từ ảnh đã tạo. Canvas gradient thực hiện illumination, không phải hình trang trí mới. Không đổi hitbox, NPC, tu vi, tài nguyên hay lịch.
 - Chỉ xuất bản sau khi actual browser xem bình minh/ngày/chạng vạng/đêm, đèn thật bật/tắt, room không quá tối, HUD dễ nhìn và profile frame desktop/mobile; selector/test Rust không thay thế nghiệm thu hình.
+
+## Chiến lợi phẩm / vật trữ / tiềm năng (candidate)
+- Context tương tác trên HUD cũ: “Nhặt vật phẩm”/“Thu lấy nguyên liệu” và tên/số lượng thật, F/mobile nút tương tác chỉ khi server cho phép. Không tự nhặt. Art xác yêu thú/đồ rơi dùng ImageGen đã đăng ký; không tạo ô/mob/item giả.
+- Avatar hub vẫn là nguồn Hành trang/Tu luyện/Kỹ năng. Vật trữ hiển thị dung lượng/nhận chủ thực; bỏ vật trữ xác nhận hai bước, last drop là vị trí lần cuối chứ không phải marker/recoverable chắc chắn. Tháo vũ khí chuyển tay không; Cước pháp dùng cả khi cầm vũ khí và tay không; Q chỉ hiện khi có vũ khí, joystick giữ nguyên; Kỹ năng hiển thị mastery/rank/cost thực, Tiềm năng cộng trong Tu luyện bằng số điểm Rust xác thực. Không thêm khung UI dày hoặc màu neon.
