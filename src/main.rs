@@ -119,7 +119,7 @@ async fn main() {
     }
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_equipment){
         let current=game.save_data().player.equipment_layout_version;
-        if current>old{if let Err(e)=backup_prior_revision(&save,bytes,"equipment",u32::from(current)){eprintln!("Không thể sao lưu trang bị trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
+        for revision in old+1..=current{if let Err(e)=backup_prior_revision(&save,bytes,"equipment",u32::from(revision)){eprintln!("Không thể sao lưu trang bị trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
     }
     let app = App {game: Arc::new(Mutex::new(game)),save,};
     let tick = app.clone();

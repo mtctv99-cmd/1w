@@ -700,7 +700,7 @@ impl Player {
     }
     fn restore_equipment(&mut self)->Result<(),String> {
         if self.equipment_layout_version>equipment_layout::VERSION{return Err(format!("Bản lưu trang bị thuộc phiên bản mới hơn ({}).",self.equipment_layout_version));}
-        if self.equipment_layout_version==equipment_layout::VERSION {
+        if self.equipment_layout_version>=1 {
             // Do not silently discard, duplicate or grant any gear in current saves.
             equipment_layout::validate(self)?;
         }else{
@@ -724,7 +724,7 @@ impl Player {
             .entry("sword".into())
             .or_insert(self.sword_xp);
         self.sword_xp = self.weapon_xp["sword"];
-        if self.equipment_layout_version==0{equipment_layout::migrate_legacy(self)?;}else{equipment_layout::validate(self)?;}
+        if self.equipment_layout_version==0{equipment_layout::migrate_legacy(self)?;}else if self.equipment_layout_version==1{equipment_layout::migrate_v1(self)?;}else{equipment_layout::validate(self)?;}
         self.learned_skills
             .retain(|id| LEARNABLE_SKILLS.contains(&id.as_str()));
         self.learned_skills.sort();

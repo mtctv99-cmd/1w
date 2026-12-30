@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "art_origin": "Original OpenAI ImageGen; two-icon art generated then edited to improve wrist-wrap silhouette. No programmatic icon drawing.",
+  "source": "art/source/wrist0251/icons-original.png",
+  "source_dimensions": [
+    1254,
+    1254
+  ],
+  "source_sha256": "e0e259e8b5d3a51f97c9217a77c169afdb02130fb013b42d4e380aaa536deff4",
+  "draft": "art/source/wrist0251/icons-draft.png",
+  "draft_sha256": "9b1b69a3b9700e9a1dc508b3412b07c1e9815ec0f9a4e7c839cfa6b2d1624224",
+  "style_references": [
+    "web/assets/ui/item-cloth_belt.png",
+    "web/assets/ui/item-copper_ring.png"
+  ],
+  "revision": "Replaced rolled sash-like form with pale folded crisscross wrist wrap to distinguish it from the existing cloth belt; retained thick copper bangle with broad band.",
+  "atlas": "art/source/wrist0251/icons-40px-atlas.png",
+  "atlas_sha256": "fb61eda6f76bd0617296d8f267825ec515bd31727b88db617ae2c1f453f9413b",
+  "atlas_cell_size": [
+    40,
+    40
+  ],
+  "extraction": "exact 2x2 grid; reject empty lower cells; alpha threshold 128; crop bbox; nearest-neighbor scale to max34px; centered 40x40 RGBA; zero transparent RGB",
+  "items": {
+    "cloth_wrist_wrap": {
+      "icon_key": "ui/item-cloth_wrist_wrap.png",
+      "atlas_cell": [
+        0,
+        0
+      ],
+      "source_cell": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "source_bbox": [
+        161,
+        184,
+        528,
+        480
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        27
+      ],
+      "sha256": "a1c8f039aceca94022c88c3a45f8367c4aca1593b34e006814b04f81fb1fdd62"
+    },
+    "copper_bracelet": {
+      "icon_key": "ui/item-copper_bracelet.png",
+      "atlas_cell": [
+        1,
+        0
+      ],
+      "source_cell": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "source_bbox": [
+        91,
+        157,
+        538,
+        510
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        27
+      ],
+      "sha256": "eb9548ce65235549cd74c3a490d6b2d3539b1489e3cfbdaa15bb97ff44becb53"
+    }
+  }
+}

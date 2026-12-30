@@ -118,7 +118,7 @@ try {
       await p.locator("#storageCancel").click();
       assert.equal(await p.locator("#storageWarning").isVisible(),false,"cancel does not drop storage");
     }
-    await p.locator("#gearDrawerClose").click();
+    await p.locator("#bagGearToggle").click();
     await list.first().click();
     assert(await p.locator("#bagDetail").isVisible(),"item detail opens immediately");
     assert((await p.locator("#bagDetailName").innerText()).trim());

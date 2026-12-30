@@ -27,10 +27,10 @@ try{
   const old=await state(p),base=await geometry(p);
   assert.equal(await p.locator('.cultivation-realm-heading h3').innerText(),old.realm_name);
   assert.equal(await p.locator('#cultivationState').innerText(),old.player.meditating?'Đang vận công':'Chưa vận công');
-  const hero=p.locator('.cultivation-hero-art');
-  assert.equal(await hero.getAttribute('alt'),'');
-  assert.equal(await hero.getAttribute('aria-hidden'),'true');
-  await p.waitForFunction(()=>{const i=document.querySelector('.cultivation-hero-art');return i?.complete&&i.naturalWidth>0});
+  assert.equal(await p.locator('.cultivation-hero-art').count(),0,"no decorative hero image");
+  assert.equal(await p.locator('#cultAptitude').innerText(),old.player.aptitude);
+  assert.equal(await p.locator('#cultRoots').innerText(),old.player.roots.join(" · "));
+  assert((await p.locator('#cultMethod').innerText()).includes('Mặc định'));
   const roots=await p.locator('.cultivation-profile').innerText();
   assert(roots.includes(old.player.aptitude)&&old.player.roots.every(r=>roots.includes(r)));
   assert.equal(Number(await p.locator('#cultProgressMeter').getAttribute('aria-valuemax')),old.breakthrough_need);
@@ -73,7 +73,7 @@ try{
   const g=await geometry(p);assert.deepEqual(g.canvas,base.canvas);assert.deepEqual(g.bitmap,base.bitmap);assert.deepEqual(g.panel,base.panel);assert.deepEqual(g.head,base.head);
   assert(g.bodyOverflow<=1&&g.outerScroll===0);
   const headings=await p.locator('.settings-group h3').allTextContents();
-  assert.deepEqual(headings,['Nhân vật','Hiển thị','Điều khiển máy tính','Lưu tiến độ']);
+  assert.deepEqual(headings,['Nhân vật','Hiển thị','Điều khiển','Lưu tiến độ']);
   const before={};
   for(const key of ['showMinimapCoordinates','playerName','worldLabels','quickCast','keyboardAutoAim']){
     const b=p.locator('[data-ui-setting="'+key+'"]');
@@ -87,7 +87,7 @@ try{
   assert.deepEqual(saved,Object.fromEntries(Object.entries(before).map(([k,v])=>[k,!v])));
   await p.locator('#openAppearanceBtn').click();assert(await p.locator('#appearanceBackBtn').isVisible());await p.locator('#appearanceBackBtn').click();
   await p.locator('#openJourneyBtn').click();assert(await p.locator('#guideTasks').isVisible());await p.locator('#guideBackBtn').click();
-  assert(await p.locator('#fullscreenBtn').isVisible());
+  assert.equal(await p.locator('#fullscreenBtn').isVisible(),touch);
   await p.locator('#saveBtn').click();
   await p.waitForFunction(()=>document.querySelector('#manualSaveStatus')?.textContent==='Đã lưu nhân vật.');
   const beforeReload=await state(p);

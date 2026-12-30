@@ -20,6 +20,9 @@ try{
   await p.locator("#avatarBtn").click();await p.locator("#inventoryBtn").click();
   const panel=await box("#panel"),toggle=p.locator("#bagGearToggle"),details=p.locator("#bagCharacterDetails");
   assert.equal(await toggle.getAttribute("aria-expanded"),"false","default collapsed");
+  assert.equal(await toggle.textContent(),"","arrow-only control");
+  assert.equal(await p.locator("#gearDrawerClose").count(),0,"no duplicate close");
+  assert.equal(await p.locator("#gearDrawerTitle").textContent(),"Tu vi nhân vật");
   assert.equal(await toggle.getAttribute("aria-controls"),"characterGearDrawer");
   assert.equal(await details.isVisible(),false);
   const [,,w,h]=await box("#bagGearToggle");
@@ -43,8 +46,16 @@ try{
   await toggle.click();
   assert.equal(await toggle.getAttribute("aria-expanded"),"true");
   assert.equal(await details.isVisible(),true);
-  assert.equal(await p.locator(".equipment-slot:visible").count(),18,"all 18 authoritative slots");
+  assert.equal(await p.locator(".equipment-slot:visible").count(),22,"all 22 authoritative slots");
   assert.equal(await p.locator(".equipment-slot[data-equipment-slot*=ring]:visible").count(),4,"two rings per hand");
+  assert.equal(await p.locator("#gearLeftRingSlots .equipment-slot:visible").count(),2);
+  assert.equal(await p.locator("#gearRightRingSlots .equipment-slot:visible").count(),2);
+  assert.equal(await p.locator(".gear-side-slots .equipment-slot[data-equipment-slot*=ring]").count(),0);
+  assert.equal(await p.locator(".gear-side-slots .equipment-slot[data-equipment-slot*=wrist_wrap]:visible").count(),2);
+  assert.equal(await p.locator(".gear-side-slots .equipment-slot[data-equipment-slot*=bracelet]:visible").count(),2);
+  assert(await p.locator("#gearClothesSlots").evaluate(el=>!!(el.compareDocumentPosition(document.querySelector(".gear-paper-doll"))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  assert(await p.locator(".gear-paper-doll").evaluate(el=>!!(el.compareDocumentPosition(document.querySelector("#gearPetSlot"))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  assert(await p.locator("#gearPetSlot").evaluate(el=>!!(el.compareDocumentPosition(document.querySelector("#gearBeltSlots"))&Node.DOCUMENT_POSITION_FOLLOWING)));
   assert.equal(await p.locator(".equipment-slot[data-equipment-slot^=belt_][data-slot-unlocked=false]:visible").count(),3,"starter belt attachments locked");
   assert.equal(await p.locator(".gear-slot-grid > :is(#gearPetSlot,#bagMountManager,#storagePanel)").count(),3,"pet, mount and storage separate");
   assert.equal(await p.locator(".gear-outfit small").innerText(),"Y phục hiển thị · Ngoại hình","outfit is cosmetic");
@@ -64,7 +75,7 @@ try{
   assert((await p.locator("#bagCharacterOutfit").textContent()).trim(),"actual cosmetic outfit displayed");
   assert.equal(await p.locator("#storageManage").getAttribute("aria-expanded"),storage,"toggle leaves storage alone");
   assert.equal(await p.locator("#bagDetail").isVisible(),false,"toggle does not open item actions");
-  assert.equal(await p.locator("#gearDrawerClose").evaluate(el=>el===document.activeElement),true,"drawer close receives focus");
+  assert.equal(await toggle.evaluate(el=>el===document.activeElement),true,"single arrow retains focus");
   assert.deepEqual(await box("#inventoryGrid"),gridBefore,"gear never narrows grid");
   assert.deepEqual(await box("#game"),canvas);
   assert.deepEqual(await box("#panel"),panel);
@@ -76,7 +87,7 @@ try{
   assert(await p.locator("#bagMountLabel").evaluate(el=>el.scrollWidth<=el.clientWidth+1),"mount label not truncated");
   if(touch&&width>height&&height<=500){
     const portrait=await box(".gear-portrait");
-    assert(portrait[3]<=100.01,"compact touch-landscape portrait");
+    assert(portrait[3]<=153.01,"compact touch-landscape portrait");
     const rail=await box(".bag-equipped"),slots=await box(".gear-paper-doll");
     assert(slots[1]<rail[1]+rail[3],"gear slots start in first fold");
   }
@@ -105,7 +116,7 @@ try{
   const drawer=await box("#characterGearDrawer");
   for(const tab of ["#skillBtn","#cultBtn","#craftBtn","#settingsBtn","#inventoryBtn"]){await p.locator(tab).click();assert(await details.isVisible());assert.deepEqual(await box("#characterGearDrawer"),drawer);assert.deepEqual(await box("#panel"),panel);}
   assert.equal(await toggle.getAttribute("aria-expanded"),"true","retained across tabs this session");
-  await p.locator("#gearDrawerClose").click();
+  await toggle.click();
   assert.equal(await toggle.getAttribute("aria-expanded"),"false");
   assert.equal(await details.isVisible(),false);
   assert.equal(await toggle.evaluate(el=>el===document.activeElement),true);

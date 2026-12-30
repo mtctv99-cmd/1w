@@ -2007,7 +2007,7 @@ for (const type of [
     im.addEventListener("load", () => icons(document));
 }
 const itemUiIcons = new Set(["item-boar_meat", "item-boar_bone", "item-boar_tusk", "item-spirit_stone", "item-demon_core", "item-mount_horse", "item-flying_sword",
-    "item-wood_shield", "item-cloth_shoe_left", "item-cloth_shoe_right", "item-cloth_robe", "item-cloth_trousers", "item-linen_inner_top", "item-linen_inner_bottom", "item-cloth_belt", "item-copper_necklace", "item-copper_ring", "item-belt_jade", "item-belt_gourd", "item-belt_talisman", "item-pet_rabbit"]);
+    "item-wood_shield", "item-cloth_shoe_left", "item-cloth_shoe_right", "item-cloth_robe", "item-cloth_trousers", "item-linen_inner_top", "item-linen_inner_bottom", "item-cloth_belt", "item-copper_necklace", "item-copper_ring", "item-belt_jade", "item-belt_gourd", "item-belt_talisman", "item-pet_rabbit", "item-cloth_wrist_wrap", "item-copper_bracelet"]);
 function extraUiIcon(type) {
     if (!itemUiIcons.has(type) && !["punch", "kick", "storage-pouch", "storage-ring", "storage-space", "mount", "dismount", "mount-horse", "mount-flying-sword"].includes(type))
         return;
@@ -2625,7 +2625,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = `${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-    document.title = `1W Alpha 0.25 · ${world.name}`;
+    document.title = `1W Alpha 0.25.1 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2839,7 +2839,8 @@ function send(cmd, silent = false, before) {
     commandTail = next.then(() => undefined, () => undefined);
     return next;
 }
-const controlPreferenceKey = "1w-control-layout-v1";
+// Start this revision in Auto instead of inheriting an old HUD override.
+const controlPreferenceKey = "1w-control-layout-v2";
 const primaryTouch = window.matchMedia("(hover: none) and (pointer: coarse)");
 const primaryDesktop = window.matchMedia("(hover: hover) and (pointer: fine)");
 const anyFine = window.matchMedia("(any-pointer: fine)");
@@ -2920,7 +2921,6 @@ function bindControlPreference(id) {
     syncControlPreferenceUi();
 }
 detectTouchControls();
-bindControlPreference("hudControlMode");
 for (const media of [primaryTouch, primaryDesktop, anyFine, anyHover])
     media.addEventListener("change", detectTouchControls);
 // Auto evidence is session-sticky: a real keyboard command or mouse on the
@@ -3810,7 +3810,7 @@ function layoutSharedGear() {
         $("panel").style.setProperty("--gear-header-reserve", "0px");
         const drawerLeft = relLeft - width;
         pos(drawer, drawerLeft, relTop, width, box.height);
-        pos(toggle, (inventoryGearOpen ? drawerLeft : relLeft) - handle, relTop + 6, handle);
+        pos(toggle, inventoryGearOpen ? drawerLeft : relLeft - handle, relTop, handle, 44);
     }
     else {
         // Narrow screen: place the 44px (touch) target alongside the fixed header,
@@ -3821,7 +3821,7 @@ function layoutSharedGear() {
         const handleLeft = Math.max(0, relLeft - handle), headLeft = (head?.left ?? box.left) - view.left;
         const headerReserve = Math.max(0, handleLeft + handle - headLeft);
         $("panel").style.setProperty("--gear-header-reserve", Math.ceil(headerReserve) + "px");
-        pos(toggle, handleLeft, (head?.top ?? box.top) - view.top + Math.max(0, ((head?.height ?? 50) - 44) / 2), handle);
+        pos(toggle, inventoryGearOpen ? relLeft : handleLeft, inventoryGearOpen ? headerBottom : (head?.top ?? box.top) - view.top + Math.max(0, ((head?.height ?? 50) - 44) / 2), handle, 44);
         if (inventoryGearOpen && inventoryDetailOwner === "bag" && inventoryDetailOpen)
             closeInventoryDetail(false);
     }
@@ -3843,7 +3843,7 @@ function detailReturnTarget(key, prior) {
     if (prior?.isConnected && prior.getClientRects().length)
         return prior;
     if (inventoryDetailOwner === "gear")
-        return $("gearDrawerClose") || $("bagGearToggle");
+        return $("bagGearToggle");
     return bagTiles().find(b => b.dataset.invKey === key) || $("bagSearch") || $("bagGearToggle");
 }
 function positionInventoryDetail() {
@@ -4315,8 +4315,9 @@ function refreshStorageUi() {
     }
 }
 const equipmentGroups = {
-    gearLeftSlots: ["left_hand", "left_ring_1", "left_ring_2", "left_foot"],
-    gearRightSlots: ["right_hand", "right_ring_1", "right_ring_2", "right_foot"],
+    gearLeftSlots: ["left_hand", "left_wrist_wrap", "left_bracelet", "left_foot"],
+    gearRightSlots: ["right_hand", "right_wrist_wrap", "right_bracelet", "right_foot"],
+    gearLeftRingSlots: ["left_ring_1", "left_ring_2"], gearRightRingSlots: ["right_ring_1", "right_ring_2"],
     gearNeckSlot: ["neck"],
     gearClothesSlots: ["outer_top", "outer_bottom", "inner_top", "inner_bottom"],
     gearBeltSlots: ["belt", "belt_1", "belt_2", "belt_3"],
@@ -4324,6 +4325,7 @@ const equipmentGroups = {
 };
 const equipmentShortLabel = {
     right_hand: "Tay phải", left_hand: "Tay trái", left_foot: "Chân trái", right_foot: "Chân phải",
+    left_wrist_wrap: "Băng cổ tay", right_wrist_wrap: "Băng cổ tay", left_bracelet: "Vòng tay", right_bracelet: "Vòng tay",
     outer_top: "Áo ngoài", outer_bottom: "Quần ngoài", inner_top: "Áo lót", inner_bottom: "Quần lót",
     belt: "Đai lưng", belt_1: "Đồ đeo 1", belt_2: "Đồ đeo 2", belt_3: "Đồ đeo 3", neck: "Cổ",
     left_ring_1: "Nhẫn 1", left_ring_2: "Nhẫn 2", right_ring_1: "Nhẫn 1", right_ring_2: "Nhẫn 2", pet: "Pet",
@@ -4546,38 +4548,35 @@ function setGearDrawerOpen(open, focus = true) {
     layoutSharedGear();
     refreshSharedGear(true);
     if (focus)
-        (open ? $("gearDrawerClose") : $("bagGearToggle")).focus({ preventScroll: true });
+        $("bagGearToggle").focus({ preventScroll: true });
 }
 function initSharedGear() {
     if ($("characterGearDrawer"))
         return;
     $("view").insertAdjacentHTML("beforeend", `
-    <button id="bagGearToggle" type="button" aria-expanded="false" aria-controls="characterGearDrawer" aria-label="Hiện nhân vật và trang bị" title="Hiện nhân vật và trang bị" hidden><span class="gear-toggle-label">Nhân vật · Trang bị</span><span class="gear-toggle-short" aria-hidden="true">NV</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M9 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="bagGearToggle" type="button" aria-expanded="false" aria-controls="characterGearDrawer" aria-label="Hiện nhân vật và trang bị" title="Hiện nhân vật và trang bị" hidden><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M9 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <aside id="characterGearDrawer" class="bag-equipped gear-drawer" aria-labelledby="gearDrawerTitle" hidden>
-      <header class="gear-drawer-head"><h3 id="gearDrawerTitle">Nhân vật · Trang bị</h3><button id="gearDrawerClose" type="button" aria-label="Ẩn nhân vật và trang bị" title="Ẩn nhân vật và trang bị">×</button></header>
+      <header class="gear-drawer-head"><h3 id="gearDrawerTitle">Tu vi nhân vật</h3></header>
       <div id="bagCharacterDetails" class="bag-character-details">
         <div class="gear-doll-name"><b id="bagCharacterName"></b><small id="bagCharacterAppearance"></small></div>
-        <div class="gear-paper-doll" aria-label="Nhân vật đang trang bị">
-          <section id="gearLeftSlots" class="gear-side-slots" aria-label="Bên trái nhân vật"><h5>Trái</h5></section>
-          <div class="gear-center">
-            <div id="gearNeckSlot" class="gear-neck-slot" aria-label="Ô cổ"></div>
-            <div class="bag-character-figure gear-portrait"><canvas id="bagCharacterSprite" width="96" height="120" role="img" aria-label="Diện mạo hiện tại" hidden></canvas><small id="bagCharacterSpriteStatus" hidden>Đang tải diện mạo</small></div>
-          </div>
-          <section id="gearRightSlots" class="gear-side-slots" aria-label="Bên phải nhân vật"><h5>Phải</h5>
-          <div class="gear-weapon-cell" id="gearRightHandCell">
-            <button type="button" id="equippedSlot" class="equipped-slot gear-slot equipment-slot" data-equipment-slot="right_hand" aria-pressed="false" hidden><canvas id="equippedIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas><span class="gear-slot-caption">Tay phải</span><span id="bagWeaponBadge" class="gear-rank"></span><span class="sr-only"><b id="equippedName"></b><small id="equippedRank"></small></span></button>
-            <button id="noEquipped" type="button" class="gear-slot gear-unarmed equipment-slot" data-equipment-slot="right_hand" title="Chọn vũ khí sở hữu" aria-expanded="false" aria-controls="gearWeaponPicker"><span class="equipment-empty-symbol" aria-hidden="true">—</span><span class="gear-slot-caption">Tay phải</span><small class="equipment-slot-state">Trống</small></button>
-            <span id="bagCharacterWeapon" class="sr-only"></span>
-          </div>
-          </section>
-        </div>
         <div class="gear-outfit"><small>Y phục hiển thị · Ngoại hình</small><span id="bagCharacterOutfit"></span></div>
         <section class="gear-layer-section" aria-label="Quần áo">
           <h4>Y phục</h4><div id="gearClothesSlots" class="gear-four-slots"></div>
         </section>
-        <section class="gear-layer-section" aria-label="Đai lưng và đồ đeo">
-          <h4>Đai lưng · đồ đeo</h4><div id="gearBeltSlots" class="gear-four-slots"></div>
-        </section>
+        <div class="gear-paper-doll" aria-label="Nhân vật đang trang bị">
+          <section id="gearLeftSlots" class="gear-side-slots" aria-label="Bên trái nhân vật"></section>
+          <div class="gear-center">
+            <div id="gearNeckSlot" class="gear-neck-slot" aria-label="Ô cổ"></div>
+            <div class="bag-character-figure gear-portrait"><canvas id="bagCharacterSprite" width="96" height="120" role="img" aria-label="Diện mạo hiện tại" hidden></canvas><small id="bagCharacterSpriteStatus" hidden>Đang tải diện mạo</small></div>
+          </div>
+          <section id="gearRightSlots" class="gear-side-slots" aria-label="Bên phải nhân vật">
+          <div class="gear-weapon-cell" id="gearRightHandCell">
+            <button type="button" id="equippedSlot" class="equipped-slot gear-slot equipment-slot" data-equipment-slot="right_hand" aria-pressed="false" hidden><canvas id="equippedIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas><span class="gear-slot-caption">Tay phải</span><span id="bagWeaponBadge" class="gear-rank"></span><span class="sr-only" aria-hidden="true"><b id="equippedName"></b><small id="equippedRank"></small></span></button>
+            <button id="noEquipped" type="button" class="gear-slot gear-unarmed equipment-slot" data-equipment-slot="right_hand" title="Chọn vũ khí sở hữu" aria-expanded="false" aria-controls="gearWeaponPicker"><span class="equipment-empty-symbol" aria-hidden="true">—</span><span class="gear-slot-caption">Tay phải</span><small class="equipment-slot-state">Trống</small></button>
+            <span id="bagCharacterWeapon" class="sr-only" aria-hidden="true"></span>
+          </div>
+          </section>
+        </div>
         <section class="gear-layer-section" aria-label="Linh thú và vật trữ"><h4>Linh thú · Ngự hành · Vật trữ</h4>
         <div class="gear-slot-grid" aria-label="Linh thú, phương tiện, pháp bảo trữ vật">
           <div id="gearPetSlot"></div>
@@ -4604,6 +4603,13 @@ function initSharedGear() {
           </section>
         </div>
         <p id="gearPetState" class="gear-pet-state" role="status"></p></section>
+        <section class="gear-layer-section" aria-label="Đai lưng và đồ đeo">
+          <h4>Đai lưng · đồ đeo</h4><div id="gearBeltSlots" class="gear-four-slots"></div>
+        </section>
+        <section class="gear-layer-section gear-rings-section" aria-label="Nhẫn hai tay">
+          <div class="gear-ring-group" aria-labelledby="gearLeftRingTitle"><h4 id="gearLeftRingTitle">Tay trái</h4><div id="gearLeftRingSlots" class="gear-two-slots"></div></div>
+          <div class="gear-ring-group" aria-labelledby="gearRightRingTitle"><h4 id="gearRightRingTitle">Tay phải</h4><div id="gearRightRingSlots" class="gear-two-slots"></div></div>
+        </section>
         <button id="gearWeaponPickerToggle" type="button" aria-expanded="false" aria-controls="gearWeaponPicker">Đổi vũ khí</button>
         <section id="gearWeaponPicker" aria-label="Trang bị tương thích" hidden><h4 id="gearPickerTitle"></h4><div id="gearPickerRows"></div></section>
         <button id="gearShopToggle" type="button" aria-expanded="false" aria-controls="gearShop">Mua trang bị</button>
@@ -4620,7 +4626,6 @@ function initSharedGear() {
 
   `);
     $("bagGearToggle").onclick = () => setGearDrawerOpen(!inventoryGearOpen);
-    $("gearDrawerClose").onclick = () => setGearDrawerOpen(false);
     $("gearWeaponPickerToggle").onclick = () => setGearWeaponPicker(!gearWeaponPickerOpen, "right_hand");
     $("noEquipped").onclick = () => openGearSlot("right_hand", $("noEquipped"));
     $("equippedSlot").onclick = () => openGearSlot("right_hand", $("equippedSlot"));
@@ -6113,14 +6118,14 @@ function openPanel(which, options = {}) {
         $("panelTitle").textContent = "Tu luyện";
         body.innerHTML = `<section class="section cultivation-overview">
       <div class="cultivation-profile">
-        <div class="cultivation-hero">
-          <img class="cultivation-hero-art" src="assets/ui/panel-cultivation-hero.png" alt="" aria-hidden="true">
-          <div class="cultivation-hero-title cultivation-realm-heading"><h3 aria-label="Cảnh giới hiện tại: ${state.realm_name}">${state.realm_name}</h3><p>${p.aptitude}</p></div>
+        <div class="cultivation-info-heading">
+          <div class="cultivation-realm-heading"><small>Cảnh giới</small><h3 id="cultRealm" aria-label="Cảnh giới hiện tại: ${state.realm_name}">${state.realm_name}</h3></div>
           <span id="cultivationState" class="cultivation-state" data-active="false"></span>
         </div>
         <dl class="cultivation-facts">
-          <div><img src="assets/ui/icon-stone.png" alt="" aria-hidden="true"><dt class="sr-only">Linh căn</dt><dd>${p.roots.join(" · ")}</dd></div>
-          <div><img src="assets/ui/icon-book.png" alt="" aria-hidden="true"><dt class="sr-only">Công pháp</dt><dd>Thanh Khê Dẫn Khí Quyết</dd></div>
+          <div><dt>Thiên phú</dt><dd id="cultAptitude">${p.aptitude}</dd></div>
+          <div><dt>Linh căn</dt><dd id="cultRoots">${p.roots.join(" · ")}</dd></div>
+          <div><dt>Công pháp</dt><dd id="cultMethod">Thanh Khê Dẫn Khí Quyết <small class="cult-default-method">Mặc định</small></dd></div>
         </dl>
       </div>
       <div class="cultivation-progress">

@@ -1,0 +1,6 @@
+# Alpha 0.25.1 — Cổ tay và vòng tay
+
+- 22 vị trí trang bị thực, thêm `left_wrist_wrap`, `right_wrist_wrap`, `left_bracelet`, `right_bracelet`. Hai tay vẫn có mỗi tay hai nhẫn (ID cũ không đổi); giao diện có thể gom theo tay mà không thay đổi nghiệp vụ. Không thêm giới hạn lớp nhân vật.
+- Băng cổ tay vải (`cloth_wrist_wrap`, ảnh `item-cloth_wrist_wrap`, 40g) và Vòng tay đồng (`copper_bracelet`, ảnh `item-copper_bracelet`, 60g), mỗi món giá 1 linh thạch tại thương nhân. Một ID vật phẩm chỉ đeo được một vị trí cùng loại bất kỳ tay. Không phát sẵn, không cộng chỉ số chiến đấu.
+- Dùng lại `buy_gear`, `equip_gear`, `unequip_gear`; khối lượng vẫn tính khi mặc, chỉ vật trong túi chiếm ô, đầy túi thì tháo bị từ chối toàn bộ. Không đổi đai, nhẫn, pet, ngự, vật trữ, quyền sở hữu/loot.
+- Player.equipment_layout_version=2. V1 nâng cấp nguyên ID, không thay đổi vị trí hay cấp vật phẩm; dữ liệu khai báo v1 mà có trang bị cổ tay bị từ chối. V0 chuyển bố cục cũ như trước, không cấp vật phẩm mới. Backup raw byte v1→v2 có suffix `.pre-equipment-v2`; v0→v2 giữ cùng bytes gốc dưới cả `.pre-equipment-v1` và `.pre-equipment-v2`. Không tạo bản lưu trung gian giả, không ghi đè bản sao đã có. Bản lỗi hoặc schema tương lai3+ từ chối, giữ dữ liệu gốc.

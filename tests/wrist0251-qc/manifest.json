@@ -1,0 +1,17 @@
+{
+  "README.md": "a8a07a44275d3e62605e1ffa8b85cc7da5831ecdc8186fbf35653963884656a6",
+  "bench-equipment.mjs": "ee71ba45dda5188ec5b0f267d6f536fd0c1ac0bd5a0243d53e1fb08e8047c2e1",
+  "equipment025_prior_extended.mjs": "022178484ae9851cf7cb7f1fee164529f3401e3f355968e9cc5c58dfea7f947d",
+  "equipment025_prior_fixtures.mjs": "2a1da6ab57b35f23e73cd09b909bc15dfafce459df064c362a396ecd7dee3f60",
+  "generate-prior025-fixtures.mjs": "fe778fa6c312c1094fcc3d1ca7de197da74de9111941e6574106a08c855e99ed",
+  "projection-parity.mjs": "bf99e11eb5c7ebdca99c144b6ee4a020d330debf8f8cd926ab28b6f74b7b3086",
+  "regression-overrides/hosted_appearance_mobility_persistence.mjs": "722c282852a29eea4bd0fa0148bed641bc3698db3e95a2377156856226da3d61",
+  "regression-overrides/legacy_skill_fixture.mjs": "fb943d799d46304452bc5003b7f5ecfea2532a95d6ab44a50af8996bbdc5c60c",
+  "regression-overrides/mob_visual_wasm_e2e.mjs": "bb7b69215433b9acbd8cb0199b8d6753c53e910bf02802d2d87af78f527a0bc5",
+  "regression-overrides/player_appearance_wasm_e2e.mjs": "a007b7f521e1ae45396b01e3f95584c3d068b2bc2e93b00f80eb8a9bbf55bf24",
+  "verify-equipment.mjs": "78b211e83fd9075192feeeea409577ad8c880d51d453fe8332c025e5f7117b8e",
+  "verify-hosted-backup.mjs": "87485f092d687e2acd94daa3b66e56bc05258d8a0ed8a55f7e05ed8283152771",
+  "verify-native-migration.py": "e9cafce7ef6b57b9f06794be8fddd09ae9d5800bac7375fdbd0b99e5731b9104",
+  "verify-native-wrist.py": "8b9936b169d9f322437c97ead801db9a1f316c9a3c1f553866d4db63adf3e432",
+  "verify-wrist.mjs": "b882c5094e3bd517db66717564db09c1f714c58c35810e0d08aa7a72c8827708"
+}

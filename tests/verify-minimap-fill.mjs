@@ -33,7 +33,8 @@ try{
   assert(tm.fontSize<=10&&tm.nowrap==='nowrap'&&tm.overflow==='hidden'&&tm.textOverflow==='ellipsis');
   assert(tm.height<=tm.lineHeight+1,'compact map title remains exactly one line');
   assert(tm.tooltip.includes(tm.fullName)&&tm.mapAria.includes(tm.fullName),'full scene name remains accessible despite ellipsis');
-  assert(full&&full.width>=44&&full.height>=44,'retain fullscreen target');
+  if(touch)assert(full&&full.width>=44&&full.height>=44,'retain mobile fullscreen target');
+  else assert.equal(full,null,'PC fullscreen control absent');
   assert(!overlaps(card,portrait),'map card overlaps character');
   if(touch){assert(canvas.width>=44&&canvas.height>=44,'map tap target');for(const s of skills){assert(!overlaps(card,s),'map overlaps skill arc');assert(!overlaps(full,s),'fullscreen overlaps skill arc')}}
   assert(canvas.left>=0&&canvas.top>=0&&canvas.right<=width+.5&&canvas.bottom<=height+.5);

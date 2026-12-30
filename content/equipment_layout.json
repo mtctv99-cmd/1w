@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "slots": [
     {
       "id": "right_hand",
@@ -107,6 +107,30 @@
       "id": "pet",
       "label": "Linh thú",
       "group": "pet",
+      "requires_belt": false
+    },
+    {
+      "id": "left_wrist_wrap",
+      "label": "Băng cổ tay trái",
+      "group": "wrist_left",
+      "requires_belt": false
+    },
+    {
+      "id": "right_wrist_wrap",
+      "label": "Băng cổ tay phải",
+      "group": "wrist_right",
+      "requires_belt": false
+    },
+    {
+      "id": "left_bracelet",
+      "label": "Vòng tay trái",
+      "group": "wrist_left",
+      "requires_belt": false
+    },
+    {
+      "id": "right_bracelet",
+      "label": "Vòng tay phải",
+      "group": "wrist_right",
       "requires_belt": false
     }
   ],
@@ -245,6 +269,22 @@
         "pet"
       ],
       "price": 4
+    },
+    {
+      "item_id": "cloth_wrist_wrap",
+      "slots": [
+        "left_wrist_wrap",
+        "right_wrist_wrap"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "copper_bracelet",
+      "slots": [
+        "left_bracelet",
+        "right_bracelet"
+      ],
+      "price": 1
     }
   ]
 }

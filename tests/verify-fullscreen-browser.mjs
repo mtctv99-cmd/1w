@@ -10,7 +10,14 @@ try {
   const ctx=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch});
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);await page.waitForFunction(()=>document.querySelector('#game')?.dataset.worldClock);
-  const btn=page.locator('#hudFullscreenBtn'),r=await btn.boundingBox();assert(r&&r.width>=44&&r.height>=44);
+  const btn=page.locator('#hudFullscreenBtn');
+  if(!touch){
+   assert.equal(await btn.isVisible(),false,'PC has no fullscreen HUD shortcut');
+   await page.locator('#avatarBtn').click();await page.locator('#settingsBtn').click();
+   assert.equal(await page.locator('#fullscreenBtn').isVisible(),false);
+   assert.deepEqual(errors,[]);await ctx.close();continue;
+  }
+  const r=await btn.boundingBox();assert(r&&r.width>=44&&r.height>=44);
   for(const sel of ['.char','#mini','#joystick','.skill:visible']){
    for(const loc of await page.locator(sel).all())if(await loc.isVisible())assert(!overlap(r,await loc.boundingBox()),'Fullscreen overlaps '+sel);
   }

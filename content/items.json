@@ -223,5 +223,21 @@
   "icon_key": "item-pet_rabbit",
   "weight_grams": 60,
   "stack_limit": 1
+ },
+ {
+  "id": "cloth_wrist_wrap",
+  "name": "Băng cổ tay vải",
+  "kind": "equipment",
+  "icon_key": "item-cloth_wrist_wrap",
+  "weight_grams": 40,
+  "stack_limit": 1
+ },
+ {
+  "id": "copper_bracelet",
+  "name": "Vòng tay đồng",
+  "kind": "equipment",
+  "icon_key": "item-copper_bracelet",
+  "weight_grams": 60,
+  "stack_limit": 1
  }
 ]

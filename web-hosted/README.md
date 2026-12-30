@@ -64,3 +64,8 @@ through the same native/WASM Rust authority. Use the matching bridge and WASM
 together, with the same save key. The generated equipment icons and four-direction
 rabbit sprite are static raster assets under `assets/`; the companion's position
 and state are supplied by the engine, not invented by the UI.
+
+Alpha 0.25.1 adds four real wrist/bracelet positions; use its exact WASM and
+bridge cache version together. The same save key and engine migration preserve
+0.25 owners. No extra HUD mode selector; Settings may explicitly override
+automatic detection. Fullscreen remains a browser-backed touch affordance.

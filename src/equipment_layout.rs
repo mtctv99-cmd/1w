@@ -5,7 +5,7 @@ use super::{Game,Player,World,carry,loot,distance,norm,player_dir};
 use serde::{Deserialize,Serialize};
 use std::{collections::{BTreeMap,BTreeSet},sync::OnceLock};
 
-pub(super) const VERSION:u8=1;
+pub(super) const VERSION:u8=2;
 pub(super) const RIGHT:&str="right_hand";
 const BELT:&str="belt";
 const ATTACHMENTS:[&str;3]=["belt_1","belt_2","belt_3"];
@@ -22,7 +22,7 @@ fn rules()->&'static Rules{
         let r:Rules=serde_json::from_str(include_str!("../content/equipment_layout.json")).expect("valid equipment layout rules");
         assert_eq!(r.version,VERSION);
         let slots=r.slots.iter().map(|s|s.id.as_str()).collect::<BTreeSet<_>>();
-        assert_eq!(slots.len(),18);assert_eq!(slots.len(),r.slots.len());
+        assert_eq!(slots.len(),22);assert_eq!(slots.len(),r.slots.len());
         assert!(r.slots.iter().all(|s|s.requires_belt==ATTACHMENTS.contains(&s.id.as_str())));
         let mut ids=BTreeSet::new();
         for i in &r.items{
@@ -67,7 +67,10 @@ pub(super) fn refresh_right(player:&mut Player){
 }
 /// Fail closed on invalid/newer layout instead of erasing ownership or slots.
 pub(super) fn validate(player:&Player)->Result<(),String>{
-    if player.equipment_layout_version!=VERSION{return Err("Phiên bản trang bị chưa hỗ trợ.".into());}
+    if ![1,VERSION].contains(&player.equipment_layout_version){return Err("Phiên bản trang bị chưa hỗ trợ.".into());}
+    if player.equipment_layout_version==1 && (player.gear_slots.keys().any(|s|matches!(s.as_str(),"left_wrist_wrap"|"right_wrist_wrap"|"left_bracelet"|"right_bracelet")) || player.equipment_instances.iter().any(|e|matches!(e.item_id.as_str(),"cloth_wrist_wrap"|"copper_bracelet"))){
+        return Err("Bản lưu trang bị v1 chứa vật phẩm/vị trí cổ tay chưa được hỗ trợ.".into());
+    }
     let mut owned=BTreeSet::new();
     if player.equipment_instances.iter().any(|e|!e.valid()||!owned.insert(e.id.as_str())){
         return Err("Trang bị sở hữu không hợp lệ hoặc trùng ID.".into());
@@ -96,6 +99,13 @@ pub(super) fn migrate_legacy(player:&mut Player)->Result<(),String>{
     refresh_right(player);
     validate(player)
 }
+/// V1 already stores exact owned IDs; upgrading adds no physical items.
+pub(super) fn migrate_v1(player:&mut Player)->Result<(),String>{
+    if player.equipment_layout_version!=1{return Err("Không thể chuyển bố cục trang bị không rõ phiên bản.".into());}
+    validate(player)?;
+    player.equipment_layout_version=VERSION;
+    validate(player)
+}
 fn final_candidate(before:&Player,mut next:Player)->Result<Player,String>{
     // All affected slots return to the same inventory authority; evaluate
     // BOTH capacity dimensions after the complete change, not incrementally.
@@ -116,7 +126,7 @@ fn equip_candidate(p:&Player,slot_id:&str,id:&str)->Result<Player,String>{
     equip_precheck(p,slot_id,id)?;
     let mut next=p.clone();
     if let Some(from)=next.gear_slots.iter().find_map(|(s,old)|(old==id).then(||s.clone())){
-        // The only multi-slot movable categories are rings, belt attachments
+        // The multi-slot movable categories include rings, wrist gear, belt attachments
         // and weapons. A belt itself cannot be transferred outside belt.
         next.gear_slots.remove(&from);
     }
@@ -389,7 +399,7 @@ mod tests {
     #[test]
     fn actual_all_eighteen_slots_belt_transaction_and_reload(){
         let mut g=Game::new(World::load(),None);
-        assert_eq!(g.equipment_view().slots.len(),18);verify_projected_flags(&g);
+        assert_eq!(g.equipment_view().slots.len(),22);verify_projected_flags(&g);
         assert_eq!(g.player.gear_slots.len(),1);
         assert_eq!(g.storage_view().used_slots,1);
         assert_eq!(g.storage_view().used_weight_grams,1250);
@@ -454,6 +464,62 @@ mod tests {
     }
 
     #[test]
+    fn actual_wrist_slots_preserve_v1_and_independent_fingers(){
+        let mut g=Game::new(World::load(),None);
+        earn(&mut g,11);
+        let baseline=[("left_hand","wood_shield"),("left_foot","cloth_shoe_left"),("right_foot","cloth_shoe_right"),
+            ("outer_top","cloth_robe"),("outer_bottom","cloth_trousers"),("inner_top","linen_inner_top"),("inner_bottom","linen_inner_bottom"),
+            ("neck","copper_necklace"),("left_ring_1","copper_ring"),("left_ring_2","copper_ring"),
+            ("right_ring_1","copper_ring"),("right_ring_2","copper_ring"),("belt","cloth_belt"),
+            ("belt_1","belt_jade"),("belt_2","belt_gourd"),("belt_3","belt_talisman"),("pet","pet_rabbit")];
+        for (slot,item) in baseline{let id=buy(&mut g,item);equip(&mut g,slot,&id);}
+        let old_slots=g.player.gear_slots.clone();
+        let old_owned=g.player.equipment_instances.clone();
+        assert_eq!(old_slots.len(),18);
+        let mut old=serde_json::to_value(g.save_data()).unwrap();
+        old["player"]["equipment_layout_version"]=1.into();
+        let mut g=Game::try_new(World::load(),Some(serde_json::from_value(old).unwrap())).unwrap();
+        assert_eq!(g.player.equipment_layout_version,2);
+        assert_eq!(g.player.gear_slots,old_slots);assert_eq!(g.player.equipment_instances,old_owned);
+        assert_eq!(g.equipment_view().slots.len(),22);
+        for (slot,item,mass) in [("left_wrist_wrap","cloth_wrist_wrap",40),("right_wrist_wrap","cloth_wrist_wrap",40),
+            ("left_bracelet","copper_bracelet",60),("right_bracelet","copper_bracelet",60)]{
+            let before=g.storage_view();let id=buy(&mut g,item);let loose=g.storage_view();
+            assert_eq!(loose.used_weight_grams,before.used_weight_grams+mass);
+            assert_eq!(loose.used_slots,before.used_slots+1);
+            let wrong=serde_json::to_value(g.save_data()).unwrap();
+            assert!(g.command(Command::EquipGear{slot:"left_ring_1".into(),instance_id:id.clone()}).is_err());
+            assert_eq!(serde_json::to_value(g.save_data()).unwrap(),wrong);
+            equip(&mut g,slot,&id);
+            assert_eq!(g.storage_view().used_slots,before.used_slots);
+            assert_eq!(g.storage_view().used_weight_grams,loose.used_weight_grams);
+        }
+        let all=g.player.gear_slots.clone();assert_eq!(all.len(),22);assert_eq!(all.values().collect::<BTreeSet<_>>().len(),22);
+        for (slot,id) in old_slots{assert_eq!(all[&slot],id);}
+        verify_projected_flags(&g);
+        equip(&mut g,"right_bracelet",&all["left_bracelet"]);
+        assert!(!g.player.gear_slots.contains_key("left_bracelet"));assert_eq!(g.player.gear_slots["right_bracelet"],all["left_bracelet"]);
+        equip(&mut g,"left_bracelet",&all["right_bracelet"]);
+        equip(&mut g,"left_bracelet",&all["left_bracelet"]);
+        equip(&mut g,"right_bracelet",&all["right_bracelet"]);
+        assert_eq!(g.player.gear_slots,all);verify_projected_flags(&g);
+        let mut owned_spares=Vec::new();for _ in 0..9{owned_spares.push(buy(&mut g,"copper_ring"));}
+        assert_eq!(g.storage_view().used_slots,10);
+        let unchanged=serde_json::to_value(g.save_data()).unwrap();
+        assert!(g.command(Command::UnequipGear{slot:"left_wrist_wrap".into()}).is_err());
+        assert_eq!(serde_json::to_value(g.save_data()).unwrap(),unchanged);verify_projected_flags(&g);
+        g.command(Command::DropEquipment{instance_id:owned_spares.pop().unwrap()}).unwrap();
+        unequip(&mut g,"left_wrist_wrap");assert_eq!(g.storage_view().used_slots,10);
+        equip(&mut g,"left_wrist_wrap",&all["left_wrist_wrap"]);assert_eq!(g.player.gear_slots,all);
+        let original=serde_json::to_value(g.save_data()).unwrap();
+        let restored=Game::try_new(World::load(),Some(serde_json::from_value(original.clone()).unwrap())).unwrap();
+        assert_eq!(restored.player.gear_slots,all);
+        assert_eq!(restored.player.equipment_instances,g.player.equipment_instances);
+        // A claimed prior schema cannot smuggle newer wrist content.
+        let mut tampered=original;tampered["player"]["equipment_layout_version"]=1.into();
+        assert!(Game::try_new(World::load(),Some(serde_json::from_value(tampered).unwrap())).is_err());
+    }
+    #[test]
     fn actual_exact_weapon_and_pet_follow_and_migration_fail_closed(){
         let mut g=Game::new(World::load(),None);
         let old=serde_json::to_value(g.save_data()).unwrap();
@@ -464,7 +530,7 @@ mod tests {
         assert_eq!(migrated.player.equipment_instances,g.player.equipment_instances);
         let mut bad=old.clone();bad["player"]["gear_slots"]["left_hand"]="equipment:starter-sword".into();
         assert!(Game::try_new(World::load(),Some(serde_json::from_value(bad).unwrap())).is_err());
-        let mut future=old;future["player"]["equipment_layout_version"]=2.into();
+        let mut future=old;future["player"]["equipment_layout_version"]=3.into();
         assert!(Game::try_new(World::load(),Some(serde_json::from_value(future).unwrap())).is_err());
         // Real unique loot transfer followed by explicit low-rank selection,
         // even though legacy type projection has a higher-rank owned sword.

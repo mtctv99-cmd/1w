@@ -1,0 +1,153 @@
+{
+  "schema": "wrist0251-independent-release-gate-v1",
+  "verdict": "PASS equipment/wrist scope; known inherited unrelated modern position test FAIL in both prior and candidate, excluded",
+  "candidate": {
+    "wasm_sha256": "98a841e8940c547b7e49f3bc5fc55dd9dde0e215fd27f82d1b9c195b9dbe2a62",
+    "native_sha256": "34306a241e5058b7c674db2cfd95c7fdcfb5726cebbc207fd878c789bfd5f319",
+    "bridge_sha256": "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+    "engine_source_manifest_sha256": "59e550c3cf952d7b0ee0f8e7d7ac0958d622e573397e8679cf50d1cc9c3ed24c",
+    "prior025_wasm_sha256": "52115bf6ca72aad2c67918f233eeb86403606e6d22b9cd35f615021404119e8d",
+    "prior0243_wasm_sha256": "82f972feaccf570b4aa4ebf76017717aa26f129472f2c05e18ccdb5865fac254"
+  },
+  "new_acceptance": {
+    "actual_wasm_milestones": 36,
+    "actual_projection_command_branches": 546,
+    "genuine_v0_fixtures": 8,
+    "genuine_v1_fixtures": 11,
+    "all_equipped_slots": 22,
+    "all_equipped_weight_grams": 3220,
+    "after_actual_death_equipped_count": 21,
+    "wrist_increment_grams": 200,
+    "native_migration_raw_backups": "PASS v0→2 raw v1+v2, v1→2 raw v2, collision suffix, durable revision2, future3/exhaustion failclosed",
+    "native_HTTP_wrist_equipment": "PASS real purchase and independent ring/wrist slots; restart, pet, atomic belt rejection",
+    "actual_hosted_bridge_backup": "PASS both raw backup migrations, quota/exhaustion failclosed, actual save rev2",
+    "benchmark_concurrent": {
+      "baseline": {
+        "median_ms": 0.6005229999999528,
+        "p95_ms": 1.0428679999999986,
+        "max_ms": 1.5061150000000225,
+        "mean_ms": 0.6550578000000001
+      },
+      "full": {
+        "median_ms": 1.3717419999998128,
+        "p95_ms": 3.659560000000056,
+        "max_ms": 5.493078999999852,
+        "mean_ms": 1.7693705999999838
+      },
+      "slots": 80,
+      "capacity": 80,
+      "instances": 80,
+      "bytes": 78768,
+      "coins": 3
+    },
+    "benchmark_rerun": {
+      "baseline": {
+        "median_ms": 0.5857470000000262,
+        "p95_ms": 1.0753750000000082,
+        "max_ms": 1.8997659999999996,
+        "mean_ms": 0.6678234299999997
+      },
+      "full": {
+        "median_ms": 1.18625400000019,
+        "p95_ms": 2.3292499999997744,
+        "max_ms": 3.590187999999671,
+        "mean_ms": 1.3545131999999966
+      },
+      "slots": 80,
+      "capacity": 80,
+      "instances": 80,
+      "bytes": 78768,
+      "coins": 3
+    }
+  },
+  "broad_regression": {
+    "passed_scripts": 58,
+    "exact_combat_parity_checks": 747,
+    "actual_generated_pose_draws": 508,
+    "logs": {
+      "regressions/aim_gesture_wasm_e2e.log": "f7f865858650fb2d53ab3411aa0e094acd3b7966026ecb6784ca898d9fa3f703",
+      "regressions/appearance_blink_wasm_e2e.log": "673a2c506b1f4d607f8cbb5c5d2278de373a55048de9379809e1bdc87c25c050",
+      "regressions/basic_combat_http_e2e.log": "946f60d7edc728a250b1bb6188997c142a953d3efa3133d79fa4adb471f54405",
+      "regressions/basic_combat_wasm_e2e.log": "8e34efa07f066513e02d7e7b7faf9c08d16b7051cf8b003fa886330e24feb844",
+      "regressions/boar_animation_wasm.log": "6409f30420a812bea65a2d4464bee673a022cfc86be2fea4a83e001b06c0fdc7",
+      "regressions/chunk_http_smoke.log": "c82a68e59ea32bf84feed0de80653c1a8f8a8dd66036824bd4d2278615717c9b",
+      "regressions/chunk_interest_wasm_e2e.log": "65cb1ac7187b4ca2be2a266da6bb8a1ed92ff6d595f6546e284ca88a6601acb5",
+      "regressions/combat_aim_http_e2e.log": "86fc10d7abfaefb528ea9b0e6f9e0b9d095b80b50fab2b468b26500580a4d012",
+      "regressions/combat_aim_wasm_e2e.log": "1b006d9cc48977572e4d5523a2645532a828bcfecf962898923c24ba2af6fe48",
+      "regressions/combat_loot_ui_wasm_e2e.log": "ab276cde0e47b9f42842aa93c98b6aceb2d02ba9b478df679662ae6898a519d2",
+      "regressions/combat_loot_wasm_e2e.log": "b6a6f51fa8562367db2551e2015a3806b560ac157eab95326f64d66b2ae2c90c",
+      "regressions/combat_wasm_e2e.log": "17eb2ddd518830f062940057c80b9579193abfa68724d2110881f1180a831bf9",
+      "regressions/dash_charge_http_e2e.log": "481d97fd5dc548b4ffa71d2ca598ac87465c2cf0918a27db3055a9ba46b11e6b",
+      "regressions/dash_charge_wasm_e2e.log": "a4e2597e73918d56883e2becd68e81cb96e2a163b140fc00764d56e618302641",
+      "regressions/day_night_wasm_e2e.log": "7d4a9f5b367c0693d8b53eef03734537d9db386e913fd6b5222d864b29469f32",
+      "regressions/double_dodge_http_e2e.log": "48d855ec9ed904e48ee3dcfdc4f084fdca1f4bb5ed7e140421465788a459f0c8",
+      "regressions/double_dodge_wasm_e2e.log": "856ba437c50e8f7f8ac68808a99325dc0109bab869d43cd5ffe53cf2545fda29",
+      "regressions/exterior_seam_wasm_e2e.log": "1b8bd1df20a0b5aa688c8535f2d03e42d69745074659cb9ed5d7c3c0007afaf5",
+      "regressions/field_landscape_wasm_e2e.log": "a66e01b8cd3dafae7ab4c21f32f2e16dd1f63d62c281a8cd72daa861ce4cb3e2",
+      "regressions/floating_joystick_wasm_e2e.log": "4b0a4307e6c749d2a45204edc48a0b7a851e086aa02b5c474a9e33618988f5f9",
+      "regressions/hosted_appearance_mobility_persistence.log": "67a1b37e5c209208889619905108d6642de50bde2c235e0b147b8d0e048786fc",
+      "regressions/household_life_wasm_e2e.log": "ca2b53a21bb316b6e5f8291adefc7f59aed8822b56a69ea0ffe7148e30108569",
+      "regressions/hud_action_wasm_e2e.log": "754b3bb62bd8b806b0e9d2ef7caf19b1997f199637f9b088ca895a08a14e8389",
+      "regressions/hud_context_wasm_e2e.log": "872636d5c412445e78d45e727ff157dfcb2af6eb421a69213044a986f416a692",
+      "regressions/interior_http_e2e.log": "9249b2dd7ce82638a2aeaec912a4834afa5692022f207a4a15bc9e37b70fea08",
+      "regressions/interior_wasm_e2e.log": "b397ba9c72eb8aeea35284cd165faa69be13c60d8e646deaf6fa50251fb3c99f",
+      "regressions/inventory_migration_http_e2e.log": "cd59bc59dec53aa36dc9c0c092f734355d71296acf5efef4611d20c22b068a8d",
+      "regressions/keyboard_dash0212_http_e2e.log": "970322a1ce8089748eb22ebbf6c0480a2f195c69589481b456e0886a04a70db0",
+      "regressions/keyboard_dash0212_wasm_e2e.log": "db678a74ac946ccc7c6a32e95de53045f0ca41ff9b2e63485ef3ab9682845f74",
+      "regressions/mob_visual_equipment_parity.log": "213e58d183124a8cb98e4259f5e67f38ce52316487d5aafefe20fe1373bf7149",
+      "regressions/mount_visual_wasm.log": "4d1ed2caf01a8d99bc84f45ee10e04e7be4beee08cbb9039ddf28e996b63b215",
+      "regressions/natural_alpha080_save_wasm_e2e.log": "05a375ff473a30a76ddb070ea8a76421969cd80df283332a9d52e21d81108ca3",
+      "regressions/npc_animation_wasm.log": "9bc085384f284635c76e0b69b271cd1f46700526b072cab37fa1fd4c9c212b37",
+      "regressions/npc_family_animation_wasm.log": "cf4e6ebbd23b765cab329a767241edc6c88f76d79d87cd5ffce5dbfdbae1efca",
+      "regressions/npc_quests_http_smoke.log": "3aeea53a7a7ee5aead596a68cc41adae2efc9997c4fd551eb7acd7d7e4c497a6",
+      "regressions/npc_quests_wasm_e2e.log": "3b4252e82d1443aa7ec2ff20d3c7d18f7a736a3a4b4206a4812117c73b4640e9",
+      "regressions/npc_scene_client_wasm_e2e.log": "55013033a35a89c1bc2052cdec95b79ec00d264c5375785a74dc186525ceb306",
+      "regressions/plane_stream_wasm_e2e.log": "c2855add98679700e4a3286d72b86e8e15498befc47eb835eba91812b0c061dd",
+      "regressions/player-posture-wasm.log": "b9114e60504b6d18be93ddfe86401121212a09b3ca49831f969e221fde34d93a",
+      "regressions/player_appearance_http_e2e.log": "147ac6fec7b63684625e249d6e9eeda959b3c63729ee8a19a4061feb49a1e2fc",
+      "regressions/player_appearance_wasm_e2e.log": "8783d23fa3d1cd6c0bf3265710d045b3db0d240bb8e181d076b53473acd641b3",
+      "regressions/player_progression_http_smoke.log": "15cf510aacc316e4264d2a36b6dd4afd3ec3bf7217ac7407ae6d5f51ac860aea",
+      "regressions/player_progression_universal_kick_wasm_e2e.log": "5d39235b7f0644b9fd27ce479eebe791b829f4a44c2e127fc89f1b9c51a22582",
+      "regressions/player_progression_wasm_e2e.log": "a9da101b86859fcb04012012dcfca97ddfe79fb77558e01eaa9c19258c9161ae",
+      "regressions/player_strike_wasm.log": "935fd003ee082f7001ddfda92ce1d82aa634f979d92d284e26e92ddd8252a12c",
+      "regressions/professions_wasm_e2e.log": "8b6037e6f299b9fd94b8be4d3aca9bb87aadad499a891c4d013f70ee901fe0a6",
+      "regressions/save_migration_fail_closed_http.log": "6737612f8d4cc065a46a535bb895b86389c81c1fd2fff981c9f61740c378cd0a",
+      "regressions/skill_cooldown_wasm_e2e.log": "317a034c513250ef115394dc8ce2ca9f10d94c8ce3c480a31b70d521ef841c0e",
+      "regressions/skill_learning024_http_e2e.log": "bc0dde918aeb87d37bf828623d4d208943d547aafc9593bb3aaf4eb0b8fc1f73",
+      "regressions/skill_learning024_wasm_e2e.log": "8b2b4ae9dbdb7beb3c086269de023ee69092d6ed035986b1d75c17ebdb2edad0",
+      "regressions/storage_death_wasm_e2e.log": "d32e92c6e86a4248b893c1a44218e5b4bb9372854ea71fc36f7c799a5c5d7817",
+      "regressions/sword_swing_wasm.log": "919194d61d7895aef8de8240cb9a3a1ec2bfef376e03f043dc04a7d4780f56ab",
+      "regressions/tay_lo_scene_wasm_e2e.log": "0c6085dce7c6f3eb381ebfce7b56a3f5b3fac9130ca3cc07f83485f9efc2bba8",
+      "regressions/traversal-quick-tap-wasm.log": "465e49248d15032f7cae278552e6a5ca5760c241a435da557e4f98608b50c42b",
+      "regressions/traversal_http_e2e.log": "fa61b48266ae906c418df5a0781539ea3fb6ccd64275381a65ba37a3845f7f5f",
+      "regressions/traversal_wasm_e2e.log": "71a1eee68337cf2ff86e8e673747d304f05e88cd77fb8096a4ce3e51f5028845",
+      "regressions/village_complete_interiors_wasm_e2e.log": "dce780453aa4212b5a9fa79b35a99fd35dcdcd4862da81f8e03ac0a4be357c87",
+      "regressions/zone_e2e.log": "894e48e3188f7d6e06a8424bf817f59eba65f41ad3f08f6ed573d1e67fe5c409"
+    }
+  },
+  "inherited_findings": {
+    "modern_position_historical_fail_closed": {
+      "status": "FAIL in both prior0.25 and candidate0.25.1; not counted as pass; historical invalid town coordinate 264,83 accepted identically. No unrelated runtime edits. Other malformed/future schema checks pass.",
+      "logs": {
+        "inherited-position-prior.log": "6e2919e2b15eba31aead84141798a731988a06f3e5799d1408fd76318bd0a5ef",
+        "inherited-position-candidate.log": "b7f0b65ce55e12c6e208ceadc2f7c48fb2d8b0ecaafc97e003e9af990b593a80"
+      }
+    }
+  },
+  "limits": [
+    "Wrist items are authoritative wear slots with mass and independent IDs; no visual overlay/combat stat bonuses asserted.",
+    "No physical-device/browser visual claim. Hosted adapter executes actual WASM and actual bridge with platform-only Storage/fetch harness.",
+    "Historical prior saves generated through actual engines; intentional negative inputs only were modified. No broad asset/browser-only claims."
+  ],
+  "test_logs": {
+    "wrist-acceptance.log": "7563ae600e3ea42bbfcab8859a64ac17b970d7256c2b511fdcd51279ea0758ae",
+    "native-migration.log": "4f08aa7fcab67575180fb334bf455dfeb22c4a65d5eda49924cabfd150680153",
+    "native-wrist.log": "ca1e491f2a43dc58b5a2044b262f22a6d830020cc2cc3aaa9a7c698b2e2f9166",
+    "hosted-backup.log": "194ea37386f65d1e0c34943560e916c985f78840aa3dc2b8c1d428a3ee087a56",
+    "projection.log": "b88a409c4c9ec927d98aec18b1140032e9546ef9125768d8b74a41f732c2b13e",
+    "benchmark.json": "f31fa3a2c3b7d58760c226ca12e75b03c896f9579a31f958976c18955bde59a0",
+    "benchmark-rerun.json": "cd1a8f974d1cf647c80fa749643aa1fc3c7c44806710c9ab764756c03ff70ec7",
+    "prior025-fixtures.log": "5e5853d9fcbeb244e287719785c7c8aa03da957e8e3fa9d5ebc9b0cffe1149a8"
+  },
+  "portable_test_manifest_sha256": "c1c85388e808ed28076e5cdb22591cd1dff8d7e10843c48a0877dc0025057706"
+}

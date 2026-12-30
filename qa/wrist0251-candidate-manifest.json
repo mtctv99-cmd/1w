@@ -1,0 +1,66 @@
+{
+  "source_base": "7f42824c914bc41eab2719d63baa0443ee82f879",
+  "hosted_base": "135f89494850330c88ebf82a335b4bbcd59ac31e",
+  "engine_source_manifest_sha256": "59e550c3cf952d7b0ee0f8e7d7ac0958d622e573397e8679cf50d1cc9c3ed24c",
+  "art_manifest_sha256": "8cf1ff024b14307a5f237d2ea9ce347615fa47d575ceb872a748528cd7affd87",
+  "source": {
+    "modified": {
+      "README.md": "0ce166ec8155237e55ddb21109c03e7bb1038fdb587d5a97443068c7dced8c77",
+      "client/game.ts": "ddb87908c48ebef6236ad03b07f0d00c9635abd227c8b19d871da724f21dc9ea",
+      "content/equipment_layout.json": "312f7ece21aa2e8b7b6f87096e8ef4f3a2e5baf618dbf0dad92f02dc70e2b158",
+      "content/items.json": "cabccde76e38807afb7ebc7f54c2ce794997691428c7d6c188230bdc7a5d841c",
+      "docs/IMPLEMENTATION_STATUS.md": "4a418bd71cf824737d7aa0fba734065c70345208230efd3502c5560f7e03e8db",
+      "src/domain.rs": "a41ba754bd4fc37d48fe319da982d0ecb0749267a20ebd436e842fddb5380129",
+      "src/equipment_layout.rs": "29981c63821f1bfa65167b7f743d5d62013d4bc5f5a746a63a99f249d8ec7f60",
+      "src/main.rs": "394599c662756fffee03f4e0609c7dbfaf66c13348b5f5d3a7e1aac11f38454e",
+      "tests/verify-control-layout0242-browser.mjs": "b66edddf3f888ed893eeb5eb30f86883d735017012aa7719ddab8aa45a50a3e5",
+      "tests/verify-cultsettings0222-browser.mjs": "b2d192384929a48a47176812069c0d1fa73b16034de6494a6abe41f26f3aa717",
+      "tests/verify-fullscreen-browser.mjs": "9625492ffa6871fbc3497d9ee1de05d182f3655461ce1c130a1154f84523770d",
+      "tests/verify-hud-responsive.mjs": "1896bf3047a247e8cdf379611ffb6a23108f19c8597e2c055d870f00330eec68",
+      "tests/verify-inventory-equipment0224-browser.mjs": "54dfe7b2afb3bb0bd9f205885d8ccaee938294db9f37f3c30e79138e34e8c171",
+      "tests/verify-inventory0222-browser.mjs": "b79bf7564196c8df9cea9bfe03965209335ec4cbd8e2bcc6c8e7c6e86f3186e0",
+      "tests/verify-minimap-fill.mjs": "d13b80a4f7681350b2d300d7891abefdad36f82c5edd9e6bc489c3c654b60466",
+      "tests/verify-skillcraft-0222-browser.mjs": "a384cb88bd4b0ce24fd46325ec19e66b143764e14c739a9c5d743bbd9e40084a",
+      "web-hosted/README.md": "1384bf589e4e0847416fa3fe3cf165d87b90db3ad0601be4152e4047faff57cd",
+      "web-hosted/local-engine.js": "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+      "web/game.js": "949419577ac802d784610e79d3f40761a51a460577e223b39af2e45c40ec2834",
+      "web/index.html": "ccc66b9d338715fdd5e8a805c917e91ecce8cf164075d62c77c7b0081386fb1b",
+      "web/style.css": "6ddcee560a02434a5fd18866484d6261a153d22a2e078f25a74f473489d8385a"
+    },
+    "added": {
+      "art/source/wrist0251/extract.py": "1b542caad0ca52d3b2b9e219663218fb91203777812462a9eaa9f396568c76c7",
+      "art/source/wrist0251/icons-40px-atlas.png": "fb61eda6f76bd0617296d8f267825ec515bd31727b88db617ae2c1f453f9413b",
+      "art/source/wrist0251/icons-draft.png": "9b1b69a3b9700e9a1dc508b3412b07c1e9815ec0f9a4e7c839cfa6b2d1624224",
+      "art/source/wrist0251/icons-original.png": "e0e259e8b5d3a51f97c9217a77c169afdb02130fb013b42d4e380aaa536deff4",
+      "art/source/wrist0251/manifest.json": "8cf1ff024b14307a5f237d2ea9ce347615fa47d575ceb872a748528cd7affd87",
+      "docs/EQUIPMENT_LAYOUT_0251.md": "3ce8af6d191572d92449f0313cc34740b2c64889c2b6fa65fdda1ae9c142dce8",
+      "docs/EQUIPMENT_UI_0251.md": "260d8bb260dd3a6ed9f4193727eff8adb6b24e259af26ada82ec1bdca2aa3b9a",
+      "web/assets/ui/item-cloth_wrist_wrap.png": "a1c8f039aceca94022c88c3a45f8367c4aca1593b34e006814b04f81fb1fdd62",
+      "web/assets/ui/item-copper_bracelet.png": "eb9548ce65235549cd74c3a490d6b2d3539b1489e3cfbdaa15bb97ff44becb53"
+    },
+    "removed": []
+  },
+  "hosted": {
+    "modified": {
+      "engine.wasm": "98a841e8940c547b7e49f3bc5fc55dd9dde0e215fd27f82d1b9c195b9dbe2a62",
+      "game.js": "949419577ac802d784610e79d3f40761a51a460577e223b39af2e45c40ec2834",
+      "index.html": "25f8b284c36266ab7cc02dea476884aea9fa80f1fb6ef7e440f3c11ca4099367",
+      "local-engine.js": "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+      "style.css": "6ddcee560a02434a5fd18866484d6261a153d22a2e078f25a74f473489d8385a"
+    },
+    "added": {
+      "assets/ui/item-cloth_wrist_wrap.png": "a1c8f039aceca94022c88c3a45f8367c4aca1593b34e006814b04f81fb1fdd62",
+      "assets/ui/item-copper_bracelet.png": "eb9548ce65235549cd74c3a490d6b2d3539b1489e3cfbdaa15bb97ff44becb53"
+    },
+    "removed": []
+  },
+  "hosted_file_count": 525,
+  "hosted_unchanged_count": 518,
+  "runtime_sha256": {
+    "engine.wasm": "98a841e8940c547b7e49f3bc5fc55dd9dde0e215fd27f82d1b9c195b9dbe2a62",
+    "local-engine.js": "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+    "game.js": "949419577ac802d784610e79d3f40761a51a460577e223b39af2e45c40ec2834",
+    "style.css": "6ddcee560a02434a5fd18866484d6261a153d22a2e078f25a74f473489d8385a",
+    "index.html": "25f8b284c36266ab7cc02dea476884aea9fa80f1fb6ef7e440f3c11ca4099367"
+  }
+}

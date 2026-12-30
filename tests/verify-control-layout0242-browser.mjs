@@ -13,6 +13,8 @@ const overlap=(a,b)=>a&&b&&a.x<b.x+b.width-.5&&a.x+a.width>b.x+.5&&a.y<b.y+b.hei
 const rows=async page=>Promise.all((await page.locator('.skill:visible').all()).map(x=>x.boundingBox()));
 async function desktop(page){
   assert.equal(await mode(page),'keyboard');
+  assert.equal(await page.locator('#hudControlMode').count(),0);
+  assert.equal(await page.locator('#hudFullscreenBtn').isVisible(),false);
   assert.equal(await page.locator('#joystick').isVisible(),false);
   assert.equal(await page.locator('.skill[data-empty-arc]:visible,.skill[data-arc]:visible').count(),0);
   const buttons=await rows(page);assert(buttons.length>=2);
@@ -26,6 +28,8 @@ async function desktop(page){
 }
 async function touch(page){
   assert.equal(await mode(page),'touch');
+  assert.equal(await page.locator('#hudControlMode').count(),0);
+  assert(await page.locator('#hudFullscreenBtn').isVisible());
   assert(await page.locator('#joystick').isVisible());
   assert.equal(await page.locator('.skill[data-empty-arc]:visible,.skill[data-arc]:visible').count(),4);
   assert.equal(await page.locator('.skill:visible kbd:visible').count(),0);
@@ -47,12 +51,12 @@ try {
   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await boot(p);await desktop(p);
   const c0=await rect(p,'#game');
-  await p.locator('#hudControlMode').selectOption('touch');await touch(p);
+  await setting(p,'touch');await touch(p);
   await p.reload();await p.waitForFunction(()=>document.querySelector('#game')?.dataset.worldClock);await touch(p);
   await p.locator('#game').focus();await p.keyboard.press('d');assert.equal(await mode(p),'touch','explicit touch wins keyboard evidence');
-  await p.locator('#hudControlMode').selectOption('keyboard');await desktop(p);
+  await setting(p,'keyboard');await desktop(p);
   await p.reload();await p.waitForFunction(()=>document.querySelector('#game')?.dataset.worldClock);await desktop(p);
-  await p.locator('#hudControlMode').selectOption('auto');await desktop(p);
+  await setting(p,'auto');await desktop(p);
   assert.deepEqual(await rect(p,'#game'),c0,'mode never resizes scene');
   const before=(await game(p)).player;
   await p.locator('#game').focus();await p.keyboard.down('a');await p.waitForTimeout(160);await p.keyboard.up('a');

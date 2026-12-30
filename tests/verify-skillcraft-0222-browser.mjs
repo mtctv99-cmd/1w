@@ -78,7 +78,7 @@ try {
    const r=await el.boundingBox();assert(r&&r.width>=44&&r.height>=44,'mount target');
   }
   await p.locator('#craftBtn').click();assert(await p.locator('#characterGearDrawer').isVisible(),'gear remains open across avatar tabs');
-  await p.locator('#gearDrawerClose').click();
+  await p.locator('#bagGearToggle').click();
   assert.equal(await p.locator('#professionList button').count(),0);
   assert(await p.locator('#professionEmpty').isVisible());
   assert.equal(await p.locator('.sc-profession-detail:visible').count(),0);

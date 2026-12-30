@@ -5063,3 +5063,94 @@ html[data-control="touch"] #bagDetail #bagEquipSlot {min-height:44px;font-size:1
   #characterGearDrawer .gear-portrait {width:min(100%,122px);height:auto;aspect-ratio:2/3;}
   #characterGearDrawer .gear-portrait #bagCharacterSprite {width:min(78%,83px);margin-bottom:8%;}
 }
+
+/* Alpha 0.25.1: clothing first; the paper doll has hands, wrists, bracelets and
+   feet on the sides. Ring pairs are independent, like belt groups visually;
+   no CSS hides or locks them based on whether a hand holds a weapon. */
+#characterGearDrawer #bagCharacterDetails {gap:5px;}
+#characterGearDrawer .gear-doll-name {gap:0;}
+#characterGearDrawer .gear-outfit {
+  display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;
+  gap:3px 6px;padding:0;border:0;font-size:10px;
+}
+#characterGearDrawer .gear-outfit small {font-size:10px;}
+#characterGearDrawer .gear-layer-section {padding-top:4px;}
+#characterGearDrawer .gear-layer-section h4 {margin-bottom:3px;}
+#characterGearDrawer .gear-side-slots {gap:4px;}
+#characterGearDrawer .gear-neck-slot {padding-top:0;}
+#characterGearDrawer .gear-portrait {width:min(100%,132px);max-height:178px;}
+#characterGearDrawer .gear-portrait #bagCharacterSprite {width:min(84%,96px);margin-bottom:10%;}
+#characterGearDrawer .equipment-slot,
+#characterGearDrawer #gearRightHandCell .equipment-slot,
+#characterGearDrawer #gearPetSlot .equipment-slot {
+  height:54px;min-height:44px;padding:2px;gap:0;
+}
+#characterGearDrawer .equipment-slot canvas {width:26px;height:26px;}
+#characterGearDrawer .equipment-slot .equipment-empty-symbol {font-size:16px;}
+#characterGearDrawer .equipment-slot .gear-slot-caption {font-size:10px;}
+#characterGearDrawer .gear-slot-grid :is(#storageManage,#bagMountSummary) {height:54px;padding:2px;}
+#characterGearDrawer .gear-slot-grid :is(#storageManage,#bagMountSummary) canvas {width:26px;height:26px;}
+#characterGearDrawer .gear-rings-section {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+#characterGearDrawer .gear-ring-group {min-width:0;}
+#characterGearDrawer .gear-ring-group h4 {text-align:center;}
+#characterGearDrawer .gear-two-slots {display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));gap:4px;}
+@media(max-height:500px){
+  #characterGearDrawer .gear-portrait {width:min(100%,110px);max-height:153px;}
+  #characterGearDrawer .gear-portrait #bagCharacterSprite {width:min(80%,83px);}
+}
+
+/* Single arrow control, no duplicate close button or text. It moves from
+   collapsed panel edge to the gear header, while main tab reserve stays fixed. */
+#view #bagGearToggle,
+#view #bagGearToggle[data-dock="overlay"] {
+  display:grid;place-items:center;flex:none;min-height:44px;height:44px;
+  border:1px solid #776f60;border-radius:3px;background:#242826;padding:0;gap:0;
+}
+#view #bagGearToggle[data-dock="overlay"]::before {content:none;}
+#view #bagGearToggle svg,
+#view #bagGearToggle[data-dock="overlay"] svg {width:16px;height:16px;transform:none;pointer-events:none;}
+#view #bagGearToggle[aria-expanded="true"] {z-index:14;border-color:transparent;background:transparent;}
+#view #bagGearToggle[aria-expanded="true"] svg {transform:rotate(180deg);}
+#view #bagGearToggle:hover:not(:disabled),#view #bagGearToggle:focus-visible {background:#3b5144;}
+#characterGearDrawer .gear-drawer-head {
+  justify-content:flex-start;padding-left:43px;padding-right:8px;min-height:44px;
+}
+html[data-control="touch"] #characterGearDrawer .gear-drawer-head {padding-left:52px;}
+
+/* Compact real cultivation profile: no decorative hero or phantom uploader.
+   Keep realm, aptitude, roots, default technique, engine progress and actions. */
+#panel[data-panel="cult"] .cultivation-profile {
+  border:1px solid #726f66;padding:8px 9px;background:#262a28;margin:0 0 8px;
+}
+#panel[data-panel="cult"] .cultivation-profile>.cultivation-info-heading {
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  border:0;padding:0 0 6px;border-bottom:1px solid #565b56;
+}
+#panel[data-panel="cult"] .cultivation-info-heading .cultivation-realm-heading {
+  display:block;min-width:0;padding:0;margin:0;
+}
+#panel[data-panel="cult"] .cultivation-info-heading .cultivation-realm-heading small {
+  display:block;color:#bcb9ae;font:11px/1.1 var(--font-ui);margin:0 0 3px;
+}
+#panel[data-panel="cult"] .cultivation-info-heading h3 {font:700 17px/1.17 var(--font-heading);margin:0;overflow-wrap:anywhere;}
+#panel[data-panel="cult"] .cultivation-info-heading .cultivation-state {
+  position:static;white-space:normal;flex:0 0 auto;font:10px/1.2 var(--font-ui);
+  border:1px solid #a89e8266;color:#d6d3c4;padding:3px 5px;background:#1c2121;
+}
+#panel[data-panel="cult"] .cultivation-info-heading .cultivation-state[data-active="true"] {color:#d0e0c2;background:#253a30;border-color:#92a38a;}
+#panel[data-panel="cult"] .cultivation-profile .cultivation-facts {margin:5px 0 0;gap:4px;}
+#panel[data-panel="cult"] .cultivation-profile .cultivation-facts>div {
+  display:grid;grid-template-columns:68px minmax(0,1fr);gap:6px;min-height:18px;align-items:baseline;
+}
+#panel[data-panel="cult"] .cultivation-profile .cultivation-facts dt {font:11px/1.2 var(--font-ui);color:#bcb9ae;}
+#panel[data-panel="cult"] .cultivation-profile .cultivation-facts dd {font:12px/1.2 var(--font-ui);color:#e8dfc8;overflow-wrap:anywhere;}
+#panel[data-panel="cult"] .cult-default-method {display:inline-block;font:10px/1.2 var(--font-ui);color:#bcb9ae;}
+
+/* 0.25.1: auto detection is the normal HUD; manual override lives only in
+   Settings. Fullscreen is a touch/mobile affordance and no empty PC row remains. */
+html[data-control="keyboard"] .map-sidebar .map-sidebar-actions,
+html[data-control="keyboard"] #hudFullscreenBtn,
+html[data-control="keyboard"] #panel[data-panel="settings"] .settings-screen {display:none!important;}
+html[data-control="touch"] .map-sidebar .map-sidebar-actions {width:44px;min-height:44px;}

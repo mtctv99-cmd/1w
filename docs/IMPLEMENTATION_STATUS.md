@@ -268,3 +268,7 @@ Implemented contiguous approach-only terrain, one actual reciprocal 160×112 flo
 ## Alpha 0.25 equipment candidate
 
 18 authoritative slots and generated original 40px item icons; paper doll shared among all five tabs, independent of bag geometry. Exact-instance equip, unequip, item purchase, belt unlock, two rings per hand, and real noncombat ground companion. Documentation: [rules](EQUIPMENT_LAYOUT_025.md), [UI](EQUIPMENT_UI_025.md). Art provenance is under art/source/equipment025 and art/source/equipment-025. The generated portrait's visible clothes are cosmetic until layered character replacement art exists. Independent real engine and browser QA remains the release gate.
+
+## Alpha 0.25.1 candidate
+
+22 slots, adding real bilateral wrist wraps and bracelets with generated item art. Shared character drawer order, rings, arrow, title and compact real cultivation profile follow the latest user annotations; auto input HUD and touch-only fullscreen simplify play. Exact source: [engine](EQUIPMENT_LAYOUT_0251.md), [UI](EQUIPMENT_UI_0251.md). Independent actual engine/browser regression is the release gate.

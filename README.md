@@ -185,3 +185,7 @@ The independent character/equipment window opens beside the same avatar panel fr
 ### Alpha 0.25 · Trang bị nhân vật
 
 The shared drawer now exposes 18 engine-backed equipment slots, including equipment layers, independent hands and feet, four rings, belt plus three conditional attachments and a real noncombat companion. Mount and storage retain their own managers. Physical gear and cosmetic portrait remain distinct. See [equipment rules](docs/EQUIPMENT_LAYOUT_025.md) and [equipment UI](docs/EQUIPMENT_UI_025.md) for the authoritative slot contract, assets, inventory projection and regression requirements.
+
+### Alpha 0.25.1 · Cổ tay và giao diện tinh gọn
+
+Four actual wrist/bracelet slots expand equipment to 22. Revised order is clothing, avatar with both hands/wrists/feet, pet/mount/storage, belt and independent ring pairs. A single arrow controls the shared Tu vi nhân vật window. Cultivation uses a compact live profile and default method, while HUD layout is automatically detected, with fullscreen shown only in touch mode. See [UI](docs/EQUIPMENT_UI_0251.md) and [engine rules](docs/EQUIPMENT_LAYOUT_0251.md).
