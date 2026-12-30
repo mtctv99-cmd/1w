@@ -11,19 +11,23 @@ async function committed(p){for(let i=0;i<15;i++){const s=await state(p);if(s.co
 async function checkBlink(p,s,after){near(after.player.x-s.player.x,100);near(s.player.stamina-after.player.stamina,28,1);assert.equal(after.effects.filter(e=>e.kind==='blink').length,1);assert(!after.effects.some(e=>e.kind==='dodge'));await p.waitForFunction(id=>document.querySelector('#game')?.dataset.playerBlinkAppearance===id,after.player.appearance.preset_id);await p.waitForFunction(()=>Number(document.querySelector('#game')?.dataset.playerBlinkLastFrameCount)>=2);const art=after.appearance_catalog.find(a=>a.id===after.player.appearance.preset_id);assert.equal(await p.locator('#game').getAttribute('data-player-blink-ghost-asset'),art.art.walk);}
 try{
  const desktop=await browser.newContext({viewport:{width:1366,height:768}});const p=await desktop.newPage();let before=await ready(p);
- // PC Space contact down/up twice, no special dblclick-only event.
+ // Physical Space is immediate; double presses share cooldown, not blink.
+ let started=performance.now();await p.keyboard.down('Space');
+ let s=await committed(p);const latency=performance.now()-started;
+ near(s.player.x-before.player.x,60);near(before.player.stamina-s.player.stamina,20,1);
+ assert(!s.dodge_charge.charging&&!s.dodge_charge.pending_tap&&!s.effects.some(e=>e.kind==='blink'));
+ await p.waitForTimeout(900);await p.keyboard.down('Space');await p.keyboard.up('Space');
+ near((await state(p)).player.x,s.player.x);
+ console.log('Actual keyboard state observed on keydown before release',Math.round(latency),'ms');
+ await p.waitForTimeout(500);before=await state(p);
  await p.keyboard.press('Space');await p.keyboard.press('Space');
- let s=await committed(p);await checkBlink(p,before,s);
- await p.waitForTimeout(1500);before=await state(p);
- const release=performance.now();await p.keyboard.press('Space');
- s=await committed(p);near(s.player.x-before.player.x,60);assert(!s.effects.some(e=>e.kind==='blink'));console.log('Actual managed keyboard single observed latency',Math.round(performance.now()-release),'ms');
- await p.waitForTimeout(1500);before=await state(p);await p.keyboard.down('Space');await p.waitForTimeout(810);assert(!(await state(p)).cooldowns.dodge);await p.keyboard.up('Space');s=await committed(p);near(s.player.x-before.player.x,132);
- await p.waitForTimeout(1500);before=await state(p);await p.keyboard.press('Space');await p.keyboard.press('Escape');await p.waitForTimeout(300);s=await state(p);near(s.player.x,before.player.x);assert(!s.cooldowns.dodge);await desktop.close();
+ s=await committed(p);near(s.player.x-before.player.x,60);assert(!s.effects.some(e=>e.kind==='blink'));
+ await desktop.close();
  for(const [width,height] of [[390,780],[780,390]]){
   const c=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true});const m=await c.newPage();before=await ready(m);const cdp=await c.newCDPSession(m);
   const box=await m.locator('[data-skill="dodge"]').boundingBox();assert(box);const contact={id:21,x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2)};
   for(let i=0;i<2;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[contact]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
   s=await committed(m);await checkBlink(m,before,s);console.log('PASS genuine touch contacts double, selected body ghost',width,height);await c.close();
  }
- console.log('PASS actual managed browser keyboard/touch single/hold/double and cancellation; no physical hardware claim');
+ console.log('PASS actual managed browser immediate keyboard single/repeat and unchanged touch double; no physical hardware claim');
 }finally{await browser.close()}

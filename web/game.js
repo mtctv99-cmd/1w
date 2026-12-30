@@ -2084,7 +2084,7 @@ const skillInfo = () => {
             icon: "dodge",
             cd: "dodge",
             duration: 1.3,
-            description: "Chạm: lướt 60px. Giữ đến 0,75s: tối đa 132px. Hai chạm nhanh: dịch chuyển tối đa 100px. Cùng hồi chiêu, không xuyên địa hình.",
+            description: touchMode() ? "Chạm: lướt 60px. Giữ đến 0,75s: tối đa 132px. Hai chạm nhanh: dịch chuyển tối đa 100px. Cùng hồi chiêu, không xuyên địa hình." : "Space: lướt ngay 60px theo hướng di chuyển, 20 thể lực, hồi 0,8 giây. Không cần giữ hoặc chạm lần hai.",
         },
         mount: {
             name: state.traversal?.mode && state.traversal.mode !== "ground" ? "Xuống" : "Ngự",
@@ -2505,7 +2505,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = "Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-    document.title = `1W Alpha 0.21.1 · ${world.name}`;
+    document.title = `1W Alpha 0.21.2 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2675,11 +2675,11 @@ function send(cmd, silent = false, before) {
     const next = commandTail.then(async () => {
         if (epoch !== zoneEpoch || zoneLoading)
             return false;
-        if (["dodge_begin", "dodge_release", "dodge_gesture_begin", "dodge_gesture_release"].includes(cmd.type) && dashEpoch !== dashInputEpoch)
+        if (["dodge", "dodge_begin", "dodge_release", "dodge_gesture_begin", "dodge_gesture_release"].includes(cmd.type) && dashEpoch !== dashInputEpoch)
             return false;
         if (before && !await before())
             return false;
-        if (["dodge_begin", "dodge_release", "dodge_gesture_begin", "dodge_gesture_release"].includes(cmd.type) && dashEpoch !== dashInputEpoch)
+        if (["dodge", "dodge_begin", "dodge_release", "dodge_gesture_begin", "dodge_gesture_release"].includes(cmd.type) && dashEpoch !== dashInputEpoch)
             return false;
         if (!["input", "mount", "save", "respawn", "dodge_cancel"].includes(cmd.type)) {
             const why = groundActionBlock(state);
@@ -2812,7 +2812,7 @@ function syncDashUi() {
     }
     else {
         setText(labelEl, touchMode() ? "Lướt" : "Thân pháp");
-        button.setAttribute("aria-label", enhancedDash() ? "Lướt · chạm, giữ hoặc chạm hai lần" : "Lướt · bấm-thả hoặc giữ Space");
+        button.setAttribute("aria-label", touchMode() ? (enhancedDash() ? "Lướt · chạm, giữ hoặc chạm hai lần" : "Lướt · chạm hoặc giữ") : "Thân pháp · Space lướt ngay");
     }
     if (charging) {
         cv.dataset.dashCharging = "true";
@@ -2934,6 +2934,29 @@ function releaseDash(source) {
 }
 function tapDash() { const source = { kind: "assistive" }; if (startDash(source))
     releaseDash(source); }
+// Physical keyboard Space is a single immediate request, not a touch
+// contact. Capture direction on down; keyup and auto-repeat never spend again.
+// The existing Rust `dodge` command validates cooldown, stamina and collision.
+let keyboardDashHeld = false;
+function pressKeyboardDash(repeat) {
+    if (repeat || keyboardDashHeld)
+        return;
+    keyboardDashHeld = true;
+    if (!ready || zoneLoading || !state.player.alive || panel || worldMapDialog.open || dashCommitInFlight || dashGesture.active)
+        return;
+    if (state.traversal?.mode && state.traversal.mode !== "ground") {
+        showToast("Xuống ngựa/kiếm trước khi lướt.");
+        return;
+    }
+    // Do not reject from a possibly stale client cooldown snapshot. Rust
+    // authoritatively decides readiness when this one physical press arrives.
+    const d = fallbackDashDirection();
+    cancelCombatAim();
+    for (const q of quickContacts)
+        q.cancel();
+    dashCommitInFlight = true;
+    void send({ type: "dodge", ...d }).finally(() => { dashCommitInFlight = false; syncDashUi(); });
+}
 async function sendInput() {
     if (!ready || zoneLoading)
         return;
@@ -4072,7 +4095,7 @@ function initSkills() {
   <div class="section"><h3>Bốn ô chiêu (điện thoại)</h3><p>Chọn chiêu đã học. Ô không dùng được hoặc để trống mở bảng này. Đổi ô không đổi phím PC.</p><div id="mobileLoadout"></div></div>
   <div class="section"><h3>Ngự · V</h3><p>Chọn phương tiện đã sở hữu. Đứng cạnh nơi mua hoặc luyện đúng yêu cầu.</p><div id="traversalOptions"></div></div>
   <div id="skillList">${["strike", "kick", "q", "e", "r", "x"].map(id => `<div class="section skill-entry" id="skill-entry-${id}"><h3 id="skill-name-${id}"></h3><p id="skill-desc-${id}"></p><p id="skill-xp-${id}"></p>${["r", "x"].includes(id) ? `<button type="button" id="learn-${id}" data-learn="${id}">Học</button>` : ""}</div>`).join("")}</div>
-  <div class="section" id="otherTechniques" hidden></div><div class="section"><h3>Thân pháp</h3><p>Space · Lướt theo hướng di chuyển, tiêu hao thể lực.</p><p id="learnStatus" role="status" aria-live="polite"></p></div>`;
+  <div class="section" id="otherTechniques" hidden></div><div class="section"><h3>Thân pháp</h3><p>Space · Lướt ngay theo hướng di chuyển, tiêu hao thể lực. Nút Lướt cảm ứng: chạm, giữ hoặc chạm hai lần.</p><p id="learnStatus" role="status" aria-live="polite"></p></div>`;
     techniqueSignature = "";
     loadoutSignature = "";
     traversalSignature = "";
@@ -4321,8 +4344,8 @@ function initGuide() {
     <div id="guideControls" hidden>
       <div class="section">
         <h3>Máy tính</h3>
-        <p>WASD: di chuyển · Chuột trái/phải: đánh thường/đá · Q/E/R/X: kỹ năng · Space: chạm/giữ lướt · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
-        <p>Space chạm để lướt; giữ tối đa 0,75 giây rồi nhả để đi xa hơn; bấm nhanh hai lần để dịch chuyển một lần. B: Hành trang · C: Tu luyện · K: Kỹ năng · J: Nghề nghiệp · M: Đại bản đồ · H: Điều khiển · L: Nhật ký.</p>
+        <p>WASD: di chuyển · Chuột trái/phải: đánh thường/đá · Q/E/R/X: kỹ năng · Space: lướt ngay · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
+        <p>Space bấm xuống lướt ngay một lần theo WASD hoặc hướng đang nhìn; không cần nhả phím, giữ không tự lướt lại. Nút Lướt cảm ứng vẫn dùng chạm/giữ/chạm hai lần. B: Hành trang · C: Tu luyện · K: Kỹ năng · J: Nghề nghiệp · M: Đại bản đồ · H: Điều khiển · L: Nhật ký.</p>
       </div>
       <div class="section">
         <h3>Điện thoại</h3>
@@ -4757,8 +4780,7 @@ window.addEventListener("keydown", (e) => {
         return;
     if (k === " " && !panel && (!target?.closest("button") || target.closest(".skill"))) {
         e.preventDefault();
-        if (!e.repeat)
-            startDash({ kind: "keyboard" });
+        pressKeyboardDash(e.repeat);
         return;
     }
     if ((k === " " || k === "enter") && target?.closest("button"))
@@ -4800,7 +4822,7 @@ window.addEventListener("keydown", (e) => {
         return;
     switch (k) {
         case " ":
-            break; // Space uses press/release ownership above.
+            break; // Space commits on the initial keydown above.
         case "q":
         case "e":
         case "r":
@@ -4856,9 +4878,9 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => {
     const k = e.key.toLowerCase();
-    if (k === " " && dashGesture.active?.source.kind === "keyboard") {
+    if (k === " " && keyboardDashHeld) {
         e.preventDefault();
-        releaseDash({ kind: "keyboard" });
+        keyboardDashHeld = false;
     }
     if (keyboardAim?.key === k) {
         const chosen = keyboardAim;
@@ -5116,6 +5138,7 @@ function resetJoystick(pointer, notify = true) {
 let viewportInputEpoch = 0;
 function cancelViewportInput() {
     viewportInputEpoch++;
+    keyboardDashHeld = false;
     cancelDashCharge();
     cancelCombatAim();
     for (const contact of quickContacts)

@@ -1,6 +1,9 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.21.1
+# 1W — Tu Tiên Sandbox | Alpha 0.21.2
 
 **Bản chơi thử cục bộ với bốn khu vực ngoại cảnh liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+
+## Alpha 0.21.2 — Space phản hồi ngay
+- Space trên PC lướt ngay một lần khi bấm xuống theo WASD hoặc hướng đang nhìn, không đợi nhả phím hay nhận lần chạm thứ hai. Nút Lướt cảm ứng giữ chạm/giữ/chạm hai lần.
 
 ## Alpha 0.21.1 — Bảng nhân vật
 - Bảng chung nằm sát đáy minimap, rộng 1/4 màn hình desktop và cao 2/3; chuyển tab không làm đổi camera hay dời minimap. Hành trang có tên vật phẩm, bộ lọc đơn giản, chi tiết chỉ hiện khi chọn. Mobile giữ bảng đọc an toàn như cũ.
@@ -45,7 +48,7 @@ Có thể dùng `cargo run -- --port 8080` để chọn cổng khác. Lưu nhân
 | Chuột trái | Kiếm pháp theo hướng chuột |
 | Q | Kiếm khí tầm xa |
 | E | Hộ thể kiếm khí |
-| Space | Lướt: chạm, giữ-nhả, chạm nhanh hai lần |
+| Space | PC: lướt ngay khi bấm xuống (60px, 20 thể lực, hồi 0,8 giây); giữ phím không lướt lặp |
 | F | Tương tác NPC, hái thuốc, khai khoáng, đài tu luyện, qua cổng |
 | T | Bật/tắt vận công |
 | C | Bảng tu luyện, công pháp, đột phá |

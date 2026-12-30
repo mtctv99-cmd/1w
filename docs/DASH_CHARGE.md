@@ -16,3 +16,6 @@ Owner reports Lướt fails while joystick moving, range too short, wants charge
 
 ## Current 0.20 extension
 The direct legacy commands and hold values above remain valid. The modern Lướt button/Space additionally classifies quick contacts in Rust within .18s, with a distinct one-event 100px blink; single tap commits once after the bounded window. See [DOUBLE_DODGE_GESTURES](DOUBLE_DODGE_GESTURES.md).
+
+## Alpha 0.21.2 — immediate physical keyboard
+The earlier keyboard gesture is superseded: physical Space sends the existing authoritative direct dodge command on initial keydown, no keyup or classification delay. Keyboard autorepeat and held latch cannot repeat, even after cooldown. WASD/facing captured at press, same collision, 60px, 20 stamina, .8s cooldown and .18s evade. Touch/pointer contacts remain unchanged (tap/hold/double); no new key/button or alternate blink added.

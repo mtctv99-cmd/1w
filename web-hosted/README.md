@@ -32,3 +32,5 @@ The focused actual release WASM + production bridge test
 Alpha 0.21 keeps all previous transaction/persistence logic and original key; sole adapter change cache bust `engine.wasm?v=0.21.0`. Native and hosted fixture diagnostics remain QA-only, never publish.
 
 Alpha 0.21.1 is UI-only. Original save key and authoritative 0.21 engine bytes unchanged; adapter cache token engine.wasm?v=0.21.1.
+
+Alpha 0.21.2 is keyboard-input-only. Exactly the same authoritative 0.21/0.21.1 WASM and original save key, with only the adapter engine fetch cache token changed to 0.21.2. The direct already-supported dodge event and existing generic successful-action save both write the same durable state; subsequent state polls and denied actions do not add writes. Delayed single/blink event persistence unchanged.

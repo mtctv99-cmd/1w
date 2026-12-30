@@ -15,23 +15,31 @@ const findDash=async page=>{
 try{
  const desktop=await browser.newContext({viewport:{width:1366,height:768}});
  const p=await desktop.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
- const start=await ready(p);
- await p.keyboard.down('d');await p.waitForTimeout(120);await p.keyboard.down('Space');
- await waitCharge(p);const held=await state(p);
- assert(held.player.x>start.player.x+8,'WASD movement continued during real charge');
- assert(!held.cooldowns.dodge,'no dash before release');assert(held.dodge_charge.distance_px>=131.99);
- await p.keyboard.up('Space');
- const committed=await findDash(p);assert(committed.cooldowns.dodge>.8);
- await p.waitForTimeout(250);const stillMoving=await state(p);await p.keyboard.up('d');
- assert(stillMoving.player.x>committed.player.x+2,'WASD movement remains active after Space release');
- await p.waitForTimeout(1400);
+ const start=await ready(p),commands=[];
+ p.on('request',r=>{if(r.url().endsWith('/api/command')){try{commands.push(r.postDataJSON().type)}catch{}}});
+ await p.keyboard.down('d');await p.waitForTimeout(120);
+ const press=performance.now();await p.keyboard.down('Space');
+ const committed=await findDash(p);
+ assert(committed.cooldowns.dodge<=.8&&committed.cooldowns.dodge>0);
+ assert(!committed.dodge_charge.charging&&!committed.dodge_charge.pending_tap);
+ assert(committed.player.x>start.player.x+45,'WASD-directed immediate dash while Space still down');
+ assert(committed.effects.some(e=>e.kind==='dodge'&&Math.abs(e.tx-e.x-60)<.5));
+ console.log('Actual observed Space keydown to authoritative dash response',Math.round(performance.now()-press),'ms');
+ await p.waitForTimeout(170);const stillMoving=await state(p);await p.keyboard.up('d');
+ assert(stillMoving.player.x>committed.player.x+2,'WASD movement remains active without waiting for Space release');
+ await p.waitForTimeout(900);await p.keyboard.down('Space');await p.keyboard.down('Space');await p.waitForTimeout(120);
+ assert.equal(commands.filter(t=>t==='dodge').length,1,'repeated keydown even after cooldown cannot dash twice');
+ assert(!commands.some(t=>t==='dodge_gesture_begin'||t==='dodge_gesture_release'));
+ await p.keyboard.up('Space');await p.waitForTimeout(120);
+ assert.equal(commands.filter(t=>t==='dodge').length,1,'release never spends');
  const beforeTap=await state(p);
- await p.keyboard.press('Space');const tap=await findDash(p);assert(tap.cooldowns.dodge<=.96);
- assert(Math.hypot(tap.player.x-beforeTap.player.x,tap.player.y-beforeTap.player.y)<=80,'tap remains short');
- await p.waitForTimeout(1350);
- await p.keyboard.down('Space');await p.waitForFunction(()=>document.querySelector('#game')?.dataset.dashCharging==='true');
- await p.setViewportSize({width:1200,height:720});await waitRelease(p);await p.keyboard.up('Space');
- await p.waitForTimeout(150);assert(!(await state(p)).cooldowns.dodge,'viewport cancels charge without committing');
+ await p.keyboard.press('Space');const tap=await findDash(p);assert(tap.cooldowns.dodge<=.8);
+ assert(Math.hypot(tap.player.x-beforeTap.player.x,tap.player.y-beforeTap.player.y)<=60.5);
+ await p.keyboard.press('Space');await p.waitForTimeout(120);
+ const blocked=await state(p);assert.equal(blocked.player.x,tap.player.x);assert.equal(blocked.player.y,tap.player.y);
+ await p.waitForTimeout(1050);await p.keyboard.press('b');await p.keyboard.press('Space');
+ assert.equal((await state(p)).cooldowns.dodge??0,0,'panel focus cannot dash');
+ await p.keyboard.press('Escape');
  assert.deepEqual(errors,[]);await desktop.close();
 
  const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
@@ -66,5 +74,5 @@ try{
  await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await waitRelease(m);await m.waitForTimeout(120);
  assert(!(await state(m)).cooldowns.dodge,'cancelled mobile gesture did not dash');
  assert.deepEqual(mobileErrors,[]);await mobile.close();
- console.log('PASS actual browser WASD+Space, held charge, second contact with joystick, tap and cancel; physical device untested.');
+ console.log('PASS actual browser immediate WASD+Space, repeat/cooldown/panel guards, mobile held charge, second contact with joystick and cancel; physical device untested.');
 }finally{await browser.close()}

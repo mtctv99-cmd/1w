@@ -1,0 +1,281 @@
+{
+  "scope": "Alpha0.21.2 keyboard responsiveness independent real managed browser timing/functional gate; no mock or publication",
+  "result": "PASS_NO_P0_P1",
+  "baseline_release": "22523f3 Alpha0.21.1",
+  "same_exact_wasm": true,
+  "served_hashes": {
+    "game.js": "07709c24b58cdb7046abbd7579b460b24d717526cc80eb1d112137939c9480ba",
+    "style.css": "29d6de8178a2a76cb61d3346895c38494c8dc640f8050d0d25709c66315854e2",
+    "engine.wasm": "4acccd54a1744b78b1237f54c17a95507bfb49fb6038fa92fb5499cc85cd6d8f",
+    "index.html": "bae523707704d0a2ab7b0a94fed42e6361bbc9474107eeb2fcfff323c2d575d8",
+    "local-engine.js": "93c872858f429a179191103f6fe35dac485cda58fa1ab253cd1105e8082773a8"
+  },
+  "source_hashes": {
+    "client/game.ts": "6435b5db1d580e3665b0f437684f6fd5bd2440653fa4df47e0dc7f8d8436d9f2",
+    "web/game.js": "07709c24b58cdb7046abbd7579b460b24d717526cc80eb1d112137939c9480ba",
+    "web/style.css": "29d6de8178a2a76cb61d3346895c38494c8dc640f8050d0d25709c66315854e2",
+    "web/index.html": "66384e96246e0ea47764141e7f204a1eb2b1872ec15cff25fddea2cbbfff8f0c",
+    "web-hosted/local-engine.js": "93c872858f429a179191103f6fe35dac485cda58fa1ab253cd1105e8082773a8"
+  },
+  "baseline_game_sha256": "af6cd1334bcb0ee35e7c7b93fdc298a8b3b1f3835a090951917ffc14d554d080",
+  "fixture_sha256": "7ffe3b1bd16db4fa2f93716e3136cbba57edcd7794c11406642a97a869a2b7b7",
+  "test_wrapper_sha256": "634f6a976211d979088bead5088fd083bdc6b314bf6639de9e09e868d5c805da",
+  "observed_actual_browser_trace": {
+    "matched_quick_tap": {
+      "baseline": {
+        "keydown_ms": 5525.1,
+        "begin_dispatch_ms": 5525.5,
+        "keyup_ms": 5601.1,
+        "release_dispatch_ms": 5601.5,
+        "release_reply_ms": 5621.3,
+        "first_position_hud_ms": 5902.7,
+        "elapsed_keydown_to_visible_ms": 377.6,
+        "position_at_keyup": [
+          -1256,
+          89,
+          48
+        ],
+        "final_position": [
+          -1316,
+          89,
+          48
+        ],
+        "stamina_first_commit": 80,
+        "pending_at_release": true
+      },
+      "candidate": {
+        "keydown_ms": 7262.9,
+        "direct_dispatch_ms": 7263.2,
+        "authoritative_reply_ms": 7280.6,
+        "first_position_hud_ms": 7310.6,
+        "keyup_ms": 7338.0,
+        "elapsed_keydown_to_dispatch_ms": 0.3,
+        "elapsed_keydown_to_authoritative_reply_ms": 17.7,
+        "elapsed_keydown_to_visible_ms": 47.7,
+        "position_at_keyup": [
+          -1316,
+          89,
+          48
+        ],
+        "final_position": [
+          -1316,
+          89,
+          48
+        ],
+        "stamina_first_commit": 80,
+        "cooldown_seconds": 0.8,
+        "charging": false,
+        "pending": false
+      }
+    },
+    "matched_650ms_hold": {
+      "baseline": {
+        "keydown_ms": 14586.3,
+        "keyup_ms": 15253.7,
+        "release_dispatch_ms": 15272.5,
+        "release_reply_ms": 15286.5,
+        "first_position_hud_ms": 15316.3,
+        "elapsed_keydown_to_visible_ms": 730.0,
+        "position_at_keyup": [
+          -1256,
+          89,
+          48
+        ],
+        "final_position": [
+          -1378,
+          89,
+          48
+        ]
+      },
+      "candidate": {
+        "keydown_ms": 6767.2,
+        "direct_dispatch_ms": 6768.1,
+        "authoritative_reply_ms": 6782.6,
+        "first_position_hud_ms": 6800.3,
+        "keyup_ms": 7426.6,
+        "elapsed_keydown_to_visible_ms": 33.1,
+        "elapsed_keydown_to_authoritative_reply_ms": 15.4,
+        "position_at_keyup": [
+          -1316,
+          89,
+          48
+        ],
+        "authoritative_stamina": 80,
+        "cooldown_seconds": 0.8
+      }
+    },
+    "held_1700ms": {
+      "keydown_ms": 1068,
+      "dispatch_ms": 1068.5,
+      "reply_ms": 1080.1,
+      "hud_ms": 1116.8,
+      "keyup_ms": 2779,
+      "exact_one_dodge_command": true,
+      "held_through_cooldown": true,
+      "position_after_release": [
+        -1316,
+        89,
+        48
+      ],
+      "note": "Managed browser emitted no auto-repeat keydown event, so hold tested end-to-end and e.repeat guard source-reviewed, no claim OS autorepeat tested."
+    },
+    "rapid_three_distinct_presses": {
+      "accepted": 1,
+      "denied": 2,
+      "denied_statuses": [
+        422,
+        422
+      ],
+      "reply_positions_local": [
+        [
+          988,
+          224
+        ],
+        [
+          988,
+          224
+        ],
+        [
+          988,
+          224
+        ]
+      ],
+      "reply_stamina": [
+        80,
+        81.0096,
+        81.6064
+      ],
+      "no_second_spend": true
+    },
+    "wasd_simultaneous": {
+      "keydown_D_ms": 952.3,
+      "keydown_Space_ms": 960.7,
+      "actual_request_ms": 975.2,
+      "authoritative_reply_ms": 978,
+      "command": {
+        "type": "dodge",
+        "dx": 1,
+        "dy": 0
+      },
+      "prior_facing": "left",
+      "reply_facing": "right",
+      "reply_local_xy": [
+        84,
+        224
+      ],
+      "reply_stamina": 80,
+      "continued_wasd_final_global_xyz": [
+        -1178,
+        89,
+        47
+      ]
+    },
+    "collision": {
+      "actual_authored_room": "thanh_khe_tay_bac_lo_guest_ground",
+      "start": [
+        96,
+        85,
+        50
+      ],
+      "first_dash": [
+        96,
+        64,
+        50
+      ],
+      "second_dash_when_clear_cooldown": [
+        96,
+        64,
+        50
+      ],
+      "no_clip": true,
+      "cost_when_fully_blocked": 20,
+      "note": "Existing unchanged engine dodge spends stamina if blocked; not introduced by hotfix."
+    },
+    "input_ownership": {
+      "search_Space_literal": " ",
+      "panelBody_Space_new_dodge_commands": 0,
+      "worldMapDialog_Space_new_dodge_commands": 0,
+      "unchanged_position": [
+        96,
+        64,
+        50
+      ]
+    },
+    "mobile": {
+      "viewport": [
+        780,
+        390
+      ],
+      "preview_mode": "touch UI, physical device not tested",
+      "tap": {
+        "from": [
+          -1256,
+          89,
+          48
+        ],
+        "to": [
+          -1316,
+          89,
+          48
+        ],
+        "stamina_commit": 80,
+        "cooldown_seconds": 0.8,
+        "begin_release_pending": true
+      },
+      "hold": {
+        "from": [
+          -1256,
+          89,
+          48
+        ],
+        "to": [
+          -1388,
+          89,
+          48
+        ],
+        "stamina_commit": 64,
+        "cooldown_seconds": 1.3
+      },
+      "double": {
+        "from": [
+          -1256,
+          89,
+          48
+        ],
+        "to": [
+          -1356,
+          89,
+          48
+        ],
+        "stamina_commit": 72,
+        "cooldown_seconds": 1.1,
+        "actual_two_gesture_begin_release_pairs": true
+      }
+    },
+    "hosted_persistence": {
+      "keyboard_reloaded": [
+        -1316,
+        89,
+        48
+      ],
+      "mobile_blink_reloaded": [
+        -1356,
+        89,
+        48
+      ],
+      "old_fixture_unmodified": true,
+      "same_youth_appearance_visible": true,
+      "notes": "Fresh page uses separate QA key; keep route avoids fixture reset and reads actual hosted adapter save. No extra move on reload."
+    }
+  },
+  "qa_method": "Passive QA-only wrapper observed actual trusted browser key events, actual app DOM changes, and pass-through original hosted fetch calls and clone responses from exact real WASM. It did not replace or fabricate API responses, modify game state, or alter production files; test storage key substituted only to avoid user save. Timestamp measured in same wrapper monotonic clock; reply timing includes clone parse and local device conditions, DOM timing includes local browser rendering/HUD polling. Baseline and final same prior genuine raw save and same engine.",
+  "root_native_http_specialist_crosscheck": "Actual native HTTP reported old 237.79ms begin→commit, 169.70ms after release vs direct 3.39ms request→authoritative reply; same 60px/stamina80/CD.8 (separate runtime test; not directly compared as browser latency).",
+  "app_console_errors": [],
+  "limits": [
+    "Single measured matched browser run per timing mode, not statistical benchmark or hardware FPS guarantee.",
+    "Managed browser touch-preview with mouse/pointer inputs, not physical Android/iOS.",
+    "Managed key hold did not synthesize repeated events; actual press repeat rapid rejection verified, e.repeat guard source reviewed.",
+    "Existing fully-blocked dash still consumes stamina and starts cooldown; no collision tunneling; no engine changes."
+  ],
+  "independent_signoff": "PASS exact Alpha0.21.2 candidate 07709c24 on 2026-12-30, no P0/P1."
+}
