@@ -27,6 +27,7 @@ for(const z of data.zones){
 assert.equal(G.zoneAt(data.zones,[1023,281]).id,'thanh_khe_thon');
 assert.equal(G.zoneAt(data.zones,[1024,281]).id,'thanh_khe_ngoai_vuc');
 assert.equal(G.zoneAt(data.zones,[500,-10]),undefined,'unknown area is not playable');
+if(data.zones.some(z=>z.id==='thanh_khe_tay_lo')){assert.equal(G.zoneAt(data.zones,[-1,281]).id,'thanh_khe_tay_lo');assert.equal(G.zoneAt(data.zones,[0,281]).id,'thanh_khe_thon');assert.deepEqual(data.bounds_px,[-1280,-135,2304,704]);}
 let n=0;
 const near=(a,b)=>Math.abs(a-b)<1e-8;
 for(const [w,h] of [[360,300],[390,530],[820,480],[1280,720],[1800,900]]){

@@ -45,5 +45,8 @@ if len(sys.argv)>1:
   assert sha(p)==sha(B/p.relative_to(R)),p
  assert sha(R/'world/atlas/world-layout.json')==sha(B/'world/atlas/world-layout.json')
  print('All actual content, chunk geometry and atlas macro layout bit-identical to original release.')
-assert len(json.load(open(R/'web/ground/index.json'))['entries'])==10
-print('PASS measured visual door anchor tolerances, source crop pixel identity + alpha, unchanged geometry and ten raster entries.')
+entries=json.load(open(R/'web/ground/index.json'))['entries']
+index=json.load(open(R/'web/chunks/index.json'))
+assert len([e for e in entries if e['zone_id'] in ('thanh_khe_thon','thanh_khe_ngoai_vuc')])==10
+assert len(entries)==sum(len(z['chunks']) for z in index['zones'] if z.get('space_id') and not z.get('interior')), 'all actual exterior raster derivatives'
+print('PASS measured visual door anchor tolerances, source crop pixel identity + alpha, old door geometry and ten original raster entries, plus exact current exterior raster coverage.')

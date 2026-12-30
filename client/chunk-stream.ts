@@ -1,9 +1,10 @@
+import type {ElevationSurface} from "./elevation.js";
 export type Bounds = [number,number,number,number];
 export type ChunkCoord={cx:number;cy:number};
 export type ChunkInterest={zone_id:string;chunk_px:number;current:ChunkCoord;authority:ChunkCoord[];prefetch:ChunkCoord[]};
 export type Entry=ChunkCoord&{bounds_px:Bounds;bytes:number;path:string;sha256:string;neighbors:number[][]};
 export type InteriorMeta={parent_zone_id:string;building_id:string;floor:number;floor_bounds:[number,number,number,number];access:string;resident_anchors?:Record<string,[number,number]>;household_anchor?:[number,number];work_anchor?:[number,number];customer_anchor?:[number,number]};
-export type Zone={interior?:InteriorMeta;zone_id:string;name:string;space_id?:string;exterior_origin_px?:[number,number];design?:unknown;landscape?:{revision:string;status:string;river:{flow:string;macro_basin_ref:string|null;grade_status:string};resource_habitats:{poi_id:string;habitat_id:string}[];mob_habitats:{mob_id:string;habitat_id:string}[]};river:{x:number;width:number;bridges:number[][]};source_revision:string;width_px:number;height_px:number;chunk_px:number;tile_px:number;chunks:Entry[];spawn_px:number[]};
+export type Zone={elevation?:ElevationSurface;interior?:InteriorMeta;zone_id:string;name:string;space_id?:string;exterior_origin_px?:[number,number];design?:unknown;landscape?:{revision:string;status:string;river:{flow:string;macro_basin_ref:string|null;grade_status:string};resource_habitats:{poi_id:string;habitat_id:string}[];mob_habitats:{mob_id:string;habitat_id:string}[]};river:{x:number;width:number;bridges:number[][]};source_revision:string;width_px:number;height_px:number;chunk_px:number;tile_px:number;chunks:Entry[];spawn_px:number[]};
 export type SeamLink={id:string;travel_mode:string;status:string;global_seam_x?:number;corridor_y?:[number,number];ends:{zone_id:string;poi_id:string}[]};
 export type Manifest={schema_version:number;collision_halo_px:number;zones:Zone[];links?:SeamLink[]};
 export type RecordData={id:string;category:string;source_ordinal:number;bounds_px:Bounds;owner:number[];data:unknown};

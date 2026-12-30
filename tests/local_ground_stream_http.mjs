@@ -35,7 +35,7 @@ const context=vm.createContext({URL,fetch,crypto:crypto.webcrypto,Blob,AbortCont
 const {G,T}=vm.runInContext(source+';({G:LOCAL_GEO,T:LOCAL_GROUND});',context);
 const tiles=data.ground_tiles,owners=data.zones.flatMap(z=>z.chunks.map(q=>({zone_id:z.id,cx:q.cx,cy:q.cy,bounds_px:q.bounds_px.map((v,i)=>v+z.origin_px[i%2])}))),cam=(w,h,x,y,z)=>G.make(data.bounds_px,w,h,x,y,z);
 const fit=G.make(data.bounds_px,390,650);
-const a=cam(390,650,300,300,6),b=cam(390,650,1800,300,6),c=cam(1366,750,1024,281,3);
+const a=cam(390,650,512,300,8),b=cam(390,650,1800,300,8),c=cam(1366,750,1024,281,4.5),west=cam(390,650,-640,300,8);
 const canvas=createCanvas(2304,839),ctx=canvas.getContext('2d');let drawCount=0;
 const painter={drawImage(im,...args){drawCount++;ctx.drawImage(im.image,...args)}};
 function checkDraw(n){drawCount=0;for(const zone of data.zones)stream.draw(painter,zone);assert.equal(drawCount,n)}
@@ -43,6 +43,7 @@ const checks=[];const stream=T.create(d=>{assert(d.pending<=2,'actual pending sl
 async function until(pred,ms=7000){const t=Date.now();while(!pred()){if(Date.now()-t>ms)assert.fail('condition timed out');await wait(15)}}
 try{
  stream.update(tiles,fit,owners);await wait(50);assert.equal(requests.length,0);
+ stream.update(tiles,west,owners);await wait(50);assert.equal(requests.length,0,"projected west cannot request a misleading logical raster");assert.equal(stream.diagnostics().mode,"vector");assert.equal(stream.diagnostics().reason,"unavailable");
  stream.update(tiles,a,owners);assert.equal(stream.diagnostics().mode,'vector');checkDraw(0);await until(()=>decoderActive>=1);stream.update(tiles,b,owners);stream.release();stream.update(tiles,c,owners);
  await until(()=>stream.diagnostics().ready>0&&stream.diagnostics().ready<stream.diagnostics().wanted);
  assert.equal(stream.diagnostics().mode,'vector','partial decoded coverage stays all schematic');checkDraw(0);

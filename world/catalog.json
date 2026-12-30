@@ -154,6 +154,39 @@
       "kind": "interior",
       "building_id": "sect_shrine",
       "floor": 0
+    },
+    {
+      "id": "thanh_khe_tay_lo",
+      "content_file": "tay_lo.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        -1280,
+        -135
+      ],
+      "macro_visibility": "parent_only"
+    },
+    {
+      "id": "thanh_khe_tay_lo_tinh_quan_ground",
+      "content_file": "thanh_khe_tay_lo_tinh_quan_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_tay_lo",
+      "kind": "interior",
+      "building_id": "tay_lo_tinh_quan",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_tay_lo_guest_ground",
+      "content_file": "thanh_khe_tay_lo_guest_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_tay_lo",
+      "kind": "interior",
+      "building_id": "tay_lo_guest_house",
+      "floor": 0
     }
   ],
   "links": [
@@ -342,6 +375,54 @@
         {
           "zone_id": "thanh_khe_sect_shrine_ground",
           "poi_id": "sect_shrine_exit"
+        }
+      ]
+    },
+    {
+      "id": "thanh_khe_west",
+      "status": "active",
+      "travel_mode": "walk_seam",
+      "global_seam_x": 0,
+      "corridor_y": [
+        266,
+        296
+      ],
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_east_path"
+        },
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "town_west_path"
+        }
+      ]
+    },
+    {
+      "id": "tay_lo_tinh_quan_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_tinh_quan_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_tay_lo_tinh_quan_ground",
+          "poi_id": "tay_lo_tinh_quan_exit"
+        }
+      ]
+    },
+    {
+      "id": "tay_lo_guest_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_guest_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_tay_lo_guest_ground",
+          "poi_id": "tay_lo_guest_exit"
         }
       ]
     }

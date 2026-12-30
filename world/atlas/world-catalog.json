@@ -619,6 +619,78 @@
         112.0,
         128
       ]
+    },
+    {
+      "id": "thanh_khe_tay_lo",
+      "content_file": "tay_lo.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        -1280,
+        -135
+      ],
+      "macro_visibility": "parent_only",
+      "name": "Thanh Khê Tây Lộ",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 1280,
+      "height_px": 832,
+      "tile_px": 16,
+      "spawn_px": [
+        1256,
+        416
+      ]
+    },
+    {
+      "id": "thanh_khe_tay_lo_tinh_quan_ground",
+      "content_file": "thanh_khe_tay_lo_tinh_quan_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_tay_lo",
+      "kind": "interior",
+      "building_id": "tay_lo_tinh_quan",
+      "floor": 0,
+      "name": "Tây Lộ Tĩnh Quán · Điện thờ",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 144,
+      "height_px": 128,
+      "tile_px": 16,
+      "spawn_px": [
+        72,
+        66
+      ]
+    },
+    {
+      "id": "thanh_khe_tay_lo_guest_ground",
+      "content_file": "thanh_khe_tay_lo_guest_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_tay_lo",
+      "kind": "interior",
+      "building_id": "tay_lo_guest_house",
+      "floor": 0,
+      "name": "Nhà nghỉ Tây Lộ · Phòng nghỉ",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 192,
+      "height_px": 160,
+      "tile_px": 16,
+      "spawn_px": [
+        96,
+        85
+      ]
     }
   ],
   "links": [
@@ -1040,6 +1112,108 @@
           "target_spawn_px": [
             561,
             660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thanh_khe_west",
+      "status": "active",
+      "travel_mode": "walk_seam",
+      "global_seam_x": 0,
+      "corridor_y": [
+        266,
+        296
+      ],
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_east_path",
+          "position_px": [
+            1260,
+            416
+          ],
+          "target_zone_id": "thanh_khe_thon",
+          "target_spawn_px": [
+            24,
+            281
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "town_west_path",
+          "position_px": [
+            20,
+            281
+          ],
+          "target_zone_id": "thanh_khe_tay_lo",
+          "target_spawn_px": [
+            1256,
+            416
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tay_lo_tinh_quan_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_tinh_quan_entrance",
+          "position_px": [
+            706,
+            305
+          ],
+          "target_zone_id": "thanh_khe_tay_lo_tinh_quan_ground",
+          "target_spawn_px": [
+            72,
+            66
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tay_lo_tinh_quan_ground",
+          "poi_id": "tay_lo_tinh_quan_exit",
+          "position_px": [
+            72,
+            105
+          ],
+          "target_zone_id": "thanh_khe_tay_lo",
+          "target_spawn_px": [
+            706,
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tay_lo_guest_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tay_lo",
+          "poi_id": "tay_lo_guest_entrance",
+          "position_px": [
+            488,
+            242
+          ],
+          "target_zone_id": "thanh_khe_tay_lo_guest_ground",
+          "target_spawn_px": [
+            96,
+            85
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tay_lo_guest_ground",
+          "poi_id": "tay_lo_guest_exit",
+          "position_px": [
+            96,
+            137
+          ],
+          "target_zone_id": "thanh_khe_tay_lo",
+          "target_spawn_px": [
+            488,
+            244
           ]
         }
       ]

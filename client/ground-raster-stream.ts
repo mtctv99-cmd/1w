@@ -1,7 +1,8 @@
+import {projectedBounds} from "./elevation.js";
 import { GROUND_RENDER_REVISION } from "./ground-render-revision.js";
 import { globalChunkKey, type PlacedEntry, type Zone } from "./chunk-stream.js";
 export type RasterEntry={zone_id:string;cx:number;cy:number;source_revision:string;chunk_sha256:string;
- renderer_revision:string;encoding:"webp-lossless";path:string;width_px:number;height_px:number;bytes:number;sha256:string};
+ renderer_revision:string;encoding:"webp-lossless";path:string;width_px:number;height_px:number;projected_top_px?:number;bytes:number;sha256:string};
 type RasterManifest={schema_version:number;renderer_revision:string;entries:RasterEntry[]};
 type RasterImage={width:number;height:number;close():void};
 export type RasterState="pending"|"ready"|"fallback";
@@ -14,11 +15,20 @@ const MAX_RASTER_BYTES=4*1024*1024;
 const hex=(a:ArrayBuffer)=>Array.from(new Uint8Array(a)).map(x=>x.toString(16).padStart(2,"0")).join("");
 const sha256=(a:ArrayBuffer)=>crypto.subtle.digest("SHA-256",a).then(hex);
 const validHash=(s:string)=>/^[a-f0-9]{64}$/.test(s);
+const projectedByZone=new WeakMap<Zone,Map<string,{top:number;height:number}>>();
+function expectedProjection(p:PlacedEntry,z:Zone){
+ if(!z.elevation)return null;
+ let m=projectedByZone.get(z);if(!m){m=new Map();projectedByZone.set(z,m)}
+ const k=p.cx+','+p.cy;let v=m.get(k);if(!v){v=projectedBounds(z.elevation,p.bounds_px);m.set(k,v)}return v;
+}
 export function matchingRaster(entry:RasterEntry|undefined,placed:PlacedEntry,zone:Zone):entry is RasterEntry{
+ const projected=expectedProjection(placed,zone);
  return !!entry&&entry.zone_id===placed.zone_id&&entry.cx===placed.cx&&entry.cy===placed.cy
   &&entry.source_revision===zone.source_revision&&entry.chunk_sha256===placed.sha256
   &&entry.renderer_revision===GROUND_RENDER_REVISION
-  &&entry.width_px===placed.bounds_px[2]-placed.bounds_px[0]&&entry.height_px===placed.bounds_px[3]-placed.bounds_px[1]
+  &&entry.width_px===placed.bounds_px[2]-placed.bounds_px[0]
+  &&entry.height_px===(projected?.height??(placed.bounds_px[3]-placed.bounds_px[1]))
+  &&entry.projected_top_px===projected?.top
   &&entry.encoding==="webp-lossless"&&entry.path===placed.zone_id+"/"+placed.cx+"_"+placed.cy+".webp"
   &&Number.isInteger(entry.bytes)&&entry.bytes>0&&entry.bytes<=MAX_RASTER_BYTES&&validHash(entry.sha256);
 }
@@ -46,6 +56,7 @@ export class GroundRasterStream<T extends RasterImage=ImageBitmap>{
  get pendingCount(){return this.activeLoads;}
  get decodedBytes(){let n=0;for(const im of this.images.values())n+=im.width*im.height*4;return n;}
  get(key:string){return this.images.get(key);}
+ projectedTop(key:string){return this.images.has(key)?this.descriptors.get(key)?.projected_top_px:undefined;}
  state(key:string):RasterState{
    if(this.images.has(key))return "ready";
    if(this.mode==="idle"||this.mode==="loading")return "pending";

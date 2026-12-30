@@ -87,22 +87,31 @@ def validate(d):
     need([r['region_id'] for r in biome['regions'] if r['surface_domain']=='mixed_marine']==['dong_hai'],'marine vegetation domain')
     need(set(biome['unassigned_islands'])=={i['id'] for i in w['islands'] if i['region_id']=='reserved'},'reserved islands assigned fake habitat')
     for r in d['habitat_resources']['region_theme_tags']:need(r['source_description']==known[r['region_id']]['desc'] and r['resource_deposit_geometry'] is None and r['habitat_geometry'] is None and r['spawn_distribution'] is None,'fake habitat/deposits')
-    zones={z['id']:z for z in cat['zones']};local=d['local_detail'];need(set(q['zone_id'] for q in local['zones'])=={'thanh_khe_thon','thanh_khe_ngoai_vuc'},'local map list incorrect')
+    zones={z['id']:z for z in cat['zones']};local=d['local_detail'];need(set(q['zone_id'] for q in local['zones'])=={z['id'] for z in zones.values() if z.get('kind')!='interior' and z['status']=='active'},'local map list incorrect')
     need(set(d['hierarchy']['interior_zone_ids'])=={z['id'] for z in zones.values() if z.get('kind')=='interior'},'interior count or false macro pins')
     bridges=0;resources=0
     for q in local['zones']:
         z=zones[q['zone_id']];data=read(q['source']);need(q['macro_anchor']==z['macro_position'] and q['macro_footprint'] is None and q['macro_units_per_local_px'] is None,'invented macro projection')
         need(q['transport']['paths_local']==data['paths'] and q['hydrology']['river_local']==data['river'],'local geometry changed')
+        if data.get('elevation'):need(q['topography'].get('authored_elevation')==data['elevation'] and q['hydrology'].get('local_water')==data['elevation']['water'],'local elevation/water changed')
         for b in q['transport']['bridges']:
             lo,hi=b['interval_local_y'];need(0<=lo<hi<=data['height'] and b['path_source_ordinals'],'bridge has no authored path across actual river');bridges+=1
         for n in q['habitats_resources']['resource_nodes_local']:
             x,y=n['position_local_px'];need(0<=x<=data['width'] and 0<=y<=data['height'],'resource off local map');need(any(p['id']==n['id'] and p['kind']==n['kind'] and [p['x'],p['y']]==[x,y] for p in data['pois']),'resource fake');resources+=1
-    links=local['exterior_walk_links'];need(len(links)==1 and links[0]['id']=='thanh_khe_east','unverified local walk link')
-    link=links[0];town,field=zones['thanh_khe_thon'],zones['thanh_khe_ngoai_vuc'];need(field['macro_position'][0]>town['macro_position'][0],'field not east')
+    links=local['exterior_walk_links'];by={l['id']:l for l in links}
+    need(set(by)=={l['id'] for l in cat['links'] if l.get('travel_mode')=='walk_seam' and l['status']=='active'},'local walk registry mismatch')
+    link=by['thanh_khe_east'];town,field=zones['thanh_khe_thon'],zones['thanh_khe_ngoai_vuc'];need(field['macro_position'][0]>town['macro_position'][0],'field not east')
     need(town['exterior_origin_px']==[0,0] and field['exterior_origin_px']==[1024,-135] and link['global_seam_x']==1024 and link['corridor_y']==[266,296],'local seam changed')
     need(field['width_px']==1280 and town['width_px']==1024,'local width changed')
-    audit=local['seam_audit'][0];need(audit['link_id']==link['id'] and audit['grade_profile'] is None and len(audit['sides'])==2,'invalid seam audit')
-    for side in audit['sides']:need(side['approach_path_source_ordinal'] is not None and side['surface_gap_to_seam_px']>=0 and not side['collision_inferred_from_paint'],'invalid approach evidence')
+    audits={a['link_id']:a for a in local['seam_audit']};need(set(audits)==set(by),'seam audit registry mismatch')
+    for audit in audits.values():
+        need(audit['grade_profile'] is None and len(audit['sides'])==2,'invalid seam audit')
+        for side in audit['sides']:need(side['approach_path_source_ordinal'] is not None and side['surface_gap_to_seam_px']>=0 and not side['collision_inferred_from_paint'],'invalid approach evidence')
+    if 'thanh_khe_west' in by:
+        z=zones['thanh_khe_tay_lo'];l=by['thanh_khe_west'];a=audits[l['id']]
+        need(z['exterior_origin_px']==[-1280,-135] and z['width_px']==1280 and z['height_px']==832 and z.get('macro_visibility')=='parent_only','west geometry/parent marker changed')
+        need(l['global_seam_x']==0 and l['corridor_y']==[266,296],'west shared edge changed')
+        need(a.get('edge_height_profile',{}).get('samples_global_y_z') and all(v==0 for _,v in a['edge_height_profile']['samples_global_y_z']),'west edge height mismatch')
     need([v['level'] for v in d['lod_contract']]==[0,1,2,3],'LOD hierarchy drift')
     # Derived payload must reproduce byte-for-byte from inputs after all semantic checks.
     need(encoded(d)==encoded(build()),'derived layer mismatch')

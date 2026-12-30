@@ -1041,6 +1041,19 @@
         112.0,
         128
       ]
+    },
+    {
+      "id": "town_west_path",
+      "name": "Đường Tây Lộ",
+      "kind": "gate",
+      "x": 20,
+      "y": 281,
+      "description": "Đi bộ tiếp theo đường nối Tây Lộ, không cần tương tác.",
+      "target_world": "thanh_khe_tay_lo",
+      "target_spawn": [
+        1256,
+        416
+      ]
     }
   ],
   "mobs": [

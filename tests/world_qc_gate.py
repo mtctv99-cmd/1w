@@ -41,6 +41,20 @@ def water_near(poly,x,y,r=5):
         if math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<=r:return True
         if (a[1]>y)!=(b[1]>y) and x<a[0]+dx*(y-a[1])/dy:inside=not inside
     return inside
+def projected_y(e,x,y):
+    """Independent declared projection: logical Y minus half local Z;
+    water inside polygon uses actual water surface height, not bed relief."""
+    nx,ny,step=e["columns"],e["rows"],e["spacing_px"];G=e["heights_px"]
+    u=max(0,min(nx-1,x/step));v=max(0,min(ny-1,y/step));i=min(int(u),nx-2);j=min(int(v),ny-2)
+    a,b=G[j*nx+i:j*nx+i+2];c,d=G[(j+1)*nx+i:(j+1)*nx+i+2];u-=i;v-=j
+    z=(1-v)*((1-u)*a+u*b)+v*((1-u)*c+u*d)
+    for water in e.get("water",[]):
+        outline=water["outline"]
+        inside=False
+        for a,b in zip(outline,outline[1:]+outline[:1]):
+            if (a[1]>y)!=(b[1]>y) and x<a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]):inside=not inside
+        if inside:z=water["level_px"];break
+    return y-.5*z
 def elevation_block(w,x,y):
     e=w.get("elevation")
     if not e:return False
@@ -177,6 +191,7 @@ def chunks(W,active):
         zid=z["zone_id"];w=W.get(zid)
         if not w:continue
         check((z["width_px"],z["height_px"])==(w["width"],w["height"]),"CHUNK_WORLD_BOUNDS",zid,"P0")
+        check(z.get("elevation")==w.get("elevation"),"CHUNK_ELEVATION_DRIFT",zid,"P0")
         size=z["chunk_px"];coords={(c["cx"],c["cy"]) for c in z["chunks"]}
         check(len(coords)==len(z["chunks"]),"DUPLICATE_CHUNK",zid)
         expect={(x,y) for x in range(math.ceil(w["width"]/size)) for y in range(math.ceil(w["height"]/size))}
@@ -197,7 +212,7 @@ def chunks(W,active):
                 if r["id"] in records:check(r==records[r["id"]],"HALO_CONFLICT",r["id"],"P0")
                 records[r["id"]]=r
             by[(zid,x,y)]=(z,c)
-    ground=read("web/ground/index.json");seen=set();decoded=0;ground_bytes=0
+    ground=read("web/ground/index.json");seen=set();decoded=0;ground_bytes=0;projected_pixels=0
     for entry in ground["entries"]:
         check(0<entry["bytes"]<=4*1024*1024,"RASTER_PAYLOAD_BUDGET",entry["path"])
         k=(entry["zone_id"],entry["cx"],entry["cy"])
@@ -208,12 +223,29 @@ def chunks(W,active):
         if f:
             check(sha(f)==entry["sha256"] and f.stat().st_size==entry["bytes"],"RASTER_HASH",str(k),"P0")
             with Image.open(f) as im:
-                expected=(c["bounds_px"][2]-c["bounds_px"][0],c["bounds_px"][3]-c["bounds_px"][1])
-                check(im.size==expected==(entry["width_px"],entry["height_px"]),"RASTER_DIMENSIONS",str(k),"P0")
+                l,t,r,b=c["bounds_px"];es=z.get("elevation")
+                if es:
+                    columns=[(math.ceil(projected_y(es,x+.5,t)-.5),math.ceil(projected_y(es,x+.5,b)-.5)) for x in range(l,r)]
+                    top=min(a for a,_ in columns);bottom=max(b for _,b in columns)
+                    expected=(r-l,bottom-top)
+                    check(entry.get("projected_top_px")==top,"RASTER_PROJECTED_TOP",str(k),"P0")
+                    check(im.size==expected==(entry["width_px"],entry["height_px"]),"RASTER_PROJECTED_DIMENSIONS",str(k),"P0")
+                    if im.size==expected:
+                        alpha=im.convert("RGBA").getchannel("A").tobytes()
+                        width,height=im.size;bad=0
+                        for x,(first,last) in enumerate(columns):
+                            for y in range(height):
+                                if alpha[y*width+x]!=(255 if first<=y+top<last else 0):bad+=1
+                        check(bad==0,"RASTER_PROJECTED_ALPHA_GAP_OVERLAP",f"{k}: {bad} mismatched owned half-open pixel centres","P1")
+                        projected_pixels+=width*height
+                else:
+                    expected=(r-l,b-t)
+                    check("projected_top_px" not in entry,"FLAT_RASTER_PROJECTED_FLAG",str(k),"P1")
+                    check(im.size==expected==(entry["width_px"],entry["height_px"]),"RASTER_DIMENSIONS",str(k),"P0")
                 decoded+=im.width*im.height*4;ground_bytes+=f.stat().st_size
     outdoors={k for k in by if active[k[0]].get("exterior_origin_px") is not None}
     check(seen==outdoors,"RASTER_COVERAGE","every active outdoor chunk requires derivative")
-    MET["stream_static"]={"chunks":len(by),"total_json_bytes_on_disk":total,"max_single_json_bytes":maxb,"raster_entries":len(seen),"raster_bytes_on_disk":ground_bytes,"total_raster_decoded_if_all_loaded_not_runtime":decoded}
+    MET["stream_static"]={"chunks":len(by),"total_json_bytes_on_disk":total,"max_single_json_bytes":maxb,"raster_entries":len(seen),"raster_bytes_on_disk":ground_bytes,"total_raster_decoded_if_all_loaded_not_runtime":decoded,"projected_alpha_pixels_checked":projected_pixels}
 def assets():
     manifest=read("web/assets/biome/manifest.json");art=R/"art/source/forest-meadow";src=json.loads((art/"manifest.json").read_text());ids={a["id"]:a for a in src["assets"]}
     for source in src["sources"]:
@@ -248,6 +280,18 @@ def evidence():
     if not A.evidence or not A.evidence.is_file():issue("P1","RELEASE_EVIDENCE_MISSING","No build-bound manual/actual-device release evidence supplied.");return
     e=json.loads(A.evidence.read_text());engine=R/"wasm/target/wasm32-unknown-unknown/release/tu_tien_web_core.wasm"
     check(engine.is_file() and e.get("wasm_sha256")==sha(engine),"EVIDENCE_WRONG_BUILD","Evidence must bind actual WASM")
+    # Client/map/content can change independently of WASM (the 0.18 atlas
+    # regression did exactly that). Require build-bound hashes of the actual
+    # browser entrypoints, geometry catalog and projection manifests.
+    bound=e.get("candidate_hashes",{})
+    required=("web/game.js","web/style.css","web/index.html","web/world-map.html",
+              "web/local-atlas.json","web/chunks/index.json","web/ground/index.json")
+    check(all(path in bound for path in required),"EVIDENCE_CLIENT_BUILD_UNBOUND",
+          "Release evidence must bind actual browser entrypoints, atlas and stream manifests")
+    for path,digest in bound.items():
+        f=R/path
+        check(under(f,R) and f.is_file() and sha(f)==digest,
+              "EVIDENCE_ARTIFACT_HASH",path)
     for k in ["independent_native","actual_wasm","actual_http","old_save_migration","browser_desktop","browser_portrait","browser_landscape","geometry_world","streaming_budget","asset_placement"]:
         check(e.get("checks",{}).get(k)=="pass","EVIDENCE_NOT_PASS",k)
     if A.scope=="production":

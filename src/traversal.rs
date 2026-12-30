@@ -53,7 +53,16 @@ impl Game {
         {p.traversal.active=false;}
     }
     pub(super) fn movement_speed(&self)->f32 {
-        (92.+self.player.realm as f32*7.)*self.player.active_mount().map_or(1.,MountKind::speed)
+        let active=self.player.active_mount();
+        let base=(92.+self.player.realm as f32*7.)*active.map_or(1.,MountKind::speed);
+        if matches!(active,Some(MountKind::FlyingSword)){return base}
+        // Actual grade changes ordinary uphill speed; dash sweeps retain their
+        // existing distance/collision rules and no save field changes.
+        let (dx,dy)=self.movement;
+        if dx==0.&&dy==0.{return base}
+        let p=&self.player;
+        let rise=(self.world.ground_z(p.x+dx*3.,p.y+dy*3.)-self.world.ground_z(p.x,p.y))/3.;
+        base/(1.+rise.max(0.)*0.9)
     }
     fn mount_error(&self)->Option<&'static str>{
         let p=&self.player;
@@ -64,6 +73,7 @@ impl Game {
         if !p.owns_mount(k){return Some("Không sở hữu tọa kỵ/pháp khí.")}
         if p.realm<k.realm(){return Some("Cảnh giới chưa đủ.")}
         if p.mount_energy(k)<k.min_energy(){return Some("Chưa đủ thể lực hoặc linh lực.")}
+        if k==MountKind::Horse&&!self.world.elevation_supports(p.x,p.y,super::elevation::HORSE_GRADE){return Some("Dốc quá đứng để lên ngựa.")}
         // Ground/seam pose is always supported: no free flight across water.
         if exterior::to_global(&self.world.id,[p.x,p.y]).and_then(|g|exterior::origin(&self.world.id).and_then(|(space,_)|exterior::locate(&self.worlds,space,g))).is_none(){return Some("Không có nền an toàn để ngự.")}
         None

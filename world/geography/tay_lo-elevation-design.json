@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "tay_lo-height-candidate-v1",
+  "revision": "tay_lo-height-candidate-v3-proportional-foundations",
   "status": "authored_planned_local_geometry",
   "zone_id": "thanh_khe_tay_lo",
   "name": "Thanh Khê Tây Lộ",
@@ -157,14 +157,14 @@
     ],
     "height_px": 28,
     "building_bounds": [
-      650,
-      240,
-      112,
-      82
+      642,
+      194,
+      128,
+      96
     ],
     "entrance_px": [
       706,
-      337
+      305
     ],
     "approach_max_grade": 0.35
   },
@@ -173,6 +173,71 @@
     "name": "Tĩnh Sơn Hồ",
     "level_px": 14,
     "outline": [
+      [
+        118,
+        554
+      ],
+      [
+        160,
+        528
+      ],
+      [
+        204,
+        506
+      ],
+      [
+        280,
+        510
+      ],
+      [
+        324,
+        532
+      ],
+      [
+        356,
+        572
+      ],
+      [
+        379,
+        624
+      ],
+      [
+        367,
+        675
+      ],
+      [
+        338,
+        716
+      ],
+      [
+        292,
+        744
+      ],
+      [
+        226,
+        758
+      ],
+      [
+        166,
+        746
+      ],
+      [
+        117,
+        715
+      ],
+      [
+        97,
+        656
+      ],
+      [
+        105,
+        601
+      ]
+    ],
+    "basin": "closed_local_candidate",
+    "macro_basin_ref": null,
+    "outflow": null,
+    "bed_control_outline": [
       [
         128,
         544
@@ -246,9 +311,7 @@
         608
       ]
     ],
-    "basin": "closed_local_candidate",
-    "macro_basin_ref": null,
-    "outflow": null
+    "shore_policy": "organic_authoritative_polygon_with_exact_bilinear_z14_boundary_cells"
   },
   "east_seam": {
     "id": "thanh_khe_west",
@@ -270,21 +333,29 @@
   "lodging_terrace": {
     "id": "tay_lo_lodging_terrace",
     "flat_bounds": [
-      448,
-      128,
-      160,
-      192
+      384,
+      96,
+      192,
+      160
     ],
     "height_px": 28,
     "building_bounds": [
-      480,
-      186,
-      90,
-      64
+      400,
+      96,
+      176,
+      128
     ],
     "entrance_px": [
-      525,
-      266
+      488,
+      242
+    ],
+    "retained_flat_bounds": [
+      [
+        448,
+        128,
+        160,
+        192
+      ]
     ]
   },
   "road_branches": [
@@ -375,7 +446,7 @@
         ],
         [
           706,
-          337
+          305
         ]
       ],
       "heights_px": [
@@ -393,15 +464,27 @@
           300
         ],
         [
-          525,
-          266
+          508,
+          284
+        ],
+        [
+          488,
+          242
         ]
       ],
       "heights_px": [
+        28,
         28,
         28
       ],
       "width_px": 20
     }
-  ]
+  ],
+  "road_grade_earthworks": {
+    "scope": "NW main and rocky spur affected cells only",
+    "max_vertex_edge_delta_px": 7.5,
+    "fixed_foundation_height_px": 28,
+    "continuous_bilinear_gradient_norm_upper_bound": 0.331456,
+    "road_limit_norm": 0.35
+  }
 }

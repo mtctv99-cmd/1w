@@ -1,3 +1,4 @@
+import { projectY, unprojectY, warpPixels, TERRAIN_Z_SCALE, type ElevationSurface } from "./elevation.js";
 import { SkillCooldown } from "./skill-cooldown.js";
 import { FloatingJoystick, inMovementQuarter, type StickRect } from "./floating-joystick.js";
 import { PlayerPostureArt } from "./player-posture.js";
@@ -43,7 +44,7 @@ type Poi = {
   fixture?: boolean;
   habitat_lot_id?:string;
 };
-type Decor = { id: string; kind: string; x: number; y: number; radius: number; art_width?: number; block_size?: [number,number] };
+type Decor = { id: string; kind: string; x: number; y: number; radius: number; art_width?: number; art_offset_y?:number; block_size?: [number,number] };
 type VillageMetadata = {status:string;layout_revision:string;economy_sites?:{crop_lot_id:string;market_lot_id:string;farmer_id:string;cook_id:string};terrain:{river_source:{id:string;bounds:[number,number,number,number];flow:string};west_river:{macro_basin:string;width:number;outflow:string}}};
 type World = {
   id: string;
@@ -154,6 +155,7 @@ type TraversalOption = {kind:MountKind;item_id:string;name:string;owned:boolean;
 type TraversalState = {mode:"ground"|MountKind;selected:MountKind|null;altitude_px:number;speed_px_per_second:number;can_toggle:boolean;reason:string|null;options:TraversalOption[]};
 type DodgeChargeView={charging:boolean;held_seconds:number;max_charge_seconds:number;held_fraction:number;fraction:number;distance_px:number;stamina_cost:number;cooldown_seconds:number;evade_seconds:number;base_distance_px:number;max_distance_px:number;can_begin:boolean;reason:string|null};
 type State = {
+  elevation?:{datum:string;ground_z_px:number;player_z_px:number;clearance_px:number;ground_grade:number;landable:boolean};
   dodge_charge?:DodgeChargeView;
   traversal?:TraversalState;
   world_id: string;
@@ -251,6 +253,29 @@ const portrait = $<HTMLCanvasElement>("portrait"),
   pc = portrait.getContext("2d")!;
 // Terrain canvases are allocated only for fetched, resident chunks.
 const groundCache = new Map<string, HTMLCanvasElement>();
+const projectedGround=new Map<string,{canvas:HTMLCanvasElement;top:number;source:CanvasImageSource}>();
+let projectionBudget=1;
+function clearProjected(){for(const p of projectedGround.values()){p.canvas.width=0;p.canvas.height=0;}projectedGround.clear()}
+function projectedChunk(chunk:Chunk,ground:CanvasImageSource,zone:Zone):{source:CanvasImageSource;top:number}|null{
+ if(!zone.elevation)return {source:ground,top:chunk.bounds_px[1]};
+ const k=chunkKey(chunk),bakedTop=groundRasters.projectedTop(k);
+ if(bakedTop!==undefined&&groundRasters.get(k)===ground){const old=projectedGround.get(k);if(old){old.canvas.width=0;old.canvas.height=0;projectedGround.delete(k)}return {source:ground,top:bakedTop}};
+ const old=projectedGround.get(k);
+ if(old?.source===ground)return {source:old.canvas,top:old.top};
+ if(projectionBudget<=0)return null;projectionBudget--;
+ const [l,t,r,b]=chunk.bounds_px,w=r-l,h=b-t;
+ const temp=document.createElement("canvas");temp.width=w;temp.height=h;
+ const c=temp.getContext("2d",{willReadFrequently:true})!;c.imageSmoothingEnabled=false;c.drawImage(ground,0,0);
+ const result=warpPixels(zone.elevation,chunk.bounds_px,c.getImageData(0,0,w,h).data);
+ temp.width=0;temp.height=0;
+ const canvas=document.createElement("canvas");canvas.width=result.width;canvas.height=result.height;
+ const image=new ImageData(result.width,result.height);image.data.set(result.rgba);canvas.getContext("2d")!.putImageData(image,0,0);
+ if(old){old.canvas.width=0;old.canvas.height=0;}
+ projectedGround.set(k,{canvas,source:ground,top:result.top});
+ return {source:canvas,top:result.top};
+}
+function elevationBytes(){return [...projectedGround.values()].reduce((n,a)=>n+a.canvas.width*a.canvas.height*4,0)}
+
 let groundBuildCount=0,groundBuildLastMs=0,groundBuildMaxMs=0; // QA only
 let exteriorLiveBuildBudget=1; // degraded fallback: at most one heavy ground build per frame
 const recentFrameMs:number[]=[];
@@ -260,7 +285,7 @@ const stream = new PlaneStream(new URL("chunks/", location.href), 24, 4, () => {
 // cannot alter Rust state or the authoritative chunk JSON.
 const groundRasters = new GroundRasterStream(new URL("ground/", location.href),24,12*1024*1024,3,()=>{miniDirty=true});
 const chunkKey = globalChunkKey;
-function releaseGround(){for(const canvas of groundCache.values()){canvas.width=0;canvas.height=0}groundCache.clear();miniDirty=true}
+function releaseGround(){clearProjected();for(const canvas of groundCache.values()){canvas.width=0;canvas.height=0}groundCache.clear();miniDirty=true}
 window.addEventListener("pagehide",()=>groundRasters.clear());
 const miniBase = document.createElement("canvas"),
   mbc = miniBase.getContext("2d")!;
@@ -283,6 +308,7 @@ const drawnStrikeDiagnostics = new DrawnStrikeDiagnostics();
 let renderedStrike: StrikePose | null = null;
 const artAssets: Record<string, HTMLImageElement> = {};
 const sceneAssetNames=new Set([
+  "building-waystation","building-waystation-proportional","building-guest-house-west-proportional","prop-checkpoint-gate","prop-checkpoint-gate-low","prop-retaining-wall-h","prop-retaining-wall-v","prop-retaining-wall-h-short","prop-retaining-wall-v-short","prop-foothill-rock-outcrop",
   "building-tea",
   "building-herb",
   "building-forge",
@@ -768,10 +794,33 @@ function groundFor(chunk:Chunk):CanvasImageSource|null {
 }
 function evictGround(){
   const resident=stream.resident;
+  for(const [k,p] of projectedGround)if(!resident.has(k)){p.canvas.width=0;p.canvas.height=0;projectedGround.delete(k)}
   for(const [k,canvas] of groundCache)if(!resident.has(k)){canvas.width=0;canvas.height=0;groundCache.delete(k);miniDirty=true}
 }
 function worldMeta(z:Zone):World{return {id:z.zone_id,name:z.name,width:z.width_px,height:z.height_px,river:z.river,design:z.design as VillageMetadata|undefined,interior:z.interior}}
-function cameraRect():Bounds{return [camX,camY,camX+viewW,camY+viewH]}
+function elevationZone(x:number,y:number):Zone|undefined{return stream.zones.find(z=>{
+ const [ox,oy]=originOf(z);return !!z.elevation&&x>=ox&&x<=ox+z.width_px&&y>=oy&&y<=oy+z.height_px;
+})}
+function py(x:number,y:number):number{
+ const z=elevationZone(x,y);if(!z?.elevation)return y;const [ox,oy]=originOf(z);
+ return oy+projectY(z.elevation,x-ox,y-oy);
+}
+function logicalY(x:number,y:number):number{
+ for(const z of stream.zones){
+  if(!z.elevation)continue;const [ox,oy]=originOf(z);
+  if(x<ox||x>=ox+z.width_px)continue;
+  const n=unprojectY(z.elevation,x-ox,y-oy);
+  if(n!==null)return n+oy;
+ }
+ return y;
+}
+function cameraRect():Bounds{
+ let lo=0,hi=0;
+ for(const z of stream.zones){if(!z.elevation)continue;const [ox]=originOf(z);if(camX>=ox+z.width_px||camX+viewW<=ox)continue;
+  for(const h of z.elevation.heights_px){lo=Math.min(lo,h*TERRAIN_Z_SCALE);hi=Math.max(hi,h*TERRAIN_Z_SCALE)}
+ }
+ return [camX,camY+lo,camX+viewW,camY+viewH+hi];
+}
 function chunkReady(x:number,y:number){return stream.hasPoint(x,y)}
 function playerGlobal(s:State=state):[number,number]{return s.exterior?.player_global??[s.player.x,s.player.y]}
 function activeOrigin():[number,number]{return state?.exterior?.origin_px??[0,0]}
@@ -1046,8 +1095,8 @@ function drawChar(
     cv.dataset.playerMountFrame=String(mount.frame);
     cv.dataset.playerMountFacing=mount.facing;
     cv.dataset.playerMountAltitude=String(mount.altitudePx);
-    cv.dataset.playerMountGroundY=String(Math.round(y));
-    cv.dataset.playerMountPlatformY=String(mount.platformY);
+    cv.dataset.playerMountGroundY=String(Math.round(py(x,y)));
+    cv.dataset.playerMountPlatformY=String(mount.platformY+Math.round(py(x,y)-y));
     cv.dataset.playerMountShadow=String(mount.shadowDrawn);
     return;
   }
@@ -1389,22 +1438,22 @@ function centerWorldCamera() {
  const xFocus=panorama?clamp(450,viewW*.565,viewW*.77):viewW*.5;
  camX=clamp(shownX-xFocus,l,Math.max(l,r-viewW));
  const desiredY=shownY-viewH*(panorama?.60:.5);
- camY=state.exterior?exteriorCameraY(stream.zones,camX,viewW,viewH,shownY,desiredY):clamp(desiredY,t,Math.max(t,b-viewH));
+ camY=state.exterior?exteriorCameraY(stream.zones,camX,viewW,viewH,shownY,desiredY)-(shownY-py(shownX,shownY)):clamp(desiredY,t,Math.max(t,b-viewH));
 }
 function visiblePoint(x: number, y: number, pad = 100) {
   return (
     x >= camX - pad &&
     x <= camX + viewW + pad &&
-    y >= camY - pad &&
-    y <= camY + viewH + pad
+    py(x,y) >= camY - pad &&
+    py(x,y) <= camY + viewH + pad
   );
 }
 function visibleBounds(x: number, y: number, w: number, h: number, pad = 100) {
   return (
     x + w >= camX - pad &&
     x <= camX + viewW + pad &&
-    y + h >= camY - pad &&
-    y <= camY + viewH + pad
+    Math.max(py(x,y+h),py(x+w,y+h)) >= camY - pad &&
+    Math.min(py(x,y),py(x+w,y)) <= camY + viewH + pad
   );
 }
 let fpsStart = 0,
@@ -1429,7 +1478,7 @@ function reportFps(t: number) {
 // Keep both stable legacy POI identities in domain/content and migration.
 // A walk seam is not a portal, so draw its one visual landmark separately.
 function hideLegacySeamAnchor(p:{id:string;zone_id:string}):boolean{
- return !!state?.exterior&&((p.zone_id==="thanh_khe_ngoai_vuc"&&p.id==="field_west_gate")||(p.zone_id==="thanh_khe_thon"&&p.id==="world_gate"));
+ return !!state?.exterior&&((p.zone_id==="thanh_khe_ngoai_vuc"&&p.id==="field_west_gate")||(p.zone_id==="thanh_khe_thon"&&["world_gate","town_west_path"].includes(p.id))||(p.zone_id==="thanh_khe_tay_lo"&&p.id==="tay_lo_east_path"));
 }
 function render(t: number) {
   now = t;
@@ -1487,11 +1536,11 @@ function render(t: number) {
     const props=visibleRecords.filter(r=>r.category==="props").map(r=>r.data as Decor);
     const pois=visibleRecords.filter(r=>r.category==="pois").map(r=>({...r.data as Poi,zone_id:r.zone_id,origin_px:r.origin_px})).filter(p=>!hideLegacySeamAnchor(p));
     const waitingGround=new Set<string>();
-    exteriorLiveBuildBudget=1;
+    exteriorLiveBuildBudget=1;projectionBudget=1;
     for(const chunk of visibleChunks){
-      const [x,y]=chunk.bounds_px;const [ox,oy]=originOf(stream.zones.find(z=>z.zone_id===chunk.zone_id)!);
-      const ground=groundFor(chunk);
-      if(ground)ctx.drawImage(ground,x+ox,y+oy);else waitingGround.add(chunkKey(chunk));
+      const [x]=chunk.bounds_px,zone=stream.zones.find(z=>z.zone_id===chunk.zone_id)!;
+      const [ox,oy]=originOf(zone),ground=groundFor(chunk),projected=ground?projectedChunk(chunk,ground,zone):null;
+      if(projected)ctx.drawImage(projected.source,x+ox,projected.top+oy);else waitingGround.add(chunkKey(chunk));
     }
     cv.dataset.exteriorZones=String(new Set(visibleChunks.map(c=>c.zone_id)).size);cv.dataset.globalPlayer=gx+","+gy;cv.dataset.globalCamera=camX+","+camY;
     cv.dataset.chunkRequests=String(stream.requests);
@@ -1509,7 +1558,11 @@ function render(t: number) {
     cv.dataset.groundRasterFailures=String(groundRasters.failures);
     cv.dataset.groundRasterEvictions=String(groundRasters.evictions);
     cv.dataset.groundMissing=String(waitingGround.size+visibleEntries.length-visibleChunks.length);
-    cv.dataset.groundResidentBytes=String(groundRasters.decodedBytes+Array.from(groundCache.values()).reduce((sum,c)=>sum+c.width*c.height*4,0));
+    cv.dataset.elevationRasterBytes=String(elevationBytes());
+    cv.dataset.playerGroundZ=String(state.elevation?.ground_z_px??0);
+    cv.dataset.playerWorldZ=String(state.elevation?.player_z_px??state.traversal?.altitude_px??0);
+    cv.dataset.playerProjectedY=String(py(shownX,shownY));
+    cv.dataset.groundResidentBytes=String(elevationBytes()+groundRasters.decodedBytes+Array.from(groundCache.values()).reduce((sum,c)=>sum+c.width*c.height*4,0));
     cv.dataset.groundBuildCount=String(groundBuildCount);
     cv.dataset.groundBuildLastMs=groundBuildLastMs.toFixed(2);
     cv.dataset.groundBuildMaxMs=groundBuildMaxMs.toFixed(2);
@@ -1539,7 +1592,7 @@ function render(t: number) {
         visiblePoint(p.x,p.y-22,54) && chunkReady(p.x,p.y)) {
         // Flame pivot on the existing generated 16x34 lantern sprite.
         const im=sceneArt("prop-lantern");
-        if(im?.complete && im.naturalWidth)activeLights.push({x:p.x+1,y:p.y-22});
+        if(im?.complete && im.naturalWidth)activeLights.push({x:p.x+1,y:py(p.x,p.y)-22});
       }
     }
     if(!world.interior && light.shadow > .012){
@@ -1550,13 +1603,13 @@ function render(t: number) {
         if(!visibleBounds(b.x,b.y,b.w,b.h,40))continue;
         const reuse:Record<string,string>={home_c:"home_a",home_f:"home_a",home_d:"home_b",home_e:"home_b"};
         const name=b.kind==="home"?(reuse[b.id]||b.id):b.kind;
-        worldLighting.shadow(ctx,sceneArt("building-"+name),b.x+b.w/2,b.y+b.h,b.w+4,light);count++;
+        worldLighting.shadow(ctx,sceneArt("building-"+name),b.x+b.w/2,py(b.x+b.w/2,b.y+b.h),b.w+4,light);count++;
       }
       for(const p of props){
         if(count>=72)break;
         if(!["tree","pine","cherry","bamboo"].includes(p.kind)||!visiblePoint(p.x,p.y,45))continue;
         const im=sceneArt("prop-"+p.kind);
-        if(im?.complete&&im.naturalWidth)worldLighting.shadow(ctx,im,p.x,p.y,p.art_width||im.naturalWidth,light);
+        if(im?.complete&&im.naturalWidth)worldLighting.shadow(ctx,im,p.x,py(p.x,p.y),p.art_width||im.naturalWidth,light);
         count++;
       }
     }
@@ -1564,43 +1617,44 @@ function render(t: number) {
     cv.dataset.lightOpacity=light.opacity.toFixed(3);
     cv.dataset.activeLanterns=String(activeLights.length);
     // Render actors and world sprites in feet-Y order.
-    let layers: { y: number; fn: () => void }[] = [];
+    let layers: { x:number;y: number; fn: () => void }[] = [];
     buildings.forEach((b) => {
       if (visibleBounds(b.x, b.y, b.w, b.h))
-        layers.push({ y: b.y + b.h, fn: () => house(ctx, b) });
+        layers.push({ x:b.x+b.w/2,y: b.y + b.h, fn: () => house(ctx, b) });
     });
     trees.forEach(({data,source_ordinal:i}) => {
       const p=data as number[];
       if (visiblePoint(p[0], p[1] + 9))
-        layers.push({ y: p[1] + 9, fn: () => tree(ctx, p[0], p[1], i) });
+        layers.push({ x:p[0],y: p[1] + 9, fn: () => tree(ctx, p[0], p[1], i) });
     });
     // The shared road is continuous, not a pair of doors. The single gate
     // belongs to the authored seam line, not either legacy POI approximation.
     const seam=state.exterior&&stream.manifest?.links?.find(l=>l.id==="thanh_khe_east"&&l.travel_mode==="walk_seam"&&l.status==="active"&&l.ends.every(e=>stream.zones.some(z=>z.zone_id===e.zone_id)));
     if(seam&&seam.global_seam_x!==undefined&&seam.corridor_y){
       const x=seam.global_seam_x,y=seam.corridor_y[1]+4;
-      if(visiblePoint(x,y,130))layers.push({y,fn:()=>asset(ctx,"prop-seam-gate",x,y)});
+      if(visiblePoint(x,y,130))layers.push({x,y,fn:()=>asset(ctx,"prop-seam-gate",x,y)});
     }
     props.forEach((p) => {
       if(p.kind==="interior-rug")return;
       if (visiblePoint(p.x, p.y))
         layers.push({
-          y: p.y,
+          x:p.x,y: p.y+(p.art_offset_y??0),
           fn: () => {
+            const artY=p.y+(p.art_offset_y??0);
             if(p.kind==="village-fence-h"&&(p.art_width??96)<=32){
               const im=sceneArt("prop-village-fence-short");
               if(im?.complete&&im.naturalWidth){
                 const w=p.art_width??32,h=28;
-                ctx.drawImage(im,Math.round(p.x-w/2),Math.round(p.y-h+1),w,h);
+                ctx.drawImage(im,Math.round(p.x-w/2),Math.round(artY-h+1),w,h);
               }
-            }else asset(ctx,`prop-${p.kind}`,p.x,p.y,p.art_width);
+            }else asset(ctx,`prop-${p.kind}`,p.x,artY,p.art_width);
           },
         });
     });
     pois.forEach((p) => {
       if (!visiblePoint(p.x, p.y)) return;
       layers.push({
-        y: p.y,
+        x:p.x,y: p.y,
         fn: () => {
           switch (p.kind) {
             case "herb":
@@ -1640,11 +1694,11 @@ function render(t: number) {
     });
     const ground = renderedGround(state);
     for(const drop of ground.loot)if(visiblePoint(drop.x,drop.y,45)&&chunkReady(drop.x,drop.y)){
-      layers.push({y:drop.y,fn:()=>asset(ctx,lootAsset(drop),drop.x,drop.y)});
+      layers.push({x:drop.x,y:drop.y,fn:()=>asset(ctx,lootAsset(drop),drop.x,drop.y)});
     }
     for(const corpse of ground.corpses)if(visiblePoint(corpse.x,corpse.y,45)&&chunkReady(corpse.x,corpse.y)){
       if(corpse.species_id==="boar"||corpse.species_id==="son_tru")
-        layers.push({y:corpse.y,fn:()=>asset(ctx,"corpse-boar",corpse.x,corpse.y)});
+        layers.push({x:corpse.x,y:corpse.y,fn:()=>asset(ctx,"corpse-boar",corpse.x,corpse.y)});
     }
     cv.dataset.groundLootCount=String(ground.loot.length);
     cv.dataset.corpseCount=String(ground.corpses.length);
@@ -1660,7 +1714,7 @@ function render(t: number) {
     }));
     boarAnimations.clock.retain(boarKeys);
     for(const {m,pose} of activeMobDraws)if(m.hp>0&&(m.kind!=="boar"||pose)&&visiblePoint(m.x,m.y))
-      layers.push({y:m.y,fn:()=>drawMob(ctx,m,pose)});
+      layers.push({x:m.x,y:m.y,fn:()=>drawMob(ctx,m,pose)});
     const activeMobs=activeMobDraws.map(r=>r.m);
     const activeNpcs = visibleSceneNpcs(state);
     const npcIds = new Set(activeNpcs.map((n) => n.id));
@@ -1685,7 +1739,7 @@ function render(t: number) {
       if (n.carried_by || npcAgeGroup(n) === "infant") continue;
       if (visiblePoint(pos.x, pos.y)) {
         visibleNpcs.push({ npc: n, pos });
-        layers.push({ y: pos.y, fn: () => {
+        layers.push({ x:pos.x,y: pos.y, fn: () => {
           const children = dependents.get(n.id) ?? [];
           drawLivingNpc(ctx, n, pos, children.length > 0);
           for (const child of children) drawCarriedNpc(ctx, child, n, pos);
@@ -1693,10 +1747,10 @@ function render(t: number) {
       }
     }
     layers.push({
-      y: shownY,
+      x:shownX,y: shownY,
       fn: () => drawChar(ctx, shownX, shownY, state.player, moving, renderedStrike, state.traversal),
     });
-    layers.sort((a, b) => a.y - b.y).forEach((l) => l.fn());
+    layers.sort((a,b)=>py(a.x,a.y)-py(b.x,b.y)).forEach(l=>{const dy=py(l.x,l.y)-l.y;if(dy){ctx.save();ctx.translate(0,dy);l.fn();ctx.restore()}else l.fn()});
     cv.dataset.mobVisuals=drawnBoarVisuals.join(";");
     cv.dataset.visibleSprites = String(layers.length);
     // Lighting affects visible world pixels, never the HTML HUD, names,
@@ -1730,7 +1784,7 @@ function render(t: number) {
       labelRects.push(box);
       label(ctx, x, y, text, color, size);
     }
-    clearLabel(shownX, shownY - 43, state.player.name, "#f4e5a6", 10);
+    clearLabel(shownX, py(shownX,shownY)-43-(state.elevation?.clearance_px??0), state.player.name, "#f4e5a6", 10);
     if (uiSettings.worldLabels) {
       for (const p of pois) {
         const d = dist(shownX, shownY, p.x, p.y);
@@ -1741,7 +1795,7 @@ function render(t: number) {
         )
           clearLabel(
             p.kind === "gate" ? clamp(p.x,p.origin_px[0]+74,p.origin_px[0]+(stream.zones.find(z=>z.zone_id===p.zone_id)?.width_px??world.width)-74) : p.x,
-            p.y -
+            py(p.x,p.y) -
               (p.kind === "gate"
                 ? (sceneArt("prop-gate")?.naturalHeight || 48) + 6
                 : 35),
@@ -1759,7 +1813,7 @@ function render(t: number) {
       )
         clearLabel(
           m.x,
-          m.y - 37,
+          py(m.x,m.y)-37,
           (m.carried_container_count??0)>0?`${m.name} · Mang vật trữ`:(m.carried_units??0)+(m.carried_equipment_count??0)>0?`${m.name} · Mang vật phẩm`:m.name,
           m.kind === "boar" ? "#e7b89a" : "#e6d4aa",
           9,
@@ -1769,7 +1823,7 @@ function render(t: number) {
       if (uiSettings.worldLabels && dist(shownX, shownY, pos.x, pos.y) < 120) {
         clearLabel(
           pos.x,
-          pos.y - 52,
+          py(pos.x,pos.y)-52,
           `${n.name} · ${roleName(n)}`,
           "#d6e9bb",
           9,
@@ -1787,13 +1841,19 @@ function render(t: number) {
           180,
         )
       )
-        effect(ctx, e);
+        effect(ctx,{...e,y:py(e.x,e.y),ty:py(e.tx,e.ty)});
     });
     for(const e of visibleEntries)if(!stream.get(e)||waitingGround.has(chunkKey(e))){
       const [x,y,r,b]=e.global_bounds;
-      fill(ctx,x,y,r-x,b-y,"#263433");
-      ctx.strokeStyle="#64736b";ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,r-x-1,b-y-1);
-      label(ctx,clamp(camX+viewW*.5,x+65,r-65),clamp(camY+viewH*.5,y+14,b-14),"Đang tải địa hình…","#d1d6ca",10);
+      // Waiting geometry follows the same projected, half-open terrain boundary.
+      ctx.beginPath();ctx.moveTo(x,py(x,y));
+      for(let xx=x+16;xx<r;xx+=16)ctx.lineTo(xx,py(xx,y));
+      ctx.lineTo(r,py(r,y));ctx.lineTo(r,py(r,b));
+      for(let xx=r-16;xx>x;xx-=16)ctx.lineTo(xx,py(xx,b));
+      ctx.lineTo(x,py(x,b));ctx.closePath();ctx.fillStyle="#263433";ctx.fill();
+      ctx.strokeStyle="#64736b";ctx.lineWidth=1;ctx.stroke();
+      const lx=clamp(camX+viewW*.5,x+65,r-65);
+      label(ctx,lx,clamp(camY+viewH*.5,py(lx,y)+14,py(lx,b)-14),"Đang tải địa hình…","#d1d6ca",10);
     }
     ctx.restore();
     if (t - lastUI > 100) {
@@ -1824,7 +1884,7 @@ function rebuildMiniBase(view:MiniProjection){
    const [ox,oy]=originOf(z),[x,y,r,b]=c.bounds_px;
    if(!inMiniView([x+ox,y+oy,r+ox,b+oy],view))continue;
    visibleChunks++;
-   const raster=groundRasters.get(chunkKey(c))??groundCache.get(chunkKey(c));
+   const raster=(!z.elevation?groundRasters.get(chunkKey(c)):undefined)??groundCache.get(chunkKey(c));
    const px=(x+ox-l)*sx,py=(y+oy-t)*sy,w=(r-x)*sx,h=(b-y)*sy;
    mbc.save();mbc.beginPath();mbc.rect(px,py,w,h);mbc.clip();
    fill(mbc,px,py,w,h,"#81946e");
@@ -1851,6 +1911,9 @@ function rebuildMiniBase(view:MiniProjection){
      fill(mbc,(river.x+ox-l)*sx,py,river.width*sx,h,"#6199a2");
      mbc.globalAlpha=raster ? .78 : 1;
      for(const [a,b] of river.bridges)fill(mbc,(river.x+ox-l)*sx,(a+oy-t)*sy,river.width*sx,(b-a)*sy,"#d3b88c");
+   }
+   for(const lake of z.elevation?.water??[]){
+     mbc.beginPath();lake.outline.forEach(([a,b],i)=>{const xx=(a+ox-l)*sx,yy=(b+oy-t)*sy;i?mbc.lineTo(xx,yy):mbc.moveTo(xx,yy)});mbc.closePath();mbc.fillStyle=miniGroundColors.water;mbc.fill();
    }
    mbc.restore();
  }
@@ -2417,7 +2480,7 @@ function hud() {
         : "Chưa vận công",
   );
   setText($("pillCount"), String(p.inventory.pill || 0));
-  const [px,py]=playerGlobal();setText($("pos"), `X ${Math.round(px)} · Y ${Math.round(py)}`);
+  const [px,py]=playerGlobal();const z=state.elevation?.player_z_px??0;setText($("pos"), `X ${Math.round(px)} · Y ${Math.round(py)}${z!==0?` · Z ${Math.round(z)}`:""}`);
   const clock = formatWorldClock(state.world_day,state.world_hour);
   if(clock){
     setAttr($("zoneMini"),"title",`${world.name} · ${clock.full}`);
@@ -2501,7 +2564,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.17.2 · ${world.name}`;
+  document.title = `1W Alpha 0.18.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2833,7 +2896,7 @@ function currentPlayerDirection(){
 }
 function aimTarget(){
  const [ox,oy]=activeOrigin();
- if(mouseKnown)return {x:camX+mouse.x-ox,y:camY+mouse.y-oy};
+ if(mouseKnown){const x=camX+mouse.x;return {x:x-ox,y:logicalY(x,camY+mouse.y)-oy};}
  const d=currentPlayerDirection(),p=state.player;
  return {x:p.x+d.x*90,y:p.y+d.y*90};
 }
@@ -2928,12 +2991,12 @@ function drawCombatAim(c:CanvasRenderingContext2D){
  const locked=lockedTarget&&state.mobs.find(m=>m.id===lockedTarget&&m.hp>0);
  if(locked&&eligibleIds(state.cast_targets).has(locked.id)){
    c.save();c.strokeStyle="#e4c58d";c.lineWidth=1.3;c.setLineDash([4,3]);
-   c.beginPath();c.ellipse(locked.x+ox,locked.y+oy-5,15,10,0,0,Math.PI*2);c.stroke();c.restore();
+   c.beginPath();c.ellipse(locked.x+ox,py(locked.x+ox,locked.y+oy)-5,15,10,0,0,Math.PI*2);c.stroke();c.restore();
  }
  if(!slot||!validCastSlot(slot,false))return;
  const row=currentTechnique(slot),geo=previewGeometry(row);
  if(!geo)return; // never invent hit geometry from a legacy/unknown engine
- const [px,py]=playerGlobal();
+ const [px,gy]=playerGlobal();
  const [sx,sy]=dragScale();
  let aim:Aim;
  if(active?.dragged)aim=castGesture.vector(sx,sy,currentPlayerDirection());
@@ -2943,27 +3006,33 @@ function drawCombatAim(c:CanvasRenderingContext2D){
  if(aim.mode==="auto"){
    const id=aim.target_id??state.cast_targets?.[slot]?.[0];
    const mob=state.mobs.find(m=>m.id===id&&m.hp>0);
-   aim=mob?direction(mob.x+ox-px,mob.y+oy-py):direction(currentPlayerDirection().x,currentPlayerDirection().y);
+   aim=mob?direction(mob.x+ox-px,mob.y+oy-gy):direction(currentPlayerDirection().x,currentPlayerDirection().y);
  }
- if(aim.mode==="pointer")aim=direction(aim.x+ox-px,aim.y+oy-py,currentPlayerDirection());
+ if(aim.mode==="pointer")aim=direction(aim.x+ox-px,aim.y+oy-gy,currentPlayerDirection());
  if(aim.mode!=="direction")return;
  const theta=Math.atan2(aim.dy,aim.dx);
+ const arc=(x:number,y:number,r:number,a:number,b:number,move:boolean)=>{
+   const n=Math.max(8,Math.ceil((b-a)*r/4));
+   for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,xx=x+Math.cos(t)*r,yy=py(xx,y+Math.sin(t)*r);
+    if(i===0&&move)c.moveTo(xx,yy);else c.lineTo(xx,yy);
+   }
+ };
  const canceling=active&&inBox(active.x,active.y,aimCancel.getBoundingClientRect());
  c.save();c.lineWidth=1;c.strokeStyle=canceling?"#c59a97":"#d9cfac";
  c.fillStyle=canceling?"rgba(183,103,94,.12)":"rgba(201,201,166,.13)";
  c.globalAlpha=.9;
  if(geo.shape==="self"){
    // Self effect has no attack range; mark only player's feet.
-   c.beginPath();c.arc(px,py,8,0,Math.PI*2);c.stroke();
+   c.beginPath();arc(px,gy,8,0,Math.PI*2,true);c.stroke();
  }else if(geo.shape==="circle"){
-   c.beginPath();c.arc(px,py,geo.radius,0,Math.PI*2);c.fill();c.stroke();
+   c.beginPath();arc(px,gy,geo.radius,0,Math.PI*2,true);c.fill();c.stroke();
  }else{
-   c.setLineDash([3,4]);c.beginPath();c.arc(px,py,geo.radius,0,Math.PI*2);c.stroke();c.setLineDash([]);
+   c.setLineDash([3,4]);c.beginPath();arc(px,gy,geo.radius,0,Math.PI*2,true);c.stroke();c.setLineDash([]);
    // Exact hit cone and near-contact omni radius from the authority.
    if(!pendingAuto||state.cast_targets?.[slot]?.length){
-     c.beginPath();c.moveTo(px,py);c.arc(px,py,geo.radius,theta-geo.halfAngle,theta+geo.halfAngle);c.closePath();c.fill();c.stroke();
-     if(geo.nearRadius>0){c.beginPath();c.arc(px,py,geo.nearRadius,0,Math.PI*2);c.stroke();}
-     c.beginPath();c.moveTo(px,py);c.lineTo(px+aim.dx*geo.radius,py+aim.dy*geo.radius);c.stroke();
+     c.beginPath();c.moveTo(px,py(px,gy));arc(px,gy,geo.radius,theta-geo.halfAngle,theta+geo.halfAngle,false);c.closePath();c.fill();c.stroke();
+     if(geo.nearRadius>0){c.beginPath();arc(px,gy,geo.nearRadius,0,Math.PI*2,true);c.stroke();}
+     c.beginPath();c.moveTo(px,py(px,gy));c.lineTo(px+aim.dx*geo.radius,py(px+aim.dx*geo.radius,gy+aim.dy*geo.radius));c.stroke();
    }
  }
  c.restore();
@@ -4348,12 +4417,15 @@ cv.addEventListener("pointerdown", e=>{
       if(beginJoystick(e,cv)||joystick.pointer!==null){mouse=before;mouseKnown=known;return;}
     }
     if(aimActive()||dashGesture.active||panel||!state.player.alive){mouse=before;mouseKnown=known;return;}
-    cv.focus();e.preventDefault();setTouchAim(camX+mouse.x-shownX,camY+mouse.y-shownY);selectTargetLock(local);return;
+    cv.focus();e.preventDefault();setTouchAim(camX+mouse.x-shownX,logicalY(camX+mouse.x,camY+mouse.y)-shownY);selectTargetLock(local);return;
   }
   if(aimActive()||dashGesture.active)return;
   cv.focus();readMouse(e);const local=aimTarget();
   if(e.pointerType==="touch"||touchMode()){
-    e.preventDefault();setTouchAim(camX+mouse.x-shownX,camY+mouse.y-shownY);selectTargetLock(local);return;
+    e.preventDefault();
+    setTouchAim(camX+mouse.x-shownX,logicalY(camX+mouse.x,camY+mouse.y)-shownY);
+    selectTargetLock(local);
+    return; // mobile field tap selects; normal attack is a separate belt button
   }
   if(e.button===0&&e.shiftKey){e.preventDefault();selectTargetLock(local);return}
   if(e.button===0)useSkill("strike");

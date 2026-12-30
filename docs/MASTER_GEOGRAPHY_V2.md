@@ -35,3 +35,7 @@ node world/atlas/verify-master.mjs
 ```
 
 Python standard library. Test source exact frozen SHA, all sample cells against independent exact polygon classification, profiles/receiver and acyclic priority-flood catchments, all route edges/grade/river/ridge intersections, graph, unknown boundaries, local east seam, hierarchy. Node chạy runtime geometry/camera/LOD thực không giả DOM; browser thật cần kiểm tra tương tác và hình ảnh 3 mode/cold reload trên desktop/mobile trước release. Không tuyên bố đã browser test ở candidate này.
+
+## World expansion branch (candidate)
+
+See WORLD_DEVELOPMENT_MASTER.md for approved planning scope and authored local Tây Lộ candidate. Macro visual height/biome/route/river/drainage arrays exactly unchanged; all 126 macro tile SHA identical after derivative rebuild. Master source hashes/local alignment/hierarchy now include the candidate west zone and two interiors in QA branch only, while macro scale remains null. Actual shared-edge local Z evidence recorded from authored grid plus legacy flat physics; old macro survey data remains unknown. No new macro marker or country borders. Ground raster source changes separately require regeneration before release.

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "approved_runtime_candidate_pending_final_browser_qa",
+  "id": "prop-checkpoint-gate-low",
+  "replace_candidate": "prop-checkpoint-gate",
+  "generated_with": "OpenAI built-in ImageGen; referenced existing art, not composited/programmatically drawn",
+  "reference": "prop-checkpoint-gate.png from approved architecture kit",
+  "reference_sha256": "1c0bae6298052a6dd774f8ac97d731396498ea90843cf7787699de7d6930a0e3",
+  "source": "art/source/world-architecture/low-checkpoint-gate-source.png",
+  "source_sha256": "03cd68767ef815de083e757f9931381e388e706c9390c83aa5b6e80883dfbfde",
+  "crop": [
+    298,
+    267,
+    1368,
+    765
+  ],
+  "processing": "crop and nearest-neighbor native 120×60 resize; source aspect slightly corrected from 2.15 to 2.0 to fit low gate design; no added pixel",
+  "file": "web/assets/prop-checkpoint-gate-low.png",
+  "sha256": "1ebc711b2442b4b736f5663d1185ff246cfcfe4372a2dc25bf00f0bffabbd543",
+  "size": [
+    120,
+    60
+  ],
+  "alpha": true,
+  "pivot": [
+    60,
+    59
+  ],
+  "orientation": "east-west span, south-front",
+  "anchor_candidate": [
+    706,
+    344
+  ],
+  "conservative_open_local": [
+    37,
+    83
+  ],
+  "ground_open_rows": {
+    "36": [
+      36,
+      84
+    ],
+    "37": [
+      36,
+      84
+    ],
+    "38": [
+      36,
+      84
+    ],
+    "39": [
+      36,
+      84
+    ],
+    "40": [
+      36,
+      84
+    ],
+    "41": [
+      36,
+      84
+    ],
+    "42": [
+      36,
+      84
+    ],
+    "43": [
+      36,
+      84
+    ],
+    "44": [
+      36,
+      84
+    ],
+    "45": [
+      36,
+      84
+    ],
+    "46": [
+      36,
+      84
+    ],
+    "47": [
+      37,
+      83
+    ],
+    "48": [
+      37,
+      83
+    ],
+    "49": [
+      37,
+      83
+    ],
+    "50": [
+      37,
+      83
+    ],
+    "51": [
+      37,
+      83
+    ],
+    "52": [
+      37,
+      83
+    ],
+    "53": [
+      37,
+      83
+    ],
+    "54": [
+      37,
+      83
+    ],
+    "55": [
+      37,
+      83
+    ],
+    "56": [
+      37,
+      83
+    ]
+  },
+  "world_open_conservative": [
+    683,
+    729
+  ],
+  "geometry": "same existing gate footprint and center opening, two post colliders unchanged; no scene edits"
+}

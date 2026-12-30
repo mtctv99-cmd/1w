@@ -63,3 +63,7 @@ python world/geography/validate_geography.py
 python tests/macro_geography_validation.py
 ```
 Kết quả candidate: source SHA256 canonical nguyên vẹn; 19 landmark/10 đảo/6 vực, 4 ridge/4 river, exact confluence và shoreline, 6 planned routes/10 legs/11 nodes connected, 6 river/4 ridge intersection evidence, 1 marine mixed leg, 4 local bridges/11 resources và 4 interior excluded. 10 tests trên bundle/source thật, gồm reject thay mốc, fake elevation/bridge/road/biome/scale, reverse NW, paint→collision. Đã pass deterministic generation + validation; không có map mới/DEM surveyed/browser overlay/production performance release claim. Chỉ tích hợp file dữ liệu/docs sau review; UI overlay và khảo sát NW là pha tiếp theo.
+
+## Tây Lộ candidate update
+
+V1 topology source now supports local authored elevation metadata separately from macro survey. Candidate Tây Lộ local edge profiles match west seam z0 exactly, plus legacy town implicit flat physics (no macro conversion). Old east seam grade profile still unknown. Elevation/water actual authored local data can now appear in local detail only; canonical rivers/ridges/landmarks and planned corridors stay unchanged. QA-branch-only 3 outdoor/14 interior registry; no live activation until independent tests.

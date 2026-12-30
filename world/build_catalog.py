@@ -124,11 +124,18 @@ def derive(geometry, spec, local_worlds):
         place_id = zone["location_id"]
         parent_id = zone.get("parent_location_id")
         require((place_id is None) != (parent_id is None), f"{id}: use location or parent location")
-        require((place_id or parent_id) in derived_locations, f"{id}: missing zone parent")
-        parent = derived_locations[place_id or parent_id]
+        anchor_id=place_id or parent_id
+        if zone.get("kind")=="interior" and anchor_id in zones:
+            exterior_parent=zones[anchor_id]
+            require(exterior_parent.get("kind")!="interior",f"{id}: floor parent must be exterior")
+            anchor_id=exterior_parent.get("location_id") or exterior_parent.get("parent_location_id")
+        require(anchor_id in derived_locations, f"{id}: missing zone parent")
+        parent = derived_locations[anchor_id]
         pos = world["macro_position"]
         require(coord(pos,bounds) and any(contains(pos,poly) for poly in land), f"{id}: invalid macro anchor")
         require(contains(pos,regions[parent["region_id"]]["polygon"]), f"{id}: zone outside parent region")
+        if zone.get("macro_visibility")=="parent_only":
+            require(place_id is None and zone.get("kind")!="interior" and pos==parent["world_position"],f"{id}: parent-only macro zone must reuse parent anchor")
         if place_id is not None:
             require(parent["world_position"]==pos, f"{id}: zone moved away from canonical settlement")
             parent["status"] = zone["status"]
@@ -148,6 +155,10 @@ def derive(geometry, spec, local_worlds):
                 if k in meta:require(point_local(meta[k],world),f"{id}: invalid {k}")
         else:
             require("interior" not in world,f"{id}: interior must be explicitly catalogued")
+        if world.get("elevation"):
+            e=world["elevation"];s=e.get("spacing_px");nx=e.get("columns");ny=e.get("rows");h=e.get("heights_px",[])
+            require(e.get("datum")=="sea_level_v1" and s==32 and nx==world["width"]//s+1 and ny==world["height"]//s+1 and len(h)==nx*ny,f"{id}: elevation grid dimensions/datum mismatch")
+            require(all(isinstance(v,(int,float)) and math.isfinite(v) and -128<=v<=256 for v in h),f"{id}: invalid height")
         out_zones[id] = {
             **zone, "name":world["name"], "region_id":parent["region_id"],
             "macro_position":pos, "width_px":world["width"], "height_px":world["height"],
@@ -199,6 +210,18 @@ def derive(geometry, spec, local_worlds):
             require(ax+a["width_px"]==bx==seam,"seam grid geometry is not contiguous")
             require(y1-y0>10 and max(ay,by)<=y0<y1<=min(ay+a["height_px"],by+b["height_px"]),"invalid walk corridor")
             require(ay+result[0]["position_px"][1]==by+result[1]["position_px"][1],"guide anchors do not align")
+            wa,wb=local_worlds[a["id"]],local_worlds[b["id"]]
+            if wa.get("elevation") or wb.get("elevation"):
+                def edge_height(w,origin_y,local_x,global_y):
+                    e=w.get("elevation")
+                    if e is None:return 0 # explicit flat legacy local physics; no macro claim
+                    s=e["spacing_px"];i=int(local_x/s);j=min(e["rows"]-2,int((global_y-origin_y)/s));f=(global_y-origin_y)/s-j
+                    h=e["heights_px"];nx=e["columns"];return h[j*nx+i]*(1-f)+h[(j+1)*nx+i]*f
+                # Every y breakpoint on both grids plus aperture endpoints.
+                ys={y0,y1}
+                for w,o in ((wa,ay),(wb,by)):
+                    if e:=w.get("elevation"):ys.update(o+j*e["spacing_px"] for j in range(e["rows"]) if y0<=o+j*e["spacing_px"]<=y1)
+                require(all(abs(edge_height(wa,ay,wa["width"],y)-edge_height(wb,by,0,y))<=1e-6 for y in ys),"seam local elevation discontinuity")
         out_links.append({**link,"ends":result})
     all_gates={(zid,p["id"]) for zid,pois in registered_pois.items() for p in pois.values() if p["kind"] in ("gate","door","stairs_up","stairs_down") or "target_world" in p}
     require(all_gates==declared,"local gate without catalog link")

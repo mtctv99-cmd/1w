@@ -94,7 +94,10 @@ def room_nav(w,level):
  return {"fixture_colliders":len(fixtures),"free_lattice_nodes":len(nodes),"spawn_connected_nodes":len(reached),"anchors":len(targets)}
 def unchanged(z,b,rooms):
  old=O.get(z);ob=next((x for x in old.get("buildings",[]) if x["id"]==b["id"]),None) if old else None
- return b==ob and all(O.get(r["id"])==r for r in rooms)
+ art="web/assets/building-"+building_key(b)+".png"
+ current=R/art;prior=OLD/art
+ same_art=current.is_file() and prior.is_file() and sha(current)==sha(prior)
+ return b==ob and same_art and all(O.get(r["id"])==r for r in rooms)
 # Actual visible adult silhouette measurement (native 3x4 walking/idle atlas,
 # 32x40 cels used unscaled in ground render; alpha>=32).
 adult=R/"web/assets/swordsman.png"
@@ -140,6 +143,11 @@ for zid,w in W.items():
        check(any(q.get("target_world")==r["id"] for q in dst["pois"]),"ROOM_LINK_NOT_RECIPROCAL",r["id"]+"/"+p["id"],level)
   if new and len(entry)==1:
    p=entry[0];dst=W[p["target_world"]];check(not colliders(w,p["x"],p["y"]) and not colliders(dst,*p["target_spawn"]),"BUILDING_ENTRY_COLLIDER",key,level)
+   exits=[q for r in rooms for q in r["pois"] if q.get("target_world")==zid]
+   check(len(exits)==1,"BUILDING_EXIT_COUNT",key,level)
+   if len(exits)==1:
+    d=math.dist(exits[0]["target_spawn"],[p["x"],p["y"]]);check(d<=34,"RETURN_TOO_FAR_FROM_ENTRY",f"{key}: {d:.2f}px outside actual interaction radius",level)
+    rec["actual_outer_return_distance"]=round(d,2)
    m=measurements.get((zid,bid))
    if not m:issue("P1","DOOR_VISUAL_MEASUREMENT_MISSING",key+" requires independently measured actual PNG opening and final browser adult/door scale proof")
    else:
@@ -150,6 +158,10 @@ for zid,w in W.items():
      with Image.open(art) as im:
       x0,y0,x1,y1=m["door_rect_native"]
       check(0<=x0<x1<=im.width and 0<=y0<y1<=im.height,"DOOR_MEASUREMENT_RANGE",key,level)
+      if m.get("review_method")=="opaque_dark_recess":
+       pixels=list(im.convert("RGBA").crop((x0,y0,x1,y1)).getdata())
+       fraction=sum(alpha>=230 and (.2126*r+.7152*g+.0722*b)<=80 for r,g,b,alpha in pixels)/max(1,len(pixels))
+       check(fraction>=.95,"DOOR_RECESS_NOT_VISIBLE",f"{key}: actual opaque dark region fraction {fraction:.3f}",level)
       # Exact ordinary building renderer: x-2, width w+4, uniform rounded height.
       dw=b["w"]+4;dh=math.floor(im.height*dw/im.width+.5)
       width=(x1-x0)*dw/im.width;height=(y1-y0)*dh/im.height

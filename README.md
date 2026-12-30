@@ -1,6 +1,12 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.17.2
+# 1W — Tu Tiên Sandbox | Alpha 0.18
 
-**Bản chơi thử cục bộ với hai khu vực liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+**Bản chơi thử cục bộ với ba khu vực ngoại cảnh liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+
+## Alpha 0.18 — Thanh Khê Tây Lộ
+- Đi bộ trực tiếp về phía tây Thanh Khê Thôn, không portal. Đường núi, Tĩnh Sơn Hồ (hồ nội địa), Tĩnh Quán và nhà nghỉ có lối đi/vật cản/cửa thật.
+- Độ cao Z từ địa hình dữ liệu cùng datum; đi lên dốc chậm hơn, phi kiếm thấp cao 16 px trên địa hình khô hỗ trợ. Vẫn chưa mở biển hoặc bay qua mặt nước/vách không có chỗ hạ cánh.
+- Cảnh dùng ảnh pixel đã tạo, ground chiếu theo cao độ và bake lossless, từng chunk tải đúng phạm vi. Lưu XY cũ giữ nguyên.
+- Giữ đầy đủ Lướt giữ-thả Alpha 0.16, điều khiển, kỹ năng và tiến trình trước đó.
 
 ## Chạy game (Windows / Linux / macOS)
 

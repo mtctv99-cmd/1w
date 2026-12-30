@@ -36,17 +36,81 @@ def terrain(x,y):
     # Lodging and temple share one elevation terrace, continuous overlap.
     ds=[]
     for terrace in (D['temple_terrace'],D['lodging_terrace']):
-        x0,y0,w,h0=terrace['flat_bounds'];ds.append(math.hypot(max(x0-x,0,x-x0-w),max(y0-y,0,y-y0-h0)))
+        for rect in [terrace['flat_bounds']]+terrace.get('retained_flat_bounds',[]):
+            x0,y0,w,h0=rect;ds.append(math.hypot(max(x0-x,0,x-x0-w),max(y0-y,0,y-y0-h0)))
     factor=smooth(min(ds)/96);h=28*(1-factor)+h*factor
-    lake=D['lake'];d=signed_dist(x,y,lake['outline']);lev=lake['level_px']
+    lake=D['lake'];d=signed_dist(x,y,lake.get('bed_control_outline',lake['outline']));lev=lake['level_px']
     if d<=0:h=max(4,lev+d*.10)
     elif d<160:
         f=smooth(d/160);h=lev+(max(lev,h)-lev)*f
     if x>=1216:h=0 # Exact match to implicit flat town at whole shared east edge.
     elif x>1088:h*=smooth((1216-x)/128)
     return round(h,3)
+def segment_hits_cell(a,b,x,y,s):
+    # Liang-Barsky closed intersection. Flatten every touched cell corner,
+    # including edge/corner cases; no interpolation mismatch on the shore.
+    dx=b[0]-a[0];dy=b[1]-a[1];lo,hi=0.,1.
+    for p,q in ((-dx,a[0]-x),(dx,x+s-a[0]),(-dy,a[1]-y),(dy,y+s-a[1])):
+        if p==0:
+            if q<0:return False
+        else:
+            t=q/p
+            if p<0:lo=max(lo,t)
+            else:hi=min(hi,t)
+            if lo>hi:return False
+    return True
+
 def build():
-    return {'datum':D['datum'],'spacing_px':32,'columns':41,'rows':27,'heights_px':[terrain(x,y) for y in range(0,833,32) for x in range(0,1281,32)],'water':[{k:D['lake'][k] for k in ('id','name','level_px','outline')}]}
+    s=32;nx,ny=41,27
+    heights=[terrain(x,y) for y in range(0,833,s) for x in range(0,1281,s)]
+    lake=D['lake'];poly=lake['outline'];level=lake['level_px']
+    if lake.get('bed_control_outline'):
+        old=lake['bed_control_outline']
+        # Preserve the original basin field outside changed wet/dry vertices;
+        # only fix classification transitions and the actual narrow shore shelf.
+        for j in range(ny):
+            for i in range(nx):
+                x,y=i*s,j*s;k=j*nx+i
+                before=signed_dist(x,y,old);after=signed_dist(x,y,poly)
+                if after<=0 and before>0:heights[k]=min(heights[k],level)
+                elif after>0 and before<=0:heights[k]=max(heights[k],level)
+        for j in range(ny-1):
+            for i in range(nx-1):
+                if any(segment_hits_cell(a,b,i*s,j*s,s) for a,b in zip(poly,poly[1:]+poly[:1])):
+                    for dx,dy in ((0,0),(1,0),(0,1),(1,1)):heights[(j+dy)*nx+i+dx]=level
+    if D['lodging_terrace'].get('retained_flat_bounds'):
+        # Local grade-constrained earthworks: constrain the four edge differences
+        # of every grid cell intersecting the altered NW road/spur shoulder.
+        # For bilinear height, each gradient component is a convex interpolation
+        # of those differences / spacing; 7.5px/32 in both axes implies
+        # norm <= .332, not merely longitudinal grade. Exact foundations fixed.
+        roads=[D['road'],next(r for r in D['road_branches'] if r['id']=='rocky_spur')]
+        edges=set();fixed=set();cap=D['road_grade_earthworks']['max_vertex_edge_delta_px']
+        for j in range(ny):
+            for i in range(nx):
+                x,y=i*s,j*s
+                if x>=1216 or any(a<=x<=a+w and b<=y<=b+h for terrace in (D['temple_terrace'],D['lodging_terrace']) for a,b,w,h in [terrace['flat_bounds']]+terrace.get('retained_flat_bounds',[])):
+                    fixed.add(j*nx+i)
+        for j in range(ny-1):
+            for i in range(nx-1):
+                x=(i+.5)*s;y=(j+.5)*s
+                if x>700 or y>420:continue
+                if any(min(segdist(x,y,a,b) for a,b in zip(r['points'],r['points'][1:]))<=r['width_px']/2+math.sqrt(2)*s/2+2 for r in roads):
+                    k=j*nx+i;edges.update(((k,k+1),(k,k+nx),(k+1,k+nx+1),(k+nx,k+nx+1)))
+        for _ in range(1000):
+            worst=0
+            for a,b in sorted(edges):
+                delta=heights[b]-heights[a];excess=abs(delta)-cap
+                if excess<=1e-8:continue
+                worst=max(worst,excess);direction=1 if delta>0 else -1
+                if a in fixed and b in fixed:raise ValueError('conflicting fixed road grades')
+                if a in fixed:heights[b]-=direction*excess
+                elif b in fixed:heights[a]+=direction*excess
+                else:heights[a]+=direction*excess/2;heights[b]-=direction*excess/2
+            if worst<=1e-8:break
+        else:raise ValueError('road grade constraints did not converge')
+        heights=[round(h,3) for h in heights]
+    return {'datum':D['datum'],'spacing_px':s,'columns':nx,'rows':ny,'heights_px':heights,'water':[{k:lake[k] for k in ('id','name','level_px','outline')}]}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
     b=json.dumps(build(),ensure_ascii=False,separators=(',',':'))+'\n';out=P/'tay_lo-elevation.json'

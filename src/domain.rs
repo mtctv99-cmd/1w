@@ -10,6 +10,8 @@ mod world_registry;
 mod chunks;
 #[path="exterior.rs"]
 mod exterior;
+#[path="elevation.rs"]
+mod elevation;
 #[path="progression.rs"]
 mod progression;
 #[path="landscape.rs"]
@@ -92,6 +94,8 @@ pub struct Decor {
     pub radius: f32,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub art_width: Option<f32>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub art_offset_y:Option<f32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub block_size: Option<[f32;2]>,
 }
@@ -216,6 +220,8 @@ pub struct World {
     pub interior: Option<InteriorFloor>,
     #[serde(default,skip_serializing_if="Option::is_none")]
     pub landscape: Option<landscape::FieldLandscape>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub elevation:Option<elevation::ElevationSurface>,
 }
 impl World {
     pub fn load() -> Self {
@@ -227,6 +233,7 @@ impl World {
             .find_map(|(key, json)| (*key == id).then_some(*json))?;
         let world: Self = serde_json::from_str(json).expect("valid world content");
         assert_eq!(world.id, id, "world content ID must match registry");
+        if let Some(e)=&world.elevation { e.validate(world.width,world.height).expect("valid authored elevation"); }
         world.validate_habitats();
         world.validate_ground_patches();
         for m in &world.mobs {
@@ -327,6 +334,7 @@ impl World {
     pub(super) fn blocked_geometry(&self,x:f32,y:f32)->bool {
         let r=5.;
         if !x.is_finite() || !y.is_finite(){return true}
+        if !self.elevation_supports(x,y,elevation::GROUND_GRADE){return true}
         if x + r > self.river.x
             && x - r < self.river.x + self.river.width
             && !self
@@ -1030,6 +1038,7 @@ pub struct State {
     pub player: Player,
     pub storage: storage::StorageView,
     pub traversal:traversal::TraversalView,
+    pub elevation:elevation::ElevationView,
     pub dodge_charge:DodgeChargeView,
     pub mobs: Vec<loot::MobView>,
     pub effects: Vec<Effect>,
@@ -1161,6 +1170,16 @@ impl Game {
                 worlds.insert(world.id.clone(), world);
             }
         }
+        // Validate adjacent authored boundary heights against one fixed datum.
+        // Seam geometry remains the old exact approved horizontal corridor.
+        for &(a,b,x,[low,high]) in world_registry::EXTERIOR_SEAMS {
+            let za=&worlds[a];let zb=&worlds[b];let oa=exterior::origin(a).unwrap().1;let ob=exterior::origin(b).unwrap().1;
+            let mut y=low;
+            while y<=high{
+                assert!((za.ground_z(x-oa[0],y-oa[1])-zb.ground_z(x-ob[0],y-ob[1])).abs()<0.001,"elevation seam mismatch {a}–{b}");
+                y+=1.;
+            }
+        }
         let requested_id = save
             .as_ref()
             .map(|s| s.world_id.as_str())
@@ -1286,6 +1305,7 @@ impl Game {
             player: self.player.clone(),
             storage:self.storage_view(),
             traversal:self.traversal_view(),
+            elevation:self.elevation_view(),
             dodge_charge:self.dodge_charge_view(),
             mobs: self.mobs.iter().map(loot::MobView::from_mob).collect(),
             effects: self.effects.clone(),
@@ -1472,6 +1492,8 @@ impl Game {
     }
     fn try_exterior_step(&mut self,space:&str,global:[f32;2])->bool {
         let Some((target_id,local))=exterior::locate(&self.worlds,space,global) else{return false};
+        if self.player.active_mount()==Some(traversal::MountKind::Horse)
+            && !self.worlds[target_id].elevation_supports(local[0],local[1],elevation::HORSE_GRADE){return false}
         if target_id!=self.world.id {
             let target=self.worlds[target_id].clone();
             let old_origin=exterior::origin(&self.world.id).unwrap().1;
@@ -2718,6 +2740,72 @@ mod tests {
     }
     fn enter_field_by_walk(g:&mut Game){walk_global(g,1096.,281.);assert_eq!(g.world.id,FIELD_ID);}
     fn enter_town_by_walk(g:&mut Game){walk_global(g,955.,281.);assert_eq!(g.world.id,TOWN_ID);}
+
+    // Walk the real authored centreline, using ordinary game commands and
+    // actual simulation ticks; never seed player coordinates along the climb.
+    fn elevation_walk(g:&mut Game,global:[f32;2]){
+        for _ in 0..1600{
+            let p=exterior::to_global(&g.world.id,[g.player.x,g.player.y]).unwrap();
+            let d=[global[0]-p[0],global[1]-p[1]];
+            let len=d[0].hypot(d[1]);
+            if len<0.20{g.command(Command::Input{dx:0.,dy:0.}).unwrap();return;}
+            g.command(Command::Input{dx:d[0],dy:d[1]}).unwrap();
+            g.tick((len/g.movement_speed()).min(0.075));
+        }
+        panic!("stuck at actual terrain walking to {:?}; at {:?} {}",global,[g.player.x,g.player.y],g.world.id)
+    }
+    fn west_route(id:&str)->Vec<[f32;2]>{
+        let data:serde_json::Value=serde_json::from_str(include_str!("../content/tay_lo.json")).unwrap();
+        let route=data["landscape"]["trail_graph"].as_array().unwrap().iter().find(|t|t["id"]==id).unwrap();
+        serde_json::from_value(route["points"].clone()).unwrap()
+    }
+    fn west_global(p:[f32;2])->[f32;2]{[p[0]-1280.,p[1]-135.]}
+    #[test]
+    fn actual_west_road_elevation_continuous_walk_save_and_descend(){
+        let mut g=Game::new(World::load(),None);
+        assert_eq!(g.snapshot().elevation.ground_z_px,0.);
+        elevation_walk(&mut g,[519.,281.]);elevation_walk(&mut g,[24.,281.]);
+        assert!(g.command(Command::Interact).is_err(),"road boundary is not a portal");
+        elevation_walk(&mut g,[-24.,281.]);
+        assert_eq!(g.world.id,"thanh_khe_tay_lo");
+        assert_eq!(g.snapshot().elevation.ground_z_px,0.);
+        let path=west_route("tay_lo_main");
+        for p in path.iter().skip(1){elevation_walk(&mut g,west_global(*p));}
+        let top=g.snapshot();assert!(top.elevation.ground_z_px>25.&&top.elevation.landable);
+        assert_eq!(top.elevation.player_z_px,top.elevation.ground_z_px);
+        let mut g=Game::new(World::load(),Some(g.save_data()));
+        assert_eq!(g.snapshot().elevation.ground_z_px,top.elevation.ground_z_px);
+        assert_eq!(g.snapshot().exterior.unwrap().player_global,top.exterior.unwrap().player_global);
+        for p in path.iter().rev().skip(1){elevation_walk(&mut g,west_global(*p));}
+        elevation_walk(&mut g,[24.,281.]);assert_eq!(g.world.id,TOWN_ID);
+        assert_eq!(g.snapshot().elevation.ground_z_px,0.);
+    }
+    #[test]
+    fn actual_west_elevation_flight_clearance_landing_and_water_collision(){
+        use traversal::MountKind;
+        let mut g=Game::new(World::load_id("thanh_khe_tay_lo").unwrap(),None);
+        // Existing owned-sword save fixture; actual equip/mount/input/dismount
+        // commands still perform their normal ownership and energy validation.
+        g.player.realm=2;g.give("flying_sword",1).unwrap();
+        g.command(Command::EquipMount{mount:MountKind::FlyingSword}).unwrap();
+        g.command(Command::Mount).unwrap();
+        assert_eq!(g.snapshot().elevation.clearance_px,16.);
+        let path=west_route("tay_lo_main");
+        for p in path.iter().skip(1).take(3){elevation_walk(&mut g,west_global(*p));}
+        let s=g.snapshot();
+        assert_eq!(s.traversal.mode,"flying_sword");assert!(s.elevation.ground_z_px>0.);
+        assert!((s.elevation.player_z_px-s.elevation.ground_z_px-16.).abs()<0.01);
+        let xy=[g.player.x,g.player.y];g.command(Command::Mount).unwrap();
+        assert_eq!([g.player.x,g.player.y],xy);assert_eq!(g.snapshot().elevation.clearance_px,0.);
+        assert!(g.snapshot().elevation.landable);
+        let world=&g.world;let surface=world.elevation.as_ref().unwrap();
+        assert!(surface.water_level(240.,640.,0.).is_some());assert!(world.blocked(240.,640.));
+        assert!((0..world.width as i32).step_by(8).any(|x|(0..world.height as i32).step_by(8).any(|y|surface.grade(x as f32,y as f32)>elevation::GROUND_GRADE&&world.blocked(x as f32,y as f32))),"actual steep ridge is blocked");
+        // Supported low-flight invariant permits safe exhaustion landing.
+        g.player.qi=7.;g.command(Command::Mount).unwrap();
+        step_seconds(&mut g,3.0);assert_eq!(g.snapshot().traversal.mode,"ground");
+        assert!(g.snapshot().elevation.landable);assert_eq!([g.player.x,g.player.y],xy);
+    }
 
     #[test]
     fn seamless_exterior_roundtrip_preserves_coordinates_motion_and_save() {

@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "generation": "OpenAI built-in ImageGen",
+  "projection": "top-down 3/4 south-facing, 16px tile scale",
+  "processing": "lossless original retained; exact crop + nearest-neighbor resize only; no drawn decorative pixels",
+  "sources": {
+    "foothill-architecture-sheet.png": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+    "foothill-elevation-sheet.png": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588"
+  },
+  "entries": [
+    {
+      "id": "building-waystation",
+      "source": "foothill-architecture-sheet.png",
+      "crop": [
+        35,
+        25,
+        778,
+        601
+      ],
+      "size": [
+        112,
+        87
+      ],
+      "pivot": [
+        56,
+        86
+      ],
+      "orientation": "south-front",
+      "placement": "building",
+      "native_width": 112,
+      "footprint": [
+        112,
+        82
+      ],
+      "entry": [
+        0,
+        15
+      ],
+      "status": "next-slice-candidate",
+      "notes": "Roof and front stairs extend beyond depth. Building base y290; POI front south x706,y305 in approved shifted candidate geometry. Never place a door at the roof.",
+      "file": "web/assets/building-waystation.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "sha256": "8f72c99a8032dd406b25541ec8f0f611bbb28b4d229b0c270153f7100414b664",
+      "alpha": true
+    },
+    {
+      "id": "prop-checkpoint-gate",
+      "source": "foothill-architecture-sheet.png",
+      "crop": [
+        883,
+        110,
+        1409,
+        567
+      ],
+      "size": [
+        120,
+        104
+      ],
+      "pivot": [
+        60,
+        103
+      ],
+      "orientation": "east-west span, south-front",
+      "placement": "decor",
+      "native_width": 120,
+      "footprint": null,
+      "entry": [
+        0,
+        0
+      ],
+      "status": "next-slice-candidate",
+      "notes": "Open transparent passage. Never give one full-width collider. Separate post/wall blocks only; art at proposed x706,y344.",
+      "file": "web/assets/prop-checkpoint-gate.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "sha256": "1c0bae6298052a6dd774f8ac97d731396498ea90843cf7787699de7d6930a0e3",
+      "alpha": true,
+      "ground_open_rows": {
+        "80": [
+          36,
+          84
+        ],
+        "81": [
+          36,
+          84
+        ],
+        "82": [
+          36,
+          84
+        ],
+        "83": [
+          37,
+          83
+        ],
+        "84": [
+          37,
+          83
+        ],
+        "85": [
+          37,
+          83
+        ],
+        "86": [
+          37,
+          83
+        ],
+        "87": [
+          37,
+          83
+        ],
+        "88": [
+          37,
+          83
+        ],
+        "89": [
+          37,
+          83
+        ],
+        "90": [
+          37,
+          83
+        ],
+        "91": [
+          37,
+          83
+        ],
+        "92": [
+          37,
+          83
+        ],
+        "93": [
+          37,
+          83
+        ],
+        "94": [
+          37,
+          83
+        ],
+        "95": [
+          37,
+          83
+        ],
+        "96": [
+          37,
+          83
+        ],
+        "97": [
+          37,
+          83
+        ],
+        "98": [
+          37,
+          83
+        ],
+        "99": [
+          37,
+          83
+        ],
+        "100": [
+          37,
+          83
+        ]
+      },
+      "conservative_open_local": [
+        37,
+        83
+      ]
+    },
+    {
+      "id": "prop-retaining-wall-h",
+      "source": "foothill-architecture-sheet.png",
+      "crop": [
+        109,
+        770,
+        711,
+        942
+      ],
+      "size": [
+        64,
+        18
+      ],
+      "pivot": [
+        32,
+        17
+      ],
+      "orientation": "east-west",
+      "placement": "decor",
+      "native_width": 64,
+      "footprint": [
+        64,
+        8
+      ],
+      "status": "next-slice-candidate",
+      "notes": "Foot-line anchor; repeat end-to-end only with authored continuous collision. Partial final segment use art_width proportional with exact block_size.",
+      "file": "web/assets/prop-retaining-wall-h.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "sha256": "84b3b58cbb359d2648bd71350e2451f7f0b0c152c5dc8b8516b99d87bea232d7",
+      "alpha": true
+    },
+    {
+      "id": "prop-retaining-wall-v",
+      "source": "foothill-architecture-sheet.png",
+      "crop": [
+        1078,
+        637,
+        1172,
+        1057
+      ],
+      "size": [
+        14,
+        64
+      ],
+      "pivot": [
+        7,
+        63
+      ],
+      "orientation": "north-south",
+      "placement": "decor",
+      "native_width": 14,
+      "footprint": [
+        14,
+        64
+      ],
+      "status": "next-slice-candidate",
+      "notes": "Visual bottom-center anchor; collider center offset north by 32px. Existing Decor block_size is centered on x,y, so use explicit art offset or separate collider; do NOT place centered block at bottom anchor.",
+      "file": "web/assets/prop-retaining-wall-v.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "sha256": "8740ebd4c2582ea69e5460406852bcee016ff066789f0bb00f59940006dbbe8e",
+      "alpha": true
+    },
+    {
+      "id": "prop-retaining-wall-h-short",
+      "source": "foothill-architecture-sheet.png",
+      "crop": [
+        109,
+        770,
+        410,
+        942
+      ],
+      "size": [
+        32,
+        18
+      ],
+      "pivot": [
+        16,
+        17
+      ],
+      "orientation": "east-west",
+      "placement": "decor",
+      "native_width": 32,
+      "footprint": [
+        32,
+        8
+      ],
+      "status": "next-slice-candidate",
+      "notes": "Exact left half of source long wall: no stretching, close remainder in perimeter.",
+      "file": "web/assets/prop-retaining-wall-h-short.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "sha256": "4dd5d9cfd50c87dbcdf91b8ec41ead5d509f7bf9f52d3e82f14a440f62507480",
+      "alpha": true
+    },
+    {
+      "id": "prop-retaining-wall-v-short",
+      "source": "foothill-architecture-sheet.png",
+      "crop": [
+        1078,
+        637,
+        1172,
+        847
+      ],
+      "size": [
+        14,
+        32
+      ],
+      "pivot": [
+        7,
+        31
+      ],
+      "orientation": "north-south",
+      "placement": "decor",
+      "native_width": 14,
+      "footprint": [
+        14,
+        32
+      ],
+      "status": "next-slice-candidate",
+      "notes": "Exact north half of source long wall, bottom anchor. Collider center offset north by 16px.",
+      "file": "web/assets/prop-retaining-wall-v-short.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "sha256": "b0286972bdff0e3970708dda8fea0879f2a3a9d804133cdc3f26793594cecd04",
+      "alpha": true
+    },
+    {
+      "id": "prop-stone-stairs",
+      "source": "foothill-elevation-sheet.png",
+      "crop": [
+        104,
+        90,
+        531,
+        414
+      ],
+      "size": [
+        48,
+        36
+      ],
+      "pivot": [
+        24,
+        35
+      ],
+      "orientation": "ascending north",
+      "placement": "decor",
+      "native_width": 48,
+      "footprint": null,
+      "entry": [
+        0,
+        0
+      ],
+      "status": "future-height-authority-only",
+      "notes": "Only use after authoritative stair traversal and upper/lower connected surfaces. Art alone does not raise altitude.",
+      "file": "web/assets/prop-stone-stairs.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "sha256": "ece14ebece1bdd02d8ed8ac02eab123df852461f2c6eda1fe8e734229379c9ce",
+      "alpha": true
+    },
+    {
+      "id": "prop-retaining-ledge-h",
+      "source": "foothill-elevation-sheet.png",
+      "crop": [
+        660,
+        157,
+        1244,
+        411
+      ],
+      "size": [
+        64,
+        28
+      ],
+      "pivot": [
+        32,
+        27
+      ],
+      "orientation": "east-west south-facing cliff",
+      "placement": "decor",
+      "native_width": 64,
+      "footprint": null,
+      "status": "future-height-authority-only",
+      "notes": "Physical edge/occlusion must follow actual heightfield/collider; not a climbable slope until Rust supports it.",
+      "file": "web/assets/prop-retaining-ledge-h.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "sha256": "9a612301bdc5fb7742fb3e91623eabf583d250882eaaa515adb0960df2f7f003",
+      "alpha": true
+    },
+    {
+      "id": "building-watchtower",
+      "source": "foothill-elevation-sheet.png",
+      "crop": [
+        143,
+        514,
+        509,
+        1156
+      ],
+      "size": [
+        58,
+        102
+      ],
+      "pivot": [
+        29,
+        101
+      ],
+      "orientation": "south-front",
+      "placement": "building",
+      "native_width": 58,
+      "footprint": [
+        52,
+        42
+      ],
+      "entry": [
+        0,
+        14
+      ],
+      "status": "future-fortification-kit",
+      "notes": "Keep roof occlusion separate from low physical base. No playable watchtower until real interior or interaction exists.",
+      "file": "web/assets/building-watchtower.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "sha256": "96912c82b459dc52a2e050a967c6f9094c5a3bc1701987b785351280b3b35909",
+      "alpha": true
+    },
+    {
+      "id": "prop-foothill-rock-outcrop",
+      "source": "foothill-elevation-sheet.png",
+      "crop": [
+        749,
+        871,
+        1147,
+        1065
+      ],
+      "size": [
+        40,
+        20
+      ],
+      "pivot": [
+        20,
+        19
+      ],
+      "orientation": "south-front",
+      "placement": "decor",
+      "native_width": 40,
+      "footprint": [
+        27,
+        10
+      ],
+      "status": "next-slice-optional",
+      "notes": "Low rock, block the visible base only; use authored coordinates outside path/pond.",
+      "file": "web/assets/prop-foothill-rock-outcrop.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "sha256": "9a5e8e0b8d2a3141869adc571ecaa04541787851fef46ba08c321cb009d3c105",
+      "alpha": true
+    }
+  ]
+}

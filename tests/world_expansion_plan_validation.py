@@ -58,7 +58,29 @@ class Plan(unittest.TestCase):
             x,y,w,h=t['flat_bounds']
             for xx in range(x,x+w+1,8):
                 for yy in range(y,y+h+1,8):self.assertAlmostEqual(sample(xx,yy),28)
+            bx,by,bw,bh=t['building_bounds'];door=t['entrance_px']
+            self.assertTrue(x<=bx<bx+bw<=x+w and y<=by<by+bh<=y+h)
+            self.assertAlmostEqual(sample(*door),28)
+            for xx in range(bx,bx+bw+1):
+                for yy in range(by,by+bh+1):self.assertAlmostEqual(sample(xx,yy),28)
         print('actual path center+edge sampled max grade',max_grade)
+        # Analytic bilinear gradient norm across complete road width, not
+        # just longitudinal center/edges. This catches transverse steepness.
+        max_norm=0
+        for path in [D['road']]+D['road_branches']:
+            for a,b in zip(path['points'],path['points'][1:]):
+                length=math.dist(a,b);dx=(b[0]-a[0])/length;dy=(b[1]-a[1])/length
+                for step in range(math.ceil(length)+1):
+                    q=min(step,length)
+                    for off in range(-path['width_px']//2,path['width_px']//2+1):
+                        x=a[0]+dx*q-dy*off;y=a[1]+dy*q+dx*off
+                        if not(0<=x<=1280 and 0<=y<=832):continue
+                        i=min(NX-2,int(x/S));j=min(NY-2,int(y/S));u=x/S-i;v=y/S-j
+                        h0=H[j*NX+i];h1=H[j*NX+i+1];h2=H[(j+1)*NX+i];h3=H[(j+1)*NX+i+1]
+                        gx=((h1-h0)*(1-v)+(h3-h2)*v)/S;gy=((h2-h0)*(1-u)+(h3-h1)*u)/S
+                        norm=math.hypot(gx,gy);max_norm=max(max_norm,norm)
+                        self.assertLessEqual(norm,.35+1e-8,f'{path["id"]} analytic road grade norm')
+        print('actual analytic full road width gradient norm',max_norm)
     def test_water_bed(self):
         lake=E['water'][0];poly=lake['outline'];level=lake['level_px'];count=0
         for x in range(0,1281,4):
@@ -69,6 +91,30 @@ class Plan(unittest.TestCase):
         for a,b in zip(poly,poly[1:]+poly[:1]):
             n=math.ceil(math.dist(a,b)/4)
             for i in range(n+1):self.assertAlmostEqual(sample(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n),level)
+        if D['lake'].get('bed_control_outline'):
+            # Independently split each boundary segment at every grid line.
+            # Every crossed cell is a z=water-level bilinear plane, proving
+            # the entire diagonal shore (not just sampled vertices) exact.
+            for a,b in zip(poly,poly[1:]+poly[:1]):
+                ts={0.,1.}
+                for axis in (0,1):
+                    delta=b[axis]-a[axis]
+                    if delta:
+                        for k in range(0, max(1280,832)+1,S):
+                            t=(k-a[axis])/delta
+                            if 0<t<1:ts.add(t)
+                ordered=sorted(ts)
+                for lo,hi in zip(ordered,ordered[1:]):
+                    t=(lo+hi)/2;x=a[0]+(b[0]-a[0])*t;y=a[1]+(b[1]-a[1])*t;i=int(x/S);j=int(y/S)
+                    self.assertEqual({H[(j+dy)*NX+i+dx] for dx,dy in ((0,0),(1,0),(0,1),(1,1))},{level})
+                for t in ordered:self.assertAlmostEqual(sample(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t),level)
+            wet=dry=0
+            for y in range(480,785,2):
+                for x in range(80,401,2):
+                    if inside_or_boundary((x,y),poly):self.assertLessEqual(sample(x,y),level+1e-6);wet+=1
+                    elif min(segment_distance((x,y),a,b) for a,b in zip(poly,poly[1:]+poly[:1]))<=12:
+                        self.assertGreaterEqual(sample(x,y),level-1e-6);dry+=1
+            print('organic continuous shelf, wet/dry samples',wet,dry)
         self.assertIsNone(D['lake']['outflow']);self.assertIsNone(D['lake']['macro_basin_ref'])
         print('actual lake samples',count)
 if __name__=='__main__':unittest.main()

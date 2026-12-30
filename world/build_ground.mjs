@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import {createRequire} from 'node:module';
 import {drawStaticOutdoorGround,outdoorAssetFiles} from '../web/outdoor-ground.js';
+import {warpPixels,projectedBounds} from '../web/elevation.js';
 const require=createRequire(import.meta.url);
 const {createCanvas,loadImage,DOMMatrix,ImageData}=require('@napi-rs/canvas');
 const sharp=require("sharp");
@@ -19,7 +20,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(root,'web/ground'),revisionFile=path.join(root,'client/ground-render-revision.ts');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=p=>JSON.parse(fs.readFileSync(p));
-const sourceFiles=['client/outdoor-ground.ts','client/natural-terrain.ts'];
+const sourceFiles=['client/outdoor-ground.ts','client/natural-terrain.ts','client/elevation.ts'];
 const inputs=sourceFiles.map(file=>[file,hash(fs.readFileSync(path.join(root,file)))]);
 for(const file of [...new Set(Object.values(outdoorAssetFiles))].sort()){
  const name='web/assets/'+file;inputs.push([name,hash(fs.readFileSync(path.join(root,name)))]);
@@ -48,20 +49,30 @@ for(const zone of index.zones.filter(z=>z.space_id&&!z.interior)){
   const chunk=JSON.parse(raw),[l,t,r,b]=entry.bounds_px,w=r-l,h=b-t;
   const relative=zone.zone_id+'/'+entry.cx+'_'+entry.cy+'.webp';
   const file=path.join(output,relative);
-  const descriptor={zone_id:zone.zone_id,cx:entry.cx,cy:entry.cy,source_revision:zone.source_revision,chunk_sha256:entry.sha256,renderer_revision:rendererRevision,encoding:"webp-lossless",path:relative,width_px:w,height_px:h};
+  const projected=zone.elevation?projectedBounds(zone.elevation,entry.bounds_px):null;
+  const height=projected?.height??h;
+  const descriptor={zone_id:zone.zone_id,cx:entry.cx,cy:entry.cy,source_revision:zone.source_revision,chunk_sha256:entry.sha256,renderer_revision:rendererRevision,encoding:"webp-lossless",path:relative,width_px:w,height_px:height,...(projected?{projected_top_px:projected.top}:{})};
   let raster=null;
   if(!check||verify){
    const started=performance.now();
    raster=createCanvas(w,h);const ctx=raster.getContext('2d');
    ctx.imageSmoothingEnabled=false;ctx.translate(-l,-t);
    drawStaticOutdoorGround(ctx,chunk,zone,origin,art);
+   if(projected){
+     const original=ctx.getImageData(0,0,w,h).data;
+     const result=warpPixels(zone.elevation,entry.bounds_px,original);
+     assert.equal(result.top,projected.top);assert.equal(result.height,height);
+     raster=createCanvas(w,height);raster.getContext("2d").putImageData(new ImageData(result.rgba,w,height),0,0);
+   }
    maxMs=Math.max(maxMs,performance.now()-started);
   }
   if(!check){
    fs.mkdirSync(path.dirname(file),{recursive:true});
-   const rgba=raster.getContext("2d").getImageData(0,0,w,h).data;
-   assert(rgba.every((v,i)=>i%4!==3||v===255),"Entire exterior ground layer is opaque");
-   const encoded=await sharp(Buffer.from(rgba),{raw:{width:w,height:h,channels:4}}).removeAlpha().webp({lossless:true,effort:6}).toBuffer();
+   const rgba=raster.getContext("2d").getImageData(0,0,w,height).data;
+   assert(rgba.every((v,i)=>i%4!==3||v===255||(projected&&v===0)),"Exterior alpha is opaque or outside projected ground");
+   let encoder=sharp(Buffer.from(rgba),{raw:{width:w,height,channels:4}});
+   if(!projected)encoder=encoder.removeAlpha();
+   const encoded=await encoder.webp({lossless:true,effort:6}).toBuffer();
    fs.writeFileSync(file,encoded);
   }
   const encoded=fs.readFileSync(file);
@@ -71,14 +82,14 @@ for(const zone of index.zones.filter(z=>z.space_id&&!z.interior)){
    assert.deepEqual(old,item,'stale/corrupt ground record '+relative);
   }
   const decoded=await loadImage(encoded);
-  assert.equal(decoded.width,w);assert.equal(decoded.height,h);
+  assert.equal(decoded.width,w);assert.equal(decoded.height,height);
   if(raster){
-   const actual=createCanvas(w,h),ac=actual.getContext('2d');ac.drawImage(decoded,0,0);
-   const fresh=raster.getContext('2d').getImageData(0,0,w,h).data,restored=ac.getImageData(0,0,w,h).data;
+   const actual=createCanvas(w,height),ac=actual.getContext('2d');ac.drawImage(decoded,0,0);
+   const fresh=raster.getContext('2d').getImageData(0,0,w,height).data,restored=ac.getImageData(0,0,w,height).data;
    assert.equal(Buffer.compare(Buffer.from(fresh),Buffer.from(restored)),0,'lossless baked RGBA '+relative);
-   checkedPixels+=w*h;
+   checkedPixels+=w*height;
   }
-  descriptors.push(item);bytes+=item.bytes;rawBytes+=w*h*4;chunkJsonBytes+=raw.length;
+  descriptors.push(item);bytes+=item.bytes;rawBytes+=w*height*4;chunkJsonBytes+=raw.length;
  }
 }
 const manifest={schema_version:1,renderer_revision:rendererRevision,source_method:'shared outdoor-ground.ts + actual generated art + real Canvas2D, lossless WebP',renderer_inputs:inputs,entries:descriptors};

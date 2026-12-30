@@ -26,7 +26,7 @@ for level in tiles['levels']:
 from build_local_atlas import build as build_local_atlas
 local_path=p/'../../web/local-atlas.json'
 local_path.write_text(json.dumps(build_local_atlas(),ensure_ascii=False,separators=(',',':'))+'\n')
-local_meta={'sha256':hashlib.sha256(local_path.read_bytes()).hexdigest(),'chunk_manifest_sha256':json.loads(local_path.read_text())['chunk_manifest_sha256']}
+local_meta={'sha256':hashlib.sha256(local_path.read_bytes()).hexdigest(),'chunk_manifest_sha256':json.loads(local_path.read_text())['chunk_manifest_sha256'],'zone_ids':[z['id'] for z in json.loads(local_path.read_text())['zones']]}
 loader=(p/'tile-layer.mjs').read_text().replace('export function ', 'function ').replace('export class ', 'class ')
 const=lambda n,v:f'const {n}={json.dumps(v,ensure_ascii=False,separators=(",",":"))};\n'
 geometry=(p/'atlas-geometry.js').read_text()

@@ -87,6 +87,8 @@ class Master(unittest.TestCase):
         self.assertEqual(a['sides'][1]['local_corridor_y'],[401,431]);self.assertIsNone(a['grade_profile'])
         self.assertEqual(loc['thanh_khe_thon']['world_position'],[6300,4100])
         self.assertEqual(loc['thanh_ha']['world_position'],[6100,3940]);self.assertEqual(loc['van_lac']['world_position'],[5720,3740])
-        self.assertEqual(len(M['hierarchy']['outdoor_zone_ids']),2)
+        self.assertEqual(len(M['hierarchy']['outdoor_zone_ids']),3 if (ROOT/'content/tay_lo.json').exists() else 2)
+        if len(M['local_alignment'])==2:
+            west=next(l for l in M['local_alignment'] if l['link_id']=='thanh_khe_west');self.assertEqual((west['global_seam_x'],west['global_corridor_y']),(0,[266,296]));self.assertTrue(all(z==0 for _,z in west['edge_height_profile']['samples_global_y_z']))
         self.assertFalse(M['hierarchy']['private_spaces_are_macro_markers'])
 if __name__=='__main__':unittest.main()

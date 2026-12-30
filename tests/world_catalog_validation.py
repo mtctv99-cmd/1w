@@ -26,13 +26,31 @@ class CatalogValidation(unittest.TestCase):
         self.assertEqual(places["thanh_khe_thon"]["parent_location_id"],"thanh_ha")
         self.assertEqual(places["thanh_ha"]["parent_location_id"],"van_lac")
         self.assertEqual(places["van_lac"]["starting_country_id"],"dai_chu_quoc")
-        self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},{"thanh_khe_thon","thanh_khe_ngoai_vuc","thanh_khe_tea_ground","thanh_khe_tea_second","thanh_khe_tea_attic","thanh_khe_home_a_ground","thanh_khe_home_b_ground","thanh_khe_home_c_ground","thanh_khe_home_d_ground","thanh_khe_home_e_ground","thanh_khe_home_f_ground","thanh_khe_apothecary_ground","thanh_khe_forge_ground","thanh_khe_sect_shrine_ground"})
-        self.assertEqual(len(out["links"]),13)
+        expected={"thanh_khe_thon","thanh_khe_ngoai_vuc","thanh_khe_tea_ground","thanh_khe_tea_second","thanh_khe_tea_attic","thanh_khe_home_a_ground","thanh_khe_home_b_ground","thanh_khe_home_c_ground","thanh_khe_home_d_ground","thanh_khe_home_e_ground","thanh_khe_home_f_ground","thanh_khe_apothecary_ground","thanh_khe_forge_ground","thanh_khe_sect_shrine_ground"}
+        west=next((z for z in out["zones"] if z["id"]=="thanh_khe_tay_lo" and z["status"]=="active"),None)
+        if west:
+            expected.update({"thanh_khe_tay_lo","thanh_khe_tay_lo_tinh_quan_ground","thanh_khe_tay_lo_guest_ground"})
+            self.assertEqual(west["macro_visibility"],"parent_only")
+            self.assertEqual(west["macro_position"],places["thanh_khe_thon"]["world_position"])
+            self.assertEqual(west["exterior_origin_px"],[-1280,-135])
+            self.assertEqual(len(out["links"]),16)
+        else:self.assertEqual(len(out["links"]),13)
+        self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},expected)
         self.assertEqual(out["links"][0]["travel_mode"],"walk_seam")
         self.assertEqual(out["links"][0]["ends"][0]["target_spawn_px"],[72,416])
         self.assertEqual(out["links"][0]["ends"][1]["target_spawn_px"],[955,281])
         for path, data in module.outputs().items():
             self.assertEqual(path.read_bytes(), data, f"stale {path.relative_to(ROOT)}")
+
+    def test_rejects_west_height_discontinuity_and_macro_anchor(self):
+        if "thanh_khe_tay_lo" not in self.maps:self.skipTest("west candidate not active")
+        self.maps["thanh_khe_tay_lo"]["macro_position"]=[6301,4100]
+        with self.assertRaisesRegex(ValueError,"parent-only macro"):
+            self.derive()
+        self.maps["thanh_khe_tay_lo"]["macro_position"]=[6300,4100]
+        e=self.maps["thanh_khe_tay_lo"]["elevation"];e["heights_px"][13*e["columns"]+e["columns"]-1]=1
+        with self.assertRaisesRegex(ValueError,"elevation discontinuity"):
+            self.derive()
 
     def test_rejects_stair_skip_and_cross_building(self):
         self.spec["zones"][3]["floor"]=4

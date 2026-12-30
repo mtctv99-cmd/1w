@@ -1,3 +1,4 @@
+import { projectedBounds } from "./elevation.js";
 import { GROUND_RENDER_REVISION } from "./ground-render-revision.js";
 import { globalChunkKey } from "./chunk-stream.js";
 /** Shared render policy: a healthy requested derivative must finish loading
@@ -9,11 +10,31 @@ const MAX_RASTER_BYTES = 4 * 1024 * 1024;
 const hex = (a) => Array.from(new Uint8Array(a)).map(x => x.toString(16).padStart(2, "0")).join("");
 const sha256 = (a) => crypto.subtle.digest("SHA-256", a).then(hex);
 const validHash = (s) => /^[a-f0-9]{64}$/.test(s);
+const projectedByZone = new WeakMap();
+function expectedProjection(p, z) {
+    if (!z.elevation)
+        return null;
+    let m = projectedByZone.get(z);
+    if (!m) {
+        m = new Map();
+        projectedByZone.set(z, m);
+    }
+    const k = p.cx + ',' + p.cy;
+    let v = m.get(k);
+    if (!v) {
+        v = projectedBounds(z.elevation, p.bounds_px);
+        m.set(k, v);
+    }
+    return v;
+}
 export function matchingRaster(entry, placed, zone) {
+    const projected = expectedProjection(placed, zone);
     return !!entry && entry.zone_id === placed.zone_id && entry.cx === placed.cx && entry.cy === placed.cy
         && entry.source_revision === zone.source_revision && entry.chunk_sha256 === placed.sha256
         && entry.renderer_revision === GROUND_RENDER_REVISION
-        && entry.width_px === placed.bounds_px[2] - placed.bounds_px[0] && entry.height_px === placed.bounds_px[3] - placed.bounds_px[1]
+        && entry.width_px === placed.bounds_px[2] - placed.bounds_px[0]
+        && entry.height_px === (projected?.height ?? (placed.bounds_px[3] - placed.bounds_px[1]))
+        && entry.projected_top_px === projected?.top
         && entry.encoding === "webp-lossless" && entry.path === placed.zone_id + "/" + placed.cx + "_" + placed.cy + ".webp"
         && Number.isInteger(entry.bytes) && entry.bytes > 0 && entry.bytes <= MAX_RASTER_BYTES && validHash(entry.sha256);
 }
@@ -57,6 +78,7 @@ export class GroundRasterStream {
     get decodedBytes() { let n = 0; for (const im of this.images.values())
         n += im.width * im.height * 4; return n; }
     get(key) { return this.images.get(key); }
+    projectedTop(key) { return this.images.has(key) ? this.descriptors.get(key)?.projected_top_px : undefined; }
     state(key) {
         if (this.images.has(key))
             return "ready";

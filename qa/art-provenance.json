@@ -1,0 +1,145 @@
+{
+  "result": "PIXEL_PROVENANCE_PASS_VISUAL_PENDING",
+  "assets": [
+    {
+      "runtime_path": "web/assets/building-waystation.png",
+      "runtime_sha256": "8f72c99a8032dd406b25541ec8f0f611bbb28b4d229b0c270153f7100414b664",
+      "source_path": "art/source/world-architecture/foothill-architecture-sheet.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-checkpoint-gate.png",
+      "runtime_sha256": "1c0bae6298052a6dd774f8ac97d731396498ea90843cf7787699de7d6930a0e3",
+      "source_path": "art/source/world-architecture/foothill-architecture-sheet.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-retaining-wall-h.png",
+      "runtime_sha256": "84b3b58cbb359d2648bd71350e2451f7f0b0c152c5dc8b8516b99d87bea232d7",
+      "source_path": "art/source/world-architecture/foothill-architecture-sheet.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-retaining-wall-v.png",
+      "runtime_sha256": "8740ebd4c2582ea69e5460406852bcee016ff066789f0bb00f59940006dbbe8e",
+      "source_path": "art/source/world-architecture/foothill-architecture-sheet.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-retaining-wall-h-short.png",
+      "runtime_sha256": "4dd5d9cfd50c87dbcdf91b8ec41ead5d509f7bf9f52d3e82f14a440f62507480",
+      "source_path": "art/source/world-architecture/foothill-architecture-sheet.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-retaining-wall-v-short.png",
+      "runtime_sha256": "b0286972bdff0e3970708dda8fea0879f2a3a9d804133cdc3f26793594cecd04",
+      "source_path": "art/source/world-architecture/foothill-architecture-sheet.png",
+      "source_sha256": "b9480042191c4a61e53d95abac5dc6c68a6928ced8feec42fb79bf3ff91c02bd",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-stone-stairs.png",
+      "runtime_sha256": "ece14ebece1bdd02d8ed8ac02eab123df852461f2c6eda1fe8e734229379c9ce",
+      "source_path": "art/source/world-architecture/foothill-elevation-sheet.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-retaining-ledge-h.png",
+      "runtime_sha256": "9a612301bdc5fb7742fb3e91623eabf583d250882eaaa515adb0960df2f7f003",
+      "source_path": "art/source/world-architecture/foothill-elevation-sheet.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/building-watchtower.png",
+      "runtime_sha256": "96912c82b459dc52a2e050a967c6f9094c5a3bc1701987b785351280b3b35909",
+      "source_path": "art/source/world-architecture/foothill-elevation-sheet.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-foothill-rock-outcrop.png",
+      "runtime_sha256": "9a5e8e0b8d2a3141869adc571ecaa04541787851fef46ba08c321cb009d3c105",
+      "source_path": "art/source/world-architecture/foothill-elevation-sheet.png",
+      "source_sha256": "125e4bfe65dd339066949aca2cb525f634bcfde4e349ac07ec48b394f2ec3588",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/prop-checkpoint-gate-low.png",
+      "runtime_sha256": "1ebc711b2442b4b736f5663d1185ff246cfcfe4372a2dc25bf00f0bffabbd543",
+      "source_path": "art/source/world-architecture/low-checkpoint-gate-source.png",
+      "source_sha256": "03cd68767ef815de083e757f9931381e388e706c9390c83aa5b6e80883dfbfde",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/building-waystation-proportional.png",
+      "runtime_sha256": "d6a7e5e38f38d33b8d1f199b6f94177951393349fe59b159956c381591ecb9cb",
+      "source_path": "art/source/world-architecture-proportional/waystation-proportional-source.png",
+      "source_sha256": "78b282a5b8bef09102e6988ca2b5764427fa7b7b26929e83ae523fd9056f6404",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/building-guest-house-west-proportional.png",
+      "runtime_sha256": "28ddfad51ed0c5dec50784126c79c28852ffe630b256bd8c6ac6de1dd68c408f",
+      "source_path": "art/source/world-architecture-proportional/lodge-proportional-door-edited.png",
+      "source_sha256": "f5a35d764c94c3c70db844049f0d893fffc9f9eef5ed484749fab0d54f1e9e6c",
+      "review_scope": "source_hash_pixel_provenance_only",
+      "placement_visual_status": "pending_actual_browser_review"
+    }
+  ],
+  "details": {
+    "checkpoint_gate": {
+      "open_width_px": 46,
+      "checked_rows": 21,
+      "orientation": "east-west span, south-front",
+      "actual_collider_and_placement": "pending scene/browser"
+    },
+    "declared_orientation": {
+      "building-waystation": "south-front",
+      "prop-checkpoint-gate": "east-west span, south-front",
+      "prop-retaining-wall-h": "east-west",
+      "prop-retaining-wall-v": "north-south",
+      "prop-retaining-wall-h-short": "east-west",
+      "prop-retaining-wall-v-short": "north-south",
+      "prop-stone-stairs": "ascending north",
+      "prop-retaining-ledge-h": "east-west south-facing cliff",
+      "building-watchtower": "south-front",
+      "prop-foothill-rock-outcrop": "south-front"
+    },
+    "low_checkpoint_gate": {
+      "open_width_px": 46,
+      "checked_rows": 21,
+      "orientation": "east-west span, south-front",
+      "size": [
+        120,
+        60
+      ],
+      "pivot": [
+        60,
+        59
+      ],
+      "reference_sha256": "1c0bae6298052a6dd774f8ac97d731396498ea90843cf7787699de7d6930a0e3",
+      "actual_collider_and_placement": "approved root preview; integrated scene/browser recheck pending"
+    }
+  },
+  "errors": []
+}

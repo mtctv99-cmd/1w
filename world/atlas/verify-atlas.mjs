@@ -22,6 +22,8 @@ assert.deepEqual(JSON.parse(JSON.stringify(api.canonicalLand)),[source.continent
 assert.equal(api.canonicalLand.length,11);
 assert.equal(api.locations.length,20);
 assert.equal(api.active.length,2);
+assert.equal(api.playableZones.length,catalogSource.zones.filter(z=>z.kind!=="interior"&&z.floor==null&&z.status==="active").length);
+assert(!api.locations.some(l=>l.id==="thanh_khe_tay_lo"),"parent-only local exterior never adds macro landmark");
 for(const z of catalogSource.zones.filter(z=>z.kind==="interior"||z.interior||z.floor!=null)){
   assert(!api.locations.some(l=>l.id===z.id),"interior never becomes macro marker");
   assert(!api.active.some(l=>l.id===z.id),"interior never counted as macro playable zone");

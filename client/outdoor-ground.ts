@@ -194,6 +194,29 @@ function drawOutdoorTerrain() {
   naturalTerrainPainter.draw(bc,townTerrain.naturalEarth,128,rect,origin,terrainMask(rect,origin,dirt,ROAD_CORE_MASK));
   naturalTerrainPainter.draw(bc,townTerrain.stone,64,rect,origin,terrainMask(rect,origin,paved,ROAD_CORE_MASK));
 
+  // The exact authoritative water polygon, same generated water texture.
+  // Water level in elevation projection is a flat authored surface.
+  for(const w of zone.elevation?.water??[]){
+    const outline=()=>{w.outline.forEach(([px,py],i)=>i?bc.lineTo(px,py):bc.moveTo(px,py));bc.closePath()};
+    // Actual generated earth and bank sprites only on the dry side of
+    // the authoritative lake outline. No altered water or walk collision.
+    bc.save();bc.beginPath();bc.rect(0,0,world.width,world.height);outline();bc.clip("evenodd");
+    bc.beginPath();outline();bc.strokeStyle=earth;bc.lineWidth=16;bc.lineJoin="round";bc.stroke();
+    const bank=townTerrain.bank,area=w.outline.reduce((sum,a,i)=>{const b=w.outline[(i+1)%w.outline.length];return sum+a[0]*b[1]-a[1]*b[0]},0);
+    if(bank?.complete&&bank.naturalWidth)for(let i=0;i<w.outline.length;i++){
+      const a=w.outline[i],b=w.outline[(i+1)%w.outline.length],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+      const n=Math.max(1,Math.round(len/24)),outX=Math.sign(area)*dy/len,outY=-Math.sign(area)*dx/len;
+      for(let j=0;j<n;j++){
+        const t=(j+.5)/n,x=a[0]+dx*t,y=a[1]+dy*t;
+        if(x<chunk.bounds_px[0]-26||x>chunk.bounds_px[2]+26||y<chunk.bounds_px[1]-26||y>chunk.bounds_px[3]+26)continue;
+        const width=14+Math.round(terrainNoise(x+origin[0],y+origin[1],47,137)*4),height=Math.round(width*bank.naturalHeight/bank.naturalWidth);
+        bc.save();bc.translate(x+outX*2,y+outY*2);bc.rotate(Math.atan2(outY,outX));
+        bc.drawImage(bank,-width*.28,-height/2,width,height);bc.restore();
+      }
+    }
+    bc.restore();
+    bc.save();bc.beginPath();outline();bc.fillStyle=water;bc.fill();bc.restore();
+  }
   const { x, width, bridges } = chunk.river;
   // Shore overlays stay close to the true river footprint. Draw over
   // land/paths first, then restore the exact open surface at both bridges.

@@ -1,0 +1,133 @@
+{
+  "id": "thanh_khe_tay_lo_tinh_quan_ground",
+  "name": "Tây Lộ Tĩnh Quán · Điện thờ",
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "width": 144,
+  "height": 128,
+  "tile_size": 16,
+  "spawn": [
+    72,
+    66
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "tay_lo_hall_shelf_left",
+      "kind": "interior-shelf",
+      "x": 36,
+      "y": 60,
+      "radius": 0,
+      "art_width": 32,
+      "block_size": [
+        32,
+        13
+      ]
+    },
+    {
+      "id": "tay_lo_hall_shelf_right",
+      "kind": "interior-shelf",
+      "x": 108,
+      "y": 60,
+      "radius": 0,
+      "art_width": 32,
+      "block_size": [
+        32,
+        13
+      ]
+    },
+    {
+      "id": "tay_lo_hall_rug",
+      "kind": "interior-rug",
+      "x": 72,
+      "y": 76,
+      "radius": 0,
+      "art_width": 40
+    },
+    {
+      "id": "tay_lo_hall_candle_left",
+      "kind": "interior-candle",
+      "x": 42,
+      "y": 82,
+      "radius": 0,
+      "art_width": 16,
+      "block_size": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "tay_lo_hall_candle_right",
+      "kind": "interior-candle",
+      "x": 102,
+      "y": 82,
+      "radius": 0,
+      "art_width": 16,
+      "block_size": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "tay_lo_hall_door",
+      "kind": "interior-door-open",
+      "x": 72,
+      "y": 111,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "tay_lo_hall_entry_rug",
+      "kind": "interior-rug",
+      "x": 72,
+      "y": 110,
+      "radius": 0,
+      "art_width": 32
+    }
+  ],
+  "pois": [
+    {
+      "id": "tay_lo_hall_altar",
+      "name": "Đài tĩnh tu Tây Lộ",
+      "kind": "altar",
+      "x": 72,
+      "y": 44,
+      "description": "Vận công bằng cùng cơ chế tu luyện thực."
+    },
+    {
+      "id": "tay_lo_tinh_quan_exit",
+      "name": "Ra sân Tĩnh Quán",
+      "kind": "door",
+      "x": 72,
+      "y": 105,
+      "description": "Trở về cửa thật của điện thờ.",
+      "target_world": "thanh_khe_tay_lo",
+      "target_spawn": [
+        706,
+        306
+      ]
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_tay_lo",
+    "building_id": "tay_lo_tinh_quan",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      112,
+      80
+    ],
+    "access": "public_demo"
+  }
+}

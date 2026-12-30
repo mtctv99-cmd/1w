@@ -35,8 +35,8 @@ def local_detail(z,w,polys):
     spawn=[{'id':m['id'],'kind':m['kind'],'position_local_px':[m['x'],m['y']],'habitat_extent':None} for m in w['mobs']]
     return {'zone_id':z['id'],'status':'actual_local_geometry','source':f'content/{z["content_file"]}','macro_anchor':z['macro_position'],'macro_footprint':None,'macro_units_per_local_px':None,
       'exterior_space_id':z.get('space_id'),'exterior_origin_px':z.get('exterior_origin_px'),'local_bounds_px':[0,0,w['width'],w['height']],'tile_px':w['tile_size'],
-      'topography':{'elevation_samples_local':[],'vertical_datum':None,'survey_status':'unknown'},
-      'hydrology':{'river_local':r,'authored_terrain':terrain or None,'macro_basin_reference':terrain.get('west_river',{}).get('macro_basin'),'basin_polygon':None},
+      'topography':{'elevation_samples_local':[],'vertical_datum':w.get('elevation',{}).get('datum'),'survey_status':'authored_local_height' if w.get('elevation') else 'unknown',**({'authored_elevation':w['elevation']} if w.get('elevation') else {})},
+      'hydrology':{'river_local':r,**({'local_water':w['elevation'].get('water',[])} if w.get('elevation') else {}),'authored_terrain':terrain or None,'macro_basin_reference':terrain.get('west_river',{}).get('macro_basin'),'basin_polygon':None},
       'transport':{'paths_local':w['paths'],'road_graph_local':w.get('design',{}).get('road_graph',[]),'bridges':bridges},
       'vegetation':{'tree_points_local':w.get('trees',[]),'typed_plants_local':[{'id':p['id'],'kind':p['kind'],'position_local_px':[p['x'],p['y']]} for p in w.get('props',[]) if p['kind'] in ('tree','pine','cherry','bamboo')],'canopy_coverage':None},
       'habitats_resources':{'resource_nodes_local':resource,'spawn_points_local':spawn,'territory_polygons':[]}}
@@ -93,7 +93,7 @@ def build():
     local_by_id={q['zone_id']:q for q in local}
     seam_audit=[]
     for a in cat['links']:
-        if a.get('travel_mode')!='walk_seam':continue
+        if a.get('travel_mode')!='walk_seam' or a['status']!='active':continue
         p,q=[local_by_id[e['zone_id']] for e in a['ends']]
         # Derive surface edge coverage from authored path rectangles. A small gap
         # here describes art footprint only; server collider authority is separate.
@@ -107,7 +107,22 @@ def build():
                 candidates.append((distance,i))
             gap,ordinal=min(candidates) if candidates else (None,None)
             sides.append({'zone_id':side['zone_id'],'local_seam_x':local_x,'local_corridor_y':local_y,'approach_path_source_ordinal':ordinal,'surface_gap_to_seam_px':gap,'collision_inferred_from_paint':False})
-        seam_audit.append({'link_id':a['id'],'global_seam_x':sy,'global_corridor_y':[lo,hi],'sides':sides,'grade_profile':None,'status':'actual_local_geometry'})
+        entry={'link_id':a['id'],'global_seam_x':sy,'global_corridor_y':[lo,hi],'sides':sides,'grade_profile':None,'status':'actual_local_geometry'}
+        if any(side['topography'].get('authored_elevation') for side in (p,q)):
+            def height(side,y):
+                e=side['topography'].get('authored_elevation')
+                if not e:return 0.0
+                ox,oy=side['exterior_origin_px'];step=e['spacing_px'];nx=e['columns'];j=min(e['rows']-2,int((y-oy)/step));f=(y-oy)/step-j;i=int((sy-ox)/step);h=e['heights_px']
+                return h[j*nx+i]*(1-f)+h[(j+1)*nx+i]*f
+            ys={lo,hi}
+            for side in (p,q):
+                e=side['topography'].get('authored_elevation')
+                if e:
+                    oy=side['exterior_origin_px'][1];ys.update(oy+j*e['spacing_px'] for j in range(e['rows']) if lo<=oy+j*e['spacing_px']<=hi)
+            samples=[[y,height(p,y)] for y in sorted(ys)]
+            if any(abs(z-height(q,y))>1e-6 for y,z in samples):raise ValueError('authored edge elevation discontinuity')
+            entry['edge_height_profile']={'datum':'sea_level_v1','unit':'local_gameplay_px_z','samples_global_y_z':samples,'legacy_flat_side_zone_ids':[side['zone_id'] for side in (p,q) if not side['topography'].get('authored_elevation')],'status':'authored_local_edge_matched_not_macro_survey'}
+        seam_audit.append(entry)
     return {'schema_version':1,'layer_revision':'0.1.0','realm_id':w['id'],'authority_scope':'canonical_references_and_topology_only_not_a_survey_or_playable_map',
       'source_sha256':{p:digest(p) for p in sorted(set(paths))},'coordinate_system':w['coordinate_system'],'macro_to_gameplay_scale':None,'vertical_datum':None,
       'status_definitions':{'canonical_geometry':'approved existing geometry unchanged','canonical_centerline':'approved existing polyline; no measured altitude','derived_topology':'exact geometric relation inferred from canonical coordinates','planned_corridor':'existing proposed sequence; no surveyed road','concept_theme':'canonical descriptive theme; actual coverage unknown','actual_local_geometry':'existing playable content coordinates in local px only','unknown':'no surveyed data; never generate as playable automatically'},
@@ -118,7 +133,7 @@ def build():
       'vegetation':{'status':'concept_theme','regions':[{'region_id':r['id'],'source_description':r['desc'],'surface_domain':THEMES[r['id']][0],'biome_theme_tags':THEMES[r['id']][1],'coverage_polygon':None,'canopy_density':None,'clip_terrestrial_layers_to_canonical_land':True} for r in w['regions']],'unassigned_islands':[a['id'] for a in w['islands'] if a['region_id']=='reserved'],'surveyed_cover_patches':[],'species_map':None},
       'habitat_resources':{'status':'concept_theme','region_theme_tags':[{'region_id':r['id'],'source_description':r['desc'],'theme_tags':THEMES[r['id']][2],'resource_deposit_geometry':None,'habitat_geometry':None,'spawn_distribution':None} for r in w['regions']],'surveyed_habitats':[],'surveyed_deposits':[]},
       'hierarchy':{'canonical_spawn_path':w['spawn']['hierarchy'],'provisional_countries':cat['countries'],'catalog_locations':cat['locations'],'outdoor_zone_ids':[z['id'] for z in exterior],'interior_zone_ids':[z['id'] for z in cat['zones'] if z.get('kind')=='interior' or z.get('floor') is not None],'private_spaces_are_macro_markers':False},
-      'local_detail':{'status':'actual_local_geometry','zones':local,'exterior_walk_links':[a for a in cat['links'] if a.get('travel_mode')=='walk_seam'],'unmapped_local_footprints_remain_null':True,'seam_audit':seam_audit},
+      'local_detail':{'status':'actual_local_geometry','zones':local,'exterior_walk_links':[a for a in cat['links'] if a.get('travel_mode')=='walk_seam' and a['status']=='active'],'unmapped_local_footprints_remain_null':True,'seam_audit':seam_audit},
       'lod_contract':[{'level':0,'scope':'realm_continent','features':['canonical coastline','islands','region labels','ridge and river centerlines','major landmarks'],'render_policy':'existing canonical geometry only'}, {'level':1,'scope':'region_country','features':['landmarks','planned corridor chords','biome theme labels','river topology'],'render_policy':'concept/planned distinguished; no filled authoritative cover/slope'}, {'level':2,'scope':'city_town_village','features':['surveyed elevation contours','real road graph','passes/bridges','forest and habitat polygons'],'render_policy':'show only authored/surveyed layer; unknown remains null'}, {'level':3,'scope':'local_zone_chunk','features':['actual local terrain paths','river and bridge intervals','trees/resource/spawn points'],'render_policy':'existing local coordinates, separate local viewport; no inferred macro footprint'}]}
 
 if __name__=='__main__':

@@ -22,7 +22,7 @@ const LOCAL_ATLAS=(()=>{
       const bytes=await r.arrayBuffer();
       if(globalThis.crypto?.subtle){const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');if(hash!==LOCAL_ATLAS_META.sha256)throw Error('Revision mismatch')}
       const d=JSON.parse(new TextDecoder().decode(bytes));
-      if(d.schema_version!==1||d.space_id!=='thanh_khe_exterior'||d.zones.length!==2||d.macro_scale!==null||d.chunk_manifest_sha256!==LOCAL_ATLAS_META.chunk_manifest_sha256)throw Error('Local map revision mismatch');
+      if(d.schema_version!==1||d.space_id!=='thanh_khe_exterior'||JSON.stringify(d.zones.map(z=>z.id))!==JSON.stringify(LOCAL_ATLAS_META.zone_ids)||d.macro_scale!==null||d.chunk_manifest_sha256!==LOCAL_ATLAS_META.chunk_manifest_sha256)throw Error('Local map revision mismatch');
       data=d;return d;
     }).finally(()=>loading=null);
     return loading;
@@ -38,15 +38,15 @@ const LOCAL_ATLAS=(()=>{
   function clearSelection(){selected=null;detail.textContent='Chạm điểm địa danh để xem tên · chỉ hiển thị địa hình tĩnh đã xây.'}
   function close(){if(panel.hidden)return;epoch++;panel.hidden=true;setMacroInert(false);ground.release();window.scrollTo(...priorScroll);cam=null;pointers.clear();pinch=null;start=null;drag=false;if(raf)cancelAnimationFrame(raf);raf=0;(returnFocus?.isConnected?returnFocus:document.getElementById('map')).focus({preventScroll:true});}
   async function open(zone,source,focus=false){
-    if(!['thanh_khe_thon','thanh_khe_ngoai_vuc'].includes(zone))return;
+    if(!LOCAL_ATLAS_META.zone_ids.includes(zone))return;
     const ticket=++epoch;entryZone=zone;if(panel.hidden){priorScroll=[window.scrollX,window.scrollY];returnFocus=source||document.activeElement;}panel.hidden=false;setMacroInert(true);back.focus({preventScroll:true});
     status.textContent='Đang đọc địa hình đã xây…';trigger.hidden=true;clearSelection();
     try{await fetchData();if(ticket!==epoch||panel.hidden)return;cam=null;size();
-      status.textContent='Đã xây · 2 vùng ngoại cảnh liền nhau · đơn vị px địa phương';
+      status.textContent='Đã xây · '+data.zones.length+' vùng ngoại cảnh liền nhau · đơn vị px địa phương';document.getElementById('localWest').hidden=!data.zones.some(z=>z.id==='thanh_khe_tay_lo');
       if(focus)focusZone(zone);cv.focus({preventScroll:true});schedule();
     }catch(e){if(ticket!==epoch||panel.hidden)return;status.textContent='Không tải được bản đồ địa phương.';trigger.hidden=false;}
   }
-  function preferred(){const zone=document.body.dataset.localMapZone;return ['thanh_khe_thon','thanh_khe_ngoai_vuc'].includes(zone)?zone:'thanh_khe_thon'}
+  function preferred(){const zone=document.body.dataset.localMapZone;return LOCAL_ATLAS_META.zone_ids.includes(zone)?zone:'thanh_khe_thon'}
   function openPreferred(source){return open(preferred(),source,true)}
   function playerSnapshot(){try{const p=JSON.parse(document.body.dataset.localMapPosition||'null'),zone=document.body.dataset.localMapZone;return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&LOCAL_GEO.zoneAt(data.zones,p)?.id===zone?p:null}catch{return null}}
   document.addEventListener('local-map-context',()=>{
@@ -70,6 +70,35 @@ const LOCAL_ATLAS=(()=>{
     const im=requestArt(path);if(!im.complete||!im.naturalWidth)return;
     const pattern=c.createPattern(im,'repeat');if(!pattern)return;c.save();c.globalAlpha=alpha;c.fillStyle=pattern;c.fill();c.restore();
   }
+  // Only the authored local height grid supplies relief. A zone without a
+  // heightfield remains flat; never infer elevations from terrain decoration.
+  // Cache the small grid-sized texture, not a full-world image. Smooth
+  // interpolation when drawing is cartographic hillshade, not simulated height.
+  const reliefCache=new Map();
+  function reliefImage(z){
+    const h=z.elevation;if(!h)return null;
+    const {columns,rows,spacing_px:spacing,heights_px:values}=h;
+    if(!Number.isInteger(columns)||!Number.isInteger(rows)||columns<2||rows<2||
+       columns*rows>16384||!Number.isFinite(spacing)||spacing<=0||
+       !Array.isArray(values)||values.length!==columns*rows||!values.every(Number.isFinite))return null;
+    const cached=reliefCache.get(z.id);if(cached?.source===h)return cached.canvas;
+    const canvas=document.createElement('canvas');canvas.width=columns;canvas.height=rows;
+    const ctx=canvas.getContext('2d'),im=ctx.createImageData(columns,rows);
+    const at=(x,y)=>values[y*columns+x];
+    for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+      const left=Math.max(0,x-1),right=Math.min(columns-1,x+1),
+        top=Math.max(0,y-1),bottom=Math.min(rows-1,y+1);
+      const gx=(at(right,y)-at(left,y))/((right-left)*spacing),
+        gy=(at(x,bottom)-at(x,top))/((bottom-top)*spacing);
+      // NW shaded-light direction; level land is transparent. RGBA overlay
+      // preserves the authored terrain colors and exact hydro/road masks.
+      const v=Math.max(-1,Math.min(1,(gx+gy)*.85));
+      const i=(y*columns+x)*4,shade=v>0?255:24;
+      im.data[i]=shade;im.data[i+1]=v>0?247:36;im.data[i+2]=v>0?221:29;
+      im.data[i+3]=Math.round(Math.abs(v)*100);
+    }
+    ctx.putImageData(im,0,0);reliefCache.set(z.id,{source:h,canvas});return canvas;
+  }
   function paintWorld(z,rasterMode){
     const [ox,oy]=z.origin_px,[w,h]=z.size_px,s=cam.fit*cam.zoom,r=z.records;
     c.save();c.translate(ox,oy);c.beginPath();c.rect(0,0,w,h);c.clip();
@@ -81,12 +110,14 @@ const LOCAL_ATLAS=(()=>{
       const tex=p.surface?.includes('forest')?'./assets/terrain/natural-forest.png':p.surface?.includes('earth')?'./assets/terrain/natural-earth.png':null;
       if(tex)fillTexture(tex,.23);
     }
+    const relief=reliefImage(z);if(relief){c.save();c.imageSmoothingEnabled=true;c.drawImage(relief,0,0,w,h);c.restore()}
     for(const p of r.paths||[]){c.fillStyle=p.kind==='stone'?'#bfb8a2':'#c8b395';c.fillRect(p.x,p.y,p.w,p.h)}
     // River is the exact gameplay stripe and bridge intervals. The two separate
     // rivers are not assumed to connect merely because local maps touch.
-    const rv=z.river;c.fillStyle='#739ea1';c.fillRect(rv.x,0,rv.width,h);c.beginPath();c.rect(rv.x,0,rv.width,h);fillTexture('./assets/terrain/water.png',.22);
+    const rv=z.river;if(rv.width>0){c.fillStyle='#739ea1';c.fillRect(rv.x,0,rv.width,h);c.beginPath();c.rect(rv.x,0,rv.width,h);fillTexture('./assets/terrain/water.png',.22);
     c.strokeStyle='#b9cdca';c.lineWidth=Math.max(1,1/s);c.beginPath();c.moveTo(rv.x,0);c.lineTo(rv.x,h);c.moveTo(rv.x+rv.width,0);c.lineTo(rv.x+rv.width,h);c.stroke();
-    for(const [a,b] of rv.bridges){c.fillStyle='#ab9472';c.fillRect(rv.x,a,rv.width,b-a);c.strokeStyle='#e0c7a2';c.lineWidth=Math.max(1,1/s);c.strokeRect(rv.x,a,rv.width,b-a)}
+    for(const [a,b] of rv.bridges){c.fillStyle='#ab9472';c.fillRect(rv.x,a,rv.width,b-a);c.strokeStyle='#e0c7a2';c.lineWidth=Math.max(1,1/s);c.strokeRect(rv.x,a,rv.width,b-a)}}
+    for(const water of z.elevation?.water||[]){polygon(water.outline);c.fillStyle='#739ea1';c.fill();fillTexture('./assets/terrain/water.png',.22);c.strokeStyle='#b9cdca';c.lineWidth=Math.max(1,1/s);c.stroke()}
     } // Never blend an incomplete set of raster chunks over schematic ground.
     // Footprints and symbols remain the same actual owner geometry in both modes.
     for(const p of [...(r.trees||[]),...(r.props||[])]){
@@ -168,7 +199,7 @@ const LOCAL_ATLAS=(()=>{
   document.getElementById('localIn').onclick=()=>{if(cam){cam=LOCAL_GEO.zoomAt(cam,1.4,[cam.width/2,cam.height/2]);schedule()}};
   document.getElementById('localOut').onclick=()=>{if(cam){cam=LOCAL_GEO.zoomAt(cam,1/1.4,[cam.width/2,cam.height/2]);schedule()}};
   document.getElementById('localFit').onclick=()=>{if(cam){cam=LOCAL_GEO.make(data.bounds_px,cam.width,cam.height);schedule()}};
-  document.getElementById('localTown').onclick=()=>focusZone('thanh_khe_thon');document.getElementById('localField').onclick=()=>focusZone('thanh_khe_ngoai_vuc');
+  document.getElementById('localTown').onclick=()=>focusZone('thanh_khe_thon');document.getElementById('localField').onclick=()=>focusZone('thanh_khe_ngoai_vuc');document.getElementById('localWest').onclick=()=>focusZone('thanh_khe_tay_lo');
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();close()}else if(e.target!==cv&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key))e.preventDefault()});
   back.onclick=close;trigger.onclick=()=>open(entryZone,returnFocus,true);
   new ResizeObserver(size).observe(cv);

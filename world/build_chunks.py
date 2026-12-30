@@ -97,7 +97,9 @@ def entity_bounds(category, value, art_dimensions=None):
             if render_w<=0: raise ValueError(f"invalid art width {value.get('id')}")
             # Bottom center pivot; include pixel rounding and one pixel overlap.
             left=min(left,x-render_w/2-2);right=max(right,x+render_w/2+2)
-            top=min(top,y-render_h-2);bottom=max(bottom,y+2)
+            offset=value.get('art_offset_y',0)
+            if not isinstance(offset,(int,float)) or not math.isfinite(offset) or abs(offset)>128:raise ValueError(f'invalid art offset {value.get("id")}')
+            top=min(top,y+offset-render_h-2);bottom=max(bottom,y+offset+2)
     return [left,top,right,bottom],[x,y]
 
 
@@ -153,6 +155,7 @@ def outputs():
             entry["space_id"]=zone["space_id"]
             entry["exterior_origin_px"]=zone["exterior_origin_px"]
         if world.get("interior"):entry["interior"]=world["interior"]
+        if world.get("elevation"):entry["elevation"]=world["elevation"] # authoritative grid once per zone, not copied into every payload
         if world.get("landscape"):
             landscape=world["landscape"]
             entry["landscape"]={k:landscape[k] for k in ("revision","status","river","resource_habitats","mob_habitats")}
@@ -168,7 +171,7 @@ def outputs():
             entry["chunks"].append({"cx":cx,"cy":cy,"bounds_px":chunk["bounds_px"],"path":path,"sha256":digest(data),"bytes":len(data),
                 "neighbors":[[x,y] for x,y in [(cx-1,cy),(cx+1,cy),(cx,cy-1),(cx,cy+1)] if f"{x}_{y}" in chunks]})
         index["zones"].append(entry)
-    index["links"]=[l for l in catalog["links"] if l.get("travel_mode")=="walk_seam"]
+    index["links"]=[l for l in catalog["links"] if l.get("travel_mode")=="walk_seam" and l["status"]=="active"]
     generated["index.json"]=encoded(index)
     return generated
 

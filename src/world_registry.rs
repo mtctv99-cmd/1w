@@ -14,6 +14,9 @@ pub const ACTIVE_WORLDS: &[(&str, &str)] = &[
     ("thanh_khe_apothecary_ground", include_str!("../content/thanh_khe_apothecary_ground.json")),
     ("thanh_khe_forge_ground", include_str!("../content/thanh_khe_forge_ground.json")),
     ("thanh_khe_sect_shrine_ground", include_str!("../content/thanh_khe_sect_shrine_ground.json")),
+    ("thanh_khe_tay_lo", include_str!("../content/tay_lo.json")),
+    ("thanh_khe_tay_lo_tinh_quan_ground", include_str!("../content/thanh_khe_tay_lo_tinh_quan_ground.json")),
+    ("thanh_khe_tay_lo_guest_ground", include_str!("../content/thanh_khe_tay_lo_guest_ground.json")),
 ];
 pub const ACTIVE_GATES: &[(&str, &str)] = &[
     ("thanh_khe_thon", "world_gate"),
@@ -42,11 +45,19 @@ pub const ACTIVE_GATES: &[(&str, &str)] = &[
     ("thanh_khe_forge_ground", "forge_exit"),
     ("thanh_khe_thon", "sect_shrine_entrance"),
     ("thanh_khe_sect_shrine_ground", "sect_shrine_exit"),
+    ("thanh_khe_tay_lo", "tay_lo_east_path"),
+    ("thanh_khe_thon", "town_west_path"),
+    ("thanh_khe_tay_lo", "tay_lo_tinh_quan_entrance"),
+    ("thanh_khe_tay_lo_tinh_quan_ground", "tay_lo_tinh_quan_exit"),
+    ("thanh_khe_tay_lo", "tay_lo_guest_entrance"),
+    ("thanh_khe_tay_lo_guest_ground", "tay_lo_guest_exit"),
 ];
 pub const EXTERIOR_ZONES: &[(&str, &str, [f32; 2])] = &[
     ("thanh_khe_thon", "thanh_khe_exterior", [0.0, 0.0]),
     ("thanh_khe_ngoai_vuc", "thanh_khe_exterior", [1024.0, -135.0]),
+    ("thanh_khe_tay_lo", "thanh_khe_exterior", [-1280.0, -135.0]),
 ];
 pub const EXTERIOR_SEAMS: &[(&str, &str, f32, [f32; 2])] = &[
     ("thanh_khe_thon", "thanh_khe_ngoai_vuc", 1024.0, [266.0, 296.0]),
+    ("thanh_khe_tay_lo", "thanh_khe_thon", 0.0, [266.0, 296.0]),
 ];

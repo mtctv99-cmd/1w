@@ -5,8 +5,8 @@
   "source_sha256": {
     "world/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
     "world/geography/master_design.json": "ca9efb3afbd76c57b7dfc3e0bff88147230ee2b69c114d879609710a838a785a",
-    "world/geography/tay_lo-elevation-design.json": "c27703cac47c8574b1ca4648621047648d024b689913df466a7f07e8cbed1c1c",
-    "world/geography/tay_lo-elevation.json": "fd1d90c533d9f26b06bc43c57651edcc51cd12eedce1e584c3145c3bddcbc1f3"
+    "world/geography/tay_lo-elevation-design.json": "099341a51484061cb1f810632722cf61777a8a9b1b22acd470fb7213cbec27b5",
+    "world/geography/tay_lo-elevation.json": "7447043fc951482b7f5906ca1e19559841db59ffd240f5c0fac12a316dbb13b6"
   },
   "coordinate_system": {
     "macro_bounds": [

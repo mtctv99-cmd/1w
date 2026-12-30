@@ -30,11 +30,12 @@ def build():
                 entries.setdefault(cat,[]).append(out)
             chunks.append({k:c[k] for k in ('cx','cy','bounds_px','path','sha256')})
         for k in entries:entries[k].sort(key=lambda r:r['source_ordinal'])
-        zones.append({'id':z['zone_id'],'name':z['name'],'origin_px':z['exterior_origin_px'],'size_px':[z['width_px'],z['height_px']],'tile_px':z['tile_px'],'spawn_px':z['spawn_px'],'river':z['river'],'source_revision':z['source_revision'],'chunks':chunks,'records':entries})
-    assert [z['id'] for z in zones]==['thanh_khe_thon','thanh_khe_ngoai_vuc']
+        zones.append({'id':z['zone_id'],'name':z['name'],'origin_px':z['exterior_origin_px'],'size_px':[z['width_px'],z['height_px']],'tile_px':z['tile_px'],'spawn_px':z['spawn_px'],'river':z['river'],'source_revision':z['source_revision'],'chunks':chunks,'records':entries,**({'elevation':z['elevation']} if z.get('elevation') else {})})
+    ids={z['id'] for z in zones};assert {'thanh_khe_thon','thanh_khe_ngoai_vuc'}<=ids
+    assert len(ids)==len(zones)
     bounds=[min(z['origin_px'][0] for z in zones),min(z['origin_px'][1] for z in zones),max(z['origin_px'][0]+z['size_px'][0] for z in zones),max(z['origin_px'][1]+z['size_px'][1] for z in zones)]
     links=[l for l in manifest['links'] if l['travel_mode']=='walk_seam' and all(e['zone_id'] in {z['id'] for z in zones} for e in l['ends'])]
-    assert len(links)==1
+    assert len(links)==len(zones)-1 # connected authored exterior spine; no orphan zone
     # Optional visual derivative only. Never substitute mismatched/stale ground
     # images for source cartography. Index is compact; no raster reads in macro UI.
     ground_path=ROOT/'web/ground/index.json';ground_tiles=[]
@@ -43,6 +44,9 @@ def build():
         assert ground.get('schema_version')==1
         inputs_current=all((ROOT/p).is_file() and sha(ROOT/p)==digest for p,digest in ground.get('renderer_inputs',[])) and bool(ground.get('renderer_inputs'))
         for e in ground['entries'] if inputs_current else []:
+            # Isometric/vertical projected rasters have a different Y mapping
+            # and cannot be stretched into a logical top-down local map.
+            if e.get('projected_top_px') is not None:continue
             pair=by.get((e['zone_id'],e['cx'],e['cy']))
             if not pair:continue
             z,c=pair;x,y,r,b=c['bounds_px']
@@ -56,5 +60,5 @@ def main():
     path=ROOT/'web/local-atlas.json';blob=json.dumps(build(),ensure_ascii=False,separators=(',',':'))+'\n'
     if a.check:assert path.read_text()==blob,'local atlas stale'
     else:path.write_text(blob)
-    print(f'PASS local atlas: {len(blob.encode())} bytes, two exterior zones; source verified')
+    print(f'PASS local atlas: {len(blob.encode())} bytes, {len(json.loads(blob)["zones"])} exterior zones; source verified')
 if __name__=='__main__':main()
