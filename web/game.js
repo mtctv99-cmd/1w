@@ -1,3 +1,4 @@
+import { SkillCooldown } from "./skill-cooldown.js";
 import { FloatingJoystick, inMovementQuarter } from "./floating-joystick.js";
 import { PlayerPostureArt } from "./player-posture.js";
 import { BoarAnimationArt } from "./boar-animation.js";
@@ -2007,6 +2008,7 @@ function setMeter(id, v, max, t) {
 }
 let logId = -1, hotbarLegend = "";
 const skillButtons = Array.from(document.querySelectorAll(".skill[data-skill]"));
+const skillCooldowns = new Map();
 function updateHotbar() {
     const defs = skillInfo();
     const touch = touchMode(), arc = effectiveLoadout(), mounted = state.traversal?.mode !== undefined && state.traversal.mode !== "ground";
@@ -2046,6 +2048,7 @@ function updateHotbar() {
                 if (mobilePrimary)
                     setAttr(el, "aria-label", `${label} · Đánh thường`);
             }
+            el.dataset.actionLabel = el.getAttribute("aria-label") || def.name;
             const lock = el.querySelector(".skill-lock");
             if (lock)
                 lock.hidden = active;
@@ -2055,16 +2058,31 @@ function updateHotbar() {
         el.hidden = !touch || !!arc[Number(el.dataset.emptyArc)];
         el.disabled = !!mounted;
     }
-    for (const el of skillButtons) {
-        const def = defs[el.dataset.skill || "strike"];
-        const rem = state.cooldowns[def.cd] || 0;
-        const cd = el.querySelector(".cd");
-        const h = `${Math.round(clamp((rem / def.duration) * 100, 0, 100) * 10) / 10}%`;
-        if (cd.style.height !== h)
-            cd.style.height = h;
-        setText(cd, rem > 0.2 ? rem.toFixed(1) : "");
-    }
     syncDashUi();
+    for (const el of skillButtons) {
+        const id = el.dataset.skill || "strike", def = defs[id];
+        const tracker = skillCooldowns.get(id) ?? new SkillCooldown();
+        skillCooldowns.set(id, tracker);
+        const cd = el.querySelector(".cd"), number = cd.querySelector("b");
+        const charging = id === "dodge" && !!state.dodge_charge?.charging;
+        const eligible = id !== "mount" && id !== "pill" && state.player.alive && !mounted && learned(id) && !el.hidden;
+        const face = tracker.sample(state.cooldowns[def.cd] || 0, def.duration, eligible, id === "dodge", charging);
+        cd.hidden = !face.visible;
+        if (face.visible)
+            cd.style.setProperty("--cooldown-sweep", (face.fraction * 360).toFixed(2) + "deg");
+        else
+            cd.style.removeProperty("--cooldown-sweep");
+        setText(number, face.text);
+        el.classList.toggle("cooling", face.visible);
+        const technique = currentTechnique(id);
+        // Keep unavailable distinct from cooling. No invented readiness rules:
+        // use live technique cost/resource or the engine's own dodge reason.
+        const insufficient = !!technique && (technique.resource === "qi" ? state.player.qi : state.player.stamina) < technique.cost;
+        const reason = !state.player.alive ? "Cần hồi sinh" : mounted && id !== "mount" ? "Xuống ngựa/kiếm" : !eligible ? "" : !face.visible && !charging && id === "dodge" && !state.dodge_charge?.can_begin ? (state.dodge_charge?.reason || "Không thể lướt") : !face.visible && insufficient ? (technique?.resource === "qi" ? "Thiếu linh lực" : "Thiếu thể lực") : "";
+        el.classList.toggle("action-unavailable", !!reason && !face.visible && id !== "mount");
+        const label = id === "dodge" ? (el.getAttribute("aria-label") || def.name) : (el.dataset.actionLabel || def.name);
+        setAttr(el, "aria-label", label + (face.visible ? " · Hồi chiêu " + face.text + " giây" : reason ? " · " + reason : ""));
+    }
 }
 let quickSignature = "", quickPending = false;
 const quickContacts = new Set();
@@ -2270,7 +2288,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = "Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-    document.title = `1W Alpha 0.17.1 · ${world.name}`;
+    document.title = `1W Alpha 0.17.2 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {

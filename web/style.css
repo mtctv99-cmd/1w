@@ -343,21 +343,23 @@ kbd {
     0 1px 2px var(--ink),
     0 0 2px var(--ink);
 }
+/* Authoritative remaining cooldown, clipped to the genuine button face.
+   Conic geometry and text are purely functional, not a new art asset. */
 .skill .cd {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  z-index: 2;
-  height: 0%;
-  overflow: hidden;
-  font:
-    700 13px/1 ui-monospace,
-    monospace;
-  background: #161719c7;
-  color: #f8f4ea;
+  pointer-events:none;position:absolute;inset:4px;z-index:2;
+  display:grid;place-items:center;overflow:hidden;border-radius:3px;
+  background:conic-gradient(from 0deg,rgba(16,18,18,.70) 0deg var(--cooldown-sweep,0deg),transparent var(--cooldown-sweep,0deg) 360deg);
+  color:#f8f1df;text-shadow:0 1px 2px #121416,0 0 2px #121416;
+  font:700 13px/1 ui-monospace,monospace;font-style:normal;
+  font-variant-numeric:tabular-nums;
 }
+.skill .cd[hidden]{display:none}
+.skill .cd b{transform:translateY(-3px);font:inherit}
+.skill.cooling span,.skill.cooling kbd{position:relative;z-index:3}
+.skill.cooling kbd{position:absolute}
+.skill.action-unavailable:not(.cooling):not(.locked) canvas{opacity:.44;filter:grayscale(.8)}
+.skill.action-unavailable:not(.cooling):not(.locked) span{color:#b3b1a7}
+
 .log {
   position: absolute;
   bottom: calc(var(--hud-bottom) + var(--belt-height) + 13px);
@@ -2228,8 +2230,8 @@ html[data-control="touch"] .skill:is([data-skill="dodge"],[data-skill="mount"]) 
 html[data-control="touch"] .skill:is([data-skill="dodge"],[data-skill="mount"]) canvas {width:18px;height:18px;}
 html[data-control="touch"] .skill:is([data-skill="dodge"],[data-skill="mount"]) span {font-size:8px;line-height:1.05;white-space:nowrap;}
 html[data-control="touch"] .skill:is([data-skill="dodge"],[data-skill="mount"]) .cd {
-  clip-path:circle(var(--wheel-utility-radius) at 50% 22px);
-  font-size:11px;
+  inset:auto;left:50%;top:50%;width:var(--wheel-utility-face);height:var(--wheel-utility-face);
+  transform:translate(-50%,-50%);border-radius:50%;font-size:11px;
 }
 @media (orientation:landscape) and (max-height:525px) {
   html[data-control="touch"] {
@@ -2300,11 +2302,15 @@ html[data-control="touch"] .skill:is([data-skill="dodge"],[data-skill="mount"]):
 html[data-control="touch"] .skill:disabled canvas {opacity:.56;}
 html[data-control="touch"] .skill:disabled span {color:#d0cdc3;}
 html[data-control="touch"] .skill .cd {
-  background:rgba(15,17,19,.74);
-  color:#f6f0df;
-  box-shadow:none;
-  text-shadow:0 1px 2px #141516;
+  border-radius:50%;inset:3px;font-size:12px;
 }
+html[data-control="touch"] .skill[data-skill="strike"] .cd {inset:5px;font-size:15px;}
+html[data-control="touch"] .skill:is([data-skill="dodge"],[data-skill="mount"]) .cd {
+  inset:auto;left:50%;top:50%;width:var(--wheel-utility-face);height:var(--wheel-utility-face);
+  transform:translate(-50%,-50%);font-size:11px;
+}
+html[data-control="touch"] .skill.cooling span {position:relative;z-index:3;}
+
 html[data-control="touch"] .skill span {text-shadow:0 1px 2px #111214;}
 /* Skill panel: one external generated frame, then flat rows and subtle
    dividers; no double frame around every technique or selector. */

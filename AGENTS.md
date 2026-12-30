@@ -35,3 +35,6 @@ Read and enforce docs/PRODUCTION_QUALITY_GATE.md. A usable private Alpha is not 
 
 ## Joystick nổi (quyết định chủ dự án — 30/12/2026 13:27)
 Touch: vùng dưới-trái 1/4 là vùng di chuyển linh hoạt, không chiếm thao tác thật của nút hoặc mục tiêu. Chạm/kéo với tâm động giới hạn trong vùng an toàn, giữ một pointer độc lập với Lướt/kỹ năng, thả/hủy/reset dừng ngay. PC giữ WASD. Xem docs/FLOATING_JOYSTICK.md.
+
+## Cooldown skill (owner 30/12/2026)
+Hồi chiêu phải thể hiện ngay trên mặt nút Thủy Mặc, vòng phủ tối + số rõ, không thêm nhãn rời che giao diện. Lấy thời gian thật từ Rust; phân biệt chưa học/thiếu tài nguyên/mounted/dead và tụ lực Lướt. Không đổi thao tác/pointer/hitbox. Xem docs/SKILL_COOLDOWN.md.

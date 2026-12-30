@@ -223,3 +223,8 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 Đã triển khai client-only joystick vùng dưới-trái 1/4, giữ chọn mục tiêu, các thao tác hai ngón và WASD. Engine, địa hình, tài nguyên và save không thay đổi. Kiểm thử hình học và WASM thực đã được thực hiện; kiểm duyệt trình duyệt quản lý đã qua. Xem [FLOATING_JOYSTICK](FLOATING_JOYSTICK.md).
 
 - 61/61 actual regression PASS. Independent 5,528 total geometry samples and actual reverse-order dash/joystick release/continuing input/cancel/stop PASS; exact 0.17 engine SHA unchanged. Root managed browser portrait blank drag x519→528, neutral hold stayed x528, landscape blank drag x528→514; both reset to default on release. Dynamic title corrected and TS/actual joystick regression rerun. No hardware touch certification.
+
+## Alpha 0.17.2 — cooldown skill
+Client-only cooldown face lấy dữ liệu Rust hiện có, giữ asset/điều khiển/engine/save. Kiểm thử thật 6 cooldown và Lướt tap/hold thực hiện; managed-browser QA đã qua. Xem [SKILL_COOLDOWN](SKILL_COOLDOWN.md).
+
+- 62/62 actual regressions PASS (unchanged engine SHA125be4adce49bc3e6f775594e4f2b98c097bf38c741127cdbf593070d869ec4e). Independent QA confirms 343 authoritative samples, tap0.8/hold1.3 recovery, real aim/mounted/cancel/prior save and joystick reverse-contact, no P0/P1 in tested scope. Managed browser actual 390×780 and568×320 guard Qi100→91 with radial darkened face, centered 5 and readable label; 900ms dash y359→491 exact132, stamina100→64, recovery face/number distinct from charge. No physical device claim.

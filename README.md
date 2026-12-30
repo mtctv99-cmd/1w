@@ -1,4 +1,4 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.17.1
+# 1W — Tu Tiên Sandbox | Alpha 0.17.2
 
 **Bản chơi thử cục bộ với hai khu vực liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
 
@@ -111,3 +111,7 @@ Generated lossless outdoor ground rasters are a presentation-only cache. See `do
 ## Alpha 0.17.1 — joystick nổi (ứng viên)
 
 Chạm vùng dưới-trái 1/4 màn hình để đặt joystick động, kéo để di chuyển; thả/hủy trả về vị trí mặc định. Vẫn giữ chọn mục tiêu và giữ nút Lướt bằng ngón thứ hai. PC WASD không đổi. Xem [FLOATING_JOYSTICK](docs/FLOATING_JOYSTICK.md). Không đổi engine hay save.
+
+## Alpha 0.17.2 — hồi chiêu trên nút kỹ năng (ứng viên)
+
+Mặt nút phủ mực theo vòng hồi chiêu và số thời gian còn lại thật từ engine. Tách hồi chiêu khỏi chưa học, thiếu tài nguyên, mounted và tụ lực Lướt. Không đổi combat, save, hitbox. Xem [SKILL_COOLDOWN](docs/SKILL_COOLDOWN.md).

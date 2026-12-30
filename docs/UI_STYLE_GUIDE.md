@@ -99,3 +99,6 @@ PC giữ dải phím kỹ năng và mobile đúng 7 mục tiêu/joystick; PC qui
 ### Joystick cảm ứng nổi (0.17.1 candidate)
 
 Giữ giao diện joystick đã duyệt, nhưng cho phép chạm kéo linh hoạt ở vùng dưới-trái 1/4 màn hình. Tâm và toàn bộ đế ở trong vùng an toàn, không che nút điều khiển; pointer riêng với nút Lướt. Thả/hủy trả về tâm mặc định. Không thêm lớp hit-target che bản đồ hoặc nút. PC vẫn ẩn joystick, WASD. Chi tiết và QA trong `FLOATING_JOYSTICK.md`.
+
+### Hồi chiêu trên nút (0.17.2 candidate)
+Mặt nút Thủy Mặc hiện phủ mực dạng quạt theo thời gian còn lại thật; số giữa nút, tên/kbd rõ trên lớp phủ, không thanh/nhãn nổi. Nút utilities vẫn giữ hitbox44px và overlay đúng mặt art32/36px. Lướt tụ lực vẫn riêng meter, không phải hồi chiêu. Nút chưa học/mounted/thiếu tài nguyên không giả thời gian hồi.
