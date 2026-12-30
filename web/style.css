@@ -1763,10 +1763,21 @@ button.portrait canvas {
   #view[data-open-panel="inventory"] #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
 }
 @media (max-width: 740px) {
-  .context { top: calc(var(--hud-top) + 147px); }
-  #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 202px); }
+  /* A two-line zone title plus coordinates, map/save and 44px
+     journey controls takes about 204px at mobile widths. */
+  .context,
+  #toast { top: calc(var(--hud-top) + 216px); }
+  .context { max-width: min(300px, calc(100% - 22px)); }
+  #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 271px); }
 }
 @media (orientation: landscape) and (max-height: 410px) {
-  html[data-control="touch"] .context { top: calc(var(--hud-top) + 100px); }
-  html[data-control="touch"] #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
+  /* Leave the central strip open between the side HUD/joystick/skills. */
+  html[data-control="touch"] .context,
+  html[data-control="touch"] #toast {
+    top: calc(var(--hud-top) + 100px);
+    max-width: min(260px, 40vw);
+  }
+  html[data-control="touch"] #context:not([hidden]) ~ #toast {
+    top: calc(var(--hud-top) + 155px);
+  }
 }

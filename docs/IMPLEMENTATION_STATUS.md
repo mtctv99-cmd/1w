@@ -76,3 +76,6 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 
 ### Alpha 0.4.2 – Gợi ý tương tác
 - Chuyển panel ngữ cảnh NPC/địa điểm lên vùng HUD trên cùng. Không đổi cơ chế chọn mục tiêu, F, nút tương tác mobile, save hoặc lõi Rust.
+
+### Alpha 0.4.3 – Bố cục gợi ý mobile
+- QA browser thật: desktop hiện đúng dưới tên thôn; mobile 390×780 đặt dưới Nhật ký/Trợ giúp, tránh che nút. Thử Tương tác tại Linh Khê Đài và tu vi tăng thật.

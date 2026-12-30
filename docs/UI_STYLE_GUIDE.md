@@ -52,3 +52,4 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 
 ### Alpha 0.4.2 – Gợi ý tương tác
 - F / tên NPC hoặc địa điểm / hoạt động hiện dưới tên khu vực ở HUD trên cùng. Mobile đặt dưới cụm HUD, không che trận đánh ở giữa hay thanh kỹ năng. Chỉ hiện khi có mục tiêu trong tầm; thông báo hệ thống tránh chồng lên gợi ý.
+- Mobile: panel ngữ cảnh nằm dưới toàn bộ cụm bản đồ/Nhật ký/Trợ giúp; không che nút tương tác và kỹ năng. Toast có khoảng cách riêng.
