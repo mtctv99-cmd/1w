@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "file": "building-forge.png",
+      "width": 114,
+      "height": 104,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "content/town.json footprint"
+    },
+    {
+      "file": "building-herb.png",
+      "width": 115,
+      "height": 82,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "content/town.json footprint"
+    },
+    {
+      "file": "building-home_a.png",
+      "width": 100,
+      "height": 73,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "content/town.json footprint"
+    },
+    {
+      "file": "building-home_b.png",
+      "width": 100,
+      "height": 69,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "content/town.json footprint"
+    },
+    {
+      "file": "building-shrine.png",
+      "width": 102,
+      "height": 99,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "content/town.json footprint"
+    },
+    {
+      "file": "building-tea.png",
+      "width": 116,
+      "height": 102,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "content/town.json footprint"
+    },
+    {
+      "file": "prop-bamboo.png",
+      "width": 37,
+      "height": 42,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "prop-cherry.png",
+      "width": 41,
+      "height": 39,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "prop-dummy.png",
+      "width": 24,
+      "height": 34,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "prop-lantern.png",
+      "width": 16,
+      "height": 34,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "prop-pine.png",
+      "width": 37,
+      "height": 45,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "prop-rock.png",
+      "width": 29,
+      "height": 22,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "prop-tree.png",
+      "width": 43,
+      "height": 40,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "prop-well.png",
+      "width": 39,
+      "height": 43,
+      "alpha": true,
+      "source": "generated for 1W",
+      "anchor": "bottom-center",
+      "collision": "world trees or props radius, as applicable"
+    },
+    {
+      "file": "swordsman-preview.png",
+      "width": 384,
+      "height": 640,
+      "alpha": true,
+      "source": "generated for 1W"
+    },
+    {
+      "file": "swordsman.png",
+      "width": 96,
+      "height": 160,
+      "alpha": true,
+      "source": "generated for 1W",
+      "frame": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        38
+      ],
+      "columns": [
+        "walk_1",
+        "idle",
+        "walk_2"
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "file": "prop-gate.png",
+      "width": 56,
+      "height": 59,
+      "alpha": true,
+      "source": "generated for 1W; art/source/new-field-atlas.png",
+      "anchor": "bottom-center",
+      "collision": "Gate POI, interaction radius; no new solid footprint"
+    },
+    {
+      "file": "mob-boar.png",
+      "width": 34,
+      "height": 25,
+      "alpha": true,
+      "source": "generated for 1W; art/source/new-field-atlas.png",
+      "anchor": "bottom-center",
+      "collision": "Mob position and combat radius managed by Rust"
+    },
+    {
+      "file": "prop-herb.png",
+      "width": 20,
+      "height": 20,
+      "alpha": true,
+      "source": "generated for 1W; art/source/new-field-atlas.png",
+      "anchor": "bottom-center",
+      "collision": "Herb POI, interaction radius"
+    },
+    {
+      "file": "prop-ore.png",
+      "width": 26,
+      "height": 24,
+      "alpha": true,
+      "source": "generated for 1W; art/source/new-field-atlas.png",
+      "anchor": "bottom-center",
+      "collision": "Ore POI, interaction radius"
+    },
+    {
+      "file": "prop-altar.png",
+      "width": 42,
+      "height": 32,
+      "alpha": true,
+      "source": "generated for 1W; art/source/new-field-atlas.png",
+      "anchor": "bottom-center",
+      "collision": "Altar POI, interaction radius"
+    },
+    {
+      "file": "npc-sprites.png",
+      "width": 128,
+      "height": 120,
+      "alpha": true,
+      "source": "art/source/npc-source-atlas.png",
+      "anchor": "bottom-center per 32×40 cell",
+      "grid": [
+        4,
+        3
+      ],
+      "columns": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "rows": [
+        "villager/wanderer/trader",
+        "herbalist",
+        "guard"
+      ],
+      "animation": "four directional poses, not walk cycle"
+    },
+    {
+      "file": "fx-linh-chan.png",
+      "width": 256,
+      "height": 64,
+      "alpha": true,
+      "source": "art/source/combat-atlas.png",
+      "anchor": "center per 64×64 cell",
+      "frames": 4,
+      "purpose": "radial aura, actual effect range/TTL"
+    },
+    {
+      "file": "fx-phong-nhan.png",
+      "width": 256,
+      "height": 64,
+      "alpha": true,
+      "source": "art/source/combat-atlas.png",
+      "anchor": "center per 64×64 cell",
+      "frames": 4,
+      "direction": "right",
+      "purpose": "directional projected art, actual effect direction/range/TTL"
+    }
+  ]
+}

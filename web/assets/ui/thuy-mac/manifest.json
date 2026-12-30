@@ -1,0 +1,171 @@
+{
+  "style": "thuy_mac_v1",
+  "source": "art/source/ui-thuy-mac.png",
+  "source_method": "built-in ImageGen; cropped then nearest-neighbor normalized, original alpha preserved",
+  "reference": "C Thủy Mặc, owner-selected",
+  "UI_borders": "subtle graphite and cool-gray; no gold, typography or ornament baked in",
+  "assets": [
+    {
+      "id": "panel",
+      "file": "panel.png",
+      "width": 144,
+      "height": 128,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        52,
+        96,
+        453,
+        458
+      ],
+      "slice_px": 4,
+      "role": "primary charcoal panel",
+      "sha256": "0a68485f7b74994b228d7686ccc6045cf626f282aa2ffab461e64e1478d2b228"
+    },
+    {
+      "id": "slot",
+      "file": "slot.png",
+      "width": 64,
+      "height": 64,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        574,
+        169,
+        798,
+        397
+      ],
+      "slice_px": 0,
+      "role": "inactive inventory, action and equipment cell",
+      "sha256": "14d7386984e76e60451abddc931628064934ee9bd34f656f46239d71ab90387b"
+    },
+    {
+      "id": "slot-active",
+      "file": "slot-active.png",
+      "width": 64,
+      "height": 64,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        995,
+        169,
+        1221,
+        397
+      ],
+      "slice_px": 0,
+      "role": "selected inventory, action and equipment cell",
+      "sha256": "99c3e6b564f4ad8acdea401e86833bcfe9672931dcac3de11fdbed7793fed766"
+    },
+    {
+      "id": "map-frame",
+      "file": "map-frame.png",
+      "width": 96,
+      "height": 96,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        1414,
+        170,
+        1639,
+        396
+      ],
+      "slice_px": 4,
+      "role": "open-center map or portrait frame",
+      "sha256": "e500553d23fa03fa2d6afc4bc1ae10ec585de9facd2c28fefd4dbd48d0a36d04"
+    },
+    {
+      "id": "button",
+      "file": "button.png",
+      "width": 96,
+      "height": 30,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        76,
+        626,
+        433,
+        739
+      ],
+      "slice_px": 4,
+      "role": "default button or tab",
+      "sha256": "5aa8a3230ecca869f4aea5f777ca15b5e464e7c219ea8bafc35412f8eb8129ca"
+    },
+    {
+      "id": "button-active",
+      "file": "button-active.png",
+      "width": 96,
+      "height": 30,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        506,
+        626,
+        863,
+        739
+      ],
+      "slice_px": 4,
+      "role": "selected button or tab",
+      "sha256": "0dbaee3a20c266af9118e7cf331e0b3208598f5715768369f629b00f9e069f1b"
+    },
+    {
+      "id": "meter",
+      "file": "meter.png",
+      "width": 128,
+      "height": 14,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        926,
+        661,
+        1285,
+        698
+      ],
+      "slice_px": 4,
+      "role": "empty HP / linh lực / tu vi track",
+      "sha256": "809207a5e07ed4b5c7f4d79bbb19dd91d706def25632a371948f9e730ddc0683"
+    },
+    {
+      "id": "ink-paper",
+      "file": "ink-paper.png",
+      "width": 160,
+      "height": 76,
+      "format": "RGBA PNG",
+      "source_rect_xyxy": [
+        1346,
+        594,
+        1713,
+        769
+      ],
+      "slice_px": 0,
+      "role": "optional subdued ink-wash surface",
+      "sha256": "aded97b770033cf7aac4809449f80e485d0d65b9ef0c3c395eb9430767bf2b38"
+    },
+    {
+      "id": "joystick-base",
+      "file": "joystick-base.png",
+      "width": 112,
+      "height": 112,
+      "format": "RGBA PNG",
+      "source": "art/source/ui-thuy-mac-joystick.png",
+      "source_rect_xyxy": [
+        121,
+        72,
+        691,
+        651
+      ],
+      "slice_px": 0,
+      "role": "touch joystick circular graphite base",
+      "sha256": "6090d87b9a5ce296e5efda7323bf27f0608786318d619a49f7c8a5560a5038c7"
+    },
+    {
+      "id": "joystick-knob",
+      "file": "joystick-knob.png",
+      "width": 56,
+      "height": 56,
+      "format": "RGBA PNG",
+      "source": "art/source/ui-thuy-mac-joystick.png",
+      "source_rect_xyxy": [
+        1652,
+        245,
+        1875,
+        479
+      ],
+      "slice_px": 0,
+      "role": "touch joystick movable charcoal-ash thumb knob",
+      "sha256": "0951e4404ed0acde86aba6e26acceee2366efd1e54c6dad068ef0fb5d5cb4a2d"
+    }
+  ]
+}

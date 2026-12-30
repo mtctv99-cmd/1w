@@ -1,0 +1,58 @@
+# Alpha v0.2 — Thanh Khê Thôn và Ngoại Vực
+
+## Phát triển theo giai đoạn
+
+- **A0 — nền tảng**: Rust + TypeScript, cấu hình map từ JSON, phiên bản địa lý ổn định, sprite và tile pixel, server giữ quyền xác thực hành động.
+- **A1 — vòng chơi**: WASD, camera, HUD và thanh kỹ năng; combat có linh lực/cooldown/thể lực; tu vi độc lập mastery; hấp thu linh khí, đột phá; nghề thu thập/luyện đan/luyện khí/trader; save local. Đây là nội dung được dựng trong alpha hiện tại.
+- **A2 — đồ họa và trải nghiệm**: sau duyệt alpha, bổ sung sprite attack, bế quan ngồi thiền, NPC lịch sinh hoạt, shader nhẹ hiệu ứng ngũ hành, tile autotile, trang bị nhân vật, giao diện thiết bị/công pháp sâu hơn, map ngoại ô. Không chỉ mở rộng số lượng asset; giữ quy chuẩn pivot/collision.
+- **A3 — hệ thống sandbox sâu**: tạo linh căn/thiên phú và nhiều nhân vật, kỹ năng versioned, sáng tạo công pháp và truyền thừa, crafting modular, kinh tế ledger, xác thực/nhân vật riêng, WebSocket & multi-zone.
+- **A4 — xã hội và thế giới lâu dài**: tông môn, cửa hàng do người chơi mở, quan hệ, trùng sinh/đoạt xá với điều kiện cảnh giới, quản lý lãnh thổ, ngự khí/ngự kiếm/ngự không theo địa hình và cảnh giới. Mở thêm vùng theo tọa độ macro đã duyệt.
+
+## Bài kiểm thử đã hoàn thành trước khi đóng gói
+
+- Rust unit: 7 assertions/test cases: tu luyện tách khỏi chiến đấu, va chạm, đủ điều kiện đột phá, công thức chế tạo và phạm vi NPC, chống thu thập lại khi chưa hồi, vận tốc/timeout input, vòng lưu và phục hồi nhân vật.
+- HTTP thật trên máy dot với save test riêng: di chuyển từ 519 đến 735.2, dùng Q tăng thuần thục nhưng tu vi giữ nguyên, vận công tích tu vi, đột phá không đủ bị từ chối, xác nhận file save được tạo.
+- Browser desktop: mở game thấy server Rust kết nối; giữ phím D, vị trí 519→694; hướng chuột vào mộc nhân và bấm Q, chỉ số mastery 0→3, tu vi 0/40; mở bảng tu luyện, vận công đủ 40, bấm đột phá thành Luyện Khí, thanh tu vi mới 0/120. Đã kiểm tra camera, HUD, bảng kỹ năng và công pháp. Sau thay asset nhà/cây/giếng/đèn/mộc nhân, mở lại game thấy vị trí và cảnh giới được khôi phục, kiểm tra panel hành trang và nút Lưu. Chạy lại Rust tests, TypeScript build và HTTP smoke (519→739.8) đều đạt.
+- Cần thêm kiểm thử mobile thật, nhiều người chơi, mạng yếu, reconnect, asset chuyển động đầy đủ và cân bằng. Không tuyên bố các phần chưa làm là hoàn tất.
+
+## Quyết định kỹ thuật còn mở
+
+Backend hiện một phiên người chơi local, game simulation 20Hz; client gửi intent bằng HTTP cho alpha. Khi mở multiplayer sẽ tách account/session và WebSocket thay thế polling. Các action chế tạo đang đồng bộ cơ bản, cần chuyển thành recipe versioning và jobs trong giai đoạn sandbox sâu. Dữ liệu save v0.2 lưu nhân vật, world_id, trạng thái yêu thú và cooldown tài nguyên từng zone; save cũ mặc định Thanh Khê Thôn. Chưa triển khai hệ đoạt xá/trùng sinh thật; nút hồi sinh chỉ dùng để không khóa prototype khi bị chết.
+
+## Alpha 0.2 — Swarm mở rộng thế giới
+
+- Hai map dữ liệu thật, lối đi hai chiều, va chạm theo Rust, khu vực giữ nguyên trạng thái xuyên qua cổng; không reset quái/tài nguyên để farm.
+- Cổng Đông Thanh Khê Thôn dẫn tới Thanh Khê Ngoại Vực (1280×832), vị trí macro [6360,4100]. Tại Ngoại Vực có thảo dược, linh khoáng, hai Sơn Trư, đài tu luyện và đường trở về.
+- Phạm vi hiện tại: single-player; Rust native hoặc Rust WASM chạy trực tiếp trong trình duyệt. Chưa có multiplayer, kinh tế liên người chơi hoặc chiến đấu đồng bộ qua mạng.
+
+### Kết quả nghiệm thu thực tế
+- Native Rust: 11/11 unit tests; HTTP E2E chạy Axum thật, tạo file save riêng, restart và kiểm tra tiến độ; qua cổng, thu thảo, cooldown qua map, vận công, đánh Sơn Trư, chiến lợi phẩm và trở về làng đều đạt.
+- WebAssembly: E2E cùng engine Rust biên dịch thật; XP kiếm 0→9, tu vi 7.20 giữ nguyên sau khi hạ Sơn Trư; save/restore đạt. Save tạo từ WASM phiên bản cũ mở được trên phiên bản mới, giữ cảnh giới Luyện Khí, XP, tọa độ và hành trang.
+- Browser desktop: WASD từ (731,359) đi đến (979,281), F sang Ngoại Vực (72,416), reload giữ zone, trở về thôn (955,281), giữ 30/40 tu vi. Mobile joystick đã kiểm thử trên phiên bản trước; chưa chạy trên thiết bị Android vật lý.
+
+## Staging Alpha 0.3 — lõi Rust tích hợp
+
+- Ghép NPC tự vận hành, vũ khí/kỹ năng/nghề không khóa class và candidate Thanh Khê Thôn 10 nhà trong cùng một build. Làng an toàn: chỉ còn mộc nhân; Sơn Trư ở Ngoại Vực. Hai cầu, spawn, cổng và tọa độ macro không đổi.
+- Kiểm thử bằng Rust/Axum và WebAssembly thật, không dùng dữ liệu mock hoặc lưu nhân vật tự dựng. Hai WASM hiện vật triển khai trước đó (v2 và Alpha 0.2) tự tạo dữ liệu bằng lệnh chơi thật rồi nạp vào build tích hợp.
+- Kết quả lõi: 18 Rust tests; WASM zone roundtrip/loot/tu vi giữ nguyên khi chiến đấu; 4 loại vũ khí, 2 kỹ năng học, chi phí, cooldown, mastery và reload; NPC tự di chuyển qua 11 trạng thái hoạt động trong một ngày; migration giữ nhân vật và trang bị. Kiểm tra riêng bố cục làng: vị trí save cũ bị footprint mới chặn tự về spawn an toàn, tài sản giữ nguyên, boar trong save cũ không tái sinh; qua cầu bắc, hái thảo bờ tây, cooldown hoạt động.
+- Phạm vi tích hợp lõi nêu trên không bao gồm UI; kết quả browser tích hợp tiếp theo được ghi bên dưới. Không triển khai đè bản đang chạy.
+- Axum native thật: 2 E2E suites đạt. Qua cổng hai chiều, save/restart giữ tiến độ và cooldown, hạ Sơn Trư tăng XP kiếm 0→9 mà tu vi vẫn 7.21. NPC tự đi khi người chơi đứng yên và khôi phục sau restart (đồng hồ khoảng 06:12).
+
+
+### Staging Alpha 0.3 — Web client và kiểm thử trình duyệt thật
+
+- Hành trang có ô vật phẩm theo số lượng sở hữu thật, lựa chọn bằng chuột/cảm ứng hoặc bàn phím, chi tiết, trang bị và dùng đan; chỉ gửi lệnh Rust hợp lệ. Mục trang bị hiển thị vũ khí hiện tại. Kỹ năng thường và Q đổi theo vũ khí, kỹ năng R/X học bằng linh thạch, chỉ số thuần thục và nghề lấy từ trạng thái Rust. Không có hành động giả.
+- NPC thật từ `State.npcs`: vị trí/lịch hoạt động/đối thoại do Rust quyết định. Atlas PNG tạo bằng AI, 3 hàng vai trò × 4 hướng, không phải walk-cycle nhiều frame. Hiệu ứng từ hai dải PNG AI, 4 frame mỗi dải, chuyển động theo TTL/hướng/phạm vi Rust. Đao/quạt/ấn dùng chung clip linh khí hướng trong staging; chưa có animation nhân vật/tay vũ khí riêng hoàn chỉnh. Bố cục chỉ dùng bộ Jade Lacquer hiện có, chờ duyệt phong cách HUD mới.
+- Tối ưu viewport: crop nền, chỉ sort/render vật thể trong vùng nhìn có vùng đệm, cache nền minimap, cập nhật DOM khi giá trị thay đổi, đo FPS thật. Không thay đổi quy tắc simulation. Không bật lại header/footer/hướng dẫn thường trực; nút bản đồ và lưu đặt trong minimap.
+- TypeScript build đạt. Manifests alpha/PNG được kiểm tra kích thước thực tế. Native HTTP phục vụ đúng index, game.js, 2 clip hiệu ứng, NPC atlas và 4 icon vũ khí (HTTP 200); trạng thái mới có 4 NPC trong thôn, trang bị kiếm, q/e đã học. WASM thực trên hai binary cũ/mới kiểm tra migration, thu quặng/chế tạo/trang bị 4 vũ khí và học 2 kỹ năng đạt; không dùng mock.
+- **Desktop (native Rust/Axum chạy thật qua preview dev, save riêng mới):** WASD y359→433, x519→496; thấy sprite Hàn Du thật và trạng thái tu luyện chuyển đến chợ, F trả lời "Hàn Du đang đến chợ. Thể lực 52/100." Chọn/dùng Hồi Xuân Đan trong hành trang làm số lượng 1→0 và nhật ký thật. Học R từ bảng kỹ năng: linh thạch 12→10, R mở khóa; thi triển thấy vòng linh khí PNG, linh lực 100→78, hồi chiêu 6.0s. Đến linh khoáng bằng WASD, thu 2 lần sau chu kỳ hồi tài nguyên 18s: quặng 2, Khai khoáng 2. Đi đến Luyện Khí Phường, chế Trảm Phong Đao: quặng 2→0, Luyện khí 3, vũ khí vào túi, trang bị làm đổi thanh kỹ năng thành Đao pháp/Đao khí. Q vào mộc nhân hiện sát thương 34, linh lực 100→87, hồi chiêu 1.4s; thuần thục vũ khí và Q cùng 3, tu vi vẫn 0/40.
+- **Mobile mô phỏng 390×780 (cùng native engine với save test riêng):** joystick xuất hiện và ẩn trên desktop; giữ sang phải 980ms, vị trí (731,271)→(823,274), nhả và vị trí giữ nguyên khi mở túi. 7 nút kỹ năng, menu và joystick không chồng vùng chạm trong khung đã kiểm thử. Chọn kiếm trong túi tự cuộn tới chi tiết, trang bị thật (đao→kiếm), thanh kỹ năng đổi lại Kiếm pháp/Kiếm khí. Sau tải lại, dữ liệu đang chạy vẫn giữ vị trí/trang bị/linh thạch. Nút đóng sticky thấy được khi cuộn panel; nút Lưu xác nhận lưu trên máy chủ. Một mẫu đo FPS tại khung này là 59, 41 sprite trong vùng nhìn; số liệu không phải benchmark toàn bộ thiết bị. Không có lỗi/cảnh báo game trên localhost trong console đã đọc (tiện ích trình duyệt có lỗi metadata riêng).
+- Sửa lỗi QA: nhật ký loại `item` không dùng nhầm CSS ô đồ; chữ trạng thái kỹ năng khóa rõ hơn; ô vật phẩm có đủ chỗ cho tên và trạng thái trang bị; nút đóng panel luôn thấy khi cuộn. QA wrapper tạm đã xóa, preview đã dừng.
+- **Giới hạn:** chưa thử Android/iOS vật lý, mạng thật, multiplayer, hoặc browser WASM của build tích hợp này; chỉ kiểm thử browser native và trực tiếp WASM E2E riêng. Chưa duyệt thiết kế HUD mới và chưa xuất bản Alpha 0.3.
+
+### Alpha 0.3 – giao diện Thủy Mặc (đã duyệt)
+- Chủ dự án chọn concept C. Tạo atlas ImageGen 8 khung/slot/nút/meter + 2 PNG joystick; viền mảnh graphite, không viền vàng dày, không header/footer/dòng hướng dẫn cố định. Cụm nhân vật + tu vi, minimap/map/lưu, action belt và menu liền khối. Hành trang lưới + chi tiết theo item thực, không có nút giả. Label trên map tránh chồng nhau.
+- Bản browser **WASM thật** từ site preview: save alpha trước load đúng Phàm nhân 30/40 tu vi, tọa độ (731,359). Chọn Hồi Xuân Đan trong túi, dùng 1→0, nhật ký cập nhật; học Linh Chấn linh thạch 12→10; thi triển Linh Chấn hiện vòng effect PNG, linh lực 100→78, cooldown 5.9s. Save xác nhận; load lại trong viewport mobile giữ skill, đan 0, linh thạch 10, tu vi 30/40.
+- Mobile mô phỏng 390×780 dùng joystick Thủy Mặc mới: giữ phải 1000ms (731,359)→(823,359), nhả position giữ nguyên khi mở hành trang. Nút Đóng thấy và chạy, item/chi tiết đúng dữ liệu, joystick và cụm 7 kỹ năng/menu không chồng lên nhau. Desktop ẩn joystick.
+- Đại bản đồ dùng cùng skin, giữ dữ liệu chuẩn và họa tiết ImageGen; 11760 phép đổi tọa độ xác thực, trình duyệt chọn Ngoại Vực định vị 1200% tại X6360/Y4100. 
+- Chưa test trên Android/iOS vật lý hoặc multiplayer. Giới hạn NPC: mô phỏng tự hành theo lịch, năng lượng và pathfinding, không phải LLM.

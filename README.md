@@ -1,0 +1,97 @@
+# 1W — Tu Tiên Sandbox | Alpha 0.3
+
+**Bản chơi thử cục bộ với hai khu vực liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+
+## Chạy game (Windows / Linux / macOS)
+
+Cần [Rust và Cargo](https://www.rust-lang.org/tools/install). Mở terminal/PowerShell tại thư mục này:
+
+```sh
+cargo run
+```
+
+Mở `http://127.0.0.1:4173/` trong Chrome, Edge hoặc trình duyệt tương thích. JavaScript đã biên dịch nằm trong `web/`, nên chỉ cần Cargo để chạy bản này. Lần chạy đầu tải dependencies và biên dịch.
+
+Nếu sửa source giao diện TypeScript, cài Node.js rồi:
+
+```sh
+npm ci
+npm run build:web
+cargo run
+```
+
+Có thể dùng `cargo run -- --port 8080` để chọn cổng khác. Lưu nhân vật nằm tại `data/save.json`, không commit dữ liệu save vào GitHub. Có thể đặt biến môi trường `GAME_SAVE_PATH` để dùng một save riêng khi thử nghiệm. `start-game.cmd` là lối tắt chạy server trên Windows; sau khi server báo sẵn sàng, mở URL trên.
+
+## Điều khiển
+
+| Phím | Hành động |
+|---|---|
+| WASD | Di chuyển; server giữ va chạm và vị trí |
+| Chuột trái | Kiếm pháp theo hướng chuột |
+| Q | Kiếm khí tầm xa |
+| E | Hộ thể kiếm khí |
+| Space | Thân pháp/né tránh |
+| F | Tương tác NPC, hái thuốc, khai khoáng, đài tu luyện, qua cổng |
+| T | Bật/tắt vận công |
+| C | Bảng tu luyện, công pháp, đột phá |
+| K | Kỹ năng và độ thuần thục |
+| B | Hành trang |
+| J | Luyện đan, luyện khí, thương mại |
+| 1 | Dùng Hồi Xuân Đan |
+| M | Đại bản đồ Nhân Giới tương tác |
+
+## Vòng chơi thử
+
+1. Bắt đầu tại Thanh Khê Thôn, Trung Châu. Không có nhiệm vụ cốt truyện bắt buộc.
+2. Đi tới mộc nhân ở phía đông sân làng để luyện kiếm. Đánh trúng mộc nhân tăng mastery; tu vi không đổi. Tới Cổng Đông và bấm F để đi sang Thanh Khê Ngoại Vực. Ở đó có thêm hai Sơn Trư, linh thảo, linh khoáng, cầu qua suối và đài tu luyện an toàn. Đi về cổng phía tây và bấm F để trở lại làng.
+3. Bấm C hoặc T để vận công. Linh Khê Đài tăng 50% tốc độ hấp thu. Đủ 40 tu vi có thể đột phá Phàm nhân → Luyện Khí; cần 120 tu vi cho Trúc Cơ. Đây là tham số tăng tốc alpha, không phải tốc độ game cuối.
+4. Học Linh Chấn (R) và Phong Nhận (X) trong bảng kỹ năng bằng linh thạch. Đến Luyện Khí Phường chế tạo và trang bị kiếm, đao, quạt hoặc ấn. Kỹ năng/nghề và vũ khí không bị khóa theo nhân vật; mỗi người tự luyện.
+5. Tìm linh thảo, linh thiết và dùng F để thu thập; nguyên liệu sẽ hồi phục theo thời gian. Tới Bách Thảo Đường hoặc Luyện Khí Phường để chế tạo. Đứng gần thương nhân ở trà quán để mua bán.
+6. Bấm Lưu hoặc thoát và mở lại server. Nhân vật lưu vị trí, tu vi, cảnh giới, hành trang, linh thạch và skill mastery; khu vực hiện tại và trạng thái yêu thú/tài nguyên từng khu vực. Save cũ tự chuyển đổi khi mở; trên site tiến độ lưu riêng trong trình duyệt.
+7. Mở bản đồ thế giới bằng M. Họa đồ minh họa và địa hình tọa độ chuẩn là hai lớp khác nhau. Chỉ Thanh Khê Thôn và Thanh Khê Ngoại Vực đã mở gameplay; các vùng còn lại là bản đồ quy hoạch.
+
+## Kiến trúc
+
+- `src/domain.rs`: mô hình dữ liệu + luật game thuần + unit tests.
+- `src/main.rs`: máy chủ Rust, HTTP API, tick 20Hz, lưu JSON định kỳ, phục vụ web tĩnh.
+- `content/town.json` và `content/field.json`: hai map liên thông, kiến trúc, tài nguyên, đường, NPC, yêu thú. Có thể thay đổi mà không viết lại luật game.
+- `content/world-layout.json`: tọa độ đại bản đồ, dữ liệu gốc của thế giới.
+- `client/game.ts`: render, điều khiển, HUD, network client và UI. `web/game.js` là kết quả biên dịch. `web/assets/` là atlas sprite sử dụng thật; `art/source/` giữ hình nguồn.
+- `web/world-map.html`: bản đồ tương tác offline, có zoom/pan 100–1200%, mini-map, định vị và tìm kiếm.
+- `docs/`: Game Design, Technical Design, Art Guide, World Map và Roadmap; `docs/IMPLEMENTATION_STATUS.md` ghi rõ mức độ triển khai.
+- `tests/http_smoke.py`: kiểm thử qua HTTP thật với save dùng riêng; không chạy trên tài khoản đang chơi.
+
+## Kiểm thử
+
+```sh
+cargo test
+npm run build:web
+```
+
+Để kiểm thử HTTP với save sạch, chạy `GAME_SAVE_PATH=/tmp/1w-test.json cargo run -- --port 4188` trên Linux/macOS, sau đó trong terminal khác `python tests/http_smoke.py http://127.0.0.1:4188`. Trên PowerShell đặt `$env:GAME_SAVE_PATH="test-save.json"` trước khi chạy. Không dùng save thật để chạy smoke test.
+
+## Phạm vi alpha
+
+Thực hiện: HUD, một map, sprite kiếm tu 4 hướng, WASD, di chuyển/collision, kiếm pháp, kiếm khí, hộ thể, né tránh, HP/linh lực/thể lực, quái/yêu thú thử nghiệm, tu luyện/đột phá, một số nghề, tài nguyên, giao dịch đơn giản, lưu, đại bản đồ. Chưa thực hiện: tạo nhiều nhân vật, multiplayer/auth, sự kiện thế giới đầy đủ, trùng sinh/đoạt xá thật, công pháp tự tạo, tông môn/ngự kiếm/ngự không, kết nối multi-zone và cân bằng. Tiếp tục mở rộng theo thiết kế, không giả định prototype đã sẵn sàng production.
+
+**UI art lock:** [UI_STYLE_GUIDE.md](docs/UI_STYLE_GUIDE.md). Read it before UI changes.
+
+## Kiểm thử tích hợp không mock
+
+```sh
+cargo build
+node tests/zone_e2e.mjs native
+cd wasm
+cargo build --release --target wasm32-unknown-unknown
+cd ..
+node tests/zone_e2e.mjs wasm
+```
+
+Kiểm thử chạy binary Rust thật trên cổng riêng và lõi WASM thật. Không giả lập API hay dùng save người chơi. Bản web host hiện chạy đơn người chơi, không phải server MMO.
+
+## Alpha 0.3 — Thủy Mặc
+
+- Làng an toàn được mở rộng thành 10 công trình, giữ nguyên tọa độ thế giới và cổng. NPC có lịch, thể lực và tự tìm đường thực tế (simulation Rust, không phải chatbot LLM).
+- Hành trang chọn vật phẩm, xem thông tin, dùng đan và trang bị vũ khí thật. Bốn loại vũ khí có cách tấn công riêng, hai kỹ năng mới, năm nghề có tiến trình luyện tập.
+- Giao diện Thủy Mặc dùng atlas ImageGen do chủ dự án chọn; xem docs/UI_STYLE_GUIDE.md v2.0. Desktop WASD; điện thoại joystick. Không có header/footer cố định.
+- Web online chạy cùng Rust qua WASM; tiến độ vẫn lưu cục bộ trong trình duyệt. Chưa có máy chủ multiplayer, kinh tế liên người chơi hoặc chat NPC bằng LLM.

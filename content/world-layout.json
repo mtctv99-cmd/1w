@@ -1,0 +1,1409 @@
+{
+  "schema_version": 1,
+  "id": "nhan_gioi",
+  "name": "Nhân Giới",
+  "map_version": "0.1",
+  "coordinate_system": {
+    "origin": "northwest",
+    "x_east": true,
+    "y_south": true,
+    "bounds": [
+      0,
+      0,
+      12000,
+      8000
+    ],
+    "overview_unit": "macro world unit; gameplay tile scale not yet locked",
+    "allow_future_expansion": true,
+    "coordinates_are_stable_after_approval": true
+  },
+  "seed": 1292026,
+  "continent": {
+    "id": "thien_nguyen_dai_luc",
+    "name": "Thiên Nguyên Đại Lục",
+    "coastline": [
+      [
+        1500,
+        2800
+      ],
+      [
+        1080,
+        2360
+      ],
+      [
+        1220,
+        2060
+      ],
+      [
+        1840,
+        1900
+      ],
+      [
+        1700,
+        1520
+      ],
+      [
+        2200,
+        1320
+      ],
+      [
+        2700,
+        1440
+      ],
+      [
+        3080,
+        1080
+      ],
+      [
+        3340,
+        700
+      ],
+      [
+        3800,
+        760
+      ],
+      [
+        4060,
+        500
+      ],
+      [
+        4620,
+        640
+      ],
+      [
+        4960,
+        460
+      ],
+      [
+        5540,
+        740
+      ],
+      [
+        5980,
+        560
+      ],
+      [
+        6340,
+        920
+      ],
+      [
+        6920,
+        860
+      ],
+      [
+        7400,
+        1140
+      ],
+      [
+        7700,
+        1000
+      ],
+      [
+        8000,
+        1440
+      ],
+      [
+        8420,
+        1400
+      ],
+      [
+        8780,
+        1780
+      ],
+      [
+        8960,
+        2160
+      ],
+      [
+        9360,
+        2220
+      ],
+      [
+        9580,
+        2640
+      ],
+      [
+        9280,
+        2920
+      ],
+      [
+        9560,
+        3260
+      ],
+      [
+        9360,
+        3620
+      ],
+      [
+        9680,
+        3800
+      ],
+      [
+        9440,
+        4160
+      ],
+      [
+        9040,
+        4240
+      ],
+      [
+        9080,
+        4580
+      ],
+      [
+        8620,
+        4860
+      ],
+      [
+        8780,
+        5240
+      ],
+      [
+        8380,
+        5460
+      ],
+      [
+        8180,
+        5940
+      ],
+      [
+        7800,
+        6020
+      ],
+      [
+        7560,
+        6400
+      ],
+      [
+        7140,
+        6260
+      ],
+      [
+        6780,
+        6680
+      ],
+      [
+        6420,
+        6560
+      ],
+      [
+        6160,
+        7000
+      ],
+      [
+        5660,
+        7240
+      ],
+      [
+        5300,
+        6880
+      ],
+      [
+        4880,
+        7060
+      ],
+      [
+        4480,
+        6560
+      ],
+      [
+        4160,
+        6600
+      ],
+      [
+        3760,
+        6220
+      ],
+      [
+        3440,
+        6400
+      ],
+      [
+        3020,
+        6040
+      ],
+      [
+        2920,
+        5700
+      ],
+      [
+        2460,
+        5500
+      ],
+      [
+        2400,
+        5060
+      ],
+      [
+        1940,
+        4880
+      ],
+      [
+        1980,
+        4520
+      ],
+      [
+        1580,
+        4180
+      ],
+      [
+        1680,
+        3700
+      ],
+      [
+        1320,
+        3400
+      ],
+      [
+        1520,
+        3100
+      ]
+    ]
+  },
+  "islands": [
+    {
+      "id": "island_01",
+      "polygon": [
+        [
+          10040,
+          2660
+        ],
+        [
+          10360,
+          2460
+        ],
+        [
+          10620,
+          2700
+        ],
+        [
+          10580,
+          3020
+        ],
+        [
+          10320,
+          3260
+        ],
+        [
+          10020,
+          3100
+        ]
+      ],
+      "region_id": "dong_hai",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_02",
+      "polygon": [
+        [
+          10840,
+          3460
+        ],
+        [
+          11200,
+          3300
+        ],
+        [
+          11540,
+          3600
+        ],
+        [
+          11440,
+          4040
+        ],
+        [
+          11080,
+          4180
+        ],
+        [
+          10780,
+          3880
+        ]
+      ],
+      "region_id": "dong_hai",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_03",
+      "polygon": [
+        [
+          10020,
+          4460
+        ],
+        [
+          10420,
+          4240
+        ],
+        [
+          10640,
+          4600
+        ],
+        [
+          10300,
+          4940
+        ],
+        [
+          9940,
+          4840
+        ]
+      ],
+      "region_id": "dong_hai",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_04",
+      "polygon": [
+        [
+          11080,
+          5040
+        ],
+        [
+          11480,
+          4840
+        ],
+        [
+          11700,
+          5140
+        ],
+        [
+          11480,
+          5500
+        ],
+        [
+          11140,
+          5560
+        ],
+        [
+          10900,
+          5280
+        ]
+      ],
+      "region_id": "dong_hai",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_05",
+      "polygon": [
+        [
+          9440,
+          5580
+        ],
+        [
+          9780,
+          5500
+        ],
+        [
+          10000,
+          5780
+        ],
+        [
+          9860,
+          6100
+        ],
+        [
+          9540,
+          6240
+        ],
+        [
+          9360,
+          5980
+        ]
+      ],
+      "region_id": "dong_hai",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_06",
+      "polygon": [
+        [
+          10360,
+          6200
+        ],
+        [
+          10740,
+          6060
+        ],
+        [
+          11060,
+          6300
+        ],
+        [
+          10880,
+          6640
+        ],
+        [
+          10480,
+          6760
+        ],
+        [
+          10180,
+          6520
+        ]
+      ],
+      "region_id": "dong_hai",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_07",
+      "polygon": [
+        [
+          880,
+          5020
+        ],
+        [
+          1200,
+          4880
+        ],
+        [
+          1460,
+          5160
+        ],
+        [
+          1260,
+          5420
+        ],
+        [
+          960,
+          5380
+        ]
+      ],
+      "region_id": "reserved",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_08",
+      "polygon": [
+        [
+          2040,
+          6860
+        ],
+        [
+          2340,
+          6680
+        ],
+        [
+          2580,
+          6900
+        ],
+        [
+          2420,
+          7160
+        ],
+        [
+          2120,
+          7140
+        ]
+      ],
+      "region_id": "reserved",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_09",
+      "polygon": [
+        [
+          7760,
+          7040
+        ],
+        [
+          8160,
+          6880
+        ],
+        [
+          8400,
+          7180
+        ],
+        [
+          8200,
+          7440
+        ],
+        [
+          7800,
+          7400
+        ]
+      ],
+      "region_id": "reserved",
+      "content_status": "reserved"
+    },
+    {
+      "id": "island_10",
+      "polygon": [
+        [
+          11200,
+          1800
+        ],
+        [
+          11500,
+          1740
+        ],
+        [
+          11700,
+          1980
+        ],
+        [
+          11600,
+          2240
+        ],
+        [
+          11320,
+          2220
+        ]
+      ],
+      "region_id": "dong_hai",
+      "content_status": "reserved"
+    }
+  ],
+  "regions": [
+    {
+      "id": "bac_han",
+      "name": "BẮC HÀN VỰC",
+      "desc": "Băng nguyên · tuyết sơn · cổ mộ",
+      "center": [
+        5700,
+        1640
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          12000,
+          0
+        ],
+        [
+          12000,
+          2000
+        ],
+        [
+          8200,
+          2440
+        ],
+        [
+          6920,
+          2740
+        ],
+        [
+          5700,
+          2440
+        ],
+        [
+          4400,
+          2800
+        ],
+        [
+          3100,
+          2320
+        ],
+        [
+          0,
+          2460
+        ]
+      ],
+      "color": "#b8c9c7",
+      "status": "planned"
+    },
+    {
+      "id": "tay_hoang",
+      "name": "TÂY HOANG",
+      "desc": "Sa mạc · cổ di tích · linh khoáng",
+      "center": [
+        2500,
+        3660
+      ],
+      "polygon": [
+        [
+          0,
+          2460
+        ],
+        [
+          3100,
+          2320
+        ],
+        [
+          4400,
+          2800
+        ],
+        [
+          3980,
+          3680
+        ],
+        [
+          4180,
+          4540
+        ],
+        [
+          3660,
+          5260
+        ],
+        [
+          3300,
+          8000
+        ],
+        [
+          0,
+          8000
+        ]
+      ],
+      "color": "#c3a36c",
+      "status": "planned"
+    },
+    {
+      "id": "trung_chau",
+      "name": "TRUNG CHÂU",
+      "desc": "Đồng bằng · đô thành · tông môn",
+      "center": [
+        5520,
+        3480
+      ],
+      "polygon": [
+        [
+          4400,
+          2800
+        ],
+        [
+          5700,
+          2440
+        ],
+        [
+          6920,
+          2740
+        ],
+        [
+          7100,
+          3540
+        ],
+        [
+          6820,
+          4520
+        ],
+        [
+          6140,
+          5140
+        ],
+        [
+          5120,
+          4880
+        ],
+        [
+          4180,
+          4540
+        ],
+        [
+          3980,
+          3680
+        ]
+      ],
+      "color": "#93ad78",
+      "status": "starter_slice"
+    },
+    {
+      "id": "dong_vuc",
+      "name": "ĐÔNG VỰC",
+      "desc": "Rừng núi · bến cảng · linh mạch",
+      "center": [
+        8460,
+        3560
+      ],
+      "polygon": [
+        [
+          6920,
+          2740
+        ],
+        [
+          8200,
+          2440
+        ],
+        [
+          12000,
+          2000
+        ],
+        [
+          12000,
+          8000
+        ],
+        [
+          8000,
+          8000
+        ],
+        [
+          7400,
+          5500
+        ],
+        [
+          6820,
+          4520
+        ],
+        [
+          7100,
+          3540
+        ]
+      ],
+      "color": "#638e78",
+      "status": "planned"
+    },
+    {
+      "id": "nam_moc",
+      "name": "NAM MỘC VỰC",
+      "desc": "Dược lâm · yêu thú · đầm lầy",
+      "center": [
+        5500,
+        5760
+      ],
+      "polygon": [
+        [
+          4180,
+          4540
+        ],
+        [
+          5120,
+          4880
+        ],
+        [
+          6140,
+          5140
+        ],
+        [
+          6820,
+          4520
+        ],
+        [
+          7400,
+          5500
+        ],
+        [
+          8000,
+          8000
+        ],
+        [
+          3300,
+          8000
+        ],
+        [
+          3660,
+          5260
+        ]
+      ],
+      "color": "#56926e",
+      "status": "planned"
+    },
+    {
+      "id": "dong_hai",
+      "name": "ĐÔNG HẢI",
+      "desc": "Hải đảo · linh mạch biển · bí cảnh",
+      "center": [
+        10920,
+        4780
+      ],
+      "polygon": [
+        [
+          9700,
+          0
+        ],
+        [
+          12000,
+          0
+        ],
+        [
+          12000,
+          8000
+        ],
+        [
+          9700,
+          8000
+        ]
+      ],
+      "color": "#376878",
+      "status": "planned"
+    }
+  ],
+  "mountain_ranges": [
+    {
+      "id": "thien_son",
+      "name": "THIÊN SƠN",
+      "points": [
+        [
+          2840,
+          2020
+        ],
+        [
+          3560,
+          2100
+        ],
+        [
+          4300,
+          2240
+        ],
+        [
+          4980,
+          2040
+        ],
+        [
+          5500,
+          2260
+        ],
+        [
+          6100,
+          2080
+        ],
+        [
+          6720,
+          2320
+        ],
+        [
+          7260,
+          2160
+        ],
+        [
+          7840,
+          2280
+        ]
+      ],
+      "height": 1.0
+    },
+    {
+      "id": "van_nhan",
+      "name": "VẠN NHẪN SƠN",
+      "points": [
+        [
+          4240,
+          2600
+        ],
+        [
+          4000,
+          3000
+        ],
+        [
+          3920,
+          3460
+        ],
+        [
+          4020,
+          3900
+        ],
+        [
+          4140,
+          4400
+        ],
+        [
+          3840,
+          4840
+        ],
+        [
+          3620,
+          5280
+        ]
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "thanh_van",
+      "name": "THANH VÂN SƠN",
+      "points": [
+        [
+          6660,
+          2920
+        ],
+        [
+          6960,
+          3180
+        ],
+        [
+          7020,
+          3720
+        ],
+        [
+          6860,
+          4240
+        ],
+        [
+          7080,
+          4640
+        ],
+        [
+          7360,
+          5020
+        ]
+      ],
+      "height": 0.7
+    },
+    {
+      "id": "nam_linh",
+      "name": "NAM LINH SƠN",
+      "points": [
+        [
+          3560,
+          5600
+        ],
+        [
+          4200,
+          5560
+        ],
+        [
+          4820,
+          5700
+        ],
+        [
+          5300,
+          5460
+        ],
+        [
+          5880,
+          5620
+        ],
+        [
+          6280,
+          5440
+        ],
+        [
+          6860,
+          5620
+        ],
+        [
+          7260,
+          5660
+        ]
+      ],
+      "height": 0.78
+    }
+  ],
+  "rivers": [
+    {
+      "id": "thien_ha",
+      "name": "Thiên Hà",
+      "points": [
+        [
+          5160,
+          2260
+        ],
+        [
+          5040,
+          2560
+        ],
+        [
+          5220,
+          2800
+        ],
+        [
+          4940,
+          3160
+        ],
+        [
+          5200,
+          3460
+        ],
+        [
+          5000,
+          3760
+        ],
+        [
+          5320,
+          4140
+        ],
+        [
+          5820,
+          4280
+        ],
+        [
+          6300,
+          4420
+        ],
+        [
+          6760,
+          4640
+        ],
+        [
+          7240,
+          4780
+        ],
+        [
+          7700,
+          4700
+        ],
+        [
+          8220,
+          4880
+        ],
+        [
+          8740,
+          4980
+        ]
+      ]
+    },
+    {
+      "id": "thanh_khe",
+      "name": "Thanh Khê",
+      "points": [
+        [
+          6880,
+          3300
+        ],
+        [
+          6600,
+          3520
+        ],
+        [
+          6380,
+          3660
+        ],
+        [
+          6180,
+          3820
+        ],
+        [
+          5840,
+          4060
+        ],
+        [
+          5600,
+          4200
+        ],
+        [
+          5320,
+          4140
+        ]
+      ]
+    },
+    {
+      "id": "nam_giang",
+      "name": "Nam Giang",
+      "points": [
+        [
+          5840,
+          5660
+        ],
+        [
+          5620,
+          5960
+        ],
+        [
+          5780,
+          6200
+        ],
+        [
+          5500,
+          6540
+        ],
+        [
+          5740,
+          7000
+        ],
+        [
+          5660,
+          7240
+        ]
+      ]
+    },
+    {
+      "id": "bac_giang",
+      "name": "Hàn Giang",
+      "points": [
+        [
+          6120,
+          2080
+        ],
+        [
+          6400,
+          1740
+        ],
+        [
+          6240,
+          1440
+        ],
+        [
+          6460,
+          1040
+        ],
+        [
+          6340,
+          920
+        ]
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "han_nguyet",
+      "name": "Hàn Nguyệt Thành",
+      "region_id": "bac_han",
+      "type": "city",
+      "world_position": [
+        5200,
+        1280
+      ],
+      "starting_faction": "Hàn Nguyệt Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "bac_ly",
+      "name": "Bắc Ly Thành",
+      "region_id": "bac_han",
+      "type": "city",
+      "world_position": [
+        7240,
+        1700
+      ],
+      "starting_faction": "Bắc Ly Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "tay_luong",
+      "name": "Tây Lương Thành",
+      "region_id": "tay_hoang",
+      "type": "city",
+      "world_position": [
+        2380,
+        3140
+      ],
+      "starting_faction": "Tây Lương Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "hoa_mac",
+      "name": "Hỏa Mạc Thành",
+      "region_id": "tay_hoang",
+      "type": "city",
+      "world_position": [
+        2860,
+        4700
+      ],
+      "starting_faction": "Hỏa Mạc Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "co_khu",
+      "name": "Cổ Sa Khư",
+      "region_id": "tay_hoang",
+      "type": "forbidden",
+      "world_position": [
+        1960,
+        4020
+      ],
+      "starting_faction": null,
+      "content_status": "planned"
+    },
+    {
+      "id": "thien_do",
+      "name": "Thiên Đô",
+      "region_id": "trung_chau",
+      "type": "capital",
+      "world_position": [
+        5180,
+        3060
+      ],
+      "starting_faction": "Đại Chu Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "van_lac",
+      "name": "Vân Lạc Thành",
+      "region_id": "trung_chau",
+      "type": "city",
+      "world_position": [
+        5720,
+        3740
+      ],
+      "starting_faction": "Đại Chu Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "thanh_ha",
+      "name": "Thanh Hà Trấn",
+      "region_id": "trung_chau",
+      "type": "town",
+      "world_position": [
+        6100,
+        3940
+      ],
+      "starting_faction": "Đại Chu Quốc",
+      "content_status": "planned",
+      "parent_id": "van_lac"
+    },
+    {
+      "id": "thanh_khe_thon",
+      "name": "Thanh Khê Thôn",
+      "region_id": "trung_chau",
+      "type": "village",
+      "world_position": [
+        6300,
+        4100
+      ],
+      "starting_faction": "Đại Chu Quốc",
+      "content_status": "mvp",
+      "parent_id": "thanh_ha"
+    },
+    {
+      "id": "thien_kiem",
+      "name": "Thiên Kiếm Sơn",
+      "region_id": "trung_chau",
+      "type": "sect",
+      "world_position": [
+        4560,
+        2800
+      ],
+      "starting_faction": null,
+      "content_status": "planned"
+    },
+    {
+      "id": "dong_lang",
+      "name": "Đông Lăng Thành",
+      "region_id": "dong_vuc",
+      "type": "city",
+      "world_position": [
+        8440,
+        2860
+      ],
+      "starting_faction": "Đông Lăng Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "hai_mon",
+      "name": "Hải Môn Cảng",
+      "region_id": "dong_vuc",
+      "type": "port",
+      "world_position": [
+        8980,
+        4320
+      ],
+      "starting_faction": "Đông Lăng Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "van_yeu",
+      "name": "Vạn Yêu Lâm",
+      "region_id": "nam_moc",
+      "type": "forbidden",
+      "world_position": [
+        4800,
+        5860
+      ],
+      "starting_faction": null,
+      "content_status": "planned"
+    },
+    {
+      "id": "nam_chieu",
+      "name": "Nam Chiếu Thành",
+      "region_id": "nam_moc",
+      "type": "city",
+      "world_position": [
+        6220,
+        6320
+      ],
+      "starting_faction": "Nam Chiếu Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "linh_duoc",
+      "name": "Linh Dược Cốc",
+      "region_id": "nam_moc",
+      "type": "sect",
+      "world_position": [
+        6960,
+        5880
+      ],
+      "starting_faction": null,
+      "content_status": "planned"
+    },
+    {
+      "id": "hai_lam",
+      "name": "Hải Lam Thành",
+      "region_id": "dong_hai",
+      "type": "city",
+      "world_position": [
+        11060,
+        3700
+      ],
+      "starting_faction": "Hải Lam Quốc",
+      "content_status": "planned"
+    },
+    {
+      "id": "tinh_dao",
+      "name": "Tinh Lạc Đảo",
+      "region_id": "dong_hai",
+      "type": "forbidden",
+      "world_position": [
+        10380,
+        4600
+      ],
+      "starting_faction": null,
+      "content_status": "planned"
+    },
+    {
+      "id": "vo_tan",
+      "name": "Vô Tận Hải Nhãn",
+      "region_id": "dong_hai",
+      "type": "forbidden",
+      "world_position": [
+        11360,
+        5280
+      ],
+      "starting_faction": null,
+      "content_status": "planned"
+    },
+    {
+      "id": "phong_tuyet",
+      "name": "Phong Tuyết Cấm Địa",
+      "region_id": "bac_han",
+      "type": "forbidden",
+      "world_position": [
+        4120,
+        1640
+      ],
+      "starting_faction": null,
+      "content_status": "planned"
+    }
+  ],
+  "proposed_trade_routes": [
+    [
+      "tay_luong",
+      "thien_do",
+      "van_lac",
+      "thanh_ha",
+      "thanh_khe_thon"
+    ],
+    [
+      "han_nguyet",
+      "thien_do"
+    ],
+    [
+      "van_lac",
+      "dong_lang",
+      "hai_mon"
+    ],
+    [
+      "hoa_mac",
+      "tay_luong"
+    ],
+    [
+      "van_lac",
+      "nam_chieu"
+    ],
+    [
+      "hai_mon",
+      "hai_lam"
+    ]
+  ],
+  "spawn": {
+    "location_id": "thanh_khe_thon",
+    "world_position": [
+      6300,
+      4100
+    ],
+    "hierarchy": [
+      "nhan_gioi",
+      "thien_nguyen_dai_luc",
+      "trung_chau",
+      "Đại Chu Quốc",
+      "van_lac",
+      "thanh_ha",
+      "thanh_khe_thon"
+    ]
+  },
+  "politics": "Faction borders are not fixed in geography. Named starting factions are provisional.",
+  "expansion_contract": [
+    "Keep world origin, existing entity IDs and geographic anchors stable after approval.",
+    "Add local maps/chunks by stable parent ID. Do not infer every macro point is playable.",
+    "Update mutable faction ownership as separate state.",
+    "Add offshore and distant/cross-realm maps without rewriting existing coordinates.",
+    "Altitude is a separate gameplay dimension, shared WASD input for walking and flight; access requirements by travel mode."
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {"id":"town_lam_tam","world_id":"thanh_khe_thon","name":"Lâm Tâm","role":"villager","speed":30,"shift":0.0,
+   "home":{"building":"home_a","offset":[0,18]},"work":{"poi":"trader","offset":[-24,30]},"market":{"poi":"trader","offset":[20,45]},"rest":{"poi":"altar","offset":[-38,-20]}},
+  {"id":"town_moc_nhi","world_id":"thanh_khe_thon","name":"Mộc Nhi","role":"herbalist","speed":34,"shift":0.7,
+   "home":{"building":"home_b","offset":[-15,18]},"work":{"poi":"herb_b","offset":[-24,-16]},"market":{"poi":"herb_npc","offset":[24,34]},"rest":{"poi":"altar","offset":[30,-28]}},
+  {"id":"town_chau_son","world_id":"thanh_khe_thon","name":"Châu Sơn","role":"guard","speed":36,"shift":0.4,
+   "home":{"building":"home_b","offset":[18,20]},"work":{"poi":"world_gate","offset":[-47,0]},"market":{"poi":"forge_npc","offset":[22,30]},"rest":{"poi":"altar","offset":[24,20]}},
+  {"id":"town_han_du","world_id":"thanh_khe_thon","name":"Hàn Du","role":"wanderer","speed":29,"shift":1.0,
+   "home":{"building":"home_a","offset":[30,20]},"work":{"poi":"altar","offset":[-24,-25]},"market":{"poi":"trader","offset":[-20,40]},"rest":{"poi":"altar","offset":[35,-16]}},
+  {"id":"field_tieu_kieu","world_id":"thanh_khe_ngoai_vuc","name":"Tiểu Kiều","role":"herbalist","speed":30,"shift":0.3,
+   "home":{"building":"field_old_pavilion","offset":[-42,26]},"work":{"poi":"field_herb_grove","offset":[-20,8]},"market":{"poi":"field_west_gate","offset":[45,-30]},"rest":{"poi":"field_altar","offset":[-35,18]}},
+  {"id":"field_ly_ve","world_id":"thanh_khe_ngoai_vuc","name":"Lý Vệ","role":"guard","speed":35,"shift":0.8,
+   "home":{"building":"field_old_pavilion","offset":[42,22]},"work":{"poi":"field_west_gate","offset":[91,0]},"market":{"poi":"field_herb_west","offset":[-18,-18]},"rest":{"poi":"field_altar","offset":[40,20]}}
+]

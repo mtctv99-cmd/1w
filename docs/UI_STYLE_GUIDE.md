@@ -1,0 +1,43 @@
+# 1W — UI Style Guide · Thủy Mặc
+
+**Version:** 2.0 · 30/12/2026  
+**Trạng thái:** chủ dự án chọn phương án C (Thủy Mặc, xám mực, ít màu); thay thế Jade Lacquer v1.x.  
+**Tham chiếu duyệt:** `art/reference/thuy-mac-approved.png` (concept AI, không phải screenshot runtime). Ưu tiên phản hồi mới nhất: bỏ viền vàng dày, họa tiết rườm rà, chữ và thanh trang trí chiếm không gian.
+
+## Quy tắc cứng
+- Art khung, icon, hoa văn, nút/slot, joystick và texture được tạo bằng ImageGen, lưu atlas gốc và PNG đã cắt. HTML/CSS/Canvas chỉ bố trí, hiển thị, chia slice và xử lý tương tác/trạng thái thật. Không dùng ảnh concept chứa chữ/số giả làm một panel runtime.
+- Nền đồ họa cổ trang tu tiên 2D pixel, màu đồ vật/hiệu ứng được giữ nhận diện; UI trung tính không cạnh tranh với môi trường. Không mô phỏng giống một game thương mại cụ thể.
+- Máy tính WASD, ẩn joystick hoàn toàn; mobile joystick tròn, phải dừng khi nhả hoặc hủy chạm. Không dùng D-pad.
+- Game full-bleed, bỏ thanh tiêu đề trên, footer dưới và dòng hướng dẫn phím thường trực. Lưu và Bản đồ nằm cùng cụm minimap; không xóa chức năng.
+- Mọi control hiển thị chức năng có thật trong Rust. Không bịa số lượng vật phẩm, túi đồ 40 ô, nút Bỏ, thiết lập quickbar, hoặc quyền sử dụng chưa triển khai.
+
+## DNA hình ảnh
+- Xám mực/graphite sâu (`#202322`, `#252827`, `#323532`); bề mặt matte giấy mực hoặc sơn đen rất nhẹ, không bóng gương.
+- Chữ ngà `#e7e1d4`, chữ thứ cấp `#b5b6af`; màu nhấn nâu đồng xỉn `#a28f73` chỉ cho mức chọn/điểm nhấn, không dùng vàng đậm làm viền.
+- Nét khung mảnh, xám tro, góc vuông đơn giản; không góc cuộn mây, trang sức, hoa sen lớn, ngoại vi dày. Một điểm trang trí nhỏ được chấp nhận nếu không ảnh hưởng khả năng đọc.
+- HP đỏ trầm, linh lực lam xám, thể lực vàng đất dịu, tu vi ngả xanh/áo ngà để phân biệt chức năng; icon pixel gốc giữ silhouette nhận diện. Không phủ gradient neon.
+- Tỉ lệ neo sprite không đổi; nearest-neighbor khi phóng icon/sprite. Text hiển thị bằng font đọc tốt tiếng Việt, không bake chữ thành ảnh. Tên nhân vật và tiêu đề có thể dùng serif hỗ trợ dấu; số liệu và điều khiển phải dễ đọc.
+
+## Layout & thao tác
+- Cụm nhân vật bên trái trên: avatar, tên, cảnh giới, HP/linh lực/thể lực và tu vi bố trí liền khối; đủ độ tương phản chữ và số, không chia thành nhiều card.
+- Minimap bên phải trên: hình chữ nhật gọn, viền mỏng, tên khu vực và tọa độ, map/save ở cùng nhóm. Tránh che khu vực đánh; không hiển thị header riêng.
+- Thanh đánh, kỹ năng, thân pháp và item nhanh cùng một dải thấp. Menu hành trang/tu luyện/kỹ năng/nghề nghiệp cùng hệ khung/icon, desktop nhóm sát thanh skill, không rải nhiều panel. Nhấn/khóa/hồi chiêu phân biệt rõ.
+- Hành trang desktop: lưới item có số lượng thật, mục trang bị và chi tiết món đã chọn, nút hành động thật (trang bị/dùng/...). Mobile: chọn item dễ bằng ngón tay, chi tiết và nút thao tác trong cùng panel cuộn, đóng luôn thấy. Focus keyboard rõ ràng.
+- Khung desktop và mobile có padding đủ nhưng không rườm rà. Mobile dùng vùng chạm đủ lớn, không đặt skill/menu trên vùng joystick. Cỡ tham chiếu 360/390/430 px và landscape. Không tạo chữ debug/performance thường trực trên playfield.
+- Log/hint ngắn theo ngữ cảnh, có thể ẩn/thu nhỏ nơi không cần. Màn hình bản đồ giữ tọa độ gốc, tone chrome xám đồng bộ; không chỉnh địa lý để khớp họa tiết tạo ảnh.
+
+## Asset runtime
+- Atlas khung tạo bởi ImageGen lưu tại `art/source/ui-thuy-mac.png`, atlas joystick `art/source/ui-thuy-mac-joystick.png`; đế 112×112 và núm 56×56 alpha. PNG khung/slot/control nằm `web/assets/ui/thuy-mac/`. Manifest trong thư mục đó là nguồn kích thước, slice, alpha. Không ép góc viền kéo giãn; border-image 9-slice giữ nét mảnh, tránh lặp hoa văn.
+- Icon kỹ năng/vật phẩm, nhân vật, NPC và môi trường từ atlas đã tạo của dự án; icon có thể tái dùng khi hợp palette. Mỗi asset mới ghi đường dẫn, kích cỡ, source, trạng thái alpha.
+- Không dùng lại bộ khung Jade Lacquer dày viền vàng ở các màn mới. Archive v1.x chỉ để truy lịch sử, không dùng làm chuẩn.
+
+## Nghiệm thu không mock
+[x] Kiểm tra desktop và mobile mô phỏng 390 px trên bản Rust WASM thật; mở/đóng panel, chọn/dùng item, học/thi triển skill, map, save và reload. Các kích cỡ còn lại/thiết bị vật lý là bước kiểm tra mở rộng.  
+[x] Desktop không joystick; mobile 390 px joystick không chồng skill, kiểm thử nhả dừng.  
+[x] Số lượng item, state skill, progress và save lấy từ Rust thật. Save cũ được giữ; không dùng dữ liệu giả.  
+[x] Kiểm thử Axum thật và WASM thật; giao diện chỉ là presentation, không thay đổi hitbox/tu vi/skill rule.  
+[x] Ghi rõ giới hạn chưa được nghiệm thu (thiết bị thật, multiplayer, tải lớn) và không publish nếu lỗi chức năng.
+
+Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trước khi trở thành chuẩn.
+
+**Asset dimensions:** panel 144×128 (4 px slice); slots 64×64; map frame 96×96 (4 px slice); buttons 96×30 (4 px slice); meter 128×14 (4 px slice); ink-paper 160×76. Joystick generated 112/56 px. Asset manifest includes SHA-256, source crop and format.

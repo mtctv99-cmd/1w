@@ -1,0 +1,915 @@
+{
+  "id": "thanh_khe_thon",
+  "name": "Thanh Khê Thôn",
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "width": 1024,
+  "height": 704,
+  "tile_size": 16,
+  "spawn": [
+    519,
+    359
+  ],
+  "river": {
+    "x": 96,
+    "width": 84,
+    "bridges": [
+      [
+        256,
+        304
+      ],
+      [
+        520,
+        568
+      ]
+    ]
+  },
+  "buildings": [
+    {
+      "id": "tea",
+      "name": "Thanh Khê Trà Quán",
+      "kind": "tea",
+      "x": 272,
+      "y": 158,
+      "w": 112,
+      "h": 74
+    },
+    {
+      "id": "apothecary",
+      "name": "Bách Thảo Đường",
+      "kind": "herb",
+      "x": 438,
+      "y": 126,
+      "w": 111,
+      "h": 75
+    },
+    {
+      "id": "forge",
+      "name": "Luyện Khí Phường",
+      "kind": "forge",
+      "x": 670,
+      "y": 149,
+      "w": 110,
+      "h": 82
+    },
+    {
+      "id": "home_a",
+      "name": "Nhà dân",
+      "kind": "home",
+      "x": 266,
+      "y": 385,
+      "w": 96,
+      "h": 70
+    },
+    {
+      "id": "home_b",
+      "name": "Nhà dân",
+      "kind": "home",
+      "x": 670,
+      "y": 442,
+      "w": 96,
+      "h": 70
+    },
+    {
+      "id": "sect_shrine",
+      "name": "Linh Khê Đài",
+      "kind": "shrine",
+      "x": 472,
+      "y": 506,
+      "w": 98,
+      "h": 64
+    },
+    {
+      "id": "home_c",
+      "name": "Nhà dân ven bắc",
+      "kind": "home",
+      "x": 204,
+      "y": 56,
+      "w": 96,
+      "h": 70
+    },
+    {
+      "id": "home_d",
+      "name": "Nhà dân xóm lò rèn",
+      "kind": "home",
+      "x": 818,
+      "y": 84,
+      "w": 96,
+      "h": 70
+    },
+    {
+      "id": "home_e",
+      "name": "Nhà dân nam viên",
+      "kind": "home",
+      "x": 276,
+      "y": 574,
+      "w": 96,
+      "h": 70
+    },
+    {
+      "id": "home_f",
+      "name": "Nhà dân xóm đông",
+      "kind": "home",
+      "x": 842,
+      "y": 438,
+      "w": 96,
+      "h": 70
+    }
+  ],
+  "paths": [
+    {
+      "x": 0,
+      "y": 267,
+      "w": 1024,
+      "h": 26,
+      "kind": "stone"
+    },
+    {
+      "x": 490,
+      "y": 215,
+      "w": 38,
+      "h": 252,
+      "kind": "stone"
+    },
+    {
+      "x": 355,
+      "y": 295,
+      "w": 318,
+      "h": 95,
+      "kind": "plaza"
+    },
+    {
+      "x": 0,
+      "y": 534,
+      "w": 472,
+      "h": 24,
+      "kind": "dirt"
+    },
+    {
+      "x": 22,
+      "y": 281,
+      "w": 23,
+      "h": 265,
+      "kind": "dirt"
+    },
+    {
+      "x": 243,
+      "y": 126,
+      "w": 22,
+      "h": 155,
+      "kind": "dirt"
+    },
+    {
+      "x": 312,
+      "y": 232,
+      "w": 30,
+      "h": 49,
+      "kind": "stone"
+    },
+    {
+      "x": 474,
+      "y": 201,
+      "w": 25,
+      "h": 81,
+      "kind": "stone"
+    },
+    {
+      "x": 709,
+      "y": 231,
+      "w": 30,
+      "h": 50,
+      "kind": "stone"
+    },
+    {
+      "x": 855,
+      "y": 154,
+      "w": 22,
+      "h": 127,
+      "kind": "dirt"
+    },
+    {
+      "x": 699,
+      "y": 281,
+      "w": 30,
+      "h": 25,
+      "kind": "stone"
+    },
+    {
+      "x": 290,
+      "y": 454,
+      "w": 26,
+      "h": 92,
+      "kind": "dirt"
+    },
+    {
+      "x": 241,
+      "y": 545,
+      "w": 24,
+      "h": 118,
+      "kind": "dirt"
+    },
+    {
+      "x": 250,
+      "y": 653,
+      "w": 190,
+      "h": 22,
+      "kind": "dirt"
+    },
+    {
+      "x": 312,
+      "y": 644,
+      "w": 24,
+      "h": 20,
+      "kind": "dirt"
+    },
+    {
+      "x": 418,
+      "y": 467,
+      "w": 24,
+      "h": 197,
+      "kind": "dirt"
+    },
+    {
+      "x": 430,
+      "y": 469,
+      "w": 70,
+      "h": 24,
+      "kind": "stone"
+    },
+    {
+      "x": 800,
+      "y": 290,
+      "w": 30,
+      "h": 300,
+      "kind": "dirt"
+    },
+    {
+      "x": 706,
+      "y": 513,
+      "w": 24,
+      "h": 77,
+      "kind": "dirt"
+    },
+    {
+      "x": 718,
+      "y": 577,
+      "w": 223,
+      "h": 24,
+      "kind": "dirt"
+    },
+    {
+      "x": 879,
+      "y": 508,
+      "w": 24,
+      "h": 82,
+      "kind": "dirt"
+    }
+  ],
+  "trees": [
+    [
+      49,
+      92
+    ],
+    [
+      57,
+      139
+    ],
+    [
+      63,
+      208
+    ],
+    [
+      60,
+      351
+    ],
+    [
+      62,
+      420
+    ],
+    [
+      55,
+      606
+    ],
+    [
+      73,
+      647
+    ],
+    [
+      197,
+      161
+    ],
+    [
+      323,
+      74
+    ],
+    [
+      339,
+      108
+    ],
+    [
+      391,
+      69
+    ],
+    [
+      428,
+      78
+    ],
+    [
+      591,
+      66
+    ],
+    [
+      619,
+      112
+    ],
+    [
+      772,
+      72
+    ],
+    [
+      805,
+      66
+    ],
+    [
+      935,
+      60
+    ],
+    [
+      964,
+      120
+    ],
+    [
+      947,
+      202
+    ],
+    [
+      898,
+      251
+    ],
+    [
+      965,
+      305
+    ],
+    [
+      938,
+      374
+    ],
+    [
+      951,
+      428
+    ],
+    [
+      973,
+      480
+    ],
+    [
+      908,
+      557
+    ],
+    [
+      961,
+      628
+    ],
+    [
+      870,
+      649
+    ],
+    [
+      806,
+      630
+    ],
+    [
+      753,
+      622
+    ],
+    [
+      685,
+      645
+    ],
+    [
+      625,
+      641
+    ],
+    [
+      458,
+      627
+    ],
+    [
+      381,
+      610
+    ],
+    [
+      289,
+      686
+    ],
+    [
+      214,
+      607
+    ],
+    [
+      219,
+      473
+    ],
+    [
+      225,
+      409
+    ],
+    [
+      230,
+      225
+    ],
+    [
+      390,
+      465
+    ],
+    [
+      598,
+      459
+    ],
+    [
+      600,
+      214
+    ],
+    [
+      570,
+      90
+    ],
+    [
+      795,
+      245
+    ],
+    [
+      885,
+      385
+    ],
+    [
+      778,
+      400
+    ],
+    [
+      219,
+      344
+    ],
+    [
+      68,
+      72
+    ],
+    [
+      63,
+      588
+    ],
+    [
+      77,
+      220
+    ],
+    [
+      77,
+      582
+    ],
+    [
+      212,
+      359
+    ],
+    [
+      230,
+      493
+    ],
+    [
+      390,
+      590
+    ],
+    [
+      611,
+      385
+    ],
+    [
+      611,
+      593
+    ],
+    [
+      950,
+      571
+    ],
+    [
+      945,
+      678
+    ]
+  ],
+  "pois": [
+    {
+      "id": "herb_npc",
+      "name": "Đan sư · Bách Thảo Đường",
+      "kind": "apothecary",
+      "x": 485,
+      "y": 221,
+      "description": "Đổi dược liệu lấy đan dược phục hồi."
+    },
+    {
+      "id": "forge_npc",
+      "name": "Luyện khí sư",
+      "kind": "blacksmith",
+      "x": 724,
+      "y": 250,
+      "description": "Luyện khí từ linh khoáng, nâng cấp phôi kiếm."
+    },
+    {
+      "id": "trader",
+      "name": "Thương nhân · Trà Quán",
+      "kind": "trader",
+      "x": 327,
+      "y": 252,
+      "description": "Giao dịch linh thạch và dược liệu."
+    },
+    {
+      "id": "altar",
+      "name": "Linh Khê Đài",
+      "kind": "altar",
+      "x": 520,
+      "y": 483,
+      "description": "Linh khí hội tụ, thích hợp bế quan tu luyện."
+    },
+    {
+      "id": "herb_a",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 360,
+      "y": 535,
+      "description": "Dược liệu trong nam viên của làng, gần đường xuống cầu nam."
+    },
+    {
+      "id": "herb_b",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 836,
+      "y": 380,
+      "description": "Dược liệu đầu lối mòn phía đông, trước khi ra Ngoại Vực."
+    },
+    {
+      "id": "ore_a",
+      "name": "Linh Thiết Khoáng",
+      "kind": "ore",
+      "x": 846,
+      "y": 184,
+      "description": "Linh khoáng lộ thiên dưới chân đồi phía đông bắc."
+    },
+    {
+      "id": "ore_b",
+      "name": "Linh Thiết Khoáng",
+      "kind": "ore",
+      "x": 889,
+      "y": 548,
+      "description": "Linh khoáng phía đông nam, bên đường đất qua xóm nhà dân."
+    },
+    {
+      "id": "world_gate",
+      "name": "Cổng Đông · Thanh Khê Ngoại Vực",
+      "kind": "gate",
+      "x": 1004,
+      "y": 281,
+      "description": "Băng qua lối mòn tới Thanh Khê Ngoại Vực. Nhấn F hoặc chạm Tương tác.",
+      "target_world": "thanh_khe_ngoai_vuc",
+      "target_spawn": [
+        72,
+        416
+      ]
+    },
+    {
+      "id": "herb_west_bank",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 65,
+      "y": 464,
+      "description": "Dược thảo mọc trên bờ tây nhánh suối, có thể tới bằng một trong hai cầu."
+    }
+  ],
+  "mobs": [
+    {
+      "id": "dummy",
+      "name": "Mộc nhân luyện kiếm",
+      "kind": "dummy",
+      "x": 751,
+      "y": 335,
+      "max_hp": 100
+    }
+  ],
+  "props": [
+    {
+      "id": "well",
+      "kind": "well",
+      "x": 583,
+      "y": 324,
+      "radius": 12
+    },
+    {
+      "id": "lantern1",
+      "kind": "lantern",
+      "x": 403,
+      "y": 298,
+      "radius": 3
+    },
+    {
+      "id": "lantern2",
+      "kind": "lantern",
+      "x": 609,
+      "y": 298,
+      "radius": 3
+    },
+    {
+      "id": "lantern3",
+      "kind": "lantern",
+      "x": 445,
+      "y": 365,
+      "radius": 3
+    },
+    {
+      "id": "lantern4",
+      "kind": "lantern",
+      "x": 633,
+      "y": 384,
+      "radius": 3
+    },
+    {
+      "id": "rock1",
+      "kind": "rock",
+      "x": 909,
+      "y": 166,
+      "radius": 8
+    },
+    {
+      "id": "rock2",
+      "kind": "rock",
+      "x": 779,
+      "y": 538,
+      "radius": 8
+    },
+    {
+      "id": "west_lantern_north",
+      "kind": "lantern",
+      "x": 82,
+      "y": 246,
+      "radius": 3
+    },
+    {
+      "id": "west_lantern_south",
+      "kind": "lantern",
+      "x": 78,
+      "y": 510,
+      "radius": 3
+    },
+    {
+      "id": "market_lantern_west",
+      "kind": "lantern",
+      "x": 369,
+      "y": 309,
+      "radius": 3
+    },
+    {
+      "id": "market_lantern_east",
+      "kind": "lantern",
+      "x": 657,
+      "y": 309,
+      "radius": 3
+    },
+    {
+      "id": "garden_bamboo_a",
+      "kind": "bamboo",
+      "x": 458,
+      "y": 515,
+      "radius": 5
+    },
+    {
+      "id": "garden_bamboo_b",
+      "kind": "bamboo",
+      "x": 585,
+      "y": 515,
+      "radius": 5
+    },
+    {
+      "id": "shrine_cherry_a",
+      "kind": "cherry",
+      "x": 456,
+      "y": 580,
+      "radius": 8
+    },
+    {
+      "id": "shrine_cherry_b",
+      "kind": "cherry",
+      "x": 586,
+      "y": 580,
+      "radius": 8
+    },
+    {
+      "id": "east_lantern_gate",
+      "kind": "lantern",
+      "x": 976,
+      "y": 248,
+      "radius": 3
+    },
+    {
+      "id": "east_lantern_road",
+      "kind": "lantern",
+      "x": 947,
+      "y": 315,
+      "radius": 3
+    }
+  ],
+  "design": {
+    "status": "candidate_not_deployed",
+    "layout_revision": "vNext.1",
+    "predecessor": "alpha0.2",
+    "macro_cluster": {
+      "region_id": "trung_chau",
+      "parent_id": "thanh_ha",
+      "anchor": [
+        6300,
+        4100
+      ]
+    },
+    "terrain": {
+      "west_river": {
+        "interpretation": "Nhánh suối địa phương thuộc lưu vực Thanh Khê, không phải điểm cắt tỷ lệ tuyệt đối của sông vĩ mô.",
+        "flow": "north_to_south_towards_thien_ha",
+        "width": 84
+      },
+      "west_bank": "Vạt cây, thảo dược, đường bộ; đất trũng không dựng nhà.",
+      "east_ridge": "Rìa đồi thấp, linh khoáng, đường sang Ngoại Vực."
+    },
+    "districts": [
+      {
+        "id": "north_commercial",
+        "name": "Phố Bắc",
+        "bounds": [
+          265,
+          120,
+          790,
+          260
+        ],
+        "role": "Trà quán, Bách Thảo Đường, Luyện Khí Phường."
+      },
+      {
+        "id": "market",
+        "name": "Chợ Thanh Khê",
+        "bounds": [
+          355,
+          295,
+          673,
+          390
+        ],
+        "role": "Quảng trường, giếng, giao thương; các ô quầy là dự trữ nội dung."
+      },
+      {
+        "id": "training",
+        "name": "Sân Luyện Kiếm",
+        "bounds": [
+          699,
+          305,
+          783,
+          363
+        ],
+        "role": "Mộc nhân vô hại; không sinh yêu thú."
+      },
+      {
+        "id": "meditation",
+        "name": "Tĩnh Viên · Linh Khê Đài",
+        "bounds": [
+          450,
+          457,
+          595,
+          595
+        ],
+        "role": "Tu luyện và tĩnh dưỡng, không giết quái."
+      },
+      {
+        "id": "southwest_homes",
+        "name": "Xóm Nam Viên",
+        "bounds": [
+          205,
+          380,
+          400,
+          676
+        ],
+        "role": "Nhà dân, vườn dược liệu, lối xuống cầu nam."
+      },
+      {
+        "id": "southeast_homes",
+        "name": "Xóm Đông",
+        "bounds": [
+          650,
+          425,
+          950,
+          605
+        ],
+        "role": "Nhà dân, nghề thủ công, đường quanh sườn đồi."
+      },
+      {
+        "id": "west_bank",
+        "name": "Bờ Tây",
+        "bounds": [
+          0,
+          0,
+          96,
+          704
+        ],
+        "role": "Đường bộ, thảo dược, bến đánh cá dự trữ."
+      },
+      {
+        "id": "east_edge",
+        "name": "Đầu đường Ngoại Vực",
+        "bounds": [
+          950,
+          230,
+          1024,
+          330
+        ],
+        "role": "Cổng Đông và lối đi bên ngoài làng."
+      }
+    ],
+    "reserved_lots": [
+      {
+        "id": "market_stall_west",
+        "bounds": [
+          384,
+          310,
+          433,
+          336
+        ],
+        "status": "reserved_for_player_shop",
+        "collidable": false
+      },
+      {
+        "id": "market_stall_east",
+        "bounds": [
+          611,
+          310,
+          650,
+          335
+        ],
+        "status": "reserved_for_player_shop",
+        "collidable": false
+      },
+      {
+        "id": "west_dock",
+        "bounds": [
+          52,
+          343,
+          88,
+          385
+        ],
+        "status": "reserved_for_fishing",
+        "collidable": false
+      },
+      {
+        "id": "craft_yard",
+        "bounds": [
+          562,
+          151,
+          643,
+          198
+        ],
+        "status": "reserved_for_future_craft",
+        "collidable": false
+      }
+    ],
+    "planned_connectors": [
+      {
+        "id": "west_road_to_thanh_ha",
+        "name": "Đường Tây Bắc · Thanh Hà Trấn",
+        "at": [
+          22,
+          281
+        ],
+        "macro_target": [
+          6100,
+          3940
+        ],
+        "status": "planned_not_active"
+      },
+      {
+        "id": "south_bank_trail",
+        "name": "Đường bờ nam · hướng Thiên Hà",
+        "at": [
+          418,
+          695
+        ],
+        "status": "reserved_not_active"
+      }
+    ],
+    "art_key_overrides": {
+      "home_c": "building-home_a",
+      "home_d": "building-home_b",
+      "home_e": "building-home_b",
+      "home_f": "building-home_a"
+    },
+    "migration": {
+      "stable_ids": true,
+      "preserve_player_coordinate_when_walkable": true,
+      "fallback_if_new_obstacle": "existing Game::new moves to town spawn [519,359]; recommended next iteration nearest reachable safe point before fallback",
+      "remove_mob_ids": [
+        "boar"
+      ],
+      "note": "Retired hostile mob filtered by ZoneState::restore; retain existing herb/ore IDs and their cooldowns. No change to field gate."
+    }
+  }
+}

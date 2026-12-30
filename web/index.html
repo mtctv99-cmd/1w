@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>1W · Nhân Giới</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="view">
+        <canvas
+          id="game"
+          tabindex="0"
+          aria-label="Game Nhân Giới, dùng WASD để di chuyển"
+        ></canvas>
+        <div class="vignette"></div>
+        <section class="char hud" aria-label="Trạng thái nhân vật">
+          <div class="portrait">
+            <canvas
+              id="portrait"
+              width="48"
+              height="48"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+          <div class="charstats">
+            <div class="character-name">
+              <b id="playerName">Vân Du</b>
+              <span id="realm" class="realm">Phàm nhân</span>
+            </div>
+            <div class="vital">
+              <span class="vital-label">Sinh lực</span>
+              <div class="meter hp" aria-hidden="true"><i id="hp"></i></div>
+              <span id="hpText" class="vital-amount">100/100</span>
+            </div>
+            <div class="vital">
+              <span class="vital-label">Linh lực</span>
+              <div class="meter qi" aria-hidden="true"><i id="qi"></i></div>
+              <span id="qiText" class="vital-amount">100/100</span>
+            </div>
+            <div class="vital">
+              <span class="vital-label">Thể lực</span>
+              <div class="meter stamina" aria-hidden="true">
+                <i id="stamina"></i>
+              </div>
+              <span id="staminaText" class="vital-amount">100/100</span>
+            </div>
+            <div class="vital cultivation">
+              <span class="vital-label">Tu vi</span>
+              <div class="meter cultmeter" aria-hidden="true">
+                <i id="cult"></i>
+              </div>
+              <span id="cultText" class="vital-amount">0/40</span>
+            </div>
+            <small id="cultState">Chưa vận công</small>
+          </div>
+        </section>
+        <div class="mini hud">
+          <b id="zoneMini">Đang tải...</b>
+          <div class="mini-map">
+            <canvas
+              id="mini"
+              width="144"
+              height="99"
+              aria-label="Bản đồ nhỏ"
+            ></canvas>
+          </div>
+          <div id="pos" class="mini-pos">X 519 · Y 359</div>
+          <div class="mini-actions">
+            <button
+              id="mapBtn"
+              class="quiet"
+              title="Mở đại bản đồ (M)"
+              aria-label="Mở đại bản đồ"
+            >
+              Bản đồ
+            </button>
+            <button
+              id="saveBtn"
+              class="quiet"
+              title="Lưu nhân vật"
+              aria-label="Lưu nhân vật"
+            >
+              Lưu
+            </button>
+          </div>
+          <span id="serverStatus" class="sr-only" role="status"
+            >Kết nối...</span
+          >
+        </div>
+        <div id="context" class="context" hidden>
+          <kbd>F</kbd>
+          <div><b id="contextName"></b><small id="contextDesc"></small></div>
+        </div>
+        <section class="log hud">
+          <div class="row">
+            <b>Bản ghi hành trình</b><small>THẾ GIỚI</small>
+          </div>
+          <ul id="logs">
+            <li>Đang tải thế giới...</li>
+          </ul>
+        </section>
+        <div id="toast" role="status" aria-live="polite"></div>
+        <div
+          id="zoneLoading"
+          class="zone-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Đang chuyển khu vực...
+        </div>
+        <div class="action-belt hud">
+          <section class="skillbar" aria-label="Kỹ năng">
+            <button class="skill" data-skill="strike" title="Kiếm pháp">
+              <canvas width="28" height="28" data-icon="sword"></canvas
+              ><kbd>CHUỘT</kbd><span>Kiếm pháp</span><i class="cd"></i></button
+            ><button class="skill" data-skill="q" title="Kiếm khí">
+              <canvas width="28" height="28" data-icon="slash"></canvas
+              ><kbd>Q</kbd><span>Kiếm khí</span><i class="cd"></i></button
+            ><button class="skill" data-skill="e" title="Hộ thể">
+              <canvas width="28" height="28" data-icon="shield"></canvas
+              ><kbd>E</kbd><span>Hộ thể</span><i class="cd"></i></button
+            ><button class="skill" data-skill="r" title="Linh Chấn">
+              <canvas width="28" height="28" data-icon="" hidden></canvas
+              ><kbd>R</kbd><span>Linh Chấn</span
+              ><small class="skill-lock" hidden>Chưa học</small
+              ><i class="cd"></i></button
+            ><button class="skill" data-skill="x" title="Phong Nhận">
+              <canvas width="28" height="28" data-icon="" hidden></canvas
+              ><kbd>X</kbd><span>Phong Nhận</span
+              ><small class="skill-lock" hidden>Chưa học</small
+              ><i class="cd"></i></button
+            ><button class="skill" data-skill="dodge" title="Thân pháp">
+              <canvas width="28" height="28" data-icon="dodge"></canvas
+              ><kbd>SPACE</kbd><span>Thân pháp</span><i class="cd"></i></button
+            ><button class="skill" data-skill="pill" title="Hồi Xuân Đan">
+              <canvas width="28" height="28" data-icon="pill"></canvas
+              ><kbd>1</kbd><span>Hồi Xuân <em id="pillCount">1</em></span
+              ><i class="cd"></i>
+            </button>
+          </section>
+          <nav class="menus" aria-label="Bảng nhân vật">
+            <button
+              id="inventoryBtn"
+              aria-expanded="false"
+              aria-controls="panel"
+            >
+              <img src="assets/ui/icon-bag.png" alt="" /><kbd aria-hidden="true"
+                >B</kbd
+              ><span>Hành trang</span></button
+            ><button id="cultBtn" aria-expanded="false" aria-controls="panel">
+              <img src="assets/ui/icon-scroll.png" alt="" /><kbd
+                aria-hidden="true"
+                >C</kbd
+              ><span>Tu luyện</span></button
+            ><button id="skillBtn" aria-expanded="false" aria-controls="panel">
+              <img src="assets/ui/icon-book.png" alt="" /><kbd
+                aria-hidden="true"
+                >K</kbd
+              ><span>Kỹ năng</span></button
+            ><button id="craftBtn" aria-expanded="false" aria-controls="panel">
+              <img src="assets/ui/icon-cauldron.png" alt="" /><kbd
+                aria-hidden="true"
+                >J</kbd
+              ><span>Nghề nghiệp</span>
+            </button>
+          </nav>
+        </div>
+        <section
+          id="panel"
+          class="panel hud"
+          role="region"
+          aria-labelledby="panelTitle"
+          hidden
+        >
+          <div class="panel-title">
+            <h2 id="panelTitle">Nhân vật</h2>
+            <button id="closePanel" aria-label="Đóng bảng">×</button>
+          </div>
+          <div id="panelBody"></div>
+        </section>
+        <div id="death" class="death" hidden>
+          <h2>TRỌNG THƯƠNG</h2>
+          <p>Bản thử nghiệm cho phép hồi sinh tại thôn.</p>
+          <button id="respawn">Hồi sinh</button>
+        </div>
+        <div
+          id="mobileControls"
+          class="mobile-controls"
+          aria-label="Điều khiển cảm ứng"
+        >
+          <div
+            id="joystick"
+            class="joystick"
+            role="group"
+            aria-label="Joystick di chuyển tám hướng"
+          >
+            <img
+              class="joystick-base"
+              src="assets/ui/thuy-mac/joystick-base.png"
+              alt=""
+              draggable="false"
+            />
+            <img
+              id="joystickKnob"
+              class="joystick-knob"
+              src="assets/ui/thuy-mac/joystick-knob.png"
+              alt=""
+              draggable="false"
+            />
+          </div>
+          <button id="mobileInteract" aria-label="Tương tác">Tương tác</button>
+        </div>
+      </main>
+    </div>
+    <script src="game.js" type="module"></script>
+  </body>
+</html>

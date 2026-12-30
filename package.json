@@ -1,0 +1,1 @@
+{"name":"1w-tu-tien-web","version":"0.1.0","private":true,"scripts":{"build:web":"tsc -p tsconfig.json","dev":"./target/debug/tu-tien-sandbox"},"devDependencies":{"prettier":"^3.10.3","typescript":"^5.9.3"}}

@@ -1,0 +1,248 @@
+{
+  "style": "jade_lacquer_v1",
+  "assets": [
+    {
+      "id": "button-active",
+      "file": "button-active.png",
+      "width": 146,
+      "height": 52,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "button",
+      "file": "button.png",
+      "width": 145,
+      "height": 52,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "frame-main",
+      "file": "frame-main.png",
+      "width": 177,
+      "height": 180,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "frame-map",
+      "file": "frame-map.png",
+      "width": 180,
+      "height": 166,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "frame-panel",
+      "file": "frame-panel.png",
+      "width": 150,
+      "height": 140,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "frame-portrait",
+      "file": "frame-portrait.png",
+      "width": 115,
+      "height": 103,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "frame-slot",
+      "file": "frame-slot.png",
+      "width": 88,
+      "height": 100,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-bag",
+      "file": "icon-bag.png",
+      "width": 48,
+      "height": 43,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-book",
+      "file": "icon-book.png",
+      "width": 45,
+      "height": 48,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-cauldron",
+      "file": "icon-cauldron.png",
+      "width": 47,
+      "height": 48,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-dodge",
+      "file": "icon-dodge.png",
+      "width": 48,
+      "height": 35,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-herb",
+      "file": "icon-herb.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-ore",
+      "file": "icon-ore.png",
+      "width": 48,
+      "height": 40,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-pill",
+      "file": "icon-pill.png",
+      "width": 48,
+      "height": 31,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-scroll",
+      "file": "icon-scroll.png",
+      "width": 48,
+      "height": 38,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-shield",
+      "file": "icon-shield.png",
+      "width": 47,
+      "height": 48,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-slash",
+      "file": "icon-slash.png",
+      "width": 48,
+      "height": 38,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-stone",
+      "file": "icon-stone.png",
+      "width": 39,
+      "height": 48,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-sword",
+      "file": "icon-sword.png",
+      "width": 48,
+      "height": 46,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "meter",
+      "file": "meter.png",
+      "width": 200,
+      "height": 50,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "title",
+      "file": "title.png",
+      "width": 200,
+      "height": 49,
+      "alpha": true,
+      "source": "generated atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "joystick-base",
+      "file": "joystick-base.png",
+      "width": 112,
+      "height": 112,
+      "alpha": true,
+      "source": "generated joystick atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "joystick-knob",
+      "file": "joystick-knob.png",
+      "width": 56,
+      "height": 56,
+      "alpha": true,
+      "source": "generated joystick atlas",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-weapon-sword",
+      "file": "icon-weapon-sword.png",
+      "width": 40,
+      "height": 40,
+      "alpha": true,
+      "source": "art/source/combat-atlas.png",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-blade",
+      "file": "icon-blade.png",
+      "width": 40,
+      "height": 40,
+      "alpha": true,
+      "source": "art/source/combat-atlas.png",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-fan",
+      "file": "icon-fan.png",
+      "width": 40,
+      "height": 40,
+      "alpha": true,
+      "source": "art/source/combat-atlas.png",
+      "style": "jade_lacquer_v1"
+    },
+    {
+      "id": "icon-seal",
+      "file": "icon-seal.png",
+      "width": 40,
+      "height": 40,
+      "alpha": true,
+      "source": "art/source/combat-atlas.png",
+      "style": "jade_lacquer_v1"
+    }
+  ]
+}
