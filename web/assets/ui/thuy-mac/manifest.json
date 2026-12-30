@@ -166,6 +166,23 @@
       "slice_px": 0,
       "role": "touch joystick movable charcoal-ash thumb knob",
       "sha256": "0951e4404ed0acde86aba6e26acceee2366efd1e54c6dad068ef0fb5d5cb4a2d"
+    },
+    {
+      "id": "menu-settings",
+      "file": "demo/menu-settings.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA PNG",
+      "source": "art/source/demo-ui/source/van-du-ui-atlas.png",
+      "source_rect_xyxy": [
+        1413,
+        533,
+        1691,
+        805
+      ],
+      "slice_px": 0,
+      "role": "character hub settings tab icon",
+      "sha256": "715b9e8780e8650c89f35750695ccdfe692c5626ec1a631dfd1444c01f20f0a6"
     }
   ]
 }

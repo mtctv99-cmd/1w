@@ -21,7 +21,7 @@
 ## Layout & thao tác
 - Cụm nhân vật bên trái trên: avatar, tên, cảnh giới, HP/linh lực/thể lực và tu vi bố trí liền khối; đủ độ tương phản chữ và số, không chia thành nhiều card.
 - Minimap bên phải trên: hình chữ nhật gọn, viền mỏng, tên khu vực và tọa độ, map/save ở cùng nhóm. Tránh che khu vực đánh; không hiển thị header riêng.
-- Thanh đánh, kỹ năng, thân pháp và item nhanh cùng một dải thấp. Menu hành trang/tu luyện/kỹ năng/nghề nghiệp cùng hệ khung/icon, desktop nhóm sát thanh skill, không rải nhiều panel. Nhấn/khóa/hồi chiêu phân biệt rõ.
+- Thanh đánh, kỹ năng, thân pháp và item nhanh cùng một dải thấp. Nhấn avatar mở bảng nhân vật chung với 5 tab Tu luyện, Hành trang, Kỹ năng, Nghề nghiệp, Cài đặt. Không đặt menu nhân vật trên thanh skill. Thanh dưới chỉ có kỹ năng chiến đấu/né/item nhanh; phím tắt vẫn hoạt động. Nhấn/khóa/hồi chiêu phân biệt rõ.
 - Hành trang desktop: lưới item có số lượng thật, mục trang bị và chi tiết món đã chọn, nút hành động thật (trang bị/dùng/...). Mobile: chọn item dễ bằng ngón tay, chi tiết và nút thao tác trong cùng panel cuộn, đóng luôn thấy. Focus keyboard rõ ràng.
 - Khung desktop và mobile có padding đủ nhưng không rườm rà. Mobile dùng vùng chạm đủ lớn, không đặt skill/menu trên vùng joystick. Cỡ tham chiếu 360/390/430 px và landscape. Không tạo chữ debug/performance thường trực trên playfield.
 - Log/hint ngắn theo ngữ cảnh, có thể ẩn/thu nhỏ nơi không cần. Màn hình bản đồ giữ tọa độ gốc, tone chrome xám đồng bộ; không chỉnh địa lý để khớp họa tiết tạo ảnh.
@@ -46,3 +46,6 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 - Tham chiếu toàn cảnh mới: `art/reference/approved-demo-20261230.png`. Ưu tiên địa hình thật, portrait riêng, panel hành trang dạng dock có lưới/lọc/tìm kiếm và chi tiết. Khung nhân vật desktop 280px thay vì 367px; dùng portrait 55×67 hiển thị từ PNG 96×112. Không khôi phục header/footer.
 - Bản đồ mở trong game bằng dialog cùng origin, giữ vị trí nhân vật. Nhật ký bên dưới minimap, ẩn/hiện; mục Trợ giúp có Hướng dẫn và Nhiệm vụ của NPC thật.
 - Giao diện chỉ hiển thị số liệu thực; không dùng ảnh minh họa 12/40 hay item mẫu làm dữ liệu. Không có chuyện bắt buộc.
+
+### Alpha 0.4.1 – Bảng nhân vật qua avatar
+- Chỉ một panel nhân vật với tab chung; desktop hành trang dock, mobile panel cuộn. Cài đặt hiển thị lưu riêng trong key `1w-ui-settings-v1` (tọa độ, label NPC/POI, mở nhật ký khi vào game), không đụng save Rust. Nút Trợ giúp/Nhiệm vụ và bản đồ vẫn ở minimap. Icon cài đặt từ atlas portrait/menu ImageGen đã duyệt.

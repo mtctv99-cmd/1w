@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1"
     />
-    <title>1W Alpha 0.4 · Nhân Giới</title>
+    <title>1W Alpha 0.4.1 · Nhân Giới</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -19,14 +19,22 @@
         ></canvas>
         <div class="vignette"></div>
         <section class="char hud" aria-label="Trạng thái nhân vật">
-          <div class="portrait">
+          <button
+            id="avatarBtn"
+            class="portrait"
+            type="button"
+            aria-label="Bảng nhân vật"
+            aria-controls="panel"
+            aria-expanded="false"
+            title="Mở bảng nhân vật"
+          >
             <canvas
               id="portrait"
               width="96"
               height="112"
               aria-hidden="true"
             ></canvas>
-          </div>
+          </button>
           <div class="charstats">
             <div class="character-name">
               <b id="playerName">Vân Du</b>
@@ -160,33 +168,6 @@
               ><i class="cd"></i>
             </button>
           </section>
-          <nav class="menus" aria-label="Bảng nhân vật">
-            <button
-              id="inventoryBtn"
-              aria-expanded="false"
-              aria-controls="panel"
-            >
-              <img src="assets/ui/thuy-mac/demo/menu-bag.png" alt="" /><kbd
-                aria-hidden="true"
-                >B</kbd
-              ><span>Hành trang</span></button
-            ><button id="cultBtn" aria-expanded="false" aria-controls="panel">
-              <img
-                src="assets/ui/thuy-mac/demo/menu-cultivation.png"
-                alt=""
-              /><kbd aria-hidden="true">C</kbd><span>Tu luyện</span></button
-            ><button id="skillBtn" aria-expanded="false" aria-controls="panel">
-              <img src="assets/ui/thuy-mac/demo/menu-skills.png" alt="" /><kbd
-                aria-hidden="true"
-                >K</kbd
-              ><span>Kỹ năng</span></button
-            ><button id="craftBtn" aria-expanded="false" aria-controls="panel">
-              <img src="assets/ui/thuy-mac/demo/menu-craft.png" alt="" /><kbd
-                aria-hidden="true"
-                >J</kbd
-              ><span>Nghề nghiệp</span>
-            </button>
-          </nav>
         </div>
         <section
           id="panel"
@@ -195,9 +176,38 @@
           aria-labelledby="panelTitle"
           hidden
         >
-          <div class="panel-title">
-            <h2 id="panelTitle">Nhân vật</h2>
-            <button id="closePanel" aria-label="Đóng bảng">×</button>
+          <div class="panel-head">
+            <div class="panel-title">
+              <h2 id="panelTitle">Nhân vật</h2>
+              <button id="closePanel" type="button" aria-label="Đóng bảng">×</button>
+            </div>
+            <nav id="characterTabs" class="character-tabs" role="tablist" aria-label="Bảng nhân vật" hidden>
+              <button id="cultBtn" type="button" role="tab" data-character-tab="cult"
+                aria-selected="false" aria-controls="panelBody" tabindex="-1" aria-keyshortcuts="C">
+                <img src="assets/ui/thuy-mac/demo/menu-cultivation.png" alt="" />
+                <span>Tu luyện</span>
+              </button>
+              <button id="inventoryBtn" type="button" role="tab" data-character-tab="inventory"
+                aria-selected="false" aria-controls="panelBody" tabindex="-1" aria-keyshortcuts="B">
+                <img src="assets/ui/thuy-mac/demo/menu-bag.png" alt="" />
+                <span>Hành trang</span>
+              </button>
+              <button id="skillBtn" type="button" role="tab" data-character-tab="skill"
+                aria-selected="false" aria-controls="panelBody" tabindex="-1" aria-keyshortcuts="K">
+                <img src="assets/ui/thuy-mac/demo/menu-skills.png" alt="" />
+                <span>Kỹ năng</span>
+              </button>
+              <button id="craftBtn" type="button" role="tab" data-character-tab="craft"
+                aria-selected="false" aria-controls="panelBody" tabindex="-1" aria-keyshortcuts="J">
+                <img src="assets/ui/thuy-mac/demo/menu-craft.png" alt="" />
+                <span>Nghề nghiệp</span>
+              </button>
+              <button id="settingsBtn" type="button" role="tab" data-character-tab="settings"
+                aria-selected="false" aria-controls="panelBody" tabindex="-1">
+                <img src="assets/ui/thuy-mac/demo/menu-settings.png" alt="" />
+                <span>Cài đặt</span>
+              </button>
+            </nav>
           </div>
           <div id="panelBody"></div>
         </section>

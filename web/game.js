@@ -1,4 +1,28 @@
 "use strict";
+const uiSettingsKey = "1w-ui-settings-v1";
+const uiDefaults = {
+    minimapPosition: true,
+    worldLabels: true,
+    journalOnStart: false,
+};
+function loadUiSettings() {
+    const settings = { ...uiDefaults };
+    try {
+        const raw = JSON.parse(localStorage.getItem(uiSettingsKey) || "null");
+        if (raw && typeof raw === "object") {
+            for (const key of Object.keys(settings)) {
+                const value = raw[key];
+                if (typeof value === "boolean")
+                    settings[key] = value;
+            }
+        }
+    }
+    catch {
+        // The game also runs with storage unavailable.
+    }
+    return settings;
+}
+const uiSettings = loadUiSettings();
 const $ = (id) => document.getElementById(id);
 const cv = $("game"), ctx = cv.getContext("2d");
 const mini = $("mini"), mc = mini.getContext("2d");
@@ -921,15 +945,17 @@ function render(t) {
             label(ctx, x, y, text, color, size);
         }
         clearLabel(shownX, shownY - 43, state.player.name, "#f4e5a6", 10);
-        for (const p of world.pois) {
-            let d = dist(shownX, shownY, p.x, p.y);
-            if (visiblePoint(p.x, p.y, 40) &&
-                d < 105 &&
-                ((p.kind !== "herb" && p.kind !== "ore") || d < 48))
-                clearLabel(p.kind === "gate" ? clamp(p.x, 74, world.width - 74) : p.x, p.y -
-                    (p.kind === "gate"
-                        ? (artAssets["prop-gate"].naturalHeight || 48) + 6
-                        : 35), p.name, p.kind === "altar" ? "#b3ecd5" : "#f3e6c5", 9);
+        if (uiSettings.worldLabels) {
+            for (const p of world.pois) {
+                const d = dist(shownX, shownY, p.x, p.y);
+                if (visiblePoint(p.x, p.y, 40) &&
+                    d < 105 &&
+                    ((p.kind !== "herb" && p.kind !== "ore") || d < 48))
+                    clearLabel(p.kind === "gate" ? clamp(p.x, 74, world.width - 74) : p.x, p.y -
+                        (p.kind === "gate"
+                            ? (artAssets["prop-gate"].naturalHeight || 48) + 6
+                            : 35), p.name, p.kind === "altar" ? "#b3ecd5" : "#f3e6c5", 9);
+            }
         }
         for (const m of state.mobs) {
             if (m.hp > 0 &&
@@ -938,7 +964,7 @@ function render(t) {
                 clearLabel(m.x, m.y - 37, m.name, m.kind === "boar" ? "#e7b89a" : "#e6d4aa", 9);
         }
         for (const { npc: n, pos } of visibleNpcs)
-            if (dist(shownX, shownY, pos.x, pos.y) < 120) {
+            if (uiSettings.worldLabels && dist(shownX, shownY, pos.x, pos.y) < 120) {
                 clearLabel(pos.x, pos.y - 43, `${n.name} · ${roleName(n)}`, "#d6e9bb", 9);
             }
         state.effects.forEach((e) => {
@@ -1351,7 +1377,7 @@ function updateWorldLabels() {
     $("zoneMini").textContent = world.name;
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name}`);
-    document.title = `1W Alpha 0.4 · ${world.name}`;
+    document.title = `1W Alpha 0.4.1 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2009,8 +2035,6 @@ function initInventory() {
         btns[target].click();
     });
     refreshInventory(true);
-    const selected = Array.from($("inventoryGrid").querySelectorAll("button[data-inv-key]")).find((x) => x.dataset.invKey === inventorySelected);
-    (selected || $("closePanel")).focus();
 }
 let learningSkill = "";
 function refreshSkills() {
@@ -2239,7 +2263,7 @@ function initGuide() {
       <div class="section">
         <h3>Điều khiển</h3>
         <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường, F tương tác, Space né. Q, E, R, X dùng kỹ năng; T vận công, M mở bản đồ.</p>
-        <p><b>Điện thoại:</b> kéo cần di chuyển, nhấn nút tương tác hoặc kỹ năng. Mở Tu luyện để vận công; chạm minimap hoặc nút Bản đồ để xem Nhân Giới.</p>
+        <p><b>Điện thoại:</b> kéo cần di chuyển, nhấn nút tương tác hoặc kỹ năng. Chạm chân dung để mở Tu luyện và vận công; chạm minimap hoặc nút Bản đồ để xem Nhân Giới.</p>
       </div>
       <div class="section">
         <h3>Chơi theo cách của bạn</h3>
@@ -2260,42 +2284,117 @@ function initGuide() {
     $("guideControlsBtn").onclick = () => showGuideTasks(false);
     $("guideTasksBtn").onclick = () => showGuideTasks(true);
 }
-function openPanel(which) {
+const avatarBtn = $("avatarBtn");
+const characterTabs = $("characterTabs");
+const tabButtons = Array.from(characterTabs.querySelectorAll("[data-character-tab]"));
+let lastCharacterTab = "cult";
+function setJournalOpen(open) {
+    $("journal").hidden = !open;
+    setAttr($("journalBtn"), "aria-expanded", String(open));
+    if (open)
+        $("logs").scrollTop = $("logs").scrollHeight;
+}
+function initSettings() {
+    $("panelBody").innerHTML = `
+    <div class="section ui-settings">
+      <h3>Hiển thị</h3>
+      <div class="ui-setting">
+        <div><b id="settingsPositionLabel">Tọa độ minimap</b><p>Hiện X và Y bên dưới bản đồ nhỏ.</p></div>
+        <button type="button" data-ui-setting="minimapPosition" aria-labelledby="settingsPositionLabel" aria-controls="pos"></button>
+      </div>
+      <div class="ui-setting">
+        <div><b id="settingsLabelsLabel">Tên NPC và địa điểm</b><p>Hiện tên NPC và địa điểm. Gợi ý tương tác vẫn hiển thị.</p></div>
+        <button type="button" data-ui-setting="worldLabels" aria-labelledby="settingsLabelsLabel"></button>
+      </div>
+      <div class="ui-setting">
+        <div><b id="settingsJournalLabel">Mở nhật ký khi vào game</b><p>Vẫn có thể đóng hoặc mở nhật ký lúc đang chơi.</p></div>
+        <button type="button" data-ui-setting="journalOnStart" aria-labelledby="settingsJournalLabel" aria-controls="journal"></button>
+      </div>
+      <p id="uiSettingsStatus" class="ui-settings-status" role="status">Tùy chọn chỉ áp dụng trên trình duyệt này.</p>
+    </div>`;
+    for (const button of $("panelBody").querySelectorAll("[data-ui-setting]")) {
+        const key = button.dataset.uiSetting;
+        const showSetting = () => {
+            setAttr(button, "aria-pressed", String(uiSettings[key]));
+            setText(button, uiSettings[key] ? "Bật" : "Tắt");
+        };
+        showSetting();
+        button.onclick = () => {
+            uiSettings[key] = !uiSettings[key];
+            if (key === "minimapPosition")
+                $("pos").hidden = !uiSettings[key];
+            if (key === "journalOnStart")
+                setJournalOpen(uiSettings[key]);
+            showSetting();
+            try {
+                localStorage.setItem(uiSettingsKey, JSON.stringify(uiSettings));
+                setText($("uiSettingsStatus"), "Tùy chọn chỉ áp dụng trên trình duyệt này.");
+            }
+            catch {
+                setText($("uiSettingsStatus"), "Đã áp dụng cho phiên này; trình duyệt không cho lưu khi tải lại.");
+            }
+        };
+    }
+}
+function openPanel(which, options = {}) {
     if (!ready || zoneLoading)
         return;
-    if (panel === which) {
-        closePanel();
+    if (panel === which && !options.refresh) {
+        if (options.toggle)
+            closePanel();
         return;
     }
-    if (!panel)
-        panelReturnFocus = document.activeElement;
+    const isCharacter = which !== "guide";
+    if (options.trigger) {
+        panelReturnFocus = options.trigger;
+    }
+    else if (!panel || (panel === "guide") !== (which === "guide")) {
+        const previousFocus = document.activeElement;
+        panelReturnFocus =
+            previousFocus instanceof HTMLElement &&
+                previousFocus !== document.body &&
+                !$("panel").contains(previousFocus)
+                ? previousFocus
+                : cv;
+    }
+    if (isCharacter)
+        lastCharacterTab = which;
     panel = which;
     $("panel").dataset.panel = which;
     $("view").dataset.openPanel = which;
     $("panel").hidden = false;
     $("panel").scrollTop = 0;
-    for (const [id, kind] of Object.entries({
-        inventoryBtn: "inventory",
-        cultBtn: "cult",
-        skillBtn: "skill",
-        craftBtn: "craft",
-        guideBtn: "guide",
-    }))
-        setAttr($(id), "aria-expanded", String(kind === which));
-    let p = state.player, b = $("panelBody");
+    characterTabs.hidden = !isCharacter;
+    setAttr(avatarBtn, "aria-expanded", String(isCharacter));
+    setAttr($("guideBtn"), "aria-expanded", String(!isCharacter));
+    const activeTab = tabButtons.find((tab) => tab.dataset.characterTab === which);
+    for (const tab of tabButtons) {
+        setAttr(tab, "aria-selected", String(tab === activeTab));
+        tab.tabIndex = tab === activeTab ? 0 : -1;
+    }
+    const body = $("panelBody");
+    if (activeTab) {
+        setAttr(body, "role", "tabpanel");
+        setAttr(body, "aria-labelledby", activeTab.id);
+        body.tabIndex = 0;
+    }
+    else {
+        body.removeAttribute("role");
+        body.removeAttribute("aria-labelledby");
+        body.removeAttribute("tabindex");
+    }
+    const p = state.player;
     if (which === "inventory") {
         $("panelTitle").textContent = "Hành trang";
         initInventory();
     }
     else if (which === "cult") {
         $("panelTitle").textContent = "Tu luyện";
-        b.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p><p>Chỉ số được tăng tốc để kiểm thử.</p></div>`;
+        body.innerHTML = `<div class="section"><h3>${state.realm_name} · ${p.aptitude}</h3><p>Linh căn: <strong>${p.roots.join(" · ")}</strong><br>Công pháp: Thanh Khê Dẫn Khí Quyết</p><div class="row"><b>Tu vi</b><span id="pCultText"></span></div><div class="meter cultmeter"><i id="pCult"></i></div><button id="medBtn">Vận công (T)</button><button id="breakBtn">Đột phá cảnh giới</button></div><div class="section"><h3>Nguyên lý</h3><p>Tu vi đến từ hấp thu linh khí, không đến từ giết quái. Vận công cạnh Linh Khê Đài (Thanh Khê Thôn) hoặc Tĩnh Mộc Đài (Ngoại Vực) tăng tốc tu luyện. Di chuyển hoặc bị tấn công sẽ ngừng vận công.</p><p>Chỉ số được tăng tốc để kiểm thử.</p></div>`;
         $("medBtn").onclick = () => void send({ type: "meditate", active: !state.player.meditating });
         $("breakBtn").onclick = async () => {
-            if (await send({ type: "breakthrough" })) {
-                panel = "";
-                openPanel("cult");
-            }
+            if ((await send({ type: "breakthrough" })) && panel === "cult")
+                openPanel("cult", { refresh: true });
         };
     }
     else if (which === "skill") {
@@ -2306,12 +2405,17 @@ function openPanel(which) {
         $("panelTitle").textContent = "Nghề nghiệp & thương mại";
         initCraft();
     }
+    else if (which === "settings") {
+        $("panelTitle").textContent = "Cài đặt";
+        initSettings();
+    }
     else if (which === "guide") {
         $("panelTitle").textContent = "Hướng dẫn & Nhiệm vụ";
         initGuide();
     }
-    icons(b);
+    icons(body);
     hud();
+    (activeTab || $("closePanel")).focus({ preventScroll: true });
 }
 function closePanel() {
     const wasOpen = !!panel;
@@ -2319,11 +2423,13 @@ function closePanel() {
     $("panel").hidden = true;
     delete $("panel").dataset.panel;
     delete $("view").dataset.openPanel;
-    for (const id of ["inventoryBtn", "cultBtn", "skillBtn", "craftBtn", "guideBtn"])
-        setAttr($(id), "aria-expanded", "false");
-    if (wasOpen && !zoneLoading) {
-        (panelReturnFocus?.isConnected ? panelReturnFocus : cv).focus();
-    }
+    characterTabs.hidden = true;
+    setAttr(avatarBtn, "aria-expanded", "false");
+    setAttr($("guideBtn"), "aria-expanded", "false");
+    if (wasOpen && !zoneLoading)
+        (panelReturnFocus?.isConnected ? panelReturnFocus : cv).focus({
+            preventScroll: true,
+        });
     panelReturnFocus = null;
 }
 window.addEventListener("keydown", (e) => {
@@ -2392,16 +2498,16 @@ window.addEventListener("keydown", (e) => {
             interact();
             break;
         case "b":
-            openPanel("inventory");
+            openPanel("inventory", { toggle: true });
             break;
         case "c":
-            openPanel("cult");
+            openPanel("cult", { toggle: true });
             break;
         case "k":
-            openPanel("skill");
+            openPanel("skill", { toggle: true });
             break;
         case "j":
-            openPanel("craft");
+            openPanel("craft", { toggle: true });
             break;
         case "t":
             void send({ type: "meditate", active: !state.player.meditating });
@@ -2522,21 +2628,41 @@ mini.addEventListener("keydown", (e) => {
             openMap(mini);
     }
 });
-$("inventoryBtn").onclick = () => openPanel("inventory");
-$("cultBtn").onclick = () => openPanel("cult");
-$("skillBtn").onclick = () => openPanel("skill");
-$("craftBtn").onclick = () => openPanel("craft");
+avatarBtn.onclick = () => {
+    if (panel && panel !== "guide")
+        closePanel();
+    else
+        openPanel(lastCharacterTab, { trigger: avatarBtn });
+};
+function selectCharacterTab(tab) {
+    openPanel(tab.dataset.characterTab);
+}
+for (const tab of tabButtons)
+    tab.onclick = () => selectCharacterTab(tab);
+characterTabs.addEventListener("keydown", (e) => {
+    const active = tabButtons.indexOf(e.target);
+    if (active < 0)
+        return;
+    const count = tabButtons.length;
+    const positions = {
+        Home: 0,
+        End: count - 1,
+        ArrowRight: (active + 1) % count,
+        ArrowLeft: (active + count - 1) % count,
+    };
+    const index = positions[e.key] ?? -1;
+    if (index < 0)
+        return;
+    e.preventDefault();
+    selectCharacterTab(tabButtons[index]);
+});
 $("guideBtn").onclick = () => {
     guideNpc = "";
-    openPanel("guide");
+    openPanel("guide", { toggle: true, trigger: $("guideBtn") });
 };
-$("journalBtn").onclick = () => {
-    const journal = $("journal");
-    journal.hidden = !journal.hidden;
-    setAttr($("journalBtn"), "aria-expanded", String(!journal.hidden));
-    if (!journal.hidden)
-        $("logs").scrollTop = $("logs").scrollHeight;
-};
+$("journalBtn").onclick = () => setJournalOpen($("journal").hidden);
+$("pos").hidden = !uiSettings.minimapPosition;
+setJournalOpen(uiSettings.journalOnStart);
 $("closePanel").onclick = closePanel;
 $("saveBtn").onclick = async () => {
     if (await send({ type: "save" }))

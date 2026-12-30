@@ -295,18 +295,12 @@ kbd {
   padding: 4px;
   z-index: 2;
 }
-.skillbar,
-.menus {
+.skillbar {
   display: flex;
   gap: 3px;
   min-width: 0;
 }
-.menus {
-  border-left: 1px solid var(--line);
-  padding-left: 8px;
-}
-.skill,
-.menus button {
+.skill {
   position: relative;
   display: flex;
   width: var(--slot-size);
@@ -320,19 +314,15 @@ kbd {
   border: 0;
   background: var(--slot-art) center/100% 100% no-repeat;
 }
-.skill:hover:not(:disabled),
-.menus button:hover:not(:disabled),
-.menus button[aria-expanded="true"] {
+.skill:hover:not(:disabled) {
   background-image: var(--slot-active-art);
 }
-.skill canvas,
-.menus img {
+.skill canvas {
   width: 25px;
   height: 25px;
   image-rendering: pixelated;
 }
-.skill span,
-.menus span {
+.skill span {
   white-space: nowrap;
   font-size: 9px;
   line-height: 1.15;
@@ -341,8 +331,7 @@ kbd {
   color: var(--accent);
   font-style: normal;
 }
-.skill kbd,
-.menus kbd {
+.skill kbd {
   position: absolute;
   top: 3px;
   left: 4px;
@@ -764,7 +753,7 @@ html[data-control="touch"] .mobile-controls {
   font-size: 11px;
 }
 html[data-control="touch"] {
-  --belt-height: 157px;
+  --belt-height: calc(2 * var(--slot-size) + 12px);
   --slot-size: 46px;
 }
 html[data-control="touch"] .action-belt {
@@ -775,15 +764,9 @@ html[data-control="touch"] .action-belt {
   align-items: stretch;
   gap: 3px;
 }
-html[data-control="touch"] .skillbar,
-html[data-control="touch"] .menus {
+html[data-control="touch"] .skillbar {
   display: grid;
   grid-template-columns: repeat(4, var(--slot-size));
-}
-html[data-control="touch"] .menus {
-  padding: 0 0 3px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
 }
 html[data-control="touch"] .action-belt kbd,
 html[data-control="touch"] .context kbd {
@@ -873,18 +856,8 @@ html[data-control="touch"] .section button {
 }
 @media (max-width: 650px) {
   html:not([data-control="touch"]) {
-    --belt-height: 112px;
+    --belt-height: calc(var(--slot-size) + 12px);
     --slot-size: 43px;
-  }
-  html:not([data-control="touch"]) .action-belt {
-    flex-flow: column-reverse;
-    gap: 2px;
-  }
-  html:not([data-control="touch"]) .menus {
-    justify-content: center;
-    padding: 0 0 2px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
   }
   .panel {
     top: calc(var(--hud-top) + 145px);
@@ -893,17 +866,14 @@ html[data-control="touch"] .section button {
   .panel-title h2 {
     font-size: 16px;
   }
-  .skill,
-  .menus button {
+  .skill {
     padding: 3px 1px 2px;
   }
-  .skill canvas,
-  .menus img {
+  .skill canvas {
     width: 22px;
     height: 22px;
   }
-  .skill span,
-  .menus span {
+  .skill span {
     font-size: 8px;
   }
   .skill .skill-lock {
@@ -926,7 +896,7 @@ html[data-control="touch"] .section button {
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: 8px 0 0;
-    scroll-margin-top: 62px;
+    scroll-margin-top: 112px;
   }
   .bag-detail canvas {
     float: left;
@@ -944,7 +914,7 @@ html[data-control="touch"] .section button {
 }
 @media (max-width: 350px) {
   html:not([data-control="touch"]) {
-    --belt-height: 154px;
+    --belt-height: calc(2 * var(--slot-size) + 12px);
     --slot-size: 44px;
   }
   html:not([data-control="touch"]) .skillbar {
@@ -979,8 +949,8 @@ html[data-control="touch"] .section button {
 }
 /* The selected generated button is medium gray; use dark lettering on it.
    Slots have a darker selected surface and retain their ivory labels. */
-button:not(.skill):not(.bag-slot):not(.menus button):hover:not(:disabled),
-button:not(.skill):not(.bag-slot):not(.menus button)[aria-pressed="true"] {
+button:not(.skill):not(.bag-slot):not(.character-tabs button):hover:not(:disabled),
+button:not(.skill):not(.bag-slot):not(.character-tabs button)[aria-pressed="true"] {
   color: #111214;
 }
 .equipped-slot:hover:not(:disabled) small,
@@ -1236,8 +1206,7 @@ button:not(.skill):not(.bag-slot):not(.menus button)[aria-pressed="true"] {
 .action-belt {
   gap: 7px;
 }
-.skill canvas,
-.menus img {
+.skill canvas {
   width: 27px;
   height: 27px;
 }
@@ -1429,8 +1398,7 @@ button:not(.skill):not(.bag-slot):not(.menus button)[aria-pressed="true"] {
   .mini {
     width: 104px;
   }
-  .skill canvas,
-  .menus img {
+  .skill canvas {
     width: 23px;
     height: 23px;
   }
@@ -1448,7 +1416,7 @@ button:not(.skill):not(.bag-slot):not(.menus button)[aria-pressed="true"] {
   }
   .bag-detail {
     text-align: left;
-    scroll-margin-top: 65px;
+    scroll-margin-top: 113px;
   }
   .bag-detail canvas {
     float: left;
@@ -1693,4 +1661,84 @@ html[data-control="touch"] .guide-tabs button {
   .vital { grid-template-columns: 36px minmax(8px, 1fr) 39px; gap: 2px; }
   .vital + .vital { margin-top: 3px; }
   .vital-label, .vital-amount { font-size: 10px; line-height: 1.2; }
+}
+
+/* Avatar hub: the combat belt stays separate. All surfaces reuse the
+   generated graphite frame, slots and controls. */
+button.portrait {
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+}
+button.portrait:hover:not(:disabled),
+button.portrait[aria-expanded="true"] {
+  background-image: var(--slot-active-art);
+}
+button.portrait canvas {
+  pointer-events: none;
+}
+.panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: none;
+}
+.panel-head .panel-title {
+  position: static;
+}
+.character-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 4px solid transparent;
+  border-image: var(--panel-art) 4 fill / 4px stretch;
+  background: var(--ink);
+  background-clip: padding-box;
+}
+.character-tabs button {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 1px;
+  padding: 3px 1px;
+  border: 0;
+  background: var(--slot-art) center/100% 100% no-repeat;
+  font-size: clamp(10px, 2.8vw, 12px);
+  line-height: 1.1;
+  min-height: 44px;
+  text-align: center;
+}
+.character-tabs button:hover:not(:disabled),
+.character-tabs button[aria-selected="true"] {
+  background-image: var(--slot-active-art);
+  color: var(--text);
+}
+.character-tabs img {
+  width: 23px;
+  height: 23px;
+  image-rendering: pixelated;
+}
+#panelBody:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+.ui-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+}
+.ui-setting + .ui-setting {
+  border-top: 1px solid var(--line);
+}
+.ui-setting button {
+  min-width: 60px;
+}
+.ui-setting p {
+  margin: 2px 0 0;
+}
+.ui-settings-status {
+  color: var(--muted);
 }

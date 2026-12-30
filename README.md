@@ -101,3 +101,5 @@ Kiểm thử chạy binary Rust thật trên cổng riêng và lõi WASM thật.
 - HUD co gọn theo phản hồi, portrait mới, hành trang dock trên máy tính và bảng chồng trên mobile; có tìm kiếm và nhóm vật phẩm thật. Nhật ký dưới minimap, bật/tắt; Hướng dẫn & Nhiệm vụ mở khi cần. Đại bản đồ mở trong game, không mở tab khác.
 - Đòn kiếm thường có sprite vung kiếm 4 frame mới, theo hướng và thời gian đòn đánh thực của Rust. Các kỹ năng khác không đổi.
 - Hai việc NPC tùy chọn: Mộc Nhi nhờ 2 linh thảo, Châu Sơn nhờ 2 linh thiết. Nhận và trả gần NPC, trừ vật liệu và nhận thưởng đúng một lần, lưu tiến độ. Không cốt truyện bắt buộc.
+
+Alpha 0.4.1: nhấn avatar để mở bảng nhân vật 5 tab. Thanh dưới chỉ chứa kỹ năng chiến đấu. Cài đặt hiển thị riêng theo trình duyệt.

@@ -69,3 +69,7 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 - Browser thực WASM: mở và đóng nhật ký dưới minimap; bảng Trợ giúp hiển thị 2 nhiệm vụ thật và nút nhận vô hiệu khi xa. Map mở trong cùng tab, zoom 100→140%, định vị Ngoại Vực 1200% (X6360,Y4100), đóng giữ (519,359). Đòn kiếm thường thực tế tiêu 4 linh lực; asset riêng 4 frame kiểm tra alpha, test Rust xác nhận sát thương 15/tu vi không đổi. Desktop HUD thu 280px quan sát được.
 - Mobile mô phỏng 390×780: joystick, menu không chồng vùng; nhật ký bật/tắt; map phủ tràn màn hình, nút đóng rõ, đóng giữ (519,359), di chuyển joystick 650ms → (579,359). Không dùng mock API; file QA riêng và key lưu riêng, không đóng gói vào bản live.
 - Chưa kiểm thử Android/iOS vật lý, multiplayer/LLM NPC, chưa có hệ thống nhiệm vụ đa bước, chưa tạo animation thân nhân vật vung kiếm riêng. 
+
+### Alpha 0.4.1 – gộp nhân vật vào avatar và debug
+- Avatar là nút truy cập 5 tab Tu luyện, Hành trang, Kỹ năng, Nghề nghiệp, Cài đặt. Phím C/B/K/J vẫn mở trực tiếp. Chỉ skills chiến đấu/né/đan nhanh trên belt dưới.
+- Cài đặt hiển thị lưu riêng trên trình duyệt; không ảnh hưởng tiến độ. Browser WASM thật desktop kiểm tra avatar mở 5 tab, phím B mở túi, tắt tọa độ và reload vẫn ẩn rồi bật lại. Mobile mô phỏng 390×780 mở avatar/túi bằng chạm, chọn Hồi Xuân Đan và dùng thật số lượng 1→0. Không thay luật Rust.
