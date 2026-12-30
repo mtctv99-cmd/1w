@@ -1,0 +1,97 @@
+{
+  "method": "original built-in ImageGen contact sheet; separator cropping and nearest-neighbor resampling only",
+  "source": "art/source/panel-reference-0223/reference-scenes-source.png",
+  "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+  "source_size": [
+    1448,
+    1086
+  ],
+  "reference_sha256": "474681f6 (prefix; user supplied reference retained privately)",
+  "decorative_only": true,
+  "artwork": [
+    {
+      "file": "panel-cultivation-hero.png",
+      "crop_px": [
+        2,
+        2,
+        722,
+        360
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "sha256": "73197c527f2eae7cbe52cdf56e982488e28ceff9c462afdb106a77760a6cdb43"
+    },
+    {
+      "file": "panel-profession-alchemy.png",
+      "crop_px": [
+        726,
+        2,
+        1446,
+        360
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "sha256": "8c94f35ef5623c4a07b5c4e4ca79c5176ae3efef09f070871e4084ded7f40a40"
+    },
+    {
+      "file": "panel-profession-smithing.png",
+      "crop_px": [
+        2,
+        364,
+        722,
+        722
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "sha256": "487963b7df0240565cf975ae907772d8b3de1efb716b2756ffa869664848a5b5"
+    },
+    {
+      "file": "panel-profession-commerce.png",
+      "crop_px": [
+        726,
+        364,
+        1446,
+        722
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "sha256": "8fa66d40dc75e6516c0c741dcc911805d6a566cb041c17f5b2301810be1c1fad"
+    },
+    {
+      "file": "panel-profession-herbalism.png",
+      "crop_px": [
+        2,
+        726,
+        722,
+        1084
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "sha256": "5ec54322ee1c3ebd0842af917397c409e37ac169015c3f7232bb8f7f08c221c9"
+    },
+    {
+      "file": "panel-profession-mining.png",
+      "crop_px": [
+        726,
+        726,
+        1446,
+        1084
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "sha256": "471a895b6260fa9260c7543b7adeac8b530ae9bb9791ba1ebf7374b527aef025"
+    }
+  ]
+}

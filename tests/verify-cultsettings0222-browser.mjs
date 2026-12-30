@@ -27,12 +27,21 @@ try{
   const old=await state(p),base=await geometry(p);
   assert.equal(await p.locator('.cultivation-realm-heading h3').innerText(),old.realm_name);
   assert.equal(await p.locator('#cultivationState').innerText(),old.player.meditating?'Đang vận công':'Chưa vận công');
+  const hero=p.locator('.cultivation-hero-art');
+  assert.equal(await hero.getAttribute('alt'),'');
+  assert.equal(await hero.getAttribute('aria-hidden'),'true');
+  await p.waitForFunction(()=>{const i=document.querySelector('.cultivation-hero-art');return i?.complete&&i.naturalWidth>0});
   const roots=await p.locator('.cultivation-profile').innerText();
   assert(roots.includes(old.player.aptitude)&&old.player.roots.every(r=>roots.includes(r)));
   assert.equal(Number(await p.locator('#cultProgressMeter').getAttribute('aria-valuemax')),old.breakthrough_need);
   assert.equal(await p.locator('#potentialRows .potential-row').count(),5);
   if(old.progression){
     assert.equal(await p.locator('#potentialAvailable').innerText(),'Còn '+old.progression.unspent_points+' điểm');
+    for(const [key,value] of Object.entries(old.progression.attributes)) {
+      const track=p.locator('#potentialFill-'+key);
+      assert.equal(await track.locator('i').count(),old.progression.stat_cap);
+      assert.equal(await track.locator('i[data-filled="true"]').count(),value);
+    }
     const d=old.progression.derived;
     for(const [id,val] of [['Hp',d.max_hp],['Qi',d.max_qi],['Stamina',d.max_stamina],['Physical','+'+d.physical_bonus],['Mastery','+'+d.mastery_bonus]])
       assert.equal(await p.locator('#potentialDerived'+id).innerText(),String(val));
@@ -57,6 +66,8 @@ try{
     await p.waitForFunction(value=>document.querySelector('#potentialAvailable')?.textContent===value,'Còn '+allocated.progression.unspent_points+' điểm');
     assert.equal(await p.locator('#potential-constitution').innerText(),allocated.progression.attributes.constitution+'/'+allocated.progression.stat_cap);
     assert.equal(await p.locator('#potentialDerivedHp').innerText(),String(allocated.progression.derived.max_hp));
+    assert.equal(await p.locator('#potentialFill-constitution i[data-filled="true"]').count(),allocated.progression.attributes.constitution);
+    assert.equal(await p.locator('#potentialFill-constitution i').count(),allocated.progression.stat_cap);
   }
   await p.locator('#settingsBtn').click();
   const g=await geometry(p);assert.deepEqual(g.canvas,base.canvas);assert.deepEqual(g.bitmap,base.bitmap);assert.deepEqual(g.panel,base.panel);assert.deepEqual(g.head,base.head);
@@ -71,7 +82,7 @@ try{
     await b.click();assert.equal(await b.getAttribute('aria-pressed'),String(!before[key]));
     assert.equal(await b.innerText(),before[key]?'Tắt':'Bật');
   }
-  if(touch)await assertTouch(p,'.settings-group .ui-setting button');
+  if(touch)await assertTouch(p,'.settings-group .ui-setting button,#saveBtn');
   const saved=await p.evaluate(key=>JSON.parse(localStorage.getItem(key)),prefsKey);
   assert.deepEqual(saved,Object.fromEntries(Object.entries(before).map(([k,v])=>[k,!v])));
   await p.locator('#openAppearanceBtn').click();assert(await p.locator('#appearanceBackBtn').isVisible());await p.locator('#appearanceBackBtn').click();

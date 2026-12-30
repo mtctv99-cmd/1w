@@ -150,3 +150,6 @@ Single graphite tab strip with existing icons and full labels, no redundant visi
 
 ### Alpha 0.22.2 — Avatar content hierarchy
 All five actual avatar content panels reorganized into clear, flat Thủy Mặc sections while retaining the 0.22.1 header and panel footprint. Wallet, owned items, skills, profession actions, cultivation and settings use real state and original authoritative controls. [Design & QA](docs/AVATAR_CONTENT_0222.md).
+
+### Alpha 0.22.3 — Approved avatar reference
+Live avatar tabs follow the selected ink-and-ivory reference, with original decorative pixel illustrations, real stat/skill/profession details, a four-column inventory and compact navigation. [Reference design & QA](docs/AVATAR_REFERENCE_0223.md).

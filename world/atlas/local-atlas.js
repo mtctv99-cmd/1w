@@ -135,7 +135,7 @@ const LOCAL_ATLAS=(()=>{
     }c.stroke();c.restore();
   }
   function label(text,x,y,color='#e6e0cf',size=11){
-    c.font='600 '+size+'px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#293c36';c.lineWidth=2.8;c.strokeText(text,x,y);c.fillStyle=color;c.fillText(text,x,y)
+    c.font='600 '+size+'px "1W Viet Serif",Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#293c36';c.lineWidth=2.8;c.strokeText(text,x,y);c.fillStyle=color;c.fillText(text,x,y)
   }
   function draw(){
     if(!visible()||!cam||!data)return;const s=cam.fit*cam.zoom;
@@ -202,6 +202,7 @@ const LOCAL_ATLAS=(()=>{
   document.getElementById('localTown').onclick=()=>focusZone('thanh_khe_thon');document.getElementById('localField').onclick=()=>focusZone('thanh_khe_ngoai_vuc');document.getElementById('localWest').onclick=()=>focusZone('thanh_khe_tay_lo');
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();close()}else if(e.target!==cv&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key))e.preventDefault()});
   back.onclick=close;trigger.onclick=()=>open(entryZone,returnFocus,true);
+  if(document.fonts) void document.fonts.load('700 12px "1W Viet Serif"').then(schedule).catch(()=>{});
   new ResizeObserver(size).observe(cv);
   return {open,openPreferred,close,isOpen:()=>!panel.hidden};
 })();

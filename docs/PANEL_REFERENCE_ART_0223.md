@@ -1,0 +1,5 @@
+# Original reference panel illustrations
+
+Created by built-in ImageGen from the owner's approved five-panel Thủy Mặc UI as composition/color guidance. The generated contact sheet contains only illustration tiles, no UI. The six 360×180 runtime PNGs are reproducible crops (trim black separators; nearest-neighbor resampling), not procedural paintings. Original generated PNG and crop manifest are retained.
+
+Prompt summary: exact 2-column × 3-row equal-cell sheet of six cohesive retro 16-bit xianxia pixel scenes: seated cultivator seen from behind amid mist and pine, herb shop, forge, tea shop, medicinal plants at forest edge, and mining scene. Quiet charcoal/grey-jade/warm earth palette, lantern highlights, no labels/text/interface or watermark. The hero and station artwork is illustrative, not a live map, player portrait, screenshot or claim that a mine entrance exists in currently playable geography. All values/availability/buttons are live DOM and Rust-derived authority. No user reference screenshot was committed.

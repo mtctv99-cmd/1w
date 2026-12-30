@@ -95,7 +95,7 @@ try {
         await p.locator('#bagDetailClose').click();
       }
       const first=p.locator('#inventoryGrid .bag-slot').first();assert(await first.isVisible());
-      await first.click();assert(await p.locator('#bagDetail').isVisible());assert((await p.locator('#bagDetailName').innerText()).trim());
+      await first.click();assert.equal(await p.locator('#bagDetail').isVisible(),false,'selection is summary only');assert(await p.locator('#bagInspectOpen').isEnabled());await p.locator('#bagInspectOpen').click();assert(await p.locator('#bagDetail').isVisible());assert((await p.locator('#bagDetailName').innerText()).trim());
       await p.locator('#bagDetailClose').click();assert.equal(await p.locator('#bagDetail').isVisible(),false);
       await p.locator('#bagSearch').fill('zz-no-match-zz');assert.equal(await p.locator('#inventoryGrid .bag-slot').count(),0);
       assert(await p.locator('#bagReset').isVisible());await p.locator('#bagReset').click();assert(await first.isVisible());

@@ -1,0 +1,32 @@
+/* Self-hosted renamed Vietnamese/Latin WOFF2 subsets of OFL-licensed Noto.
+   See OFL-1.1.txt and font-manifest.json. No external font runtime. */
+@font-face {
+  font-family: "1W Viet Sans"; src: url("1w-viet-sans-regular.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "1W Viet Sans"; src: url("1w-viet-sans-bold.woff2") format("woff2");
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: "1W Viet Serif"; src: url("1w-viet-serif-regular.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "1W Viet Serif"; src: url("1w-viet-serif-bold.woff2") format("woff2");
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: "1W Viet Mono"; src: url("1w-viet-mono-regular.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "1W Viet Mono"; src: url("1w-viet-mono-bold.woff2") format("woff2");
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+:root {
+  --font-ui: "1W Viet Sans", system-ui, sans-serif;
+  --font-heading: "1W Viet Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "1W Viet Mono", ui-monospace, monospace;
+}
+button, input, select, option, textarea { font-family: inherit; }

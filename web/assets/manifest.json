@@ -4677,6 +4677,72 @@
       "collision": "unchanged authoritative player footprint",
       "source_manifest": "web/assets/player-customization/young-diagonal-manifest.json",
       "sha256": "e80e2d856ad9e4fdd1cbd79edf9f6c229882d6cd8225a23d0ed1c1b3702cb45b"
+    },
+    {
+      "file": "ui/panel-cultivation-hero.png",
+      "width": 360,
+      "height": 180,
+      "alpha": false,
+      "source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "anchor": "decorative panel crop only",
+      "collision": "none; not world geometry",
+      "source_manifest": "web/assets/ui/panel-reference-0223-manifest.json",
+      "sha256": "73197c527f2eae7cbe52cdf56e982488e28ceff9c462afdb106a77760a6cdb43"
+    },
+    {
+      "file": "ui/panel-profession-alchemy.png",
+      "width": 360,
+      "height": 180,
+      "alpha": false,
+      "source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "anchor": "decorative panel crop only",
+      "collision": "none; not world geometry",
+      "source_manifest": "web/assets/ui/panel-reference-0223-manifest.json",
+      "sha256": "8c94f35ef5623c4a07b5c4e4ca79c5176ae3efef09f070871e4084ded7f40a40"
+    },
+    {
+      "file": "ui/panel-profession-smithing.png",
+      "width": 360,
+      "height": 180,
+      "alpha": false,
+      "source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "anchor": "decorative panel crop only",
+      "collision": "none; not world geometry",
+      "source_manifest": "web/assets/ui/panel-reference-0223-manifest.json",
+      "sha256": "487963b7df0240565cf975ae907772d8b3de1efb716b2756ffa869664848a5b5"
+    },
+    {
+      "file": "ui/panel-profession-commerce.png",
+      "width": 360,
+      "height": 180,
+      "alpha": false,
+      "source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "anchor": "decorative panel crop only",
+      "collision": "none; not world geometry",
+      "source_manifest": "web/assets/ui/panel-reference-0223-manifest.json",
+      "sha256": "8fa66d40dc75e6516c0c741dcc911805d6a566cb041c17f5b2301810be1c1fad"
+    },
+    {
+      "file": "ui/panel-profession-herbalism.png",
+      "width": 360,
+      "height": 180,
+      "alpha": false,
+      "source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "anchor": "decorative panel crop only",
+      "collision": "none; not world geometry",
+      "source_manifest": "web/assets/ui/panel-reference-0223-manifest.json",
+      "sha256": "5ec54322ee1c3ebd0842af917397c409e37ac169015c3f7232bb8f7f08c221c9"
+    },
+    {
+      "file": "ui/panel-profession-mining.png",
+      "width": 360,
+      "height": 180,
+      "alpha": false,
+      "source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "anchor": "decorative panel crop only",
+      "collision": "none; not world geometry",
+      "source_manifest": "web/assets/ui/panel-reference-0223-manifest.json",
+      "sha256": "471a895b6260fa9260c7543b7adeac8b530ae9bb9791ba1ebf7374b527aef025"
     }
   ]
 }

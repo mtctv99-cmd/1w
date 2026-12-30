@@ -660,6 +660,54 @@
       "additional_sources": [],
       "review_scope": "generated original source and exact native sheet hashes; independent ground pose direction inspection",
       "placement_visual_status": "pending_actual_browser_review"
+    },
+    {
+      "runtime_path": "web/assets/ui/panel-cultivation-hero.png",
+      "runtime_sha256": "73197c527f2eae7cbe52cdf56e982488e28ceff9c462afdb106a77760a6cdb43",
+      "source_path": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "review_scope": "generated source art and exact runtime crop/resize; decorative UI only",
+      "placement_visual_status": "passed_actual_managed_browser_final_0223"
+    },
+    {
+      "runtime_path": "web/assets/ui/panel-profession-alchemy.png",
+      "runtime_sha256": "8c94f35ef5623c4a07b5c4e4ca79c5176ae3efef09f070871e4084ded7f40a40",
+      "source_path": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "review_scope": "generated source art and exact runtime crop/resize; decorative UI only",
+      "placement_visual_status": "passed_actual_managed_browser_final_0223"
+    },
+    {
+      "runtime_path": "web/assets/ui/panel-profession-smithing.png",
+      "runtime_sha256": "487963b7df0240565cf975ae907772d8b3de1efb716b2756ffa869664848a5b5",
+      "source_path": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "review_scope": "generated source art and exact runtime crop/resize; decorative UI only",
+      "placement_visual_status": "passed_actual_managed_browser_final_0223"
+    },
+    {
+      "runtime_path": "web/assets/ui/panel-profession-commerce.png",
+      "runtime_sha256": "8fa66d40dc75e6516c0c741dcc911805d6a566cb041c17f5b2301810be1c1fad",
+      "source_path": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "review_scope": "generated source art and exact runtime crop/resize; decorative UI only",
+      "placement_visual_status": "passed_actual_managed_browser_final_0223"
+    },
+    {
+      "runtime_path": "web/assets/ui/panel-profession-herbalism.png",
+      "runtime_sha256": "5ec54322ee1c3ebd0842af917397c409e37ac169015c3f7232bb8f7f08c221c9",
+      "source_path": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "review_scope": "generated source art and exact runtime crop/resize; decorative UI only",
+      "placement_visual_status": "passed_actual_managed_browser_final_0223"
+    },
+    {
+      "runtime_path": "web/assets/ui/panel-profession-mining.png",
+      "runtime_sha256": "471a895b6260fa9260c7543b7adeac8b530ae9bb9791ba1ebf7374b527aef025",
+      "source_path": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "review_scope": "generated source art and exact runtime crop/resize; decorative UI only",
+      "placement_visual_status": "passed_actual_managed_browser_final_0223"
     }
   ],
   "details": {

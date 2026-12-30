@@ -102,7 +102,7 @@ function drawTerrain(c,mode,ox,oy,s){
 }
 function drawGeoPath(c,points,project,close=false){c.beginPath();points.forEach((p,i)=>{const [x,y]=project(p);if(i)c.lineTo(x,y);else c.moveTo(x,y)});if(close)c.closePath()}
 function strokeLabel(text,x,y,size=13,fill='#eee8d4',align='center',weight='600'){
-  ctx.font=`${weight} ${size}px Georgia,serif`;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.font=`${weight} ${size}px "1W Viet Serif",Georgia,serif`;ctx.textAlign=align;ctx.textBaseline='middle';
   ctx.lineJoin='round';ctx.strokeStyle='#314640';ctx.lineWidth=2.7;ctx.strokeText(text,x,y);ctx.fillStyle=fill;ctx.fillText(text,x,y)
 }
 function drawGeography(c,project,micro=false){
@@ -172,7 +172,7 @@ function draw(){
     boxes.push([x-9,y-8,x+9,y+8]);
   }
   function putLabel(text,x,y,size,color,options,weight='600'){
-    ctx.font=`${weight} ${size}px Georgia,serif`;const tw=ctx.measureText(text).width+9,hh=size/2+3;
+    ctx.font=`${weight} ${size}px "1W Viet Serif",Georgia,serif`;const tw=ctx.measureText(text).width+9,hh=size/2+3;
     for(const [dx,dy] of options){
       const lx=x+dx(tw),ly=y+dy,box=[lx-tw/2,ly-hh,lx+tw/2,ly+hh];
       if(box[0]<3||box[2]>width-3||box[1]<2||box[3]>height-2)continue;

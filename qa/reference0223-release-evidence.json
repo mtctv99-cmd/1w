@@ -1,0 +1,989 @@
+{
+  "release": "Alpha 0.22.3",
+  "status": "PASS_FINAL_EXACT_MANAGED",
+  "qa": "independent",
+  "utc": "2026-12-30T09:56:07.166669+00:00",
+  "P0": [],
+  "P1": [],
+  "candidate_hashes": {
+    "engine.wasm": "293b60b0326d5ba2913c78fb64c86fec7415cc39d2823a24637485c120ab5c56",
+    "game.js": "4cffa90a20222ce71e55647f3fc8b1a677d0a41b390d274102efbe0e7bee631e",
+    "style.css": "d0c13719df0c7088f7aca4978c77924d4fecbe8bfcca61b6dc513062ed85a4d9",
+    "local-engine.js": "3a1a7c641a945d83a55dd9be6c629b75648691fe5f0dc586c3b119972427ada4",
+    "index.html": "c2990d2b488bf9b95ed28a303bfaa20e0df0898e3854aad1280ebb6a7528ed18",
+    "combat-loot-ui.js": "36570b0cbceb7a2a869e3736a30b5e8f4b225db7e252d44658dceff9bbb2d918"
+  },
+  "source_hashes": {
+    "client/game.ts": "f79b2a99ca17305c1a874f17c344eba67d158ef3dd72a535e4c47c457ddc0b3e",
+    "web/game.js": "4cffa90a20222ce71e55647f3fc8b1a677d0a41b390d274102efbe0e7bee631e",
+    "web/style.css": "d0c13719df0c7088f7aca4978c77924d4fecbe8bfcca61b6dc513062ed85a4d9",
+    "web/index.html": "1d88f10d1b29334ebdd72c9c30348f6d9cb4b5793f1bd05ecd2d217352497d45",
+    "web/world-map.html": "d7ec5b7ac620dd89b8ff0e9d9b7d2d5ec9eabdbab22ba7b2559b0a5050c1843f",
+    "web-hosted/local-engine.js": "3a1a7c641a945d83a55dd9be6c629b75648691fe5f0dc586c3b119972427ada4",
+    "web/assets/fonts/fonts.css": "e1a822b51fad004713fb5022ceee808c1dabd1bd64542686481e9ee50660bdf8",
+    "web/assets/ui/panel-reference-0223-manifest.json": "a5b352aa034591014bf41d8db1e649aa6ce1f04bdff41eb1751d6a157a7f2daf"
+  },
+  "reference_sha256": "474681f66ea5ad5e0db4f793e124b6abe097e47d746d936a408289005d203b6a",
+  "original_generated_source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+  "art_audit": [
+    {
+      "file": "panel-cultivation-hero.png",
+      "size": [
+        360,
+        180
+      ],
+      "mode": "RGB",
+      "sha256": "73197c527f2eae7cbe52cdf56e982488e28ceff9c462afdb106a77760a6cdb43",
+      "source": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "manifest_source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "asset_use": "none; not world geometry"
+    },
+    {
+      "file": "panel-profession-herbalism.png",
+      "size": [
+        360,
+        180
+      ],
+      "mode": "RGB",
+      "sha256": "5ec54322ee1c3ebd0842af917397c409e37ac169015c3f7232bb8f7f08c221c9",
+      "source": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "manifest_source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "asset_use": "none; not world geometry"
+    },
+    {
+      "file": "panel-profession-mining.png",
+      "size": [
+        360,
+        180
+      ],
+      "mode": "RGB",
+      "sha256": "471a895b6260fa9260c7543b7adeac8b530ae9bb9791ba1ebf7374b527aef025",
+      "source": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "manifest_source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "asset_use": "none; not world geometry"
+    },
+    {
+      "file": "panel-profession-alchemy.png",
+      "size": [
+        360,
+        180
+      ],
+      "mode": "RGB",
+      "sha256": "8c94f35ef5623c4a07b5c4e4ca79c5176ae3efef09f070871e4084ded7f40a40",
+      "source": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "manifest_source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "asset_use": "none; not world geometry"
+    },
+    {
+      "file": "panel-profession-smithing.png",
+      "size": [
+        360,
+        180
+      ],
+      "mode": "RGB",
+      "sha256": "487963b7df0240565cf975ae907772d8b3de1efb716b2756ffa869664848a5b5",
+      "source": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "manifest_source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "asset_use": "none; not world geometry"
+    },
+    {
+      "file": "panel-profession-commerce.png",
+      "size": [
+        360,
+        180
+      ],
+      "mode": "RGB",
+      "sha256": "8fa66d40dc75e6516c0c741dcc911805d6a566cb041c17f5b2301810be1c1fad",
+      "source": "art/source/panel-reference-0223/reference-scenes-source.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "778bdfd43bc9d306a906738c06b998112b8bb2e44cf2d5578701e6e50491a691",
+      "manifest_source": "Original ImageGen decorative interface illustration, deterministic extraction",
+      "asset_use": "none; not world geometry"
+    }
+  ],
+  "art_audit_sha256": "3e2be00ef661f8f09d36d195b06cded9edd39fc30e6a73bd58c1d05eaf084fd7",
+  "font_audit": {
+    "1W Viet Mono": {
+      "fonts": [
+        {
+          "path": "web/assets/fonts/1w-viet-mono-bold.woff2",
+          "sha256": "5b40af471d3c48257e62bd1dc951c419c726a5f053c699fd1bee1972e93c3fb2",
+          "style": "Bold",
+          "cmap_count": 1606,
+          "file_type": ".woff2",
+          "missing": []
+        },
+        {
+          "path": "web/assets/fonts/1w-viet-mono-regular.woff2",
+          "sha256": "453ca1714d27e90390db4703f2e2707f96ea5f28f1ef8fab532a74dec70c3d2d",
+          "style": "Regular",
+          "cmap_count": 1606,
+          "file_type": ".woff2",
+          "missing": []
+        }
+      ],
+      "missing": [],
+      "coverage_ok": true
+    },
+    "1W Viet Sans": {
+      "fonts": [
+        {
+          "path": "web/assets/fonts/1w-viet-sans-bold.woff2",
+          "sha256": "9a99904df5808fc2ae0312402f0bc972c6341d25cb521c1b27d163e9f234e638",
+          "style": "Bold",
+          "cmap_count": 1217,
+          "file_type": ".woff2",
+          "missing": []
+        },
+        {
+          "path": "web/assets/fonts/1w-viet-sans-regular.woff2",
+          "sha256": "3561210d5ef1f772917494abdf560758178b3289e0c7fda8b1bb3c1ed2c5ab34",
+          "style": "Regular",
+          "cmap_count": 1217,
+          "file_type": ".woff2",
+          "missing": []
+        }
+      ],
+      "missing": [],
+      "coverage_ok": true
+    },
+    "1W Viet Serif": {
+      "fonts": [
+        {
+          "path": "web/assets/fonts/1w-viet-serif-bold.woff2",
+          "sha256": "3696e8aa6dfc3c1f1c0924b9966800f89ce1f7056dbe44475bd30da238e5dfc4",
+          "style": "Bold",
+          "cmap_count": 1217,
+          "file_type": ".woff2",
+          "missing": []
+        },
+        {
+          "path": "web/assets/fonts/1w-viet-serif-regular.woff2",
+          "sha256": "9d8ec4f8c01f48e9ed2cef3d9d4b0318d1b406a991fde6fb7152d0ef482abba3",
+          "style": "Regular",
+          "cmap_count": 1217,
+          "file_type": ".woff2",
+          "missing": []
+        }
+      ],
+      "missing": [],
+      "coverage_ok": true
+    }
+  },
+  "font_audit_sha256": "49cc300ce7e96044fa8f676b151564d0ae269c1c88374c5ac859a9b1da4f1dbe",
+  "method": "Real managed Chromium, real hosted WASM, real prior-engine saves generated with actual actions. Wrapper changes isolated save/preference/loadout keys only; read-only observer forwards all commands/results unmodified, observes font loads and canvas text. Main game engine bytes same prior release. No mocks or production changes.",
+  "qa_observer_sha256": "4392592d990d8bec9808b85d060a904669da0f8c57560d44c2b517d132191e6f",
+  "fixture_generator_sha256": "cbb2175f0a3a4f048c60ae0307d50637c17f5cc91f4a7f793c8b35e9b8d0720f",
+  "fixtures": {
+    "fresh": {
+      "name": "fresh",
+      "sha": "ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c",
+      "xy": [
+        519,
+        359
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "fresh-town": {
+      "name": "fresh-town",
+      "sha": "0b9be29b367fb281d3feab7b8ab97fa57d191c49bb88a0346015ec03c1d3f8e7",
+      "xy": [
+        535,
+        305
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "realm-ready": {
+      "name": "realm-ready",
+      "sha": "ca3b44ab283e72cc02571c7db4d7661dcfe0e56069c60686077d9d33206bdaea",
+      "xy": [
+        535,
+        305
+      ],
+      "realm": 0,
+      "cultivation": 39.99998,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "realm-one": {
+      "name": "realm-one",
+      "sha": "a70d3268104bac69cc41f407c295d76e2662e850c213670edcbfa8018d894610",
+      "xy": [
+        535,
+        305
+      ],
+      "realm": 1,
+      "cultivation": 0,
+      "points": 5,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "trader": {
+      "name": "trader",
+      "sha": "f13182ed63af658064f47ea00b8631831d57ef1ac6fc7fe2fc1183954693a55a",
+      "xy": [
+        500,
+        234
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "horse-learned": {
+      "name": "horse-learned",
+      "sha": "66b19745a5aef387eaf59a0fc57bb44bf13e3e22fff3d5bccefe7c7fa68b1592",
+      "xy": [
+        500,
+        234
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "mount_horse": 1,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 2,
+      "learned": [
+        "q",
+        "e",
+        "r"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "forge-lowrealm": {
+      "name": "forge-lowrealm",
+      "sha": "4f219c0e512a066a9b3cfb95fdbb57435107507ac1237bfa040344e1678f14ba",
+      "xy": [
+        908,
+        200
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 9,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "forge-progression": {
+      "name": "forge-progression",
+      "sha": "87617afb6227c59db1ebfea0540c4228e132bc7eb844ca5669dd329bce7a8bea",
+      "xy": [
+        908,
+        200
+      ],
+      "realm": 2,
+      "cultivation": 0,
+      "points": 10,
+      "inventory": {
+        "herb": 0,
+        "ore": 5,
+        "pill": 1
+      },
+      "stones": 10,
+      "learned": [
+        "q",
+        "e",
+        "r"
+      ],
+      "weapons": {
+        "blade": 1,
+        "fan": 1,
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "forge-flight": {
+      "name": "forge-flight",
+      "sha": "98f9ab6c2ab6e0fb77a03a40702450be835c58589636bb760c71c196ed6085c5",
+      "xy": [
+        908,
+        200
+      ],
+      "realm": 2,
+      "cultivation": 0,
+      "points": 10,
+      "inventory": {
+        "flying_sword": 1,
+        "herb": 0,
+        "ore": 1,
+        "pill": 1
+      },
+      "stones": 10,
+      "learned": [
+        "q",
+        "e",
+        "r"
+      ],
+      "weapons": {
+        "blade": 1,
+        "fan": 1,
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "apothecary": {
+      "name": "apothecary",
+      "sha": "428e6684c119f4c0dd5c03b1d61ffea9f3195fc7eb22f9cfc6e813957be677b5",
+      "xy": [
+        715,
+        230
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 3,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 12,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "mastery": {
+      "name": "mastery",
+      "sha": "3dd0bc66c1133f5e2e8e8ea2aa24eae005ae46e7e12286ad75439ab940df2643",
+      "xy": [
+        774.99994,
+        360
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 0,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 10,
+      "learned": [
+        "q",
+        "e",
+        "r"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "pouch",
+      "world": "thanh_khe_thon"
+    },
+    "ring-herbs": {
+      "name": "ring-herbs",
+      "sha": "194155f45150fcbd22a67249fb504582835a7a677c7d468a254e93ebc0681af4",
+      "xy": [
+        500,
+        234
+      ],
+      "realm": 0,
+      "cultivation": 0,
+      "points": 0,
+      "inventory": {
+        "herb": 3,
+        "ore": 0,
+        "pill": 1
+      },
+      "stones": 4,
+      "learned": [
+        "q",
+        "e"
+      ],
+      "weapons": {
+        "sword": 1
+      },
+      "storage": "ring",
+      "world": "thanh_khe_thon"
+    }
+  },
+  "actual_nw_fixture_sha256": "89fd2c31dbf7d728c8aa1e354fd4f843d8ffe59b0773181094f5ea835c059bb5",
+  "layout25": [
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "fixture": "mastery",
+      "tab_ids": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect": [
+        1192,
+        139.828125,
+        402,
+        819.984375
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        1608,
+        1230
+      ],
+      "body_client_widths_px": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "body_scroll_widths_px": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "body_scroll_heights_px": [
+        879,
+        786,
+        761,
+        761,
+        761
+      ],
+      "body_client_height_px": 761,
+      "stable_outer_geometry_and_no_horizontal_overflow": true,
+      "main_mobile_undersized_targets": null
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "fixture": "realm-ready",
+      "tab_ids": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect": [
+        1010.5,
+        139.828125,
+        341.5,
+        511.984375
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "body_client_widths_px": [
+        324,
+        324,
+        324,
+        324,
+        324
+      ],
+      "body_scroll_widths_px": [
+        324,
+        324,
+        324,
+        324,
+        324
+      ],
+      "body_scroll_heights_px": [
+        846,
+        717,
+        588,
+        548,
+        634
+      ],
+      "body_client_height_px": 453,
+      "stable_outer_geometry_and_no_horizontal_overflow": true,
+      "main_mobile_undersized_targets": null
+    },
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "fixture": "forge-progression",
+      "tab_ids": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect": [
+        7,
+        7,
+        306,
+        626
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        320,
+        640
+      ],
+      "body_client_widths_px": [
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "body_scroll_widths_px": [
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "body_scroll_heights_px": [
+        908,
+        680,
+        731,
+        571,
+        707
+      ],
+      "body_client_height_px": 567,
+      "stable_outer_geometry_and_no_horizontal_overflow": true,
+      "main_mobile_undersized_targets": 0
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "fixture": "nw-terrace",
+      "tab_ids": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        390,
+        780
+      ],
+      "body_client_widths_px": [
+        358,
+        358,
+        368,
+        368,
+        368
+      ],
+      "body_scroll_widths_px": [
+        358,
+        358,
+        368,
+        368,
+        368
+      ],
+      "body_scroll_heights_px": [
+        946,
+        756,
+        707,
+        707,
+        707
+      ],
+      "body_client_height_px": 707,
+      "stable_outer_geometry_and_no_horizontal_overflow": true,
+      "main_mobile_undersized_targets": 0
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "fixture": "ring-herbs",
+      "tab_ids": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "outer_panel_rect": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "canvas_rect_all_tabs": [
+        0,
+        0,
+        780,
+        390
+      ],
+      "body_client_widths_px": [
+        522,
+        522,
+        522,
+        522,
+        522
+      ],
+      "body_scroll_widths_px": [
+        522,
+        522,
+        522,
+        522,
+        522
+      ],
+      "body_scroll_heights_px": [
+        961,
+        942,
+        642,
+        655,
+        692
+      ],
+      "body_client_height_px": 317,
+      "stable_outer_geometry_and_no_horizontal_overflow": true,
+      "main_mobile_undersized_targets": 0
+    }
+  ],
+  "final_art_browser": {
+    "hero": {
+      "actual_src": "assets/ui/panel-cultivation-hero.png",
+      "natural_size": [
+        360,
+        180
+      ],
+      "desktop_rect": [
+        1206,
+        205.828125,
+        364,
+        195.75
+      ],
+      "decorative_alt": ""
+    },
+    "stations": [
+      {
+        "profession": "alchemy",
+        "actual_src": "assets/ui/panel-profession-alchemy.png",
+        "natural_size": [
+          360,
+          180
+        ],
+        "desktop_rect": [
+          1206,
+          458.578125,
+          364,
+          131.4375
+        ],
+        "selected": true,
+        "only_selected_context": true
+      },
+      {
+        "profession": "herbalism",
+        "actual_src": "assets/ui/panel-profession-herbalism.png",
+        "natural_size": [
+          360,
+          180
+        ],
+        "desktop_rect": [
+          1206,
+          458.578125,
+          364,
+          131.4375
+        ],
+        "selected": true,
+        "only_selected_context": true
+      },
+      {
+        "profession": "mining",
+        "actual_src": "assets/ui/panel-profession-mining.png",
+        "natural_size": [
+          360,
+          180
+        ],
+        "desktop_rect": [
+          1206,
+          458.578125,
+          364,
+          131.4375
+        ],
+        "selected": true,
+        "only_selected_context": true
+      },
+      {
+        "profession": "smithing",
+        "actual_src": "assets/ui/panel-profession-smithing.png",
+        "natural_size": [
+          360,
+          180
+        ],
+        "desktop_rect": [
+          1206,
+          458.578125,
+          364,
+          131.4375
+        ],
+        "selected": true,
+        "only_selected_context": true
+      },
+      {
+        "profession": "commerce",
+        "actual_src": "assets/ui/panel-profession-commerce.png",
+        "natural_size": [
+          360,
+          180
+        ],
+        "desktop_rect": [
+          1206,
+          458.578125,
+          364,
+          131.4375
+        ],
+        "selected": true,
+        "only_selected_context": true
+      }
+    ],
+    "visual_comparison": "User reference reviewed. Actual generated ink-mountain cultivation hero, all five distinct stations, cream serif heading, charcoal texture, forest accents/gold active outline, four-column icon-first inventory and clear selected inspector, three skill sub-tabs/selected detail, profession navigator and selected artwork, grouped setting rows/portrait and full-width green save. Hero and station live screenshot visually legible on desktop and mobile; no fallback assets."
+  },
+  "actual_fonts_browser": {
+    "final_all_six_fontfaces_loaded": true,
+    "css_computed": [
+      "body/panel 1W Viet Sans",
+      "heading 1W Viet Serif",
+      "minimap 1W Viet Sans",
+      "world map iframe body 1W Viet Sans"
+    ],
+    "self_hosted_woff2_bytes": {
+      "sans_regular": 83336,
+      "sans_bold": 82572,
+      "serif_regular": 86156,
+      "serif_bold": 88860,
+      "mono_regular": 80256,
+      "mono_bold": 82384
+    },
+    "nfc_vs_nfd_actual_measureText": {
+      "1W Viet Sans": [
+        622.45947265625,
+        622.45947265625
+      ],
+      "1W Viet Serif": [
+        638.0997314453125,
+        638.0997314453125
+      ],
+      "1W Viet Mono": [
+        791.999267578125,
+        791.999267578125
+      ]
+    },
+    "probe_all_loaded": true,
+    "minimap_390": {
+      "text": "Thanh Khê Tây Bắc Lộ",
+      "font": "1W Viet Sans",
+      "clientWidth": 92,
+      "scrollWidth": 92,
+      "line_height_px": 12.140625,
+      "white_space": "nowrap"
+    },
+    "actual_game_canvas_label": {
+      "text": "Vân Du",
+      "font": "bold 8px \"1W Viet Sans\", sans-serif",
+      "width_px": 28.383636474609375
+    },
+    "actual_world_map_body_text": "Nhân Giới, 6 đại vực, 19 địa danh, Thanh Khê Thôn, Thanh Khê Ngoại Vực etc."
+  },
+  "resolved_touch_issue": {
+    "provisional_css": "7be86fb7bc2057574547e32eaca878fc4e59137b9574e9ef92c3d836c292b374",
+    "appearance_select_height_px": 42,
+    "final_css": "d0c13719df0c7088f7aca4978c77924d4fecbe8bfcca61b6dc513062ed85a4d9",
+    "all_four_appearance_selects_final_320_and_390_height_px": 44,
+    "nested_back_and_apply_height_px": 44
+  },
+  "actual_final_actions": [
+    {
+      "action": "real breakthrough and meditate",
+      "fixture": "realm-ready",
+      "observed": "40.0/40 (ARIA39.99998); actual realm0→1, points5; med start/stop gives1.2/120, Chưa vận công"
+    },
+    {
+      "action": "forge",
+      "fixture": "forge-progression 320",
+      "observed": "selected smithing actual ore5→3; sword P1→P2, smithing XP9, response ok; station art loaded"
+    },
+    {
+      "action": "trade",
+      "fixture": "ring-herbs 780",
+      "observed": "ring96, herbs3, stones4, buy blocked reason need5. Sell herb3→2 stones4→7 commerce1 then buy pill1→2 stones7→2; both actual commands success"
+    },
+    {
+      "action": "inventory/icon inspector and storage",
+      "fixture": "same ring-herbs",
+      "observed": "3 actual items,17 inert decorative cells 4 cols, storage4/96; actual inspect/open/use pill2→1, storage disclosure and drop first confirmation/cancel no mutation"
+    },
+    {
+      "action": "learn and assign",
+      "fixture": "same ring-herbs",
+      "observed": "actual R learn stones2→0, unlocked6/7, loadout r,q,e,kick"
+    },
+    {
+      "action": "settings appearance save/reload",
+      "fixture": "same ring-herbs",
+      "observed": "actual female_adult_sage appearance command + save ack, name off; portrait reload preserves female/hidden name/r,q,e,kick/ring96/pill1/learned R"
+    },
+    {
+      "action": "alchemy/gather context",
+      "fixture": "apothecary",
+      "observed": "real herb3→1 pill1→2 alchemyXP3, insufficient2 reason; herbalism selected only context shows actual herb1 and gathering guidance; live selected generated art"
+    },
+    {
+      "action": "map and close",
+      "observed": "actual map dialog opened, map iframe font Viet Sans, close restored game and joystick block"
+    }
+  ],
+  "provisional_identical_JS_actions": {
+    "provisional_game_sha256": "4cffa90a20222ce71e55647f3fc8b1a677d0a41b390d274102efbe0e7bee631e",
+    "only_later_runtime_delta": "added genuine art files and CSS 44px appearance select min-height; final art and exact layout retested",
+    "observed": [
+      "actual mastered sword strike detail rank1 XP2 damage15 cost4 cooldown0.34 range48; selected Q XP3 damage29 cost13 cooldown1.4 range128, only matching section visible; dodge detail actual20 stamina/0.8s/60px, charge132/0.75s, double100/28",
+      "nested skill mode keyboard arrows/Home work; actual X learn 6/7→7/7 stones10→8; assigned x,q,e,r",
+      "320 actual inventory five owned entries+15 inert aria-hidden decorative cells, note Ô trống chỉ để hiển thị. Selecting blade no command, Xem chi tiết reveals correct detail, real equip blade. Filter material only real entry, no-match empty/reset real5+decor15. Actual potential10→9 constitution1, first of five segments filled, maxHP105",
+      "320 all skill modes and five profession contexts no undersized targets and no horizontal overflow"
+    ]
+  },
+  "limits": [
+    "Managed browser touch-preview pointer input, no physical handset. Six font face cmaps independently exact complete on shipped binaries; browser NFC/NFD measured width equivalence for sample, not full human reading review of every possible phrase. Art generic sitter decorative, not current selected identity. Provisional/final same JS and WASM; final CSS and illustration bytes separately bound; no production push by QA."
+  ],
+  "decision": "PASS exact final immutable candidate; later requested 0.22.4 inventory collapse not included in this scope."
+}

@@ -31,12 +31,16 @@ try {
     assert.equal(await p.locator("#bagSlotCount").innerText(),`${count} mục`);
     assert.equal(await p.locator("#inventoryGrid .bag-slot .bag-item-name").count(),count);
     const columns=await p.locator("#inventoryGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
-    assert(columns>=2,"multiple actual inventory columns");
+    assert.equal(columns,4,"four inventory display columns");
+    assert.equal(await p.locator("#inventoryGrid .bag-display-cell").count(),Math.max(20,Math.ceil(count/4)*4)-count);
+    assert.equal(await p.locator("#inventoryGrid .bag-display-cell:not([aria-hidden=true])").count(),0);
     const overflow=await p.locator("#panelBody").evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
     assert(overflow.scroll<=overflow.client+1,"no horizontal overflow");
     if(touch){
-      for(const selector of ["#bagSearch","#bagFilters",".bag-slot"]){
-        const r=await rect(selector === ".bag-slot" ? "#inventoryGrid .bag-slot:first-child" : selector);
+      for(const selector of ["#bagSearch","#bagFilters",".bag-slot","#storageManage","#bagInspectOpen"]){
+        const target=selector === ".bag-slot" ? "#inventoryGrid .bag-slot:first-child" : selector;
+        if(!(await p.locator(target).isVisible()))continue;
+        const r=await rect(target);
         assert(r[2]>=44&&r[3]>=44,selector+" touch target");
       }
     }
@@ -57,6 +61,8 @@ try {
       }
       if(await p.locator("#bagDetailClose").isVisible())await p.locator("#bagDetailClose").click();
     }
+    const manage=p.locator("#storageManage");
+    if(await manage.isVisible()&&await manage.getAttribute("aria-expanded")==="false")await manage.click();
     const drop=p.locator("#storageDrop");
     if(await drop.isVisible()&&await drop.isEnabled()){
       await drop.click();
@@ -65,11 +71,15 @@ try {
       assert.equal(await p.locator("#storageWarning").isVisible(),false,"cancel does not drop storage");
     }
     await list.first().click();
+    assert.equal(await p.locator("#bagDetail").isVisible(),false,"summary-only selection");
+    assert(await p.locator("#bagInspectOpen").isEnabled());
+    await p.locator("#bagInspectOpen").click();
     assert(await p.locator("#bagDetail").isVisible());
     assert((await p.locator("#bagDetailName").innerText()).trim());
     await p.locator("#bagDetailClose").click();
     await p.locator("#bagSearch").fill("zz-no-match-0222");
     assert.equal(await list.count(),0);
+    assert.equal(await p.locator("#inventoryGrid .bag-display-cell").count(),0,"no decorative cells in filtered no-match");
     assert(await p.locator(".bag-empty").isVisible());
     await p.locator("#bagReset").click();
     assert.equal(await list.count(),count);
