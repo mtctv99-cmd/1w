@@ -15,6 +15,7 @@ const appearanceMobility=process.argv.includes('--appearance-mobility');
 const northwestExpanded=process.argv.includes('--nw-expanded');
 const diagonalExpanded=process.argv.includes('--diagonal-expanded');
 const capacityExpanded=process.argv.includes('--capacity-expanded');
+const professionExpanded=process.argv.includes('--profession-expanded');
 const validFacing=new Set(["down","left","right","up","down_right","down_left","up_right","up_left"]);
 function comparePlayerFacing(next,old){assert(validFacing.has(next)&&validFacing.has(old));if(next!==old)assert(next.includes("_")&&next.split("_").includes(old),"only valid nearest earlier cardinal may differ");return old;}
 function diagonalState(next,old){const s=structuredClone(next);s.player.facing=comparePlayerFacing(s.player.facing,old.player.facing);for(const p of s.appearance_catalog??[]){if(p.art.diagonal){assert(p.art.diagonal.walk&&p.art.diagonal.strike&&p.art.diagonal.punch&&p.art.diagonal.kick&&p.art.diagonal.dodge);delete p.art.diagonal;}}for(const e of s.effects){if(e.facing!==undefined){assert(validFacing.has(e.facing));assert(!["damage","hurt","guard","burst","breakthrough"].includes(e.kind));delete e.facing;}}return s;}
@@ -51,11 +52,25 @@ function legacyPlayer(p){const q=structuredClone(p);if(q.appearance!==undefined)
 function legacyDodge(d){const q=structuredClone(d);for(const [key,value] of Object.entries({blink_cooldown_seconds:1.1,blink_distance_px:100,blink_stamina_cost:28,double_window_seconds:.18,pending_seconds:0,pending_tap:false,tap_max_seconds:.18})){if(key in q){assert.equal(q[key],value);delete q[key];}}return q;}
 const combat=o=>{const s=strip(o);return {player:legacyPlayer(s.player),world_id:s.world_id,mobs:s.mobs,effects:s.effects,cooldowns:s.cooldowns,ground_loot:s.ground_loot,corpses:s.corpses,resource_timers:s.resource_timers,cast_targets:s.cast_targets,traversal:s.traversal,dodge_charge:legacyDodge(s.dodge_charge)};};
 function exactPublishedParity(o){const s=structuredClone(o);s.player=legacyPlayer(s.player);s.dodge_charge=legacyDodge(s.dodge_charge);if(s.appearance_catalog!==undefined){assert(s.appearance_catalog.some(p=>p.id==="male_adult_van_du"));delete s.appearance_catalog;}delete s.appearance_reason;return s;}
-const compare=(a,b)=>{a=capacityState(a,b);if(diagonalExpanded||a.appearance_catalog?.some(p=>p.art.diagonal)&&!b.appearance_catalog?.some(p=>p.art.diagonal))a=diagonalState(a,b);assert.deepEqual(diagonalExpanded||capacityExpanded?a:northwestExpanded?nwState(a):appearanceMobility?exactPublishedParity(a):layoutChanged?combat(a):strip(a),diagonalExpanded||capacityExpanded?b:northwestExpanded?nwState(b):appearanceMobility?exactPublishedParity(b):layoutChanged?combat(b):b);};
-const compareSave=(a,b)=>{a=capacitySave(a,b);if(diagonalExpanded){assert.deepEqual(diagonalSave(a,b),b);return;}if(a.player.facing!==b.player.facing&&a.player.facing.includes("_"))a=diagonalSave(a,b);if(northwestExpanded){assert.deepEqual(nwSave(a),nwSave(b));return;}if(appearanceMobility){const x=structuredClone(a),y=structuredClone(b);x.player=legacyPlayer(x.player);y.player=legacyPlayer(y.player);assert.deepEqual(x,y);return;}if(capacityExpanded||!layoutChanged){assert.deepEqual(a,b);return}assert.deepEqual(legacyPlayer(a.player),legacyPlayer(b.player));assert.deepEqual(a.cooldowns,b.cooldowns);assert.deepEqual(a.zone_states.thanh_khe_ngoai_vuc,b.zone_states.thanh_khe_ngoai_vuc);};
+function professionState(next,old){
+ const s=structuredClone(next);assert.equal(s.player.profession_learning_version,1);
+ assert.deepEqual(s.professions,[]);assert.deepEqual(s.player.profession_xp,{});
+ assert.deepEqual(s.profession_catalog.map(p=>p.id),["herbalism","mining","alchemy","smithing","commerce"]);
+ assert.equal(s.profession_lessons.length,11);
+ delete s.player.profession_learning_version;delete s.professions;delete s.profession_catalog;delete s.profession_lessons;
+ for(const [key,oldReason] of Object.entries(old.storage?.action_checks??{})){
+  if(key.startsWith("craft:")&&s.player.alive&&s.traversal.mode==="ground"){
+   assert.equal(s.storage.action_checks[key],key==="craft:pill"?"Cần học nghề Luyện đan.":"Cần học nghề Luyện khí.");
+   s.storage.action_checks[key]=oldReason;
+  }else assert.equal(s.storage.action_checks[key],oldReason);
+ }
+ return s;
+}
+const compare=(a,b)=>{if(professionExpanded){assert.deepEqual(professionState(a,b),b);return;}a=professionState(a,b);a=capacityState(a,b);if(diagonalExpanded||a.appearance_catalog?.some(p=>p.art.diagonal)&&!b.appearance_catalog?.some(p=>p.art.diagonal))a=diagonalState(a,b);assert.deepEqual(diagonalExpanded||capacityExpanded?a:northwestExpanded?nwState(a):appearanceMobility?exactPublishedParity(a):layoutChanged?combat(a):strip(a),diagonalExpanded||capacityExpanded?b:northwestExpanded?nwState(b):appearanceMobility?exactPublishedParity(b):layoutChanged?combat(b):b);};
+const compareSave=(a,b)=>{if(professionExpanded){const s=structuredClone(a);assert.equal(s.player.profession_learning_version,1);delete s.player.profession_learning_version;assert.deepEqual(s,b);return;}a=structuredClone(a);assert.equal(a.player.profession_learning_version,1);delete a.player.profession_learning_version;a=capacitySave(a,b);if(diagonalExpanded){assert.deepEqual(diagonalSave(a,b),b);return;}if(a.player.facing!==b.player.facing&&a.player.facing.includes("_"))a=diagonalSave(a,b);if(northwestExpanded){assert.deepEqual(nwSave(a),nwSave(b));return;}if(appearanceMobility){const x=structuredClone(a),y=structuredClone(b);x.player=legacyPlayer(x.player);y.player=legacyPlayer(y.player);assert.deepEqual(x,y);return;}if(capacityExpanded||!layoutChanged){assert.deepEqual(a,b);return}assert.deepEqual(legacyPlayer(a.player),legacyPlayer(b.player));assert.deepEqual(a.cooldowns,b.cooldowns);assert.deepEqual(a.zone_states.thanh_khe_ngoai_vuc,b.zone_states.thanh_khe_ngoai_vuc);};
 let a=await open(updated),b=await open(baseline),checks=0;
 function parity(){compare(a.state(),b.state());checks++;}
-function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.equal(r.ok,q.ok);if(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded||capacityExpanded){assert.equal(r.error,q.error);compare(r.state,q.state);}else assert.deepEqual(strip(r),q);checks++;return r.state;}
+function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.equal(r.ok,q.ok);if(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded||capacityExpanded||professionExpanded){assert.equal(r.error,q.error);compare(r.state,q.state);}else assert.deepEqual(strip(r),q);checks++;return r.state;}
 function tick(dt){a.tick(dt);b.tick(dt);parity();}
 function wait(s){while(s>.0001){const dt=Math.min(.05,s);tick(dt);s-=dt;}}
 function walk(x,y,global=false){
@@ -78,7 +93,7 @@ cmd({type:"skill",slot:"q",x:m.x,y:m.y});
 m=mob();assert(m.hp>0&&m.hp<priorHp);assert.equal(m.visual.hurt_seq,first+1);assert.equal(m.visual.hurt_facing,m.visual.facing);assert(Math.abs(m.visual.hurt_remaining-.22)<.001);
 cmd({type:"skill",slot:"q",x:m.x,y:m.y},false);assert.equal(mob().visual.hurt_seq,first+1);
 const save=a.save();compareSave(save,b.save());assert(!JSON.stringify(save).includes('"visual"'));
-a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded||capacityExpanded?b.save():save));parity();assert.deepEqual(mob().visual,neutral);
+a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded||capacityExpanded||professionExpanded?b.save():save));parity();assert.deepEqual(mob().visual,neutral);
 const beforeCult=a.state().player.cultivation;
 for(let i=0;i<6&&mob().hp>0;i++){
  wait(1.45);m=mob();cmd({type:"skill",slot:"q",x:m.x,y:m.y});

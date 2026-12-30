@@ -87,7 +87,7 @@ for(let realm=1;realm<=2;realm++){
  for(let i=0;i<1200&&g.state().player.cultivation+.001<g.state().breakthrough_need;i++)g.tick(.2);
  cmd(g,'breakthrough');assert.equal(g.state().player.realm,realm);
 }
-cmd(g,'craft',{recipe:'flying_sword'});cmd(g,'equip_mount',{mount:'flying_sword'});walk(g,908,247);walk(g,900,267);walk(g,855,281);cmd(g,'mount');
+cmd(g,'learn_profession',{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});cmd(g,'craft',{recipe:'flying_sword'});cmd(g,'equip_mount',{mount:'flying_sword'});walk(g,908,247);walk(g,900,267);walk(g,855,281);cmd(g,'mount');
 await checkMount(g,'flying_sword',16);
 assert.equal(rendered,32);
 console.log('PASS actual traversal WASM purchase/craft/mounted four-direction movement/dismount/reload; rendered all 32 genuine cels with real Canvas2D, actual ground/platform anchor and generated shadow; mounted cast/dash denied.');

@@ -89,14 +89,14 @@ impl Game {
                 if self.world.nearby(p.x,p.y,Some("trader"),42.).is_none(){return Err("Cần đến thương nhân.".into())}
                 if p.spirit_stones<8{return Err("Không đủ 8 linh thạch.".into())}
                 next.add_stack(k.item_id(),1)?;
-                next.spirit_stones-=8;next.add_profession_xp("commerce",1);
+                next.spirit_stones-=8;
                 carry::Admission::Acquire
             }
             MountKind::FlyingSword=>{
+                if !p.knows_profession("smithing"){return Err("Cần học nghề Luyện khí.".into())}
                 if self.world.nearby(p.x,p.y,Some("blacksmith"),42.).is_none(){return Err("Cần đến Luyện Khí Phường.".into())}
                 next.remove_stack("ore",4)?;
                 next.add_stack(k.item_id(),1)?;
-                next.add_profession_xp("smithing",3);
                 carry::Admission::Transform
             }
         };
@@ -132,6 +132,7 @@ impl Game {
     pub(super) fn acquire_mount(&mut self,k:MountKind)->Result<(),String>{
         let next=self.mount_acquisition_candidate(k)?;
         self.player=next;
+        match k{MountKind::Horse=>self.award_profession("commerce",1),MountKind::FlyingSword=>self.award_profession("smithing",3)}
         debug_assert!(loot::item(k.item_id()).is_some());
         self.note(&format!("Đã nhận {}.",k.name()),"item");Ok(())
     }

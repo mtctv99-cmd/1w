@@ -124,6 +124,8 @@ export function craftBlock(s, pois, type, id) {
     const kind = type === "trade" ? "trader" : id === "pill" ? "apothecary" : "blacksmith";
     if (!pois.some(a => a.kind === kind && Math.hypot(a.x - p.x, a.y - p.y) <= 42))
         return kind === "trader" ? "Đến gần thương nhân (Trà Quán)." : kind === "apothecary" ? "Đến gần Bách Thảo Đường." : "Đến gần Luyện Khí Phường.";
+    if (type === "craft" && !s.professions?.some(profession => profession.id === (id === "pill" ? "alchemy" : "smithing")))
+        return id === "pill" ? "Cần học nghề Luyện đan." : "Cần học nghề Luyện khí.";
     if (type === "trade") {
         if (id === "sell_herb")
             return (p.inventory.herb || 0) < 1 ? "Cần 1 Thanh Linh Thảo." : "";

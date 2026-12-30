@@ -46,3 +46,5 @@ Alpha 0.22.2 is a presentation-only content revision for all five avatar tabs. T
 Alpha 0.22.3 refines the approved five-tab reference with new original decorative UI art and live controls. The exact prior engine, save key, and world remain unchanged; cache tokens advance.
 
 Alpha 0.22.4 adds an inventory-only character/equipment disclosure. Original engine, save key, generated art, local Vietnamese fonts, map and gameplay remain unchanged; hosted cache token advances.
+
+Alpha 0.23.1 introduces explicit profession study and cumulative rank progression. The authoritative engine preserves all prior inventory slot/mass checks, and positive previously earned profession XP migrates into learned professions; learned zero XP persists thereafter. The existing save key remains unchanged. An independent `.pre-profession-v1` backup preserves exact raw pre-migration data (non-overwriting collision suffix), alongside village and inventory backups. Successful `learn_profession` uses the existing action-save path. New fetch cache token 0.23.1. See docs/PROFESSIONS_023_SPEC.md for the real command and migration contract.

@@ -83,6 +83,7 @@ assert.equal(g.state().player.cultivation,cultivation0);
 walk(775,281);walk(936,280);walk(936,216);walk(959,180);
 for(let j=0;j<2;j++){cmd("interact");g.wait(19);}
 walk(936,216);walk(936,280);walk(900,267);walk(908,247);walk(908,200);
+cmd("learn_profession",{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});
 cmd("craft",{recipe:"blade"});
 const spare=g.state().player.equipment_instances.find(e=>e.item_id==="blade");assert(spare);
 walk(908,247);walk(900,267);walk(900,281);

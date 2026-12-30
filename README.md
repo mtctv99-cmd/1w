@@ -162,3 +162,7 @@ The final 0.22.4 annotation revision also shrinks the inventory disclosure, plac
 ### Alpha 0.23.0 — Physical inventory capacity
 
 The default is now ten actual logical item slots and 5,000 grams of carry capacity, not a decorative grid. Cultivation increases weight capacity continuously; rings and spatial treasures add actual slots and kilograms. The inventory shows Rust's authoritative stack cells, active equipment, mass and independent overflow warnings. Wallet currency is separate; old saves retain exact valid items and receive a versioned recovery backup. See [the capacity contract](docs/INVENTORY_CAPACITY_023.md) and [live inventory UI](docs/INVENTORY_CAPACITY_UI_023.md). Profession unlocking/rank progression is an intentionally separate next release.
+
+### Alpha 0.23.1 — Learnable professions and real mastery
+
+A new character begins with no learned professions. Learn any of the five existing professions at a real same-scene mentor or service, with no class lock and no free XP. Common gathering and trade still work before learning; alchemy, weapon crafting and flying-sword crafting require the appropriate known profession. Successful learned actions accumulate XP, ranking at 0/10/30/75/150. Legacy positive XP becomes learned, exact physical inventory is retained, and independent versioned backups preserve old saves. See [profession learning and progression](docs/PROFESSIONS_023_SPEC.md).

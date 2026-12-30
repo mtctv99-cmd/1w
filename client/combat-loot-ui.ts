@@ -100,6 +100,7 @@ export function canAllocate(p:PotentialState|undefined,key:PotentialAttribute,al
 export type MenuState={
   player:{alive:boolean;x:number;y:number;inventory:Stack;spirit_stones:number;weapons:Stack;equipped_weapon:string;equipment_instances?:GearInstance[]};
   traversal?:{mode:string};
+  professions?:{id:string}[];
   storage?:StorageState;
 };
 export type ServicePoi={kind:string;x:number;y:number};
@@ -144,6 +145,7 @@ export function craftBlock(s:MenuState,pois:ServicePoi[],type:"craft"|"trade",id
   const kind=type==="trade"?"trader":id==="pill"?"apothecary":"blacksmith";
   if(!pois.some(a=>a.kind===kind&&Math.hypot(a.x-p.x,a.y-p.y)<=42))
     return kind==="trader"?"Đến gần thương nhân (Trà Quán).":kind==="apothecary"?"Đến gần Bách Thảo Đường.":"Đến gần Luyện Khí Phường.";
+  if(type==="craft"&&!s.professions?.some(profession=>profession.id===(id==="pill"?"alchemy":"smithing")))return id==="pill"?"Cần học nghề Luyện đan.":"Cần học nghề Luyện khí.";
   if(type==="trade"){
     if(id==="sell_herb")return (p.inventory.herb||0)<1?"Cần 1 Thanh Linh Thảo.":"";
     if(p.spirit_stones<5)return "Cần 5 linh thạch.";

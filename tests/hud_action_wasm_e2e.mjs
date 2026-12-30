@@ -15,7 +15,7 @@ const block=(type,id)=>{const s=state(),reason=craftBlock(s,poi(),type,id);asser
 assert.equal(state().storage.slot_capacity,10);assert.equal(state().storage.weight_capacity_grams,5000);
 assert.equal(gatherBlock(state(),"herb"),state().storage.action_checks["gather:herb"]);
 assert(block("trade","buy_pill").includes("thương nhân"));cmd("trade",{action:"buy_pill"},false);
-assert(block("craft","blade").includes("Luyện Khí"));cmd("craft",{recipe:"blade"},false);
+assert.equal(block("craft","blade"),"Cần học nghề Luyện khí.");cmd("craft",{recipe:"blade"},false);
 assert.equal(equipBlock(state(),"blade"),state().storage.action_checks["equip:blade"]);assert(equipBlock(state(),"blade").includes("Chưa sở hữu vũ khí"));
 walk(519,281);walk(500,234);assert.equal(block("trade","buy_pill"),"");
 let s=cmd("trade",{action:"buy_pill"});assert.equal(s.player.inventory.pill,2);assert.equal(s.player.spirit_stones,7);
@@ -25,6 +25,7 @@ assert(block("trade","sell_herb"),"actual insufficient ingredient reason");cmd("
 console.log("PASS actual remote craft/trade rejection and nearby affordability/real pill consumption match UI");
 gather: {
  walk(519,281);walk(936,280);walk(936,216);walk(959,180);cmd("interact");wait(18.1);cmd("interact");walk(936,216);walk(936,280);walk(900,267);walk(908,247);walk(908,200);
+ assert.equal(block("craft","blade"),"Cần học nghề Luyện khí.");cmd("craft",{recipe:"blade"},false);cmd("learn_profession",{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});
  assert.equal(block("craft","blade"),"");cmd("craft",{recipe:"blade"});assert.equal(state().player.inventory.ore,0);
  assert.equal(equipBlock(state(),"blade"),"");cmd("equip_weapon",{weapon:"blade"});
  assert.equal(equipBlock(state(),"unarmed"),"");cmd("equip_weapon",{weapon:"unarmed"});

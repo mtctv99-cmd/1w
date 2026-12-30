@@ -50,7 +50,7 @@ console.log("PASS actual starter bag drop/recover once, denied remote purchase, 
 
 // Gather ore and craft spare blade with its actual stable instance.
 walk(504,281);walk(936,280);walk(936,216);walk(959,180);cmd("interact");wait(19);cmd("interact");
-walk(936,216);walk(936,280);walk(900,267);walk(908,247);walk(908,200);cmd("craft",{recipe:"blade"});
+walk(936,216);walk(936,280);walk(900,267);walk(908,247);walk(908,200);cmd("learn_profession",{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});cmd("craft",{recipe:"blade"});
 const blade=state().player.equipment_instances.find(e=>e.item_id==="blade");
 assert(blade);assert.equal(state().player.equipped_weapon,"sword");
 walk(908,247);walk(900,267);walk(900,281);walk(952,281);walk(952,384);cmd("interact");returnTownCenter();

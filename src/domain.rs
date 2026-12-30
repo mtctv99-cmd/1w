@@ -14,6 +14,8 @@ mod exterior;
 mod elevation;
 #[path="progression.rs"]
 mod progression;
+#[path="professions.rs"]
+mod professions;
 #[path="landscape.rs"]
 mod landscape;
 #[path="loot.rs"]
@@ -480,7 +482,6 @@ pub struct DodgeChargeView{
  pub tap_max_seconds:f32,pub blink_distance_px:f32,pub blink_stamina_cost:f32,pub blink_cooldown_seconds:f32,
 }
 const LEARNABLE_SKILLS: &[&str] = &["q", "e", "r", "x"];
-const PROFESSIONS: &[&str] = &["herbalism", "mining", "alchemy", "smithing", "commerce"];
 
 fn default_weapon() -> String {
     "sword".into()
@@ -642,6 +643,8 @@ pub struct Player {
     pub technique_mastery_version:u8,
     #[serde(default)]
     pub profession_xp: BTreeMap<String, u32>,
+    #[serde(default)]
+    pub profession_learning_version:u8,
     pub meditating: bool,
     #[serde(default)]
     pub resting: bool,
@@ -679,6 +682,7 @@ impl Player {
             technique_mastery:BTreeMap::new(),
             technique_mastery_version:1,
             profession_xp: BTreeMap::new(),
+            profession_learning_version:professions::VERSION,
             meditating: false,
             resting: false,
             alive: true,
@@ -719,8 +723,7 @@ impl Player {
         self.learned_skills.dedup();
         self.skill_mastery
             .retain(|id, _| matches!(id.as_str(), "strike" | "punch" | "kick") || LEARNABLE_SKILLS.contains(&id.as_str()));
-        self.profession_xp
-            .retain(|id, _| PROFESSIONS.contains(&id.as_str()));
+
     }
     pub(super) fn rebuild_weapon_projection(&mut self){
         self.weapons.clear();
@@ -863,10 +866,6 @@ impl Player {
         if self.equipped_weapon == "sword" {
             self.sword_xp = *xp;
         }
-    }
-    fn add_profession_xp(&mut self, id: &str, amount: u32) {
-        let xp = self.profession_xp.entry(id.into()).or_default();
-        *xp = xp.saturating_add(amount);
     }
     pub fn realm_name(&self) -> &'static str {
         match self.realm {
@@ -1119,6 +1118,9 @@ pub struct State {
     pub skill_rank: u32,
     pub progression:progression::ProgressionView,
     pub techniques:Vec<progression::TechniqueView>,
+    pub professions:Vec<professions::ProfessionView>,
+    pub profession_catalog:Vec<professions::ProfessionCatalogEntry>,
+    pub profession_lessons:Vec<professions::LessonView>,
     pub cast_targets:BTreeMap<String,Vec<String>>,
     pub time: f32,
     pub last_message: String,
@@ -1193,6 +1195,7 @@ pub enum Command {
     LearnSkill {
         skill: String,
     },
+    LearnProfession { profession_id:String, source_kind:professions::SourceKind, source_id:String },
     UseItem {
         item: String,
     },
@@ -1253,8 +1256,10 @@ impl Game {
                 y+=1.;
             }
         }
+        professions::validate_sources(&worlds);
         let mut migration=village_migration::MigrationReport::default();
         if let Some(s)=save.as_mut(){
+            professions::migrate(&mut s.player)?;
             if s.inventory_revision>carry::CURRENT_INVENTORY_REVISION{return Err(format!("Bản lưu hành trang thuộc phiên bản mới hơn ({}).",s.inventory_revision));}
             if s.village_layout_revision>village_migration::CURRENT_LAYOUT_REVISION{return Err(format!("Bản lưu thuộc bố cục mới hơn ({}).",s.village_layout_revision));}
             if village_migration::CURRENT_LAYOUT_REVISION==village_migration::TARGET_REV&&s.village_layout_revision!=village_migration::TARGET_REV{
@@ -1421,6 +1426,9 @@ impl Game {
             skill_rank: self.player.skill_rank(),
             progression:self.player.potential.view(self.player.realm,MAX_HP,MAX_QI,MAX_STAMINA),
             techniques:self.player.technique_views(),
+            professions:professions::views(&self.player),
+            profession_catalog:professions::catalog_views(),
+            profession_lessons:self.profession_lessons(),
             cast_targets:self.cast_targets(),
             time: self.time,
             last_message: self.last_message.clone(),
@@ -2046,6 +2054,7 @@ impl Game {
             Command::Craft { recipe } => self.craft(&recipe),
             Command::EquipWeapon { weapon } => self.equip_weapon(&weapon),
             Command::LearnSkill { skill } => self.learn_skill(&skill),
+            Command::LearnProfession { profession_id, source_kind, source_id }=>self.learn_profession(&profession_id,source_kind,&source_id),
             Command::UseItem { item } => {
                 if item != "pill" {
                     return Err("Vật phẩm chưa sử dụng được.".into());
@@ -2060,7 +2069,7 @@ impl Game {
                 if action=="buy_horse"{self.acquire_mount(traversal::MountKind::Horse)}
                 else {
                     let (next,message)=self.trade_candidate(&action)?;
-                    self.player=next;self.note(message,"trade");Ok(())
+                    self.player=next;self.award_profession("commerce",1);self.note(message,"trade");Ok(())
                 }
             }
             Command::BuyStorage{kind}=>self.buy_storage(kind),
@@ -2199,7 +2208,7 @@ impl Game {
                 }
                 self.give(&p.kind, 1)?;
                 self.resource_timers.insert(p.id.clone(), 18.);
-                self.player.add_profession_xp(
+                self.award_profession(
                     if p.kind == "herb" {
                         "herbalism"
                     } else {
@@ -2256,12 +2265,13 @@ impl Game {
         let mut next=self.player.clone();let mut next_id=self.next_id;
         let message=match recipe{
             "pill"=>{
+                if !self.player.knows_profession("alchemy"){return Err("Cần học nghề Luyện đan.".into())}
                 if self.world.nearby(self.player.x,self.player.y,Some("apothecary"),42.).is_none(){return Err("Cần đứng tại Bách Thảo Đường.".into())}
                 next.remove_stack("herb",2)?;next.add_stack("pill",1)?;
-                next.add_profession_xp("alchemy",3);
                 "Luyện thành Hồi Xuân Đan từ 2 dược liệu.".to_string()
             },
             "sword"|"blade"|"fan"|"seal"=>{
+                if !self.player.knows_profession("smithing"){return Err("Cần học nghề Luyện khí.".into())}
                 if self.world.nearby(self.player.x,self.player.y,Some("blacksmith"),42.).is_none(){return Err("Cần đứng tại Luyện Khí Phường.".into())}
                 let rank=next.weapons.get(recipe).copied().unwrap_or(0);
                 if rank>=MAX_WEAPON_RANK{return Err("Vũ khí đã đạt phẩm chất tối đa.".into())}
@@ -2269,7 +2279,6 @@ impl Game {
                 let new_rank=rank+1;next_id=self.next_id.checked_add(1).ok_or("Hết mã vật phẩm.")?;
                 next.record_crafted_weapon(recipe,new_rank,format!("equipment:{next_id}"))?;
                 if recipe=="sword"{next.sword_rank=new_rank;}
-                next.add_profession_xp("smithing",3);
                 let action=if rank==0{"Chế tạo"}else{"Nâng phẩm chất"};
                 format!("{action} {} thành công · phẩm {new_rank}.",weapon_name(recipe))
             },
@@ -2281,7 +2290,7 @@ impl Game {
     fn craft(&mut self,recipe:&str)->Result<(),String>{
         if recipe=="flying_sword"{return self.acquire_mount(traversal::MountKind::FlyingSword)}
         let (next,next_id,message)=self.craft_candidate(recipe)?;
-        self.player=next;self.next_id=next_id;self.note(&message,"profession");Ok(())
+        self.player=next;self.next_id=next_id;self.award_profession(if recipe=="pill"{"alchemy"}else{"smithing"},3);self.note(&message,"profession");Ok(())
     }
     fn trade_candidate(&self,action:&str)->Result<(Player,&'static str),String>{
         self.inventory_ground_check()?;
@@ -2300,7 +2309,6 @@ impl Game {
             },
             _=>return Err("Giao dịch chưa hỗ trợ.".into()),
         };
-        next.add_profession_xp("commerce",1);
         carry::validate(&self.player,&next,mode)?;Ok((next,message))
     }
     fn equip_candidate(&self,weapon:&str)->Result<Player,String>{
@@ -2866,6 +2874,8 @@ mod tests {
             .is_err()
         );
         walk_poi(&mut g,"herb_npc");
+        assert!(g.command(Command::Craft{recipe:"pill".into()}).is_err());
+        learn_at(&mut g,"alchemy","herb_npc");
         g.command(Command::Craft {
             recipe: "pill".into(),
         })
@@ -3405,6 +3415,9 @@ mod tests {
             })
             .is_err()
         );
+        walk_poi(&mut g,"forge_npc");
+        learn_at(&mut g,"mining","forge_npc");
+        learn_at(&mut g,"smithing","forge_npc");
         walk_poi(&mut g,"ore_a");
         // Legitimate mining (actual production node, repeated regrowth) supplies ore.
         for _ in 0..6 {
@@ -3571,9 +3584,20 @@ mod tests {
         assert_eq!(restored.player.cultivation, 0.);
     }
 
+    pub(super) fn learn_at(g:&mut Game,id:&str,source:&str){
+        g.command(Command::LearnProfession{profession_id:id.into(),source_kind:professions::SourceKind::Poi,source_id:source.into()}).unwrap();
+    }
     #[test]
     fn professions_progress_from_real_actions_without_class_lock() {
         let mut g = Game::new(World::load(), None);
+        assert!(g.snapshot().professions.is_empty());
+        assert!(g.command(Command::LearnProfession{profession_id:"herbalism".into(),source_kind:professions::SourceKind::Npc,source_id:"field_tieu_kieu".into()}).is_err());
+        let npc=g.snapshot().npcs.into_iter().find(|n|n.id=="town_moc_nhi").unwrap();
+        // Actual same-scene NPC pose, directly test authoritative range boundary.
+        g.player.x=npc.x;g.player.y=npc.y;
+        g.command(Command::LearnProfession{profession_id:"herbalism".into(),source_kind:professions::SourceKind::Npc,source_id:npc.id}).unwrap();
+        // Return through the real spawn/roads using the authoritative collider route.
+        route_to(&mut g,[519.,281.]);
         walk_to(&mut g, 519., 281.);
         walk_to(&mut g, 952., 281.);
         walk_to(&mut g, 952., 384.);
@@ -3583,6 +3607,8 @@ mod tests {
         }
         assert_eq!(g.player.profession_xp["herbalism"], 3);
         walk_poi(&mut g,"herb_npc");
+        assert!(g.command(Command::Craft{recipe:"pill".into()}).is_err());
+        learn_at(&mut g,"alchemy","herb_npc");
         g.command(Command::Craft {
             recipe: "pill".into(),
         })
@@ -3590,6 +3616,7 @@ mod tests {
         assert_eq!(g.player.profession_xp["alchemy"], 3);
         assert_eq!(g.player.inventory["herb"], 1);
         walk_poi(&mut g,"trader");
+        learn_at(&mut g,"commerce","trader");
         g.command(Command::Trade {
             action: "sell_herb".into(),
         })
@@ -3605,6 +3632,27 @@ mod tests {
         assert_eq!(g.player.cultivation, 0.);
     }
 
+    #[test]
+    fn profession_learning_save_migration_and_unlearned_general_actions(){
+        let mut g=Game::new(World::load(),None);
+        assert!(g.snapshot().professions.is_empty());
+        assert!(g.command(Command::LearnProfession{profession_id:"mining".into(),source_kind:professions::SourceKind::Poi,source_id:"forge_npc".into()}).is_err());
+        walk_poi(&mut g,"ore_a");g.command(Command::Interact).unwrap();assert!(!g.player.profession_xp.contains_key("mining"));
+        walk_poi(&mut g,"trader");g.command(Command::Trade{action:"buy_pill".into()}).unwrap();assert!(!g.player.profession_xp.contains_key("commerce"));
+        walk_poi(&mut g,"forge_npc");learn_at(&mut g,"mining","forge_npc");learn_at(&mut g,"smithing","forge_npc");
+        assert_eq!(g.player.profession_xp["mining"],0);assert_eq!(g.player.profession_xp["smithing"],0);
+        learn_at(&mut g,"mining","forge_npc");assert_eq!(g.player.profession_xp["mining"],0);
+        let mut old=g.save_data();old.player.profession_learning_version=0;
+        old.player.profession_xp=BTreeMap::from([("herbalism".into(),12),("alchemy".into(),0),("bogus".into(),999)]);
+        let mut restored=Game::new(World::load(),Some(old));
+        assert_eq!(restored.player.profession_xp,BTreeMap::from([("herbalism".into(),12)]));
+        assert_eq!(restored.snapshot().professions[0].rank,2);
+        learn_at(&mut restored,"smithing","forge_npc");
+        let restored=Game::new(World::load(),Some(restored.save_data()));
+        assert_eq!(restored.player.profession_xp["smithing"],0);
+        assert_eq!(restored.player.profession_xp["herbalism"],12);
+        let mut newer=restored.save_data();newer.player.profession_learning_version=2;assert!(Game::try_new(World::load(),Some(newer)).is_err());
+    }
     #[test]
     fn unarmed_punch_kick_cost_mastery_and_save_are_independent() {
         let mut g=Game::new(World::load(),None);

@@ -2563,7 +2563,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = `${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-    document.title = `1W Alpha 0.23.0 · ${world.name}`;
+    document.title = `1W Alpha 0.23.1 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -3325,7 +3325,11 @@ async function interact() {
             if (world.id === talkZone)
                 npcTalkUntil.set(npcId, performance.now() + 1400);
             showToast(state.last_message);
-            if ((state.npc_quests ?? []).some(quest => quest.npc_id === npcId && quest.status !== "completed")) {
+            if ((state.profession_lessons ?? []).some(lesson => lesson.kind === "npc" && lesson.source_id === npcId && lesson.can_learn)) {
+                openPanel("craft", { refresh: true });
+                showProfessionDiscovery(npcId);
+            }
+            else if ((state.npc_quests ?? []).some(quest => quest.npc_id === npcId && quest.status !== "completed")) {
                 guideNpc = npcId;
                 openPanel("guide");
                 showGuideTasks(true);
@@ -3336,7 +3340,7 @@ async function interact() {
     const p = nearby.object;
     if (["apothecary", "blacksmith", "trader"].includes(p.kind)) {
         openPanel("craft");
-        selectProfession(p.kind === "apothecary" ? "alchemy" : p.kind === "blacksmith" ? "smithing" : "commerce");
+        showProfessionService(p.kind === "apothecary" ? "alchemy" : p.kind === "blacksmith" ? "smithing" : "commerce", p.id);
     }
     await send({ type: "interact" });
 }
@@ -4516,13 +4520,13 @@ function refreshTraversal() {
         const name = document.createElement("b");
         name.textContent = o.name;
         const detail = document.createElement("p");
-        detail.textContent = (o.owned ? (o.unlocked ? "Đã sở hữu" : "Cần Trúc Cơ") : (o.price_stones > 0 ? o.price_stones + " linh thạch tại Trà Quán" : o.recipe_ore + " Linh Thiết tại Luyện Khí Phường · Trúc Cơ")) + " · " + (o.kind === "horse" ? "Tốn thể lực" : "Tốn linh lực, bay thấp theo nền đi được");
+        detail.textContent = (o.owned ? (o.unlocked ? "Đã sở hữu" : "Cần Trúc Cơ") : (o.price_stones > 0 ? o.price_stones + " linh thạch tại Trà Quán" : o.recipe_ore + " Linh Thiết tại Luyện Khí Phường · Trúc Cơ · nghề Luyện khí")) + " · " + (o.kind === "horse" ? "Tốn thể lực" : "Tốn linh lực, bay thấp theo nền đi được");
         txt.append(name, detail);
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = t?.selected === o.kind ? "Đã chọn" : o.owned ? "Chọn" : o.kind === "horse" ? "Mua" : "Luyện";
         button.disabled = mountPending || (o.owned ? (!o.can_select || t?.selected === o.kind) : !o.can_acquire);
-        button.title = groundActionBlock(state) || (!o.unlocked ? "Cần Trúc Cơ." : !o.owned && !o.can_acquire ? "Đến đúng nơi và đủ vật liệu, linh thạch, vật trữ." : "");
+        button.title = groundActionBlock(state) || (!o.unlocked ? "Cần Trúc Cơ." : !o.owned && o.kind === "flying_sword" && !ownProfession("smithing") ? "Cần học nghề Luyện khí." : !o.owned && !o.can_acquire ? "Đến đúng nơi và đủ vật liệu, linh thạch, vật trữ." : "");
         button.onclick = async () => {
             if (button.disabled || mountPending)
                 return;
@@ -4639,16 +4643,143 @@ function initSkills() {
     refreshSkills();
 }
 const panelProfessionIds = ["herbalism", "mining", "alchemy", "smithing", "commerce"];
-let selectedProfession = "alchemy";
-function selectProfession(id) {
+let selectedProfession = null;
+let professionRoute = "owned";
+let professionSource = null;
+let professionStructure = "";
+let learningPending = false;
+const professionIcons = { herbalism: "herb", mining: "ore", alchemy: "cauldron", smithing: "weapon-sword", commerce: "stone" };
+const ownProfession = (id) => state.professions?.find(p => p.id === id);
+function setProfessionRoute() {
     if (panel !== "craft" || !$("professionList"))
         return;
-    selectedProfession = id;
-    for (const profession of panelProfessionIds) {
-        const selected = profession === id;
-        setAttr($(`profession-select-${profession}`), "aria-pressed", String(selected));
-        $(`profession-detail-${profession}`).hidden = !selected;
+    $("professionOwned").hidden = professionRoute !== "owned";
+    $("professionDiscovery").hidden = professionRoute !== "discover";
+    $("professionService").hidden = professionRoute !== "service";
+    $("professionDetails").hidden = professionRoute === "discover" || !selectedProfession;
+    for (const id of panelProfessionIds) {
+        const button = $(`profession-select-${id}`);
+        if (button)
+            setAttr(button, "aria-pressed", String(professionRoute === "owned" && selectedProfession === id));
+        $(`profession-detail-${id}`).hidden = selectedProfession !== id || professionRoute === "discover";
     }
+}
+function selectProfession(id) {
+    if (panel !== "craft" || !ownProfession(id))
+        return;
+    professionRoute = "owned";
+    professionSource = null;
+    selectedProfession = id;
+    setProfessionRoute();
+}
+function showProfessionDiscovery(source = null) {
+    professionRoute = "discover";
+    professionSource = source;
+    selectedProfession = null;
+    professionStructure = "";
+    refreshCraft();
+}
+function showProfessionService(id, source) {
+    professionRoute = "service";
+    professionSource = source;
+    selectedProfession = id;
+    professionStructure = "";
+    refreshCraft();
+}
+function resetProfessionRoute() {
+    professionRoute = "owned";
+    professionSource = null;
+    selectedProfession = state.professions?.[0]?.id ?? null;
+    professionStructure = "";
+    refreshCraft();
+}
+function professionProgress(p) {
+    return p.maxed ? "Tối đa" : `${p.rank_progress_xp}/${p.rank_progress_need} XP`;
+}
+function refreshProfessionNavigation() {
+    const learned = state.professions ?? [], lessons = state.profession_lessons ?? [], catalog = state.profession_catalog ?? [];
+    const structure = JSON.stringify([professionRoute, professionSource, learned.map(p => p.id), catalog.map(p => p.id), lessons.map(l => [l.profession_id, l.kind, l.source_id, l.can_learn, l.reason]), (state.npc_quests ?? []).some(q => q.npc_id === professionSource && q.status !== "completed"), learningPending]);
+    if (professionStructure !== structure) {
+        professionStructure = structure;
+        $("professionEmpty").hidden = learned.length > 0;
+        const list = $("professionList");
+        list.replaceChildren();
+        for (const v of learned) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "sc-select-row sc-profession-choice";
+            button.id = "profession-select-" + v.id;
+            button.dataset.professionChoice = v.id;
+            button.innerHTML = `<span class="sc-ref-icon-frame"><canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="${professionIcons[v.id]}" aria-hidden="true"></canvas></span><span class="sc-ref-row-name"><b data-profession-name></b><small data-profession-rank></small><progress data-profession-progress aria-label="Tiến độ nghề"></progress></span><strong id="profession-${v.id}" class="sc-profession-xp"></strong>`;
+            button.querySelector("[data-profession-name]").textContent = v.name;
+            button.onclick = () => selectProfession(v.id);
+            list.append(button);
+        }
+        icons(list);
+        const discovery = $("professionLessonList");
+        discovery.replaceChildren();
+        const service = $("professionServiceLessons");
+        service.replaceChildren();
+        for (const p of catalog.filter(p => !ownProfession(p.id))) {
+            const relevant = lessons.filter(l => l.profession_id === p.id && (!professionSource || l.source_id === professionSource));
+            if (professionSource && !relevant.length)
+                continue;
+            const available = relevant.find(l => l.can_learn);
+            const card = document.createElement("section");
+            card.className = "profession-lesson";
+            const heading = document.createElement("b");
+            heading.textContent = p.name;
+            const hint = document.createElement("small");
+            hint.textContent = available ? `Học từ ${available.name} · Miễn phí` : p.hint;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.dataset.learnProfession = p.id;
+            button.textContent = available ? "Học nghề" : "Chưa ở gần";
+            button.disabled = !available || learningPending;
+            if (available)
+                button.onclick = async () => {
+                    if (learningPending)
+                        return;
+                    learningPending = true;
+                    refreshCraft();
+                    const ok = await send({ type: "learn_profession", profession_id: p.id, source_kind: available.kind, source_id: available.source_id });
+                    learningPending = false;
+                    if (panel === "craft") {
+                        if (ok && ownProfession(p.id)) {
+                            selectProfession(p.id);
+                            professionStructure = "";
+                        }
+                        refreshCraft();
+                        setText($("craftStatus"), ok ? state.last_message : "Không thể học nghề. Hãy kiểm tra vị trí.");
+                    }
+                };
+            card.append(heading, hint, button);
+            (professionRoute === "service" ? service : discovery).append(card);
+        }
+        const quest = $("professionQuestBtn");
+        quest.hidden = !professionSource || !(state.npc_quests ?? []).some(q => q.npc_id === professionSource && q.status !== "completed");
+        quest.onclick = () => { guideNpc = professionSource ?? ""; openPanel("guide"); showGuideTasks(true); };
+        $("professionDiscoveryEmpty").hidden = discovery.childElementCount > 0;
+        $("professionServiceNote").hidden = professionRoute !== "service" || !!selectedProfession && !!ownProfession(selectedProfession);
+    }
+    for (const v of learned) {
+        const button = $(`profession-select-${v.id}`);
+        if (!button)
+            continue;
+        setText(button.querySelector("[data-profession-rank]"), v.rank_name);
+        setText($("profession-" + v.id), professionProgress(v));
+        const meter = button.querySelector("progress");
+        meter.max = v.rank_progress_need;
+        meter.value = v.rank_progress_xp;
+        meter.setAttribute("aria-label", `${v.name} · ${professionProgress(v)}`);
+    }
+    const v = selectedProfession ? ownProfession(selectedProfession) : undefined;
+    $("professionCurrent").hidden = !v || professionRoute === "discover";
+    if (v) {
+        setText($("professionFullRank"), v.rank_name);
+        setText($("professionFullXp"), `${v.total_xp} XP tích luỹ · ${professionProgress(v)}`);
+    }
+    setProfessionRoute();
 }
 let craftPending = false;
 function refreshCraft() {
@@ -4705,8 +4836,7 @@ function refreshCraft() {
         setText(el, why || (close ? "Đang ở gần" : `Đến gần ${label}`));
         el.dataset.near = String(close && !why);
     }
-    for (const id of Object.keys(professionLabels))
-        setText($("profession-" + id), String(p.profession_xp?.[id] || 0));
+    refreshProfessionNavigation();
 }
 async function craftAction(cmd) {
     if (craftPending || panel !== "craft")
@@ -4735,29 +4865,44 @@ async function craftAction(cmd) {
     }
 }
 function initCraft() {
-    selectedProfession = "alchemy";
-    const professionIcons = { herbalism: "herb", mining: "ore", alchemy: "cauldron", smithing: "weapon-sword", commerce: "stone" };
+    professionRoute = "owned";
+    professionSource = null;
+    professionStructure = "";
+    selectedProfession = state.professions?.[0]?.id ?? null;
     const artFallbacks = { herbalism: "prop-herb.png", mining: "prop-ore.png", alchemy: "building-village-herb-proportional.png", smithing: "building-village-forge-proportional.png", commerce: "building-village-tea-proportional.png" };
     const art = (id, heading) => `<div class="sc-station-art"><img loading="lazy" src="assets/ui/panel-profession-${id}.png" data-profession-art="${id}" alt=""><h4>${heading}</h4></div>`;
     $("panelBody").innerHTML =
         `<div class="sc-stack sc-ref-professions">
-      <div class="sc-ref-heading"><h3>Nghề nghiệp</h3><small>XP</small></div>
-      <div id="professionList" class="sc-ref-list" role="group" aria-label="Chọn nghề nghiệp">
-        ${panelProfessionIds.map(id => `<button type="button" class="sc-select-row sc-profession-choice" id="profession-select-${id}" data-profession-choice="${id}" aria-pressed="false">
-          <span class="sc-ref-icon-frame"><canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="${professionIcons[id]}" aria-hidden="true"></canvas></span><span class="sc-ref-row-name"><b>${professionLabels[id]}</b></span><strong id="profession-${id}" class="sc-profession-xp"></strong>
-        </button>`).join("")}
+      <div id="professionOwned">
+        <div class="sc-ref-heading"><h3>Nghề đã học</h3></div>
+        <p id="professionEmpty" class="sc-guide profession-empty">Chưa học nghề nào.</p>
+        <div id="professionList" class="sc-ref-list" role="group" aria-label="Nghề đã học"></div>
+        <button type="button" id="professionDiscoverBtn" class="sc-button sc-action-wide">Tìm người dạy nghề</button>
       </div>
+      <div id="professionDiscovery" hidden>
+        <button type="button" id="professionBack" class="sc-button">‹ Nghề đã học</button>
+        <div class="sc-ref-heading"><h3>Tìm người dạy nghề</h3></div>
+        <p id="professionDiscoveryEmpty" class="sc-guide" hidden>Không còn nghề nào tại nguồn này.</p>
+        <div id="professionLessonList"></div>
+        <button type="button" id="professionQuestBtn" class="sc-button" hidden>Nhiệm vụ NPC</button>
+      </div>
+      <div id="professionService" hidden>
+        <button type="button" id="professionServiceBack" class="sc-button">‹ Nghề đã học</button>
+        <p id="professionServiceNote" class="sc-guide">Có thể học nghề tại đây.</p>
+        <div id="professionServiceLessons"></div>
+      </div>
+      <div id="professionCurrent" class="profession-current" hidden><b id="professionFullRank"></b><small id="professionFullXp"></small></div>
       <div id="professionDetails" class="sc-ref-details">
         ${["herbalism", "mining"].map((id, i) => {
             const key = i === 0 ? "herb" : "ore", name = i === 0 ? "Thanh Linh Thảo" : "Linh Thiết Khoáng";
-            return `<section id="profession-detail-${id}" class="sc-profession-detail" aria-labelledby="profession-select-${id}" hidden>
+            return `<section id="profession-detail-${id}" class="sc-profession-detail" aria-label="${professionLabels[id]}" hidden>
           ${art(id, i === 0 ? "Điểm hái dược" : "Điểm khai khoáng")}
           <div class="sc-requirement"><canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="${key}" aria-hidden="true"></canvas><b>${name}</b><span>Trong túi <strong id="gather-count-${key}"></strong></span></div>
           <p id="gather-status-${key}" class="sc-guide sc-location"></p>
           <p class="sc-guide">Tiến đến tài nguyên trên bản đồ, nhấn F hoặc nút tương tác. Mỗi lượt thu thập thành công tăng 1 XP nghề; điểm tài nguyên cần hồi lại.</p>
         </section>`;
         }).join("")}
-        <section id="profession-detail-alchemy" class="sc-profession-detail" aria-labelledby="profession-select-alchemy" hidden>
+        <section id="profession-detail-alchemy" class="sc-profession-detail" aria-label="Luyện đan" hidden>
           ${art("alchemy", "Bách Thảo Đường")}
           <div class="sc-craft-row sc-recipe-feature">
             <div class="sc-recipe-title"><canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="pill" aria-hidden="true"></canvas><b>Hồi Xuân Đan</b></div>
@@ -4767,7 +4912,7 @@ function initCraft() {
           </div>
           <p id="craftPillReason" class="sc-proximity sc-location"></p>
         </section>
-        <section id="profession-detail-smithing" class="sc-profession-detail" aria-labelledby="profession-select-smithing" hidden>
+        <section id="profession-detail-smithing" class="sc-profession-detail" aria-label="Luyện khí" hidden>
           ${art("smithing", "Luyện Khí Phường")}
           <div class="sc-requirement" id="craft-material-ore"><canvas class="sc-icon sc-icon-md" width="32" height="32" data-icon="ore" aria-hidden="true"></canvas><span>Linh Thiết</span><b><span id="craft-ore"></span> / 2</b></div>
           ${Object.entries(weaponCatalog).map(([id, w]) => `<div class="sc-craft-row">
@@ -4778,7 +4923,7 @@ function initCraft() {
           <p id="craftForgeReason" class="sc-proximity sc-location"></p>
           <p class="sc-guide">Thành phẩm vào túi, không tự đổi trang bị.</p>
         </section>
-        <section id="profession-detail-commerce" class="sc-profession-detail" aria-labelledby="profession-select-commerce" hidden>
+        <section id="profession-detail-commerce" class="sc-profession-detail" aria-label="Giao dịch" hidden>
           ${art("commerce", "Thương nhân")}
           <div class="sc-requirement"><canvas class="sc-icon" width="24" height="24" data-icon="stone" aria-hidden="true"></canvas><span>Linh thạch</span><b id="craftStones"></b></div>
           <div class="sc-craft-row">
@@ -4803,15 +4948,15 @@ function initCraft() {
         if (image.complete && !image.naturalWidth)
             fallback();
     }
-    for (const choice of $("professionList").querySelectorAll("[data-profession-choice]"))
-        choice.onclick = () => selectProfession(choice.dataset.professionChoice);
+    $("professionDiscoverBtn").onclick = () => showProfessionDiscovery();
+    $("professionBack").onclick = resetProfessionRoute;
+    $("professionServiceBack").onclick = resetProfessionRoute;
     icons($("panelBody"));
     $("craftPill").onclick = () => void craftAction({ type: "craft", recipe: "pill" });
     for (const b of $("panelBody").querySelectorAll("button[data-recipe]"))
         b.onclick = () => void craftAction({ type: "craft", recipe: b.dataset.recipe });
     $("sellHerb").onclick = () => void craftAction({ type: "trade", action: "sell_herb" });
     $("buyPill").onclick = () => void craftAction({ type: "trade", action: "buy_pill" });
-    selectProfession("alchemy");
     refreshCraft();
 }
 let guideNpc = "";

@@ -1,0 +1,2221 @@
+{
+  "release": "Alpha 0.23.1 professions",
+  "baseline_git": "07605ee",
+  "status": "PASS",
+  "signed_by": "northwest_qa independent",
+  "P0": [],
+  "P1": [],
+  "candidate_hashes": {
+    "engine.wasm": "b4b25b924091706d46612149a2ac1b4503c994b50812ce93379e9bd2180b075b",
+    "game.js": "779d572ef530623ccd2ef3d390ef1fb72b456b0c7cde438da3929fd87c571901",
+    "style.css": "c6dc89126a4a400f6e25cc33bf0655479b34fbe0d649296e08b146340c4ecdf4",
+    "local-engine.js": "9bf9128cedab11cc66a2a3654b99f61d6b5b2b4e34fe26a2c3c2950d0b697179",
+    "index.html": "53b9a2f008b0834e6b5af009356a8f9d2d1d21630c87d6f3bc9567b68f8dbbe1",
+    "combat-loot-ui.js": "3544fcd08491f87106b8f39fa5de988fcff304fdb757c3c89d45f0231b69f96c",
+    "interaction-hud.js": "11901488ae1c9f3163ba597f3483be04304956193fcf91f09db2715ca3ec3576",
+    "minimap.js": "962fdaf1cb4dd9a42f94ac2fd44bb6a8acb3a323a7cc1341d032339f3897b54a"
+  },
+  "data_hashes": {
+    "professions.json": "e901bf5f44e218f35f10c01f3ec50928f7413e8f4d5f18ebfbcf3b2fdf18a287",
+    "inventory_capacity.json": "7a132e3d18cb00580ae56d74836ee60af5893e306f9e81e89608c64225c7aa56",
+    "items.json": "30d8bee84976f9fce64a76fe7808cde95912f160b4c1ae13c0db780971c546d1"
+  },
+  "prior_engine_sha": "f8edc895eb6f9b56ce7eb43f57b010ad5ad78155d5bd3d808a0310e5f756c99c",
+  "asset_compare": {
+    "same": true,
+    "prior_count": 293,
+    "current_count": 293,
+    "changed": [],
+    "extra": []
+  },
+  "method": "Actual prior published 0.22.4 and 0.23 WASM saves from real routes/gather/trade/craft/loot/death. 12 genuine previously earned high-rank fixtures from 151 actual old-engine herbal XP. Actual candidate web exports, no mocks; independently used old 0.23 actual engine as reference for capacity/items/ground/NPC/quest. Managed candidate browser exact except three proven isolated save/UI/loadout key substitutions; actual real commands; separate future-version synthetic malformed fixture only for fail-closed validation. Touch-preview viewport, no physical phones. No official save touched.",
+  "old_fixtures": {
+    "apothecary.json": "428e6684c119f4c0dd5c03b1d61ffea9f3195fc7eb22f9cfc6e813957be677b5",
+    "new-herb-stack.json": "9b9f3487b9f07ac3e911c306789a284251549226b037a6d8b61041e7667df680",
+    "old-overweight-ore.json": "bd0754e4ed4ff1b2d23111810f5ffcd7c46774fd43d036bd7c831a704b6beda8",
+    "old-overweight-ring.json": "fdb872d230b7623f537cb99525d7d834a192ad5a3d6b8eabbf4ff2818b5faf0c",
+    "old-bound-space.json": "b44fb35db7751a7dcc94542a88c3df37f31c458dbea5cbff60d5c757d73a1326",
+    "prior023-herb-xp-30.json": "4831bd7be99e2627792d85c7247e0b94645691d64b3e136994b59d122f473b67",
+    "forge-progression.json": "87617afb6227c59db1ebfea0540c4228e132bc7eb844ca5669dd329bce7a8bea",
+    "old-overweight-ground.json": "d46a9d427417b16ef1fbdde3d7ef346509a20c2763db9b53d43505bb20c8c983",
+    "ring-herbs.json": "194155f45150fcbd22a67249fb504582835a7a677c7d468a254e93ebc0681af4",
+    "prior023-herb-xp-150.json": "8c30f74932fe4cac66db1f67d4a922eaff5d1384ad4d144fd4481437d35fa099",
+    "old-dead-bound-space.json": "6fe8ab6443e0f08f0fb8a494342896eb8f3608fca58f2b0a6775e4ce535f9226",
+    "prior023-herb-xp-74.json": "a1661e40e3867b2da747ae6fe3ce220661cb74ecd7ed23b6de0c6c28c64b46a3",
+    "prior023-herb-xp-76.json": "ab77a315070b8bc599da7d1eb7ed83d4d951f9ecb105d82d59d574befeeef34e",
+    "old-overweight-ring-ground.json": "444c1ed5746e4a2faab97f27641a974666dab70d8059450af7c77b5b350c2394",
+    "fresh-town.json": "0b9be29b367fb281d3feab7b8ab97fa57d191c49bb88a0346015ec03c1d3f8e7",
+    "prior023-herb-xp-75.json": "824149bfa859b6ad36cdd2f4431e06427d75181d29e612f63372d68ed019f784",
+    "forge-flight.json": "98f9ab6c2ab6e0fb77a03a40702450be835c58589636bb760c71c196ed6085c5",
+    "old-overweight-dead-ring.json": "40a71acd23523064dc4af66407ad5fbbe339d6bade2a7f3d2ff157e48d797bd3",
+    "trader.json": "f13182ed63af658064f47ea00b8631831d57ef1ac6fc7fe2fc1183954693a55a",
+    "old-selected-flight.json": "e4d36c63be6f3d44bec8661ee2f0465833a35b1b9951ddb7b700be0887bc4732",
+    "realm-one.json": "a70d3268104bac69cc41f407c295d76e2662e850c213670edcbfa8018d894610",
+    "old-fresh.json": "ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c",
+    "prior023-herb-xp-29.json": "a7507378ef708e33cd135bf97b2ce7d80e2ffe2ee1eeb38980e17959aa9aad14",
+    "new-ring-upgrade.json": "49fa65c99dd80d9fdd8fd7699950ddf0fc4da06af26c846a8ff0e9187cb57c13",
+    "old-monster-carried-ring.json": "2369b55ffd2a2f6e5be74a7e440b3953a1b016cb9f00838fa7e12afa27730b4f",
+    "forge-lowrealm.json": "4f219c0e512a066a9b3cfb95fdbb57435107507ac1237bfa040344e1678f14ba",
+    "new-slot-full.json": "4f095eb39b7130a4ddbe7f68f884210c9bd7bc30d3f1710d0f7500632d4ed445",
+    "prior023-herb-xp-149.json": "66ce2dfae9f518c7acdede300911992de4535fc4867a92e7d78a486878f51c4b",
+    "new-weight-cap.json": "15ca875b0360aeec888e2b2ab35e143faed0e8f9ea728c569b31a3bb367c81c1",
+    "old-overweight-monster-ring.json": "aff2fa5081ad31d9936ff4e12194a4ff5ff5782c7560c91d49694e5c97dddeaa",
+    "fresh.json": "ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c",
+    "old-monster-carried-gear.json": "73b2869fd4a71b99d9d8a90d15940996d182103d0aa9795530ec2c21080d3fca",
+    "old-ground-pouch.json": "4bcca5fa4e5e797ba86db4e5e55127d69135aaac612bf8a24a251aa687dce881",
+    "nw-terrace.json": "89fd2c31dbf7d728c8aa1e354fd4f843d8ffe59b0773181094f5ea835c059bb5",
+    "horse-learned.json": "66b19745a5aef387eaf59a0fc57bb44bf13e3e22fff3d5bccefe7c7fa68b1592",
+    "old-slot-pressure.json": "a95662655ee3019bffdfaa0492cc47018aaec169cd31a97b9299ad47e0085506",
+    "prior023-herb-xp-9.json": "6eaf66b89283a68a5cd728f0729f7d594d21b09585753338f0c730145e5b2cca",
+    "prior023-herb-xp-11.json": "ae8bb3beb1d1595ea4cd2f63bfc807ebc1102e505fa0c955b9902101a348df59",
+    "mastery.json": "3dd0bc66c1133f5e2e8e8ea2aa24eae005ae46e7e12286ad75439ab940df2643",
+    "old-dead-ring.json": "4bff55ca059a5745a0ce6f59f13b1c252a8708279b1d327a284f718fca920158",
+    "old-selected-horse.json": "72d54b8b89066ab8eaabd7fe4c4572c1346d02399d64d23bfe94ff42162291ce",
+    "old-corpse-loot.json": "c8194cd69cc50a0183569d4f981f4ff37145a052b58debe5c684841d15f09f69",
+    "prior023-herb-xp-10.json": "1ad4829739c20b79a22ec3a66b2e5f22812f93dcc4dc7453a280570cb234f63c",
+    "realm-ready.json": "ca3b44ab283e72cc02571c7db4d7661dcfe0e56069c60686077d9d33206bdaea",
+    "old-full-herbs.json": "7601b7b3a59e3875b3d883fea2fe2b61164f22341f023d121132bd55f2c663d8",
+    "prior023-herb-xp-151.json": "aa1b204794d0b3aff51160d57e017c8db183ba2afc9d1157770c4176b679cd49",
+    "prior023-herb-xp-31.json": "e1af00580fa019d746872ee497d19e3716c6ec64484a4b18fbc4bc045378bd4d"
+  },
+  "old_fixture_count": 47,
+  "engine_log": {
+    "path": "1w-profession0231-independent-qa/actual2.log",
+    "sha256": "f999b65f41bc0199ac12584eb12bf41b1d9e8fdbd23156b8ec69708fdc2773e7",
+    "rows": 59,
+    "migrations": 47
+  },
+  "engine_checks": [
+    {
+      "label": "migration apothecary.json",
+      "xp": {
+        "herbalism": 3
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 1550,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 3,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration forge-flight.json",
+      "xp": {
+        "mining": 9,
+        "smithing": 9
+      },
+      "ranks": [
+        [
+          "mining",
+          1,
+          9
+        ],
+        [
+          "smithing",
+          1,
+          9
+        ]
+      ],
+      "carry": {
+        "slots": 5,
+        "g": 5550,
+        "slotCap": 10,
+        "weightCap": 9000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "flying_sword",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 1500
+          },
+          {
+            "item_id": "ore",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration forge-lowrealm.json",
+      "xp": {
+        "mining": 9
+      },
+      "ranks": [
+        [
+          "mining",
+          1,
+          9
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 5750,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 750,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "ore",
+            "quantity": 9,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration forge-progression.json",
+      "xp": {
+        "mining": 9,
+        "smithing": 6
+      },
+      "ranks": [
+        [
+          "mining",
+          1,
+          9
+        ],
+        [
+          "smithing",
+          1,
+          6
+        ]
+      ],
+      "carry": {
+        "slots": 4,
+        "g": 6050,
+        "slotCap": 10,
+        "weightCap": 9000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "ore",
+            "quantity": 5,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration fresh-town.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration fresh.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration horse-learned.json",
+      "xp": {
+        "commerce": 1
+      },
+      "ranks": [
+        [
+          "commerce",
+          1,
+          1
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 1270,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "mount_horse",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 20
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration mastery.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration new-herb-stack.json",
+      "xp": {
+        "herbalism": 21
+      },
+      "ranks": [
+        [
+          "herbalism",
+          2,
+          21
+        ]
+      ],
+      "carry": {
+        "slots": 3,
+        "g": 3350,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 21,
+            "stack_limit": 20,
+            "occupied_slots": 2,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration new-ring-upgrade.json",
+      "xp": {
+        "mining": 23
+      },
+      "ranks": [
+        [
+          "mining",
+          2,
+          23
+        ]
+      ],
+      "carry": {
+        "slots": 3,
+        "g": 12750,
+        "slotCap": 40,
+        "weightCap": 20000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:49",
+        "runs": [
+          {
+            "item_id": "ore",
+            "quantity": 23,
+            "stack_limit": 20,
+            "occupied_slots": 2,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration new-slot-full.json",
+      "xp": {
+        "commerce": 1,
+        "herbalism": 1,
+        "mining": 11,
+        "smithing": 12
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          1
+        ],
+        [
+          "mining",
+          2,
+          11
+        ],
+        [
+          "smithing",
+          2,
+          12
+        ],
+        [
+          "commerce",
+          1,
+          1
+        ]
+      ],
+      "carry": {
+        "slots": 10,
+        "g": 8620,
+        "slotCap": 10,
+        "weightCap": 9000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "boar_bone",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 350
+          },
+          {
+            "item_id": "boar_meat",
+            "quantity": 2,
+            "stack_limit": 10,
+            "occupied_slots": 1,
+            "unit_weight_grams": 750
+          },
+          {
+            "item_id": "boar_tusk",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 300
+          },
+          {
+            "item_id": "flying_sword",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 1500
+          },
+          {
+            "item_id": "mount_horse",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 20
+          },
+          {
+            "item_id": "ore",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration new-weight-cap.json",
+      "xp": {
+        "mining": 7
+      },
+      "ranks": [
+        [
+          "mining",
+          1,
+          7
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 4750,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "ore",
+            "quantity": 7,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration nw-terrace.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-bound-space.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 3
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          3
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-corpse-loot.json",
+      "xp": {
+        "mining": 2,
+        "smithing": 3
+      },
+      "ranks": [
+        [
+          "mining",
+          1,
+          2
+        ],
+        [
+          "smithing",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-dead-bound-space.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 4
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          4
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 1350,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-dead-ring.json",
+      "xp": {
+        "herbalism": 1,
+        "mining": 2,
+        "smithing": 3
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          1
+        ],
+        [
+          "mining",
+          1,
+          2
+        ],
+        [
+          "smithing",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 0,
+        "g": 1200,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": null,
+        "runs": []
+      }
+    },
+    {
+      "label": "migration old-fresh.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-full-herbs.json",
+      "xp": {
+        "herbalism": 23
+      },
+      "ranks": [
+        [
+          "herbalism",
+          2,
+          23
+        ]
+      ],
+      "carry": {
+        "slots": 3,
+        "g": 3550,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 23,
+            "stack_limit": 20,
+            "occupied_slots": 2,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-ground-pouch.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 0,
+        "g": 1200,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": null,
+        "runs": []
+      }
+    },
+    {
+      "label": "migration old-monster-carried-gear.json",
+      "xp": {
+        "mining": 2,
+        "smithing": 3
+      },
+      "ranks": [
+        [
+          "mining",
+          1,
+          2
+        ],
+        [
+          "smithing",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-monster-carried-ring.json",
+      "xp": {
+        "herbalism": 1,
+        "mining": 2,
+        "smithing": 3
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          1
+        ],
+        [
+          "mining",
+          1,
+          2
+        ],
+        [
+          "smithing",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 0,
+        "g": 1200,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": null,
+        "runs": []
+      }
+    },
+    {
+      "label": "migration old-overweight-dead-ring.json",
+      "xp": {
+        "herbalism": 3,
+        "mining": 50
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          3
+        ],
+        [
+          "mining",
+          3,
+          50
+        ]
+      ],
+      "carry": {
+        "slots": 0,
+        "g": 1200,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": null,
+        "runs": []
+      }
+    },
+    {
+      "label": "migration old-overweight-ground.json",
+      "xp": {
+        "mining": 23
+      },
+      "ranks": [
+        [
+          "mining",
+          2,
+          23
+        ]
+      ],
+      "carry": {
+        "slots": 0,
+        "g": 1200,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": null,
+        "runs": []
+      }
+    },
+    {
+      "label": "migration old-overweight-monster-ring.json",
+      "xp": {
+        "herbalism": 3,
+        "mining": 50
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          3
+        ],
+        [
+          "mining",
+          3,
+          50
+        ]
+      ],
+      "carry": {
+        "slots": 0,
+        "g": 1200,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": null,
+        "runs": []
+      }
+    },
+    {
+      "label": "migration old-overweight-ore.json",
+      "xp": {
+        "mining": 23
+      },
+      "ranks": [
+        [
+          "mining",
+          2,
+          23
+        ]
+      ],
+      "carry": {
+        "slots": 3,
+        "g": 12750,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 7750,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "ore",
+            "quantity": 23,
+            "stack_limit": 20,
+            "occupied_slots": 2,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-overweight-ring-ground.json",
+      "xp": {
+        "herbalism": 3,
+        "mining": 50
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          3
+        ],
+        [
+          "mining",
+          3,
+          50
+        ]
+      ],
+      "carry": {
+        "slots": 0,
+        "g": 1200,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": null,
+        "runs": []
+      }
+    },
+    {
+      "label": "migration old-overweight-ring.json",
+      "xp": {
+        "herbalism": 3,
+        "mining": 50
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          3
+        ],
+        [
+          "mining",
+          3,
+          50
+        ]
+      ],
+      "carry": {
+        "slots": 5,
+        "g": 26550,
+        "slotCap": 40,
+        "weightCap": 20000,
+        "overflowS": 0,
+        "overflowG": 6550,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:9",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 3,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "ore",
+            "quantity": 50,
+            "stack_limit": 20,
+            "occupied_slots": 3,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-selected-flight.json",
+      "xp": {
+        "mining": 9,
+        "smithing": 9
+      },
+      "ranks": [
+        [
+          "mining",
+          1,
+          9
+        ],
+        [
+          "smithing",
+          1,
+          9
+        ]
+      ],
+      "carry": {
+        "slots": 5,
+        "g": 5550,
+        "slotCap": 10,
+        "weightCap": 9000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "flying_sword",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 1500
+          },
+          {
+            "item_id": "ore",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-selected-horse.json",
+      "xp": {
+        "commerce": 1
+      },
+      "ranks": [
+        [
+          "commerce",
+          1,
+          1
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 1270,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "mount_horse",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 20
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration old-slot-pressure.json",
+      "xp": {
+        "commerce": 1,
+        "herbalism": 1,
+        "mining": 11,
+        "smithing": 12
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          1
+        ],
+        [
+          "mining",
+          2,
+          11
+        ],
+        [
+          "smithing",
+          2,
+          12
+        ],
+        [
+          "commerce",
+          1,
+          1
+        ]
+      ],
+      "carry": {
+        "slots": 11,
+        "g": 8720,
+        "slotCap": 10,
+        "weightCap": 9000,
+        "overflowS": 1,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "boar_bone",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 350
+          },
+          {
+            "item_id": "boar_meat",
+            "quantity": 2,
+            "stack_limit": 10,
+            "occupied_slots": 1,
+            "unit_weight_grams": 750
+          },
+          {
+            "item_id": "boar_tusk",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 300
+          },
+          {
+            "item_id": "flying_sword",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 1500
+          },
+          {
+            "item_id": "herb",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "mount_horse",
+            "quantity": 1,
+            "stack_limit": 1,
+            "occupied_slots": 1,
+            "unit_weight_grams": 20
+          },
+          {
+            "item_id": "ore",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-10.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 10
+      },
+      "ranks": [
+        [
+          "herbalism",
+          2,
+          10
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 1950,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 7,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-11.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 11
+      },
+      "ranks": [
+        [
+          "herbalism",
+          2,
+          11
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 2050,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 8,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-149.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 149
+      },
+      "ranks": [
+        [
+          "herbalism",
+          4,
+          149
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 9,
+        "g": 15850,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 146,
+            "stack_limit": 20,
+            "occupied_slots": 8,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-150.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 150
+      },
+      "ranks": [
+        [
+          "herbalism",
+          5,
+          150
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 9,
+        "g": 15950,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 147,
+            "stack_limit": 20,
+            "occupied_slots": 8,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-151.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 151
+      },
+      "ranks": [
+        [
+          "herbalism",
+          5,
+          151
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 9,
+        "g": 16050,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 148,
+            "stack_limit": 20,
+            "occupied_slots": 8,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-29.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 29
+      },
+      "ranks": [
+        [
+          "herbalism",
+          2,
+          29
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 3,
+        "g": 3850,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 26,
+            "stack_limit": 20,
+            "occupied_slots": 2,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-30.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 30
+      },
+      "ranks": [
+        [
+          "herbalism",
+          3,
+          30
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 3,
+        "g": 3950,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 27,
+            "stack_limit": 20,
+            "occupied_slots": 2,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-31.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 31
+      },
+      "ranks": [
+        [
+          "herbalism",
+          3,
+          31
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 3,
+        "g": 4050,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 28,
+            "stack_limit": 20,
+            "occupied_slots": 2,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-74.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 74
+      },
+      "ranks": [
+        [
+          "herbalism",
+          3,
+          74
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 5,
+        "g": 8350,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 71,
+            "stack_limit": 20,
+            "occupied_slots": 4,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-75.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 75
+      },
+      "ranks": [
+        [
+          "herbalism",
+          4,
+          75
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 5,
+        "g": 8450,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 72,
+            "stack_limit": 20,
+            "occupied_slots": 4,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-76.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 76
+      },
+      "ranks": [
+        [
+          "herbalism",
+          4,
+          76
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 5,
+        "g": 8550,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 73,
+            "stack_limit": 20,
+            "occupied_slots": 4,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration prior023-herb-xp-9.json",
+      "xp": {
+        "commerce": 3,
+        "herbalism": 9
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          9
+        ],
+        [
+          "commerce",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 1850,
+        "slotCap": 80,
+        "weightCap": 40000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:12",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 6,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration realm-one.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 7000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration realm-ready.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 6999,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration ring-herbs.json",
+      "xp": {
+        "herbalism": 3
+      },
+      "ranks": [
+        [
+          "herbalism",
+          1,
+          3
+        ]
+      ],
+      "carry": {
+        "slots": 2,
+        "g": 1550,
+        "slotCap": 40,
+        "weightCap": 20000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:9",
+        "runs": [
+          {
+            "item_id": "herb",
+            "quantity": 3,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 100
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "migration trader.json",
+      "xp": {},
+      "ranks": [],
+      "carry": {
+        "slots": 1,
+        "g": 1250,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 0,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "ordinary herb/trade/horse no XP",
+      "inventory": {
+        "herb": 1,
+        "mount_horse": 1,
+        "ore": 0,
+        "pill": 2
+      },
+      "stones": 2
+    },
+    {
+      "label": "ordinary ore no XP specialist gates",
+      "inventory": {
+        "herb": 1,
+        "mount_horse": 1,
+        "ore": 2,
+        "pill": 2
+      }
+    },
+    {
+      "label": "learn zero saves duplicate no XP; smith success3",
+      "xp": {
+        "mining": 0,
+        "smithing": 3
+      }
+    },
+    {
+      "label": "real moving NPC teach",
+      "npc": "town_moc_nhi",
+      "scene": "thanh_khe_thon",
+      "distance": 32.0579944397166
+    },
+    {
+      "label": "all five independent at Phàm nhân, no class/tuvi locks",
+      "xp": {
+        "alchemy": 3,
+        "commerce": 1,
+        "herbalism": 2,
+        "mining": 0,
+        "smithing": 0
+      }
+    },
+    {
+      "label": "actual rank crossing",
+      "from": 9,
+      "to": 10,
+      "rank": 2,
+      "name": "Sơ cấp",
+      "progress": 0,
+      "need": 20,
+      "maxed": false
+    },
+    {
+      "label": "actual rank crossing",
+      "from": 29,
+      "to": 30,
+      "rank": 3,
+      "name": "Trung cấp",
+      "progress": 0,
+      "need": 45,
+      "maxed": false
+    },
+    {
+      "label": "actual rank crossing",
+      "from": 74,
+      "to": 75,
+      "rank": 4,
+      "name": "Cao cấp",
+      "progress": 0,
+      "need": 75,
+      "maxed": false
+    },
+    {
+      "label": "actual rank crossing",
+      "from": 149,
+      "to": 150,
+      "rank": 5,
+      "name": "Đại sư",
+      "progress": 1,
+      "need": 1,
+      "maxed": true
+    },
+    {
+      "label": "actual rank crossing",
+      "from": 150,
+      "to": 151,
+      "rank": 5,
+      "name": "Đại sư",
+      "progress": 1,
+      "need": 1,
+      "maxed": true
+    },
+    {
+      "label": "profession-first then actual carry gates",
+      "xp": {
+        "mining": 9,
+        "smithing": 3
+      },
+      "carry": {
+        "slots": 3,
+        "g": 5350,
+        "slotCap": 10,
+        "weightCap": 5000,
+        "overflowS": 0,
+        "overflowG": 350,
+        "active": "equipment:starter-sword",
+        "artifact": "storage:starter",
+        "runs": [
+          {
+            "item_id": "ore",
+            "quantity": 7,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 500
+          },
+          {
+            "item_id": "pill",
+            "quantity": 1,
+            "stack_limit": 20,
+            "occupied_slots": 1,
+            "unit_weight_grams": 50
+          }
+        ]
+      }
+    },
+    {
+      "label": "PASS independent profession gates migration all-five rank progression"
+    }
+  ],
+  "qa_sources": {
+    "runtime.mjs": "064b1ac6b1197326c1aee4b218431df8469ef16b59db8e9d570316a382d2e4b4",
+    "make-prior-ranks.mjs": "c5c66294a8c1b2e411fa9e579e8c92a87f3a6809c430e71873adf4c5f0ab7442",
+    "verify-professions.mjs": "c88a1a7502c0267de5b1e14b8cf30369770dfc36e8589f9318af5ac67566b361",
+    "observe.html": "b62114d155514fc62b8daac466195d441b32099fdbdc850694bcd72e712c52a2",
+    "prepare-browser.sh": "add5404daf3a062aa688bdb2679c633bf6e77712550f0cbb9de7ca29e8c89d22"
+  },
+  "final_layouts": [
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "fixture": "old-fresh",
+      "panel": [
+        1192,
+        118,
+        402,
+        819.984375
+      ],
+      "owned": 0,
+      "lessons": 5,
+      "all_remote_disabled": true,
+      "min_lesson_h": 44,
+      "body_client_scroll": [
+        384,
+        384
+      ]
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "fixture": "prior023-herb-xp-30",
+      "panel": [
+        1010.5,
+        118,
+        341.5,
+        511.984375
+      ],
+      "owned": 2,
+      "herbalism": "Trung cấp 0/45",
+      "remaining_lessons": 3,
+      "min_row_h": 48.125,
+      "min_lesson_h": 44,
+      "body_client_scroll": [
+        324,
+        324
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "fixture": "forge-progression",
+      "panel": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "owned": 2,
+      "mining": "Nhập môn9/10",
+      "smithing": "Nhập môn6/10",
+      "remaining_lessons": 3,
+      "min_row_h": 48.125,
+      "min_lesson_h": 44,
+      "body_client_scroll": [
+        368,
+        368
+      ]
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "fixture": "prior023-herb-xp-149",
+      "panel": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "owned": 2,
+      "herbalism": "Cao cấp74/75",
+      "remaining_lessons": 3,
+      "min_row_h": 48.125,
+      "min_lesson_h": 44,
+      "body_client_scroll": [
+        522,
+        522
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "fixture": "prior023-herb-xp-150",
+      "panel": [
+        7,
+        7,
+        306,
+        554
+      ],
+      "owned": 2,
+      "herbalism": "Đại sư Tối đa",
+      "remaining_lessons": 3,
+      "min_row_h": 48.125,
+      "min_lesson_h": 44,
+      "body_client_scroll": [
+        288,
+        288
+      ]
+    }
+  ],
+  "browser_checks": {
+    "fresh_discovery": "Fresh actual old 0.22.4 empty learned map; panel says Chưa học nghề nào, zero owned rows. Tìm người dạy nghề explicit discovery shows five actual mentor/service hints with remote disabled44px buttons, no auto learning. After learned discovery excludes owned entries. Actual old progression display ranks correct on five viewports; outer panel/canvas/minimap stable and body horizontal scrollWidth=clientWidth. Mobile row48.125px min, buttons44px. Native HTML progress elements actual max/value and aria-label (10/1,45/0,75/74,1/1 at max), implicit progressbar role, correct text.",
+    "learn_craft": "Actual old forge-lowrealm mining9, smithing unlearned despite historical ore; discovery only near smithing enabled actual POI forge_npc (no fake mentors); click sends learn_profession OK, XP0 and carry5750g same. Reload retained learned zero exactly. Heavy blade disabled true mass reason, fan allowed; actual craft +3 smithing and ore9→7, carry5350 legacy overflow350, no tuvi. Actual 390×780 forge-progression old6 XP, real two crafts upgrade sword/fan ->9 then12 XP, rank2 Sơ cấp2/20 and cumulative12, progress correct, mass4050; no generic level-up without action.",
+    "ordinary_commerce": "Actual unlearned trader behavior at Trà Quán, real context Giao dịch opens service (actual mentor hint and ordinary Buy button). Buy pill before learned consumes5 stones12→7, pill1→2, profession map stays {}. Explicit Học nghề at real trader yields commerce0 no charge; subsequent real buy consumes5 stones7→2 pill2→3, profession XP1; reload learned 1/10. All actual engine responses observed.",
+    "dual_backup": "Old 0.22.4 raw ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c: both pre-inventory-v1 and pre-profession-v1 exact same bytes, both revisions1. Separate genuine old 0.23 raw 8c30f74932fe4cac66db1f67d4a922eaff5d1384ad4d144fd4481437d35fa099, profession backup exact, no redundant inventory backup (inventory already1), reload retained exact same backup and revisions1; actual career Đại sư150, carry9/80 slots15950g/40000. No inventory loss.",
+    "failclosed_future": "Synthetic malformed fixture only: profession_learning_version=2, real engine web_init rejects explicit newer-version diagnostic; managed hosted actual shows visible Vietnamese error without initializing game, original isolated raw SHA c9299c6cfb2e90abe1fb5cb4a7ef7a19dfdb7ee3733215dbcd1932c283273c62 equals current after refusal, revision2 retained, zero storage writes, no commands or backups. No user data modified.",
+    "fonts": "Actual Vietnamese UI labels legible and genuine 1W Viet Sans/Serif/Mono loaded. Native browser measured composed/decomposed sample equality 622.45947/638.09973/791.99927, unchanged approved art."
+  },
+  "limitations": "NPC browser near fixture not certified for actual F because autonomous resident walked outside distance during browser startup; real moving NPC teach independent engine success at distance32.05799, broad NPC tests independently by integration. Actual mobile preview not physical phone, no deployment done by QA. Native server/broad integration QA separately by integration. No claims profession rewards beyond actual rank labels."
+}

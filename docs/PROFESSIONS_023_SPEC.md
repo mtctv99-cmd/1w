@@ -1,0 +1,91 @@
+# 1W — Nghề nghiệp tự học và tiến cấp (Alpha 0.23, đề xuất sau UI/storage)
+Baseline implementation: 5404391c54114e4c13a2b9f951f390c0c5923d3d (official Alpha 0.22.3). Candidate in isolated stage only; no publish.
+
+## 1. Hợp đồng gameplay
+- Nhân vật mới: **0 nghề đã học**, tất cả nghề độc lập. Không tự chọn Luyện đan, không hiển thị năm nghề XP 0 như đã sở hữu.
+- Học qua nhân vật/địa điểm dạy nghề thực tế, phải chủ động xác nhận. Không cần chọn class, giới tính, linh căn, thiên phú, cảnh giới; có thể học cả năm nghề. Khoá nhập môn miễn phí để tránh softlock ở người mới. Không cấp nguyên liệu, vật phẩm, tu vi hoặc XP lúc học.
+- Hái dược/khai khoáng sơ đẳng (tương tác điểm tài nguyên thực), giao dịch thông thường và mua ngựa vẫn dùng được trước khi học; chỉ không tích XP nghề. Đây là hành động phổ thông, không phải chứng nhận nghề. Không hồi tố XP từ hoạt động trước khi học.
+- Luyện Hồi Xuân Đan, chế tạo/nâng phẩm vũ khí và chế phi kiếm là nghiệp vụ chuyên môn: yêu cầu đã học nghề tương ứng, đồng thời giữ mọi điều kiện hiện hành về nguyên liệu, vị trí, sức chứa, cảnh giới (phi kiếm), trạng thái sống/đang ngự. Không áp cảnh giới lên việc *học* nghề.
+- Nghề không làm tăng tu vi; XP chỉ do hành động nghề thành công, không do mở UI, nói chuyện, học, nhặt đồ/corpse, bán rồi huỷ, thất bại hoặc giết quái.
+- Thăng cấp tự động khi đủ XP tích luỹ. Giai đoạn này tất cả công thức hiện có yêu cầu rank 1 (đã học), không quảng cáo phần thưởng/công thức/rate/yield chưa triển khai; để hệ thống rank thực, sau này cấu hình recipe/rank có thể mở kỹ thuật cao, phẩm chất, hiệu suất riêng mà không bắt buộc thay đổi save.
+
+## 2. Danh mục và nguồn học có thật
+Nguồn hiện tại được đọc từ content/npcs.json và POI của world JSON; không tạo tên NPC giả, không teleport NPC.
+
+| ID | Nghề | Nguồn học đã có (ID ổn định) | Quyền học |
+|---|---|---|---|
+| herbalism | Hái dược | NPC `town_moc_nhi` Mộc Nhi; NPC `field_tieu_kieu` Tiểu Kiều | đúng scene NPC hiện tại, 34px; kiểm tra lịch/không đang ngủ |
+| mining | Khai khoáng | service POI `thanh_khe_thon/forge_npc` (Luyện khí sư) hoặc `thanh_khe_forge_ground/forge_workbench_service` | 42px trong scene; học tại Luyện Khí Phường vì chưa có NPC thợ mỏ độc lập, không nói Lý Minh/Tần Vệ là thợ mỏ |
+| alchemy | Luyện đan | service POI `thanh_khe_thon/herb_npc` (Đan sư · Bách Thảo Đường), `thanh_khe_apothecary_ground/apothecary_bench` | 42px tại địa điểm dạy nghề |
+| smithing | Luyện khí | `thanh_khe_thon/forge_npc`, `thanh_khe_forge_ground/forge_workbench_service` | 42px |
+| commerce | Giao thương | service POI `thanh_khe_thon/trader`; `thanh_khe_tea_ground/tea_innkeeper`; `thanh_khe_tay_bac_lo/tay_bac_road_trader` | 42px |
+
+POI là dịch vụ/địa điểm tương tác hiện hữu, không tự nhận là NPC mô phỏng có tên riêng. Luôn dùng world hiện tại `Game.world.id` và local position, không dùng khoảng cách đến NPC cư trú mặc định hoặc POI được render từ adjacent chunk. Nếu mentor NPC đi vào nhà, chỉ gặp được khi đứng trong chính scene đó. Không dùng ID role chung để cấp nghề cho mọi NPC hoặc POI; mentor map explicit allowlist, boot validation kiểm tra exact ID/scene/kind và NPC definition/job/adult. Mộc Nhi/Tiểu Kiều có job herbalist; không cấp từ trẻ em, lính canh, NPC vô liên quan. Thêm manual trong tương lai chỉ sau khi có item/manual thật và quy trình tiêu thụ; alpha này không giả item.
+
+## 3. Dữ liệu Rust và migration
+- Tách `src/professions.rs` (definitions, learned, rank view, award). `content/professions.json` authoritative definitions + rank thresholds + mentor allowlist; XP awards remain validated actual action callsites; bảo đảm unique IDs và rank thresholds strictly increasing, references tồn tại. Không cấu hình JS riêng.
+- Một nguồn lưu duy nhất: giữ `Player.profession_xp: BTreeMap<String,u32>`. Sau migration, **presence key == đã học**, value 0 hợp lệ và bền vững; absent == chưa học. Không lưu thêm learned list, rank hoặc % gây lệch.
+- Thêm `#[serde(default)] profession_learning_version:u8` default mới =1. Khi đọc save cũ version=0/thiếu: chỉ retain known nghề có XP >0; giữ nguyên XP, tự nhận đã học (grandfather). Với version 1: retain known IDs, giữ value0. Bất kỳ unknown/newer schema version không strip dữ liệu hoặc silently reset; fail migration an toàn để không ghi đè save. Preserve mọi field player/inventory/storage/NPC/quest đang có. Chạy restore profession riêng ở `Game::new` sau restore_equipment, không làm trong normalize unrelated. Save JSON round-trip Rust và WASM host chuẩn; migration idempotent.
+- `Player::knows_profession(id)` kiểm tra map. `learn_profession(id,source)` insert(0) only if absent, nếu đã học -> idempotent no-op (không phí/XP/events duplicate). XP update chỉ nếu map.get_mut(id) thành công; saturating_add. Thuộc tính version v1 và ID unknown không được học. `add_profession_xp` thay toàn bộ callsite với award hợp lệ.
+- Rank từ total XP: threshold (cumulative):
+  1 Nhập môn 0; 2 Sơ cấp 10; 3 Trung cấp 30; 4 Cao cấp 75; 5 Đại sư 150.
+  XP đến rank kế tiếp = next_min − current_min. Progress = min(total_xp−current_min, span)/span; rank max = next_min null, progress full, XP vẫn ghi tăng saturating. Không reset XP. Các ngưỡng là cấu hình alpha, cân bằng sau gameplay; không tuyên bố ngoài rank 5.
+- Snapshot thêm `professions: Vec<ProfessionView>` chỉ đã học: {id,name,rank,rank_name,total_xp,rank_min_xp,next_min_xp,rank_progress_xp,rank_progress_need,maxed}. `profession_catalog: Vec<ProfessionCatalogEntry>` chứa known definitions và mentor hints; `profession_lessons: Vec<ProfessionLessonView>` actual nearby teachable source IDs, type, label, can_learn, reason; learned IDs không có lesson CTA nữa. Rank derived Rust; frontend không tái suy ra bằng hardcoded table. Tránh đưa toạ độ NPC xa/unloaded; chỉ hint tên làng/service map hợp lệ.
+- `Command::LearnProfession { profession_id:String, source_kind:SourceKind, source_id:String }`, SourceKind enum npc/poi; không nhận XP/rank/price/position từ client. Server verify alive, grounded, known, source registered, same scene, current distance, actual NPC teaching availability (not sleeping/infant), POI kind. Validate rồi insert; no partial mutation on err. Existing `Game::command` gate alive/mount; use `npc_sim.require_near` (actual TALK_RANGE=34); POI use `world.pois.iter().find(id)` & distance ≤42, not generic `nearby(kind)`.
+- `Game::snapshot()` authoritative readiness includes `profession_lessons`. Native Axum /api/action and wasm string dispatch both deserialize same Command. Root/integration ensure hosted bridge preserves fields (no private browser state for gameplay).
+
+## 4. Award và gate action
+| Actual successful action | Profession | XP if learned |
+|---|---|---:|
+| Interact herb resource | herbalism | +1 |
+| Interact ore source | mining | +1 |
+| Craft pill (2 herb, 1 pill) | alchemy | +3 |
+| Craft sword/blade/fan/seal or upgrade (2 ore) | smithing | +3 |
+| Craft flying_sword (4 ore, existing realm/capacity) | smithing | +3 |
+| Trade sell_herb (3 stones) | commerce | +1 |
+| Trade buy_pill (5 stones) | commerce | +1 |
+| Buy horse (8 stones) | commerce | +1 |
+All existing economy/reset/cooldown prices and outputs unchanged. `BuyStorage` existing independent, no new XP changes. Award only after successful grant/spend and all validation; no XP if storage full, insufficient material, invalid recipe, max weapon quality, duplicate mount, out of range, dead/mounted etc. Basic gather only advances timer after successful give; existing transaction checks preserved. Crossing one or multiple rank thresholds emits one succinct rank-up log after successful mutation; no repeated toast on every snapshot. No XP awarded by client.
+
+Mandatory callsites: `src/domain.rs` Player new/restore/add_profession_xp, Command, State, snapshot, command/trade, interact, craft; `src/traversal.rs` acquisition_error(FlyingSword) includes learned smithing (and can_acquire view), acquire_mount award horse/sword; `src/npc.rs` small explicit availability helper. `client/combat-loot-ui.ts` craftBlock knows profession state or uses Rust projection, with clear reason; ordinary Trade remains ungated. All engine gates authoritative even if stale client. `client/game.ts` types, initCraft/refreshCraft, selectProfession, craftAction, interactNPC/POI flow. Ensure no regressions in inventory/mount quick UI.
+
+## 5. UI Thủy Mặc, actual functionality
+Avatar > Nghề nghiệp: use same single 50px tab rail and fixed shared panel. Fresh screen: one empty-state sentence “Chưa học nghề nào”, one button “Tìm người dạy nghề” with discovery catalogue route (not five locked rows in default owned list). Discovered catalogue lists actual teachable identifiers plus textual source hints, disabled Học when not in range with clear actual reason. No fake navigation markers. When in range, confirmation (inline or small nested panel) displays “Học Hái dược – Mộc Nhi, miễn phí” / actual service. Click sends learn command. Only after engine successfully returns learned entry, show actual row. Default selected owned first or no selection, no forced alchemy; details accessible only for learned professions.
+- Learned list rows: generated icon + name, rank label, thin real progress bar, e.g. “3/10 XP”; 44px touch; no hardcoded demo numbers. Details show cumulative XP, threshold next, exact current action instructions/recipes and station graphic. At max use “Đại sư · Tối đa”, no division by zero.
+- At same-scene F/near NPC: if mentor and has NPC quests, show both “Học nghề” and “Nhiệm vụ” choices, do not force override existing quest; speaking doesn’t learn. F/near POI service opens service route (actual craft or trade), plus teaching CTA if eligible. At unlearned forge/apothecary show learn route/locked recipe explanation; at trader show real buy/sell even if Giao thương not learned. **Ordinary commerce route not part of owned profession list**; after learned use same component for profession detail and trade service, no duplicate IDs in DOM. If nearest resource, collect normally without opening learning UI. Keep contextual prompt and minimap unchanged.
+- Existing generated `panel-profession-*.png` art only when detail/real service displayed; empty-state simple native layout, no AI-generated screenshot or fictional stats. Contrast with 1W Viet typography and fixed panel/no horizontal scroll. Persist selection only if warranted, never confuse learned list with catalog. All labels accessible; native button/pointer/touch, keyboard navigation; aria-valuenow/min/max for actual bar and live confirmation.
+
+## 6. Implementation integration order
+1. Engine + content migration (first independently tested), then native API contract and WASM export parity. Run new schema tests on real old save JSON (copy fixture, never owner save). Retain unknown version refusal and atomic save.
+2. Client and UI team consume exact engine projections; no parallel fake frontend rank. Preserve action gates before XP. Route general commerce separate.
+3. QA actual native Rust server and WASM hosted art on distinct isolated copies; tests do not seed real game via DOM/mock methods, no fake player state. Root merges after inventory-capacity branch so check storage calculations with the current engine rather than reintroducing old capacity.
+4. Update docs design/profession contract, changelog, tests and real screenshots. Only root releases after QA/signoff.
+
+## 7. Required tests (blocking)
+Rust domain use real World::load, actual content, command path:
+- New Player map empty; snapshot professions empty and catalogue valid, no default learned. Direct learn wrong type/id/map/distance/ground/death/sleep reject and no mutation; exact mentor with actual nearby scene learns once XP0. Multiple independent careers same player incl Phàm nhân. Duplicate no reset.
+- Legacy missing version + map {herbalism:12, alchemy:0, smithing:30, bogus:999} migrates learned known positive only; zero after v1 learned persists. Next save/reload idempotent, xp unchanged, unknown newer version rejects without writing. Preserve old weapon, storage, quests, appearance, scene, NPC schedule. Both native and WASM save fixture test.
+- Actual fresh char gathers node/ore and trades, gets items/stones, no XP or invented profession key. Specialized craft locked (no consumed material/XP), learn correctly then craft success. Purchase horse ordinary, phi kiếm needs Smithing *and* realm. Existing failures remain no material/XP/cooldown mutation.
+- Actual successful node gathering after learn +1 XP and proper cooldown (no award on duplicate unregrown). Craft actual +3 XP, trade actual +1. Failed actions at full storage or insufficient ingredients not award. No cultivation delta from any profession action. No award from loot pickup or kill.
+- Rank boundaries every exact threshold, threshold−1, threshold+1, migrated multi-rank, MAX_U32 saturation; no divide-by-zero/max progress. XP +3 from 9→12 gives rank2 current progress2/20. Rank events one per crossing.
+- Existing tests `professions_progress_from_real_actions_without_class_lock` (domain ~3578) and crafting, traversal, equipment progression tests currently assume auto XP; update fixtures/actions to learn via actual authorized service before XP assertions while retaining separate locked/pre-learn tests. Audit all profession_xp references, no removing existing coverage. Browser inventory and cultivation suites unaffected except actual crafting flow.
+- Browser native and hosted real: fresh panel empty, click discovery, far Học disabled, WASD/real joystick navigate to service, teach, profession row appears actual XP0, gather/craft to threshold, observe real rank/XP independent of tu vi; unlearned ordinary buy/sell works; service routes and NPC quest still work; mount/ground restriction enforced; refresh reload learned at 0 and progressed; learn 2+ careers independently; invalid direct HTTP action rejects. 320×568,390×780,780×390,1366×768,1608×1230 screenshot real panel before/after/rank; 44px touch, stable panel geometry & no scrolling overflow. Actual controls and engine action results, no mock tests.
+
+## 8. Báo cáo ứng viên 5404391
+- Native cargo test: 60 pass, 0 fail, 1 ignored existing fixture-only test. Real prior 0.22.3 WASM migrated through actual previous-engine gather save and new-engine study, rank 2 (10 XP), specialization, ordinary trade, save/reload: PASS.
+- Actual existing WASM suites: hud_action, storage_death, player_progression, traversal, village_complete_interiors and combat old-0.2 migration PASS. Browser test syntax/types PASS; managed browser QA pending (local Chromium executable unavailable in this environment). Do not release from this isolated baseline.
+- Hosted successful learn_profession enters existing immediate save path. Final integrated release must advance cache token once its version is selected; preserve original save key.
+
+## 9. Alpha 0.23.1 rebase — authoritative inventory
+- Exact baseline 07605eece627b8861a585698ed2178c14ae5e354 / engine f8edc895 (0.23 slots + mass). Keep carry::validate and every transaction candidate intact. Craft learning gate precedes any mutation; skill view and inventory.action_checks use that same candidate. XP/rank awarded only **after** successful commit, so failed carry checks or repeated UI/readiness do not create XP.
+- Independent profession_learning_version=1 inside Player. Old inventory revisions still migrate as before. Native and browser backup exact prior bytes/raw string under .pre-profession-v1 (non-overwriting collision suffix) alongside existing .pre-inventory-v1 and .pre-village-v1. A future profession revision or failed backup leaves original save untouched. Successful browser learn command uses existing immediate save path; no key or simulation changes. Version/cache 0.23.1.
+- Native Rust 64 passed, one pre-existing fixture-only ignored. Both direct 0.22.4→0.23.1 and sequential 0.22.4→0.23→0.23.1 real WASM migrations retain 12 ore, 2.25kg overflow, positive mining XP=12 and correct rank. Actual 0.23-created saves retain inventory and XP. New actual mining progresses to rank 2 while inventory-full gather and duplicate harvest award no XP; explicit dropped ore is real ground loot. Native HTTP actual old and 0.23 fixtures verified exact backup bytes, collision suffix, future-revision/backup exhaustion fail-closed, independent inventory backup.
+- Actual WASM hud_action, storage_death, player_progression, traversal, village_complete_interiors, combat old0.2 and production adapter appearance/mobility regression pass. Actual 747 world/combat parity checks against prior capacity engine pass; only documented profession fields and craft gate readiness normalized. Browser UI independent managed QA still required. No live release by this stage.
+
+## 10. Final integrated release gate (0.23.1)
+
+Official capacity baseline 07605eece627b8861a585698ed2178c14ae5e354, exact Rust engine b4b25b92 and exact compiled web game 779d572e. Full integrated native cargo test 64 passing, one pre-existing historical fixture test ignored. All 99 effective actual E2E/regression commands passed: initial 97/99, one native seam return timing tolerance miss passed unchanged on repeat, one old appearance assertion updated to verify the new exact profession version before comparing the unchanged old fields and rerun passed (508 actual appearance/weapon pose draws). Five predecessor combat parity runs each perform 747 comparisons; only explicitly verified additive profession/capacity/appearance metadata normalized. Native migration independently verifies both genuine old 0.22.4 and 0.23 saves, exact backup bytes and fail-closed behavior.
+
+Learned rows use native HTML progress elements, authoritative value/max and descriptive accessible name; selected detail conveys the actual accumulated XP/rank in text. No extra aptitude, combat, cultivation, world geometry or item capacity changes. Physical phone and multiplayer remain outside this preview release gate.
+
+Independent signed exact [profession0231-release-evidence.json](../qa/profession0231-release-evidence.json): 59 actual engine rows, 47 genuine prior migrations, five responsive managed-browser checks, actual all-five learning and rank gates with capacity preservation, dual independent exact-byte backup and future-revision fail-closed checks. No P0/P1. Original 293 art files unchanged.

@@ -52,7 +52,7 @@ const id=g=>g.state().player.appearance.preset_id;
 const set=(g,p,ok=true)=>cmd(g,'set_appearance',{preset_id:p,expected_preset_id:id(g)},ok);
 const without=p=>{const q=structuredClone(p);delete q.appearance;return q;};
 let old=await open(prior);walk(old,519,281);cmd(old,'learn_skill',{skill:'r'});old=await open(prior,JSON.stringify(old.save()));const oldSave=old.save();assert(!oldSave.player.appearance);
-let g=await open(file,JSON.stringify(oldSave));assert.equal(id(g),'male_adult_van_du');const migratedPlayer=without(g.state().player);assert.equal(migratedPlayer.storage.payload_revision,1);assert.equal(g.save().inventory_revision,1);delete migratedPlayer.storage.payload_revision;assert.deepEqual(migratedPlayer,oldSave.player);assert.deepEqual(g.save().quest_progress,oldSave.quest_progress);
+let g=await open(file,JSON.stringify(oldSave));assert.equal(id(g),'male_adult_van_du');const migratedPlayer=without(g.state().player);assert.equal(migratedPlayer.storage.payload_revision,1);assert.equal(g.save().inventory_revision,1);delete migratedPlayer.storage.payload_revision;assert.equal(migratedPlayer.profession_learning_version,1);delete migratedPlayer.profession_learning_version;assert.deepEqual(migratedPlayer,oldSave.player);assert.deepEqual(g.save().quest_progress,oldSave.quest_progress);
 console.log('PASS actual previous save default identity, all existing player fields and quest state preserved');
 const catalog=g.state().appearance_catalog;assert(catalog.length>=2&&new Set(catalog.map(p=>p.id)).size===catalog.length);
 const imgs=new Map;let samples=0;
@@ -85,14 +85,14 @@ for(const p of catalog){
 // Legitimately acquire both mount artifacts once using real old/current gameplay.
 g=await open();go(g,'trader');cmd(g,'trade',{action:'buy_horse'});go(g,'ore_a');
 for(let i=0;i<4;i++){cmd(g,'interact');if(i!==3)wait(g,18.1);}
-go(g,'forge_npc');
+go(g,'forge_npc');cmd(g,'learn_profession',{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});
 for(let realm=1;realm<=2;realm++){cmd(g,'meditate',{active:true});for(let i=0;i<1200&&g.state().player.cultivation+.001<g.state().breakthrough_need;i++)g.tick(.2);cmd(g,'breakthrough');assert.equal(g.state().player.realm,realm);}
 cmd(g,'craft',{recipe:'flying_sword'});approach(g,519,281);const prepared=g.save();
 for(const p of catalog){for(const mode of ['horse','flying_sword']){g=await open(file,JSON.stringify(prepared));set(g,p.id);cmd(g,'equip_mount',{mount:mode});cmd(g,'mount');assert.equal(g.state().traversal.mode,mode);await mountCheck(g,p,mode);assert.equal(id(g),p.id);}console.log('PASS '+p.id+' actual horse/flight distinct composite, four directions and save/reload');}
 // All existing weapon professions remain actually available to every
 // cosmetic preset. Craft real artifacts, then exercise actual effects;
 // unsupported specialized body pose honestly stays this preset's walk/idle.
-g=await open();go(g,'ore_a');for(let i=0;i<6;i++){cmd(g,'interact');if(i!==5)wait(g,18.1);}go(g,'forge_npc');for(const weapon of ['blade','fan','seal'])cmd(g,'craft',{recipe:weapon});const crafted=g.save();
+g=await open();go(g,'ore_a');for(let i=0;i<6;i++){cmd(g,'interact');if(i!==5)wait(g,18.1);}go(g,'forge_npc');cmd(g,'learn_profession',{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});for(const weapon of ['blade','fan','seal'])cmd(g,'craft',{recipe:weapon});const crafted=g.save();
 for(const p of catalog){for(const [weapon,effect] of [['blade','blade_slash'],['fan','fan_wave'],['seal','seal_strike']]){const a=await open(file,JSON.stringify(crafted));set(a,p.id);cmd(a,'equip_weapon',{weapon});for(const slot of ['strike','q']){const s=cmd(a,'cast',{slot,aim:{mode:'direction',dx:1,dy:0}});assert(s.effects.some(f=>f.kind===effect));assert.equal(id(a),p.id);assert.equal(s.player.equipped_weapon,weapon);set(a,catalog.find(x=>x.id!==p.id).id,false);assert.equal(new SwordStrikeClock().sample(s.effects,1000),null,'no fake sword pose for non-sword effect');cell(p,'walk',2,appearanceWalk(p,false,0),32,40,[16,38]);wait(a,1.5);}}console.log('PASS '+p.id+' real crafted blade/fan/seal and ordinary/Q, selected body preserved without fake sword animation');}
 g=await open();set(g,catalog.find(p=>p.sex==='female').id);approach(g,519,281);approach(g,990,281);walk(g,1096,281,true);walk(g,160,416);walk(g,420,416);walk(g,560,416);walk(g,630,416);
 const dying=id(g);wait(g,30);assert(!g.state().player.alive);set(g,'male_adult_van_du',false);cmd(g,'respawn');assert.equal(id(g),dying);

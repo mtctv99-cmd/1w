@@ -74,7 +74,7 @@ wait(g,1);g.cmd({type:'strike',x:700,y:360});assert.equal(row(g,'weapon:sword:st
 // The same Q slot must not carry sword technique mastery into blade technique.
 const swordQ=row(g,'weapon:sword:q').mastery_xp;
 walk(g,775,281);walk(g,936,280);walk(g,936,216);walk(g,959,180);g.cmd({type:'interact'});wait(g,19);g.cmd({type:'interact'});
-walk(g,936,216);walk(g,936,280);walk(g,900,267);walk(g,908,247);walk(g,908,200);g.cmd({type:'craft',recipe:'blade'});g.cmd({type:'equip_weapon',weapon:'blade'});
+walk(g,936,216);walk(g,936,280);walk(g,900,267);walk(g,908,247);walk(g,908,200);g.cmd({type:"learn_profession",...{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"}});g.cmd({type:'craft',recipe:'blade'});g.cmd({type:'equip_weapon',weapon:'blade'});
 walk(g,908,247);walk(g,900,267);walk(g,900,281);walk(g,775,281);walk(g,775,360);g.cmd({type:'skill',slot:'q',x:796,y:360});
 assert.equal(row(g,'weapon:sword:q').mastery_xp,swordQ);
 assert.equal(row(g,'weapon:blade:q').mastery_xp,4);

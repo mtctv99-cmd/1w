@@ -97,6 +97,7 @@ async fn main() {
     let prior=match raw.as_ref(){Some(b)=>match serde_json::from_slice::<SaveData>(b){Ok(s)=>Some(s),Err(e)=>{eprintln!("Bản lưu không hợp lệ; tệp được giữ nguyên: {e}");std::process::exit(1)}},None=>None};
     let old_revision=prior.as_ref().map(|s|s.village_layout_revision);
     let old_inventory=prior.as_ref().map(|s|s.inventory_revision);
+    let old_profession=prior.as_ref().map(|s|s.player.profession_learning_version);
     let game=match Game::try_new(World::load(),prior){Ok(g)=>g,Err(e)=>{eprintln!("Không thể nâng cấp bản lưu; tệp được giữ nguyên: {e}");std::process::exit(1)}};
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_revision){
         let current=game.save_data().village_layout_revision;
@@ -105,6 +106,10 @@ async fn main() {
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_inventory){
         let current=game.save_data().inventory_revision;
         if current>old{if let Err(e)=backup_prior_inventory(&save,bytes,current){eprintln!("Không thể sao lưu hành trang trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
+    }
+    if let (Some(bytes),Some(old))=(raw.as_ref(),old_profession){
+        let current=game.save_data().player.profession_learning_version;
+        if current>old{if let Err(e)=backup_prior_revision(&save,bytes,"profession",u32::from(current)){eprintln!("Không thể sao lưu nghề nghiệp trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
     }
     let app = App {game: Arc::new(Mutex::new(game)),save,};
     let tick = app.clone();

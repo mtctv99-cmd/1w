@@ -69,7 +69,9 @@ game.cmd({type:'learn_skill',skill:'r'});
 game.cmd({type:'learn_skill',skill:'r'},false);
 game.cmd({type:'learn_skill',skill:'x'});
 assert.equal(game.state().player.spirit_stones,8);
-game.walk(519,281); game.walk(936,280);game.walk(936,216);game.walk(959,180);
+game.walk(519,281);game.walk(900,281);game.walk(900,267);game.walk(908,247);game.walk(908,200);
+game.cmd({type:"learn_profession",profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});game.cmd({type:"learn_profession",profession_id:"mining",source_kind:"poi",source_id:"forge_npc"});
+game.walk(908,247);game.walk(900,267);game.walk(936,280);game.walk(936,216);game.walk(959,180);
 for(let i=0;i<6;i++){
   game.cmd({type:'interact'});
   game.cmd({type:'interact'},false);

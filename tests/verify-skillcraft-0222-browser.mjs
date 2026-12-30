@@ -100,34 +100,24 @@ try {
    const r=await el.boundingBox();assert(r&&r.width>=44&&r.height>=44,'mount tab/target');
   }
   await p.locator('#craftBtn').click();
-  assert.equal(await p.locator('#professionList button').count(),5);
-  assert.equal(await p.locator('.sc-profession-detail:visible').count(),1);
-  assert(await p.locator('#profession-detail-alchemy').isVisible());
-  assert.equal(await num(p,'#craft-herb'),start.player.inventory.herb||0);
-  assert(await p.locator('#craftPill').isDisabled());assert.match(await text(p,'#craftPillReason'),/Đến gần/);
-  for(const [id,kind] of [['herbalism','herb'],['mining','ore']]){
-   await p.locator('#profession-select-'+id).click();
-   assert.equal(await p.locator('.sc-profession-detail:visible').count(),1);
-   assert(await p.locator('#profession-detail-'+id).isVisible());
-   assert.equal(await p.locator('#profession-detail-'+id+' button').count(),0,'resource profession is informational');
-   assert.equal(await num(p,'#gather-count-'+kind),start.player.inventory[kind]||0);
-  }
-  await p.locator('#profession-select-smithing').click();
-  assert.equal(await num(p,'#craft-ore'),start.player.inventory.ore||0);
-  assert.equal(await num(p,'#profession-smithing'),start.player.profession_xp?.smithing||0);
-  assert(await p.locator('#craft-blade').isDisabled());assert.match(await text(p,'#craftForgeReason'),/Đến gần/);
-  await p.locator('#profession-select-commerce').click();assert(await p.locator('#buyPill').isDisabled());
-  assert.equal(await p.locator('.sc-profession-detail:visible').count(),1);
+  assert.equal(await p.locator('#professionList button').count(),0);
+  assert(await p.locator('#professionEmpty').isVisible());
+  assert.equal(await p.locator('.sc-profession-detail:visible').count(),0);
+  await p.locator('#professionDiscoverBtn').click();
+  assert.equal(await p.locator('[data-learn-profession]').count(),start.profession_catalog.length);
+  assert(await p.locator('[data-learn-profession][disabled]').count()>0,'distance gates real discovery');
+  await p.locator('#professionBack').click();
   assert.deepEqual(await rect(p,'#panel'),panelRect);assert.deepEqual(await rect(p,'#game'),canvasRect);
   // Actual service actions at a real authored POI, not a fabricated state.
   if(w===1366){
    await p.locator('#closePanel').click();
    await walk(p,519,281);await walk(p,500,234);
-   const preTrade=await state(p);await openPanel(p,'#craftBtn');await p.locator('#profession-select-commerce').click();
+   const preTrade=await state(p);await p.waitForFunction(()=>document.querySelector('#context')?.dataset.targetId==='trader');await p.locator('#context').click();
    await p.waitForFunction(()=>!document.querySelector('#buyPill').disabled);
    await p.locator('#buyPill').click();
    await p.waitForFunction(async pre=>{const s=await(await fetch('/api/state',{cache:'no-store'})).json();return s.player.inventory.pill===pre.pill+1&&s.player.spirit_stones===pre.stones-5;},{pill:preTrade.player.inventory.pill||0,stones:preTrade.player.spirit_stones});
    assert.equal(await p.locator('#buyPill').evaluate(b=>b.closest('.sc-craft-row').nextElementSibling.id),'craftStatus');
+   assert.equal((await state(p)).player.profession_xp.commerce,undefined,'ordinary trade does not teach commerce');
    await p.locator('#closePanel').click();
    await walk(p,519,281);await walk(p,936,280);await walk(p,936,216);await walk(p,959,180);
    await p.waitForFunction(()=>document.querySelector('#context')?.dataset.targetId==='ore_a'&&!document.querySelector('#context').hidden);
@@ -136,11 +126,13 @@ try {
    await p.locator('#context').click();
    await walk(p,936,216);await walk(p,936,280);await walk(p,900,267);await walk(p,908,247);await walk(p,908,200);
    const preCraft=await state(p);assert(preCraft.player.inventory.ore>=2);
-   await openPanel(p,'#craftBtn');await p.locator('#profession-select-smithing').click();await p.waitForFunction(()=>!document.querySelector('#craft-blade').disabled);
+   assert.equal(preCraft.player.profession_xp.mining,undefined,'ordinary mining no profession XP');
+   await openPanel(p,'#craftBtn');await p.locator('#professionDiscoverBtn').click();await p.locator('[data-learn-profession=smithing]').click();
+   await p.waitForFunction(()=>document.querySelector('#profession-select-smithing'));await p.locator('#profession-select-smithing').click();await p.waitForFunction(()=>!document.querySelector('#craft-blade').disabled);
    await p.locator('#craft-blade').click();
    await p.waitForFunction(async pre=>{const s=await(await fetch('/api/state',{cache:'no-store'})).json();return s.player.inventory.ore===pre.ore-2&&(s.player.weapons.blade||0)===pre.rank+1;},{ore:preCraft.player.inventory.ore,rank:preCraft.player.weapons.blade||0});
    assert.equal(await p.locator('#craft-blade').evaluate(b=>b.closest('.sc-craft-row').nextElementSibling.id),'craftStatus');
-   assert.equal(await num(p,'#profession-smithing'),(await state(p)).player.profession_xp.smithing);
+   assert.equal(await text(p,'#profession-smithing'),'3/10 XP');assert.equal((await state(p)).player.profession_xp.smithing,3);
   }
   await p.locator('#closePanel').click();
   assert.deepEqual(await rect(p,'#game'),canvasRect);assert.deepEqual(errs,[]);

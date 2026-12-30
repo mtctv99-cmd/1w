@@ -76,6 +76,7 @@ for(const [bid,recipe] of [["apothecary","pill"],["forge","blade"]]){
  const door=town.pois.find(p=>p.id===bid+"_entrance");approach(door.x,door.y);g.cmd({type:"interact"});
  const room=g.world(),fixture=room.pois.find(p=>p.fixture);
  assert(fixture);approach(fixture.x,fixture.y);
+ g.cmd({type:"learn_profession",profession_id:recipe==="pill"?"alchemy":"smithing",source_kind:"poi",source_id:recipe==="pill"?"apothecary_bench":"forge_workbench_service"});
  const before=g.state().player;
  g.cmd({type:"craft",recipe});const after=g.state().player;
  if(recipe==="pill"){assert.equal(after.inventory.pill,(before.inventory.pill||0)+1);assert.equal(after.inventory.herb,before.inventory.herb-2);}

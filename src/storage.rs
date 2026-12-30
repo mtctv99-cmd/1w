@@ -254,6 +254,7 @@ mod tests {
         crate::domain::tests::walk_poi(&mut g,"ore_a");
         g.command(Command::Interact).unwrap();wait(&mut g,19.);g.command(Command::Interact).unwrap();
         crate::domain::tests::walk_poi(&mut g,"forge_npc");
+        crate::domain::tests::learn_at(&mut g,"smithing","forge_npc");
         g.command(Command::Craft{recipe:"blade".into()}).unwrap();
         g.command(Command::EquipWeapon{weapon:"blade".into()}).unwrap();
         g.command(Command::DropStorage).unwrap();
@@ -277,6 +278,7 @@ mod tests {
         crate::domain::tests::walk_poi(&mut g,"ore_a");
         g.command(Command::Interact).unwrap();wait(&mut g,19.);g.command(Command::Interact).unwrap();
         crate::domain::tests::walk_poi(&mut g,"forge_npc");
+        crate::domain::tests::learn_at(&mut g,"smithing","forge_npc");
         g.command(Command::Craft{recipe:"blade".into()}).unwrap();
         let blade=g.player.equipment_instances.iter().find(|e|e.item_id=="blade").unwrap().clone();
         crate::domain::tests::walk_poi(&mut g,"herb_b");g.command(Command::Interact).unwrap();
@@ -394,13 +396,20 @@ mod tests {
         for i in 0..7 {if i>0{wait(&mut g,19.)}g.command(Command::Interact).unwrap();}
         assert_eq!(g.storage_view().used_weight_grams,4750);
         crate::domain::tests::walk_poi(&mut g,"forge_npc");
+        // Both readiness and execution are locked before profession study, then
+        // actual carry validation must still reject the heavier recipe without XP.
+        assert!(g.inventory_action_checks()["craft:blade"].contains("học nghề"));
+        let unlearned=serde_json::to_value(&g.player).unwrap();
+        assert!(g.command(Command::Craft{recipe:"blade".into()}).is_err());
+        assert_eq!(serde_json::to_value(&g.player).unwrap(),unlearned);
+        crate::domain::tests::learn_at(&mut g,"smithing","forge_npc");
         let prior=serde_json::to_value(&g.player).unwrap();let next_id=g.next_id;
         assert!(g.inventory_action_checks()["craft:blade"].contains("cân nặng"));
         assert!(g.command(Command::Craft{recipe:"blade".into()}).is_err());
         assert_eq!(serde_json::to_value(&g.player).unwrap(),prior);assert_eq!(g.next_id,next_id);
         g.command(Command::DropItem{item_id:"ore".into(),quantity:1}).unwrap();
         g.command(Command::Craft{recipe:"blade".into()}).unwrap();
-        assert_eq!(g.storage_view().used_weight_grams,4950);
+        assert_eq!(g.storage_view().used_weight_grams,4950);assert_eq!(g.player.profession_xp["smithing"],3);
     }
     #[test]
     fn cultivation_carry_increase_is_continuous_across_breakthrough(){

@@ -36,7 +36,7 @@ console.log('PASS doors require dismount; cannot mount indoors');
 g=await open();walk(g,519,281);walk(g,936,280);walk(g,936,216);walk(g,959,180);
 for(let i=0;i<4;i++){cmd(g,'interact');if(i!==3)wait(g,18.1);}
 walk(g,936,216);walk(g,936,280);walk(g,900,267);walk(g,908,247);walk(g,908,200);
-assert.equal(g.state().player.inventory.ore,4);cmd(g,'craft',{recipe:'flying_sword'},false);assert.equal(g.state().player.inventory.ore,4);
+cmd(g,"learn_profession",{profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});assert.equal(g.state().player.inventory.ore,4);cmd(g,'craft',{recipe:'flying_sword'},false);assert.equal(g.state().player.inventory.ore,4);
 for(let realm=1;realm<=2;realm++){cmd(g,'meditate',{active:true});for(let i=0;i<1200&&g.state().player.cultivation+.001<g.state().breakthrough_need;i++)g.tick(.2);cmd(g,'breakthrough');assert.equal(g.state().player.realm,realm);}
 s=cmd(g,'craft',{recipe:'flying_sword'});assert.equal(s.player.inventory.ore,0);assert.equal(s.player.inventory.flying_sword,1);assert.equal(s.player.weapons.flying_sword,undefined);cmd(g,'craft',{recipe:'flying_sword'},false);
 equip(g,'flying_sword');walk(g,908,247);walk(g,900,267);walk(g,855,281);s=toggle(g);assert.equal(s.traversal.mode,'flying_sword');assert.equal(s.traversal.altitude_px,16);near(s.traversal.speed_px_per_second,106*2.1);

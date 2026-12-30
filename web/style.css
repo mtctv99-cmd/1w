@@ -4382,3 +4382,20 @@ html[data-control="touch"] .map-sidebar .mini-map .mini-pos {
 #view #bagDetail #bagDetailWeight {display:block; font:11px/1.35 var(--font-ui);color:#cfc9bb;margin:0 0 6px;overflow-wrap:anywhere;}
 html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v4 .bag-empty-cell {min-height:44px;min-width:44px;}
 html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v4 .bag-pagination button {min-height:44px;min-width:44px;}
+
+/* 0.23: learned professions only, separate discovery and service routes. */
+#panel[data-panel="craft"] #professionOwned,
+#panel[data-panel="craft"] #professionDiscovery,
+#panel[data-panel="craft"] #professionService,
+#panel[data-panel="craft"] #professionLessonList,
+#panel[data-panel="craft"] #professionServiceLessons {display:grid;gap:8px;min-width:0;}
+#panel[data-panel="craft"] .profession-empty {padding:14px 0;text-align:center;}
+#panel[data-panel="craft"] .profession-lesson {display:grid;gap:5px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0;}
+#panel[data-panel="craft"] .profession-lesson small {color:var(--muted);font-size:11px;overflow-wrap:anywhere;}
+#panel[data-panel="craft"] .profession-lesson button,
+#panel[data-panel="craft"] :is(#professionDiscoverBtn,#professionBack,#professionServiceBack,#professionQuestBtn) {min-height:44px;}
+#panel[data-panel="craft"] .profession-current {display:grid;gap:2px;padding:5px 0;border-bottom:1px solid var(--line);}
+#panel[data-panel="craft"] .profession-current small {color:var(--muted);}
+#panel[data-panel="craft"] .sc-profession-choice {min-height:44px;}
+#panel[data-panel="craft"] .sc-profession-choice .sc-ref-row-name {display:grid;min-width:0;gap:2px;}
+#panel[data-panel="craft"] .sc-profession-choice progress {width:100%;min-width:0;height:4px;accent-color:#819b82;}
