@@ -27,3 +27,6 @@ Mỗi vùng có tile set modular, NPC/hướng tu luyện khác nhau, yêu thú,
 ## Nghiệm thu asset
 
 Kích thước đúng; alpha sạch; không răng cưa ngoài pixel grid; không watermark/chữ thừa; cạnh tile nối khớp; sprite không nhảy chân giữa frame; palette đồng bộ; hướng đổ bóng nhất quán; mỗi asset khai báo nguồn và quyền sử dụng. Chỉ đưa asset đã duyệt vào bản build. Không dùng lại asset từ game thương mại nếu chưa có quyền.
+
+## Manifest và giữ phong cách mỗi đợt phát triển (30-12-2026)
+Mọi art mới tuổi/NPC, nghề, nhà/phòng/tầng, ruộng và UI theo approved style reference. Manifest ghi asset_id, ImageGen/reference source, original sheet, crop/cleanup, dimensions/hash, alpha/grid/facing/frame timing, feet anchor, render envelope và collider/author ID, trạng thái concept/authored/runtime/approved. Không coi ảnh là geometry hoặc idle là walk-cycle, không thay UI bằng code-generated art. Cùng patch code/content ghi screenshot QA và nguồn art. Chỉ đổi palette/scale/layout đã chốt khi owner duyệt và ghi quyết định/tác động. Xem [Village Life](VILLAGE_LIFE_SPEC.md).

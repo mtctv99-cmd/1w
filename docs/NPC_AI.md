@@ -42,3 +42,6 @@ node tests/npc_e2e.mjs wasm
 node tests/npc_e2e.mjs wasm wasm/target/wasm32-unknown-unknown/release/tu_tien_web_core.wasm /path/to/old-engine.wasm
 ```
 Staging đã chạy 13 Rust tests (bao gồm 1250 ticks cả hai map, không teleport/xuyên collision, tương tác bằng di chuyển thật), Axum thật save/restart, WASM thật lịch đủ một ngày và save/restore từ WASM cũ, zone E2E WASM thật. Browser kiểm thử sprite, hiển thị trạng thái, F/touch cần thực hiện sau khi tích hợp frontend. Cơ chế tiếp theo nên là mục tiêu nghề nghiệp thật: vật phẩm thuộc sở hữu NPC, công việc tạo và tiêu hao tài nguyên có ledger, nhà/cửa hàng và quan hệ; chỉ đưa vào game khi luật kinh tế chạy thật.
+
+## Đời sống làng sau Alpha 0.5.0
+Xem [Village Life](VILLAGE_LIFE_SPEC.md) về candidate household/tuổi/nghề và grain→market→meal→consumption. Job label không có output nếu Rust chưa chạy input/output/ledger. Nội thất floor/anchor IDs, giữ actor identity, không giả state khi chưa đến. Ngoại cảnh liên tục không F gate/teleport: [Seamless Exterior](SEAMLESS_EXTERIOR_SPEC.md). Phần đầu là baseline lịch sử; cập nhật schema, migration, comment invariants và test evidence cùng change set domain.

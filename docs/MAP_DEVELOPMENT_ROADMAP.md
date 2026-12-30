@@ -138,3 +138,6 @@ Một owner mỗi file; đóng schema trước khi lập trình; các nhánh can
 8. **Release:** tích hợp staging, review artifact & screenshot, QA độc lập đạt mọi đường dẫn liên quan. Chỉ lúc đó mới hợp nhất Git/deploy; nếu lỗi giữ last good và báo mục đang chờ. Không quảng cáo multiplayer, vùng chưa xây hoặc map mới chưa qua test là đã hoàn thành.
 
 **Tài liệu ứng viên để đối chiếu:** MAP-PRECISION-HANDOFF.md (precision và tiêu chí zoom), THANH_KHE_VILLAGE_MASTERPLAN.md (quy hoạch chi tiết). Khi duyệt và merge, lưu cả tài liệu liên quan cùng roadmap trong docs và cập nhật `docs/WORLD_MAP.md` + `docs/IMPLEMENTATION_STATUS.md` theo kết quả thực.
+
+## Revision sau owner QA 30-12-2026
+Alpha 0.5.0 catalog/atlas tile đã live. P2/P3 master plan dựng và QA candidate; P5 client streaming HTTP/WASM thật (field 2/6 viewport hẹp), chưa server cold unload. **Gate mới P3/P5 [Seamless Exterior](SEAMLESS_EXTERIOR_SPEC.md)**: không F gate, jump map, teleport hoặc full loading screen ngoại cảnh. Zone là partition nội bộ, chunks trong shared exterior coordinate liên tục. Interior/floor/bí cảnh riêng. Không publish trước browser seam+migration đạt. [Village Life](VILLAGE_LIFE_SPEC.md) thêm dân cư tuổi/nghề, nhà nhiều tầng và công việc thật, chưa release.

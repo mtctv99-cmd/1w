@@ -117,3 +117,6 @@ NavGrid kiểm tra World::blocked thật hiện có; thêm weighted terrain cost
 - Browser gameplay thật: spawn, camera WASD/joystick, map mở tại chỗ, map marker đúng địa hình và POI; kiểm tra từ cầu bắc, chợ, ruộng, đài, cổng, xóm đông. Mobile không có HUD che đường chính; không mất FPS do 55 decor + texture. Chụp từng góc, kiểm tra cửa nối đường, mật độ giảm, cây không che nhãn/nhân vật và mộc nhân không cạnh tĩnh tu.
 - Ảnh mock, test giả và file blueprint này **không phải** bằng chứng đã chạy gameplay. Bản quy hoạch chưa thay canonical code/content. Cần hiện thực hóa và test ở staging.
 
+
+## Cập nhật 30-12-2026
+Master plan materialize thật trong candidate (10 district/19 road/12 lot/10 nhà/69 props), native/WASM và browser integration candidate qua theo báo cáo tích hợp, chưa publish. Thiết kế F/cổng cũ là lịch sử, thay bằng [Seamless Exterior](SEAMLESS_EXTERIOR_SPEC.md): thôn/field liên tục shared space, Rust kiểm tra seam, không loading/teleport. Gate mới trước release. Dân cư/nội thất/job thật phát triển theo [Village Life](VILLAGE_LIFE_SPEC.md).

@@ -53,3 +53,6 @@ Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trư�
 ### Alpha 0.4.2 – Gợi ý tương tác
 - F / tên NPC hoặc địa điểm / hoạt động hiện dưới tên khu vực ở HUD trên cùng. Mobile đặt dưới cụm HUD, không che trận đánh ở giữa hay thanh kỹ năng. Chỉ hiện khi có mục tiêu trong tầm; thông báo hệ thống tránh chồng lên gợi ý.
 - Mobile: panel ngữ cảnh nằm dưới toàn bộ cụm bản đồ/Nhật ký/Trợ giúp; không che nút tương tác và kỹ năng. Toast có khoảng cách riêng.
+
+## Thay đổi giao diện/nội thất 30-12-2026
+Đợt thêm nhà/tầng, NPC tuổi/nghề, trạng thái tải vùng/minimap phải ghi visual design + asset manifest + screenshot QA cùng change set. Giữ palette/pixel pivot/HUD, tránh panel rời rạc; không bao outdoor seam bằng loading screen/popup. Exterior camera liên tục; interior/floor context gọn, M/joystick nhất quán. Chỉ trạng thái Rust xác thực; chưa tải dark hoặc dữ liệu thật, không art giả playable. Owner-approved deviation ghi decision/date và cập nhật guideline trước phát hành.
