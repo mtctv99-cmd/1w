@@ -818,83 +818,6 @@
       "w": 20.0,
       "h": 108.0,
       "kind": "dirt"
-    },
-    {
-      "x": 218,
-      "y": 106,
-      "w": 220,
-      "h": 26,
-      "kind": "dirt"
-    },
-    {
-      "x": 224,
-      "y": 229,
-      "w": 205,
-      "h": 31,
-      "kind": "dirt"
-    },
-    {
-      "x": 446,
-      "y": 225,
-      "w": 114,
-      "h": 36,
-      "kind": "stone"
-    },
-    {
-      "x": 582,
-      "y": 230,
-      "w": 111,
-      "h": 35,
-      "kind": "stone"
-    },
-    {
-      "x": 448,
-      "y": 300,
-      "w": 86,
-      "h": 54,
-      "kind": "dirt"
-    },
-    {
-      "x": 559,
-      "y": 300,
-      "w": 102,
-      "h": 54,
-      "kind": "dirt"
-    },
-    {
-      "x": 530,
-      "y": 364,
-      "w": 54,
-      "h": 34,
-      "kind": "dirt"
-    },
-    {
-      "x": 782,
-      "y": 206,
-      "w": 136,
-      "h": 47,
-      "kind": "dirt"
-    },
-    {
-      "x": 748,
-      "y": 323,
-      "w": 105,
-      "h": 76,
-      "kind": "dirt"
-    },
-    {
-      "x": 233,
-      "y": 487,
-      "w": 209,
-      "h": 42,
-      "kind": "dirt"
-    },
-    {
-      "x": 528,
-      "y": 464,
-      "w": 64,
-      "h": 64,
-      "kind": "plaza"
     }
   ],
   "trees": [],
@@ -1832,11 +1755,347 @@
         24,
         5
       ]
+    },
+    {
+      "id": "natural_flowers_rear_c_0",
+      "kind": "meadow-flower-patch",
+      "x": 235,
+      "y": 107,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_rear_c_1",
+      "kind": "meadow-flower-patch",
+      "x": 302,
+      "y": 110,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_rear_f_0",
+      "kind": "meadow-flower-patch",
+      "x": 350,
+      "y": 104,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_rear_f_1",
+      "kind": "meadow-flower-patch",
+      "x": 421,
+      "y": 102,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_front_d_0",
+      "kind": "meadow-flower-patch",
+      "x": 232,
+      "y": 232,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_front_d_1",
+      "kind": "meadow-flower-patch",
+      "x": 309,
+      "y": 235,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_front_a_0",
+      "kind": "meadow-flower-patch",
+      "x": 342,
+      "y": 215,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_front_a_1",
+      "kind": "meadow-flower-patch",
+      "x": 424,
+      "y": 223,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_south_e_0",
+      "kind": "meadow-flower-patch",
+      "x": 244,
+      "y": 485,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_south_e_1",
+      "kind": "meadow-flower-patch",
+      "x": 321,
+      "y": 487,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_south_b_0",
+      "kind": "meadow-flower-patch",
+      "x": 365,
+      "y": 483,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_south_b_1",
+      "kind": "meadow-flower-patch",
+      "x": 440,
+      "y": 486,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_market_verge_0",
+      "kind": "meadow-flower-patch",
+      "x": 549,
+      "y": 367,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_market_verge_1",
+      "kind": "meadow-flower-patch",
+      "x": 584,
+      "y": 392,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_shrine_verge_0",
+      "kind": "meadow-flower-patch",
+      "x": 515,
+      "y": 470,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_shrine_verge_1",
+      "kind": "meadow-flower-patch",
+      "x": 608,
+      "y": 483,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_river_verge_0",
+      "kind": "meadow-flower-patch",
+      "x": 67,
+      "y": 414,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_river_verge_1",
+      "kind": "meadow-flower-patch",
+      "x": 87,
+      "y": 493,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_meadow_0",
+      "kind": "meadow-flower-patch",
+      "x": 730,
+      "y": 453,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_meadow_1",
+      "kind": "meadow-flower-patch",
+      "x": 806,
+      "y": 477,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_flowers_meadow_2",
+      "kind": "meadow-flower-patch",
+      "x": 884,
+      "y": 540,
+      "radius": 0,
+      "art_width": 20
+    },
+    {
+      "id": "natural_flowers_meadow_3",
+      "kind": "meadow-flower-patch",
+      "x": 762,
+      "y": 645,
+      "radius": 0,
+      "art_width": 24
+    },
+    {
+      "id": "natural_hedge_bamboo_0",
+      "kind": "bamboo",
+      "x": 217,
+      "y": 140,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_1",
+      "kind": "bamboo",
+      "x": 216,
+      "y": 169,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_2",
+      "kind": "bamboo",
+      "x": 215,
+      "y": 199,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_3",
+      "kind": "bamboo",
+      "x": 446,
+      "y": 146,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_4",
+      "kind": "bamboo",
+      "x": 446,
+      "y": 181,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_5",
+      "kind": "bamboo",
+      "x": 228,
+      "y": 377,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_6",
+      "kind": "bamboo",
+      "x": 244,
+      "y": 378,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_7",
+      "kind": "bamboo",
+      "x": 460,
+      "y": 425,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_8",
+      "kind": "bamboo",
+      "x": 464,
+      "y": 447,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_9",
+      "kind": "bamboo",
+      "x": 654,
+      "y": 606,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_hedge_bamboo_10",
+      "kind": "bamboo",
+      "x": 665,
+      "y": 613,
+      "radius": 6,
+      "art_width": 26
+    },
+    {
+      "id": "natural_root_edge_0",
+      "kind": "forest-root-edge",
+      "x": 478,
+      "y": 83,
+      "radius": 0,
+      "art_width": 31
+    },
+    {
+      "id": "natural_root_edge_1",
+      "kind": "forest-root-edge",
+      "x": 520,
+      "y": 72,
+      "radius": 0,
+      "art_width": 31
+    },
+    {
+      "id": "natural_root_edge_2",
+      "kind": "forest-root-edge",
+      "x": 744,
+      "y": 110,
+      "radius": 0,
+      "art_width": 31
+    },
+    {
+      "id": "natural_root_edge_3",
+      "kind": "forest-root-edge",
+      "x": 763,
+      "y": 90,
+      "radius": 0,
+      "art_width": 31
+    },
+    {
+      "id": "natural_root_edge_4",
+      "kind": "forest-root-edge",
+      "x": 755,
+      "y": 511,
+      "radius": 0,
+      "art_width": 31
+    },
+    {
+      "id": "natural_root_edge_5",
+      "kind": "forest-root-edge",
+      "x": 846,
+      "y": 627,
+      "radius": 0,
+      "art_width": 31
+    },
+    {
+      "id": "natural_outcrop_rock_0",
+      "kind": "forest-rock-cluster",
+      "x": 974,
+      "y": 121,
+      "radius": 6,
+      "art_width": 27
+    },
+    {
+      "id": "natural_outcrop_rock_1",
+      "kind": "forest-rock-cluster",
+      "x": 989,
+      "y": 184,
+      "radius": 6,
+      "art_width": 27
+    },
+    {
+      "id": "natural_outcrop_rock_2",
+      "kind": "forest-rock-cluster",
+      "x": 984,
+      "y": 645,
+      "radius": 6,
+      "art_width": 27
     }
   ],
   "design": {
-    "status": "candidate_v2_not_deployed",
-    "layout_revision": "0.6-rural-v2",
+    "status": "candidate_natural_undelivered",
+    "layout_revision": "0.8-natural-town",
     "road_graph": [
       {
         "id": "main",
@@ -2385,8 +2644,7 @@
           136,
           50
         ],
-        "kind": "workshop",
-        "surface": "earth"
+        "kind": "workshop"
       },
       {
         "id": "forge_ridge",
@@ -2397,7 +2655,6 @@
           180
         ],
         "kind": "ridge",
-        "surface": "earth",
         "habitat": "rocky_outcrop"
       },
       {
@@ -2409,7 +2666,6 @@
           84
         ],
         "kind": "ridge",
-        "surface": "earth",
         "habitat": "rocky_outcrop"
       },
       {
@@ -2420,8 +2676,7 @@
           64,
           64
         ],
-        "kind": "shrine_court",
-        "surface": "stone"
+        "kind": "shrine_court"
       },
       {
         "id": "east_herb_patch",
@@ -2432,7 +2687,6 @@
           64
         ],
         "kind": "herb_garden",
-        "surface": "herbs",
         "habitat": "woodland_herbs"
       },
       {
@@ -2444,7 +2698,6 @@
           72
         ],
         "kind": "herb_garden",
-        "surface": "herbs",
         "habitat": "riparian_herbs"
       },
       {
@@ -2467,8 +2720,7 @@
           210,
           28
         ],
-        "kind": "residential_yard",
-        "surface": "earth"
+        "kind": "residential_yard"
       },
       {
         "id": "south_shared_yard",
@@ -2478,8 +2730,7 @@
           209,
           49
         ],
-        "kind": "residential_yard",
-        "surface": "earth"
+        "kind": "residential_yard"
       },
       {
         "id": "east_meadow",
@@ -2500,7 +2751,6 @@
           26
         ],
         "kind": "market_food",
-        "surface": "earth",
         "habitat": "food_delivery_cookyard"
       }
     ],
@@ -2611,6 +2861,1954 @@
       "market_lot_id": "market_food_yard",
       "farmer_id": "town_lam_tam",
       "cook_id": "town_lam_yen"
-    }
+    },
+    "ground_patches": [
+      {
+        "id": "bank_w_upper",
+        "name": "Bờ tây thượng lưu",
+        "kind": "river_verge",
+        "bounds": [
+          0,
+          0,
+          93,
+          250
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            2,
+            0
+          ],
+          [
+            90,
+            0
+          ],
+          [
+            93,
+            54
+          ],
+          [
+            82,
+            95
+          ],
+          [
+            91,
+            138
+          ],
+          [
+            81,
+            184
+          ],
+          [
+            90,
+            242
+          ],
+          [
+            52,
+            250
+          ],
+          [
+            18,
+            239
+          ],
+          [
+            0,
+            216
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "bank_w_middle",
+        "name": "Bờ tây quanh dược thảo",
+        "kind": "river_verge",
+        "bounds": [
+          0,
+          303,
+          94,
+          220
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            0,
+            310
+          ],
+          [
+            31,
+            303
+          ],
+          [
+            86,
+            308
+          ],
+          [
+            94,
+            351
+          ],
+          [
+            80,
+            387
+          ],
+          [
+            93,
+            433
+          ],
+          [
+            91,
+            485
+          ],
+          [
+            76,
+            516
+          ],
+          [
+            20,
+            523
+          ],
+          [
+            0,
+            491
+          ]
+        ]
+      },
+      {
+        "id": "bank_w_lower",
+        "name": "Bờ tây hạ lưu",
+        "kind": "river_verge",
+        "bounds": [
+          0,
+          568,
+          94,
+          136
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            0,
+            579
+          ],
+          [
+            27,
+            568
+          ],
+          [
+            80,
+            571
+          ],
+          [
+            94,
+            605
+          ],
+          [
+            82,
+            645
+          ],
+          [
+            94,
+            704
+          ],
+          [
+            0,
+            704
+          ]
+        ]
+      },
+      {
+        "id": "bank_e_upper",
+        "name": "Bờ đông sát xóm Bắc",
+        "kind": "river_verge",
+        "bounds": [
+          180,
+          0,
+          34,
+          252
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            180,
+            0
+          ],
+          [
+            207,
+            0
+          ],
+          [
+            213,
+            45
+          ],
+          [
+            201,
+            83
+          ],
+          [
+            213,
+            113
+          ],
+          [
+            203,
+            161
+          ],
+          [
+            214,
+            199
+          ],
+          [
+            202,
+            247
+          ],
+          [
+            180,
+            252
+          ]
+        ]
+      },
+      {
+        "id": "bank_e_middle",
+        "name": "Bờ đông sát xóm Nam",
+        "kind": "river_verge",
+        "bounds": [
+          180,
+          305,
+          35,
+          215
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            180,
+            305
+          ],
+          [
+            201,
+            306
+          ],
+          [
+            213,
+            340
+          ],
+          [
+            202,
+            377
+          ],
+          [
+            215,
+            405
+          ],
+          [
+            211,
+            447
+          ],
+          [
+            205,
+            493
+          ],
+          [
+            208,
+            518
+          ],
+          [
+            180,
+            520
+          ]
+        ]
+      },
+      {
+        "id": "bank_e_lower",
+        "name": "Bờ đông ruộng nước",
+        "kind": "river_verge",
+        "bounds": [
+          180,
+          568,
+          42,
+          136
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            180,
+            568
+          ],
+          [
+            205,
+            568
+          ],
+          [
+            222,
+            606
+          ],
+          [
+            204,
+            650
+          ],
+          [
+            217,
+            704
+          ],
+          [
+            180,
+            704
+          ]
+        ]
+      },
+      {
+        "id": "north_wood_verge",
+        "name": "Rìa vạt cây sau phố chợ",
+        "kind": "grove",
+        "bounds": [
+          432,
+          0,
+          158,
+          118
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            432,
+            0
+          ],
+          [
+            558,
+            0
+          ],
+          [
+            590,
+            30
+          ],
+          [
+            584,
+            76
+          ],
+          [
+            556,
+            111
+          ],
+          [
+            505,
+            102
+          ],
+          [
+            462,
+            118
+          ],
+          [
+            432,
+            84
+          ]
+        ]
+      },
+      {
+        "id": "north_wood_floor",
+        "name": "Đất dưới cụm cây phố chợ",
+        "kind": "grove",
+        "bounds": [
+          440,
+          5,
+          128,
+          105
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            446,
+            8
+          ],
+          [
+            496,
+            5
+          ],
+          [
+            542,
+            13
+          ],
+          [
+            568,
+            38
+          ],
+          [
+            562,
+            82
+          ],
+          [
+            530,
+            100
+          ],
+          [
+            484,
+            94
+          ],
+          [
+            450,
+            110
+          ],
+          [
+            440,
+            76
+          ]
+        ]
+      },
+      {
+        "id": "east_hill_meadow",
+        "name": "Cỏ rìa đồi phía đông bắc",
+        "kind": "grove",
+        "bounds": [
+          668,
+          0,
+          172,
+          137
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            668,
+            0
+          ],
+          [
+            813,
+            0
+          ],
+          [
+            840,
+            40
+          ],
+          [
+            819,
+            96
+          ],
+          [
+            786,
+            137
+          ],
+          [
+            734,
+            137
+          ],
+          [
+            698,
+            110
+          ],
+          [
+            682,
+            72
+          ]
+        ]
+      },
+      {
+        "id": "east_hill_grove",
+        "name": "Dưới cụm thông đầu đồi",
+        "kind": "grove",
+        "bounds": [
+          692,
+          1,
+          122,
+          122
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            692,
+            9
+          ],
+          [
+            752,
+            1
+          ],
+          [
+            794,
+            14
+          ],
+          [
+            814,
+            48
+          ],
+          [
+            781,
+            106
+          ],
+          [
+            730,
+            123
+          ],
+          [
+            700,
+            91
+          ]
+        ]
+      },
+      {
+        "id": "ore_upper_outcrop",
+        "name": "Bãi đá linh thiết bắc",
+        "kind": "habitat",
+        "bounds": [
+          919,
+          31,
+          89,
+          179
+        ],
+        "surface": "rocky_ground",
+        "surface_outline": [
+          [
+            927,
+            40
+          ],
+          [
+            961,
+            31
+          ],
+          [
+            1008,
+            56
+          ],
+          [
+            1005,
+            116
+          ],
+          [
+            1004,
+            162
+          ],
+          [
+            984,
+            209
+          ],
+          [
+            948,
+            210
+          ],
+          [
+            928,
+            187
+          ],
+          [
+            919,
+            153
+          ],
+          [
+            929,
+            101
+          ]
+        ]
+      },
+      {
+        "id": "ore_lower_outcrop",
+        "name": "Bãi đá linh thiết nam",
+        "kind": "habitat",
+        "bounds": [
+          931,
+          592,
+          77,
+          109
+        ],
+        "surface": "rocky_ground",
+        "surface_outline": [
+          [
+            941,
+            599
+          ],
+          [
+            975,
+            592
+          ],
+          [
+            1003,
+            604
+          ],
+          [
+            1008,
+            636
+          ],
+          [
+            1003,
+            678
+          ],
+          [
+            958,
+            701
+          ],
+          [
+            931,
+            667
+          ],
+          [
+            931,
+            628
+          ]
+        ]
+      },
+      {
+        "id": "east_herb_grove",
+        "name": "Dược thảo rìa rừng đông",
+        "kind": "habitat",
+        "bounds": [
+          920,
+          338,
+          84,
+          87
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            928,
+            352
+          ],
+          [
+            972,
+            338
+          ],
+          [
+            1001,
+            363
+          ],
+          [
+            1004,
+            398
+          ],
+          [
+            976,
+            425
+          ],
+          [
+            937,
+            418
+          ],
+          [
+            920,
+            390
+          ]
+        ]
+      },
+      {
+        "id": "river_herb_wet",
+        "name": "Dược thảo mọc tự nhiên bên suối",
+        "kind": "habitat",
+        "bounds": [
+          45,
+          411,
+          49,
+          92
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            52,
+            422
+          ],
+          [
+            85,
+            411
+          ],
+          [
+            94,
+            442
+          ],
+          [
+            91,
+            479
+          ],
+          [
+            76,
+            503
+          ],
+          [
+            55,
+            501
+          ],
+          [
+            48,
+            475
+          ],
+          [
+            45,
+            445
+          ]
+        ]
+      },
+      {
+        "id": "south_agricultural_margin",
+        "name": "Đất thấp quanh ruộng và vườn",
+        "kind": "field_margin",
+        "bounds": [
+          200,
+          538,
+          260,
+          159
+        ],
+        "surface": "riparian_grass",
+        "surface_outline": [
+          [
+            205,
+            549
+          ],
+          [
+            249,
+            538
+          ],
+          [
+            313,
+            552
+          ],
+          [
+            346,
+            548
+          ],
+          [
+            394,
+            565
+          ],
+          [
+            450,
+            555
+          ],
+          [
+            460,
+            609
+          ],
+          [
+            448,
+            670
+          ],
+          [
+            410,
+            691
+          ],
+          [
+            327,
+            680
+          ],
+          [
+            277,
+            697
+          ],
+          [
+            215,
+            682
+          ],
+          [
+            200,
+            641
+          ]
+        ]
+      },
+      {
+        "id": "orchard_margin",
+        "name": "Rìa tán vườn cây Nam Điền",
+        "kind": "field_margin",
+        "bounds": [
+          342,
+          563,
+          117,
+          125
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            347,
+            567
+          ],
+          [
+            405,
+            563
+          ],
+          [
+            449,
+            583
+          ],
+          [
+            459,
+            617
+          ],
+          [
+            448,
+            672
+          ],
+          [
+            404,
+            688
+          ],
+          [
+            359,
+            674
+          ],
+          [
+            342,
+            630
+          ]
+        ]
+      },
+      {
+        "id": "shrine_bamboo_margin",
+        "name": "Thảm cỏ bao Tĩnh Viên",
+        "kind": "grove",
+        "bounds": [
+          450,
+          415,
+          220,
+          277
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            458,
+            415
+          ],
+          [
+            499,
+            425
+          ],
+          [
+            533,
+            442
+          ],
+          [
+            583,
+            436
+          ],
+          [
+            625,
+            427
+          ],
+          [
+            663,
+            457
+          ],
+          [
+            670,
+            527
+          ],
+          [
+            666,
+            599
+          ],
+          [
+            638,
+            655
+          ],
+          [
+            606,
+            683
+          ],
+          [
+            543,
+            682
+          ],
+          [
+            481,
+            692
+          ],
+          [
+            458,
+            646
+          ],
+          [
+            463,
+            590
+          ],
+          [
+            450,
+            528
+          ]
+        ]
+      },
+      {
+        "id": "shrine_west_floor",
+        "name": "Đất dưới trúc Tĩnh Viên",
+        "kind": "grove",
+        "bounds": [
+          448,
+          422,
+          53,
+          264
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            463,
+            422
+          ],
+          [
+            500,
+            438
+          ],
+          [
+            501,
+            475
+          ],
+          [
+            490,
+            506
+          ],
+          [
+            477,
+            545
+          ],
+          [
+            488,
+            584
+          ],
+          [
+            475,
+            633
+          ],
+          [
+            495,
+            677
+          ],
+          [
+            469,
+            686
+          ],
+          [
+            450,
+            644
+          ],
+          [
+            456,
+            585
+          ],
+          [
+            448,
+            529
+          ]
+        ]
+      },
+      {
+        "id": "shrine_east_floor",
+        "name": "Rặng trúc phía đông điện thờ",
+        "kind": "grove",
+        "bounds": [
+          608,
+          433,
+          67,
+          247
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            619,
+            433
+          ],
+          [
+            657,
+            439
+          ],
+          [
+            675,
+            474
+          ],
+          [
+            669,
+            521
+          ],
+          [
+            664,
+            564
+          ],
+          [
+            647,
+            605
+          ],
+          [
+            659,
+            656
+          ],
+          [
+            632,
+            680
+          ],
+          [
+            608,
+            650
+          ],
+          [
+            619,
+            597
+          ],
+          [
+            623,
+            549
+          ],
+          [
+            610,
+            507
+          ]
+        ]
+      },
+      {
+        "id": "east_meadow",
+        "name": "Đồng cỏ rìa làng",
+        "kind": "meadow",
+        "bounds": [
+          681,
+          417,
+          238,
+          283
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            690,
+            426
+          ],
+          [
+            735,
+            417
+          ],
+          [
+            784,
+            437
+          ],
+          [
+            845,
+            422
+          ],
+          [
+            898,
+            445
+          ],
+          [
+            916,
+            495
+          ],
+          [
+            905,
+            565
+          ],
+          [
+            919,
+            617
+          ],
+          [
+            895,
+            682
+          ],
+          [
+            821,
+            700
+          ],
+          [
+            750,
+            686
+          ],
+          [
+            713,
+            660
+          ],
+          [
+            691,
+            603
+          ],
+          [
+            681,
+            532
+          ]
+        ]
+      },
+      {
+        "id": "east_meadow_grove_n",
+        "name": "Cụm cây trong đồng cỏ",
+        "kind": "grove",
+        "bounds": [
+          711,
+          463,
+          91,
+          100
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            721,
+            465
+          ],
+          [
+            774,
+            463
+          ],
+          [
+            802,
+            494
+          ],
+          [
+            801,
+            537
+          ],
+          [
+            773,
+            563
+          ],
+          [
+            728,
+            550
+          ],
+          [
+            711,
+            513
+          ]
+        ]
+      },
+      {
+        "id": "east_meadow_grove_s",
+        "name": "Cụm cây phía nam đồng cỏ",
+        "kind": "grove",
+        "bounds": [
+          792,
+          567,
+          103,
+          120
+        ],
+        "surface": "forest_floor",
+        "surface_outline": [
+          [
+            807,
+            574
+          ],
+          [
+            865,
+            567
+          ],
+          [
+            895,
+            600
+          ],
+          [
+            887,
+            656
+          ],
+          [
+            857,
+            687
+          ],
+          [
+            808,
+            680
+          ],
+          [
+            792,
+            642
+          ]
+        ]
+      },
+      {
+        "id": "seam_soft_verge",
+        "name": "Cỏ chuyển tiếp lối sang ngoại vực",
+        "kind": "seam_verge",
+        "bounds": [
+          904,
+          216,
+          114,
+          49
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            904,
+            220
+          ],
+          [
+            969,
+            216
+          ],
+          [
+            1008,
+            239
+          ],
+          [
+            1018,
+            252
+          ],
+          [
+            1000,
+            265
+          ],
+          [
+            948,
+            261
+          ],
+          [
+            914,
+            254
+          ]
+        ]
+      },
+      {
+        "id": "seam_south_verge",
+        "name": "Rìa cỏ dưới đường cổng đông",
+        "kind": "seam_verge",
+        "bounds": [
+          903,
+          300,
+          114,
+          49
+        ],
+        "surface": "meadow",
+        "surface_outline": [
+          [
+            910,
+            302
+          ],
+          [
+            952,
+            300
+          ],
+          [
+            994,
+            301
+          ],
+          [
+            1017,
+            319
+          ],
+          [
+            1008,
+            347
+          ],
+          [
+            969,
+            338
+          ],
+          [
+            928,
+            349
+          ],
+          [
+            903,
+            333
+          ]
+        ]
+      },
+      {
+        "id": "north_rear_court",
+        "name": "Sân chung hai nhà sau",
+        "kind": "courtyard",
+        "bounds": [
+          218,
+          96,
+          223,
+          42
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            218,
+            103
+          ],
+          [
+            251,
+            98
+          ],
+          [
+            291,
+            105
+          ],
+          [
+            321,
+            101
+          ],
+          [
+            355,
+            96
+          ],
+          [
+            396,
+            101
+          ],
+          [
+            438,
+            106
+          ],
+          [
+            441,
+            123
+          ],
+          [
+            415,
+            134
+          ],
+          [
+            375,
+            130
+          ],
+          [
+            334,
+            138
+          ],
+          [
+            298,
+            129
+          ],
+          [
+            258,
+            136
+          ],
+          [
+            221,
+            125
+          ]
+        ]
+      },
+      {
+        "id": "north_front_court",
+        "name": "Ngõ sân trước xóm Bắc",
+        "kind": "courtyard",
+        "bounds": [
+          216,
+          218,
+          219,
+          50
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            216,
+            231
+          ],
+          [
+            246,
+            224
+          ],
+          [
+            272,
+            229
+          ],
+          [
+            302,
+            221
+          ],
+          [
+            331,
+            229
+          ],
+          [
+            356,
+            220
+          ],
+          [
+            388,
+            218
+          ],
+          [
+            417,
+            226
+          ],
+          [
+            435,
+            240
+          ],
+          [
+            428,
+            260
+          ],
+          [
+            402,
+            265
+          ],
+          [
+            369,
+            256
+          ],
+          [
+            336,
+            264
+          ],
+          [
+            305,
+            259
+          ],
+          [
+            270,
+            268
+          ],
+          [
+            238,
+            258
+          ],
+          [
+            217,
+            251
+          ]
+        ]
+      },
+      {
+        "id": "tea_worn_stones",
+        "name": "Sân lát trước trà quán",
+        "kind": "door_yard",
+        "bounds": [
+          440,
+          209,
+          123,
+          62
+        ],
+        "surface": "stone_wear",
+        "surface_outline": [
+          [
+            449,
+            214
+          ],
+          [
+            479,
+            209
+          ],
+          [
+            514,
+            215
+          ],
+          [
+            548,
+            214
+          ],
+          [
+            563,
+            238
+          ],
+          [
+            555,
+            266
+          ],
+          [
+            526,
+            271
+          ],
+          [
+            489,
+            264
+          ],
+          [
+            454,
+            267
+          ],
+          [
+            440,
+            242
+          ]
+        ]
+      },
+      {
+        "id": "herb_worn_stones",
+        "name": "Bậc đá trước Bách Thảo Đường",
+        "kind": "door_yard",
+        "bounds": [
+          576,
+          214,
+          123,
+          59
+        ],
+        "surface": "stone_wear",
+        "surface_outline": [
+          [
+            584,
+            220
+          ],
+          [
+            616,
+            214
+          ],
+          [
+            652,
+            217
+          ],
+          [
+            683,
+            226
+          ],
+          [
+            699,
+            247
+          ],
+          [
+            688,
+            267
+          ],
+          [
+            657,
+            273
+          ],
+          [
+            627,
+            264
+          ],
+          [
+            592,
+            271
+          ],
+          [
+            576,
+            246
+          ]
+        ]
+      },
+      {
+        "id": "market_west_ground",
+        "name": "Đất giẫm quanh quầy Tây",
+        "kind": "market",
+        "bounds": [
+          419,
+          294,
+          120,
+          68
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            430,
+            302
+          ],
+          [
+            470,
+            294
+          ],
+          [
+            510,
+            302
+          ],
+          [
+            539,
+            321
+          ],
+          [
+            535,
+            349
+          ],
+          [
+            511,
+            361
+          ],
+          [
+            465,
+            362
+          ],
+          [
+            439,
+            353
+          ],
+          [
+            419,
+            329
+          ]
+        ]
+      },
+      {
+        "id": "market_east_ground",
+        "name": "Đất giẫm quanh quầy Đông",
+        "kind": "market",
+        "bounds": [
+          548,
+          294,
+          122,
+          69
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            556,
+            302
+          ],
+          [
+            596,
+            294
+          ],
+          [
+            635,
+            302
+          ],
+          [
+            670,
+            325
+          ],
+          [
+            668,
+            350
+          ],
+          [
+            641,
+            362
+          ],
+          [
+            600,
+            356
+          ],
+          [
+            568,
+            363
+          ],
+          [
+            548,
+            340
+          ]
+        ]
+      },
+      {
+        "id": "well_court",
+        "name": "Sân giếng làng",
+        "kind": "courtyard",
+        "bounds": [
+          518,
+          353,
+          78,
+          54
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            529,
+            359
+          ],
+          [
+            560,
+            353
+          ],
+          [
+            584,
+            362
+          ],
+          [
+            596,
+            382
+          ],
+          [
+            582,
+            401
+          ],
+          [
+            551,
+            407
+          ],
+          [
+            527,
+            395
+          ],
+          [
+            518,
+            380
+          ]
+        ]
+      },
+      {
+        "id": "forge_worn_yard",
+        "name": "Đất nện sân lò rèn",
+        "kind": "workshop",
+        "bounds": [
+          770,
+          192,
+          153,
+          71
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            784,
+            195
+          ],
+          [
+            821,
+            199
+          ],
+          [
+            854,
+            192
+          ],
+          [
+            894,
+            198
+          ],
+          [
+            920,
+            215
+          ],
+          [
+            923,
+            242
+          ],
+          [
+            897,
+            258
+          ],
+          [
+            859,
+            263
+          ],
+          [
+            812,
+            258
+          ],
+          [
+            779,
+            249
+          ],
+          [
+            770,
+            222
+          ]
+        ]
+      },
+      {
+        "id": "training_worn_ground",
+        "name": "Đất giẫm võ trường",
+        "kind": "training",
+        "bounds": [
+          736,
+          310,
+          126,
+          100
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            750,
+            320
+          ],
+          [
+            784,
+            310
+          ],
+          [
+            819,
+            315
+          ],
+          [
+            846,
+            321
+          ],
+          [
+            862,
+            343
+          ],
+          [
+            859,
+            377
+          ],
+          [
+            845,
+            405
+          ],
+          [
+            799,
+            410
+          ],
+          [
+            762,
+            398
+          ],
+          [
+            740,
+            380
+          ],
+          [
+            736,
+            346
+          ]
+        ]
+      },
+      {
+        "id": "south_front_court",
+        "name": "Sân chung hai hộ Nam Điền",
+        "kind": "courtyard",
+        "bounds": [
+          222,
+          477,
+          232,
+          65
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            232,
+            483
+          ],
+          [
+            268,
+            478
+          ],
+          [
+            307,
+            482
+          ],
+          [
+            335,
+            477
+          ],
+          [
+            373,
+            479
+          ],
+          [
+            408,
+            480
+          ],
+          [
+            443,
+            488
+          ],
+          [
+            454,
+            510
+          ],
+          [
+            443,
+            535
+          ],
+          [
+            402,
+            541
+          ],
+          [
+            368,
+            534
+          ],
+          [
+            335,
+            542
+          ],
+          [
+            302,
+            536
+          ],
+          [
+            268,
+            541
+          ],
+          [
+            234,
+            530
+          ],
+          [
+            222,
+            508
+          ]
+        ]
+      },
+      {
+        "id": "shrine_stone_court",
+        "name": "Sân đá tĩnh tu",
+        "kind": "shrine",
+        "bounds": [
+          519,
+          456,
+          84,
+          77
+        ],
+        "surface": "stone_wear",
+        "surface_outline": [
+          [
+            531,
+            467
+          ],
+          [
+            548,
+            456
+          ],
+          [
+            573,
+            457
+          ],
+          [
+            596,
+            471
+          ],
+          [
+            603,
+            492
+          ],
+          [
+            592,
+            521
+          ],
+          [
+            570,
+            533
+          ],
+          [
+            545,
+            530
+          ],
+          [
+            526,
+            517
+          ],
+          [
+            519,
+            495
+          ]
+        ]
+      },
+      {
+        "id": "north_rear_steps",
+        "name": "Dấu lối đi trước hai nhà",
+        "kind": "door_yard",
+        "bounds": [
+          228,
+          93,
+          76,
+          31
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            238,
+            96
+          ],
+          [
+            288,
+            93
+          ],
+          [
+            304,
+            109
+          ],
+          [
+            295,
+            121
+          ],
+          [
+            243,
+            124
+          ],
+          [
+            228,
+            112
+          ]
+        ]
+      },
+      {
+        "id": "north_rear_steps_e",
+        "name": "Dấu lối đi nhà Lý",
+        "kind": "door_yard",
+        "bounds": [
+          352,
+          92,
+          82,
+          32
+        ],
+        "surface": "packed_earth",
+        "surface_outline": [
+          [
+            364,
+            93
+          ],
+          [
+            413,
+            92
+          ],
+          [
+            434,
+            108
+          ],
+          [
+            419,
+            122
+          ],
+          [
+            374,
+            124
+          ],
+          [
+            352,
+            111
+          ]
+        ]
+      }
+    ]
   }
 }

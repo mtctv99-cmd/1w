@@ -21,10 +21,14 @@ for(const z of m.zones){
     props:p=>point(p.x,p.y),
     pois:p=>point(p.x,p.y)
    };
-   if(w.landscape){
-     const overlaps=h=>{const [l,t,ww,hh]=h.bounds;return l<=sx+width&&l+ww>=sx&&t<=sy+height&&t+hh>=sy};
-     const expected=w.landscape.habitats.filter(overlaps).map(h=>h.id).sort();
-     const seen=recs.filter(r=>r.category==='field_habitats'&&overlaps(r.data)).map(r=>r.data.id).sort();assert.deepEqual(seen,expected,'exact visible authored biome masks');checks++;
+   // Natural terrain masks sample up to 64px past the visible extent.
+   // Verify both actual polygon categories are resident/deduplicated there.
+   const overlaps=h=>{const [l,t,ww,hh]=h.bounds;return l<=sx+width+64&&l+ww>=sx-64&&t<=sy+height+64&&t+hh>=sy-64};
+   for(const [category,authored] of [['field_habitats',w.landscape?.habitats],['ground_patches',w.design?.ground_patches]]){
+     if(!authored?.length)continue;
+     const expected=authored.filter(overlaps).map(h=>h.id).sort();
+     const seen=recs.filter(r=>r.category===category&&overlaps(r.data)).map(r=>r.data.id).sort();
+     assert.deepEqual(seen,expected,'exact padded visible authored '+category+' masks');checks++;
    }
    for(const category of Object.keys(predicate)){
      const old=w[category].map((p,i)=>({p,i})).filter(({p})=>predicate[category](p)).map(({i})=>i);

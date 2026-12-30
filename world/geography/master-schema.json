@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://1w.local/schema/master-geography-2.json",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","revision","status","source_sha256","bounds","cell_size_macro","width","height","sample_centers","relief_unit","sea_no_data","heights","biome_legend","biomes","rivers","routes","drainage","hierarchy","local_alignment","macro_to_gameplay_scale","new_playable_zones"],
+  "properties":{
+    "schema_version":{"const":2},"revision":{"const":"0.2.0"},"status":{"const":"authored_fictional_macro_candidate"},
+    "source_sha256":{"type":"object","minProperties":3,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{64}$"}},
+    "bounds":{"const":[0,0,12000,8000]},"cell_size_macro":{"const":80},"width":{"const":150},"height":{"const":100},
+    "sample_centers":{"const":true},"relief_unit":{"const":"relative relief index 0..1000, not metres"},"sea_no_data":{"const":-1},
+    "heights":{"type":"array","minItems":15000,"maxItems":15000,"items":{"type":"integer","minimum":-1,"maximum":1000}},
+    "biome_legend":{"type":"array","minItems":11,"maxItems":11,"uniqueItems":true,"items":{"type":"string"}},
+    "biomes":{"type":"array","minItems":15000,"maxItems":15000,"items":{"type":"integer","minimum":0,"maximum":10}},
+    "rivers":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"object","required":["id","points","profile_points_exact","relief","receiver"],"properties":{"id":{"type":"string"},"points":{"type":"array","items":{"$ref":"#/$defs/point"}},"profile_points_exact":{"type":"array","items":{"$ref":"#/$defs/exactPoint"}},"relief":{"type":"array","items":{"type":"integer","minimum":0,"maximum":1000}},"receiver":{"type":"object"}},"additionalProperties":false}},
+    "routes":{"type":"array","items":{"type":"object","required":["id","from","to","mode","points","events","playable"],"properties":{"id":{"type":"string"},"from":{"type":"string"},"to":{"type":"string"},"mode":{"enum":["land_corridor","marine_corridor","unresolved_land_alignment"]},"points":{"type":"array","minItems":2,"items":{"$ref":"#/$defs/point"}},"events":{"type":"array","items":{"type":"object","required":["position_exact","status"],"properties":{"position_exact":{"$ref":"#/$defs/exactPoint"},"status":{"enum":["unresolved_crossing","unresolved_pass_or_alignment"]},"river_id":{"type":"string"},"ridge_id":{"type":"string"}},"oneOf":[{"required":["river_id"]},{"required":["ridge_id"]}],"additionalProperties":false}},"playable":{"const":false}},"additionalProperties":false}},
+    "drainage":{"type":"object","required":["status","legend","catchments","receiver_cell","filled_relief","filled_cell_count","max_fill"],"properties":{"status":{"const":"diagnostic_priority_flood_catchment_not_survey"},"legend":{"type":"array","minItems":6,"maxItems":6},"catchments":{"type":"array","minItems":15000,"maxItems":15000,"items":{"type":"integer","minimum":0,"maximum":5}},"receiver_cell":{"type":"array","minItems":15000,"maxItems":15000,"items":{"type":"integer","minimum":-2,"maximum":14999}},"filled_relief":{"type":"array","minItems":15000,"maxItems":15000,"items":{"type":"integer","minimum":-1,"maximum":1000}},"filled_cell_count":{"type":"integer","minimum":0},"max_fill":{"type":"integer","minimum":0}},"additionalProperties":false},
+    "hierarchy":{"type":"object"},"local_alignment":{"type":"array"},"macro_to_gameplay_scale":{"type":"null"},"new_playable_zones":{"const":[]}
+  },
+  "$defs":{
+    "point":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"integer"}},
+    "exactPoint":{"type":"array","minItems":2,"maxItems":2,"items":{"oneOf":[{"type":"integer"},{"type":"string","pattern":"^-?[0-9]+/[1-9][0-9]*$"}]}}
+  }
+}

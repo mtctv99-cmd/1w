@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const page=fs.readFileSync(new URL('./world-map.html',import.meta.url),'utf8');
+const script=page.match(/<script>([\s\S]*?)<\/script>/)[1];
+new vm.Script(script);
+const master=JSON.parse(script.match(/^const MASTER=(.*);$/m)[1]);
+assert.deepEqual(master,JSON.parse(fs.readFileSync(new URL('../geography/master.json',import.meta.url))));
+assert.equal(master.heights.length,15000);
+assert.equal(master.biomes.length,15000);
+assert.equal(master.routes.length,10);
+assert(!master.routes.some(r=>r.playable));
+assert.deepEqual(master.new_playable_zones,[]);
+assert(page.includes('id="masterToggle"')&&page.includes('id="masterLegend"'));
+assert(script.includes('drawMaster(c,ox,oy,s)')&&script.includes('c.clip(landPath)'));
+assert(script.includes('for(const route of MASTER.routes)'));
+assert(script.includes('masterMode=masterMode==='));
+console.log('PASS: exact embedded master data, compiled actual atlas script, controls and canonical render clipping contract. Browser interaction/render untested here.');

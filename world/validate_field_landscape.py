@@ -5,6 +5,7 @@ Native/WASM tests remain separate, no mocked engine or claims of physical-device
 import json,math
 from collections import deque,Counter
 from pathlib import Path
+from design_field_natural import TRAILS,build_paths,build as build_natural,VEGETATION,DECORATION
 ROOT=Path(__file__).resolve().parents[1]
 
 def read(p):return json.loads((ROOT/p).read_text())
@@ -35,9 +36,17 @@ def validate():
         for m in w[k]:
             p=m.get('loot',{})
             need(p.get('species_id')=='boar' and p.get('classification')=='beast' and p.get('cultivation_rank')==0,'actual ordinary boar profile')
+    elif k=='paths':
+        need(w[k]==build_paths(w,lock[k]),'authored curved trail coverage drift')
     elif k!='props':
         need(w[k]==lock[k],'existing field identity/geometry moved: '+k)
  for p in lock['props']:need(p in w['props'],'legacy prop removed or moved '+p['id'])
+ runtime_lock=read('world/field_natural_runtime_lock.json')
+ need(w['mobs']==runtime_lock['mobs'] and w['pois']==runtime_lock['pois'],'actual runtime creature/loot/POI metadata changed')
+ prop_by_id={p['id']:p for p in w['props']}
+ for foot in runtime_lock['existing_prop_footprints']:
+    p=prop_by_id.get(foot['id']);need(p is not None and {k:p[k] for k in foot}==foot,'existing actual prop footprint moved '+foot['id'])
+
  need(w['macro_position']==[6360,4100] and w['spawn']==[72,416],'field macro/spawn drift')
  z=next(z for z in cat['zones'] if z['id']==w['id']);edge=next(l for l in cat['links'] if l['id']=='thanh_khe_east')
  need(z['exterior_origin_px']==[1024,-135] and edge['global_seam_x']==1024 and edge['corridor_y']==[266,296] and edge['travel_mode']=='walk_seam','actual seamless east link drift')
@@ -54,15 +63,42 @@ def validate():
  need(area==w['width']*w['height'],'unassigned habitat land')
  need(not w['trees'],'generic random tree list retained')
  ids=Counter(p['id'] for p in w['props']);need(all(n==1 for n in ids.values()),'duplicate prop ID')
- vegetation={'tree','pine','bamboo','cherry'};deco={'meadow-clump','meadow-flower-patch','forest-mushrooms','forest-root-edge','forest-rock-cluster'}
+ vegetation=VEGETATION;deco=DECORATION
  for p in w['props']:
-    if not p['id'].startswith('field_biome_'):continue
+    if not p['id'].startswith(('field_biome_','field_natural_')):continue
     point=[p['x'],p['y']];owners=[h for h in hs.values() if inside(point,h['bounds'])];need(len(owners)==1,'plant outside unique habitat')
-    h=owners[0];need(p['id'].startswith('field_biome_'+h['id']+'_'),'prop habitat stable ID mismatch')
-    need(h['kind']!='river_channel' and not any(rect_dist(*point,r)<(13 if p['radius'] else 8) for r in w['paths']),'authored plant/deco blocks route')
+    h=owners[0];prefix='field_natural_' if p['id'].startswith('field_natural_') else 'field_biome_'
+    need(p['id'].startswith(prefix+h['id']+'_'),'prop habitat stable ID mismatch')
+    need(h['kind']!='river_channel','prop anchored in actual water')
+    # Legacy biome trunk feet/radii are preserved. Newly authored colliders must
+    # independently clear both old and curved trail envelopes. Real centerline
+    # movement is checked below for all geometry, including legacy props.
+    if prefix=='field_natural_' and p['radius']>0:
+        need(not any(rect_dist(*point,r)<p['radius']+9 for r in w['paths']+lock['paths']),'new collider blocks reserved trail')
+    elif prefix=='field_natural_':
+        need(not any(rect_dist(*point,r)<8 for r in w['paths']),'new decorative prop on trail')
     if p['kind'] in deco:need(p['radius']==0 and p.get('block_size') is None and p['id'] not in {q['id'] for q in w['pois']},'decorative prop fake resource/collider')
-    else:need(p['kind'] in vegetation and p['radius']>0,'invalid tree species')
+    else:need(p['kind'] in vegetation|{'forest-boulder'} and p['radius']>0,'invalid vegetation or boulder')
     if p.get('art_width'):need((ROOT/'web/assets'/('prop-'+p['kind']+'.png')).is_file(),'missing actual sized asset '+p['kind'])
+ # Authored centerlines are actual continuous clearance routes. Validate every ~2px
+ # (player radius is included by blocked()); first seam point x=0 is outside local
+ # border but continuous exterior authority validates the overlap with town.
+ checked=0
+ for id,kind,width,points in TRAILS:
+    for a,b in zip(points,points[1:]):
+        n=max(1,math.ceil(d(a,b)/2))
+        for j in range(n+1):
+            t=j/n;x=a[0]+(b[0]-a[0])*t;y=a[1]+(b[1]-a[1])*t
+            if x<5:continue
+            need(not blocked(w,x,y),'trail centerline blocked '+id+f' at {x},{y}')
+            checked+=1
+ need(any(p['x']==0 and p['y']==401 and p['h']==30 and p['w']>=120 for p in w['paths']),'field-side seam lane width/height drift')
+ natural,_,_=build_natural(w)
+ need(natural==w,'authored natural field generation drift')
+ need(len(w['props'])>=200,'field visual variation/copse layout missing')
+ new_colliders=sum(p['id'].startswith('field_natural_') and p['radius']>0 for p in w['props'])
+ need(new_colliders>=25,'authored actual copse collider density missing')
+ print(f'PASS natural field {len(TRAILS)} named connected trail centerlines, {checked} exact collision sample points, {new_colliders} new copse/boulder colliders')
  resources={p['id']:p for p in w['pois'] if p['kind'] in ('herb','ore')};mobs={m['id']:m for m in w['mobs']}
  need({a['poi_id'] for a in landscape['resource_habitats']}==set(resources) and len(landscape['resource_habitats'])==len(resources),'resource ownership mismatch')
  for a in landscape['resource_habitats']:

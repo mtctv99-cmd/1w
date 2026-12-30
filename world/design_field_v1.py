@@ -97,7 +97,12 @@ def build(w):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');args=p.parse_args()
-    w=json.loads(FIELD.read_text());candidate,skipped=build(w)
+    w=json.loads(FIELD.read_text())
+    if (w.get("landscape") or {}).get("revision")=="0.8.1-field-natural-v2":
+        # Explicit successor design; never accidentally roll back natural trails/props.
+        from design_field_natural import main as natural_main
+        return natural_main()
+    candidate,skipped=build(w)
     data=(json.dumps(candidate,ensure_ascii=False,indent=2)+'\n').encode()
     if args.check:
         if FIELD.read_bytes()!=data:raise SystemExit('stale field layout')

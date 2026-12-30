@@ -1,0 +1,102 @@
+{
+  "source_method": "OpenAI ImageGen, original texture atlas; source crop, nearest-neighbor resize and narrow opposing edge blending only",
+  "source_dimensions": [
+    1254,
+    1254
+  ],
+  "source_sha256": "cbdb50b95cbfaf1e7611897a6594d6efe7cda6004f00320a182076935a583cf3",
+  "assets": [
+    {
+      "id": "natural-grass",
+      "file": "terrain/natural-grass.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "alpha": false,
+      "source": "art/source/natural-terrain/terrain-natural-atlas.png",
+      "source_rect_xyxy": [
+        18,
+        18,
+        609,
+        609
+      ],
+      "sha256": "0430875c7b69e4fba2775e7fe6dcb59d4bd63cfd247ddc8214d0fa2d80151bb4",
+      "world_repeat_px": 128,
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "rendering": "nearest-neighbor",
+      "collision": "None; texture overlay only",
+      "approval_status": "authored isolated candidate"
+    },
+    {
+      "id": "natural-meadow",
+      "file": "terrain/natural-meadow.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "alpha": false,
+      "source": "art/source/natural-terrain/terrain-natural-atlas.png",
+      "source_rect_xyxy": [
+        645,
+        18,
+        1236,
+        609
+      ],
+      "sha256": "72cbb3a464678f51ef1be7abdddf79d5e29d64b82fc0fa6b8919481c8b133d6e",
+      "world_repeat_px": 128,
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "rendering": "nearest-neighbor",
+      "collision": "None; texture overlay only",
+      "approval_status": "authored isolated candidate"
+    },
+    {
+      "id": "natural-forest",
+      "file": "terrain/natural-forest.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "alpha": false,
+      "source": "art/source/natural-terrain/terrain-natural-atlas.png",
+      "source_rect_xyxy": [
+        18,
+        645,
+        609,
+        1236
+      ],
+      "sha256": "ae6bbe6ec824d6cbc253e0f98009c511cf29bae823f10bd1c4cca149674c795a",
+      "world_repeat_px": 128,
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "rendering": "nearest-neighbor",
+      "collision": "None; texture overlay only",
+      "approval_status": "authored isolated candidate"
+    },
+    {
+      "id": "natural-earth",
+      "file": "terrain/natural-earth.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "alpha": false,
+      "source": "art/source/natural-terrain/terrain-natural-atlas.png",
+      "source_rect_xyxy": [
+        645,
+        645,
+        1236,
+        1236
+      ],
+      "sha256": "1a442a5441ee5c626d6be9ca7f1cb8b83b39925195afa675332006f25a33a33d",
+      "world_repeat_px": 128,
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "rendering": "nearest-neighbor",
+      "collision": "None; texture overlay only",
+      "approval_status": "authored isolated candidate"
+    }
+  ]
+}

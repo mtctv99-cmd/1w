@@ -74,6 +74,70 @@
       "sha256": "ede0a60068e72d2df935dedc3b37581d53c6a13f739438fe8f3f491f105d48f6",
       "status": "authored_candidate",
       "collision": "none_decorative"
+    },
+    {
+      "asset_id": "forest-pine",
+      "runtime_path": "web/assets/prop-forest-pine.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-pine",
+      "sha256": "328e15c808bb654d1240101943e4396b89eee8c6d370a1aa2ec6332082f30475",
+      "status": "authored_natural_candidate",
+      "collision": "authored_geometry"
+    },
+    {
+      "asset_id": "forest-broadleaf",
+      "runtime_path": "web/assets/prop-forest-broadleaf.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-broadleaf",
+      "sha256": "14b878edb7777e8cd51d4e49ec1f8c804be3abcac08ce88004e8f6363b9ce195",
+      "status": "authored_natural_candidate",
+      "collision": "authored_geometry"
+    },
+    {
+      "asset_id": "forest-pine-cluster",
+      "runtime_path": "web/assets/prop-forest-pine-cluster.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-pine-cluster",
+      "sha256": "b4a7c922da79adbdc820ec73bdae46ff2e72430f4f0dbff70f5246b2edafe4b5",
+      "status": "authored_natural_candidate",
+      "collision": "authored_geometry"
+    },
+    {
+      "asset_id": "forest-tree-cluster",
+      "runtime_path": "web/assets/prop-forest-tree-cluster.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-tree-cluster",
+      "sha256": "083bf80c8e11e082c2b79ba3cb55af46b271e66bab7a4bc238b8463b199e31d9",
+      "status": "authored_natural_candidate",
+      "collision": "authored_geometry"
+    },
+    {
+      "asset_id": "forest-boulder",
+      "runtime_path": "web/assets/prop-forest-boulder.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-boulder",
+      "sha256": "5d460c7268935d52664ce25d9bcb856f7e752e3b57164d6541770548251bcac6",
+      "status": "authored_natural_candidate",
+      "collision": "authored_geometry"
+    },
+    {
+      "asset_id": "forest-leaf-cover",
+      "runtime_path": "web/assets/prop-forest-leaf-cover.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-leaf-cover",
+      "sha256": "84ba7f34474215031902558937f11515fcfcaa9632cbb1cee96df3a949d729aa",
+      "status": "authored_natural_candidate",
+      "collision": "none_decorative"
+    },
+    {
+      "asset_id": "forest-scree-patch",
+      "runtime_path": "web/assets/prop-forest-scree-patch.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-scree-patch",
+      "sha256": "39e6907e20590170cff4eb6d539b081809ab6c5465de3d674d1c73669da5e4b0",
+      "status": "authored_natural_candidate",
+      "collision": "none_decorative"
+    },
+    {
+      "asset_id": "forest-riverbank",
+      "runtime_path": "web/assets/prop-forest-riverbank.png",
+      "source_asset": "art/source/forest-meadow/manifest.json#forest-riverbank",
+      "sha256": "7cbc75975230bd5132892fc07800688e95260d6672241602627968fcb41f415f",
+      "status": "authored_natural_candidate",
+      "collision": "none_decorative"
     }
   ]
 }

@@ -138,6 +138,32 @@ pub struct VillageEconomySites {
     pub farmer_id:String,
     pub cook_id:String,
 }
+#[derive(Debug,Clone,Serialize,Deserialize)]
+pub struct VillageGroundPatch {
+    pub id:String,
+    pub name:String,
+    pub kind:String,
+    pub bounds:[f32;4],
+    pub surface:String,
+    pub surface_outline:Vec<[f32;2]>,
+}
+impl VillageGroundPatch {
+    /// Exact authored polygon; AABB only accelerates culling and lookup.
+    pub fn contains(&self,x:f32,y:f32)->bool{
+        let [bx,by,w,h]=self.bounds;
+        if x<bx||y<by||x>bx+w||y>by+h{return false}
+        let p=&self.surface_outline;
+        let mut inside=false;
+        for i in 0..p.len(){
+            let [ax,ay]=p[i];let [cx,cy]=p[(i+1)%p.len()];
+            // Points on edges count as part of ground, consistently at chunk seams.
+            let cross=(x-ax)*(cy-ay)-(y-ay)*(cx-ax);
+            if cross.abs()<0.001&&x>=ax.min(cx)&&x<=ax.max(cx)&&y>=ay.min(cy)&&y<=ay.max(cy){return true;}
+            if (ay>y)!=(cy>y) && x < (cx-ax)*(y-ay)/(cy-ay)+ax{inside=!inside;}
+        }
+        inside
+    }
+}
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VillageDesign {
     pub status: String,
@@ -148,6 +174,8 @@ pub struct VillageDesign {
     pub districts: Vec<VillageDistrict>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub economy_sites: Option<VillageEconomySites>,
+    #[serde(default,skip_serializing_if="Vec::is_empty")]
+    pub ground_patches:Vec<VillageGroundPatch>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct InteriorFloor {
@@ -198,6 +226,7 @@ impl World {
         let world: Self = serde_json::from_str(json).expect("valid world content");
         assert_eq!(world.id, id, "world content ID must match registry");
         world.validate_habitats();
+        world.validate_ground_patches();
         for m in &world.mobs {
             if m.kind=="dummy" {assert!(m.loot.is_none(),"training dummy never has loot");}
             if let Some(p)=&m.loot {
@@ -220,6 +249,34 @@ impl World {
         }
     }
     // Local habitat placement is authoritative, not an independently painted map.
+    /// Terrain textures do not determine collision or create resources.
+    /// Ground patches are validated local polygons; exact real resource
+    /// habitats/lot ownership remain authoritative separately.
+    pub fn validate_ground_patches(&self) {
+        let Some(d)=&self.design else{return};
+        if d.ground_patches.is_empty(){return}
+        let mut ids=std::collections::BTreeSet::new();
+        for p in &d.ground_patches{
+            let [x,y,w,h]=p.bounds;
+            assert!(ids.insert(&p.id)&&w>0.&&h>0.&&x>=0.&&y>=0.&&x+w<=self.width&&y+h<=self.height,"invalid ground patch {}",p.id);
+            assert!(matches!(p.surface.as_str(),"grass"|"meadow"|"forest_floor"|"rocky_ground"|"riparian_grass"|"shrine_ground"|"packed_earth"|"stone_wear"|"water"),"unknown surface {}",p.surface);
+            assert!(p.surface_outline.len()>=3&&p.surface_outline.iter().all(|a| a[0].is_finite()&&a[1].is_finite()&&a[0]>=x&&a[0]<=x+w&&a[1]>=y&&a[1]<=y+h),"invalid outline {}",p.id);
+            let area=p.surface_outline.iter().enumerate().map(|(i,a)|{let b=p.surface_outline[(i+1)%p.surface_outline.len()];a[0]*b[1]-a[1]*b[0]}).sum::<f32>().abs()/2.;
+            assert!(area>4.,"degenerate natural patch {}",p.id);
+        }
+        for p in self.pois.iter().filter(|p|matches!(p.kind.as_str(),"ore"|"herb")){
+            let Some(lot)=d.lots.iter().find(|l|Some(&l.id)==p.habitat_lot_id.as_ref()) else{continue};
+            let surface=match lot.habitat.as_deref(){
+                Some("rocky_outcrop")=>Some("rocky_ground"),
+                Some("woodland_herbs")=>Some("forest_floor"),
+                Some("riparian_herbs")=>Some("riparian_grass"),
+                _=>None,
+            };
+            if let Some(surface)=surface {
+                assert!(d.ground_patches.iter().any(|g|g.kind=="habitat"&&g.surface==surface&&g.contains(p.x,p.y)),"resource {} lacks actual matching authored natural surface",p.id);
+            }
+        }
+    }
     pub fn validate_habitats(&self) {
         let Some(design)=&self.design else{return};
         if design.economy_sites.is_none(){return} // Backward-compatible authored maps.
@@ -301,14 +358,20 @@ impl World {
                 })
     }
     pub fn npc_walk_cost(&self, x: f32, y: f32) -> u32 {
-        let Some(design) = &self.design else { return 1; };
+        if self.design.is_none()&&self.landscape.is_none(){return 1;}
         if self.paths.iter().any(|p| x >= p.x && x <= p.x+p.w && y >= p.y && y <= p.y+p.h) {
             return 1;
         }
+        if let Some(landscape)=&self.landscape {
+            return landscape.habitats.iter().find(|h|{let [hx,hy,hw,hh]=h.bounds;x>=hx&&y>=hy&&x<=hx+hw&&y<=hy+hh})
+                .map_or(3,|h|if matches!(h.kind.as_str(),"entry_meadow"|"open_meadow"|"shrine_clearing"){2}else{3});
+        }
+        let Some(design)=&self.design else{return 1;};
         if design.lots.iter().any(|p| {
             let [lx,ly,lw,lh] = p.bounds;
             matches!(p.kind.as_str(), "crop" | "orchard" | "ridge") && x >= lx && x <= lx+lw && y >= ly && y <= ly+lh
         }) { return 6; }
+        if design.ground_patches.iter().any(|p|matches!(p.surface.as_str(),"packed_earth"|"stone_wear")&&p.contains(x,y)){return 1;}
         3
     }
     pub fn nearby(&self, x: f32, y: f32, kind: Option<&str>, range: f32) -> Option<&Poi> {

@@ -54,7 +54,7 @@ impl FieldLandscape {
                 assert!(h.kind=="rocky_edge"&&near(&["rock","forest-rock-cluster"],48.),"ore must have an actual nearby rocky habitat: {}",p.id);
             } else {
                 match h.kind.as_str(){
-                    "forest"=>assert!(near(&["tree","pine","bamboo","cherry"],56.),"forest herb lacks authored grove: {}",p.id),
+                    "forest"=>assert!(near(&["tree","pine","bamboo","cherry","forest-pine","forest-broadleaf","forest-pine-cluster","forest-tree-cluster"],56.),"forest herb lacks authored grove: {}",p.id),
                     "riverbank"=>assert!(p.x<w.river.x || p.x>w.river.x+w.river.width,"bank herb must be outside water"),
                     _=>panic!("herb habitat not suitable: {}",p.id)
                 }

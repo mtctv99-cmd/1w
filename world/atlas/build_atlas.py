@@ -6,6 +6,8 @@ world_source=p/'../../content/world-layout.json'
 catalog_source=p/'../../content/world-catalog.json'
 world=json.loads(world_source.read_text())
 catalog=json.loads(catalog_source.read_text())
+master=json.loads((p/'../geography/master.json').read_text())
+assert master['source_sha256']['world/world-layout.json']==hashlib.sha256(world_source.read_bytes()).hexdigest()
 assert json.loads((p/'world-layout.json').read_text())==world
 assert json.loads((p/'world-catalog.json').read_text())==catalog
 assert world['coordinate_system']['bounds']==[0,0,12000,8000]
@@ -14,6 +16,7 @@ assert catalog['realm_id']==world['id']
 tile_dir=p/'atlas-tiles'
 tiles=json.loads((tile_dir/'manifest.json').read_text())
 assert tiles['world_sha256']==hashlib.sha256(world_source.read_bytes()).hexdigest()
+assert tiles['master_sha256']==hashlib.sha256((p/'../geography/master.json').read_bytes()).hexdigest()
 assert tiles['generated_source_sha256']==hashlib.sha256((p/'terrain-textures-source.png').read_bytes()).hexdigest()
 assert tiles['bounds']==world['coordinate_system']['bounds']
 for level in tiles['levels']:
@@ -23,7 +26,7 @@ for level in tiles['levels']:
 loader=(p/'tile-layer.mjs').read_text().replace('export function ', 'function ').replace('export class ', 'class ')
 const=lambda n,v:f'const {n}={json.dumps(v,ensure_ascii=False,separators=(",",":"))};\n'
 geometry=(p/'atlas-geometry.js').read_text()
-script=const('WORLD',world)+const('CATALOG',catalog)+const('TILES',tiles)+loader+'\n'+'// GEOMETRY_START\n'+geometry+'// GEOMETRY_END\n'+(p/'atlas-render.js').read_text()+(p/'atlas-interaction.js').read_text()
+script=const('WORLD',world)+const('CATALOG',catalog)+const('TILES',tiles)+const('MASTER',master)+loader+'\n'+'// GEOMETRY_START\n'+geometry+'// GEOMETRY_END\n'+(p/'atlas-render.js').read_text()+(p/'atlas-interaction.js').read_text()
 prefix=(p/'template-prefix.html').read_text()
 for name in ('button','button-active','frame-panel','title'):
     embedded=base64.b64encode((p/'ui'/f'{name}.png').read_bytes()).decode('ascii')

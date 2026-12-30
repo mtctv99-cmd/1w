@@ -19,9 +19,10 @@ def distance(p,poly):
         out=min(out,math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vy))
     return out
 
-p=argparse.ArgumentParser();p.add_argument("--world",required=True,type=Path);p.add_argument("--art",required=True,type=Path);p.add_argument("--out",required=True,type=Path);p.add_argument("--qa-dir",type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument("--world",required=True,type=Path);p.add_argument("--art",required=True,type=Path);p.add_argument("--master",required=True,type=Path);p.add_argument("--out",required=True,type=Path);p.add_argument("--qa-dir",type=Path);a=p.parse_args()
 m=json.loads((a.out/"manifest.json").read_text());world=json.loads(a.world.read_text())
 assert m["world_sha256"]==digest(a.world) and m["generated_source_sha256"]==digest(a.art)
+assert m["master_sha256"]==digest(a.master)
 assert m["bounds"]==world["coordinate_system"]["bounds"]
 x0,y0,x1,y1=m["bounds"];polys=[world["continent"]["coastline"],*[i["polygon"] for i in world["islands"]]]
 g=m["gutter"];samples=seams=tiles=0

@@ -1,3 +1,4 @@
+import { TerrainLayerPainter, terrainMask, baseGrassMask, extendRoadShape, HABITAT_MASK, EARTH_MASK, ROAD_SHOULDER_MASK, ROAD_CORE_MASK, terrainNoise } from "./natural-terrain.js";
 import { localGroundTarget, renderedGround, describeLoot, describeCorpse, lootAsset, potentialLabels, storageNames, canAllocate, } from "./combat-loot-ui.js";
 import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
 import { WorldLighting, lightAt, formatWorldClock } from "./day-night.js";
@@ -35,6 +36,8 @@ const mini = $("mini"), mc = mini.getContext("2d");
 const portrait = $("portrait"), pc = portrait.getContext("2d");
 // Terrain canvases are allocated only for fetched, resident chunks.
 const groundCache = new Map();
+let groundBuildCount = 0, groundBuildLastMs = 0, groundBuildMaxMs = 0; // QA only
+const recentFrameMs = [];
 let miniDirty = true;
 const stream = new PlaneStream(new URL("chunks/", location.href), 24, 4, () => { miniDirty = true; });
 const chunkKey = globalChunkKey;
@@ -73,6 +76,14 @@ const sceneAssetNames = new Set([
     "prop-forest-mushrooms",
     "prop-forest-root-edge",
     "prop-forest-rock-cluster",
+    "prop-forest-pine",
+    "prop-forest-broadleaf",
+    "prop-forest-pine-cluster",
+    "prop-forest-tree-cluster",
+    "prop-forest-boulder",
+    "prop-forest-leaf-cover",
+    "prop-forest-scree-patch",
+    "prop-forest-riverbank",
     "prop-tree",
     "prop-pine",
     "prop-cherry",
@@ -219,6 +230,10 @@ const townTerrainFiles = {
     rock: "rock",
     bank: "riverbank",
     falls: "waterfall",
+    naturalGrass: "natural-grass",
+    naturalMeadow: "natural-meadow",
+    naturalForest: "natural-forest",
+    naturalEarth: "natural-earth",
 };
 const townTerrain = {};
 let townTerrainStarted = false;
@@ -319,81 +334,104 @@ function texturedGround(c, texture, areas, pad = 0) {
         c.fillRect(a.x - pad, a.y - pad, a.w + 2 * pad, a.h + 2 * pad);
     c.restore();
 }
-const fieldSurfaceFiles = { meadow: "meadow", forest_floor: "forest-floor", rocky_ground: "scree", riparian_grass: "forest-edge" };
+const fieldSurfaceFiles = { rocky_ground: "scree", riparian_grass: "forest-edge" };
 const fieldSurfaces = {};
-function fieldSurfacePattern(c, key, origin) {
+function fieldSurfaceImage(key) {
     let im = fieldSurfaces[key];
     if (!im) {
         im = new Image();
         fieldSurfaces[key] = im;
-        im.addEventListener("load", () => { if (stream.zones.some(z => z.zone_id === "thanh_khe_ngoai_vuc"))
+        im.addEventListener("load", () => { if (stream.zones.some(z => z.space_id))
             releaseGround(); }, { once: true });
         im.src = `assets/biome/${fieldSurfaceFiles[key]}.png`;
     }
-    if (!im.complete || !im.naturalWidth)
-        return null;
-    const pattern = c.createPattern(im, "repeat");
-    if (pattern)
-        pattern.setTransform(new DOMMatrix().translate(-origin[0], -origin[1]).scale(64 / im.naturalWidth, 64 / im.naturalHeight));
-    return pattern;
+    return im;
 }
-function drawFieldHabitat(c, habitat, origin) {
-    // Authored AABB is authoritative for habitat ownership; polygon is only
-    // clipped art. Never infer collisions or harvestable resources from texture.
-    if (habitat.surface === "grass" || habitat.surface === "water")
-        return;
-    const [x, y, w, h] = habitat.bounds;
-    const pattern = habitat.surface === "shrine_ground" ? terrainPattern(c, "earth", 48, origin) :
-        fieldSurfacePattern(c, habitat.surface, origin);
-    if (!pattern)
-        return;
-    c.save();
-    c.beginPath();
-    if (habitat.surface_outline?.length) {
-        habitat.surface_outline.forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py));
-        c.closePath();
+const naturalTerrainPainter = new TerrainLayerPainter();
+const surfaceOrder = ["meadow", "riparian_grass", "forest_floor", "rocky_ground", "shrine_ground", "packed_earth", "stone_wear"];
+function naturalSurfaceArt(surface) {
+    switch (surface) {
+        case "meadow": return { image: townTerrain.naturalMeadow, repeat: 128, opacity: .72 };
+        case "forest_floor": return { image: townTerrain.naturalForest, repeat: 128, opacity: .92 };
+        case "rocky_ground": return { image: fieldSurfaceImage("rocky_ground"), repeat: 64, opacity: .74 };
+        case "riparian_grass": return { image: townTerrain.naturalMeadow, repeat: 128, opacity: .78 };
+        case "shrine_ground": return { image: townTerrain.naturalEarth, repeat: 128, opacity: .68 };
+        case "packed_earth": return { image: townTerrain.naturalEarth, repeat: 128, opacity: .84 };
+        case "stone_wear": return { image: townTerrain.stone, repeat: 64, opacity: .76 };
+        default: return null;
     }
-    else
-        c.rect(x, y, w, h);
-    c.clip();
-    c.fillStyle = pattern;
-    // Layered generated textures share global tile phase and the underlying
-    // approved grass. Roads and actual river geometry render on top.
-    c.globalAlpha = habitat.surface === "riparian_grass" ? .58 : habitat.surface === "shrine_ground" ? .60 : .94;
-    c.fillRect(x, y, w, h);
-    c.restore();
 }
 function drawOutdoorTerrain(bc, chunk, paths, world, origin) {
-    const grass = terrainPattern(bc, "grass", 64, origin);
-    const earth = terrainPattern(bc, "earth", 48, origin);
+    const grass = terrainPattern(bc, "naturalGrass", 128, origin);
+    const earth = terrainPattern(bc, "naturalEarth", 128, origin);
     const stone = terrainPattern(bc, "stone", 64, origin);
     const water = terrainPattern(bc, "water", 64, origin);
     if (!grass || !earth || !stone || !water)
         return;
+    const rect = chunk.bounds_px;
     bc.fillStyle = grass;
-    bc.fillRect(0, 0, world.width, world.height);
-    // Only actual streamed field habitats contribute biome textures; no full
-    // zone preload and no procedural decorative terrain.
-    for (const field of chunk.records.filter(r => r.category === "field_habitats").sort((a, b) => a.source_ordinal - b.source_ordinal).map(r => r.data))
-        drawFieldHabitat(bc, field, origin);
-    // Lots authored in zone content drive visible ground independently of rendering code.
+    bc.fillRect(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]);
+    // Broad natural variation using two actual generated grass PNGs. Global
+    // coordinates mean neighboring owners/chunks never restart texture phase.
+    naturalTerrainPainter.draw(bc, townTerrain.naturalMeadow, 128, rect, origin, baseGrassMask(rect, origin));
+    // Same material polygons are unioned before feathering; authored bounds and
+    // outlines remain intact, no visual coverage affects simulation/collision.
+    const groups = new Map();
+    for (const record of chunk.records)
+        if (record.category === "field_habitats" || record.category === "ground_patches") {
+            const h = record.data;
+            if (!surfaceOrder.includes(h.surface))
+                continue;
+            const shapes = groups.get(h.surface) ?? [];
+            shapes.push({ bounds: h.bounds, outline: h.surface_outline });
+            groups.set(h.surface, shapes);
+        }
+    for (const surface of surfaceOrder) {
+        const shapes = groups.get(surface), art = naturalSurfaceArt(surface);
+        if (!shapes?.length || !art || !art.image.complete || !art.image.naturalWidth)
+            continue;
+        naturalTerrainPainter.draw(bc, art.image, art.repeat, rect, origin, terrainMask(rect, origin, shapes, { ...HABITAT_MASK, opacity: art.opacity, salt: 17 + surfaceOrder.indexOf(surface) * 11 }));
+    }
+    // Functional lots remain authored and crop tiles retain the cultivated
+    // geometry. Non-crop surfaces use a smaller rough natural transition.
     for (const lot of chunk.records.filter(r => r.category === "lots").sort((a, b) => a.source_ordinal - b.source_ordinal).map(r => r.data)) {
         if (!lot.surface)
             continue;
-        const [x, y, w, h] = lot.bounds;
+        const [x, y, w, h] = lot.bounds, shape = { bounds: lot.bounds };
         if (isVillageSurface(lot.surface)) {
-            texturedGround(bc, earth, [{ x, y, w, h, kind: lot.kind }]);
+            naturalTerrainPainter.draw(bc, townTerrain.naturalEarth, 128, rect, origin, terrainMask(rect, origin, [shape], EARTH_MASK));
             villagePatch(bc, lot);
         }
         else {
-            texturedGround(bc, terrainPattern(bc, lot.surface, 48, origin), [{ x, y, w, h, kind: lot.kind }]);
+            const natural = naturalSurfaceArt(lot.surface);
+            if (natural) {
+                naturalTerrainPainter.draw(bc, natural.image, natural.repeat, rect, origin, terrainMask(rect, origin, [shape], { ...HABITAT_MASK, opacity: natural.opacity }));
+            }
+            else if (lot.surface !== "grass" && townTerrain[lot.surface]) {
+                const key = lot.surface === "earth" ? "naturalEarth" : lot.surface;
+                naturalTerrainPainter.draw(bc, townTerrain[key], key === "naturalEarth" ? 128 : 64, rect, origin, terrainMask(rect, origin, [shape], EARTH_MASK));
+            }
         }
     }
-    const paved = paths.filter((p) => p.kind !== "dirt");
-    const dirt = paths.filter((p) => p.kind === "dirt");
-    texturedGround(bc, earth, paved, 4);
-    texturedGround(bc, earth, dirt);
-    texturedGround(bc, stone, paved);
+    // Damp grass close to the true water boundary. The river itself and bridges
+    // are still drawn from exact Rust-authored geometry, never the alpha mask.
+    const river = chunk.river;
+    if (river.width > 0) {
+        const shore = [
+            { bounds: [river.x - 17, 0, 17, world.height] },
+            { bounds: [river.x + river.width, 0, 17, world.height] },
+        ];
+        naturalTerrainPainter.draw(bc, townTerrain.naturalMeadow, 128, rect, origin, terrainMask(rect, origin, shore, { ...EARTH_MASK, inner: 5, outer: 9, roughness: 4, opacity: .76, salt: 61 }));
+    }
+    // Union connected authored trail rectangles, rather than displaying the
+    // rectangle boundary of every segment. Neighboring owner seam ends are
+    // padded only in the mask (not walkability/navigation).
+    const road = (p) => extendRoadShape({ bounds: [p.x, p.y, p.w, p.h] }, world.width, world.height);
+    const paved = paths.filter(p => p.kind !== "dirt").map(road), dirt = paths.filter(p => p.kind === "dirt").map(road);
+    const all = [...paved, ...dirt];
+    naturalTerrainPainter.draw(bc, townTerrain.naturalEarth, 128, rect, origin, terrainMask(rect, origin, all, ROAD_SHOULDER_MASK));
+    naturalTerrainPainter.draw(bc, townTerrain.naturalEarth, 128, rect, origin, terrainMask(rect, origin, dirt, ROAD_CORE_MASK));
+    naturalTerrainPainter.draw(bc, townTerrain.stone, 64, rect, origin, terrainMask(rect, origin, paved, ROAD_CORE_MASK));
     const { x, width, bridges } = chunk.river;
     // Shore overlays stay close to the true river footprint. Draw over
     // land/paths first, then restore the exact open surface at both bridges.
@@ -405,12 +443,16 @@ function drawOutdoorTerrain(bc, chunk, paths, world, origin) {
         bc.rect(x - 5, 0, width + 10, world.height);
         bc.clip();
         const step = 34;
-        for (let y = Math.max(-8, Math.floor((chunk.bounds_px[1] - 60 + 8) / step) * step - 8); y <= chunk.bounds_px[3] + 60; y += step) {
-            if (bridges.some(([lo, hi]) => y > lo - 8 && y - 52 < hi + 9))
+        const first = Math.floor((chunk.bounds_px[1] + origin[1] - 68) / step) * step;
+        for (let gy = first; gy <= chunk.bounds_px[3] + origin[1] + 68; gy += step) {
+            const y = gy - origin[1] + Math.round((terrainNoise(gy, origin[0], 39, 81) - .5) * 8);
+            if (y < -12 || y > world.height + 58 || bridges.some(([lo, hi]) => y > lo - 8 && y - 52 < hi + 9))
                 continue;
-            const offset = Math.floor(y / step) % 3;
-            terrainFoot(bc, "bank", x + offset, y, 26, true);
-            terrainFoot(bc, "bank", x + width - offset, y + 8, 26);
+            const offset = Math.round(terrainNoise(gy, origin[0], 23, 82) * 3);
+            const leftW = 20 + Math.round(terrainNoise(gy, origin[0], 41, 83) * 8);
+            const rightW = 20 + Math.round(terrainNoise(gy, origin[0], 41, 84) * 8);
+            terrainFoot(bc, "bank", x + offset, y, leftW, true);
+            terrainFoot(bc, "bank", x + width - offset, y + 7, rightW);
         }
         // Waterfall artwork is clipped to the collision river. Its position and
         // footprint come from the authored terrain feature rather than magic y.
@@ -536,7 +578,7 @@ function drawChunkGround(chunk) {
     }
     // On a cold direct field reload, wait for the same generated outdoor
     // textures; no temporary procedural checkerboard or fake decorative terrain.
-    if (zone.zone_id === "thanh_khe_ngoai_vuc") {
+    if (zone.space_id) {
         fill(bc, left, top, right - left, bottom - top, "#303b34");
         return canvas;
     }
@@ -668,7 +710,11 @@ function groundFor(chunk) {
     const k = chunkKey(chunk);
     let canvas = groundCache.get(k);
     if (!canvas) {
+        const started = performance.now();
         canvas = drawChunkGround(chunk);
+        groundBuildLastMs = performance.now() - started;
+        groundBuildMaxMs = Math.max(groundBuildMaxMs, groundBuildLastMs);
+        groundBuildCount++;
         groundCache.set(k, canvas);
         miniDirty = true;
     }
@@ -1174,7 +1220,13 @@ function hideLegacySeamAnchor(p) {
 function render(t) {
     now = t;
     reportFps(t);
-    let dt = Math.min(0.06, (t - lastFrame) / 1000 || 0.016);
+    const frameMs = t - lastFrame;
+    if (frameMs > 0 && frameMs < 1000) {
+        recentFrameMs.push(frameMs);
+        if (recentFrameMs.length > 120)
+            recentFrameMs.shift();
+    }
+    let dt = Math.min(0.06, frameMs / 1000 || 0.016);
     lastFrame = t;
     if (ready && !zoneLoading && state) {
         const [gx, gy] = playerGlobal();
@@ -1227,6 +1279,14 @@ function render(t) {
         cv.dataset.chunkBytes = String(stream.bytes);
         cv.dataset.chunkCanvases = String(groundCache.size);
         cv.dataset.chunkCanvasBytes = String(Array.from(groundCache.values()).reduce((sum, c) => sum + c.width * c.height * 4, 0));
+        cv.dataset.groundBuildCount = String(groundBuildCount);
+        cv.dataset.groundBuildLastMs = groundBuildLastMs.toFixed(2);
+        cv.dataset.groundBuildMaxMs = groundBuildMaxMs.toFixed(2);
+        // Rolling actual RAF p95, bounded and recomputed with the normal UI tick.
+        if (t - lastUI > 100 && recentFrameMs.length) {
+            const sorted = [...recentFrameMs].sort((a, b) => a - b);
+            cv.dataset.frameP95Ms = sorted[Math.ceil(sorted.length * .95) - 1].toFixed(2);
+        }
         cv.dataset.chunkEvictions = String(stream.evictions);
         cv.dataset.chunkMissing = String(visibleEntries.length - visibleChunks.length);
         cv.dataset.fieldHabitats = String(new Set(visibleRecords.filter(r => r.category === "field_habitats").map(r => r.id)).size);
@@ -2033,7 +2093,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
     mini.title = "Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-    document.title = `1W Alpha 0.8.0 · ${world.name}`;
+    document.title = `1W Alpha 0.9.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {

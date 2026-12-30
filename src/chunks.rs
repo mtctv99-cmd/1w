@@ -148,6 +148,7 @@ mod tests {
                 design.road_graph.clear();
                 design.lots.clear();
                 design.districts.clear();
+                design.ground_patches.clear();
             }
             subset.river = serde_json::from_value(c["river"].clone()).unwrap();
             subset.interior = serde_json::from_value(c["interior"].clone()).unwrap();
@@ -177,6 +178,7 @@ mod tests {
                         .unwrap()
                         .districts
                         .push(serde_json::from_value(r["data"].clone()).unwrap()),
+                    "ground_patches" => subset.design.as_mut().unwrap().ground_patches.push(serde_json::from_value(r["data"].clone()).unwrap()),
                     "trees" => subset
                         .trees
                         .push(serde_json::from_value(r["data"].clone()).unwrap()),

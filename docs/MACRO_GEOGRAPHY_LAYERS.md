@@ -2,6 +2,8 @@
 
 **Trạng thái 30-12-2026:** candidate dữ liệu/validator dựa trên Alpha 0.6.1. Chưa tạo vùng gameplay mới, chưa có heightmap khảo sát, chưa đổi atlas/runtime đang chạy. Dữ liệu hỗ trợ kế hoạch địa lý cố định, mở rộng có kiểm chứng. Chủ dự án yêu cầu macro Nhân Giới rộng và zoom tới từng cấp, xem đường đi, cao độ, núi/sông/cây cối; chỉ xây vùng chơi theo quá trình triển khai, không sinh toàn bộ Nhân Giới trong RAM.
 
+> V2 thêm quy hoạch địa hình hư cấu/cao độ tương đối, thảm phủ và corridor theo lưới trong [MASTER_GEOGRAPHY_V2.md](MASTER_GEOGRAPHY_V2.md); thông tin surveyed/actual của V1 vẫn chưa thay đổi.
+
 ## 1. Phân biệt các loại bản đồ
 
 | Cấp | Dữ liệu đang có | Biểu diễn hợp lệ | Cần bổ sung trước khi coi là chi tiết thật |

@@ -64,7 +64,9 @@ export class TileLayer{
     });
     while(this.active<this.concurrency&&this.queue.length){
       const item=this.queue.shift();item.state="loading";this.active++;
-      fetch(new URL(item.meta.path,this.base),{cache:"force-cache"})
+      // Content revision prevents stale persistent HTTP cache after art-only rebuild.
+      const url=new URL(item.meta.path,this.base);url.searchParams.set("v",item.meta.sha256);
+      fetch(url,{cache:"force-cache"})
         .then(r=>{if(!r.ok)throw Error(String(r.status));return r.blob();})
         .then(b=>createImageBitmap(b))
         .then(img=>{

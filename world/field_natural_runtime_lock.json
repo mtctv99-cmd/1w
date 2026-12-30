@@ -1,0 +1,778 @@
+{
+  "base": "alpha0.8.0",
+  "mobs": [
+    {
+      "id": "field_boar_river",
+      "name": "Sơn Trư",
+      "kind": "boar",
+      "x": 720,
+      "y": 440,
+      "max_hp": 60,
+      "loot": {
+        "species_id": "boar",
+        "classification": "beast",
+        "cultivation_rank": 0,
+        "carried": {
+          "stacks": {
+            "spirit_stone": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "field_boar_east",
+      "name": "Sơn Trư · trưởng thành",
+      "kind": "boar",
+      "x": 1050,
+      "y": 568,
+      "max_hp": 85,
+      "loot": {
+        "species_id": "boar",
+        "classification": "beast",
+        "cultivation_rank": 0,
+        "carried": {
+          "stacks": {}
+        }
+      }
+    }
+  ],
+  "pois": [
+    {
+      "id": "field_west_gate",
+      "name": "Lối về · Thanh Khê Thôn",
+      "kind": "gate",
+      "x": 25,
+      "y": 416,
+      "description": "Trở về Thanh Khê Thôn để luyện đan, luyện khí và giao dịch.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        955,
+        281
+      ]
+    },
+    {
+      "id": "field_altar",
+      "name": "Tĩnh Mộc Đài",
+      "kind": "altar",
+      "x": 224,
+      "y": 304,
+      "description": "Linh khí rừng trúc hội tụ. Một nơi tĩnh tu cách xa yêu thú."
+    },
+    {
+      "id": "field_herb_west",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 160,
+      "y": 500,
+      "description": "Dược thảo mọc bên sườn rừng phía tây."
+    },
+    {
+      "id": "field_herb_grove",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 350,
+      "y": 232,
+      "description": "Linh thảo ẩn dưới bóng cây ven lối mòn."
+    },
+    {
+      "id": "field_herb_river",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 656,
+      "y": 560,
+      "description": "Dược liệu mọc trên bờ đông Thanh Khê."
+    },
+    {
+      "id": "field_herb_north_east",
+      "name": "Thanh Linh Thảo",
+      "kind": "herb",
+      "x": 816,
+      "y": 184,
+      "description": "Linh thảo ở rừng phía đông, cẩn thận Sơn Trư."
+    },
+    {
+      "id": "field_ore_south",
+      "name": "Linh Thiết Khoáng",
+      "kind": "ore",
+      "x": 650,
+      "y": 654,
+      "description": "Mạch linh thiết nhỏ lộ giữa đá bên cầu nam."
+    },
+    {
+      "id": "field_ore_east",
+      "name": "Linh Thiết Khoáng",
+      "kind": "ore",
+      "x": 1070,
+      "y": 280,
+      "description": "Khoáng mạch nằm sâu ở sườn đông Ngoại Vực."
+    }
+  ],
+  "existing_prop_footprints": [
+    {
+      "id": "field_lantern_gate",
+      "x": 45,
+      "y": 392,
+      "radius": 3
+    },
+    {
+      "id": "field_lantern_rest",
+      "x": 258,
+      "y": 313,
+      "radius": 3
+    },
+    {
+      "id": "field_rest_bamboo_a",
+      "x": 177,
+      "y": 315,
+      "radius": 5
+    },
+    {
+      "id": "field_rest_bamboo_b",
+      "x": 274,
+      "y": 282,
+      "radius": 5
+    },
+    {
+      "id": "field_rest_cherry",
+      "x": 151,
+      "y": 252,
+      "radius": 7
+    },
+    {
+      "id": "field_rock_west_a",
+      "x": 110,
+      "y": 446,
+      "radius": 8
+    },
+    {
+      "id": "field_rock_west_b",
+      "x": 273,
+      "y": 620,
+      "radius": 10
+    },
+    {
+      "id": "field_rock_river_a",
+      "x": 552,
+      "y": 330,
+      "radius": 8
+    },
+    {
+      "id": "field_rock_river_b",
+      "x": 570,
+      "y": 610,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_mine_a",
+      "x": 639,
+      "y": 626,
+      "radius": 12
+    },
+    {
+      "id": "field_rock_mine_b",
+      "x": 682,
+      "y": 649,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_mine_c",
+      "x": 677,
+      "y": 715,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_east_a",
+      "x": 1048,
+      "y": 251,
+      "radius": 11
+    },
+    {
+      "id": "field_rock_east_b",
+      "x": 1103,
+      "y": 276,
+      "radius": 9
+    },
+    {
+      "id": "field_rock_east_c",
+      "x": 1112,
+      "y": 307,
+      "radius": 12
+    },
+    {
+      "id": "field_rock_east_d",
+      "x": 1135,
+      "y": 350,
+      "radius": 8
+    },
+    {
+      "id": "field_east_pine",
+      "x": 1161,
+      "y": 310,
+      "radius": 7
+    },
+    {
+      "id": "field_south_pine",
+      "x": 733,
+      "y": 748,
+      "radius": 7
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_01",
+      "x": 32,
+      "y": 64,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_02",
+      "x": 81,
+      "y": 102,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_03",
+      "x": 121,
+      "y": 52,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_04",
+      "x": 187,
+      "y": 89,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_05",
+      "x": 221,
+      "y": 66,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_06",
+      "x": 276,
+      "y": 117,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_07",
+      "x": 326,
+      "y": 65,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_08",
+      "x": 378,
+      "y": 102,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_09",
+      "x": 419,
+      "y": 145,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_northwest_grove_tree_10",
+      "x": 46,
+      "y": 143,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_west_scrub_tree_01",
+      "x": 42,
+      "y": 199,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_west_scrub_tree_02",
+      "x": 95,
+      "y": 238,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_west_scrub_tree_03",
+      "x": 57,
+      "y": 317,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_west_scrub_tree_04",
+      "x": 112,
+      "y": 194,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_01",
+      "x": 402,
+      "y": 216,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_02",
+      "x": 388,
+      "y": 324,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_03",
+      "x": 317,
+      "y": 278,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_herbal_grove_tree_04",
+      "x": 414,
+      "y": 268,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_herb_edge_tree_01",
+      "x": 200,
+      "y": 509,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_herb_edge_tree_02",
+      "x": 245,
+      "y": 545,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_herb_edge_tree_03",
+      "x": 212,
+      "y": 575,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_01",
+      "x": 570,
+      "y": 72,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_02",
+      "x": 616,
+      "y": 109,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_03",
+      "x": 672,
+      "y": 57,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_04",
+      "x": 564,
+      "y": 191,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_05",
+      "x": 601,
+      "y": 244,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_06",
+      "x": 651,
+      "y": 186,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_07",
+      "x": 592,
+      "y": 587,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_08",
+      "x": 614,
+      "y": 498,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_riverbank_tree_09",
+      "x": 690,
+      "y": 518,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_01",
+      "x": 716,
+      "y": 114,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_02",
+      "x": 757,
+      "y": 62,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_03",
+      "x": 838,
+      "y": 80,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_04",
+      "x": 901,
+      "y": 51,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_05",
+      "x": 947,
+      "y": 105,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_06",
+      "x": 1013,
+      "y": 66,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_07",
+      "x": 728,
+      "y": 229,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_08",
+      "x": 746,
+      "y": 327,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_09",
+      "x": 777,
+      "y": 280,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_10",
+      "x": 858,
+      "y": 160,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_11",
+      "x": 867,
+      "y": 249,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_12",
+      "x": 914,
+      "y": 183,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_13",
+      "x": 953,
+      "y": 278,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_north_east_forest_tree_14",
+      "x": 990,
+      "y": 216,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_01",
+      "x": 1087,
+      "y": 114,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_02",
+      "x": 1146,
+      "y": 67,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_03",
+      "x": 1223,
+      "y": 122,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_04",
+      "x": 1228,
+      "y": 203,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_rocky_slope_tree_05",
+      "x": 1239,
+      "y": 340,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_01",
+      "x": 1160,
+      "y": 478,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_02",
+      "x": 1235,
+      "y": 504,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_03",
+      "x": 1197,
+      "y": 566,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_04",
+      "x": 1252,
+      "y": 634,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_05",
+      "x": 1174,
+      "y": 700,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_06",
+      "x": 1085,
+      "y": 756,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_07",
+      "x": 1223,
+      "y": 794,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_08",
+      "x": 1134,
+      "y": 656,
+      "radius": 5
+    },
+    {
+      "id": "field_biome_east_south_grove_tree_09",
+      "x": 1078,
+      "y": 623,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_01",
+      "x": 52,
+      "y": 763,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_02",
+      "x": 98,
+      "y": 805,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_03",
+      "x": 145,
+      "y": 744,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_south_west_meadow_tree_04",
+      "x": 390,
+      "y": 780,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_meadow_tree_01",
+      "x": 822,
+      "y": 737,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_meadow_tree_02",
+      "x": 864,
+      "y": 786,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_east_meadow_tree_03",
+      "x": 990,
+      "y": 797,
+      "radius": 6
+    },
+    {
+      "id": "field_biome_west_low_meadow_accent_01",
+      "x": 32,
+      "y": 492,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_west_low_meadow_accent_02",
+      "x": 79,
+      "y": 555,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_west_low_meadow_east_accent_03",
+      "x": 292,
+      "y": 518,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_west_low_meadow_east_accent_04",
+      "x": 398,
+      "y": 570,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_herb_edge_accent_05",
+      "x": 219,
+      "y": 556,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_herbal_grove_accent_06",
+      "x": 393,
+      "y": 253,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_northwest_grove_accent_07",
+      "x": 180,
+      "y": 134,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_west_scrub_accent_08",
+      "x": 50,
+      "y": 257,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_09",
+      "x": 90,
+      "y": 635,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_10",
+      "x": 171,
+      "y": 680,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_11",
+      "x": 278,
+      "y": 650,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_12",
+      "x": 365,
+      "y": 721,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_south_west_meadow_accent_13",
+      "x": 223,
+      "y": 780,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_rocky_slope_accent_15",
+      "x": 1193,
+      "y": 278,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_rocky_slope_accent_16",
+      "x": 1090,
+      "y": 180,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_rocky_slope_accent_17",
+      "x": 1242,
+      "y": 388,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_riverbank_accent_18",
+      "x": 590,
+      "y": 365,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_riverbank_accent_19",
+      "x": 670,
+      "y": 580,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_meadow_accent_20",
+      "x": 782,
+      "y": 448,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_meadow_accent_21",
+      "x": 880,
+      "y": 510,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_meadow_accent_22",
+      "x": 966,
+      "y": 459,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_meadow_accent_23",
+      "x": 806,
+      "y": 604,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_meadow_accent_24",
+      "x": 943,
+      "y": 685,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_meadow_accent_25",
+      "x": 872,
+      "y": 740,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_north_east_forest_accent_26",
+      "x": 903,
+      "y": 230,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_north_east_forest_accent_27",
+      "x": 970,
+      "y": 312,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_south_grove_accent_28",
+      "x": 1148,
+      "y": 523,
+      "radius": 0
+    },
+    {
+      "id": "field_biome_east_south_grove_accent_29",
+      "x": 1100,
+      "y": 713,
+      "radius": 0
+    }
+  ]
+}

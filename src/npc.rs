@@ -304,7 +304,7 @@ impl NavGrid {
         best.map(|(_, p)| p)
     }
     fn route(&self, world: &World, start: Point, goal: Point) -> Option<VecDeque<Point>> {
-        if world.design.is_none() && segment_clear(world, start, goal) {
+        if world.design.is_none() && world.landscape.is_none() && segment_clear(world, start, goal) {
             return Some(VecDeque::from([goal]));
         }
         let source = self.nearest(world, start)?;
@@ -376,7 +376,7 @@ impl NavGrid {
                 continue;
             }
             let mut best = i;
-            while world.design.is_none()
+            while world.design.is_none() && world.landscape.is_none()
                 && best + 1 < reverse.len()
                 && segment_clear(world, current, reverse[best + 1])
             {
@@ -1146,6 +1146,22 @@ impl NpcSimulation {
 mod tests {
     use super::*;
     use crate::domain::{Command, FIELD_ID, Game, SaveData, TOWN_ID};
+    #[test]
+    fn actual_field_curved_trails_are_preferred_by_weighted_nav() {
+        let field=World::load_id(FIELD_ID).unwrap();
+        assert_eq!(field.npc_walk_cost(72.,416.),1);
+        assert_eq!(field.npc_walk_cost(110.,620.),2);
+        assert_eq!(field.npc_walk_cost(200.,140.),3);
+        let grid=NavGrid::new(&field);
+        let start=[72.,416.];
+        let goal=[350.,232.];
+        let route=grid.route(&field,start,goal).expect("actual forest path");
+        assert!(!route.is_empty());
+        assert!(route.iter().filter(|p|field.npc_walk_cost(p[0],p[1])==1).count()>5,"actual A* route follows authored trail coverage rather than direct-line shortcut");
+        let mut prev=start;
+        for p in route {assert!(segment_clear(&field,prev,p));prev=p;}
+    }
+
     #[test]
     fn all_authored_village_job_and_home_anchors_reachable() {
         let world=World::load();

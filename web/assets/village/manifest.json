@@ -277,5 +277,11 @@
       "village-orchard-soil.png": "cultivated grove, no timber harvest node"
     },
     "physical_props": "fence/stall/rock/wood/basket placements match authored block_size or radius; no new player shops"
+  },
+  "layout_usage_natural": {
+    "generated_props": "Reuse existing province/farm and forest root/rock/flower/bamboo PNGs; 42 additional deterministic scene placements. No procedural replacement art.",
+    "cultivated": "Rice/vegetables/orchard/herb_a retain authored crop surfaces, NPC economy and resource IDs.",
+    "wild_habitats": "Wild herb and ore POIs use actual matching ground-patch surface and existing resource sprite; no artificial cultivated patch or fake harvest.",
+    "terrain": "Design ground_patches are authored local polygons, chunk streamed and feathered by renderer; ownership and collision unchanged."
   }
 }

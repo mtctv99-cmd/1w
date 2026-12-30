@@ -2,6 +2,7 @@ const WW=GEO.dimensions.width,HH=GEO.dimensions.height,ALL_LOCATIONS=GEO.locatio
   loc=Object.fromEntries(ALL_LOCATIONS.map(l=>[l.id,l])),reg=Object.fromEntries(WORLD.regions.map(r=>[r.id,r]));
 const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d'),mini=$('minimap'),mx=mini.getContext('2d');
 const tileLayer=new TileLayer(TILES,new URL("./atlas-tiles/",document.baseURI),()=>schedule());
+let masterMode="off";
 let artMode=true, width=1,height=1,dpr=1,fitScale=GEO.makeCamera(1,1).fitScale,zoom=1,cx=GEO.worldCenter[0],cy=GEO.worldCenter[1],selected=null,selectedRegion=null,
  showRegion=true,showRoute=false,hitMarkers=[],pressed=false,dragMoved=false,lastPointer={x:0,y:0},startPointer={x:0,y:0},frame=0;
 const pointers=new Map();let pinch=null;
@@ -18,9 +19,9 @@ function singlePath(poly){const p=new Path2D();addPoly(p,poly);return p}
 const landPath=new Path2D();GEO.canonicalLand.forEach(poly=>addPoly(landPath,poly));
 const islandPaths=WORLD.islands.map(i=>({island:i,path:singlePath(i.polygon)}));
 const regionPaths=WORLD.regions.filter(r=>r.id!=='dong_hai').map(r=>({region:r,path:singlePath(r.polygon)}));
-const landFill='#738d69',waterFill='#264c54',coastColor='#c5b58c';
+const landFill='#859579',waterFill='#264c54',coastColor='#b9b39a';
 const [OX,OY]=GEO.bounds;
-const baseWater='#264c54',baseLand='#738d69';
+const baseWater='#264c54',baseLand='#859579';
 // Muted neutral geographic fills based on canonical region colors.
 // No synthetic local detail is invented at unsupported magnification.
 function inkColor(hex,lowNoise){
@@ -31,40 +32,83 @@ function inkColor(hex,lowNoise){
 function paintTerrain(c,lowNoise){
   c.fillStyle=inkColor(baseWater,lowNoise);c.fillRect(OX,OY,WW,HH);
   c.save();c.clip(landPath);c.fillStyle=inkColor(baseLand,lowNoise);c.fillRect(OX,OY,WW,HH);
-  for(const {region,path} of regionPaths){
-    c.save();c.clip(path);c.fillStyle=inkColor(region.color,lowNoise);c.fillRect(OX,OY,WW,HH);c.restore();
-  }
-  for(const {island,path} of islandPaths){
-    c.save();c.clip(path);c.fillStyle=inkColor(reg[island.region_id]?.color??baseLand,lowNoise);c.fillRect(OX,OY,WW,HH);c.restore();
-  }
   c.restore();
 }
 function drawCoast(c,project,micro=false){
   c.save();c.lineJoin='round';c.lineCap='round';const paths=new Path2D();
   for(const poly of GEO.canonicalLand)addPoly(paths,poly.map(project));
-  c.strokeStyle='#304744';c.lineWidth=micro?1.2:2.5;c.stroke(paths);
-  c.strokeStyle=coastColor;c.lineWidth=micro?.5:.9;c.stroke(paths);c.restore();
+  c.strokeStyle='#344d48';c.lineWidth=micro?.9:1.9;c.stroke(paths);
+  c.strokeStyle=coastColor;c.lineWidth=micro?.35:.7;c.stroke(paths);c.restore();
 }
+
+// Master geography is an authored relative relief grid, not a gameplay DEM.
+// Clip the categorical raster to canonical coastline; exact vectors remain above.
+const reliefPalette=['#a9b694','#91a586','#788e76','#68766b','#a8ada3','#e5e8df'];
+const reliefNames=['1–110','111–249','250–419','420–649','650–799','800–1000'];
+const biomePalette=['#264c54','#c5b9a0','#dde3dc','#a6aaa0','#b8a480','#baa879','#7ea4a5','#537a68','#68836b','#a0afa6','#a8b692'];
+const biomeNames=['Biển','Ven biển','Tuyết','Núi cao','Thảo nguyên khô','Sa mạc','Ven sông','Rừng ẩm','Rừng','Thảo nguyên lạnh','Đồng cỏ'];
+function reliefBand(h){return h<=110?0:h<250?1:h<420?2:h<650?3:h<800?4:5}
+const masterRaster={};
+// Hillshade derives solely from neighboring relief samples. Keep contrast
+// subtle so legend classes retain meaning; no additional samples are invented.
+function shadedMaster(hex,i,mode){
+  const h=MASTER.heights[i],x=i%MASTER.width,w=MASTER.width;
+  const sample=j=>j>=0&&j<MASTER.heights.length&&MASTER.heights[j]>=0?MASTER.heights[j]:h;
+  const west=sample(x>0?i-1:i),east=sample(x<w-1?i+1:i),north=sample(i-w),south=sample(i+w);
+  const shade=clamp((west-east+north-south)/220,-.20,.20)*(mode==='relief'?1:.55);
+  const n=parseInt(hex.slice(1),16);
+  return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(clamp(v*(1+shade),0,255)).toString(16).padStart(2,'0')).join('');
+}
+function masterImage(mode){
+  if(masterRaster[mode])return masterRaster[mode];
+  const image=document.createElement('canvas');image.width=MASTER.width;image.height=MASTER.height;
+  const c=image.getContext('2d');
+  for(let i=0;i<MASTER.heights.length;i++){
+    const h=MASTER.heights[i];if(h<0)continue;
+    c.fillStyle=shadedMaster(mode==='relief'?reliefPalette[reliefBand(h)]:biomePalette[MASTER.biomes[i]],i,mode);
+    c.fillRect(i%MASTER.width,Math.floor(i/MASTER.width),1,1);
+  }
+  return masterRaster[mode]=image;
+}
+function drawMaster(c,ox,oy,s,layer=masterMode,opacity=1,soft=false){
+  c.save();c.translate(ox,oy);c.scale(s,s);c.translate(-OX,-OY);c.clip(landPath);
+  c.globalAlpha=opacity;c.imageSmoothingEnabled=soft;c.drawImage(masterImage(layer),OX,OY,WW,HH);c.restore();
+}
+function masterSample(x,y){
+  const i=Math.floor((x-OX)/MASTER.cell_size_macro),j=Math.floor((y-OY)/MASTER.cell_size_macro);
+  if(i<0||i>=MASTER.width||j<0||j>=MASTER.height)return 'Ngoài khung';
+  const k=j*MASTER.width+i,h=MASTER.heights[k];
+  return h<0?'Biển / ô không có mẫu':masterMode==='relief'?('Cao độ tương đối '+h+'/1000'):biomeNames[MASTER.biomes[k]];
+}
+function exactCoord(v){if(typeof v==='number')return v;const [n,d]=v.split('/').map(Number);return n/d}
 function drawTerrain(c,mode,ox,oy,s){
   // Canonical vector fills provide instant background on cold loads and
   // definitive low-noise cartography where no finer texture/terrain exists.
   c.save();c.translate(ox,oy);c.scale(s,s);c.translate(-OX,-OY);paintTerrain(c,mode==='vector-detail');c.restore();
   let stats={level:-1,visible:0,ready:0,fallback:0};
-  if(mode==='tiles')stats=tileLayer.draw(c,view(),dpr);else tileLayer.suspend();
+  if(masterMode!=='off'){tileLayer.suspend();drawMaster(c,ox,oy,s)}
+  else {
+    // The tile compositor already combines original ImageGen textures with
+    // master biome/relief. Use an uninterrupted matching background while
+    // tiles load (and at survey zoom); never double-wash the streamed art.
+    if(artMode){drawMaster(c,ox,oy,s,'biome',.65,true);drawMaster(c,ox,oy,s,'relief',.20,true)}
+    if(mode==='tiles')stats=tileLayer.draw(c,view(),dpr);else tileLayer.suspend();
+  }
+  canvas.dataset.masterMode=masterMode;
   const diag=tileLayer.diagnostics();
   for(const [key,value] of Object.entries({terrainMode:mode,tileLod:stats.level,tileVisible:stats.visible,tileReady:stats.ready,tileFallback:stats.fallback,tileDecoded:diag.decoded,tilePending:diag.pending,tileErrors:diag.errors}))canvas.dataset[key]=String(value);
-  const hint=mode==='vector-detail'?'Đã đạt độ chi tiết địa hình hiện có · Hiển thị địa lý gốc, chưa khảo sát chi tiết khu vực':mode==='tiles'&&stats.ready+stats.fallback<stats.visible?'Đang tải họa tiết · Tọa độ gốc giữ nguyên':'Tọa độ chuẩn · Cuộn để zoom · Kéo để di chuyển · Chọn địa danh để xem thông tin';
-  const hintEl=$('hint');hintEl.dataset.terrainMode=mode;if(hintEl.textContent!==hint)hintEl.textContent=hint;
+  const hint=masterMode!=='off'?'Lớp quy hoạch hư cấu: ô 80 macro, không tăng độ chi tiết khi zoom':mode==='vector-detail'?'Đã đạt độ chi tiết địa hình hiện có · Hiển thị địa lý gốc, chưa khảo sát chi tiết khu vực':mode==='tiles'&&stats.ready+stats.fallback<stats.visible?'Đang tải họa tiết · Tọa độ gốc giữ nguyên':'Tọa độ chuẩn · Cuộn để zoom · Kéo để di chuyển · Chọn địa danh để xem thông tin';
+  const hintEl=$('hint');hintEl.dataset.terrainMode=masterMode!=='off'?'vector-detail':mode;if(hintEl.textContent!==hint)hintEl.textContent=hint;
 }
 function drawGeoPath(c,points,project,close=false){c.beginPath();points.forEach((p,i)=>{const [x,y]=project(p);if(i)c.lineTo(x,y);else c.moveTo(x,y)});if(close)c.closePath()}
 function strokeLabel(text,x,y,size=13,fill='#eee8d4',align='center',weight='600'){
   ctx.font=`${weight} ${size}px Georgia,serif`;ctx.textAlign=align;ctx.textBaseline='middle';
-  ctx.lineJoin='round';ctx.strokeStyle='#233c35';ctx.lineWidth=3.6;ctx.strokeText(text,x,y);ctx.fillStyle=fill;ctx.fillText(text,x,y)
+  ctx.lineJoin='round';ctx.strokeStyle='#314640';ctx.lineWidth=2.7;ctx.strokeText(text,x,y);ctx.fillStyle=fill;ctx.fillText(text,x,y)
 }
 function drawGeography(c,project,micro=false){
   c.save();c.lineJoin='round';c.lineCap='round';
   if(showRegion){
-    c.save();c.globalAlpha=.8;c.strokeStyle='#d0cdb0';c.lineWidth=micro?.45:1.15;c.setLineDash(micro?[2,2]:[4,5]);
+    c.save();c.globalAlpha=.48;c.strokeStyle='#d0d2c6';c.lineWidth=micro?.35:.75;c.setLineDash(micro?[1,3]:[2,6]);
     // The region outlines are clipped to the true mainland. This is geographical
     // demarcation only. It never represents political ownership.
     const lp=new Path2D();addPoly(lp,WORLD.continent.coastline.map(project));
@@ -73,25 +117,23 @@ function drawGeography(c,project,micro=false){
     c.restore();
   }
   for(const range of WORLD.mountain_ranges){
-    drawGeoPath(c,range.points,project);c.strokeStyle='#45584b';c.lineWidth=micro?1.8:6;c.stroke();
-    c.strokeStyle='#adafa0';c.lineWidth=micro?.7:2;c.stroke();
-    if(!micro){
-      // Each peak symbol is indexed by a canonical mountain range point.
-      for(const p of range.points){
-        const [x,y]=project(p); const r=clamp(4+zoom*.3,4,7)*range.height;
-        c.beginPath();c.moveTo(x-r,y+2);c.lineTo(x,y-r);c.lineTo(x+r,y+2);c.closePath();c.fillStyle='#65796a';c.strokeStyle='#30473c';c.lineWidth=1;c.fill();c.stroke();
-        c.beginPath();c.moveTo(x-r*.56,y-r*.02);c.lineTo(x,y-r);c.lineTo(x+r*.48,y-r*.05);c.fillStyle='#d1d6ce';c.fill();
-      }
-    }
+    // The default art already depicts relief; a thick straight line incorrectly
+    // reads as a road. Exact reference centerlines are still visible as a thin
+    // dotted line, with more contrast in explicit thematic/vector layers.
+    c.save();c.globalAlpha=masterMode!=='off'||!artMode?.78:.38;
+    c.strokeStyle='#d6d8ca';c.lineWidth=micro?.45:.85;c.setLineDash(micro?[1,2]:[2,4]);
+    drawGeoPath(c,range.points,project);c.stroke();c.restore();
   }
   // Draw after mountain ridges so headwaters remain visible.
   for(const river of WORLD.rivers){
-    drawGeoPath(c,river.points,project);c.strokeStyle='#335b61';c.lineWidth=micro?1.6:4.3;c.stroke();c.strokeStyle='#8ab9c3';c.lineWidth=micro?.7:2.1;c.stroke();
+    drawGeoPath(c,river.points,project);c.strokeStyle='#385f64';c.lineWidth=micro?1.25:2.6;c.stroke();c.strokeStyle='#9cbfc2';c.lineWidth=micro?.55:1.3;c.stroke();
   }
   if(showRoute){
     c.strokeStyle='#dfc58d';c.lineWidth=micro?.7:1.6;c.setLineDash(micro?[1,3]:[4,6]);
-    for(const path of WORLD.proposed_trade_routes){
-      drawGeoPath(c,path.map(id=>loc[id].world_position),project);c.stroke()
+    for(const route of MASTER.routes){
+      c.strokeStyle=route.mode==='marine_corridor'?'#9bc7c9':'#dfc58d';
+      drawGeoPath(c,route.points,project);c.stroke();
+      if(!micro&&zoom>=3){c.save();c.setLineDash([]);c.fillStyle='#e0a580';for(const e of route.events){const [x,y]=project(e.position_exact.map(exactCoord));c.fillRect(x-2,y-2,4,4)}c.restore()}
     }
   }
   c.restore();
@@ -169,7 +211,7 @@ function draw(){
 function drawMini(){
   const mw=mini.width/dpr,mh=mini.height/dpr;
   mx.setTransform(dpr,0,0,dpr,0,0);mx.fillStyle=waterFill;mx.fillRect(0,0,mw,mh);mx.imageSmoothingEnabled=false;
-  mx.save();mx.scale(mw/WW,mh/HH);mx.translate(-OX,-OY);paintTerrain(mx,true);mx.restore();
+  mx.save();mx.scale(mw/WW,mh/HH);mx.translate(-OX,-OY);paintTerrain(mx,true);mx.clip(landPath);mx.globalAlpha=.78;mx.imageSmoothingEnabled=true;mx.drawImage(masterImage('biome'),OX,OY,WW,HH);mx.restore();
   const project=p=>GEO.toMini(p,mw,mh);drawCoast(mx,project,true);drawGeography(mx,project,true);
   const [a,b]=GEO.toMini(screenTo(0,0),mw,mh),[c,d]=GEO.toMini(screenTo(width,height),mw,mh);
   const x=clamp(a,0,mw),y=clamp(b,0,mh),w=clamp(c,0,mw)-x,h=clamp(d,0,mh)-y;

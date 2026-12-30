@@ -1,0 +1,163 @@
+{
+  "revision": "0.2.0",
+  "status": "authored_fictional_macro_candidate",
+  "unit": "relative relief index 0..1000, not metres",
+  "cell_size_macro": 80,
+  "ridge_controls": {
+    "thien_son": {
+      "peak": 920,
+      "width": 440
+    },
+    "van_nhan": {
+      "peak": 740,
+      "width": 320
+    },
+    "thanh_van": {
+      "peak": 660,
+      "width": 370
+    },
+    "nam_linh": {
+      "peak": 710,
+      "width": 400
+    }
+  },
+  "river_controls": {
+    "thien_ha": [
+      710,
+      580,
+      480,
+      390,
+      315,
+      250,
+      190,
+      150,
+      120,
+      90,
+      65,
+      45,
+      20,
+      0
+    ],
+    "thanh_khe": [
+      470,
+      390,
+      340,
+      300,
+      255,
+      215,
+      190
+    ],
+    "nam_giang": [
+      600,
+      440,
+      310,
+      180,
+      65,
+      0
+    ],
+    "bac_giang": [
+      720,
+      470,
+      300,
+      110,
+      0
+    ]
+  },
+  "terrain_bands": {
+    "shore": 110,
+    "upland": 420,
+    "highland": 650,
+    "snow": 800
+  },
+  "route_policy": {
+    "status": "planned_unapproved_macro_alignment",
+    "road_grade_limit_index_per_macro": 1.8,
+    "water_crossings": "unresolved infrastructure, not playable"
+  },
+  "landform_controls": [
+    {
+      "id": "northern_plateau",
+      "center": [
+        5500,
+        1550
+      ],
+      "radius": [
+        2050,
+        620
+      ],
+      "relief_delta": 140
+    },
+    {
+      "id": "west_dry_basin",
+      "center": [
+        2650,
+        3810
+      ],
+      "radius": [
+        1100,
+        1150
+      ],
+      "relief_delta": -70
+    },
+    {
+      "id": "eastern_foothills_north",
+      "center": [
+        7940,
+        2900
+      ],
+      "radius": [
+        650,
+        820
+      ],
+      "relief_delta": 180
+    },
+    {
+      "id": "eastern_foothills_south",
+      "center": [
+        8120,
+        4360
+      ],
+      "radius": [
+        740,
+        650
+      ],
+      "relief_delta": 220
+    },
+    {
+      "id": "southern_low_hills",
+      "center": [
+        6490,
+        6210
+      ],
+      "radius": [
+        740,
+        470
+      ],
+      "relief_delta": 120
+    },
+    {
+      "id": "central_floodplain",
+      "center": [
+        5570,
+        4110
+      ],
+      "radius": [
+        960,
+        700
+      ],
+      "relief_delta": -65
+    },
+    {
+      "id": "thanh_khe_meadow_basin",
+      "center": [
+        6320,
+        4100
+      ],
+      "radius": [
+        450,
+        270
+      ],
+      "relief_delta": -55
+    }
+  ]
+}
