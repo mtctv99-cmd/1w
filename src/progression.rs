@@ -90,6 +90,8 @@ pub struct TechniqueView {
     pub id:String,pub label:String,pub slot:String,pub weapon_id:Option<String>,
     pub available:bool,pub learned:bool,pub mastery_xp:u32,pub mastery_rank:u32,pub mastery_damage_bonus:f32,
     pub cost:f32,pub resource:&'static str,pub cooldown_seconds:f32,pub range:f32,pub base_damage:f32,pub learn_cost_stones:u32,
+    pub cast_shape:&'static str,pub arc_cos:Option<f32>,pub hit_padding:f32,pub omni_radius:f32,
+    pub cast_style:&'static str,pub allows_movement:bool,
     pub element:Option<String>,pub affinity:&'static str,
 }
 /// Compatibility is data-driven and never a class lock. Existing techniques

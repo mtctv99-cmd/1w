@@ -730,7 +730,7 @@ impl Player {
                 let label=match (*weapon,q){("sword",false)=>"Kiếm pháp",("sword",true)=>"Kiếm khí",("blade",false)=>"Đao pháp",("blade",true)=>"Đao khí",("fan",false)=>"Phiến pháp",("fan",true)=>"Linh phong",("seal",false)=>"Ấn pháp",("seal",true)=>"Pháp ấn",_=>"Vũ kỹ"};
                 let learned=!q||self.learned_skills.iter().any(|s|s==slot);
                 out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:Some((*weapon).into()),available:learned&&self.weapons.contains_key(*weapon),learned,
-                    mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:progression::weapon_technique_bonus(xp),cost:spec.cost,resource:"qi",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
+                    mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:progression::weapon_technique_bonus(xp),cost:spec.cost,resource:"qi",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,cast_shape:"cone",arc_cos:Some(spec.cone),hit_padding:7.,omni_radius:12.,cast_style:"instant",allows_movement:true,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
             }
         }
         // Unarmed is innate, not a crafted weapon or class. Specs are from the
@@ -739,14 +739,14 @@ impl Player {
             let spec=AttackSpec::unarmed_attack(kick);
             let slot=spec.skill_id;let id=progression::technique_id(None,slot);let xp=self.technique_xp(&id);
             let bonus=(self.skill_mastery.get(slot).copied().unwrap_or(0)/20).min(30) as f32*2.;
-            out.push(progression::TechniqueView{id,label:if kick{"Cước pháp".into()}else{"Quyền pháp".into()},slot:slot.into(),weapon_id:if kick{None}else{Some("unarmed".into())},available:true,learned:true,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost:spec.cost,resource:"stamina",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
+            out.push(progression::TechniqueView{id,label:if kick{"Cước pháp".into()}else{"Quyền pháp".into()},slot:slot.into(),weapon_id:if kick{None}else{Some("unarmed".into())},available:true,learned:true,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost:spec.cost,resource:"stamina",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,cast_shape:"cone",arc_cos:Some(spec.cone),hit_padding:7.,omni_radius:12.,cast_style:"instant",allows_movement:true,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
         }
         for (slot,label) in [("e","Hộ thể"),("r","Linh Chấn"),("x","Phong Nhận")] {
             let id=progression::technique_id(None,slot);let xp=self.technique_xp(&id);
             let learned=self.learned_skills.iter().any(|s|s==slot);
             let (cost,cooldown_seconds,range,base_damage)=if let Some(spec)=AttackSpec::universal(slot){(spec.cost,spec.recovery,spec.range,spec.damage)}else{(9.,5.,0.,0.)};
             let bonus=if slot=="e"{0.}else{(self.skill_mastery.get(slot).copied().unwrap_or(0)/20).min(30) as f32*2.};
-            out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:None,available:learned,learned,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost,resource:"qi",cooldown_seconds,range,base_damage,learn_cost_stones:if slot=="e"{0}else{2},element:None,affinity:progression::affinity(&self.roots,None)});
+            out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:None,available:learned,learned,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost,resource:"qi",cooldown_seconds,range,base_damage,cast_shape:if slot=="e"{"self"}else if slot=="r"{"circle"}else{"cone"},arc_cos:AttackSpec::universal(slot).filter(|s|!s.radial).map(|s|s.cone),hit_padding:if slot=="e"{0.}else{7.},omni_radius:if slot=="x"{12.}else{0.},cast_style:"instant",allows_movement:true,learn_cost_stones:if slot=="e"{0}else{2},element:None,affinity:progression::affinity(&self.roots,None)});
         }
         out
     }
@@ -968,8 +968,17 @@ pub struct State {
     pub skill_rank: u32,
     pub progression:progression::ProgressionView,
     pub techniques:Vec<progression::TechniqueView>,
+    pub cast_targets:BTreeMap<String,Vec<String>>,
     pub time: f32,
     pub last_message: String,
+}
+/// One immediate cast; no held/repeating action or persistent target lock.
+#[derive(Debug, Deserialize)]
+#[serde(tag = "mode", rename_all = "snake_case")]
+pub enum CastAim {
+    Pointer { x: f32, y: f32 },
+    Direction { dx: f32, dy: f32 },
+    Auto { #[serde(default)] target_id: Option<String> },
 }
 #[derive(Debug, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -995,6 +1004,7 @@ pub enum Command {
         dx: f32,
         dy: f32,
     },
+    Cast { slot: String, #[serde(default)] aim: Option<CastAim> },
     Interact,
     PickupLoot{drop_id:u64},
     HarvestCorpse{corpse_id:u64},
@@ -1203,6 +1213,7 @@ impl Game {
             skill_rank: self.player.skill_rank(),
             progression:self.player.potential.view(self.player.realm,MAX_HP,MAX_QI,MAX_STAMINA),
             techniques:self.player.technique_views(),
+            cast_targets:self.cast_targets(),
             time: self.time,
             last_message: self.last_message.clone(),
         }
@@ -1497,6 +1508,7 @@ impl Game {
                 }
                 Ok(())
             }
+            Command::Cast { slot, aim } => self.cast(&slot, aim),
             Command::Strike { x, y } => {
                 self.player.resting = false;
                 let spec = if self.player.equipped_weapon == UNARMED {
@@ -1993,6 +2005,63 @@ impl Game {
         );
         Ok(())
     }
+    fn directed_spec(&self, slot:&str)->Option<AttackSpec>{
+        match slot {
+            "strike"=>if self.player.equipped_weapon==UNARMED {Some(AttackSpec::unarmed_attack(false))} else {AttackSpec::weapon_attack(&self.player.equipped_weapon,false)},
+            "kick"=>Some(AttackSpec::unarmed_attack(true)),
+            "q" if self.player.learned_skills.contains(&slot.into())=>AttackSpec::weapon_attack(&self.player.equipped_weapon,true),
+            "x" if self.player.learned_skills.contains(&slot.into())=>AttackSpec::universal(slot),
+            _=>None,
+        }
+    }
+    fn valid_attack_target(&self,m:&Mob,range:f32)->bool{
+        m.hp>0. && self.world.mobs.iter().any(|d|d.id==m.id&&d.kind==m.kind)
+            && distance(self.player.x,self.player.y,m.x,m.y)<=range+7.
+            && npc::segment_clear(&self.world,[self.player.x,self.player.y],[m.x,m.y])
+    }
+    fn eligible_targets(&self,spec:AttackSpec)->Vec<&Mob>{
+        let mut out:Vec<_>=self.mobs.iter().filter(|m|self.valid_attack_target(m,spec.range)).collect();
+        out.sort_by(|a,b| (a.kind=="dummy").cmp(&(b.kind=="dummy"))
+            .then_with(||distance(self.player.x,self.player.y,a.x,a.y).total_cmp(&distance(self.player.x,self.player.y,b.x,b.y)))
+            .then_with(||a.id.cmp(&b.id)));
+        out
+    }
+    fn cast_targets(&self)->BTreeMap<String,Vec<String>>{
+        if !self.player.alive{return BTreeMap::new();}
+        ["strike","kick","q","x"].into_iter().filter_map(|slot|self.directed_spec(slot).map(|spec|
+            (slot.to_string(),self.eligible_targets(spec).iter().map(|m|m.id.clone()).collect()))).collect()
+    }
+    fn cast(&mut self,slot:&str,aim:Option<CastAim>)->Result<(),String>{
+        // Self/radial spells have no selected target, and use the same real
+        // existing command path to preserve skill learning and guard effects.
+        if matches!(slot,"e"|"r"){
+            return self.command(Command::Skill{slot:slot.into(),x:self.player.x,y:self.player.y});
+        }
+        let spec=self.directed_spec(slot).ok_or("Kỹ năng chưa mở hoặc vũ khí không phù hợp.")?;
+        let (px,py)=(self.player.x,self.player.y);
+        let (x,y)=match aim.ok_or("Cần chọn hướng hoặc tự ngắm.")?{
+            CastAim::Pointer{x,y}=>{
+                if !x.is_finite()||!y.is_finite(){return Err("Hướng thi triển không hợp lệ.".into());}
+                (x.clamp(0.,self.world.width),y.clamp(0.,self.world.height))
+            }
+            CastAim::Direction{dx,dy}=>{
+                if !dx.is_finite()||!dy.is_finite(){return Err("Hướng thi triển không hợp lệ.".into());}
+                // Scale first, avoiding overflow when a finite vector exceeds
+                // unit size. Direction strength cannot affect actual cast range.
+                let scale=dx.abs().max(dy.abs());
+                if scale<=0.001{return Err("Hướng thi triển không hợp lệ.".into());}
+                let (ax,ay)=norm(dx/scale,dy/scale);
+                (px+ax*spec.range,py+ay*spec.range)
+            }
+            CastAim::Auto{target_id}=>{
+                let eligible=self.eligible_targets(spec);
+                let target=target_id.as_deref().and_then(|id|eligible.iter().find(|m|m.id==id).copied())
+                    .or_else(||eligible.first().copied()).ok_or("Không có mục tiêu trong tầm.")?;
+                (target.x,target.y)
+            }
+        };
+        self.attack(spec,x,y)
+    }
     fn attack(&mut self, spec: AttackSpec, x: f32, y: f32) -> Result<(), String> {
         if self.cd(spec.cooldown) {
             return Err("Kỹ năng đang hồi.".into());
@@ -2013,7 +2082,8 @@ impl Game {
             return Err("Hướng thi triển không hợp lệ.".into());
         }
         let (px, py) = (self.player.x, self.player.y);
-        let (mut ax, mut ay) = norm(x - px, y - py);
+        let dx=x-px;let dy=y-py;let scale=dx.abs().max(dy.abs());
+        let (mut ax, mut ay) = if scale>0.001 {norm(dx/scale,dy/scale)} else {(0.,0.)};
         if ax == 0. && ay == 0. {
             (ax, ay) = (0., 1.);
         }
@@ -2048,9 +2118,12 @@ impl Game {
                     .min(30) as f32
                     * 2.
             };
+        // Every affected target, including radial/legacy casts, must satisfy
+        // same-scene authored identity and the actual geometry line of sight.
+        let valid:std::collections::BTreeSet<_>=self.eligible_targets(spec).iter().map(|m|m.id.clone()).collect();
         let mut hits = vec![];
         for m in &mut self.mobs {
-            if m.hp <= 0. {
+            if !valid.contains(&m.id) {
                 continue;
             }
             let dx = m.x - px;
@@ -2144,6 +2217,40 @@ mod tests {
         let attrs=g.player.potential.attributes;
         let g=Game::new(World::load(),Some(serde_json::from_slice(&serde_json::to_vec(&g.save_data()).unwrap()).unwrap()));
         assert_eq!(g.player.potential.attributes,attrs);assert_eq!(g.snapshot().progression.unspent_points,0);
+    }
+    #[test]
+    fn actual_cast_aim_is_finite_scene_scoped_and_preserves_motion(){
+        let mut g=Game::new(World::load(),None);
+        let cast=|slot:&str,aim|Command::Cast{slot:slot.into(),aim};
+        let auto=|id:&str|Some(CastAim::Auto{target_id:Some(id.into())});
+        let start_qi=g.player.qi;
+        assert!(g.command(cast("strike",auto("dummy"))).is_err());
+        assert!(g.command(cast("strike",Some(CastAim::Direction{dx:f32::NAN,dy:1.}))).is_err());
+        assert!(g.command(cast("strike",Some(CastAim::Pointer{x:f32::INFINITY,y:0.}))).is_err());
+        assert!(g.command(cast("strike",Some(CastAim::Direction{dx:0.,dy:0.}))).is_err());
+        assert_eq!(g.player.qi,start_qi);assert!(g.cooldowns.is_empty());
+        g.command(cast("e",None)).unwrap();assert_eq!(g.cooldowns["guard"],5.);
+        walk_to(&mut g,519.,281.);walk_to(&mut g,775.,281.);walk_to(&mut g,775.,360.);
+        assert_eq!(g.snapshot().cast_targets["strike"],["dummy"]);
+        let px=g.player.x;let cult=g.player.cultivation;let qi=g.player.qi;
+        g.command(Command::Input{dx:-1.,dy:0.}).unwrap();
+        g.command(cast("strike",auto("invalid_npc_id"))).unwrap();
+        assert_eq!(g.mobs[0].hp,85.);assert_eq!(g.player.qi,qi-4.);
+        assert_eq!(g.player.cultivation,cult);
+        g.tick(0.1);assert!(g.player.x<px-8.);
+        assert!(g.command(cast("strike",auto("dummy"))).is_err());
+        g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+        for _ in 0..4{g.tick(0.1);}
+        g.command(cast("strike",Some(CastAim::Direction{dx:-f32::MAX,dy:0.}))).unwrap();
+        assert_eq!(g.mobs[0].hp,85.);
+        assert!(g.effects.last().unwrap().tx<g.player.x);
+        for _ in 0..4{g.tick(0.1);}
+        walk_to(&mut g,775.,281.);walk_to(&mut g,775.,225.);walk_to(&mut g,796.,225.);walk_to(&mut g,796.,228.);
+        assert!(distance(g.player.x,g.player.y,g.mobs[0].x,g.mobs[0].y)<135.);
+        assert!(!g.snapshot().cast_targets["q"].contains(&String::from("dummy")));
+        assert!(g.command(cast("q",auto("dummy"))).is_err());
+        g.command(cast("q",Some(CastAim::Pointer{x:796.,y:360.}))).unwrap();
+        assert_eq!(g.mobs[0].hp,85.);
     }
     #[test]
     fn real_attack_uses_stat_bonus_and_independent_technique_mastery(){

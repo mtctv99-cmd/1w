@@ -1,3 +1,4 @@
+import { AimGesture, castAimMode, isCastSlot, eligibleIds, nearestSelectable, autoAim, direction, previewGeometry, inBox } from "./combat-aim.js";
 import { TerrainLayerPainter, terrainMask, baseGrassMask, extendRoadShape, HABITAT_MASK, EARTH_MASK, ROAD_SHOULDER_MASK, ROAD_CORE_MASK, terrainNoise } from "./natural-terrain.js";
 import { localGroundTarget, renderedGround, describeLoot, describeCorpse, lootAsset, potentialLabels, storageNames, canAllocate, } from "./combat-loot-ui.js";
 import { visibleSceneNpcs, currentSceneNpc } from "./npc-scenes.js";
@@ -10,6 +11,8 @@ const uiDefaults = {
     minimapPosition: true,
     worldLabels: true,
     journalOnStart: false,
+    quickCast: true,
+    keyboardAutoAim: false,
 };
 function loadUiSettings() {
     const settings = { ...uiDefaults };
@@ -1461,6 +1464,7 @@ function render(t) {
         // Lighting affects visible world pixels, never the HTML HUD, names,
         // map controls, skill effects or unloaded-terrain placeholder.
         worldLighting.apply(ctx, sx, sy, viewW, viewH, light, activeLights);
+        drawCombatAim(ctx);
         // Keep the closest context name readable instead of drawing overlapping
         // labels above every actor. The player label has highest priority.
         const labelRects = [];
@@ -1938,7 +1942,7 @@ const skillButtons = Array.from(document.querySelectorAll(".skill"));
 function updateHotbar() {
     const defs = skillInfo();
     const currentLegend = JSON.stringify([
-        state.player.equipped_weapon, state.player.learned_skills,
+        state.player.equipped_weapon, state.player.learned_skills, document.documentElement.dataset.control,
         state.techniques?.map(t => [t.id, t.label, t.learned, t.available, t.cost, t.cooldown_seconds]),
     ]);
     if (currentLegend !== hotbarLegend) {
@@ -1959,8 +1963,13 @@ function updateHotbar() {
             canvas.hidden = !def.icon;
             if (def.icon)
                 drawIcon(canvas.getContext("2d"), def.icon);
-            if (id !== "pill")
-                setText(el.querySelector("span"), def.name);
+            if (id !== "pill") {
+                const mobilePrimary = id === "strike" && document.documentElement.dataset.control === "touch" && !isUnarmed();
+                const label = mobilePrimary ? weaponName(state.player.equipped_weapon) : def.name;
+                setText(el.querySelector("span"), label);
+                if (mobilePrimary)
+                    setAttr(el, "aria-label", `${label} · Đánh thường`);
+            }
             const lock = el.querySelector(".skill-lock");
             if (lock)
                 lock.hidden = active;
@@ -2093,7 +2102,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
     mini.title = "Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
-    document.title = `1W Alpha 0.9.0 · ${world.name}`;
+    document.title = `1W Alpha 0.10.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2123,6 +2132,8 @@ async function getJson(path) {
     return (await r.json());
 }
 function beginZoneLoad() {
+    cancelCombatAim(true);
+    mouseKnown = false;
     swordStrikeClock.clear();
     swordArcClock.clear();
     renderedSwordArc = null;
@@ -2211,6 +2222,7 @@ async function setState(s) {
         latestTime = s.time;
         state = s;
         if (ownerChanged) {
+            cancelCombatAim(true);
             const zone = stream.manifest?.zones.find(z => z.zone_id === s.world_id);
             if (!zone || s.exterior && String(originOf(zone)) !== String(s.exterior.origin_px))
                 throw Error("Missing or mismatched adjacent owner zone");
@@ -2219,6 +2231,9 @@ async function setState(s) {
             miniDirty = true;
         }
     }
+    if (!state.player.alive)
+        cancelCombatAim(true);
+    validateTargetLock();
     markConnected();
 }
 // Epoch only changes for a different physical space (interior/floor), not
@@ -2232,7 +2247,7 @@ function send(cmd, silent = false) {
     const next = commandTail.then(async () => {
         if (epoch !== zoneEpoch || zoneLoading)
             return false;
-        if (owner !== state.world_id && ["strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse"].includes(cmd.type))
+        if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse"].includes(cmd.type))
             return false;
         // A map view only allows zero movement commands (also used to poll state).
         if (worldMapDialog.open &&
@@ -2328,37 +2343,125 @@ setInterval(() => {
     }
     prevVec = k;
 }, 85);
+let mouseKnown = false;
+const castGesture = new AimGesture();
+let gestureElement = null;
+let keyboardAim = null;
+let lockedTarget = null;
+const aimCancel = $("aimCancel");
+function touchMode() { return document.documentElement.dataset.control === "touch"; }
+function currentPlayerDirection() {
+    const facing = state.player.facing;
+    if (touchMode())
+        return { x: touchAim.dx, y: touchAim.dy };
+    return { x: facing === "left" ? -1 : facing === "right" ? 1 : 0, y: facing === "up" ? -1 : facing === "down" ? 1 : 0 };
+}
 function aimTarget() {
     const [ox, oy] = activeOrigin();
-    if (document.documentElement.dataset.control === "touch")
-        return { x: shownX + touchAim.dx * 90 - ox, y: shownY + touchAim.dy * 90 - oy };
-    if (!mouse.x && !mouse.y)
-        return { x: shownX + 40 - ox, y: shownY - oy };
-    return { x: camX + mouse.x - ox, y: camY + mouse.y - oy };
+    if (mouseKnown)
+        return { x: camX + mouse.x - ox, y: camY + mouse.y - oy };
+    const d = currentPlayerDirection(), p = state.player;
+    return { x: p.x + d.x * 90, y: p.y + d.y * 90 };
 }
-function useSkill(s) {
-    if (!ready || zoneLoading)
+function aimedPointer() { return { mode: "pointer", ...aimTarget() }; }
+function validCastSlot(slot, notify = true) {
+    if (!ready || zoneLoading || worldMapDialog.open || !state.player.alive)
+        return false;
+    if (slot === "q" && isUnarmed()) {
+        if (notify)
+            showToast("Trang bị vũ khí để dùng kỹ năng Q.");
+        return false;
+    }
+    if (!learned(slot)) {
+        if (notify) {
+            if (panel !== "skill")
+                openPanel("skill");
+            const btn = $(`learn-${slot}`);
+            if (btn && !btn.hidden)
+                btn.focus();
+        }
+        return false;
+    }
+    return true;
+}
+function validateTargetLock() {
+    if (!state || !lockedTarget)
         return;
-    if (s === "q" && state.player.equipped_weapon === "unarmed") {
-        showToast("Trang bị vũ khí để dùng kỹ năng Q.");
+    if (!state.mobs.some(m => m.id === lockedTarget && m.hp > 0) || !eligibleIds(state.cast_targets).has(lockedTarget))
+        lockedTarget = null;
+    cv.dataset.targetLock = lockedTarget ?? "";
+}
+function selectTargetLock(p) {
+    const [ox, oy] = activeOrigin();
+    const target = nearestSelectable(p, state.mobs.filter(m => chunkReady(m.x + ox, m.y + oy)), state.cast_targets);
+    lockedTarget = target && target.id !== lockedTarget ? target.id : null;
+    cv.dataset.targetLock = lockedTarget ?? "";
+}
+function aimActive() { return !!castGesture.active || !!keyboardAim; }
+function syncAimUi() {
+    aimCancel.hidden = !aimActive();
+    for (const btn of skillButtons) {
+        const slot = castGesture.active?.slot ?? keyboardAim?.slot;
+        btn.classList.toggle("aim-active", !!slot && btn.dataset.skill === slot);
+    }
+    if (!aimActive()) {
+        delete cv.dataset.aimSlot;
+        delete cv.dataset.aimShape;
+        delete cv.dataset.aimRange;
+    }
+}
+function cancelCombatAim(clearLock = false) {
+    const g = castGesture.cancel(), el = gestureElement;
+    gestureElement = null;
+    keyboardAim = null;
+    if (g && el?.hasPointerCapture(g.pointer))
+        el.releasePointerCapture(g.pointer);
+    if (clearLock) {
+        lockedTarget = null;
+        cv.dataset.targetLock = "";
+    }
+    syncAimUi();
+}
+function dragScale() {
+    const rect = cv.getBoundingClientRect();
+    return [viewW / Math.max(1, rect.width), viewH / Math.max(1, rect.height)];
+}
+function defaultCastAim(slot, kind = "pointer") {
+    validateTargetLock();
+    const pointer = aimedPointer();
+    return castAimMode(slot, kind, uiSettings.keyboardAutoAim, pointer, lockedTarget, state.cast_targets);
+}
+function sendCast(slot, aim) {
+    if (!validCastSlot(slot))
+        return;
+    // New engine advertises authoritative targeting. Preserve old manual
+    // commands only when opening a pre-aim build, without claiming auto aim.
+    if (state.cast_targets !== undefined) {
+        void send({ type: "cast", slot, aim });
         return;
     }
-    if (s !== "kick" && !learned(s)) {
-        if (panel !== "skill")
-            openPanel("skill");
-        const learnBtn = $(`learn-${s}`);
-        if (learnBtn && !learnBtn.hidden)
-            learnBtn.focus();
+    let point = aimTarget();
+    if (aim.mode === "pointer")
+        point = { x: aim.x, y: aim.y };
+    else if (aim.mode === "direction")
+        point = { x: state.player.x + aim.dx * 90, y: state.player.y + aim.dy * 90 };
+    else if (touchMode()) {
+        const d = currentPlayerDirection();
+        point = { x: state.player.x + d.x * 90, y: state.player.y + d.y * 90 };
+    }
+    if (slot === "strike" || slot === "kick")
+        void send({ type: slot, ...point });
+    else
+        void send({ type: "skill", slot, ...point });
+}
+function useSkill(s, aim, source = "pointer") {
+    if (!ready || zoneLoading || !state.player.alive || worldMapDialog.open)
+        return;
+    if (isCastSlot(s)) {
+        sendCast(s, aim ?? defaultCastAim(s, source));
         return;
     }
-    const a = aimTarget();
-    if (s === "strike")
-        void send({ type: "strike", ...a });
-    else if (s === "kick")
-        void send({ type: "kick", ...a });
-    else if (["q", "e", "r", "x"].includes(s))
-        void send({ type: "skill", slot: s, ...a });
-    else if (s === "dodge") {
+    if (s === "dodge") {
         const v = inputVector(), n = Math.hypot(v.dx, v.dy);
         const facing = state.player.facing;
         const dx = n ? v.dx / n : facing === "left" ? -1 : facing === "right" ? 1 : 0;
@@ -2370,6 +2473,93 @@ function useSkill(s) {
     }
     else if (s === "pill")
         void send({ type: "use_item", item: "pill" });
+}
+function drawCombatAim(c) {
+    const active = castGesture.active, slot = active?.slot ?? keyboardAim?.slot;
+    const [ox, oy] = activeOrigin();
+    const locked = lockedTarget && state.mobs.find(m => m.id === lockedTarget && m.hp > 0);
+    if (locked && eligibleIds(state.cast_targets).has(locked.id)) {
+        c.save();
+        c.strokeStyle = "#e4c58d";
+        c.lineWidth = 1.3;
+        c.setLineDash([4, 3]);
+        c.beginPath();
+        c.ellipse(locked.x + ox, locked.y + oy - 5, 15, 10, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+    }
+    if (!slot || !validCastSlot(slot, false))
+        return;
+    const row = currentTechnique(slot), geo = previewGeometry(row);
+    if (!geo)
+        return; // never invent hit geometry from a legacy/unknown engine
+    const [px, py] = playerGlobal();
+    const [sx, sy] = dragScale();
+    let aim;
+    if (active?.dragged)
+        aim = castGesture.vector(sx, sy, currentPlayerDirection());
+    else if (active && active.touch)
+        aim = autoAim(slot, lockedTarget, state.cast_targets);
+    else
+        aim = aimedPointer();
+    const pendingAuto = aim.mode === "auto";
+    if (aim.mode === "auto") {
+        const id = aim.target_id ?? state.cast_targets?.[slot]?.[0];
+        const mob = state.mobs.find(m => m.id === id && m.hp > 0);
+        aim = mob ? direction(mob.x + ox - px, mob.y + oy - py) : direction(currentPlayerDirection().x, currentPlayerDirection().y);
+    }
+    if (aim.mode === "pointer")
+        aim = direction(aim.x + ox - px, aim.y + oy - py, currentPlayerDirection());
+    if (aim.mode !== "direction")
+        return;
+    const theta = Math.atan2(aim.dy, aim.dx);
+    const canceling = active && inBox(active.x, active.y, aimCancel.getBoundingClientRect());
+    c.save();
+    c.lineWidth = 1;
+    c.strokeStyle = canceling ? "#c59a97" : "#d9cfac";
+    c.fillStyle = canceling ? "rgba(183,103,94,.12)" : "rgba(201,201,166,.13)";
+    c.globalAlpha = .9;
+    if (geo.shape === "self") {
+        // Self effect has no attack range; mark only player's feet.
+        c.beginPath();
+        c.arc(px, py, 8, 0, Math.PI * 2);
+        c.stroke();
+    }
+    else if (geo.shape === "circle") {
+        c.beginPath();
+        c.arc(px, py, geo.radius, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+    }
+    else {
+        c.setLineDash([3, 4]);
+        c.beginPath();
+        c.arc(px, py, geo.radius, 0, Math.PI * 2);
+        c.stroke();
+        c.setLineDash([]);
+        // Exact hit cone and near-contact omni radius from the authority.
+        if (!pendingAuto || state.cast_targets?.[slot]?.length) {
+            c.beginPath();
+            c.moveTo(px, py);
+            c.arc(px, py, geo.radius, theta - geo.halfAngle, theta + geo.halfAngle);
+            c.closePath();
+            c.fill();
+            c.stroke();
+            if (geo.nearRadius > 0) {
+                c.beginPath();
+                c.arc(px, py, geo.nearRadius, 0, Math.PI * 2);
+                c.stroke();
+            }
+            c.beginPath();
+            c.moveTo(px, py);
+            c.lineTo(px + aim.dx * geo.radius, py + aim.dy * geo.radius);
+            c.stroke();
+        }
+    }
+    c.restore();
+    cv.dataset.aimSlot = slot;
+    cv.dataset.aimShape = geo.shape;
+    cv.dataset.aimRange = String(geo.radius);
 }
 async function interact() {
     if (!ready || zoneLoading)
@@ -2424,6 +2614,7 @@ function openMap(trigger) {
     }
     if (!ready || zoneLoading)
         return;
+    cancelCombatAim();
     worldMapReturnFocus = trigger ?? document.activeElement;
     keys.clear();
     resetJoystick(undefined, false);
@@ -3252,8 +3443,8 @@ function initGuide() {
     <div id="guideControls">
       <div class="section">
         <h3>Điều khiển</h3>
-        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt. Q, E, R, X dùng kỹ năng; T vận công, M hoặc nhấn minimap để mở bản đồ. Lưu thủ công tại Chân dung → Cài đặt.</p>
-        <p><b>Điện thoại:</b> kéo cần di chuyển, nhấn nút tương tác hoặc kỹ năng; nút Cước pháp dùng để đá. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường (đấm khi tay không), chuột phải đá, F nhặt/thu lấy/tương tác, Space lướt. Q, E, R, X dùng kỹ năng; Shift + chuột trái lên mục tiêu hợp lệ để khóa/bỏ khóa. Q/E/R/X ngắm chuột hoặc tùy chọn tự chọn địch trong Cài đặt; có thể giữ phím ngắm rồi thả. T vận công, M hoặc nhấn minimap để mở bản đồ. Lưu thủ công tại Chân dung → Cài đặt.</p>
+        <p><b>Điện thoại:</b> kéo cần di chuyển, chạm kỹ năng tự chọn địch; giữ và kéo nút để ngắm, thả để thi triển, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa; nút đòn thường và Cước pháp để đánh. Chạm chân dung để mở Tu luyện và vận công; chạm minimap để xem Nhân Giới. Lưu thủ công tại Chân dung → Cài đặt.</p>
       </div>
       <div class="section">
         <h3>Chơi theo cách của bạn</h3>
@@ -3319,6 +3510,14 @@ function initSettings() {
         <div><b id="settingsJournalLabel">Mở nhật ký khi vào game</b><p>Vẫn có thể đóng hoặc mở nhật ký lúc đang chơi.</p></div>
         <button type="button" data-ui-setting="journalOnStart" aria-labelledby="settingsJournalLabel" aria-controls="journal"></button>
       </div>
+      <div class="ui-setting">
+        <div><b id="quickCastLabel">Thi triển nhanh (PC)</b><p>Bật: Q/E/R/X lập tức. Tắt: giữ phím ngắm, thả để thi triển.</p></div>
+        <button type="button" data-ui-setting="quickCast" aria-labelledby="quickCastLabel"></button>
+      </div>
+      <div class="ui-setting">
+        <div><b id="autoAimLabel">Tự chọn địch (PC)</b><p>Chỉ áp dụng cho phím kỹ năng thi triển nhanh; chuột vẫn ngắm thủ công.</p></div>
+        <button type="button" data-ui-setting="keyboardAutoAim" aria-labelledby="autoAimLabel"></button>
+      </div>
       <p id="uiSettingsStatus" class="ui-settings-status" role="status">Tùy chọn chỉ áp dụng trên trình duyệt này.</p>
     </div>
     <div class="section ui-settings">
@@ -3364,6 +3563,7 @@ function openPanel(which, options = {}) {
             closePanel();
         return;
     }
+    cancelCombatAim();
     const isCharacter = which !== "guide";
     if (options.trigger) {
         panelReturnFocus = options.trigger;
@@ -3462,6 +3662,11 @@ window.addEventListener("keydown", (e) => {
         return;
     const target = e.target;
     let k = e.key.toLowerCase();
+    if (k === "escape" && aimActive()) {
+        e.preventDefault();
+        cancelCombatAim();
+        return;
+    }
     if (k === "escape" && panel) {
         e.preventDefault();
         closePanel();
@@ -3513,7 +3718,14 @@ window.addEventListener("keydown", (e) => {
         case "e":
         case "r":
         case "x":
-            useSkill(k);
+            if (isCastSlot(k) && !uiSettings.quickCast && !touchMode()) {
+                if (!aimActive() && validCastSlot(k)) {
+                    keyboardAim = { slot: k, key: k, owner: state.world_id };
+                    syncAimUi();
+                }
+            }
+            else
+                useSkill(k, undefined, "keyboard");
             break;
         case "f":
             interact();
@@ -3546,35 +3758,55 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => {
     const k = e.key.toLowerCase();
+    if (keyboardAim?.key === k) {
+        const chosen = keyboardAim;
+        keyboardAim = null;
+        syncAimUi();
+        if (chosen.owner === state.world_id && !worldMapDialog.open && !zoneLoading)
+            useSkill(chosen.slot, aimedPointer());
+    }
     if (keys.delete(k))
         void sendInput();
 });
 window.addEventListener("blur", () => {
+    cancelCombatAim();
     keys.clear();
     resetJoystick();
 });
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
+        cancelCombatAim();
         keys.clear();
         resetJoystick();
     }
 });
-cv.addEventListener("pointermove", (e) => {
-    if (!ready || zoneLoading || worldMapDialog.open)
+function readMouse(e) {
+    const r = cv.getBoundingClientRect();
+    mouse.x = (e.clientX - r.left) * viewW / r.width;
+    mouse.y = (e.clientY - r.top) * viewH / r.height;
+    mouseKnown = true;
+}
+cv.addEventListener("pointermove", e => {
+    if (!ready || zoneLoading || worldMapDialog.open || e.pointerType === "touch")
         return;
-    let r = cv.getBoundingClientRect();
-    mouse.x = ((e.clientX - r.left) * viewW) / r.width;
-    mouse.y = ((e.clientY - r.top) * viewH) / r.height;
+    readMouse(e);
 });
-cv.addEventListener("pointerdown", (e) => {
-    if (!ready || zoneLoading || worldMapDialog.open)
+cv.addEventListener("pointerdown", e => {
+    if (!ready || zoneLoading || worldMapDialog.open || aimActive())
         return;
     cv.focus();
-    const r = cv.getBoundingClientRect();
-    mouse.x = ((e.clientX - r.left) * viewW) / r.width;
-    mouse.y = ((e.clientY - r.top) * viewH) / r.height;
-    if (document.documentElement.dataset.control === "touch") {
+    readMouse(e);
+    const local = aimTarget();
+    if (e.pointerType === "touch" || touchMode()) {
+        e.preventDefault();
         setTouchAim(camX + mouse.x - shownX, camY + mouse.y - shownY);
+        selectTargetLock(local);
+        return; // mobile field tap selects; normal attack is a separate belt button
+    }
+    if (e.button === 0 && e.shiftKey) {
+        e.preventDefault();
+        selectTargetLock(local);
+        return;
     }
     if (e.button === 0)
         useSkill("strike");
@@ -3583,9 +3815,73 @@ cv.addEventListener("pointerdown", (e) => {
         useSkill("kick");
     }
 });
-cv.addEventListener("contextmenu", (e) => e.preventDefault());
-for (const el of document.querySelectorAll(".skill"))
-    el.onclick = () => useSkill(el.dataset.skill || "strike");
+cv.addEventListener("contextmenu", e => e.preventDefault());
+for (const el of skillButtons) {
+    const slot = el.dataset.skill ?? "strike";
+    if (!isCastSlot(slot)) {
+        el.onclick = () => useSkill(slot);
+        continue;
+    }
+    el.addEventListener("pointerdown", e => {
+        if (!ready || zoneLoading || worldMapDialog.open || !state.player.alive ||
+            (e.pointerType === "mouse" && e.button !== 0) || aimActive())
+            return;
+        e.preventDefault();
+        // Locked skills still open their real learning page on a tap.
+        if (!castGesture.start(e.pointerId, slot, state.world_id, e.clientX, e.clientY, e.pointerType !== "mouse" || touchMode()))
+            return;
+        gestureElement = el;
+        try {
+            el.setPointerCapture(e.pointerId);
+        }
+        catch {
+            cancelCombatAim();
+            return;
+        }
+        syncAimUi();
+    });
+    el.addEventListener("pointermove", e => {
+        if (castGesture.move(e.pointerId, e.clientX, e.clientY))
+            e.preventDefault();
+    });
+    el.addEventListener("pointerup", e => {
+        if (castGesture.active?.pointer !== e.pointerId)
+            return;
+        e.preventDefault();
+        const [sx, sy] = dragScale();
+        const result = castGesture.release(e.pointerId, e.clientX, e.clientY, state.world_id, aimCancel.hidden ? undefined : aimCancel.getBoundingClientRect(), sx, sy);
+        gestureElement = null;
+        if (el.hasPointerCapture(e.pointerId))
+            el.releasePointerCapture(e.pointerId);
+        syncAimUi();
+        if (!result?.aim || result.owner !== state.world_id)
+            return;
+        if (result.tap)
+            useSkill(slot, undefined, result.touch ? "auto" : "pointer");
+        else
+            useSkill(slot, result.aim);
+    });
+    const cancel = (e) => {
+        if (castGesture.active?.pointer !== e.pointerId)
+            return;
+        const active = castGesture.cancel(e.pointerId);
+        gestureElement = null;
+        if (active && el.hasPointerCapture(e.pointerId))
+            el.releasePointerCapture(e.pointerId);
+        syncAimUi();
+    };
+    el.addEventListener("pointercancel", cancel);
+    el.addEventListener("lostpointercapture", cancel);
+    // Pointer release already committed. Click detail=0 is keyboard or
+    // assistive-technology activation, not a synthesized pointer double-cast.
+    el.addEventListener("click", e => {
+        const pointerType = e.pointerType;
+        const fromTouch = e.sourceCapabilities?.firesTouchEvents;
+        if (e.detail !== 0 || pointerType || fromTouch || aimActive())
+            return;
+        useSkill(slot, undefined, touchMode() ? "auto" : "keyboard");
+    });
+}
 const joyBase = $("joystick");
 const joyKnob = $("joystickKnob");
 function updateJoystick(e) {

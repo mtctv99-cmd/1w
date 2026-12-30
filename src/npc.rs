@@ -203,7 +203,7 @@ fn segment_hits_circle(a:Point,b:Point,p:Point,r:f32)->bool {
     let t=t.clamp(0.,1.);
     distance([a[0]+t*dx,a[1]+t*dy],p)<r
 }
-fn segment_clear(world: &World, a: Point, b: Point) -> bool {
+pub(crate) fn segment_clear(world: &World, a: Point, b: Point) -> bool {
     let count=(distance(a,b)/0.5).ceil().max(1.) as usize;
     if !(0..=count).all(|i|{
         let t=i as f32/count as f32;

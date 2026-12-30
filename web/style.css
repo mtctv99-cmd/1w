@@ -1817,3 +1817,129 @@ html[data-control="touch"] .potential-row button,
 html[data-control="touch"] .storage-heading button,
 html[data-control="touch"] .storage-offer button,
 html[data-control="touch"] .bag-actions button {min-height:44px;}
+
+/* Temporary drag-to-cancel target, using approved generated HUD art. */
+.skill {touch-action:none;}
+.skill.aim-active {background-image:var(--slot-active-art);outline:1px solid var(--accent);}
+.aim-cancel {
+  position:absolute;
+  right:var(--hud-right);
+  bottom:calc(var(--hud-bottom) + var(--belt-height) + 12px);
+  width:64px;height:42px;
+  display:grid;place-items:center;
+  color:var(--text);font-size:12px;
+  z-index:6;pointer-events:none;
+}
+
+/* Mobile MOBA-inspired thumb cluster. Existing eight skill buttons, generated
+   slot art/weapon icons and pointer captures are unchanged; only layout.
+   The transparent parent never blocks touch aiming in the spaces between. */
+html[data-control="touch"] {
+  --combat-cluster-w: 214px;
+  --combat-cluster-h: 202px;
+  --belt-height: var(--combat-cluster-h);
+}
+html[data-control="touch"] .action-belt {
+  position:absolute;
+  left:auto;
+  right:var(--hud-right);
+  bottom:var(--hud-bottom);
+  transform:none;
+  width:var(--combat-cluster-w);
+  height:var(--combat-cluster-h);
+  padding:0;
+  border:0;
+  border-image:none;
+  background:none;
+  pointer-events:none;
+}
+html[data-control="touch"] .skillbar {
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+html[data-control="touch"] .skill {
+  position:absolute;
+  width:50px;
+  height:50px;
+  min-width:44px;
+  min-height:44px;
+  padding:2px 2px 3px;
+  gap:1px;
+  border-radius:12px;
+  overflow:hidden;
+  pointer-events:auto;
+  touch-action:none;
+}
+html[data-control="touch"] .skill canvas {
+  width:23px;
+  height:23px;
+  flex:none;
+}
+html[data-control="touch"] .skill span {
+  max-width:100%;
+  white-space:normal;
+  text-align:center;
+  font-size:9px;
+  line-height:1.06;
+}
+html[data-control="touch"] .skill.locked canvas {
+  width:16px;
+  height:16px;
+}
+html[data-control="touch"] .skill .skill-lock {
+  position:static;
+  line-height:1;
+  font-size:8px;
+}
+/* Upper/left staggered arc: special skills; combat/dash at the lower rim. */
+html[data-control="touch"] .skill[data-skill="r"] {left:146px;top:0;}
+html[data-control="touch"] .skill[data-skill="x"] {left:86px;top:17px;}
+html[data-control="touch"] .skill[data-skill="e"] {left:72px;top:73px;}
+html[data-control="touch"] .skill[data-skill="q"] {left:146px;top:63px;width:54px;height:54px;}
+html[data-control="touch"] .skill[data-skill="kick"] {left:82px;top:137px;width:54px;height:54px;}
+html[data-control="touch"] .skill[data-skill="dodge"] {left:26px;top:137px;}
+html[data-control="touch"] .skill[data-skill="pill"] {left:8px;top:77px;width:48px;height:48px;}
+html[data-control="touch"] .skill[data-skill="strike"] {
+  left:142px;
+  top:129px;
+  width:72px;
+  height:72px;
+  border-radius:20px;
+  padding:3px 4px 4px;
+}
+html[data-control="touch"] .skill[data-skill="strike"] canvas {width:34px;height:34px;}
+html[data-control="touch"] .skill[data-skill="strike"] span {font-size:10px;line-height:1.08;font-weight:600;}
+html[data-control="touch"] .aim-cancel {
+  right:calc(var(--hud-right) + 64px);
+  bottom:calc(var(--hud-bottom) + var(--combat-cluster-h) + 8px);
+}
+/* Short landscape: smaller vertical footprint while targets stay >=44 CSS px.
+   The cancel zone sits to the left rather than covering the minimap. */
+@media (orientation: landscape) and (max-height: 525px) {
+  html[data-control="touch"] {
+    --combat-cluster-w:215px;
+    --combat-cluster-h:168px;
+  }
+  html[data-control="touch"] .skill {width:44px;height:44px;border-radius:10px;}
+  html[data-control="touch"] .skill canvas {width:20px;height:20px;}
+  html[data-control="touch"] .skill span {font-size:8px;}
+  html[data-control="touch"] .skill[data-skill="r"] {left:164px;top:0;}
+  html[data-control="touch"] .skill[data-skill="x"] {left:112px;top:0;}
+  html[data-control="touch"] .skill[data-skill="e"] {left:102px;top:54px;}
+  html[data-control="touch"] .skill[data-skill="q"] {left:158px;top:49px;width:48px;height:48px;}
+  html[data-control="touch"] .skill[data-skill="kick"] {left:97px;top:111px;width:48px;height:48px;}
+  html[data-control="touch"] .skill[data-skill="dodge"] {left:46px;top:116px;}
+  html[data-control="touch"] .skill[data-skill="pill"] {left:0;top:111px;width:44px;height:44px;}
+  html[data-control="touch"] .skill[data-skill="strike"] {
+    left:151px;top:104px;width:64px;height:64px;border-radius:18px;
+  }
+  html[data-control="touch"] .skill[data-skill="strike"] canvas {width:30px;height:30px;}
+  html[data-control="touch"] .skill[data-skill="strike"] span {font-size:9px;}
+  html[data-control="touch"] .aim-cancel {
+    right:calc(var(--hud-right) + var(--combat-cluster-w) + 10px);
+    bottom:calc(var(--hud-bottom) + var(--combat-cluster-h) / 2 - 21px);
+  }
+}
