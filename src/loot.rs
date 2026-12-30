@@ -153,14 +153,16 @@ pub struct CorpseView {#[serde(flatten)]pub corpse:Corpse,pub can_harvest:bool}
 pub fn ground_views(drops:&[GroundDrop],world:&str,player:Option<&Player>)->Vec<GroundDropView>{
     drops.iter().map(|d|{
         let eligible=player.is_some_and(|p|p.alive&&d.eligible(world,"player"));
-        let can_pickup=eligible&&player.is_some_and(|p|super::distance(p.x,p.y,d.x,d.y)<=PICKUP_RANGE&&p.clone().receive_loot(&d.payload).is_ok());
+        // Visibility/ownership is independent of ability to act while mounted.
+        // Match Game::command ground-action gating for both horse and flight.
+        let can_pickup=eligible&&player.is_some_and(|p|p.active_mount().is_none()&&super::distance(p.x,p.y,d.x,d.y)<=PICKUP_RANGE&&p.clone().receive_loot(&d.payload).is_ok());
         let mut view=d.clone();
         if !eligible {for c in &mut view.payload.containers {c.contents.clear();c.equipment.clear();}}
         GroundDropView{drop:view,can_pickup}
     }).collect()
 }
 pub fn corpse_views(corpses:&[Corpse],world:&str,player:Option<&Player>)->Vec<CorpseView>{
-    corpses.iter().map(|d|CorpseView{corpse:d.clone(),can_harvest:player.is_some_and(|p|p.alive&&d.zone_id==world&&d.expires_in>0.&&!d.harvested&&!d.materials.is_empty()&&(d.exclusive_remaining<=0.||d.owner_id.as_deref().is_none_or(|a|a=="player"))&&super::distance(p.x,p.y,d.x,d.y)<=PICKUP_RANGE&&p.clone().receive_loot(&LootPayload{stacks:d.materials.clone(),..LootPayload::default()}).is_ok())}).collect()
+    corpses.iter().map(|d|CorpseView{corpse:d.clone(),can_harvest:player.is_some_and(|p|p.alive&&p.active_mount().is_none()&&d.zone_id==world&&d.expires_in>0.&&!d.harvested&&!d.materials.is_empty()&&(d.exclusive_remaining<=0.||d.owner_id.as_deref().is_none_or(|a|a=="player"))&&super::distance(p.x,p.y,d.x,d.y)<=PICKUP_RANGE&&p.clone().receive_loot(&LootPayload{stacks:d.materials.clone(),..LootPayload::default()}).is_ok())}).collect()
 }
 pub fn tick_ground(drops:&mut Vec<GroundDrop>,corpses:&mut Vec<Corpse>,dt:f32){
     drops.retain_mut(|d|{d.expires_in-=dt;d.exclusive_remaining=(d.exclusive_remaining-dt).max(0.);d.expires_in>0.});
@@ -183,5 +185,33 @@ impl MobView {
         let payload=m.carried_loot.as_ref();
         Self{id:m.id.clone(),name:m.name.clone(),kind:m.kind.clone(),x:m.x,y:m.y,hp:m.hp,max_hp:m.max_hp,respawn:m.respawn,attack_cd:m.attack_cd,visual:m.visual.clone(),
             carried_units:payload.map_or(0,LootPayload::units),carried_container_count:payload.map_or(0,|p|p.containers.len()),carried_equipment_count:payload.map_or(0,|p|p.equipment.len())}
+    }
+}
+
+#[cfg(test)]
+mod ground_action_projection_tests {
+    use crate::domain::{Command,Game,World,traversal::MountKind};
+
+    #[test]
+    fn actual_horse_pickup_preview_matches_command_and_reload() {
+        let mut g=Game::new(World::load(),None);
+        crate::domain::tests::walk_poi(&mut g,"trader");
+        g.command(Command::Trade{action:"buy_horse".into()}).unwrap();
+        g.command(Command::EquipMount{mount:MountKind::Horse}).unwrap();
+        g.command(Command::DropItem{item_id:"pill".into(),quantity:1}).unwrap();
+        let id=g.ground_loot[0].id;
+        assert!(g.snapshot().ground_loot.iter().find(|d|d.drop.id==id).unwrap().can_pickup);
+        g.command(Command::Mount).unwrap();
+        assert!(!g.snapshot().ground_loot.iter().find(|d|d.drop.id==id).unwrap().can_pickup);
+        let before=serde_json::to_value(g.save_data()).unwrap();
+        assert!(g.command(Command::PickupLoot{drop_id:id}).is_err());
+        assert_eq!(serde_json::to_value(g.save_data()).unwrap(),before);
+        g=Game::try_new(World::load(),Some(serde_json::from_value(before).unwrap())).unwrap();
+        assert!(!g.snapshot().ground_loot.iter().find(|d|d.drop.id==id).unwrap().can_pickup);
+        g.command(Command::Mount).unwrap();
+        assert!(g.snapshot().ground_loot.iter().find(|d|d.drop.id==id).unwrap().can_pickup);
+        g.command(Command::PickupLoot{drop_id:id}).unwrap();
+        assert!(g.command(Command::PickupLoot{drop_id:id}).is_err());
+        assert_eq!(g.player.inventory["pill"],1);
     }
 }

@@ -1,0 +1,46 @@
+{
+  "version": "0.26.1",
+  "base_git": "0d6fd4459f71b4460b16a2ca54983b90d930a41e",
+  "base_site": "85d4b6567c26304e8205d7d5697014f29e7266e3",
+  "candidate_wasm_sha256": "ee61a2cf858012e46d3317ed84ef0fced0d1ba9b69308aab1a79de08181bdd66",
+  "candidate_native_sha256": "da75b2af058a9d0a30c631533b07668286ff79fe873c4885e49754ab1090ba8a",
+  "source_manifest_sha256": "d299513d5728f5fc34cf2acebf64ccbee04da23646efa9169a09f035d7203181",
+  "source_patch_sha256": "2f1a3b6cfededd04254de69486dc36260ae99c776a1fa6d86691c5d4c4849154",
+  "hosted_manifest_sha256": "480f68bd329c596751a3471467d275a06119ee593c3b2135bc6bf0bbdbaca03a",
+  "results": {
+    "typescript_build": "PASS",
+    "native_unit": {
+      "passed": 77,
+      "failed": 0,
+      "ignored_fixture_required": 1
+    },
+    "native_http_baseline": {
+      "passed": 6,
+      "failed": 0
+    },
+    "wasm_real_baseline_scripts": {
+      "passed": 22,
+      "failed": 0
+    },
+    "gear_extended_assertions": {
+      "pass_lines": 31,
+      "failed": 0
+    },
+    "font_coverage": {
+      "woff2_faces": 6,
+      "vietnamese_nfc_nfd_codepoints_per_face": 154,
+      "verified_license_and_hashes": true
+    },
+    "browser": "PENDING_INDEPENDENT_QA"
+  },
+  "note": "Initial regression launcher omitted historical fixture env, then reran with actual published binary/save; accepted full final run passed. No actual gameplay state was mocked or injected; deliberate malformed/future save inputs exercise failure gates only. Independent browser QA not included here. Narrow gear CSS-only correction after independent 320px overflow finding; engine and all JavaScript bytes unchanged, independent browser retest required.",
+  "logs_sha256": {
+    "1w-debug0261-final-gear-tests.log": "fe9fa52307f98eee752349d5bd5c08e4fff1ba9db639ed0dce073b6e712268d9",
+    "1w-debug0261-final-wasm-tests.log": "08e002a1898df22167dc9a573995087538cc9cd3cd9898c96c2641d7bb643f5a",
+    "1w-debug0261-final-native-http-tests.log": "72b088ea67aea63668fda34df00d06640cea5ebda3cda5f6fb3606b0cb77f9f2",
+    "1w-debug0261-native-tests.log": "445b9fa96ce1b7965dfeb3668bd1fa28e044c7ba48ffccc61b579aeb55f36d35",
+    "1w-debug0261-native-migration.log": "0ef72796e16f9410a4e1a3834fcf8eea3f01af0e7afdb8eaf7b511e3b7155873",
+    "1w-debug0261-native-build.log": "684067e2a1445523ea0f3ac31a0758b696363474f750b26bbda008f3b23f1ff1",
+    "1w-debug0261-wasm-build.log": "941fc7b36ef5973bab4346e82c9b541a6678070a61b61a19eac16439d72a57a0"
+  }
+}

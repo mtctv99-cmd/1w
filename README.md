@@ -199,3 +199,13 @@ Linh thạch is a real inventory stack, 100 per cell and 5 g per stone, using th
 - Đường nối global x=-2304, y=-54…-24; địa hình cao độ khớp đủ 27 mẫu biên; 4 phòng thật (2 nhà, khách điếm, lò rèn) có cửa đối ứng.
 - Thương nhân giao dịch và học Giao thương; lò rèn có bàn dạy Luyện khí/Khai khoáng và dịch vụ chế tạo đã có; Hạ Lan có thể truyền nghề Hái dược bằng luật NPC hiện hành. NPC giữ lịch lao động/nghỉ, không nhân bản.
 - 24 zone thật (5 ngoại cảnh, 19 nội thất), 43 chunk, 24 raster ngoại cảnh. Atlas giữ 19 mốc Nhân Giới, không biến lộ trình macro thành đường đi chưa dựng. Xem tài liệu Thanh Hà trong docs/.
+
+### Alpha 0.26.1 · HUD và trang bị cơ bản
+
+Bản debug tập trung cân chỉnh chữ/cỡ biểu diễn HUD, trả focus đúng để Space
+lướt sau khi đóng cửa sổ bằng chuột, đồng nhất đường dẫn quản lý ngự hành,
+và bảo toàn trình chiếu vật phẩm rơi khi đang ngự. Kế thừa bản đồ 0.26,
+không thêm địa hình hay asset mới. Thiết kế và tiêu chí QA:
+[HUD debug](docs/HUD_DEBUG_0261.md),
+[Equipment debug](docs/EQUIPMENT_DEBUG_0261.md),
+[Feature regression baseline](docs/FEATURE_DEBUG_BASELINE.md).

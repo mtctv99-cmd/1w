@@ -74,3 +74,9 @@ Alpha 0.25.2 uses revision-2 physical coin capacity and the optional sprint
 flag in input commands. Pair the bridge with the exact new WASM while
 preserving owner save keys and migration backup. No additional currency ledger
 is maintained by the client.
+
+Alpha 0.26.1 is a focused HUD typography/input and mounted-loot projection
+correctness patch on the signed 0.26 geography. Pair the new release WASM
+with cache token 0.26.1 and the matching client, retain all production save
+and migration keys. Preserve the exact 0.26 atlas/chunks/weather-plan data
+and never publish test-only wrappers or fixtures.

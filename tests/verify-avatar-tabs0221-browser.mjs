@@ -109,10 +109,15 @@ try{
    await p.keyboard.press('ArrowLeft');assert.equal((await read(p)).focus,'craftBtn');
    await p.locator('#closePanel').click();
    assert.equal(await p.locator('#panel').isVisible(),false);
-   assert.equal((await read(p)).focus,'avatarBtn','return focus');
+   assert.equal((await read(p)).focus,'game','pointer close returns to gameplay for Space dash');
    assert.deepEqual((await read(p)).canvas,before.canvas);
    await p.locator('#avatarBtn').click();await p.keyboard.press('Escape');
    assert.equal(await p.locator('#panel').isVisible(),false,'Esc closes shared panel');
+   assert.equal((await read(p)).focus,'game','pointer-open Escape returns to gameplay');
+   await p.locator('#avatarBtn').focus();await p.keyboard.press('Enter');
+   assert.equal(await p.locator('#panel').isVisible(),true,'keyboard activation still opens avatar');
+   await p.keyboard.press('Escape');
+   assert.equal((await read(p)).focus,'avatarBtn','keyboard activation retains accessible focus');
    assert.deepEqual(errors,[]);
    console.log('PASS actual compact avatar tabs',size.w,size.h,size.touch?'touch':'keyboard');
    await ctx.close();

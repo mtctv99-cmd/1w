@@ -1,0 +1,247 @@
+{
+  "release": "Alpha 0.26.1",
+  "verdict": "PASS, no outstanding P0/P1",
+  "time_utc": "2026-12-30T14:40:06.657028+00:00",
+  "base_git": "0d6fd4459f71b4460b16a2ca54983b90d930a41e",
+  "base_site": "85d4b6567c26304e8205d7d5697014f29e7266e3",
+  "source_manifest": "d299513d5728f5fc34cf2acebf64ccbee04da23646efa9169a09f035d7203181",
+  "hosted_manifest": "480f68bd329c596751a3471467d275a06119ee593c3b2135bc6bf0bbdbaca03a",
+  "source_deltas": 19,
+  "hosted_paths": 540,
+  "unchanged_paths": 535,
+  "provenance_sha256": "37a1dd1110e5b8323da45397e8c45cc0c9bf2abecbe73077f95bf40fe25178e8",
+  "exact_runtime_hashes": {
+    "style.css": {
+      "before_sha256": "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a",
+      "sha256": "47db14a244c5b7464d8c6faa9cb86e47c7ff7a1c91983f8f58dc90e3d5fd1ade"
+    },
+    "game.js": {
+      "before_sha256": "b48c13c74f2513d482bcb26fe49b632b5e27c74eb16d1c8acdf36db255a91b90",
+      "sha256": "72d2c0ef696ef2abba3bfaf6505bfc481eb10b1b23fa429a1ac819deadf79c7a"
+    },
+    "engine.wasm": {
+      "before_sha256": "8b222e9719fd0a0f0e43ffc807de08600b4c729047022a9a409c758aa745bc38",
+      "sha256": "ee61a2cf858012e46d3317ed84ef0fced0d1ba9b69308aab1a79de08181bdd66"
+    },
+    "index.html": {
+      "before_sha256": "08b9a6204320f4ed01beda14d331cbf8d26f5353aa2bde5927a57f3e1e96638a",
+      "sha256": "8e43572e223dab55b59f4c76c3d46debee12478dd484b22b23a8fb0df560d0c7"
+    },
+    "local-engine.js": {
+      "before_sha256": "e671b9225bcf4c66d352afe27f4afb9a1b19840d21554367e015f8baf1748db5",
+      "sha256": "26978d087573a957714fdfa3365c92290ab21e36a0c222f1616cc9b0d5682369"
+    }
+  },
+  "method": "Real cloud Chromium pointer/keyboard and game UI, authentic prior actual WASM save fixtures. Read-only passive observer and isolated localStorage namespace; all production paths byte-exact, candidate untouched. No mock game state.",
+  "focus": [
+    {
+      "case": "pointer Avatar X, final CSS",
+      "active_element": "game",
+      "space_without_canvas_click": true,
+      "authoritative_dodge": true,
+      "distance_px": 60,
+      "command_ms": 19,
+      "cooldown_s": 0.6864
+    },
+    {
+      "case": "pointer minimap X, final CSS",
+      "active_element": "game",
+      "space_without_canvas_click": true,
+      "authoritative_dodge": true,
+      "distance_px": 60,
+      "command_ms": 48,
+      "cooldown_s": 0.6826
+    },
+    {
+      "case": "pointer Avatar Esc, before narrow-CSS-only fix",
+      "active_element": "game",
+      "space_without_canvas_click": true,
+      "authoritative_dodge": true,
+      "distance_px": 60,
+      "command_ms": 17,
+      "cooldown_s": 0.60709995
+    },
+    {
+      "case": "keyboard Avatar Enter Esc, final CSS",
+      "active_element": "avatarBtn"
+    },
+    {
+      "case": "keyboard minimap Enter Esc, final CSS",
+      "active_element": "mini"
+    }
+  ],
+  "desktop": {
+    "viewport": [
+      1358,
+      860
+    ],
+    "actual_auto_mode": "keyboard",
+    "main_panel": [
+      1004.5,
+      128.7,
+      339.5,
+      573.3
+    ],
+    "body": [
+      1008.5,
+      183.7,
+      331.5,
+      514.3
+    ],
+    "shared_drawer": [
+      643,
+      129,
+      362,
+      573
+    ],
+    "minimap": [
+      1172,
+      14,
+      172,
+      114.7
+    ],
+    "all_five_tabs_equal": true,
+    "learned_fixture": [
+      "e",
+      "kick",
+      "q",
+      "r",
+      "x"
+    ],
+    "hotbar_visible": [
+      "LMB Kiếm pháp",
+      "RMB Cước pháp",
+      "Q Kiếm khí",
+      "E Hộ thể",
+      "R Linh Chấn",
+      "X Phong Nhận",
+      "SPACE Thân pháp",
+      "V Ngự (owned-gated)"
+    ],
+    "touch_joystick_hidden": true,
+    "visual_labels_ok": true
+  },
+  "mobile": [
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "drawer": [
+        7,
+        62,
+        306,
+        571
+      ],
+      "panel": [
+        7,
+        7,
+        306,
+        626
+      ],
+      "gear_card_height": 68,
+      "caption_status_overflows": 0,
+      "minimum_bottom_clearance_px": 3
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "drawer": [
+        7,
+        62,
+        376,
+        711
+      ],
+      "panel": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "gear_card_height": 68,
+      "caption_status_overflows": 0,
+      "minimum_bottom_clearance_px": 3
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "drawer": [
+        233,
+        62,
+        540,
+        321
+      ],
+      "panel": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "gear_card_height": 58,
+      "caption_status_overflows": 0,
+      "minimum_bottom_clearance_px": 3
+    }
+  ],
+  "mobile_assertions": "Each of 3 sizes tested both fully equipped legacy-nw-edge and mostly-empty all-five actual save: 22 visible gear slots, all five tabs exact equal geometry, no clipping. Touch closed panel strike64px, other learned arc/dash/mount44px, joystick and fullscreen visible. No app errors.",
+  "fonts": {
+    "scope": "Actual document.fonts.load for all six face/weights and Canvas 20px NFC/NFD metrics; full Vietnamese uppercase/lowercase diacritics sample and five labels. All true loaded, 0 difference per face. Before narrow-CSS-only fix, 4 sizes; final corrected desktop rechecked. Font files unchanged.",
+    "faces": [
+      {
+        "family": "1W Viet Sans",
+        "weight": 400,
+        "nfc_px": 1637.4578857421875,
+        "nfd_px": 1637.4578857421875,
+        "loaded": true
+      },
+      {
+        "family": "1W Viet Sans",
+        "weight": 700,
+        "nfc_px": 1722.8182373046875,
+        "nfd_px": 1722.8182373046875,
+        "loaded": true
+      },
+      {
+        "family": "1W Viet Serif",
+        "weight": 400,
+        "nfc_px": 1652.6785888671875,
+        "nfd_px": 1652.6785888671875,
+        "loaded": true
+      },
+      {
+        "family": "1W Viet Serif",
+        "weight": 700,
+        "nfc_px": 1743.7982177734375,
+        "nfd_px": 1743.7982177734375,
+        "loaded": true
+      },
+      {
+        "family": "1W Viet Mono",
+        "weight": 400,
+        "nfc_px": 2147.9990234375,
+        "nfd_px": 2147.9990234375,
+        "loaded": true
+      },
+      {
+        "family": "1W Viet Mono",
+        "weight": 700,
+        "nfc_px": 2147.9990234375,
+        "nfd_px": 2147.9990234375,
+        "loaded": true
+      }
+    ]
+  },
+  "closed_regression": {
+    "severity": "P1 narrow visual",
+    "before": "320×640: Quần ngoài / Băng cổ tay wraps at old 58px card; Trống bottom +5px beyond tile",
+    "fix": "≤420px gear and mount/storage card height 68px only, no font shrink or panel reflow",
+    "after": "Both authentic full/empty fixtures all 22 cells at 320/390, no status overflow; 780 kept 58px and no overflow. Exact final runtime CSS47db14a2."
+  },
+  "limitations": [
+    "Cloud browser trusted interactions not physical mobile hardware. Touch layout selected manually for responsive branch. No false physical-device certificate. Independent native/WASM tests for mounted loot performed by engineer and other gate; this report certifies actual browser scope."
+  ],
+  "errors": []
+}

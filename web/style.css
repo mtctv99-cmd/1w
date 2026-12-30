@@ -5166,3 +5166,191 @@ html[data-control="touch"] .map-sidebar .map-sidebar-actions {width:44px;min-hei
   border:1px solid #726f66;color:#e8dfc8;background:#272d29;font:12px/1.2 var(--font-ui);
 }
 html[data-control="touch"] #bagDetail #bagCoinDropQuantity {min-height:44px;font-size:16px;}
+
+/* Alpha 0.26.1 HUD readability pass.
+   Real generated surfaces, existing controls/hit-rectangles, shared panel
+   geometry and map projection remain unchanged. Emphasize live values,
+   never make room by shrinking Vietnamese tone marks or inventing new rows. */
+:root {
+  --hud-font-meta: 10px;
+  --hud-font-label: 11px;
+  --hud-font-data: 12px;
+  --hud-font-body: 13px;
+  --hud-line-compact: 1.25;
+  --hud-line-reading: 1.35;
+}
+#panel #panelBody {
+  font-size:var(--hud-font-body);
+  line-height:var(--hud-line-reading);
+}
+#panel .character-tabs button {
+  font-size:var(--hud-font-label);
+  line-height:var(--hud-line-compact);
+  padding:1px 2px;
+  gap:1px;
+}
+#panel .character-tabs button span {
+  line-height:var(--hud-line-compact);
+  overflow-wrap:normal;
+}
+#panel #closePanel {
+  height:50px;
+  background-clip:padding-box;
+}
+#panel :is(.section h3,.sc-card-title,.sc-ref-subtitle) {
+  line-height:var(--hud-line-compact);
+}
+#panel[data-panel="cult"] :is(.cultivation-profile .cultivation-facts dt,.cult-default-method),
+#panel[data-panel="skill"] :is(.sc-ref-row-name small,.sc-stat-list dt,.sc-mastery-label),
+#panel[data-panel="craft"] :is(.sc-ref-row-name small,.profession-lesson small),
+#panel[data-panel="settings"] :is(.settings-group .settings-row-text p,#fullscreenStatus,.settings-save > p) {
+  font-size:var(--hud-font-label);
+  line-height:var(--hud-line-reading);
+}
+#panel[data-panel="cult"] .cultivation-profile .cultivation-facts dd {
+  font-size:var(--hud-font-data);
+  line-height:var(--hud-line-reading);
+}
+#panel[data-panel="settings"] .settings-group .settings-row-text b {
+  font-size:var(--hud-font-body);
+  line-height:var(--hud-line-compact);
+}
+#panel[data-panel="settings"] .settings-group button[data-ui-setting] {
+  line-height:var(--hud-line-compact);
+}
+#panel[data-panel="inventory"] .inventory-content-v6 :is(#bagSlotCount,#bagWeightCount) {
+  font-size:var(--hud-font-label);
+  line-height:var(--hud-line-reading);
+  font-variant-numeric:tabular-nums;
+}
+#view #bagDetail :is(#bagDetailWeight,#bagActionHint,#bagStatus) {
+  font-size:var(--hud-font-label);
+  line-height:var(--hud-line-reading);
+}
+#characterGearDrawer .gear-side-slots h5,
+#characterGearDrawer .gear-outfit small,
+#characterGearDrawer .gear-doll-name small {
+  font-size:var(--hud-font-label);
+  line-height:var(--hud-line-compact);
+}
+#characterGearDrawer .equipment-slot,
+#characterGearDrawer #gearRightHandCell .equipment-slot,
+#characterGearDrawer #gearPetSlot .equipment-slot {
+  height:58px;
+  min-height:44px;
+  grid-template-rows:minmax(20px,1fr) auto auto;
+}
+#characterGearDrawer .equipment-slot canvas {
+  width:24px;
+  height:24px;
+  max-height:100%;
+  object-fit:contain;
+}
+#characterGearDrawer .equipment-slot .gear-slot-caption {
+  font-size:var(--hud-font-label);
+  line-height:var(--hud-line-compact);
+}
+#characterGearDrawer .equipment-slot .equipment-slot-state {
+  font-size:var(--hud-font-meta);
+  line-height:var(--hud-line-compact);
+}
+#characterGearDrawer .gear-slot-grid :is(#storageManage,#bagMountSummary) {
+  height:58px;
+}
+#characterGearDrawer .gear-slot-grid :is(#storageManage,#bagMountSummary) .gear-slot-caption {
+  font-size:var(--hud-font-label);
+  line-height:var(--hud-line-compact);
+}
+html[data-control="keyboard"] .skill span {
+  font-size:var(--hud-font-meta);
+  line-height:var(--hud-line-compact);
+}
+html[data-control="keyboard"] .skill kbd {
+  font-size:var(--hud-font-meta);
+  line-height:1.1;
+  padding:0 1px;
+}
+@media (min-width:741px) and (min-height:526px) {
+  html[data-control="keyboard"] {
+    --slot-size:70px;
+  }
+  html[data-control="keyboard"] .skill {
+    height:50px;
+  }
+  html[data-control="keyboard"] .skill span {
+    font-size:var(--hud-font-label);
+  }
+  html[data-control="keyboard"] .vital {
+    grid-template-columns:43px minmax(12px,1fr) max-content;
+    line-height:var(--hud-line-compact);
+  }
+  html[data-control="keyboard"] .vital-label,
+  html[data-control="keyboard"] .vital-amount {
+    font-size:var(--hud-font-label);
+    line-height:var(--hud-line-compact);
+    font-variant-numeric:tabular-nums;
+  }
+  html[data-control="keyboard"] .character-name .realm,
+  html[data-control="keyboard"] #cultState {
+    font-size:var(--hud-font-meta);
+    line-height:var(--hud-line-compact);
+  }
+}
+@media (max-width:600px) {
+  html[data-control="keyboard"] .skill span {
+    font-size:9px;
+  }
+  html[data-control="keyboard"] .skill kbd {
+    font-size:9px;
+  }
+}
+/* Keep the real 44px touch targets and approved attack/skill arc. Only
+   rebalance icon-to-label space and type; no extra HUD button or border. */
+html[data-control="touch"] .vital {
+  grid-template-columns:38px minmax(5px,1fr) max-content;
+}
+html[data-control="touch"] .vital-label,
+html[data-control="touch"] .vital-amount,
+html[data-control="touch"] .character-name .realm {
+  font-size:var(--hud-font-meta);
+  line-height:var(--hud-line-compact);
+}
+html[data-control="touch"] .skill span {
+  font-size:var(--hud-font-meta);
+  line-height:1.15;
+}
+html[data-control="touch"] .skill:is([data-skill="dodge"],[data-skill="mount"]) span {
+  font-size:var(--hud-font-meta);
+  line-height:1.15;
+}
+html[data-control="touch"] .skill[data-skill="strike"] span {
+  font-size:var(--hud-font-label);
+  line-height:1.15;
+}
+html[data-control="touch"] .skill[data-arc] canvas {
+  width:18px;
+  height:18px;
+}
+html[data-control="touch"] .map-sidebar .mini-map .mini-pos {
+  font-size:9px;
+  line-height:var(--hud-line-compact);
+  bottom:17px;
+}
+html[data-control="touch"] .map-sidebar .mini-map :is(.mini-clock,.mini-north) {
+  font-size:var(--hud-font-meta);
+  line-height:1.1;
+}
+
+/* Narrow gear cards may wrap "Quần ngoài" or "Băng cổ tay" onto two
+   lines. Keep the 11px Vietnamese captions and status entirely inside the
+   generated slot, rather than clipping or shrinking the text. */
+@media (max-width:420px) {
+  #characterGearDrawer .equipment-slot,
+  #characterGearDrawer #gearRightHandCell .equipment-slot,
+  #characterGearDrawer #gearPetSlot .equipment-slot {
+    height:68px;
+  }
+  #characterGearDrawer .gear-slot-grid :is(#storageManage,#bagMountSummary) {
+    height:68px;
+  }
+}

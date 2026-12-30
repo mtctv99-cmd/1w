@@ -33,7 +33,9 @@ console.log('PASS actual PvE death excludes every proximity action and loot prom
 
 call(e.web_init);walk(519,281);walk(936,280);walk(936,216);walk(959,180);ore=poi('ore_a');
 for(let i=0;i<7;i++){assert.equal(resourceCapacityBlock(state(),ore),'');cmd('interact');assert.equal(resourceCapacityBlock(state(),ore),'','cooldown not falsely reported as capacity denial');wait(18.1);}
-assert.equal(state().storage.used_weight_grams,4750);
+// Physical starter linh thạch adds 12 × 5g to the existing 4750g load.
+assert.equal(state().player.spirit_stones,12);
+assert.equal(state().storage.used_weight_grams,4750+12*5);
 assert.equal(resourceCapacityBlock(state(),ore),'Hành trang vượt cân nặng.');
 assert(!avail(ore),'informational capacity feedback is never actionable');
 cmd('interact',{},false);assert.equal(state().player.inventory.ore,7);

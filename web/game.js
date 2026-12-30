@@ -2685,7 +2685,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = `${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-    document.title = `1W Alpha 0.26 · ${world.name}`;
+    document.title = `1W Alpha 0.26.1 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -3398,7 +3398,7 @@ function useSkill(s, aim, source = "pointer") {
             void send({ type: "mount" });
         }
         else
-            showToast(state.traversal?.reason || "Chọn phương tiện tại Chân dung → Kỹ năng.");
+            showToast(state.traversal?.reason || "Chọn phương tiện tại Nhân vật · Trang bị → Quản lý ngự hành.");
         return;
     }
     if (state.traversal?.mode && state.traversal.mode !== "ground") {
@@ -3633,7 +3633,11 @@ function mapCloseKey(e) {
     if (worldMapDialog.open)
         worldMapDialog.close();
 }
-$("worldMapClose").onclick = () => worldMapDialog.close();
+$("worldMapClose").onclick = e => {
+    if (e.detail !== 0)
+        worldMapReturnFocus = cv;
+    worldMapDialog.close();
+};
 worldMapDialog.addEventListener("cancel", e => { if (backFromLocalAtlas())
     e.preventDefault(); });
 worldMapDialog.addEventListener("close", () => {
@@ -6386,6 +6390,8 @@ window.addEventListener("keydown", (e) => {
         if (e.repeat && !had)
             return;
         keys.add(k);
+        if (!panel && target !== cv)
+            cv.focus({ preventScroll: true });
         if (!had)
             void sendInput();
         return;
@@ -6745,7 +6751,10 @@ $("context").onclick = () => {
     }
     void interact();
 };
-mini.onclick = () => openMap(mini);
+// Keep keyboard/assistive activation focus on the minimap, but return
+// pointer-driven map navigation to the playfield. Otherwise the next Space
+// is consumed by the focused minimap and reopens it instead of dashing.
+mini.onclick = e => openMap(e.detail === 0 ? mini : cv);
 mini.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -6754,11 +6763,17 @@ mini.addEventListener("keydown", (e) => {
             openMap(mini);
     }
 });
-avatarBtn.onclick = () => {
-    if (panel)
+// Pointer browsing returns to the playfield on close so Space is the game
+// dash again. Keyboard users keep the expected accessible return focus.
+avatarBtn.onclick = e => {
+    const pointer = e.detail !== 0;
+    if (panel) {
         closePanel();
+        if (pointer)
+            cv.focus({ preventScroll: true });
+    }
     else
-        openPanel(lastCharacterTab, { trigger: avatarBtn });
+        openPanel(lastCharacterTab, { trigger: pointer ? cv : avatarBtn });
 };
 function selectCharacterTab(tab) {
     openPanel(tab.dataset.characterTab);
@@ -6783,7 +6798,11 @@ characterTabs.addEventListener("keydown", (e) => {
     selectCharacterTab(tabButtons[index]);
 });
 $("pos").hidden = !uiSettings.showMinimapCoordinates;
-$("closePanel").onclick = closePanel;
+$("closePanel").onclick = e => {
+    closePanel();
+    if (e.detail !== 0)
+        cv.focus({ preventScroll: true });
+};
 $("respawn").onclick = () => void send({ type: "respawn" });
 async function boot() {
     // Canvas labels redraw every frame; load the actual Vietnamese face

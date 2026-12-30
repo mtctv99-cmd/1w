@@ -32,13 +32,13 @@ function enterField(){walk(519,281);walk(990,281);walk(1096,281,true);assert.equ
 function die(){walk(660,416);for(let i=0;i<250&&state().player.alive;i++)g.tick(.2);assert.equal(state().player.alive,false,"actual boar caused death");}
 const containerDrop=(id)=>state().ground_loot.find(d=>d.payload.containers.some(c=>c.id===id));
 const initial=state().storage.artifact;
-assert.equal(initial.kind,"pouch");assert.equal(state().storage.slot_capacity,10);assert.equal(state().storage.weight_capacity_grams,5000);assert.equal(state().storage.used_slots,1);assert.equal(state().storage.used_weight_grams,1250);
+assert.equal(initial.kind,"pouch");assert.equal(state().storage.slot_capacity,10);assert.equal(state().storage.weight_capacity_grams,5000);assert.equal(state().storage.used_slots,2);assert.equal(state().storage.used_weight_grams,1310);
 cmd("drop_storage");
 assert.equal(state().storage.artifact,null);
 const last=state().storage.last_drop;
 let d=containerDrop(initial.id);
 assert(d?.can_pickup);assert.equal(last.drop_id,d.id);
-assert.equal(d.payload.containers[0].contents.pill,1);
+assert.equal(d.payload.containers[0].contents.pill,1);assert.equal(d.payload.containers[0].contents.spirit_stone,12);assert.equal(state().player.spirit_stones,0);
 assert.equal(state().player.inventory.pill,0);
 cmd("pickup_loot",{drop_id:d.id});assert.equal(state().storage.artifact.id,initial.id);
 assert.equal(state().player.inventory.pill,1);assert(!state().storage.last_drop);
@@ -59,10 +59,10 @@ walk(908,247);walk(900,267);walk(900,281);walk(952,281);walk(952,384);cmd("inter
 const storageId=state().storage.artifact.id, before=state().player.inventory, wallet=state().player.spirit_stones;
 enterField();die();
 assert.equal(state().storage.artifact,null);assert.equal(state().player.inventory.herb,0);assert.equal(state().player.inventory.pill,0);
-assert.equal(state().player.spirit_stones,wallet);assert.equal(state().player.weapons.sword,1);assert(!state().player.weapons.blade);
+assert.equal(state().player.spirit_stones,0);assert.equal(state().player.weapons.sword,1);assert(!state().player.weapons.blade);
 d=containerDrop(storageId);assert(d);assert.deepEqual(d.payload.containers[0].contents,{});assert.deepEqual(d.payload.containers[0].equipment,[]);
 const deadSave=g.save(), savedDrop=deadSave.zone_states[state().world_id].ground_loot.find(q=>q.id===d.id);
-assert(savedDrop);assert.equal(savedDrop.payload.containers[0].contents.herb,before.herb);
+assert(savedDrop);assert.equal(savedDrop.payload.containers[0].contents.spirit_stone,wallet);assert.equal(savedDrop.payload.containers[0].contents.herb,before.herb);
 assert.equal(savedDrop.payload.containers[0].contents.pill,before.pill);
 assert.deepEqual(savedDrop.payload.containers[0].equipment,[blade]);
 g=await open(engine,JSON.stringify(deadSave));
@@ -103,17 +103,17 @@ for(let i=0;i<3;i++)cmd("trade",{action:"sell_herb"});
 cmd("buy_storage",{kind:"space"});const bound=state().storage.artifact;
 assert.equal(bound.bound,true);assert.equal(state().storage.slot_capacity,80);assert.equal(state().storage.weight_capacity_grams,40000);
 cmd("drop_storage",{},false);walk(504,281);herb();wait(19);cmd("interact");returnTownCenter();
-const boundInventory=state().player.inventory;enterField();die();
-assert.equal(state().storage.artifact.id,bound.id);assert.deepEqual(state().player.inventory,boundInventory);
+const boundInventory=state().player.inventory,boundCoins=state().player.spirit_stones;enterField();die();
+assert.equal(state().storage.artifact.id,bound.id);assert.deepEqual(state().player.inventory,boundInventory);assert.equal(state().player.spirit_stones,boundCoins);
 assert(!containerDrop(bound.id));cmd("respawn");assert.deepEqual(state().player.inventory,boundInventory);
 console.log("PASS real bound space purchase; cannot drop and no contents lost on PvE death");
 
-// Actual 37 herbs use 3 cells, but fail weight on the 38th.
+// Actual 36 herbs use 4 cells including currency, fail weight on the 37th.
 g=await open();herb();
-for(let i=0;i<37;i++){if(i)wait(19);cmd("interact");}
-assert.equal(state().storage.used_slots,3);assert.equal(state().storage.used_weight_grams,4950);
+for(let i=0;i<36;i++){if(i)wait(19);cmd("interact");}
+assert.equal(state().storage.used_slots,4);assert.equal(state().storage.used_weight_grams,4910);
 wait(19);const xp=state().player.profession_xp;cmd("interact",{},false);
-assert.equal(state().storage.used_weight_grams,4950);assert(!state().resource_timers.herb_b);assert.deepEqual(state().player.profession_xp,xp);
+assert.equal(state().storage.used_weight_grams,4910);assert(!state().resource_timers.herb_b);assert.deepEqual(state().player.profession_xp,xp);
 assert(state().storage.action_checks["gather:herb"]);
 console.log("PASS actual 5kg cap rejects gather atomically; stack runs count actual cells");
 
@@ -126,17 +126,17 @@ if(prior){
  if(process.argv[4])fs.writeFileSync(process.argv[4],JSON.stringify(old,null,2)+"\n");
  g=await open(engine,JSON.stringify(old));
  assert.deepEqual(state().player.inventory,old.player.inventory);
- assert.equal(state().storage.artifact.id,"storage:starter");assert.equal(state().storage.used_weight_grams,7250);
- assert.equal(state().storage.overflow_weight_grams,2250);
+ assert.equal(state().storage.artifact.id,"storage:starter");assert.equal(state().storage.used_weight_grams,7310);
+ assert.equal(state().storage.overflow_weight_grams,2310);
  wait(19);cmd("interact",{},false);assert(!state().resource_timers.ore_a);
  cmd("drop_storage");wait(19);cmd("interact");d=containerDrop("storage:starter");
  cmd("pickup_loot",{drop_id:d.id},false);assert.equal(state().player.inventory.ore,1);
  cmd("drop_item",{item_id:"ore",quantity:1});cmd("pickup_loot",{drop_id:d.id});
- assert.equal(state().player.inventory.ore,12);assert.equal(state().storage.overflow_weight_grams,2250);cmd("pickup_loot",{drop_id:d.id},false);
+ assert.equal(state().player.inventory.ore,12);assert.equal(state().storage.overflow_weight_grams,2310);cmd("pickup_loot",{drop_id:d.id},false);
  // Also migrate the old engine's actual already dropped artifact.
  g=await open(prior,JSON.stringify(old));cmd("drop_storage");const oldDropped=g.save();
  g=await open(engine,JSON.stringify(oldDropped));wait(19);cmd("interact");d=containerDrop("storage:starter");
  cmd("pickup_loot",{drop_id:d.id},false);cmd("drop_item",{item_id:"ore",quantity:1});cmd("pickup_loot",{drop_id:d.id});
- assert.equal(state().player.inventory.ore,12);assert.equal(state().storage.overflow_weight_grams,2250);
+ assert.equal(state().player.inventory.ore,12);assert.equal(state().storage.overflow_weight_grams,2310);
  console.log("PASS genuine prior engine held and sealed overfull migration, bounded exact recovery, no duplicate");
 }
