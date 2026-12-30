@@ -1,0 +1,12 @@
+{
+  "revision": 1,
+  "base_slots": 10,
+  "base_weight_grams": 5000,
+  "realm_weight_bonus_grams": 2000,
+  "progress_weight_bonus_grams": 2000,
+  "treasures": {
+    "pouch": {"slots": 0, "weight_grams": 0},
+    "ring": {"slots": 30, "weight_grams": 15000},
+    "space": {"slots": 70, "weight_grams": 35000}
+  }
+}

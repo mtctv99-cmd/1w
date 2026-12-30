@@ -35,12 +35,14 @@ fn save_game(data: &SaveData, path: &Path) -> std::io::Result<()> {
     )?;
     std::fs::rename(tmp, path)
 }
-fn backup_prior_layout(path:&Path,bytes:&[u8],revision:u32)->std::io::Result<PathBuf>{
+fn backup_prior_layout(path:&Path,bytes:&[u8],revision:u32)->std::io::Result<PathBuf>{backup_prior_revision(path,bytes,"village",revision)}
+fn backup_prior_inventory(path:&Path,bytes:&[u8],revision:u32)->std::io::Result<PathBuf>{backup_prior_revision(path,bytes,"inventory",revision)}
+fn backup_prior_revision(path:&Path,bytes:&[u8],label:&str,revision:u32)->std::io::Result<PathBuf>{
     use std::io::Write;
     // Never overwrite an earlier user's rollback copy. Same bytes may reuse an
     // existing backup after a canceled startup; a different old save gets a new suffix.
     for i in 0..100u32{
-        let suffix=if i==0{format!("pre-village-v{revision}.bak")}else{format!("pre-village-v{revision}-{i}.bak")};
+        let suffix=if i==0{format!("pre-{label}-v{revision}.bak")}else{format!("pre-{label}-v{revision}-{i}.bak")};
         let dst=path.with_extension(suffix);
         match std::fs::OpenOptions::new().create_new(true).write(true).open(&dst){
             Ok(mut f)=>{if let Err(e)=f.write_all(bytes).and_then(|_|f.sync_all()){let _=std::fs::remove_file(&dst);return Err(e)}return Ok(dst)},
@@ -94,10 +96,15 @@ async fn main() {
     let raw = match std::fs::read(&save){Ok(b)=>Some(b),Err(e) if e.kind()==std::io::ErrorKind::NotFound=>None,Err(e)=>{eprintln!("Không thể đọc bản lưu; không thay đổi tệp: {e}");std::process::exit(1)}};
     let prior=match raw.as_ref(){Some(b)=>match serde_json::from_slice::<SaveData>(b){Ok(s)=>Some(s),Err(e)=>{eprintln!("Bản lưu không hợp lệ; tệp được giữ nguyên: {e}");std::process::exit(1)}},None=>None};
     let old_revision=prior.as_ref().map(|s|s.village_layout_revision);
+    let old_inventory=prior.as_ref().map(|s|s.inventory_revision);
     let game=match Game::try_new(World::load(),prior){Ok(g)=>g,Err(e)=>{eprintln!("Không thể nâng cấp bản lưu; tệp được giữ nguyên: {e}");std::process::exit(1)}};
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_revision){
         let current=game.save_data().village_layout_revision;
         if current>old{if let Err(e)=backup_prior_layout(&save,bytes,current){eprintln!("Không thể tạo bản sao lưu trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
+    }
+    if let (Some(bytes),Some(old))=(raw.as_ref(),old_inventory){
+        let current=game.save_data().inventory_revision;
+        if current>old{if let Err(e)=backup_prior_inventory(&save,bytes,current){eprintln!("Không thể sao lưu hành trang trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
     }
     let app = App {game: Arc::new(Mutex::new(game)),save,};
     let tick = app.clone();

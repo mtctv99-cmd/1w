@@ -52,7 +52,7 @@ const id=g=>g.state().player.appearance.preset_id;
 const set=(g,p,ok=true)=>cmd(g,'set_appearance',{preset_id:p,expected_preset_id:id(g)},ok);
 const without=p=>{const q=structuredClone(p);delete q.appearance;return q;};
 let old=await open(prior);walk(old,519,281);cmd(old,'learn_skill',{skill:'r'});old=await open(prior,JSON.stringify(old.save()));const oldSave=old.save();assert(!oldSave.player.appearance);
-let g=await open(file,JSON.stringify(oldSave));assert.equal(id(g),'male_adult_van_du');assert.deepEqual(without(g.state().player),oldSave.player);assert.deepEqual(g.save().quest_progress,oldSave.quest_progress);
+let g=await open(file,JSON.stringify(oldSave));assert.equal(id(g),'male_adult_van_du');const migratedPlayer=without(g.state().player);assert.equal(migratedPlayer.storage.payload_revision,1);assert.equal(g.save().inventory_revision,1);delete migratedPlayer.storage.payload_revision;assert.deepEqual(migratedPlayer,oldSave.player);assert.deepEqual(g.save().quest_progress,oldSave.quest_progress);
 console.log('PASS actual previous save default identity, all existing player fields and quest state preserved');
 const catalog=g.state().appearance_catalog;assert(catalog.length>=2&&new Set(catalog.map(p=>p.id)).size===catalog.length);
 const imgs=new Map;let samples=0;

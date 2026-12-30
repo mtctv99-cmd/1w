@@ -4362,3 +4362,23 @@ html[data-control="touch"] .map-sidebar .mini-map .mini-pos {
     justify-content: start;
   }
 }
+/* Alpha 0.23: actual slot cells and independent weight. No decorative capacity. */
+#panel[data-panel="inventory"] .inventory-content-v4 .bag-load-summary {
+  display:flex; justify-content:flex-end; margin:0; color:#cfcbbe; font:11px/1.3 var(--font-ui);
+}
+#panel[data-panel="inventory"] .inventory-content-v4 #bagSlotCount {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+#panel[data-panel="inventory"] .inventory-content-v4 #bagCapacityWarning {font:11px/1.3 var(--font-ui);color:#dbad8f;}
+#panel[data-panel="inventory"] .inventory-content-v4 #bagCapacityWarning:empty {display:none;}
+#panel[data-panel="inventory"] .inventory-content-v4 [data-over="true"] {color:#dbad8f;}
+#panel[data-panel="inventory"] .inventory-content-v4 #inventoryAuxiliaryWrap {margin:0 0 5px;padding:0 0 5px;border-bottom:1px solid #726f66;}
+#panel[data-panel="inventory"] .inventory-content-v4 #inventoryAuxiliaryWrap>small {display:block;font:11px/1.2 var(--font-ui);color:#bbb7af;margin-bottom:3px;}
+#panel[data-panel="inventory"] .inventory-content-v4 .bag-empty-cell {
+  min-width:0;min-height:36px;aspect-ratio:1;box-sizing:border-box;
+  border:1px solid #726f66;background:rgba(232,223,200,.025);
+}
+#panel[data-panel="inventory"] .inventory-content-v4 .bag-slot[data-overflow=true] {border-color:#dbad8f;}
+#panel[data-panel="inventory"] .inventory-content-v4 .bag-pagination {display:flex;justify-content:center;align-items:center;gap:9px;margin:4px 0;}
+#panel[data-panel="inventory"] .inventory-content-v4 .bag-pagination button {min-height:28px;min-width:28px;width:auto;padding:0;margin:0;}
+#view #bagDetail #bagDetailWeight {display:block; font:11px/1.35 var(--font-ui);color:#cfc9bb;margin:0 0 6px;overflow-wrap:anywhere;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v4 .bag-empty-cell {min-height:44px;min-width:44px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .inventory-content-v4 .bag-pagination button {min-height:44px;min-width:44px;}

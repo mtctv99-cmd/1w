@@ -4,7 +4,7 @@ import { FloatingJoystick, inMovementQuarter, type StickRect } from "./floating-
 import { playerPosture } from "./player-posture.js";
 import { AppearanceLibrary, appearanceWalk, appearanceAge, appearanceSex, type AppearancePreset } from "./appearance.js";
 import { BoarAnimationArt, type MobVisualSnapshot, type BoarPose } from "./boar-animation.js";
-import { poiActionAvailable } from "./interaction-hud.js";
+import { poiActionAvailable, resourceCapacityBlock } from "./interaction-hud.js";
 import { DashGesture, type DashSource, type DashContact, type DashDirection } from "./dash-gesture.js";
 import { minimapProjection, miniPoint, inMiniView, minimapArrow, type MiniProjection } from "./minimap.js";
 import { mountPose, drawMountFrame, type MountTraversal } from "./mount-animation.js";
@@ -2573,9 +2573,16 @@ function hud() {
   }
   // The live context is the only interaction affordance on the playfield.
   // Nearby ground drops already carry actual Rust can_pickup/can_harvest.
-  const nearby = !panel&&!worldMapDialog.open&&!aimActive()?nearbyTarget():undefined;
+  const showContext=!panel&&!worldMapDialog.open&&!aimActive();
+  let nearby = showContext?nearbyTarget():undefined;
+  let capacityReason="";
+  if(showContext&&!nearby&&ready&&!zoneLoading&&state){
+    const raw=nearestPoi();
+    if(raw&&(capacityReason=resourceCapacityBlock(state,raw)))nearby={kind:"poi",object:raw};
+  }
   const context=$<HTMLButtonElement>("context");
   context.hidden=!nearby;
+  context.disabled=!!capacityReason;
   context.dataset.ground=String(nearby?.kind==="loot"||nearby?.kind==="corpse");
   let name="",desc="";
   if(nearby?.kind==="loot"){
@@ -2597,8 +2604,9 @@ function hud() {
       default: name=poi.name;break; // authored doorway/stair name already describes traversal
     }
   }
+  if(capacityReason)desc=capacityReason;
   setText($("contextName"),name);setText($("contextDesc"),desc);$("contextDesc").hidden=!desc;
-  setAttr(context,"title",nearby&&"name" in nearby.object?nearby.object.name:name);
+  setAttr(context,"title",capacityReason||(nearby&&"name" in nearby.object?nearby.object.name:name));
   context.dataset.targetKind=nearby?.kind??"";
   context.dataset.targetId=nearby?String(nearby.object.id):"";
   $("death").hidden = p.alive;
@@ -2652,7 +2660,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title=`${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-  document.title = `1W Alpha 0.22.4 · ${world.name}`;
+  document.title = `1W Alpha 0.23.0 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -3325,6 +3333,7 @@ type BagEntry = {
   quantity: number;
   rank?: number;
   instanceId?:string;
+  stackIndex?:number; stackLimit?:number; unitWeightGrams?:number; totalQuantity?:number;
 };
 const bagFilters = [
   ["all", "Tất cả"],
@@ -3344,6 +3353,8 @@ let inventorySelected = "",
   inventoryFilter: BagFilter = "all",
   inventoryQuery = "";
 let inventoryDetailReturn:HTMLElement|null=null;
+let inventoryPage=0;
+const inventoryPageSize=60;
 function bagSearchKey(value: string) {
   return value
     .toLocaleLowerCase("vi")
@@ -3385,11 +3396,55 @@ function inventoryEntries(): BagEntry[] {
   return [wallet,...weapons,...items];
 }
 function equippedEntry(entry:BagEntry):boolean{
-  return entry.kind==="weapon"&&entry.id===state.player.equipped_weapon;
+  return entry.kind==="weapon"&&!!entry.instanceId&&entry.instanceId===state.storage?.active_equipment_id;
 }
 function selectedEquippedEntry():BagEntry|undefined{
   return inventoryEntries().filter(e=>equippedEntry(e)).sort((a,b)=>(b.rank??0)-(a.rank??0))[0];
 }
+/** Backend projects stack runs; this view only slices them into physical cells.
+ * No client-side capacity rule or acceptance estimate. Legacy overflow is paged.
+ */
+function carryProjection(){
+  const st=state.storage, all=inventoryEntries(), entries=visibleInventoryEntries(all);
+  const runs=st?.slot_runs??[];
+  const countedIds=new Set(runs.map(run=>run.item_id));
+  const groups:{entry:BagEntry;count:number;run?:typeof runs[number]}[]=[];
+  for(const entry of entries){
+    if(entry.kind==="weapon"&&!equippedEntry(entry))groups.push({entry,count:1});
+    if(entry.kind==="item"){
+      const run=runs.find(row=>row.item_id===entry.id);
+      if(run&&run.occupied_slots>0)groups.push({entry,count:run.occupied_slots,run});
+    }
+  }
+  const auxiliary=entries.filter(entry=>entry.kind==="currency"||(entry.kind==="item"&&!countedIds.has(entry.id)));
+  const filtered=inventoryFilter!=="all"||!!inventoryQuery.trim();
+  const occupied=groups.reduce((total,row)=>total+row.count,0);
+  const total=filtered?occupied:Math.max(st?.slot_capacity??0,st?.used_slots??0);
+  return {st,groups,auxiliary,filtered,occupied,total};
+}
+function physicalBagEntry(group:ReturnType<typeof carryProjection>["groups"][number],index:number):BagEntry{
+  if(!group.run)return group.entry;
+  const run=group.run;
+  return {...group.entry,key:index===0?group.entry.key:group.entry.key+":stack:"+index,
+    quantity:Math.min(run.stack_limit,run.quantity-index*run.stack_limit),stackIndex:index,
+    stackLimit:run.stack_limit,unitWeightGrams:run.unit_weight_grams,totalQuantity:run.quantity};
+}
+function selectedBagEntry(key:string):BagEntry|undefined{
+  const projection=carryProjection();
+  for(const group of projection.groups){
+    if(group.entry.key===key)return physicalBagEntry(group,0);
+    if(group.run&&key.startsWith(group.entry.key+":stack:")){
+      const index=Number(key.slice((group.entry.key+":stack:").length));
+      if(Number.isInteger(index)&&index>0&&index<group.count)return physicalBagEntry(group,index);
+    }
+  }
+  return projection.auxiliary.find(entry=>entry.key===key)
+    ??visibleInventoryEntries(inventoryEntries()).find(entry=>entry.key===key&&equippedEntry(entry));
+}
+function carryKg(grams:number):string{
+  return (grams/1000).toLocaleString("vi",{minimumFractionDigits:0,maximumFractionDigits:3})+" kg";
+}
+function bagTiles(){return Array.from($("panelBody").querySelectorAll<HTMLButtonElement>("button[data-inv-key]"));}
 function makeIcon(icon?: string): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = 56;
@@ -3417,8 +3472,8 @@ function inventoryButton(entry: BagEntry): HTMLButtonElement {
   if (equippedEntry(entry)) {
     const equipped = document.createElement("small");
     equipped.className = "equipped-tag";
-    equipped.textContent = "Loại đang dùng";
-    equipped.title = "Loại vũ khí đang dùng";
+    equipped.textContent = "Đang trang bị";
+    equipped.title = "Trang bị đang sử dụng";
     btn.append(equipped);
   }
   btn.setAttribute(
@@ -3455,7 +3510,7 @@ function positionInventoryDetail(){
   if(!side&&body.contains(document.activeElement))$("bagDetailClose").focus({preventScroll:true});
 }
 function openInventoryDetail(key:string,trigger:HTMLElement|null=null,focusDetail=true){
-  if(panel!=="inventory"||!visibleInventoryEntries(inventoryEntries()).some(e=>e.key===key))return;
+  if(panel!=="inventory"||!selectedBagEntry(key))return;
   if(inventorySelected!==key)setText($("bagStatus"),"");
   inventorySelected=key;inventoryDetailOpen=true;inventoryDetailReturn=trigger;
   refreshInventoryDetails();
@@ -3470,7 +3525,7 @@ function closeInventoryDetail(restore=true){
   if(detail)detail.hidden=true;
   $("panelBody").inert=false;
   if(restore&&wasOpen&&panel==="inventory"){
-    const tile=Array.from($("inventoryGrid").querySelectorAll<HTMLButtonElement>("button[data-inv-key]")).find(b=>b.dataset.invKey===key);
+    const tile=bagTiles().find(b=>b.dataset.invKey===key);
     const target=prior?.isConnected&&prior.getClientRects().length?prior:tile||$("bagSearch");
     target.focus({preventScroll:true});
   }
@@ -3481,12 +3536,8 @@ function disposeInventoryDetail(){
 function refreshInventoryDetails() {
   if (panel !== "inventory") return;
   const entries = inventoryEntries(),
-    entry = visibleInventoryEntries(entries).find(
-      (e) => e.key === inventorySelected,
-    );
-  for (const b of $("inventoryGrid").querySelectorAll<HTMLButtonElement>(
-    "button[data-inv-key]",
-  ))
+    entry = selectedBagEntry(inventorySelected);
+  for (const b of bagTiles())
     b.setAttribute(
       "aria-pressed",
       String(b.dataset.invKey === inventorySelected),
@@ -3507,7 +3558,7 @@ function refreshInventoryDetails() {
   if(!entry||!inventoryDetailOpen){
     const body=$("panelBody");const focused=!!$("bagDetail").contains(document.activeElement);
     body.inert=false;
-    if(focused)(Array.from($("inventoryGrid").querySelectorAll<HTMLButtonElement>("button[data-inv-key]")).find(b=>b.dataset.invKey===inventorySelected)||$("bagSearch")).focus({preventScroll:true});
+    if(focused)(bagTiles().find(b=>b.dataset.invKey===inventorySelected)||$("bagSearch")).focus({preventScroll:true});
   }
   if (!entry) {
     setText($("bagDetailName"), "Chưa chọn vật phẩm");
@@ -3529,16 +3580,21 @@ function refreshInventoryDetails() {
     $("bagDetailQuantity"),
     entry.kind === "weapon"
       ? `Phẩm ${entry.rank} / 3 · Thuần thục ${state.player.weapon_xp?.[entry.id] || 0}`
-      : entry.kind==="currency"?`Trong ví: ${entry.quantity} linh thạch`:`Số lượng trong túi: ${entry.quantity}`,
+      : entry.kind==="currency"?`Trong ví: ${entry.quantity} linh thạch`:entry.stackLimit?`Ô này: ${entry.quantity}/${entry.stackLimit} · Tổng: ${entry.totalQuantity}`:`Số lượng: ${entry.quantity}`,
   );
   setText($("bagDetailDescription"), entry.description);
+  const definition=state.item_catalog?.find(d=>d.id===entry.id);
+  const grams=entry.unitWeightGrams??definition?.weight_grams;
+  setText($("bagDetailWeight"),entry.kind==="currency"?"Ngoài hành trang · không tính ô hoặc cân nặng":
+    grams!==undefined?`${grams} g / món${entry.stackLimit?` · Tối đa ${entry.stackLimit}/ô`:""}${equippedEntry(entry)?" · Đang trang bị, chỉ tính cân nặng":""}`:
+      "Vật phẩm riêng · không thuộc ô chứa thông thường");
   if (entry.kind === "weapon") {
     action.hidden = false;
     const equipped = equippedEntry(entry);
     const reason=equipBlock(state,equipped?"unarmed":entry.id);
     action.disabled = inventoryBusy || !!reason;action.title=reason;
     setText(action, equipped ? "Tháo vũ khí" : "Trang bị loại này (phẩm cao nhất)");
-    drop.hidden=!entry.instanceId||entry.instanceId==="equipment:starter-sword"||state.player.equipped_weapon===entry.id;
+    drop.hidden=!entry.instanceId||entry.instanceId==="equipment:starter-sword"||equippedEntry(entry);
     drop.disabled=drop.hidden||inventoryBusy||!!why;drop.title=why;
     setText(drop,"Bỏ trang bị");
   } else if (entry.category==="mount") {
@@ -3549,7 +3605,7 @@ function refreshInventoryDetails() {
   } else if (entry.kind==="item"&&catalogInfo(entry.id).usable) {
     action.hidden = false;
     action.disabled = inventoryBusy || !!why || entry.quantity < 1;action.title=why;
-    setText(action, `Dùng 1 viên · còn ${entry.quantity}`);
+    setText(action, `Dùng 1 viên · còn ${entry.totalQuantity??entry.quantity}`);
   }
   if(entry.kind==="item"&&catalogInfo(entry.id).canDrop&&entry.quantity>0){
     drop.hidden=false;drop.disabled=inventoryBusy||!!why;drop.title=why;setText(drop,"Bỏ 1 xuống đất");
@@ -3562,6 +3618,7 @@ function refreshInventory(force = false) {
   const p = state.player,
     owned = inventoryEntries(),
     entries = visibleInventoryEntries(owned);
+  const projection=carryProjection();
   const signature = JSON.stringify([
     p.equipped_weapon,p.name,p.appearance?.preset_id,
     p.inventory,
@@ -3569,17 +3626,17 @@ function refreshInventory(force = false) {
     p.weapon_xp,
     p.spirit_stones,p.equipment_instances,state.storage,state.item_catalog,p.alive,state.traversal,inventoryBusy,
     inventoryFilter,
-    inventoryQuery,
+    inventoryQuery,inventoryPage,
   ]);
   if (!force && signature === inventorySignature) return;
   inventorySignature = signature;
   const grid = $("inventoryGrid"),
     currentFocus = document.activeElement as HTMLButtonElement | null;
-  const previousKey = grid.contains(currentFocus)
+  const previousKey = $("panelBody").contains(currentFocus)
     ? currentFocus?.dataset.invKey
     : null;
   const detailHadFocus=$("bagDetail").contains(currentFocus);
-  if (!entries.some((e) => e.key === inventorySelected)) {
+  if (!selectedBagEntry(inventorySelected)) {
     inventorySelected=""; closeInventoryDetail(false);
   }
   refreshStorageUi();
@@ -3606,27 +3663,42 @@ function refreshInventory(force = false) {
   $("bagReset").hidden=inventoryFilter==="all"&&!inventoryQuery;
   $<HTMLButtonElement>("bagClearSearch").hidden = !inventoryQuery;
   grid.replaceChildren();
-  for (const entry of entries) grid.append(inventoryButton(entry));
-  if (!entries.length) {
-    const empty = document.createElement("p");
-    empty.className = "bag-empty";
-    empty.textContent = owned.length
-      ? "Không có vật phẩm phù hợp. Xóa lọc hoặc đổi nhóm để xem lại."
-      : "Túi đồ đang trống.";
-    grid.prepend(empty);
+  const aux=$("inventoryAuxiliary");aux.replaceChildren();
+  for(const entry of projection.auxiliary)aux.append(inventoryButton(entry));
+  $("inventoryAuxiliaryWrap").hidden=!projection.auxiliary.length;
+  const pages=Math.max(1,Math.ceil(projection.total/inventoryPageSize));
+  inventoryPage=clamp(inventoryPage,0,pages-1);
+  const start=inventoryPage*inventoryPageSize,end=Math.min(projection.total,start+inventoryPageSize);
+  let cursor=0;
+  for(const group of projection.groups){
+    const from=Math.max(0,start-cursor),to=Math.min(group.count,end-cursor);
+    for(let i=from;i<to;i++){
+      const tile=inventoryButton(physicalBagEntry(group,i));
+      tile.dataset.physicalSlot=String(cursor+i+1);
+      if(!projection.filtered&&cursor+i>=(projection.st?.slot_capacity??0))tile.dataset.overflow="true";
+      grid.append(tile);
+    }
+    cursor+=group.count;if(cursor>=end)break;
   }
-  setText(
-    $("bagSlotCount"),
-    inventoryFilter === "all" && !inventoryQuery.trim()
-      ? `${owned.length} mục`
-      : `${entries.length} / ${owned.length} mục`,
-  );
-  icons(grid);
+  if(!projection.filtered)for(let i=Math.max(start,projection.occupied);i<end;i++){
+    const cell=document.createElement("div");cell.className="bag-empty-cell";cell.dataset.physicalSlot=String(i+1);
+    cell.setAttribute("aria-hidden","true");grid.append(cell);
+  }
+  if(!projection.total&&!projection.auxiliary.length){
+    const empty=document.createElement("p");empty.className="bag-empty";
+    empty.textContent=projection.filtered?"Không có vật phẩm phù hợp.":"Chưa nhận được dung lượng hành trang.";grid.prepend(empty);
+  }
+  setText($("bagSlotCount"),projection.filtered?`${projection.occupied} ô phù hợp`:`${projection.st?.used_slots??0} / ${projection.st?.slot_capacity??0} ô`);
+  $("bagPagination").hidden=pages<=1;
+  setText($("bagPageLabel"),`${inventoryPage+1} / ${pages}`);
+  $<HTMLButtonElement>("bagPrevPage").disabled=inventoryPage===0;
+  $<HTMLButtonElement>("bagNextPage").disabled=inventoryPage>=pages-1;
+  icons(grid);icons(aux);
   refreshInventoryDetails();
   if(detailHadFocus&&!inventoryDetailOpen)$("bagSearch").focus({preventScroll:true});
   else if (previousKey) {
     const buttons = Array.from(
-      grid.querySelectorAll<HTMLButtonElement>("button[data-inv-key]"),
+      bagTiles(),
     );
     (
       buttons.find((b) => b.dataset.invKey === previousKey) ||
@@ -3676,7 +3748,7 @@ async function performInventoryAction(cmd:Cmd,status:HTMLElement){
 }
 function storageRecoveryText(st:StorageState):string{
   const drop=st.last_drop;
-  if(!drop)return st.artifact?"":"Không có vật trữ. Nhặt lại vật đã rơi hoặc mua vật trữ ở Trà Quán.";
+  if(!drop)return st.artifact?"":"Túi cơ bản vẫn sử dụng được. Có thể mua pháp bảo trữ vật ở Trà Quán.";
   const zone=stream.manifest?.zones.find(z=>z.zone_id===drop.zone_id)?.name||drop.zone_id;
   return `Vị trí rơi lần cuối: ${zone} (${Math.round(drop.x)}, ${Math.round(drop.y)}). Có thể đã bị thu nhặt hoặc mất theo thời gian.`;
 }
@@ -3691,19 +3763,23 @@ function refreshStorageUi(){
   if(artifact)drawIcon(icon.getContext("2d")!,icon.dataset.icon!);
   const miniIcon=$<HTMLCanvasElement>("bagCapacityMiniIcon");miniIcon.dataset.icon=artifact?`storage-${artifact.kind}`:"bag";
   drawIcon(miniIcon.getContext("2d")!,miniIcon.dataset.icon);
-  setText($("bagCapacityMiniCount"),artifact?`${st.used_units}/${st.capacity} đơn vị`:"Chưa có vật trữ");
-  mini.setAttribute("aria-label",artifact?`Quản lý ${storageNames[artifact.kind]}: ${st.used_units} trên ${st.capacity} đơn vị`:"Khôi phục hoặc mua vật trữ");
-  setText($("storageTitle"),artifact?storageNames[artifact.kind]:"Chưa có vật trữ");
-  setText($("storageSummary"),artifact?`${st.used_units} / ${st.capacity} đơn vị`:"—");
-  $("storageSummary").title=artifact?`${st.used_units} / ${st.capacity} đơn vị dung lượng vật trữ`:"Không còn nơi chứa vật phẩm thông thường";
+  const slots=`${st.used_slots}/${st.slot_capacity} ô`;
+  const weight=`${carryKg(st.used_weight_grams)} / ${carryKg(st.weight_capacity_grams)}`;
+  setText($("bagCapacityMiniCount"),slots);
+  mini.setAttribute("aria-label",`Quản lý dung lượng: ${slots}, ${weight}`);
+  setText($("bagWeightCount"),weight);
+  $("bagWeightCount").dataset.over=String(st.overflow_weight_grams>0);
+  $("bagCapacityMiniCount").dataset.over=String(st.overflow_slots>0);
+  setText($("bagCapacityWarning"),[st.overflow_slots>0?`Quá ${st.overflow_slots} ô`:"",st.overflow_weight_grams>0?`Quá ${carryKg(st.overflow_weight_grams)}`:""].filter(Boolean).join(" · "));
+  setText($("storageTitle"),artifact?storageNames[artifact.kind]:"Túi cơ bản");
+  setText($("storageSummary"),slots);
+  $("storageSummary").title=`${slots} · ${weight}`;
   $("storageSummary").setAttribute("aria-label",$("storageSummary").title);
-  setText($("storageBinding"),artifact?artifact.bound?"Đã nhận chủ":"Chưa nhận chủ":"Không còn nơi chứa vật phẩm thông thường");
-  // Missing storage must keep recovery and buy actions discoverable.
-  if(!artifact)storageManageOpen=true;
+  setText($("storageBinding"),`Cơ bản: ${st.base_slots} ô / ${carryKg(st.base_weight_grams)} · Tu vi +${carryKg(st.cultivation_bonus_grams)}${artifact?` · Pháp bảo +${st.bonus_slots} ô / +${carryKg(st.bonus_weight_grams)} · ${artifact.bound?"Đã nhận chủ":"Chưa nhận chủ"}`:""}`);
   $("storageManage").setAttribute("aria-expanded",String(storageManageOpen));
   $("storageManageBody").hidden=!storageManageOpen;
-  $("storageMeter").hidden=!artifact||st.capacity<1;
-  setWidth($("storageFill"),st.capacity>0?100*st.used_units/st.capacity:0);
+  $("storageMeter").hidden=st.weight_capacity_grams<1;
+  setWidth($("storageFill"),st.weight_capacity_grams>0?100*Math.min(1,st.used_weight_grams/st.weight_capacity_grams):0);
   setText($("storageRecovery"),storageRecoveryText(st));
   if(storageDropArmed!==artifact?.id||why)storageDropArmed=null;
   const armed=!!artifact&&storageDropArmed===artifact.id;
@@ -3718,7 +3794,7 @@ function refreshStorageUi(){
     storageOfferSignature=signature;offers.replaceChildren();
     if(st.can_buy)for(const offer of st.offers){
       const row=document.createElement("div");row.className="storage-offer";
-      const title=document.createElement("span");title.textContent=`${offer.name} · ${offer.capacity} đơn vị · ${offer.bound?"Nhận chủ":"Chưa nhận chủ"}`;
+      const title=document.createElement("span");title.textContent=`${offer.name} · +${offer.bonus_slots} ô / +${carryKg(offer.bonus_weight_grams)} · ${offer.bound?"Nhận chủ":"Chưa nhận chủ"}`;
       const button=document.createElement("button");button.type="button";button.textContent=`Mua · ${offer.price} linh thạch`;
       button.disabled=inventoryBusy||!offer.can_buy||!!why;button.title=why||(!offer.can_buy?"Không đủ linh thạch, dung lượng hoặc không phải nâng cấp hợp lệ.":"");
       button.onclick=()=>{const current=state.storage?.offers.find(o=>o.kind===offer.kind);if(current?.can_buy&&!inventoryBusy)
@@ -3765,7 +3841,8 @@ function initInventory() {
       </div>
     </section>
     <section class="bag-items" aria-label="Vật phẩm trong túi">
-      <small class="sr-only" id="bagSlotCount" role="status"></small>
+      <div class="bag-load-summary"><small id="bagSlotCount" role="status"></small><small id="bagWeightCount"></small></div>
+      <small id="bagCapacityWarning" role="status"></small>
       <div class="bag-browse">
         <div class="bag-search-row">
           <label class="sr-only" for="bagSearch">Tìm vật phẩm trong túi</label>
@@ -3776,7 +3853,9 @@ function initInventory() {
         </div>
         <button id="bagReset" type="button" hidden>Xóa lọc · Xem tất cả</button>
       </div>
-      <div id="inventoryGrid" class="inventory-grid" role="group" aria-label="Vật phẩm sở hữu và ví linh thạch"></div>
+      <div id="inventoryAuxiliaryWrap" hidden><small>Ví / vật phẩm riêng · ngoài ô</small><div id="inventoryAuxiliary" class="inventory-grid" role="group" aria-label="Ví và vật phẩm riêng ngoài ô"></div></div>
+      <div id="inventoryGrid" class="inventory-grid" role="group" aria-label="Ô hành trang vật lý"></div>
+      <div id="bagPagination" class="bag-pagination" hidden><button id="bagPrevPage" type="button" aria-label="Trang trước">‹</button><small id="bagPageLabel"></small><button id="bagNextPage" type="button" aria-label="Trang sau">›</button></div>
     </section>
 
   </div>`;
@@ -3784,12 +3863,12 @@ function initInventory() {
     <section id="bagDetail" class="bag-detail bag-floating-detail" role="dialog" aria-labelledby="bagDetailName" hidden>
       <div class="bag-detail-head"><canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
       <div><h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small></div><button id="bagDetailClose" type="button" aria-label="Đóng chi tiết">×</button></div>
-      <p id="bagDetailDescription"></p><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button></div>
+      <p id="bagDetailDescription"></p><small id="bagDetailWeight"></small><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button></div>
       <small id="bagActionHint"></small>
     <p id="bagStatus" role="status" aria-live="polite"></p></section>
 
   `);
-  inventorySignature = "";
+  inventorySignature = "";inventoryPage=0;
   storageOfferSignature="";storageDropArmed=null;storageManageOpen=false;
   inventoryFilter = "all";
   inventoryQuery = "";
@@ -3798,7 +3877,7 @@ function initInventory() {
   inventoryDetailOpen=false;
   const search = $<HTMLInputElement>("bagSearch");
   const setSearch = (query: string) => {
-    inventoryQuery = query;
+    inventoryQuery = query;inventoryPage=0;
     setText($("bagStatus"), "");
     refreshInventory();
   };
@@ -3819,7 +3898,7 @@ function initInventory() {
   });
   const filter=$<HTMLSelectElement>("bagFilters");
   filter.addEventListener("change",()=>{
-    inventoryFilter=filter.value as BagFilter;
+    inventoryFilter=filter.value as BagFilter;inventoryPage=0;
     inventorySelected="";closeInventoryDetail(false);
     setText($("bagStatus"),"");
     refreshInventory();
@@ -3848,6 +3927,8 @@ function initInventory() {
     if(mount)showEquipped(inventoryEntries().find(e=>e.id===mount.item_id)?.key??"",$("equippedMount"));
   };
   $("bagDetailClose").onclick=()=>closeInventoryDetail(true);
+  const changePage=(delta:number)=>{inventoryPage+=delta;closeInventoryDetail(false);inventorySelected="";refreshInventory(true);};
+  $("bagPrevPage").onclick=()=>changePage(-1);$("bagNextPage").onclick=()=>changePage(1);
   $("storageManage").onclick=()=>{
     storageManageOpen=!storageManageOpen;
     if(!storageManageOpen)storageDropArmed=null;
@@ -3857,9 +3938,7 @@ function initInventory() {
     if (inventoryBusy || panel !== "inventory"||!inventoryDetailOpen||groundActionBlock(state)) return;
     const action = $<HTMLButtonElement>("bagAction");
     const restoreFocus = document.activeElement === action;
-    const entry = visibleInventoryEntries(inventoryEntries()).find(
-      (x) => x.key === inventorySelected,
-    );
+    const entry = selectedBagEntry(inventorySelected);
     if (!entry||entry.kind==="currency"||action.disabled) return;
     let cmd: Cmd;
     if (entry.kind === "weapon")
@@ -3904,10 +3983,10 @@ function initInventory() {
   });
   $("bagDrop").onclick=async()=>{
     if(inventoryBusy||groundActionBlock(state)||panel!=="inventory"||!inventoryDetailOpen)return;
-    const entry=inventoryEntries().find(e=>e.key===inventorySelected);if(!entry)return;
+    const entry=selectedBagEntry(inventorySelected);if(!entry)return;
     let cmd:Cmd;
     if(entry.kind==="weapon"){
-      if(!entry.instanceId||entry.instanceId==="equipment:starter-sword"||entry.id===state.player.equipped_weapon)return;
+      if(!entry.instanceId||entry.instanceId==="equipment:starter-sword"||equippedEntry(entry))return;
       cmd={type:"drop_equipment",instance_id:entry.instanceId};
     }else if(entry.kind==="item"){
       if(!catalogInfo(entry.id).canDrop||entry.quantity<1)return;

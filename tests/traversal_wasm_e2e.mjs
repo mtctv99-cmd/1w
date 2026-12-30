@@ -50,14 +50,23 @@ wait(g,45);assert.equal(g.state().traversal.mode,'ground');assert(g.state().play
 const oldCount=g.state().player.inventory.flying_sword;cmd(g,'drop_item',{item_id:'flying_sword',quantity:1});assert.equal(g.state().traversal.selected,null);assert(!g.state().traversal.options[1].owned);
 const drop=g.state().ground_loot.find(d=>d.payload.stacks.flying_sword===1);assert(drop);cmd(g,'pickup_loot',{drop_id:drop.id});assert.equal(g.state().player.inventory.flying_sword,oldCount);cmd(g,'pickup_loot',{drop_id:drop.id},false);
 console.log('PASS actual four ore/realm2 craft, separate artifact, flight speed/Qi/seam, river and safe exhaustion, exact drop/recovery');
-// Fill the real starter pouch by repeated legitimate mining and cooldowns.
+// Fill exact 5kg by actual mining, gather, and trader commands (not old unit count).
 g=await open();walk(g,519,281);walk(g,936,280);walk(g,936,216);walk(g,959,180);
-for(let i=0;i<23;i++){cmd(g,'interact');if(i!==22)wait(g,18.1);}
-assert.equal(g.state().player.inventory.ore,23);walk(g,936,216);walk(g,936,280);walk(g,519,281);walk(g,500,234);
-cmd(g,'trade',{action:'buy_horse'},false);assert.equal(g.state().player.spirit_stones,12);
+for(let i=0;i<7;i++){cmd(g,'interact');if(i!==6)wait(g,18.1);}
+assert.equal(g.state().player.inventory.ore,7);assert.equal(g.state().storage.used_weight_grams,4750);
+walk(g,936,216);walk(g,936,280);walk(g,952,281);walk(g,952,384);
+cmd(g,'interact');wait(g,18.1);cmd(g,'interact');assert.equal(g.state().storage.used_weight_grams,4950);
+walk(g,952,281);walk(g,519,281);walk(g,500,234);
+cmd(g,'trade',{action:'sell_herb'});cmd(g,'trade',{action:'buy_pill'});
+assert.equal(g.state().storage.used_weight_grams,4900);
+walk(g,519,281);walk(g,952,281);walk(g,952,384);wait(g,18.1);cmd(g,'interact');
+assert.equal(g.state().storage.used_weight_grams,5000);assert.equal(g.state().storage.weight_capacity_grams,5000);
+walk(g,952,281);walk(g,519,281);walk(g,500,234);
+const beforeHorse=g.state().player.spirit_stones;assert(beforeHorse>=8);
+cmd(g,'trade',{action:'buy_horse'},false);assert.equal(g.state().player.spirit_stones,beforeHorse);
 cmd(g,'drop_item',{item_id:'ore',quantity:1});cmd(g,'trade',{action:'buy_horse'});assert.equal(g.state().player.inventory.mount_horse,1);
 equip(g,'horse');cmd(g,'drop_storage');s=g.state();assert.equal(s.traversal.selected,null);assert(!s.traversal.options[0].owned);
 const lostBag=s.ground_loot.find(d=>d.payload.containers.some(c=>c.contents.mount_horse===1));assert(lostBag);
 cmd(g,'pickup_loot',{drop_id:lostBag.id});cmd(g,'pickup_loot',{drop_id:lostBag.id},false);assert.equal(g.state().player.inventory.mount_horse,1);
-console.log('PASS full real pouch rejects purchase atomically; free one unit and buy, bag transfer ownership once');
+console.log('PASS full real mass limit rejects purchase atomically; free actual ore mass and buy, bag transfer ownership once');
 if(old){g=await open(old);const prior=g.save();g=await open(file,JSON.stringify(prior));assert.deepEqual(g.state().player.inventory,prior.player.inventory);assert.equal(g.state().traversal.mode,'ground');assert.equal(g.state().traversal.selected,null);assert(!g.state().traversal.options.some(o=>o.owned));console.log('PASS old actual save migrates with no free mount or item');}

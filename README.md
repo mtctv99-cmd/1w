@@ -158,3 +158,7 @@ Live avatar tabs follow the selected ink-and-ivory reference, with original deco
 The inventory retains real equipped weapon shortcut and a 44px arrow to open/close current character and gear, without changing the grid, selected item, storage or shared gameplay panel. [Design and QA](docs/INVENTORY_EQUIPMENT_0224.md).
 
 The final 0.22.4 annotation revision also shrinks the inventory disclosure, places the real wallet in the item grid, opens a separate item detail popover and puts the real minimap title/clock/coordinates inside its full raster card. See [Inventory annotation revision](docs/INVENTORY_ANNOTATED_0224.md) and [Minimap full-bleed](docs/MINIMAP_OVERLAY_0224.md). The next capacity mechanic (10 real slots/5kg plus cultivation/treasure bonuses) is not faked in this UI-only release.
+
+### Alpha 0.23.0 — Physical inventory capacity
+
+The default is now ten actual logical item slots and 5,000 grams of carry capacity, not a decorative grid. Cultivation increases weight capacity continuously; rings and spatial treasures add actual slots and kilograms. The inventory shows Rust's authoritative stack cells, active equipment, mass and independent overflow warnings. Wallet currency is separate; old saves retain exact valid items and receive a versioned recovery backup. See [the capacity contract](docs/INVENTORY_CAPACITY_023.md) and [live inventory UI](docs/INVENTORY_CAPACITY_UI_023.md). Profession unlocking/rank progression is an intentionally separate next release.

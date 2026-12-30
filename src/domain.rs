@@ -24,6 +24,8 @@ use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 mod appearance;
 #[path="storage.rs"]
 mod storage;
+#[path="carry.rs"]
+mod carry;
 #[path="traversal.rs"]
 mod traversal;
 #[path="village_migration.rs"]
@@ -740,35 +742,45 @@ impl Player {
         self.rebuild_weapon_projection();
         Ok(())
     }
-    pub(super) fn record_crafted_weapon(&mut self,item_id:&str,rank:u8,instance_id:String){
-        if let Some(existing)=self.equipment_instances.iter_mut().filter(|e|e.item_id==item_id).max_by_key(|e|e.rank){
+    pub(super) fn record_crafted_weapon(&mut self,item_id:&str,rank:u8,instance_id:String)->Result<(),String>{
+        if let Some(existing)=self.equipment_instances.iter_mut().filter(|e|e.item_id==item_id)
+            .max_by(|a,b|a.rank.cmp(&b.rank).then_with(||b.id.cmp(&a.id))){
             existing.rank=rank;
-        } else {self.equipment_instances.push(loot::EquipmentInstance{id:instance_id,item_id:item_id.into(),rank});}
-        self.rebuild_weapon_projection();
+        } else {
+            self.receive_equipment_instances(&[loot::EquipmentInstance{id:instance_id,item_id:item_id.into(),rank}])?;
+        }
+        self.rebuild_weapon_projection();Ok(())
+    }
+    /// Stage exact item arithmetic on a candidate Player. Admission is checked
+    /// once after every recipe/transfer has reached its final actual shape.
+    pub(super) fn add_stack(&mut self,id:&str,n:u32)->Result<(),String>{
+        if n==0||!loot::stack_item(id){return Err("Vật phẩm hoặc số lượng không hợp lệ.".into())}
+        if id=="spirit_stone"{
+            self.spirit_stones=self.spirit_stones.checked_add(n).ok_or("Không thể chứa thêm linh thạch.")?;
+        }else{
+            let total=self.inventory.get(id).copied().unwrap_or(0).checked_add(n).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
+            self.inventory.insert(id.to_owned(),total);
+        }
+        Ok(())
+    }
+    pub(super) fn remove_stack(&mut self,id:&str,n:u32)->Result<(),String>{
+        if n==0{return Err("Số lượng vật phẩm không hợp lệ.".into())}
+        let q=self.inventory.get_mut(id).ok_or("Không đủ nguyên liệu.")?;
+        if *q<n{return Err("Không đủ nguyên liệu.".into())}
+        *q-=n;Ok(())
     }
     pub(super) fn receive_loot(&mut self,payload:&loot::LootPayload)->Result<(),String>{
         payload.validate()?;
         let mut staged=self.clone();
-        // Open only the actual recovered container, then process any items
-        // carried beside it. All checks finish before the caller removes drop/corpse.
         if payload.containers.len()>1{return Err("Chỉ có thể mang một pháp khí trữ vật đang dùng.".into());}
         if let Some(container)=payload.containers.first(){staged.receive_storage_container(container)?;}
-        let material_units=payload.stacks.iter().filter(|(id,_)|id.as_str()!="spirit_stone"&&!loot::stack_is_protected(id)).map(|(_,n)|u64::from(*n)).sum::<u64>();
-        let additional=material_units+payload.equipment.len() as u64;
-        if additional>0 {
-            let units=u32::try_from(additional).map_err(|_|"Số lượng quá lớn.")?;
-            staged.check_storage_add(units)?;
-        }
-        for (id,n) in &payload.stacks {
-            if id=="spirit_stone" {
-                staged.spirit_stones=staged.spirit_stones.checked_add(*n).ok_or("Không thể chứa thêm linh thạch.")?;
-            }else{
-                let q=staged.inventory.entry(id.clone()).or_default();
-                *q=q.checked_add(*n).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
-            }
-        }
-        staged.receive_equipment_instances(&payload.equipment)?;
-        *self=staged;Ok(())
+        let mut next=staged.clone();
+        for (id,n) in &payload.stacks {next.add_stack(id,*n)?;}
+        next.receive_equipment_instances(&payload.equipment)?;
+        // A recovery exception, if any, belongs only to the exact sealed
+        // container; the loose items still obey ordinary admission.
+        carry::validate(&staged,&next,carry::Admission::Acquire)?;
+        *self=next;Ok(())
     }
     fn restore_progression(&mut self){
         self.potential.normalize(self.realm);
@@ -978,6 +990,7 @@ pub struct Log {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SaveData {
+    #[serde(default)]pub inventory_revision:u32,
     #[serde(default,skip_serializing_if="village_migration::is_legacy_revision")]
     pub village_layout_revision:u32,
     pub player: Player,
@@ -1242,6 +1255,7 @@ impl Game {
         }
         let mut migration=village_migration::MigrationReport::default();
         if let Some(s)=save.as_mut(){
+            if s.inventory_revision>carry::CURRENT_INVENTORY_REVISION{return Err(format!("Bản lưu hành trang thuộc phiên bản mới hơn ({}).",s.inventory_revision));}
             if s.village_layout_revision>village_migration::CURRENT_LAYOUT_REVISION{return Err(format!("Bản lưu thuộc bố cục mới hơn ({}).",s.village_layout_revision));}
             if village_migration::CURRENT_LAYOUT_REVISION==village_migration::TARGET_REV&&s.village_layout_revision!=village_migration::TARGET_REV{
                 let legacy=village_migration::LegacyLayout::load();
@@ -1295,7 +1309,18 @@ impl Game {
         if let Some(mut s) = save {
             g.player = s.player;
             g.player.restore_equipment();
-            g.player.restore_storage();
+            g.player.restore_storage()?;
+            // Old sealed packages may be carried by a monster or lie in an
+            // inactive region; capture the owner recovery ceiling exactly once
+            // before any new gameplay can acquire physical mass.
+            if s.inventory_revision==0 {
+                let lost=g.player.last_storage_drop.as_ref().map(|d|d.artifact_id.clone());
+                if let Some(id)=lost {
+                    let package=s.zone_states.values().flat_map(|z|z.ground_loot.iter().map(|d|&d.payload).chain(z.mobs.iter().filter_map(|m|m.carried_loot.as_ref())))
+                        .flat_map(|p|&p.containers).find(|a|a.id==id);
+                    if let Some(a)=package {g.player.capture_legacy_recovery_limit(a)?;}
+                }
+            }
             g.player.restore_progression();
             g.player.meditating = false;
             g.player.resting = false;
@@ -1412,6 +1437,7 @@ impl Game {
             },
         );
         SaveData {
+            inventory_revision:carry::CURRENT_INVENTORY_REVISION,
             village_layout_revision: village_migration::CURRENT_LAYOUT_REVISION, // activate final revision only after authored geometry release
             player: self.player.clone(),
             logs: self.logs.clone(),
@@ -2031,33 +2057,10 @@ impl Game {
                 Ok(())
             }
             Command::Trade { action } => {
-                if self
-                    .world
-                    .nearby(self.player.x, self.player.y, Some("trader"), 42.)
-                    .is_none()
-                {
-                    return Err("Cần đứng gần thương nhân.".into());
-                }
-                match action.as_str() {
-                    "sell_herb" => {
-                        self.spend("herb", 1)?;
-                        self.player.spirit_stones = self.player.spirit_stones.saturating_add(3);
-                        self.player.add_profession_xp("commerce", 1);
-                        self.note("Bán 1 Thanh Linh Thảo, nhận 3 linh thạch.", "trade");
-                        Ok(())
-                    }
-                    "buy_horse"=>self.acquire_mount(traversal::MountKind::Horse),
-                    "buy_pill" => {
-                        if self.player.spirit_stones < 5 {
-                            return Err("Không đủ linh thạch.".into());
-                        }
-                        self.give("pill", 1)?;
-                        self.player.spirit_stones -= 5;
-                        self.player.add_profession_xp("commerce", 1);
-                        self.note("Mua 1 Hồi Xuân Đan, tốn 5 linh thạch.", "trade");
-                        Ok(())
-                    }
-                    _ => Err("Giao dịch chưa hỗ trợ.".into()),
+                if action=="buy_horse"{self.acquire_mount(traversal::MountKind::Horse)}
+                else {
+                    let (next,message)=self.trade_candidate(&action)?;
+                    self.player=next;self.note(message,"trade");Ok(())
                 }
             }
             Command::BuyStorage{kind}=>self.buy_storage(kind),
@@ -2171,27 +2174,18 @@ impl Game {
     fn drop_equipment(&mut self,instance_id:&str)->Result<(),String>{
         let i=self.player.equipment_instances.iter().position(|e|e.id==instance_id).ok_or("Không sở hữu trang bị này.")?;
         let e=&self.player.equipment_instances[i];
-        if e.id=="equipment:starter-sword"||e.item_id==self.player.equipped_weapon{return Err("Không thể bỏ trang bị khởi đầu hoặc đang dùng.".into());}
+        if storage::protected_gear(&self.player,e){return Err("Không thể bỏ trang bị khởi đầu hoặc đang dùng.".into());}
         let payload=loot::LootPayload{equipment:vec![e.clone()],..loot::LootPayload::default()};
         self.drop_payload(payload,self.player.x,self.player.y,None,0.)?;
         self.player.equipment_instances.remove(i);self.player.rebuild_weapon_projection();
         self.note("Đã đặt trang bị xuống đất.","item");Ok(())
     }
-    fn give(&mut self, id: &str, n: u32) -> Result<(),String> {
-        if !loot::stack_is_protected(id){self.player.check_storage_add(n)?;}
-        let old=self.player.inventory.get(id).copied().unwrap_or(0);
-        let new=old.checked_add(n).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
-        self.player.inventory.insert(id.to_owned(),new);
-        Ok(())
+    fn give(&mut self,id:&str,n:u32)->Result<(),String>{
+        let mut next=self.player.clone();next.add_stack(id,n)?;
+        carry::validate(&self.player,&next,carry::Admission::Acquire)?;
+        self.player=next;Ok(())
     }
-    fn spend(&mut self, id: &str, n: u32) -> Result<(), String> {
-        let q = self.player.inventory.entry(id.into()).or_default();
-        if *q < n {
-            return Err("Không đủ nguyên liệu.".into());
-        }
-        *q -= n;
-        Ok(())
-    }
+    fn spend(&mut self,id:&str,n:u32)->Result<(),String>{self.player.remove_stack(id,n)}
     fn interact(&mut self) -> Result<(), String> {
         let p = self
             .world
@@ -2252,102 +2246,105 @@ impl Game {
             }
         }
     }
-    fn craft(&mut self, recipe: &str) -> Result<(), String> {
-        match recipe {
-            "flying_sword"=>self.acquire_mount(traversal::MountKind::FlyingSword),
-            "pill" => {
-                if self
-                    .world
-                    .nearby(self.player.x, self.player.y, Some("apothecary"), 42.)
-                    .is_none()
-                {
-                    return Err("Cần đứng tại Bách Thảo Đường.".into());
-                }
-                self.player.check_storage_after(2,1)?;
-                self.player.inventory.get("pill").copied().unwrap_or(0).checked_add(1).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
-                self.spend("herb", 2)?;
-                self.give("pill", 1)?;
-                self.player.add_profession_xp("alchemy", 3);
-                self.note("Luyện thành Hồi Xuân Đan từ 2 dược liệu.", "profession");
-                Ok(())
-            }
-            "sword" | "blade" | "fan" | "seal" => {
-                if self
-                    .world
-                    .nearby(self.player.x, self.player.y, Some("blacksmith"), 42.)
-                    .is_none()
-                {
-                    return Err("Cần đứng tại Luyện Khí Phường.".into());
-                }
-                let rank = self.player.weapons.get(recipe).copied().unwrap_or(0);
-                if rank >= MAX_WEAPON_RANK {
-                    return Err("Vũ khí đã đạt phẩm chất tối đa.".into());
-                }
-                // A first spare weapon adds one unit. The permanent starter
-                // sword and equipped weapon do not consume storage capacity.
-                let extra=if rank==0 && recipe!="sword" && recipe!=self.player.equipped_weapon {1} else {0};
-                self.player.check_storage_after(2,extra)?;
-                self.spend("ore", 2)?;
-                let new_rank = rank + 1;
-                self.player.weapons.insert(recipe.into(), new_rank);
-                self.next_id+=1;
-                self.player.record_crafted_weapon(recipe,new_rank,format!("equipment:{}",self.next_id));
-                if recipe == "sword" {
-                    self.player.sword_rank = new_rank;
-                }
-                self.player.add_profession_xp("smithing", 3);
-                let action = if rank == 0 {
-                    "Chế tạo"
-                } else {
-                    "Nâng phẩm chất"
-                };
-                self.note(
-                    &format!(
-                        "{action} {} thành công · phẩm {new_rank}.",
-                        weapon_name(recipe)
-                    ),
-                    "profession",
-                );
-                Ok(())
-            }
-            _ => Err("Công thức không hợp lệ.".into()),
-        }
+    fn inventory_ground_check(&self)->Result<(),String>{
+        if !self.player.alive{return Err("Nhân vật đang trọng thương.".into())}
+        if self.player.active_mount().is_some(){return Err("Hạ ngự trước khi hành động.".into())}
+        Ok(())
     }
-    fn equip_weapon(&mut self, weapon: &str) -> Result<(), String> {
-        if weapon == UNARMED {
-            if self.player.equipped_weapon != UNARMED {
-                // Unequipping moves any nonstarter active gear into carried
-                // storage. Validate the same capacity delta as a weapon switch.
-                let mut candidate=self.player.clone();
-                candidate.equipped_weapon=UNARMED.into();
-                if candidate.storage_units()>self.player.storage_units() {
-                    let added=(candidate.storage_units()-self.player.storage_units()).min(u64::from(u32::MAX)) as u32;
-                    self.player.check_storage_add(added)?;
-                }
-                self.player.equipped_weapon = UNARMED.into();
-                self.player.meditating = false;
-                self.note("Tháo vũ khí · tay không.", "item");
-            }
-            return Ok(());
+    fn craft_candidate(&self,recipe:&str)->Result<(Player,u64,String),String>{
+        self.inventory_ground_check()?;
+        let mut next=self.player.clone();let mut next_id=self.next_id;
+        let message=match recipe{
+            "pill"=>{
+                if self.world.nearby(self.player.x,self.player.y,Some("apothecary"),42.).is_none(){return Err("Cần đứng tại Bách Thảo Đường.".into())}
+                next.remove_stack("herb",2)?;next.add_stack("pill",1)?;
+                next.add_profession_xp("alchemy",3);
+                "Luyện thành Hồi Xuân Đan từ 2 dược liệu.".to_string()
+            },
+            "sword"|"blade"|"fan"|"seal"=>{
+                if self.world.nearby(self.player.x,self.player.y,Some("blacksmith"),42.).is_none(){return Err("Cần đứng tại Luyện Khí Phường.".into())}
+                let rank=next.weapons.get(recipe).copied().unwrap_or(0);
+                if rank>=MAX_WEAPON_RANK{return Err("Vũ khí đã đạt phẩm chất tối đa.".into())}
+                next.remove_stack("ore",2)?;
+                let new_rank=rank+1;next_id=self.next_id.checked_add(1).ok_or("Hết mã vật phẩm.")?;
+                next.record_crafted_weapon(recipe,new_rank,format!("equipment:{next_id}"))?;
+                if recipe=="sword"{next.sword_rank=new_rank;}
+                next.add_profession_xp("smithing",3);
+                let action=if rank==0{"Chế tạo"}else{"Nâng phẩm chất"};
+                format!("{action} {} thành công · phẩm {new_rank}.",weapon_name(recipe))
+            },
+            _=>return Err("Công thức không hợp lệ.".into()),
+        };
+        carry::validate(&self.player,&next,carry::Admission::Transform)?;
+        Ok((next,next_id,message))
+    }
+    fn craft(&mut self,recipe:&str)->Result<(),String>{
+        if recipe=="flying_sword"{return self.acquire_mount(traversal::MountKind::FlyingSword)}
+        let (next,next_id,message)=self.craft_candidate(recipe)?;
+        self.player=next;self.next_id=next_id;self.note(&message,"profession");Ok(())
+    }
+    fn trade_candidate(&self,action:&str)->Result<(Player,&'static str),String>{
+        self.inventory_ground_check()?;
+        if self.world.nearby(self.player.x,self.player.y,Some("trader"),42.).is_none(){return Err("Cần đứng gần thương nhân.".into())}
+        let mut next=self.player.clone();
+        let (message,mode)=match action{
+            "sell_herb"=>{
+                next.remove_stack("herb",1)?;
+                next.spirit_stones=next.spirit_stones.checked_add(3).ok_or("Không thể chứa thêm linh thạch.")?;
+                ("Bán 1 Thanh Linh Thảo, nhận 3 linh thạch.",carry::Admission::Transform)
+            },
+            "buy_pill"=>{
+                if next.spirit_stones<5{return Err("Không đủ linh thạch.".into())}
+                next.add_stack("pill",1)?;next.spirit_stones-=5;
+                ("Mua 1 Hồi Xuân Đan, tốn 5 linh thạch.",carry::Admission::Acquire)
+            },
+            _=>return Err("Giao dịch chưa hỗ trợ.".into()),
+        };
+        next.add_profession_xp("commerce",1);
+        carry::validate(&self.player,&next,mode)?;Ok((next,message))
+    }
+    fn equip_candidate(&self,weapon:&str)->Result<Player,String>{
+        self.inventory_ground_check()?;
+        if weapon!=UNARMED{
+            if !WEAPONS.contains(&weapon){return Err("Loại vũ khí không hợp lệ.".into())}
+            if self.player.weapons.get(weapon).copied().unwrap_or(0)==0{return Err("Chưa sở hữu vũ khí này.".into())}
         }
-        if !WEAPONS.contains(&weapon) {
-            return Err("Loại vũ khí không hợp lệ.".into());
+        let mut next=self.player.clone();
+        if next.equipped_weapon!=weapon{
+            next.equipped_weapon=weapon.into();next.meditating=false;
+            carry::validate(&self.player,&next,carry::Admission::Transform)?;
         }
-        if self.player.weapons.get(weapon).copied().unwrap_or(0) == 0 {
-            return Err("Chưa sở hữu vũ khí này.".into());
-        }
-        if self.player.equipped_weapon != weapon {
-            let mut candidate=self.player.clone();
-            candidate.equipped_weapon=weapon.into();
-            if candidate.storage_units()>self.player.storage_units() {
-                let added=(candidate.storage_units()-self.player.storage_units()).min(u64::from(u32::MAX)) as u32;
-                self.player.check_storage_add(added)?;
-            }
-            self.player.equipped_weapon = weapon.into();
-            self.player.meditating = false;
-            self.note(&format!("Trang bị {}.", weapon_name(weapon)), "item");
+        Ok(next)
+    }
+    fn equip_weapon(&mut self,weapon:&str)->Result<(),String>{
+        let changed=self.player.equipped_weapon!=weapon;
+        let next=self.equip_candidate(weapon)?;
+        self.player=next;
+        if changed{
+            if weapon==UNARMED {self.note("Tháo vũ khí · tay không.","item");}
+            else{self.note(&format!("Trang bị {}.",weapon_name(weapon)),"item");}
         }
         Ok(())
+    }
+    pub(super) fn inventory_action_checks(&self)->BTreeMap<String,String>{
+        // Uses exactly the same candidate generation as the commands; never
+        // calls snapshot or modifies the live Player, IDs, cooldowns, XP.
+        let mut checks=BTreeMap::new();
+        for recipe in ["pill","sword","blade","fan","seal"]{
+            checks.insert(format!("craft:{recipe}"),self.craft_candidate(recipe).err().unwrap_or_default());
+        }
+        for action in ["sell_herb","buy_pill"]{
+            checks.insert(format!("trade:{action}"),self.trade_candidate(action).err().unwrap_or_default());
+        }
+        for weapon in [UNARMED,"sword","blade","fan","seal"]{
+            checks.insert(format!("equip:{weapon}"),self.equip_candidate(weapon).err().unwrap_or_default());
+        }
+        for kind in ["herb","ore"]{
+            let mut next=self.player.clone();
+            let result=next.add_stack(kind,1).and_then(|_|carry::validate(&self.player,&next,carry::Admission::Acquire));
+            checks.insert(format!("gather:{kind}"),result.err().unwrap_or_default());
+        }
+        checks
     }
     fn learn_skill(&mut self, skill: &str) -> Result<(), String> {
         if !LEARNABLE_SKILLS.contains(&skill) {

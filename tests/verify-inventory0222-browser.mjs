@@ -33,7 +33,14 @@ try {
     assert.equal(await p.locator("#storageManage").isVisible(),false,"standalone storage title removed");
     const list=p.locator("#inventoryGrid .bag-slot");
     const count=await list.count();assert(count>=1,"real starter inventory");
-    assert.equal(await p.locator("#bagSlotCount").innerText(),`${count} mục`);
+    assert.equal(await p.locator("#bagSlotCount").innerText(),`${live.storage.used_slots} / ${live.storage.slot_capacity} ô`);
+    assert.equal(live.storage.slot_capacity,10,"fresh base capacity");
+    assert.equal(live.storage.weight_capacity_grams,5000);
+    assert.equal(await p.locator("#inventoryGrid [data-physical-slot]").count(),live.storage.slot_capacity);
+    assert.equal(count,live.storage.used_slots);
+    assert.equal(await p.locator("#inventoryGrid .bag-empty-cell").count(),live.storage.slot_capacity-count);
+    assert.equal(await wallet.evaluate(el=>!!el.closest("#inventoryAuxiliary")),true);
+    assert.equal(await p.locator("#bagWeightCount").innerText(),`${(live.storage.used_weight_grams/1000).toLocaleString("vi",{maximumFractionDigits:3})} kg / 5 kg`);
     assert.equal(await p.locator("#inventoryGrid .bag-slot .bag-item-name").count(),count);
     const columns=await p.locator("#inventoryGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
     if(touch && width>height) {
@@ -102,7 +109,7 @@ try {
     await p.locator("#bagDetailClose").click();
     await p.locator("#bagSearch").fill("zz-no-match-0222");
     assert.equal(await list.count(),0);
-    assert.equal(await p.locator("#inventoryGrid .bag-display-cell").count(),0,"no decorative cells in filtered no-match");
+    assert.equal(await p.locator("#inventoryGrid .bag-empty-cell").count(),0,"no physical empty cells in filtered no-match");
     assert(await p.locator(".bag-empty").isVisible());
     await p.locator("#bagReset").click();
     assert.equal(await list.count(),count);

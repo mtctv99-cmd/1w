@@ -1,6 +1,6 @@
 //! One authoritative carried mount deed/artifact; no separate ownership ledger.
 //! Low hover is restricted to the same safe outdoor support as walking.
-use super::{Game,Player,exterior,loot};
+use super::{Game,Player,exterior,loot,carry};
 use serde::{Deserialize,Serialize};
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq,Deserialize,Serialize)]
@@ -33,7 +33,7 @@ pub struct TraversalView {
 }
 impl Player {
     fn owns_mount(&self,k:MountKind)->bool {
-        self.storage.is_some()&&self.inventory.get(k.item_id()).copied().unwrap_or(0)>0
+        self.inventory.get(k.item_id()).copied().unwrap_or(0)>0
     }
     fn mount_energy(&self,k:MountKind)->f32 {match k{MountKind::Horse=>self.stamina,MountKind::FlyingSword=>self.qi}}
     pub(super) fn active_mount(&self)->Option<MountKind>{
@@ -78,24 +78,29 @@ impl Game {
         if exterior::to_global(&self.world.id,[p.x,p.y]).and_then(|g|exterior::origin(&self.world.id).and_then(|(space,_)|exterior::locate(&self.worlds,space,g))).is_none(){return Some("Không có nền an toàn để ngự.")}
         None
     }
-    fn acquisition_error(&self,k:MountKind)->Option<&'static str>{
+    fn mount_acquisition_candidate(&self,k:MountKind)->Result<Player,String>{
         let p=&self.player;
-        if !p.alive||p.active_mount().is_some(){return Some("Cần đứng trên mặt đất.")}
-        if p.owns_mount(k){return Some("Đã sở hữu vật phẩm này.")}
-        if p.realm<k.realm(){return Some("Cần cảnh giới Trúc Cơ.")}
-        match k {
+        if !p.alive||p.active_mount().is_some(){return Err("Cần đứng trên mặt đất.".into())}
+        if p.owns_mount(k){return Err("Đã sở hữu vật phẩm này.".into())}
+        if p.realm<k.realm(){return Err("Cần cảnh giới Trúc Cơ.".into())}
+        let mut next=p.clone();
+        let mode=match k {
             MountKind::Horse=>{
-                if self.world.nearby(p.x,p.y,Some("trader"),42.).is_none(){return Some("Cần đến thương nhân.")}
-                if p.spirit_stones<8{return Some("Không đủ 8 linh thạch.")}
-                if p.check_storage_add(1).is_err(){return Some("Trữ vật không đủ chỗ.")}
+                if self.world.nearby(p.x,p.y,Some("trader"),42.).is_none(){return Err("Cần đến thương nhân.".into())}
+                if p.spirit_stones<8{return Err("Không đủ 8 linh thạch.".into())}
+                next.add_stack(k.item_id(),1)?;
+                next.spirit_stones-=8;next.add_profession_xp("commerce",1);
+                carry::Admission::Acquire
             }
             MountKind::FlyingSword=>{
-                if self.world.nearby(p.x,p.y,Some("blacksmith"),42.).is_none(){return Some("Cần đến Luyện Khí Phường.")}
-                if p.inventory.get("ore").copied().unwrap_or(0)<4{return Some("Cần 4 linh thiết.")}
-                if p.check_storage_after(4,1).is_err(){return Some("Trữ vật không đủ chỗ.")}
+                if self.world.nearby(p.x,p.y,Some("blacksmith"),42.).is_none(){return Err("Cần đến Luyện Khí Phường.".into())}
+                next.remove_stack("ore",4)?;
+                next.add_stack(k.item_id(),1)?;
+                next.add_profession_xp("smithing",3);
+                carry::Admission::Transform
             }
-        }
-        None
+        };
+        carry::validate(p,&next,mode)?;Ok(next)
     }
     pub(super) fn traversal_view(&self)->TraversalView{
         let p=&self.player;let active=p.active_mount();let reason=self.mount_error().map(str::to_owned);
@@ -105,7 +110,7 @@ impl Game {
                 kind:k,item_id:k.item_id(),name:k.name(),owned:p.owns_mount(k),realm_required:k.realm(),unlocked:p.realm>=k.realm(),
                 can_select:p.alive&&active.is_none()&&p.owns_mount(k)&&p.realm>=k.realm(),
                 acquisition:if k==MountKind::Horse{"trade"}else{"craft"},price_stones:if k==MountKind::Horse{8}else{0},recipe_ore:if k==MountKind::FlyingSword{4}else{0},
-                can_acquire:self.acquisition_error(k).is_none()})}
+                can_acquire:self.mount_acquisition_candidate(k).is_ok()})}
     }
     pub(super) fn equip_mount(&mut self,k:MountKind)->Result<(),String>{
         if self.player.active_mount().is_some(){return Err("Hạ ngự trước khi đổi tọa kỵ.".into())}
@@ -125,20 +130,8 @@ impl Game {
         if self.player.traversal.active {self.player.traversal.active=false;self.note(why,"world");}
     }
     pub(super) fn acquire_mount(&mut self,k:MountKind)->Result<(),String>{
-        if let Some(e)=self.acquisition_error(k){return Err(e.into())}
-        match k {
-            MountKind::Horse=>{
-                self.give(k.item_id(),1)?;
-                self.player.spirit_stones-=8;self.player.add_profession_xp("commerce",1);
-            }
-            MountKind::FlyingSword=>{
-                // Transaction on candidate: no ore loss if capacity/overflow grant fails.
-                let mut next=self.player.clone();*next.inventory.get_mut("ore").unwrap()-=4;
-                let count=next.inventory.get(k.item_id()).copied().unwrap_or(0).checked_add(1).ok_or("Vượt số lượng.")?;
-                next.check_storage_add(1)?;next.inventory.insert(k.item_id().into(),count);
-                next.add_profession_xp("smithing",3);self.player=next;
-            }
-        }
+        let next=self.mount_acquisition_candidate(k)?;
+        self.player=next;
         debug_assert!(loot::item(k.item_id()).is_some());
         self.note(&format!("Đã nhận {}.",k.name()),"item");Ok(())
     }

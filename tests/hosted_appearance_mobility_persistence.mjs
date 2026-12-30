@@ -9,7 +9,7 @@ const raw=fs.readFileSync(wasm),bridge=fs.readFileSync(new URL('../web-hosted/lo
 const key='1w-rust-alpha-save-v1',store=new Map();
 let timer,clock=0,writes=0,failNext=false;
 const localStorage={getItem:k=>store.get(k)??null,setItem(k,v){if(failNext){failNext=false;throw new Error('Injected quota write failure')}writes++;store.set(k,String(v));}};
-const document={hidden:false,addEventListener(){}},window={addEventListener(){},fetch:async path=>{assert.equal(path,'/engine.wasm?v=0.22.4');return new Response(raw);}};
+const document={hidden:false,addEventListener(){}},window={addEventListener(){},fetch:async path=>{assert.equal(path,'/engine.wasm?v=0.23.0');return new Response(raw);}};
 const ctx=vm.createContext({window,document,performance:{now:()=>clock},location:{href:'https://example.test/',origin:'https://example.test'},localStorage,TextEncoder,TextDecoder,WebAssembly,Uint8Array,Response,URL,console,setInterval:fn=>{timer=fn;return 1}});
 vm.runInContext(bridge,ctx);
 const call=async (path,body)=>{const r=await window.fetch(path,body===undefined?undefined:{body:JSON.stringify(body)});return {status:r.status,data:await r.json()};};

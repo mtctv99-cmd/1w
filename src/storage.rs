@@ -1,7 +1,7 @@
-//! Ownership transfer of the real worn storage artifact on player death.
-//! Held inventory/equipment projection is authoritative; a dropped artifact
-//! encloses the moved stacks/instances. Never keep a duplicate inside a held bag.
-use super::{Game,Player};
+//! Storage artifacts, exact transfer, and authoritative carry-capacity DTO.
+//! Active artifact has an empty envelope. Flat inventory/unique gear remain
+//! the one ownership authority; a dropped artifact seals the moved payload.
+use super::{Game,Player,carry};
 use super::loot::{EquipmentInstance,LootPayload,StorageArtifact,StorageKind};
 use serde::{Deserialize,Serialize};
 use std::collections::BTreeMap;
@@ -14,117 +14,142 @@ impl StorageKind {
     fn order(self)->u8{match self{Self::Pouch=>0,Self::Ring=>1,Self::Space=>2}}
 }
 fn artifact(id:String,kind:StorageKind,capacity:u32)->StorageArtifact {
-    StorageArtifact{id,kind,bound:kind.must_bind(),capacity,contents:BTreeMap::new(),equipment:vec![]}
+    StorageArtifact{id,kind,bound:kind.must_bind(),capacity,contents:BTreeMap::new(),equipment:vec![],payload_revision:1,sealed_slots:0,sealed_weight_grams:0}
 }
 pub(super) fn starter_storage()->Option<StorageArtifact>{
     Some(artifact("storage:starter".into(),StorageKind::Pouch,StorageKind::Pouch.nominal_capacity()))
 }
+fn is_false(b:&bool)->bool{!*b}
 #[derive(Debug,Clone,Serialize,Deserialize)]
 pub struct StorageLoss {
     pub artifact_id:String,pub drop_id:u64,pub zone_id:String,pub x:f32,pub y:f32,pub cause:String,
+    #[serde(default,skip_serializing_if="is_false")]pub allow_legacy_overflow_recovery:bool,
+    #[serde(default,skip_serializing_if="Option::is_none")]pub recovery_max_usage:Option<carry::Usage>,
 }
 #[derive(Debug,Clone,Serialize)]
-pub struct StorageArtifactView {pub id:String,pub kind:StorageKind,pub bound:bool,pub capacity:u32}
+pub struct StorageArtifactView {pub id:String,pub kind:StorageKind,pub bound:bool,pub capacity:u32,pub bonus_slots:u64,pub bonus_weight_grams:u64}
 #[derive(Debug,Clone,Serialize)]
-pub struct StorageOffer {pub kind:StorageKind,pub name:&'static str,pub capacity:u32,pub bound:bool,pub price:u32,pub can_buy:bool}
+pub struct StorageOffer {pub kind:StorageKind,pub name:&'static str,pub capacity:u32,pub bound:bool,pub price:u32,pub can_buy:bool,pub bonus_slots:u64,pub bonus_weight_grams:u64}
 #[derive(Debug,Clone,Serialize)]
 pub struct StorageView {
     pub artifact:Option<StorageArtifactView>,
-    pub used_units:u64,
-    pub capacity:u32,
+    pub capacity_revision:u32,
+    pub base_slots:u64,pub base_weight_grams:u64,pub cultivation_bonus_grams:u64,
+    pub bonus_slots:u64,pub bonus_weight_grams:u64,
+    pub slot_capacity:u64,pub weight_capacity_grams:u64,
+    pub used_slots:u64,pub used_weight_grams:u64,pub overflow_slots:u64,pub overflow_weight_grams:u64,
+    pub active_equipment_id:Option<String>,pub slot_runs:Vec<carry::SlotRun>,
+    pub action_checks:BTreeMap<String,String>,
     pub can_buy:bool,
     pub can_drop:bool,
     pub offers:Vec<StorageOffer>,
     #[serde(skip_serializing_if="Option::is_none")]
     pub last_drop:Option<StorageLoss>,
 }
-fn protected_gear(p:&Player,e:&EquipmentInstance)->bool{
-    e.id=="equipment:starter-sword" || e.item_id==p.equipped_weapon
+pub(super) fn protected_gear(p:&Player,e:&EquipmentInstance)->bool{
+    e.id=="equipment:starter-sword" || carry::active_equipment_id(p)==Some(e.id.as_str())
 }
-// Domain catalog has no quest-exclusive physical stack in this revision.
-// Ordinary herb/ore are real tradable ingredients even when a task needs
-// them. Keep any future explicitly catalogued protected stack via shared flag.
-fn protected_stack(id:&str)->bool{super::loot::stack_is_protected(id)}
+// Ordinary quest ingredients remain tradable; explicitly protected/unknown
+// legacy stacks are retained but not introduced by gameplay.
+fn protected_stack(id:&str)->bool{super::loot::stack_is_protected(id)||id=="spirit_stone"}
 
 impl Player {
-    pub(super) fn storage_units(&self)->u64 {
-        let items=self.inventory.iter().filter(|(id,_)|!protected_stack(id)).map(|(_,n)|u64::from(*n)).sum::<u64>();
-        let gear=self.equipment_instances.iter().filter(|e|!protected_gear(self,e)).count() as u64;
-        items.saturating_add(gear)
-    }
-    pub(super) fn check_storage_add(&self,units:u32)->Result<(),String>{
-        self.check_storage_after(0,units)
-    }
-    pub(super) fn check_storage_after(&self,remove:u32,add:u32)->Result<(),String>{
-        if add==0{return Ok(())}
-        let a=self.storage.as_ref().ok_or("Không có trữ vật. Nhặt lại túi đã rơi hoặc mua túi mới.")?;
-        let projected=self.storage_units().saturating_sub(u64::from(remove)).saturating_add(u64::from(add));
-        if projected>u64::from(a.capacity){return Err("Trữ vật đã đầy.".into())}
-        Ok(())
-    }
-    pub(super) fn restore_storage(&mut self){
-        let used=self.storage_units().min(u64::from(u32::MAX)) as u32;
+    pub(super) fn restore_storage(&mut self)->Result<(),String>{
+        // Old held envelopes should always be empty. Don't erase potentially
+        // real ambiguous old contents: fail closed, keeping the raw save.
         if let Some(a)=self.storage.as_mut(){
-            // Backward compatible serde default creates starter artifact only for
-            // missing field. A serialized null means truly no carried artifact.
+            if a.id.is_empty()||a.id.len()>128||a.payload_revision>1||!a.contents.is_empty()||!a.equipment.is_empty()||a.sealed_slots!=0||a.sealed_weight_grams!=0{return Err("Bản lưu trữ vật đang mang không hợp lệ; sẽ giữ nguyên dữ liệu cũ.".into())}
             a.bound=a.kind.must_bind();
             a.capacity=a.capacity.max(a.kind.nominal_capacity());
-            if a.id=="storage:starter" {a.capacity=a.capacity.max(used);}
-            // Held payload is never authoritative. Valid saves already empty.
-            a.contents.clear();a.equipment.clear();
+            a.payload_revision=1;
         }
+        // A malformed/ancient wallet stack is consolidated without duplication.
+        if let Some(stones)=self.inventory.remove("spirit_stone"){
+            self.spirit_stones=self.spirit_stones.checked_add(stones).ok_or("Không thể chuyển đầy đủ linh thạch cũ.")?;
+        }
+        // Merely calculate usage. No limit check here: legitimate legacy
+        // overfull inventory remains exact, and admissions enforce relief.
+        carry::usage(self)?;
+        Ok(())
     }
     pub(super) fn receive_storage_container(&mut self,a:&StorageArtifact)->Result<(),String>{
         if self.storage.is_some(){return Err("Đang mang trữ vật. Hãy tháo túi/nhẫn chưa nhận chủ trước khi nhặt lại.".into())}
         if a.bound || a.capacity<a.kind.nominal_capacity() || a.id.is_empty(){return Err("Trữ vật không hợp lệ.".into())}
         LootPayload{containers:vec![a.clone()],..Default::default()}.validate()?;
         let mut next=self.clone();
-        // Retain previously protected items and starter/equipped weapon.
-        for (id,n) in &a.contents{
-            let total=next.inventory.get(id).copied().unwrap_or(0).checked_add(*n).ok_or("Số lượng vật phẩm vượt giới hạn.")?;
-            next.inventory.insert(id.clone(),total);
-        }
+        for (id,n) in &a.contents{next.add_stack(id,*n)?;}
         next.receive_equipment_instances(&a.equipment)?;
-        let meta=artifact(a.id.clone(),a.kind,a.capacity);
-        next.storage=Some(meta);
-        if next.storage_units()>u64::from(a.capacity){return Err("Không đủ chỗ trữ vật để nhận lại.".into())}
-        if next.last_storage_drop.as_ref().is_some_and(|d|d.artifact_id==a.id){next.last_storage_drop=None;}
+        next.storage=Some(artifact(a.id.clone(),a.kind,a.capacity));
+        let own=self.last_storage_drop.as_ref().filter(|d|d.artifact_id==a.id);
+        // Restore the exact sealed legacy loss for its prior owner, not
+        // someone else's overflowing container. Other loose loot will be
+        // separately admitted after this complete container transfer.
+        let mode=own.and_then(|d|d.recovery_max_usage).map(carry::Admission::RecoverOwn).unwrap_or(carry::Admission::Acquire);
+        carry::validate(self,&next,mode)?;
+        if own.is_some(){next.last_storage_drop=None;}
         *self=next;Ok(())
+    }
+    pub(super) fn capture_legacy_recovery_limit(&mut self,a:&StorageArtifact)->Result<(),String>{
+        if self.storage.is_some()||a.payload_revision!=0{return Ok(())}
+        let Some(loss)=self.last_storage_drop.as_ref() else{return Ok(())};
+        if loss.artifact_id!=a.id||loss.recovery_max_usage.is_some(){return Ok(())}
+        let mut recovered=self.clone();
+        for(id,n) in &a.contents{recovered.add_stack(id,*n)?;}
+        recovered.receive_equipment_instances(&a.equipment)?;
+        recovered.storage=Some(artifact(a.id.clone(),a.kind,a.capacity));
+        let max=carry::usage(&recovered)?;let cap=carry::capacity(&recovered);
+        if max.slots>cap.slots||max.weight_grams>cap.weight_grams{
+            let loss=self.last_storage_drop.as_mut().unwrap();loss.allow_legacy_overflow_recovery=true;loss.recovery_max_usage=Some(max);
+        }
+        Ok(())
+    }
+    fn move_ordinary_contents(&self)->(BTreeMap<String,u32>,Vec<EquipmentInstance>,Self){
+        let mut next=self.clone();let mut contents=BTreeMap::new();let mut equipment=Vec::new();
+        for (id,n) in &mut next.inventory{
+            if *n>0&&!protected_stack(id){contents.insert(id.clone(),*n);*n=0;}
+        }
+        let protected_ids=self.equipment_instances.iter().filter(|e|protected_gear(self,e)).map(|e|e.id.as_str()).collect::<std::collections::BTreeSet<_>>();
+        next.equipment_instances.retain(|e|{
+            if protected_ids.contains(e.id.as_str()){true}else{equipment.push(e.clone());false}
+        });
+        next.rebuild_weapon_projection();
+        (contents,equipment,next)
     }
     fn prepare_storage_drop(&self)->Result<(LootPayload,Self),String>{
         let mut container=self.storage.clone().ok_or("Không có túi/nhẫn để tháo.")?;
         if container.bound{return Err("Trữ vật đã nhận chủ, không thể rơi hoặc tháo.".into())}
-        let mut next=self.clone();
-        container.contents.clear();container.equipment.clear();
-        for (id,n) in &mut next.inventory{
-            if *n>0&&!protected_stack(id){container.contents.insert(id.clone(),*n);*n=0;}
-        }
-        let protected_ids=self.equipment_instances.iter().filter(|e|protected_gear(self,e)).map(|e|e.id.as_str()).collect::<std::collections::BTreeSet<_>>();
-        next.equipment_instances.retain(|e|{
-            if protected_ids.contains(e.id.as_str()){true}else{container.equipment.push(e.clone());false}
-        });
-        next.rebuild_weapon_projection();
+        let(contents,equipment,mut next)=self.move_ordinary_contents();
+        container.contents=contents;container.equipment=equipment;container.payload_revision=1;
+        let sealed=carry::payload_usage(&container.contents,&container.equipment,None)?;
+        container.sealed_slots=sealed.slots;container.sealed_weight_grams=sealed.weight_grams;
         next.storage=None;
         Ok((LootPayload{containers:vec![container],..Default::default()},next))
     }
 }
 impl Game {
     fn near_storage_trader(&self)->bool{
-        self.player.alive && self.world.nearby(self.player.x,self.player.y,Some("trader"),42.).is_some()
+        self.player.alive && self.player.active_mount().is_none() && self.world.nearby(self.player.x,self.player.y,Some("trader"),42.).is_some()
     }
     fn storage_offer_ok(&self,kind:StorageKind)->bool{
-        if !self.near_storage_trader()||self.player.spirit_stones<kind.price()||self.player.storage_units()>u64::from(kind.nominal_capacity()){return false;}
-        self.player.storage.as_ref().is_none_or(|a|!a.bound&&kind.order()>a.kind.order())
+        if !self.near_storage_trader()||self.player.spirit_stones<kind.price()||!self.player.storage.as_ref().is_none_or(|a|!a.bound&&kind.order()>a.kind.order()){return false}
+        let mut next=self.player.clone();
+        next.storage=Some(artifact("storage:preview".into(),kind,kind.nominal_capacity()));
+        carry::validate(&self.player,&next,carry::Admission::Transform).is_ok()
     }
     pub(super) fn storage_view(&self)->StorageView{
         let a=self.player.storage.as_ref();
-        let can_buy=self.near_storage_trader();
+        let cap=carry::capacity(&self.player);
+        let used=carry::usage(&self.player).expect("valid carry catalog and held equipment");
         StorageView{
-            artifact:a.map(|a|StorageArtifactView{id:a.id.clone(),kind:a.kind,bound:a.bound,capacity:a.capacity}),
-            used_units:self.player.storage_units(), capacity:a.map_or(0,|a|a.capacity),
-            can_buy,can_drop:self.player.alive&&a.is_some_and(|a|!a.bound),
-            offers:[StorageKind::Pouch,StorageKind::Ring,StorageKind::Space].into_iter().map(|k|StorageOffer{
-                kind:k,name:k.name(),capacity:k.nominal_capacity(),bound:k.must_bind(),price:k.price(),can_buy:self.storage_offer_ok(k),
+            artifact:a.map(|a|{let b=carry::bonus(a.kind);StorageArtifactView{id:a.id.clone(),kind:a.kind,bound:a.bound,capacity:a.capacity,bonus_slots:b.slots,bonus_weight_grams:b.weight_grams}}),
+            capacity_revision:carry::CURRENT_INVENTORY_REVISION,base_slots:cap.base_slots,base_weight_grams:cap.base_weight_grams,cultivation_bonus_grams:cap.cultivation_bonus_grams,
+            bonus_slots:cap.bonus_slots,bonus_weight_grams:cap.bonus_weight_grams,slot_capacity:cap.slots,weight_capacity_grams:cap.weight_grams,
+            used_slots:used.slots,used_weight_grams:used.weight_grams,overflow_slots:used.slots.saturating_sub(cap.slots),overflow_weight_grams:used.weight_grams.saturating_sub(cap.weight_grams),
+            active_equipment_id:carry::active_equipment_id(&self.player).map(str::to_owned),slot_runs:carry::slot_runs(&self.player.inventory),
+            action_checks:self.inventory_action_checks(),
+            can_buy:self.near_storage_trader(),can_drop:self.player.alive&&self.player.active_mount().is_none()&&a.is_some_and(|a|!a.bound),
+            offers:[StorageKind::Pouch,StorageKind::Ring,StorageKind::Space].into_iter().map(|k|{
+                let b=carry::bonus(k);StorageOffer{kind:k,name:k.name(),capacity:k.nominal_capacity(),bound:k.must_bind(),price:k.price(),can_buy:self.storage_offer_ok(k),bonus_slots:b.slots,bonus_weight_grams:b.weight_grams}
             }).collect(),
             last_drop:self.player.last_storage_drop.clone(),
         }
@@ -132,20 +157,24 @@ impl Game {
     pub(super) fn buy_storage(&mut self,kind:StorageKind)->Result<(),String>{
         if !self.near_storage_trader(){return Err("Cần đứng gần thương nhân.".into())}
         if !self.storage_offer_ok(kind){return Err("Không đủ linh thạch/chỗ chứa, hoặc loại trữ vật này không phải nâng cấp hợp lệ.".into())}
-        self.next_id=self.next_id.checked_add(1).ok_or("Hết mã vật phẩm.")?;
-        let id=format!("storage:{}",self.next_id);
-        self.player.storage=Some(artifact(id,kind,kind.nominal_capacity()));
-        self.player.spirit_stones-=kind.price();
-        self.note(&format!("Đổi/mua {} · {} đơn vị chứa. Vật phẩm đang mang được giữ nguyên.",kind.name(),kind.nominal_capacity()),"trade");
+        let next_id=self.next_id.checked_add(1).ok_or("Hết mã vật phẩm.")?;
+        let mut next=self.player.clone();
+        next.storage=Some(artifact(format!("storage:{next_id}"),kind,kind.nominal_capacity()));
+        next.spirit_stones-=kind.price();
+        carry::validate(&self.player,&next,carry::Admission::Transform)?;
+        self.player=next;self.next_id=next_id;
+        let b=carry::bonus(kind);
+        self.note(&format!("Đổi/mua {} · hỗ trợ +{} ô và +{} g. Vật phẩm đang mang giữ nguyên.",kind.name(),b.slots,b.weight_grams),"trade");
         Ok(())
     }
     pub(super) fn drop_active_storage(&mut self,cause:&str)->Result<(),String>{
         let (payload,mut next)=self.player.prepare_storage_drop()?;
         let id=payload.containers[0].id.clone();let name=payload.containers[0].kind.name();
+        let cap=carry::capacity(&self.player);let used=carry::usage(&self.player)?;
+        let over=used.slots>cap.slots||used.weight_grams>cap.weight_grams;
         let (x,y,zone)=(self.player.x,self.player.y,self.world.id.clone());
-        // Commit ownership only if shared drop validated and inserted.
         let drop_id=self.drop_payload(payload,x,y,Some("player".into()),8.)?;
-        next.last_storage_drop=Some(StorageLoss{artifact_id:id,drop_id,zone_id:zone,x,y,cause:cause.into()});
+        next.last_storage_drop=Some(StorageLoss{artifact_id:id,drop_id,zone_id:zone,x,y,cause:cause.into(),allow_legacy_overflow_recovery:over,recovery_max_usage:over.then_some(used)});
         self.player=next;
         self.note(&format!("{} đã rơi cùng vật phẩm bên trong. Nhặt lại theo vị trí rơi; trang bị đang dùng vẫn được giữ.",name),"danger");
         Ok(())
@@ -157,6 +186,19 @@ impl Game {
             if let Err(e)=self.drop_active_storage("death"){
                 self.note(&format!("Chưa đặt được trữ vật đã rơi; vật phẩm được giữ nguyên. {e}"),"danger");
             }
+        }else{
+            // A legacy excess with no artifact could not be recovered as loose
+            // loot under the new limits. Retain it until the user reduces it.
+            let cap=carry::capacity(&self.player);
+            if carry::usage(&self.player).is_ok_and(|u|u.slots>cap.slots||u.weight_grams>cap.weight_grams){
+                self.note("Hành trang cũ đang quá tải; giữ nguyên vật phẩm để tránh mất dữ liệu khi hồi sinh.","danger");return
+            }
+            let(stacks,equipment,next)=self.player.move_ordinary_contents();
+            let payload=LootPayload{stacks,equipment,..Default::default()};
+            if payload.empty(){return}
+            if let Err(e)=self.drop_payload(payload,self.player.x,self.player.y,Some("player".into()),8.){
+                self.note(&format!("Chưa đặt được vật phẩm đã rơi; giữ nguyên hành trang. {e}"),"danger");
+            }else{self.player=next;self.note("Vật phẩm hành trang đã rơi; trang bị đang dùng và linh thạch được giữ.","danger");}
         }
     }
 }
@@ -189,7 +231,7 @@ mod tests {
         let drop=g.ground_loot.iter().find(|d| d.payload.containers.iter().any(|a|a.id==id)).unwrap().clone();
         assert_eq!(drop.payload.containers[0].contents["pill"],pill);
         assert_eq!(g.player.weapons["sword"],1);
-        assert!(g.player.check_storage_add(1).is_err());
+        assert_eq!(g.storage_view().slot_capacity,10);assert_eq!(g.storage_view().weight_capacity_grams,5000);
         g.command(Command::PickupLoot{drop_id:drop.id}).unwrap();
         assert_eq!(g.player.storage.as_ref().unwrap().id,id);assert_eq!(g.player.inventory["pill"],pill);
         assert!(g.command(Command::PickupLoot{drop_id:drop.id}).is_err());assert!(g.player.last_storage_drop.is_none());
@@ -199,12 +241,15 @@ mod tests {
         g.command(Command::BuyStorage{kind:StorageKind::Ring}).unwrap();
         assert_eq!(g.player.spirit_stones,old_stones-8);
         assert_eq!(g.player.storage.as_ref().unwrap().capacity,96);
-        assert!(g.player.check_storage_add(95).is_ok());
-        assert!(g.player.check_storage_add(96).is_err());
+        let v=g.storage_view();assert_eq!((v.slot_capacity,v.weight_capacity_grams),(40,20000));
+        let mut candidate=g.player.clone();candidate.add_stack("ore",37).unwrap();
+        assert!(carry::validate(&g.player,&candidate,carry::Admission::Acquire).is_ok());
+        candidate.add_stack("ore",1).unwrap();
+        assert!(carry::validate(&g.player,&candidate,carry::Admission::Acquire).is_err());
         assert!(g.command(Command::BuyStorage{kind:StorageKind::Pouch}).is_err());
     }
     #[test]
-    fn actual_unequip_nonstarter_requires_storage_and_is_atomic(){
+    fn actual_unequip_nonstarter_without_artifact_uses_base_slots(){
         let mut g=Game::new(World::load(),None);
         crate::domain::tests::walk_poi(&mut g,"ore_a");
         g.command(Command::Interact).unwrap();wait(&mut g,19.);g.command(Command::Interact).unwrap();
@@ -214,14 +259,16 @@ mod tests {
         g.command(Command::DropStorage).unwrap();
         assert!(g.player.storage.is_none());
         let before=g.player.equipment_instances.clone();
-        assert!(g.command(Command::EquipWeapon{weapon:"unarmed".into()}).is_err());
-        assert!(g.command(Command::EquipWeapon{weapon:"sword".into()}).is_err());
-        assert_eq!(g.player.equipped_weapon,"blade");assert_eq!(g.player.equipment_instances,before);
+        g.command(Command::EquipWeapon{weapon:"unarmed".into()}).unwrap();
+        assert_eq!(g.storage_view().used_slots,2);
+        g.command(Command::EquipWeapon{weapon:"sword".into()}).unwrap();
+        assert_eq!(g.storage_view().used_slots,1);
+        assert_eq!(g.player.equipped_weapon,"sword");assert_eq!(g.player.equipment_instances,before);
         let id=g.ground_loot.iter().find(|d|!d.payload.containers.is_empty()).unwrap().id;
         g.command(Command::PickupLoot{drop_id:id}).unwrap();
         g.command(Command::EquipWeapon{weapon:"unarmed".into()}).unwrap();
         assert_eq!(g.player.equipped_weapon,"unarmed");assert_eq!(g.player.equipment_instances,before);
-        assert!(g.player.storage_units()<=u64::from(g.player.storage.as_ref().unwrap().capacity));
+        assert!(g.storage_view().used_slots<=g.storage_view().slot_capacity);
     }
     #[test]
     fn actual_pve_death_moves_bag_once_respawn_and_recovery(){
@@ -258,9 +305,9 @@ mod tests {
         let stolen_save=g.save_data();let mut g=Game::new(World::load(),Some(serde_json::from_slice(&serde_json::to_vec(&stolen_save).unwrap()).unwrap()));
         assert_eq!(g.mobs.iter().filter_map(|m|m.carried_loot.as_ref()).flat_map(|p|p.containers.iter()).filter(|a|a.id==id).count(),1);
         g.command(Command::Respawn).unwrap();assert_eq!(g.world.id,TOWN_ID);
-        // Without a container, real harvest fails atomically (no cooldown or inventory mutation).
+        // Base carry remains functional without a container.
         walk(&mut g,519.,281.);walk(&mut g,952.,281.);walk(&mut g,952.,384.);
-        assert!(g.command(Command::Interact).is_err());assert!(!g.resource_timers.contains_key("herb_b"));
+        g.command(Command::Interact).unwrap();assert!(g.resource_timers.contains_key("herb_b"));
         walk(&mut g,952.,281.);walk(&mut g,519.,281.);
         field(&mut g);walk(&mut g,660.,416.);
         // Actual boar may take the complete container after grace. If so,
@@ -275,7 +322,7 @@ mod tests {
         walk(&mut g,drop.x,drop.y);
         g.command(Command::PickupLoot{drop_id:drop.id}).unwrap();
         assert_eq!(g.player.storage.as_ref().unwrap().id,id);
-        assert_eq!(g.player.inventory["herb"],before["herb"]);assert_eq!(g.player.inventory["pill"],before["pill"]);
+        assert_eq!(g.player.inventory["herb"],before["herb"]+1);assert_eq!(g.player.inventory["pill"],before["pill"]);
         assert_eq!(g.player.equipment_instances.iter().filter(|e|e.id==blade.id).count(),1);
         assert!(g.command(Command::PickupLoot{drop_id:drop.id}).is_err());assert!(g.player.last_storage_drop.is_none());
     }
@@ -303,6 +350,63 @@ mod tests {
         let save=g.save_data();let mut g=Game::new(World::load(),Some(serde_json::from_slice(&serde_json::to_vec(&save).unwrap()).unwrap()));
         g.command(Command::Respawn).unwrap();assert_eq!(g.player.storage.as_ref().unwrap().id,id);
         assert_eq!(g.player.inventory,inventory);assert!(g.player.last_storage_drop.is_none());
+    }
+    #[test]
+    fn independent_slot_mass_and_equipped_instance_boundaries(){
+        let mut g=Game::new(World::load(),None);
+        let start=g.storage_view();assert_eq!((start.used_slots,start.used_weight_grams),(1,1250));
+        // Mathematical boundary fixtures use real Player candidate/admission, not a
+        // mocked transport. E2E separately earns actual items through commands.
+        let mut p=g.player.clone();p.add_stack("pill",75).unwrap();assert_eq!(carry::usage(&p).unwrap().weight_grams,5000);
+        carry::validate(&g.player,&p,carry::Admission::Acquire).unwrap();
+        p.add_stack("pill",1).unwrap();assert!(carry::validate(&g.player,&p,carry::Admission::Acquire).unwrap_err().contains("cân nặng"));
+        let mut p=g.player.clone();p.add_stack("mount_horse",9).unwrap();assert_eq!(carry::usage(&p).unwrap().slots,10);
+        carry::validate(&g.player,&p,carry::Admission::Acquire).unwrap();
+        p.add_stack("mount_horse",1).unwrap();assert!(carry::validate(&g.player,&p,carry::Admission::Acquire).unwrap_err().contains("Hết ô"));
+        let mut p=g.player.clone();p.add_stack("herb",20).unwrap();assert_eq!(carry::usage(&p).unwrap().slots,2);
+        p.add_stack("herb",1).unwrap();assert_eq!(carry::usage(&p).unwrap().slots,3);
+        g.player.receive_equipment_instances(&[EquipmentInstance{id:"equipment:a".into(),item_id:"sword".into(),rank:2},EquipmentInstance{id:"equipment:b".into(),item_id:"sword".into(),rank:2}]).unwrap();
+        let v=g.storage_view();assert_eq!(v.active_equipment_id.as_deref(),Some("equipment:a"));assert_eq!((v.used_slots,v.used_weight_grams),(3,3650));
+        g.command(Command::DropEquipment{instance_id:"equipment:a".into()}).unwrap_err();
+        g.command(Command::DropEquipment{instance_id:"equipment:b".into()}).unwrap();
+        assert_eq!((g.storage_view().used_slots,g.storage_view().used_weight_grams),(2,2450));
+        // Currency is a checked wallet, never a slot or mass.
+        let mut p=g.player.clone();p.add_stack("spirit_stone",100).unwrap();assert_eq!(carry::usage(&p).unwrap(),carry::usage(&g.player).unwrap());
+    }
+    #[test]
+    fn actual_death_without_artifact_drops_loose_items_once(){
+        let mut g=Game::new(World::load(),None);
+        g.command(Command::DropStorage).unwrap();
+        crate::domain::tests::walk_poi(&mut g,"herb_b");
+        g.command(Command::Interact).unwrap();assert_eq!(g.player.inventory["herb"],1);
+        walk(&mut g,952.,281.);walk(&mut g,519.,281.);
+        field(&mut g);walk(&mut g,660.,416.);
+        for _ in 0..250 {if !g.player.alive{break}g.tick(0.2)}
+        assert!(!g.player.alive);assert!(g.player.storage.is_none());assert_eq!(g.player.inventory["herb"],0);
+        assert_eq!(g.ground_loot.iter().filter(|d|d.payload.stacks.get("herb")==Some(&1)&&d.payload.containers.is_empty()).count(),1);
+        assert_eq!(g.player.weapons["sword"],1);
+        g.tick(0.2);assert_eq!(g.ground_loot.iter().filter(|d|d.payload.stacks.get("herb")==Some(&1)).count(),1);
+    }
+    #[test]
+    fn actual_failed_heavier_recipe_preserves_everything(){
+        let mut g=Game::new(World::load(),None);
+        crate::domain::tests::walk_poi(&mut g,"ore_a");
+        for i in 0..7 {if i>0{wait(&mut g,19.)}g.command(Command::Interact).unwrap();}
+        assert_eq!(g.storage_view().used_weight_grams,4750);
+        crate::domain::tests::walk_poi(&mut g,"forge_npc");
+        let prior=serde_json::to_value(&g.player).unwrap();let next_id=g.next_id;
+        assert!(g.inventory_action_checks()["craft:blade"].contains("cân nặng"));
+        assert!(g.command(Command::Craft{recipe:"blade".into()}).is_err());
+        assert_eq!(serde_json::to_value(&g.player).unwrap(),prior);assert_eq!(g.next_id,next_id);
+        g.command(Command::DropItem{item_id:"ore".into(),quantity:1}).unwrap();
+        g.command(Command::Craft{recipe:"blade".into()}).unwrap();
+        assert_eq!(g.storage_view().used_weight_grams,4950);
+    }
+    #[test]
+    fn cultivation_carry_increase_is_continuous_across_breakthrough(){
+        let mut g=Game::new(World::load(),None);let mut prev=5000;
+        for n in 0..=40 {g.player.cultivation=n as f32;let now=g.storage_view().weight_capacity_grams;assert!(now>=prev);prev=now;}
+        assert_eq!(prev,7000);g.command(Command::Breakthrough).unwrap();assert_eq!(g.storage_view().weight_capacity_grams,7000);
     }
     fn distance2(x:f32,y:f32,a:f32,b:f32)->f32{(x-a).hypot(y-b)}
 }

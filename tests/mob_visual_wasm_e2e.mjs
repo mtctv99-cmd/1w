@@ -14,10 +14,29 @@ const layoutChanged=process.argv.includes('--layout-changed');
 const appearanceMobility=process.argv.includes('--appearance-mobility');
 const northwestExpanded=process.argv.includes('--nw-expanded');
 const diagonalExpanded=process.argv.includes('--diagonal-expanded');
+const capacityExpanded=process.argv.includes('--capacity-expanded');
 const validFacing=new Set(["down","left","right","up","down_right","down_left","up_right","up_left"]);
 function comparePlayerFacing(next,old){assert(validFacing.has(next)&&validFacing.has(old));if(next!==old)assert(next.includes("_")&&next.split("_").includes(old),"only valid nearest earlier cardinal may differ");return old;}
 function diagonalState(next,old){const s=structuredClone(next);s.player.facing=comparePlayerFacing(s.player.facing,old.player.facing);for(const p of s.appearance_catalog??[]){if(p.art.diagonal){assert(p.art.diagonal.walk&&p.art.diagonal.strike&&p.art.diagonal.punch&&p.art.diagonal.kick&&p.art.diagonal.dodge);delete p.art.diagonal;}}for(const e of s.effects){if(e.facing!==undefined){assert(validFacing.has(e.facing));assert(!["damage","hurt","guard","burst","breakthrough"].includes(e.kind));delete e.facing;}}return s;}
 function diagonalSave(next,old){const s=structuredClone(next);s.player.facing=comparePlayerFacing(s.player.facing,old.player.facing);return s;}
+// 0.23 adds derived physical capacity and an additive persisted revision.
+// This combat-only route retains the same starter weapon, one pill and pouch.
+// Verify exact new fields before normalizing ONLY documented new capacity DTO
+// for the old-engine parity; all world, actors, effects, items and combat stay.
+function capacityPlayer(p){const q=structuredClone(p);if(q.storage?.payload_revision!==undefined){assert.equal(q.storage.payload_revision,1);assert.deepEqual(q.storage.contents,{});assert.deepEqual(q.storage.equipment,[]);delete q.storage.payload_revision;}return q;}
+function capacityState(next,old){const s=structuredClone(next);if(s.storage?.capacity_revision!==1)return s;
+ const t=s.storage;assert.equal(t.base_slots,10);assert.equal(t.base_weight_grams,5000);assert.equal(t.slot_capacity,10);assert.equal(t.weight_capacity_grams,5000);assert.equal(t.used_slots,1);assert.equal(t.used_weight_grams,1250);assert.equal(t.active_equipment_id,"equipment:starter-sword");
+ assert.equal(t.overflow_slots,0);assert.equal(t.overflow_weight_grams,0);assert.equal(t.bonus_slots,0);assert.equal(t.bonus_weight_grams,0);
+ assert.deepEqual(t.slot_runs,[{item_id:"pill",quantity:1,stack_limit:20,occupied_slots:1,unit_weight_grams:50}]);
+ assert(t.action_checks&&typeof t.action_checks["gather:herb"]==="string"&&typeof t.action_checks["equip:sword"]==="string");
+ s.player=capacityPlayer(s.player);
+ for(const row of s.item_catalog??[]){assert(Number.isInteger(row.weight_grams)&&row.weight_grams>=0);assert(Number.isInteger(row.stack_limit)&&row.stack_limit>=0);delete row.weight_grams;delete row.stack_limit;}
+ if(old.storage){const artifact=t.artifact&&{id:t.artifact.id,kind:t.artifact.kind,bound:t.artifact.bound,capacity:t.artifact.capacity};assert.deepEqual(artifact,old.storage.artifact);assert.equal(old.storage.used_units,1);
+  s.storage={artifact,used_units:1,capacity:artifact?.capacity??0,can_buy:t.can_buy,can_drop:t.can_drop,offers:t.offers.map(({kind,name,capacity,bound,price,can_buy})=>({kind,name,capacity,bound,price,can_buy}))};if(t.last_drop!==undefined)s.storage.last_drop=t.last_drop;
+ }else delete s.storage;
+ return s;
+}
+function capacitySave(next,old){const s=structuredClone(next);if(s.inventory_revision!==undefined){assert.equal(s.inventory_revision,1);delete s.inventory_revision;s.player=capacityPlayer(s.player);}return s;}
 const nwId='thanh_khe_tay_bac_lo',guard='tay_bac_watchman',house='tay_bac_watch_household';
 function nwState(o){const s=structuredClone(o);if(s.exterior)s.exterior.visible_zones=s.exterior.visible_zones.filter(z=>z.zone_id!==nwId);s.village_life.residents=s.village_life.residents.filter(r=>r.id!==guard);s.village_life.households=s.village_life.households.filter(r=>r.id!==house);const p=s.village_life.economy.pantries;assert.equal(p[house]??0,0);delete p[house];return s;}
 function nwSave(o){const s=structuredClone(o);delete s.npc_save.residents[guard];const p=s.npc_save.life.pantries;assert.equal(p[house]??0,0);delete p[house];return s;}
@@ -32,11 +51,11 @@ function legacyPlayer(p){const q=structuredClone(p);if(q.appearance!==undefined)
 function legacyDodge(d){const q=structuredClone(d);for(const [key,value] of Object.entries({blink_cooldown_seconds:1.1,blink_distance_px:100,blink_stamina_cost:28,double_window_seconds:.18,pending_seconds:0,pending_tap:false,tap_max_seconds:.18})){if(key in q){assert.equal(q[key],value);delete q[key];}}return q;}
 const combat=o=>{const s=strip(o);return {player:legacyPlayer(s.player),world_id:s.world_id,mobs:s.mobs,effects:s.effects,cooldowns:s.cooldowns,ground_loot:s.ground_loot,corpses:s.corpses,resource_timers:s.resource_timers,cast_targets:s.cast_targets,traversal:s.traversal,dodge_charge:legacyDodge(s.dodge_charge)};};
 function exactPublishedParity(o){const s=structuredClone(o);s.player=legacyPlayer(s.player);s.dodge_charge=legacyDodge(s.dodge_charge);if(s.appearance_catalog!==undefined){assert(s.appearance_catalog.some(p=>p.id==="male_adult_van_du"));delete s.appearance_catalog;}delete s.appearance_reason;return s;}
-const compare=(a,b)=>{if(diagonalExpanded||a.appearance_catalog?.some(p=>p.art.diagonal))a=diagonalState(a,b);assert.deepEqual(diagonalExpanded?a:northwestExpanded?nwState(a):appearanceMobility?exactPublishedParity(a):layoutChanged?combat(a):strip(a),diagonalExpanded?b:northwestExpanded?nwState(b):appearanceMobility?exactPublishedParity(b):layoutChanged?combat(b):b);};
-const compareSave=(a,b)=>{if(diagonalExpanded){assert.deepEqual(diagonalSave(a,b),b);return;}if(a.player.facing!==b.player.facing&&a.player.facing.includes("_"))a=diagonalSave(a,b);if(northwestExpanded){assert.deepEqual(nwSave(a),nwSave(b));return;}if(appearanceMobility){const x=structuredClone(a),y=structuredClone(b);x.player=legacyPlayer(x.player);y.player=legacyPlayer(y.player);assert.deepEqual(x,y);return;}if(!layoutChanged){assert.deepEqual(a,b);return}assert.deepEqual(legacyPlayer(a.player),legacyPlayer(b.player));assert.deepEqual(a.cooldowns,b.cooldowns);assert.deepEqual(a.zone_states.thanh_khe_ngoai_vuc,b.zone_states.thanh_khe_ngoai_vuc);};
+const compare=(a,b)=>{a=capacityState(a,b);if(diagonalExpanded||a.appearance_catalog?.some(p=>p.art.diagonal)&&!b.appearance_catalog?.some(p=>p.art.diagonal))a=diagonalState(a,b);assert.deepEqual(diagonalExpanded||capacityExpanded?a:northwestExpanded?nwState(a):appearanceMobility?exactPublishedParity(a):layoutChanged?combat(a):strip(a),diagonalExpanded||capacityExpanded?b:northwestExpanded?nwState(b):appearanceMobility?exactPublishedParity(b):layoutChanged?combat(b):b);};
+const compareSave=(a,b)=>{a=capacitySave(a,b);if(diagonalExpanded){assert.deepEqual(diagonalSave(a,b),b);return;}if(a.player.facing!==b.player.facing&&a.player.facing.includes("_"))a=diagonalSave(a,b);if(northwestExpanded){assert.deepEqual(nwSave(a),nwSave(b));return;}if(appearanceMobility){const x=structuredClone(a),y=structuredClone(b);x.player=legacyPlayer(x.player);y.player=legacyPlayer(y.player);assert.deepEqual(x,y);return;}if(capacityExpanded||!layoutChanged){assert.deepEqual(a,b);return}assert.deepEqual(legacyPlayer(a.player),legacyPlayer(b.player));assert.deepEqual(a.cooldowns,b.cooldowns);assert.deepEqual(a.zone_states.thanh_khe_ngoai_vuc,b.zone_states.thanh_khe_ngoai_vuc);};
 let a=await open(updated),b=await open(baseline),checks=0;
 function parity(){compare(a.state(),b.state());checks++;}
-function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.equal(r.ok,q.ok);if(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded){assert.equal(r.error,q.error);compare(r.state,q.state);}else assert.deepEqual(strip(r),q);checks++;return r.state;}
+function cmd(c,ok=true){const r=a.cmd(c),q=b.cmd(c);assert.equal(r.ok,ok,r.error);assert.equal(r.ok,q.ok);if(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded||capacityExpanded){assert.equal(r.error,q.error);compare(r.state,q.state);}else assert.deepEqual(strip(r),q);checks++;return r.state;}
 function tick(dt){a.tick(dt);b.tick(dt);parity();}
 function wait(s){while(s>.0001){const dt=Math.min(.05,s);tick(dt);s-=dt;}}
 function walk(x,y,global=false){
@@ -59,7 +78,7 @@ cmd({type:"skill",slot:"q",x:m.x,y:m.y});
 m=mob();assert(m.hp>0&&m.hp<priorHp);assert.equal(m.visual.hurt_seq,first+1);assert.equal(m.visual.hurt_facing,m.visual.facing);assert(Math.abs(m.visual.hurt_remaining-.22)<.001);
 cmd({type:"skill",slot:"q",x:m.x,y:m.y},false);assert.equal(mob().visual.hurt_seq,first+1);
 const save=a.save();compareSave(save,b.save());assert(!JSON.stringify(save).includes('"visual"'));
-a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded?b.save():save));parity();assert.deepEqual(mob().visual,neutral);
+a=await open(updated,JSON.stringify(save));b=await open(baseline,JSON.stringify(layoutChanged||appearanceMobility||northwestExpanded||diagonalExpanded||capacityExpanded?b.save():save));parity();assert.deepEqual(mob().visual,neutral);
 const beforeCult=a.state().player.cultivation;
 for(let i=0;i<6&&mob().hp>0;i++){
  wait(1.45);m=mob();cmd({type:"skill",slot:"q",x:m.x,y:m.y});

@@ -15,6 +15,7 @@ const MAX_MONSTER_UNITS:u64=64;
 #[derive(Debug,Clone,Serialize,Deserialize)]
 pub struct ItemDefinition {
     pub id:String,pub name:String,pub kind:String,pub icon_key:String,
+    pub weight_grams:u32,pub stack_limit:u32,
     #[serde(default)]pub quest_exclusive:bool,
     #[serde(default,skip_serializing_if="Option::is_none")]pub quick_action:Option<String>,
 }
@@ -23,7 +24,7 @@ pub fn catalog()->&'static [ItemDefinition]{
     ITEMS.get_or_init(||{
         let items:Vec<ItemDefinition>=serde_json::from_str(include_str!("../content/items.json")).expect("valid item definitions");
         let mut ids=BTreeSet::new();
-        for i in &items {assert!(!i.id.is_empty()&&ids.insert(&i.id)&&matches!(i.kind.as_str(),"material"|"consumable"|"currency"|"equipment"|"mount"));assert!(i.quick_action.as_deref().is_none()||(i.id=="pill"&&i.quick_action.as_deref()==Some("use_item")));}
+        for i in &items {assert!(!i.id.is_empty()&&ids.insert(&i.id)&&matches!(i.kind.as_str(),"material"|"consumable"|"currency"|"equipment"|"mount"));assert!(i.quick_action.as_deref().is_none()||(i.id=="pill"&&i.quick_action.as_deref()==Some("use_item")));assert!(if i.kind=="currency"{i.id=="spirit_stone"&&i.weight_grams==0&&i.stack_limit==0}else{i.weight_grams>0&&i.stack_limit>0&&((i.kind!="equipment"&&i.kind!="mount")||i.stack_limit==1)});}
         items
     })
 }
@@ -45,7 +46,14 @@ pub struct StorageArtifact {
     pub id:String,pub kind:StorageKind,pub bound:bool,pub capacity:u32,
     #[serde(default)]pub contents:BTreeMap<String,u32>,
     #[serde(default)]pub equipment:Vec<EquipmentInstance>,
+    // Legacy unit capacity is retained in old saves; new sealed payloads use
+    // actual dual-metric metadata, not the artifact bonus alone.
+    #[serde(default,skip_serializing_if="is_zero_revision")]pub payload_revision:u32,
+    #[serde(default,skip_serializing_if="is_zero_u64")]pub sealed_slots:u64,
+    #[serde(default,skip_serializing_if="is_zero_u64")]pub sealed_weight_grams:u64,
 }
+fn is_zero_revision(n:&u32)->bool{*n==0}
+fn is_zero_u64(n:&u64)->bool{*n==0}
 #[derive(Debug,Clone,Default,PartialEq,Eq,Serialize,Deserialize)]
 pub struct LootPayload {
     #[serde(default)]pub stacks:BTreeMap<String,u32>,
@@ -72,8 +80,13 @@ impl LootPayload {
                 if !stack_item(id)||stack_is_protected(id)||*n==0{return Err("Vật phẩm trong túi không hợp lệ.".into())}
                 units+=*n as u64;
             }
-            if units>c.capacity as u64{return Err("Túi vượt sức chứa.".into())}
             for e in &c.equipment{if !e.valid()||!ids.insert(&e.id){return Err("Trang bị trong túi trùng ID.".into())}}
+            match c.payload_revision {
+                0=>{if units>c.capacity as u64||c.sealed_slots!=0||c.sealed_weight_grams!=0{return Err("Túi cũ vượt sức chứa hoặc không hợp lệ.".into())}},
+                1=>{let sealed=super::carry::payload_usage(&c.contents,&c.equipment,None)?;
+                    if sealed.slots!=c.sealed_slots||sealed.weight_grams!=c.sealed_weight_grams{return Err("Dữ liệu chứa trong trữ vật không khớp.".into())}}
+                _=>return Err("Phiên bản trữ vật chưa hỗ trợ.".into()),
+            }
         }
         Ok(())
     }

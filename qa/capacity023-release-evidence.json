@@ -1,0 +1,891 @@
+{
+  "release": "Alpha 0.23.0 inventory capacity",
+  "baseline_git": "3b9149ed",
+  "status": "PASS",
+  "signed_by": "northwest_qa independent",
+  "P0": [],
+  "P1": [],
+  "candidate_hashes": {
+    "engine.wasm": "f8edc895eb6f9b56ce7eb43f57b010ad5ad78155d5bd3d808a0310e5f756c99c",
+    "game.js": "25335358495d71b598d2eb6d392f19612b4e155c0093f6f72de349506def2742",
+    "style.css": "e07f3ce76a2e2591e482a5b191e1950f0ac434129c08f93ab77e65413b97d375",
+    "local-engine.js": "dba3eae4224fd3856a19da7f94ccb4f9c3f0c07e97f83a7090e6735dd8ce3d69",
+    "index.html": "d1e8e5602c9464ce42ae79b8bb40411b2edf014f9e0c4d0fc26e39f624a86898",
+    "combat-loot-ui.js": "0058ee7556f8a370264d4724b2c32b16c1c36b13a4b7609fb2daa9819de004a9",
+    "interaction-hud.js": "11901488ae1c9f3163ba597f3483be04304956193fcf91f09db2715ca3ec3576",
+    "minimap.js": "962fdaf1cb4dd9a42f94ac2fd44bb6a8acb3a323a7cc1341d032339f3897b54a"
+  },
+  "data_hashes": {
+    "items.json": "30d8bee84976f9fce64a76fe7808cde95912f160b4c1ae13c0db780971c546d1",
+    "inventory_capacity.json": "7a132e3d18cb00580ae56d74836ee60af5893e306f9e81e89608c64225c7aa56"
+  },
+  "asset_compare": {
+    "prior_count": 293,
+    "current_count": 293,
+    "changed": [],
+    "extra": []
+  },
+  "prior_engine_sha": "293b60b0326d5ba2913c78fb64c86fec7415cc39d2823a24637485c120ab5c56",
+  "old_fixture_count": 31,
+  "old_fixtures": {
+    "apothecary.json": "428e6684c119f4c0dd5c03b1d61ffea9f3195fc7eb22f9cfc6e813957be677b5",
+    "old-overweight-ore.json": "bd0754e4ed4ff1b2d23111810f5ffcd7c46774fd43d036bd7c831a704b6beda8",
+    "old-overweight-ring.json": "fdb872d230b7623f537cb99525d7d834a192ad5a3d6b8eabbf4ff2818b5faf0c",
+    "old-bound-space.json": "b44fb35db7751a7dcc94542a88c3df37f31c458dbea5cbff60d5c757d73a1326",
+    "forge-progression.json": "87617afb6227c59db1ebfea0540c4228e132bc7eb844ca5669dd329bce7a8bea",
+    "old-overweight-ground.json": "d46a9d427417b16ef1fbdde3d7ef346509a20c2763db9b53d43505bb20c8c983",
+    "ring-herbs.json": "194155f45150fcbd22a67249fb504582835a7a677c7d468a254e93ebc0681af4",
+    "old-dead-bound-space.json": "6fe8ab6443e0f08f0fb8a494342896eb8f3608fca58f2b0a6775e4ce535f9226",
+    "old-overweight-ring-ground.json": "444c1ed5746e4a2faab97f27641a974666dab70d8059450af7c77b5b350c2394",
+    "fresh-town.json": "0b9be29b367fb281d3feab7b8ab97fa57d191c49bb88a0346015ec03c1d3f8e7",
+    "forge-flight.json": "98f9ab6c2ab6e0fb77a03a40702450be835c58589636bb760c71c196ed6085c5",
+    "old-overweight-dead-ring.json": "40a71acd23523064dc4af66407ad5fbbe339d6bade2a7f3d2ff157e48d797bd3",
+    "trader.json": "f13182ed63af658064f47ea00b8631831d57ef1ac6fc7fe2fc1183954693a55a",
+    "old-selected-flight.json": "e4d36c63be6f3d44bec8661ee2f0465833a35b1b9951ddb7b700be0887bc4732",
+    "realm-one.json": "a70d3268104bac69cc41f407c295d76e2662e850c213670edcbfa8018d894610",
+    "old-fresh.json": "ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c",
+    "old-monster-carried-ring.json": "2369b55ffd2a2f6e5be74a7e440b3953a1b016cb9f00838fa7e12afa27730b4f",
+    "forge-lowrealm.json": "4f219c0e512a066a9b3cfb95fdbb57435107507ac1237bfa040344e1678f14ba",
+    "old-overweight-monster-ring.json": "aff2fa5081ad31d9936ff4e12194a4ff5ff5782c7560c91d49694e5c97dddeaa",
+    "fresh.json": "ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c",
+    "old-monster-carried-gear.json": "73b2869fd4a71b99d9d8a90d15940996d182103d0aa9795530ec2c21080d3fca",
+    "old-ground-pouch.json": "4bcca5fa4e5e797ba86db4e5e55127d69135aaac612bf8a24a251aa687dce881",
+    "nw-terrace.json": "89fd2c31dbf7d728c8aa1e354fd4f843d8ffe59b0773181094f5ea835c059bb5",
+    "horse-learned.json": "66b19745a5aef387eaf59a0fc57bb44bf13e3e22fff3d5bccefe7c7fa68b1592",
+    "old-slot-pressure.json": "a95662655ee3019bffdfaa0492cc47018aaec169cd31a97b9299ad47e0085506",
+    "mastery.json": "3dd0bc66c1133f5e2e8e8ea2aa24eae005ae46e7e12286ad75439ab940df2643",
+    "old-dead-ring.json": "4bff55ca059a5745a0ce6f59f13b1c252a8708279b1d327a284f718fca920158",
+    "old-selected-horse.json": "72d54b8b89066ab8eaabd7fe4c4572c1346d02399d64d23bfe94ff42162291ce",
+    "old-corpse-loot.json": "c8194cd69cc50a0183569d4f981f4ff37145a052b58debe5c684841d15f09f69",
+    "realm-ready.json": "ca3b44ab283e72cc02571c7db4d7661dcfe0e56069c60686077d9d33206bdaea",
+    "old-full-herbs.json": "7601b7b3a59e3875b3d883fea2fe2b61164f22341f023d121132bd55f2c663d8"
+  },
+  "independent_runtime_log": {
+    "path": "1w-capacity023-independent-qa/provisional5.log",
+    "sha256": "1ff5e92f45e4f4bdb9a37b91f1cb9bd7c991df85579879fb612bd6f0d758012c",
+    "migration_invocations": 44,
+    "actual_check_rows": 68
+  },
+  "source_qa_hashes": {
+    "runtime.mjs": "064b1ac6b1197326c1aee4b218431df8469ef16b59db8e9d570316a382d2e4b4",
+    "verify-capacity.mjs": "2fd2e21337c91656846c5a9fedbc433174d06d893917f5b48546a3b404c930c8",
+    "make-prior-fixtures.mjs": "0a6f3912e2510ab07f9025e2c4c133a4a222e8fcafa1696eb2bb8353e92d672c",
+    "make-prior-combat-fixtures.mjs": "ad88cc4953c3e2e66861b6a295ce968980e1a42b5380aa784e55e31b501c6d6e",
+    "make-prior-slot-pressure.mjs": "9c418f675aac54c2c0b92cfd2bdbe6522d4c11aa9a191c8fe28d44061ded865b",
+    "make-prior-mounts.mjs": "15a8727a48d6e7071cf5d62a5e7a16fff71cfa1f096a9de389089f92bf70774b",
+    "make-prior-overflow-death.mjs": "9c13ac3d303393bd10dd2581ed09667e0a40dbd2bcfbd0ed75c333f7dd929102",
+    "prepare-browser.sh": "5e1a176c5e96164f9530044aa1a90aaebcae916f4f5c833724b05691064fa041",
+    "observe.html": "ef107f6f5dd4244f753700f41c99cc603f93134ae5b6487b1874df6b9c7023ec"
+  },
+  "method": "Independent actual old compiled Rust/WASM generated raw saves via real commands, routes, cultivation/trade/craft/hunt/death; no mock/injected game save. Actual candidate WASM verification via exported functions and independent catalog sum. Actual managed browser exact final game except verified three localStorage key substitutions in isolated QA copy, passthrough observer. Touch preview actual viewport; no physical smartphone. No live user save edited. 31 unique genuine prior files, 44 migration invocations including repeats and 31 save/reloads. Exact prior 0.22.4 engine293b60b0, candidate f8edc895, final JS25335358.",
+  "engine_checks": [
+    {
+      "label": "migration apothecary",
+      "slots": 2,
+      "g": 1550,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration forge-flight",
+      "slots": 5,
+      "g": 5550,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration forge-lowrealm",
+      "slots": 2,
+      "g": 5750,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 750
+    },
+    {
+      "label": "migration forge-progression",
+      "slots": 4,
+      "g": 6050,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration fresh-town",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration fresh",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration horse-learned",
+      "slots": 2,
+      "g": 1270,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration mastery",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration nw-terrace",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-bound-space",
+      "slots": 1,
+      "g": 1250,
+      "capS": 80,
+      "capG": 40000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-corpse-loot",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-dead-bound-space",
+      "slots": 2,
+      "g": 1350,
+      "capS": 80,
+      "capG": 40000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-dead-ring",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-fresh",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-full-herbs",
+      "slots": 3,
+      "g": 3550,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-ground-pouch",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-monster-carried-gear",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-monster-carried-ring",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-dead-ring",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-ground",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-monster-ring",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-ore",
+      "slots": 3,
+      "g": 12750,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 7750
+    },
+    {
+      "label": "migration old-overweight-ring-ground",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-ring",
+      "slots": 5,
+      "g": 26550,
+      "capS": 40,
+      "capG": 20000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 6550
+    },
+    {
+      "label": "migration old-selected-flight",
+      "slots": 5,
+      "g": 5550,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-selected-horse",
+      "slots": 2,
+      "g": 1270,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-slot-pressure",
+      "slots": 11,
+      "g": 8720,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 1,
+      "overflowG": 0
+    },
+    {
+      "label": "migration realm-one",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 7000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration realm-ready",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 6999,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration ring-herbs",
+      "slots": 2,
+      "g": 1550,
+      "capS": 40,
+      "capG": 20000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration trader",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "fresh equip and no artifact body baseline",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "weight rejection",
+      "slots": 2,
+      "g": 4750,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "stack boundary",
+      "slots": 3,
+      "g": 3350,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-slot-pressure",
+      "slots": 11,
+      "g": 8720,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 1,
+      "overflowG": 0
+    },
+    {
+      "label": "slot-only cap and no unequip/pickup",
+      "slots": 10,
+      "g": 8620,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "currency at slot cap",
+      "slots": 10,
+      "g": 8620,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-ore",
+      "slots": 3,
+      "g": 12750,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 7750
+    },
+    {
+      "label": "legacy weight relief",
+      "slots": 2,
+      "g": 4750,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-ground",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "recovered old own old-overweight-ground",
+      "slots": 3,
+      "g": 12750,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 7750
+    },
+    {
+      "label": "migration old-overweight-ground",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "old own mixed excess denied old-overweight-ground",
+      "slots": 1,
+      "g": 1700,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-ring-ground",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "recovered old own old-overweight-ring-ground",
+      "slots": 5,
+      "g": 26550,
+      "capS": 40,
+      "capG": 20000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 6550
+    },
+    {
+      "label": "migration old-overweight-ring-ground",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "old own mixed excess denied old-overweight-ring-ground",
+      "slots": 1,
+      "g": 1700,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "breakthrough continuity",
+      "priorCap": 6999,
+      "post": 7000
+    },
+    {
+      "label": "breakthrough continuity",
+      "priorCap": 9000,
+      "post": 9000
+    },
+    {
+      "label": "PASS independent migration and boundaries"
+    },
+    {
+      "label": "migration old-corpse-loot",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "actual old corpse full transaction after gear relief",
+      "slots": 4,
+      "g": 3400,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-corpse-loot",
+      "slots": 1,
+      "g": 1250,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "mixed gear/currency pickup denied atomically",
+      "slots": 4,
+      "g": 3400,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "transactional craft light/heavy",
+      "slots": 3,
+      "g": 4350,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-overweight-ore",
+      "slots": 3,
+      "g": 12750,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 7750
+    },
+    {
+      "label": "actual artifact replacement preserves old gear and stacks",
+      "slots": 3,
+      "g": 12750,
+      "capS": 40,
+      "capG": 20000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-selected-horse",
+      "slots": 2,
+      "g": 1270,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "selected mount is physical horse",
+      "slots": 2,
+      "g": 1270,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "migration old-selected-flight",
+      "slots": 5,
+      "g": 5550,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "selected mount is physical flying_sword",
+      "slots": 5,
+      "g": 5550,
+      "capS": 10,
+      "capG": 9000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "PASS independent actual combat loot/craft/trade/replacement/mount"
+    },
+    {
+      "label": "migration old-overweight-ring",
+      "slots": 5,
+      "g": 26550,
+      "capS": 40,
+      "capG": 20000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 6550
+    },
+    {
+      "label": "current revision overfull sealed drop reload/recover",
+      "slots": 5,
+      "g": 26550,
+      "capS": 40,
+      "capG": 20000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 6550
+    },
+    {
+      "label": "actual new no artifact death drops loose only",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "PASS actual new sealed and no-artifact death"
+    },
+    {
+      "label": "migration old-overweight-monster-ring",
+      "slots": 0,
+      "g": 1200,
+      "capS": 10,
+      "capG": 5000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 0
+    },
+    {
+      "label": "PASS migrated old monster-carried overfull ring after real hunt",
+      "slots": 5,
+      "g": 26550,
+      "capS": 40,
+      "capG": 20000,
+      "active": "equipment:starter-sword",
+      "overflowSlots": 0,
+      "overflowG": 6550
+    }
+  ],
+  "browser_final_viewports": [
+    {
+      "viewport": [
+        1597,
+        1222
+      ],
+      "fixture": "old-fresh",
+      "panel": [
+        1183.75,
+        118,
+        399.25,
+        814.65625
+      ],
+      "physical": 10,
+      "occupied": 1,
+      "empty": 9,
+      "min_cell_px": 56.03125,
+      "wallet": 12,
+      "slots": "1/10",
+      "mass_g": [
+        1250,
+        5000
+      ],
+      "dock": "left",
+      "body_client_scroll": [
+        381,
+        381
+      ]
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "fixture": "new-herb-stack",
+      "panel": [
+        1010.5,
+        118,
+        341.5,
+        511.984375
+      ],
+      "physical": 10,
+      "occupied": 3,
+      "empty": 7,
+      "min_cell_px": 46.40625,
+      "wallet": 12,
+      "slots": "3/10",
+      "mass_g": [
+        3350,
+        5000
+      ],
+      "dock": "left",
+      "body_client_scroll": [
+        324,
+        324
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "fixture": "old-slot-pressure",
+      "panel": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "physical": 11,
+      "occupied": 11,
+      "empty": 0,
+      "min_cell_px": 65.59375,
+      "wallet": 2,
+      "slots": "11/10",
+      "mass_g": [
+        8720,
+        9000
+      ],
+      "warning": "Quá 1 ô",
+      "dock": "overlay",
+      "body_client_scroll": [
+        368,
+        368
+      ]
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "fixture": "old-overweight-ore",
+      "panel": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "physical": 10,
+      "occupied": 3,
+      "empty": 7,
+      "min_cell_px": 64,
+      "wallet": 12,
+      "slots": "3/10",
+      "mass_g": [
+        12750,
+        5000
+      ],
+      "warning": "Quá 7,75 kg",
+      "dock": "overlay",
+      "body_client_scroll": [
+        522,
+        522
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "fixture": "old-fresh",
+      "panel": [
+        7,
+        7,
+        306,
+        554
+      ],
+      "physical": 10,
+      "occupied": 1,
+      "empty": 9,
+      "min_cell_px": 52.390625,
+      "wallet": 12,
+      "slots": "1/10",
+      "mass_g": [
+        1250,
+        5000
+      ],
+      "dock": "overlay",
+      "body_client_scroll": [
+        298,
+        298
+      ]
+    }
+  ],
+  "browser_actual_checks": {
+    "geometry": "Final actual 5 viewport repeat, unchanged outer panel/canvas/minimap rectangles selected popover, no horizontal overflow, desktop left 270px popover, safe mobile overlay and 44px close. Wallet separate auxiliary, actual physical capacity and real overflowing cells represented, no filler masquerading as capacity. Final 1/10 occupied and9 empty, native weight includes active weapon. Mass & overflow displayed in Vietnamese decimal comma.",
+    "capacity_ui": "Actual herb21 two real slots20+1 plus pill; ore23 two real slots20+3 plus pill, independent mass warning. Old slot-pressure all 11 actual physical items visible including overflow, 8720g/9000 no mass warning just1 slot. Old ring50 ore stack20+20+10, herb3 and pill1 =5 physical slots, 35 empty, 26550g/20000 warning6550. Wallet remains separate true12/2/4.",
+    "active_weapon": "Actual fresh direct equipped sword detail1200g on gear, not bag slot. Real unequip command true adds sword tile to 2/10 while weight1250g same; re-equip true 1/10. Real full10/10 slot pressure unequip disabled with authoritative Hết ô hành trang reason; actual use pill frees slot to9 and weight8570g, subsequent equip_weapon unarmed succeeds10/10 weight unchanged.",
+    "craft_and_gather": "Genuine ready ore at x959 y180 with7 ore4750g/5000 and no resource timer: final fallback visible disabled context Khai thác · Linh Thiết Khoáng / Hành trang vượt cân nặng; 201×49 touch, F no command, actual drop ore1 succeeds6 ore4250g then actionable Nhặt vật phẩm/Linh Thiết ×1 supersedes blocked resource prompt. Actual old forge-lowrealm overweight5750g: blade disabled authoritative reason, fan allowed, real craft removes2 ore and creates fan →5350g old overflow persists correctly. No fake unlocks or UI estimate.",
+    "artifact_ui": "Actual old bound Space base+70slots/+35kg gives80 slots40kg, page1 60 physical cells (1 occupied), page2 20 actual empty cells indices61–80; filter consumable physical1 and empty0. Bound drop hidden. Actual trader near initial12 stones offers Pouch +0/0, Ring+30/+15kg enabled, Space+70/+35kg disabled lack funds. Click real Ring buy succeeds40 slots20kg, wallet12→4, 40 physical cells, same1250g.",
+    "backup_migration": "Initial isolated old fresh raw SHA ff9de7cb64c2381227d073aa241372c201d08b40ed06b6dfa96d5dd2896cd42c, backup exact and new inventory_revision1. Independently separate isolated old overweight ring raw SHA fdb872d230b7623f537cb99525d7d834a192ad5a3d6b8eabbf4ff2818b5faf0c, pre-inventory-v1 backup exact before normalization, current revision1, reloaded later backup same stable hash and full 50 ore +3 herb +pill preserved. No real user storage accessed by observer.",
+    "combat": "Final real browser W+A 320ms reports up_left minimap facing, Space dodge successful explicit up_left effect and same 1250g carried mass; actual 8-way gameplay and current map layout intact. Engine broad regressions separately by integration.",
+    "visual": "Actual desktop fresh physical cells/wallet separate, gear popover and active ID; actual mobile landscape mass disabled context visible; final CSS measured all sizes and popover no shifts."
+  },
+  "resolved_findings": [
+    "Preliminary JS39c7af83 hid actual ready resource while mass-blocked. Final JS25335358 + interaction-hud11901488 preserves disabled contextual target with exact Rust reason only if no actionable target; observed actual F no command, drop creates valid loot context. Resolved.",
+    "Independent JS formula initially one gram discrepancy from JSON decimal parsed double; corrected independent oracle f32 operands matching actual Rust float and observed monotonic threshold6999→7000,9000→9000. Not a runtime defect."
+  ],
+  "limitations": "Actual browser managed touch-preview, not physical devices. Native/broad regression and original-site deploy verified by integration/root separately. No claims profession progression. This report exact candidate only."
+}

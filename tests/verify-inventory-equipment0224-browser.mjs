@@ -26,9 +26,9 @@ try{
   assert(w>=44&&h>=(touch?44:28),"compact desktop and 44px touch target");
   const row=await box(".bag-equipped-row");
   assert(row[3]>=(touch?44:28)&&row[3]<=48,"collapsed row remains compact");
-  await p.locator("#bagFilters").selectOption("equipment");
+  await p.locator("#bagFilters").selectOption("consumable");
   const slots=p.locator("#inventoryGrid .bag-slot");
-  const count=await slots.count();assert(count>=1,"real owned starter weapon");
+  const count=await slots.count();assert(count>=1,"real owned starter pill");
   await slots.first().click();
   const selection=await p.locator("#bagDetailName").textContent();
   await p.locator("#bagDetailClose").click();
@@ -44,7 +44,7 @@ try{
     for(let i=3;i<pixels.length;i+=4)if(pixels[i]>0)return true;
     return false;
   }),"actual sprite pixels");
-  assert.equal(await p.locator("#bagFilters").inputValue(),"equipment","toggle retains filter");
+  assert.equal(await p.locator("#bagFilters").inputValue(),"consumable","toggle retains filter");
   assert.equal(await slots.count(),count,"toggle retains real items");
   assert.equal(await p.locator("#inventoryGrid .bag-slot[aria-pressed=true] .bag-item-name").textContent(),selection,"toggle retains selection");
   assert((await p.locator("#bagCharacterOutfit").textContent()).trim(),"actual cosmetic outfit displayed");

@@ -3,85 +3,113 @@
   "id": "herb",
   "name": "Thanh Linh Thảo",
   "kind": "material",
-  "icon_key": "item-herb"
+  "icon_key": "item-herb",
+  "weight_grams": 100,
+  "stack_limit": 20
  },
  {
   "id": "ore",
   "name": "Linh Thiết",
   "kind": "material",
-  "icon_key": "item-ore"
+  "icon_key": "item-ore",
+  "weight_grams": 500,
+  "stack_limit": 20
  },
  {
   "id": "pill",
   "name": "Hồi Xuân Đan",
   "kind": "consumable",
   "icon_key": "item-pill",
-  "quick_action": "use_item"
+  "quick_action": "use_item",
+  "weight_grams": 50,
+  "stack_limit": 20
  },
  {
   "id": "boar_meat",
   "name": "Thịt Sơn Trư",
   "kind": "material",
-  "icon_key": "item-boar_meat"
+  "icon_key": "item-boar_meat",
+  "weight_grams": 750,
+  "stack_limit": 10
  },
  {
   "id": "boar_bone",
   "name": "Xương Sơn Trư",
   "kind": "material",
-  "icon_key": "item-boar_bone"
+  "icon_key": "item-boar_bone",
+  "weight_grams": 350,
+  "stack_limit": 20
  },
  {
   "id": "boar_tusk",
   "name": "Nanh Sơn Trư",
   "kind": "material",
-  "icon_key": "item-boar_tusk"
+  "icon_key": "item-boar_tusk",
+  "weight_grams": 300,
+  "stack_limit": 20
  },
  {
   "id": "spirit_stone",
   "name": "Linh Thạch",
   "kind": "currency",
-  "icon_key": "item-spirit_stone"
+  "icon_key": "item-spirit_stone",
+  "weight_grams": 0,
+  "stack_limit": 0
  },
  {
   "id": "demon_core",
   "name": "Yêu Đan",
   "kind": "material",
-  "icon_key": "item-demon_core"
+  "icon_key": "item-demon_core",
+  "weight_grams": 250,
+  "stack_limit": 10
  },
  {
   "id": "sword",
   "name": "Thanh Phong Kiếm",
   "kind": "equipment",
-  "icon_key": "item-sword"
+  "icon_key": "item-sword",
+  "weight_grams": 1200,
+  "stack_limit": 1
  },
  {
   "id": "blade",
   "name": "Trảm Phong Đao",
   "kind": "equipment",
-  "icon_key": "item-blade"
+  "icon_key": "item-blade",
+  "weight_grams": 1700,
+  "stack_limit": 1
  },
  {
   "id": "fan",
   "name": "Linh Vũ Phiến",
   "kind": "equipment",
-  "icon_key": "item-fan"
+  "icon_key": "item-fan",
+  "weight_grams": 600,
+  "stack_limit": 1
  },
  {
   "id": "seal",
   "name": "Huyền Linh Ấn",
   "kind": "equipment",
-  "icon_key": "item-seal"
+  "icon_key": "item-seal",
+  "weight_grams": 900,
+  "stack_limit": 1
  },
  {
   "id": "mount_horse",
   "name": "Khế Ước Ngựa",
   "kind": "mount",
-  "icon_key": "item-mount_horse"
+  "icon_key": "item-mount_horse",
+  "weight_grams": 20,
+  "stack_limit": 1
  },
  {
   "id": "flying_sword",
   "name": "Phi Kiếm Ngự Hành",
   "kind": "mount",
-  "icon_key": "item-flying_sword"
+  "icon_key": "item-flying_sword",
+  "weight_grams": 1500,
+  "stack_limit": 1
  }
 ]

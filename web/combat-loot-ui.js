@@ -67,22 +67,44 @@ export function canAllocate(p, key, alive) {
 export function groundActionBlock(s) {
     return !s.player.alive ? "Cần hồi sinh." : s.traversal?.mode && s.traversal.mode !== "ground" ? "Hạ ngự trước khi hành động." : "";
 }
+/** Exact engine readiness for current capacity model. Missing current key
+ * fails closed; legacy DTO is only supported by old-engine regression paths. */
+function authoritativeActionBlock(s, key) {
+    const st = s.storage;
+    if (st?.capacity_revision === undefined && !st?.action_checks)
+        return undefined;
+    if (!st?.action_checks || !Object.prototype.hasOwnProperty.call(st.action_checks, key))
+        return "Chưa đồng bộ điều kiện hành trang.";
+    const reason = st.action_checks[key];
+    return typeof reason === "string" ? reason : "Chưa đồng bộ điều kiện hành trang.";
+}
 export function storageBlock(s, remove, add) {
     if (add <= 0)
         return "";
     const st = s.storage;
     if (!st)
-        return ""; // old DTO has no known capacity; server still validates
+        return ""; // historical DTO without capacity; actual engine validates
+    if (st.capacity_revision !== undefined || st.action_checks)
+        return "Cần kiểm tra điều kiện hành động của engine.";
     if (!st.artifact)
         return "Chưa có vật trữ.";
-    if (Math.max(0, st.used_units - remove) + add > st.capacity)
+    if (Math.max(0, (st.used_units ?? 0) - remove) + add > (st.capacity ?? 0))
         return "Vật trữ đã đầy.";
     return "";
+}
+export function gatherBlock(s, id) {
+    const blocked = groundActionBlock(s);
+    if (blocked)
+        return blocked;
+    return authoritativeActionBlock(s, `gather:${id}`) ?? storageBlock(s, 0, 1);
 }
 export function equipBlock(s, weapon) {
     const blocked = groundActionBlock(s);
     if (blocked)
         return blocked;
+    const authoritative = authoritativeActionBlock(s, `equip:${weapon}`);
+    if (authoritative !== undefined)
+        return authoritative;
     if (weapon !== "unarmed" && !(s.player.weapons[weapon] > 0))
         return "Chưa sở hữu vũ khí.";
     const gear = s.player.equipment_instances;
@@ -95,6 +117,9 @@ export function craftBlock(s, pois, type, id) {
     const blocked = groundActionBlock(s);
     if (blocked)
         return blocked;
+    const authoritative = authoritativeActionBlock(s, `${type}:${id}`);
+    if (authoritative !== undefined)
+        return authoritative;
     const p = s.player;
     const kind = type === "trade" ? "trader" : id === "pill" ? "apothecary" : "blacksmith";
     if (!pois.some(a => a.kind === kind && Math.hypot(a.x - p.x, a.y - p.y) <= 42))

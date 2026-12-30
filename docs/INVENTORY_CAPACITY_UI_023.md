@@ -1,0 +1,12 @@
+# Alpha 0.23 – Hành trang slot & weight UI
+Released UI base: 3b9149ed32983ec90e66f336ff57004baccfd156 (0.22.4). All previous annotations remain: 6 desktop columns, responsive 44px touch targets, compact gear disclosure, left floating item detail and no camera/panel reflow.
+
+The Rust storage DTO is sole capacity authority. `slot_runs` describes real occupied stacks and counts; the UI projects a cell for each stack, preserving first item key and suffixing higher stack indices. Each actual spare weapon instance occupies one cell, only active_equipment_id is excluded from slots. Weapon mass is included by Rust. Wallet and legacy/quest-only retained items appear in labelled separate auxiliary tiles and do not claim capacity. Actual empty cells equal remaining physical slots, not decor, and only show in unfiltered view. Overflow cells are visible separately with warm outline and independent warning; no goods truncated. At most 60 cells render per page; page nav is available with real large capacity or legacy overflow.
+
+Used/cap slots and exact used/cap kg are from engine numbers; kg formatting is vi-VN to three decimal places, not admission. Item detail shows exact stack quantity/limit, total owned, grams/unit, real actions. Active gear detail shows actual item and unequip; same-type spare gear may only choose highest-ranked type or drop own true ID if not protected. Storage gear management reads real bonuses, base and cultivation capacity; no artifact leaves base usable. No old 24/96/256 unit claim. No client admission math.
+
+Regression tests use actual runtime on disposable browser context, verify current fresh 10/5kg and real count, actual wallet outside grid, actual gear UI/action and responsive geometry. Domain and QA independently test stack/weight boundaries, overflow recovery, offers and gates; no mock engine/inventory.
+
+## Resource rejection feedback
+
+The playfield retains the existing nearest actionable target selection. When no actionable target exists but the nearest real ready herb/ore has a current authoritative capacity denial, the same context affordance becomes disabled and displays the exact reason. It sends no command, does not shadow a valid NPC/loot/interaction, does not show on expired/out-of-range/mounted/dead targets, and creates no repeated toast. Actual engine regression in `tests/hud_context_wasm_e2e.mjs` exercises a ready resource at 4,750g, its denial at 5,250g, cooldown and distance gates.

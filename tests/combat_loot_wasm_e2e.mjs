@@ -123,6 +123,14 @@ walk(630,416);walk(d.x,d.y);
 cmd("pickup_loot",{drop_id:d.id});cmd("pickup_loot",{drop_id:d.id},false);
 assert.equal(g.state().player.spirit_stones,walletBefore+1);
 assert(g.state().player.equipment_instances.some(e=>e.id===spare.id&&e.rank===spare.rank));
+// New mass limit must deny entire anatomical payload (5100g projected),
+ // then actual meditation raises capacity enough without any item deletion.
+const beforeHarvest=structuredClone(g.state().player.inventory);
+assert(g.state().corpses.find(v=>v.id===c.id)&&!g.state().corpses.find(v=>v.id===c.id).can_harvest);
+cmd("harvest_corpse",{corpse_id:c.id},false);
+assert.deepEqual(g.state().player.inventory,beforeHarvest);assert(!g.state().corpses.find(v=>v.id===c.id).harvested);
+cmd("meditate",{active:true});g.wait(1.1);cmd("meditate",{active:false});
+assert(g.state().storage.weight_capacity_grams>=5100);
 cmd("harvest_corpse",{corpse_id:c.id});cmd("harvest_corpse",{corpse_id:c.id},false);
 assert.equal(g.state().player.inventory.boar_meat,2);assert.equal(g.state().player.inventory.boar_bone,1);assert.equal(g.state().player.inventory.boar_tusk,1);
 g=await open(enginePath,JSON.stringify(g.save()));
