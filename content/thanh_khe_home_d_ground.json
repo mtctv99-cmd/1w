@@ -1,0 +1,125 @@
+{
+  "id": "thanh_khe_home_d_ground",
+  "name": "Nhà khách Thanh Khê · Tầng trệt",
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "width": 192,
+  "height": 192,
+  "tile_size": 16,
+  "spawn": [
+    96,
+    130
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "home_bed",
+      "kind": "interior-bed",
+      "x": 42,
+      "y": 102,
+      "radius": 0,
+      "art_width": 58,
+      "block_size": [
+        42,
+        28
+      ]
+    },
+    {
+      "id": "home_hearth",
+      "kind": "interior-hearth",
+      "x": 144,
+      "y": 66,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        38,
+        22
+      ]
+    },
+    {
+      "id": "home_table",
+      "kind": "interior-table",
+      "x": 140,
+      "y": 122,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        32,
+        20
+      ]
+    },
+    {
+      "id": "home_rug",
+      "kind": "interior-rug",
+      "x": 96,
+      "y": 164,
+      "radius": 0,
+      "art_width": 55
+    },
+    {
+      "id": "home_door_threshold",
+      "kind": "interior-door-open",
+      "x": 96,
+      "y": 175,
+      "radius": 0,
+      "art_width": 36
+    },
+    {
+      "id": "home_shelf",
+      "kind": "interior-shelf",
+      "x": 45,
+      "y": 58,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        40,
+        13
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "home_exit",
+      "name": "Ra ngõ Bắc",
+      "kind": "door",
+      "x": 96,
+      "y": 169,
+      "description": "Qua cửa trở lại ngõ xóm Bắc.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        272,
+        275
+      ]
+    },
+    {
+      "id": "home_guest_bed",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 42,
+      "y": 125,
+      "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_thon",
+    "building_id": "home_d",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      160,
+      144
+    ],
+    "access": "public_demo"
+  }
+}

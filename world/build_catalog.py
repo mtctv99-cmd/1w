@@ -132,6 +132,18 @@ def derive(geometry, spec, local_worlds):
         if place_id is not None:
             require(parent["world_position"]==pos, f"{id}: zone moved away from canonical settlement")
             parent["status"] = zone["status"]
+        if zone.get("kind")=="interior":
+            meta=world.get("interior") or {}
+            require(meta.get("parent_zone_id")==parent_id and parent_id in local_worlds, f"{id}: missing interior parent zone")
+            outside=local_worlds[parent_id]
+            require(meta.get("building_id")==zone.get("building_id") and any(b["id"]==meta["building_id"] for b in outside["buildings"]), f"{id}: missing exterior building")
+            require(meta.get("floor")==zone.get("floor") and isinstance(meta["floor"],int) and meta["floor"]>=0,f"{id}: invalid floor")
+            require(pos==outside["macro_position"],f"{id}: interior macro anchor differs from parent")
+            require(meta.get("access")=="public_demo",f"{id}: unsupported interior access policy")
+            x,y,w,h=meta["floor_bounds"]
+            require(w>0 and h>0 and point_local([x,y],world) and point_local([x+w,y+h],world),f"{id}: invalid floor bounds")
+        else:
+            require("interior" not in world,f"{id}: interior must be explicitly catalogued")
         out_zones[id] = {
             **zone, "name":world["name"], "region_id":parent["region_id"],
             "macro_position":pos, "width_px":world["width"], "height_px":world["height"],
@@ -153,14 +165,38 @@ def derive(geometry, spec, local_worlds):
             declared.add(key)
             poi=registered_pois[zid][pid]
             require(re.fullmatch(r"[a-z0-9_]+",pid),f"{key}: unsafe POI ID")
-            require(poi["kind"]=="gate", f"{key}: not a gate")
+            require(poi["kind"] in ("gate","door","stairs_up","stairs_down"), f"{key}: not a gate/door/stairs")
             require(poi.get("target_world")==other["zone_id"],f"{key}: mismatched gateway destination")
             require(other["zone_id"] in local_worlds and point_local(poi.get("target_spawn",[]),local_worlds[other["zone_id"]]),f"{key}: invalid arrival")
             if link["status"]=="active":
                 require(zones[zid]["status"]==zones[other["zone_id"]]["status"]=="active",f"{key}: active gate to planned zone")
             result.append({**endpoint,"position_px":[poi["x"],poi["y"]],"target_zone_id":poi["target_world"],"target_spawn_px":poi["target_spawn"]})
+        za,zb=[zones[e["zone_id"]] for e in result]
+        pa,pb=[registered_pois[e["zone_id"]][e["poi_id"]] for e in result]
+        ka,kb=pa["kind"],pb["kind"]
+        if ka==kb=="door":
+            interior,exterior=(za,zb) if za.get("kind")=="interior" else (zb,za)
+            require(interior.get("kind")=="interior" and exterior.get("kind")!="interior" and interior["floor"]==0 and interior["parent_location_id"]==exterior["id"],f"{link['id']}: door must connect listed ground floor and exterior")
+            extpoi=pa if za["id"]==exterior["id"] else pb
+            extworld=local_worlds[exterior["id"]]
+            building=next(b for b in extworld["buildings"] if b["id"]==interior["building_id"])
+            require(abs(extpoi["x"]-(building["x"]+building["w"]/2))<=16 and 5<=extpoi["y"]-building["y"]-building["h"]<=26,f"{link['id']}: entrance must be at physical building foot")
+        elif {ka,kb}=={"stairs_up","stairs_down"}:
+            low,high=(za,zb) if ka=="stairs_up" else (zb,za)
+            require(low.get("kind")==high.get("kind")=="interior" and low["building_id"]==high["building_id"] and low["parent_location_id"]==high["parent_location_id"] and high["floor"]==low["floor"]+1,f"{link['id']}: stairs must join adjacent floors of same building")
+        else:
+            require(ka==kb=="gate" and za.get("kind")!="interior" and zb.get("kind")!="interior",f"{link['id']}: invalid gateway type pair")
+        if link.get("travel_mode")=="walk_seam":
+            a,b=(out_zones[e["zone_id"]] for e in result)
+            require(a.get("space_id") and a.get("space_id")==b.get("space_id"),"seam space mismatch")
+            require(a.get("kind")!="interior" and b.get("kind")!="interior","interior cannot be exterior seam")
+            ax,ay=a["exterior_origin_px"];bx,by=b["exterior_origin_px"]
+            seam=link["global_seam_x"];y0,y1=link["corridor_y"]
+            require(ax+a["width_px"]==bx==seam,"seam grid geometry is not contiguous")
+            require(y1-y0>10 and max(ay,by)<=y0<y1<=min(ay+a["height_px"],by+b["height_px"]),"invalid walk corridor")
+            require(ay+result[0]["position_px"][1]==by+result[1]["position_px"][1],"guide anchors do not align")
         out_links.append({**link,"ends":result})
-    all_gates={(zid,p["id"]) for zid,pois in registered_pois.items() for p in pois.values() if p["kind"]=="gate" or "target_world" in p}
+    all_gates={(zid,p["id"]) for zid,pois in registered_pois.items() for p in pois.values() if p["kind"] in ("gate","door","stairs_up","stairs_down") or "target_world" in p}
     require(all_gates==declared,"local gate without catalog link")
     require(geometry["spawn"]["location_id"] in derived_locations,"missing initial settlement")
     require(derived_locations[geometry["spawn"]["location_id"]]["status"]=="active","initial settlement is not active")
@@ -192,6 +228,19 @@ def outputs():
         if link["status"]=="active":
             for e in link["ends"]:
                 rust += f'    ("{e["zone_id"]}", "{e["poi_id"]}"),\n'
+    rust += "];\n"
+    rust += "pub const EXTERIOR_ZONES: &[(&str, &str, [f32; 2])] = &[\n"
+    for z in entries:
+        if "space_id" in z:
+            require(re.fullmatch(r"[a-z0-9_]+",z["space_id"]),"invalid space id")
+            x,y=z["exterior_origin_px"]
+            rust += f'    ("{z["id"]}", "{z["space_id"]}", [{float(x)}, {float(y)}]),\n'
+    rust += "];\n"
+    rust += "pub const EXTERIOR_SEAMS: &[(&str, &str, f32, [f32; 2])] = &[\n"
+    for l in generated["links"]:
+        if l["status"]=="active" and l.get("travel_mode")=="walk_seam":
+            a,b=l["ends"];y0,y1=l["corridor_y"]
+            rust += f'    ("{a["zone_id"]}", "{b["zone_id"]}", {float(l["global_seam_x"])}, [{float(y0)}, {float(y1)}]),\n'
     rust += "];\n"
     return {ROOT/"src"/"world_registry.rs":rust.encode(), CONTENT/"world-layout.json":raw, WORLD/"atlas"/"world-layout.json":raw,
         CONTENT/"world-catalog.json":canonical_bytes(generated),

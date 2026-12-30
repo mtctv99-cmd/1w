@@ -1,14 +1,489 @@
 [
-  {"id":"town_lam_tam","world_id":"thanh_khe_thon","name":"Lâm Tâm","role":"villager","speed":30,"shift":0.0,
-   "home":{"building":"home_a","offset":[0,18]},"work":{"poi":"trader","offset":[-24,30]},"market":{"poi":"trader","offset":[20,45]},"rest":{"poi":"altar","offset":[-38,-20]}},
-  {"id":"town_moc_nhi","world_id":"thanh_khe_thon","name":"Mộc Nhi","role":"herbalist","speed":34,"shift":0.7,
-   "home":{"building":"home_b","offset":[-15,18]},"work":{"poi":"herb_b","offset":[-24,-16]},"market":{"poi":"herb_npc","offset":[24,34]},"rest":{"poi":"altar","offset":[30,-28]}},
-  {"id":"town_chau_son","world_id":"thanh_khe_thon","name":"Châu Sơn","role":"guard","speed":36,"shift":0.4,
-   "home":{"building":"home_b","offset":[18,20]},"work":{"poi":"world_gate","offset":[-47,0]},"market":{"poi":"forge_npc","offset":[22,30]},"rest":{"poi":"altar","offset":[24,20]}},
-  {"id":"town_han_du","world_id":"thanh_khe_thon","name":"Hàn Du","role":"wanderer","speed":29,"shift":1.0,
-   "home":{"building":"home_a","offset":[30,20]},"work":{"poi":"altar","offset":[-24,-25]},"market":{"poi":"trader","offset":[-20,40]},"rest":{"poi":"altar","offset":[35,-16]}},
-  {"id":"field_tieu_kieu","world_id":"thanh_khe_ngoai_vuc","name":"Tiểu Kiều","role":"herbalist","speed":30,"shift":0.3,
-   "home":{"building":"field_old_pavilion","offset":[-42,26]},"work":{"poi":"field_herb_grove","offset":[-20,8]},"market":{"poi":"field_west_gate","offset":[45,-30]},"rest":{"poi":"field_altar","offset":[-35,18]}},
-  {"id":"field_ly_ve","world_id":"thanh_khe_ngoai_vuc","name":"Lý Vệ","role":"guard","speed":35,"shift":0.8,
-   "home":{"building":"field_old_pavilion","offset":[42,22]},"work":{"poi":"field_west_gate","offset":[91,0]},"market":{"poi":"field_herb_west","offset":[-18,-18]},"rest":{"poi":"field_altar","offset":[40,20]}}
+  {
+    "id": "town_lam_tam",
+    "world_id": "thanh_khe_thon",
+    "name": "Lâm Tâm",
+    "role": "villager",
+    "speed": 30,
+    "shift": 0.0,
+    "home": {
+      "building": "home_e",
+      "offset": [
+        -10,
+        18
+      ]
+    },
+    "work": {
+      "point": [
+        320,
+        616
+      ]
+    },
+    "market": {
+      "point": [
+        468,
+        344
+      ]
+    },
+    "rest": {
+      "point": [
+        306,
+        510
+      ]
+    },
+    "life": {
+      "age_years": 32,
+      "age_group": "adult",
+      "sex": "male",
+      "job": "farmer",
+      "household_id": "lam_household",
+      "appearance_id": "adult-male-villager"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "town_moc_nhi",
+    "world_id": "thanh_khe_thon",
+    "name": "Mộc Nhi",
+    "role": "herbalist",
+    "speed": 34,
+    "shift": 0.7,
+    "home": {
+      "building": "home_b",
+      "offset": [
+        -15,
+        18
+      ]
+    },
+    "work": {
+      "poi": "herb_a",
+      "offset": [
+        -18,
+        -8
+      ]
+    },
+    "market": {
+      "poi": "herb_npc",
+      "offset": [
+        20,
+        24
+      ]
+    },
+    "rest": {
+      "poi": "altar",
+      "offset": [
+        -32,
+        -22
+      ]
+    },
+    "life": {
+      "age_years": 28,
+      "age_group": "adult",
+      "sex": "female",
+      "job": "herbalist",
+      "household_id": "chau_household",
+      "appearance_id": "adult-female-herbalist"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "town_chau_son",
+    "world_id": "thanh_khe_thon",
+    "name": "Châu Sơn",
+    "role": "guard",
+    "speed": 36,
+    "shift": 0.4,
+    "home": {
+      "building": "home_b",
+      "offset": [
+        24,
+        18
+      ]
+    },
+    "work": {
+      "poi": "world_gate",
+      "offset": [
+        -47,
+        0
+      ]
+    },
+    "market": {
+      "poi": "forge_npc",
+      "offset": [
+        24,
+        22
+      ]
+    },
+    "rest": {
+      "point": [
+        926,
+        314
+      ]
+    },
+    "life": {
+      "age_years": 35,
+      "age_group": "adult",
+      "sex": "male",
+      "job": "guard",
+      "household_id": "chau_household",
+      "appearance_id": "adult-male-guard"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "town_han_du",
+    "world_id": "thanh_khe_thon",
+    "name": "Hàn Du",
+    "role": "wanderer",
+    "speed": 22,
+    "shift": 1.0,
+    "home": {
+      "building": "home_a",
+      "offset": [
+        30,
+        20
+      ]
+    },
+    "work": {
+      "poi": "altar",
+      "offset": [
+        -24,
+        -24
+      ]
+    },
+    "market": {
+      "poi": "trader",
+      "offset": [
+        -20,
+        34
+      ]
+    },
+    "rest": {
+      "point": [
+        598,
+        492
+      ]
+    },
+    "life": {
+      "age_years": 68,
+      "age_group": "elder",
+      "sex": "male",
+      "job": "elder",
+      "household_id": "han_household",
+      "appearance_id": "elder-male"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "field_tieu_kieu",
+    "world_id": "thanh_khe_ngoai_vuc",
+    "name": "Tiểu Kiều",
+    "role": "herbalist",
+    "speed": 30,
+    "shift": 0.3,
+    "home": {
+      "building": "field_old_pavilion",
+      "offset": [
+        -42,
+        26
+      ]
+    },
+    "work": {
+      "poi": "field_herb_grove",
+      "offset": [
+        -20,
+        8
+      ]
+    },
+    "market": {
+      "poi": "field_west_gate",
+      "offset": [
+        45,
+        -30
+      ]
+    },
+    "rest": {
+      "poi": "field_altar",
+      "offset": [
+        -35,
+        18
+      ]
+    },
+    "life": {
+      "age_years": 26,
+      "age_group": "adult",
+      "sex": "female",
+      "job": "herbalist",
+      "household_id": "field_pavilion",
+      "appearance_id": "adult-female-herbalist"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "field_ly_ve",
+    "world_id": "thanh_khe_ngoai_vuc",
+    "name": "Lý Vệ",
+    "role": "guard",
+    "speed": 35,
+    "shift": 0.8,
+    "home": {
+      "building": "field_old_pavilion",
+      "offset": [
+        42,
+        22
+      ]
+    },
+    "work": {
+      "poi": "field_west_gate",
+      "offset": [
+        91,
+        0
+      ]
+    },
+    "market": {
+      "poi": "field_herb_west",
+      "offset": [
+        -18,
+        -18
+      ]
+    },
+    "rest": {
+      "poi": "field_altar",
+      "offset": [
+        40,
+        20
+      ]
+    },
+    "life": {
+      "age_years": 33,
+      "age_group": "adult",
+      "sex": "male",
+      "job": "guard",
+      "household_id": "field_pavilion",
+      "appearance_id": "adult-male-guard"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "town_lam_yen",
+    "world_id": "thanh_khe_thon",
+    "name": "Lâm Yên",
+    "role": "villager",
+    "speed": 34,
+    "shift": 0.2,
+    "home": {
+      "building": "home_e",
+      "offset": [
+        13,
+        18
+      ]
+    },
+    "work": {
+      "point": [
+        468,
+        344
+      ]
+    },
+    "market": {
+      "point": [
+        468,
+        344
+      ]
+    },
+    "rest": {
+      "point": [
+        304,
+        510
+      ]
+    },
+    "life": {
+      "age_years": 30,
+      "age_group": "adult",
+      "sex": "female",
+      "job": "cook",
+      "household_id": "lam_household",
+      "appearance_id": "adult-female-cook"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "town_lam_vy",
+    "world_id": "thanh_khe_thon",
+    "name": "Lâm Vy",
+    "role": "villager",
+    "speed": 24,
+    "shift": 0.5,
+    "home": {
+      "building": "home_e",
+      "offset": [
+        -24,
+        18
+      ]
+    },
+    "work": {
+      "point": [
+        600,
+        474
+      ]
+    },
+    "market": {
+      "point": [
+        468,
+        344
+      ]
+    },
+    "rest": {
+      "point": [
+        564,
+        355
+      ]
+    },
+    "life": {
+      "age_years": 9,
+      "age_group": "child",
+      "sex": "female",
+      "job": "student",
+      "household_id": "lam_household",
+      "appearance_id": "child-female"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "town_chau_nam",
+    "world_id": "thanh_khe_thon",
+    "name": "Châu Nam",
+    "role": "villager",
+    "speed": 0,
+    "shift": 0.0,
+    "home": {
+      "building": "home_b",
+      "offset": [
+        -15,
+        18
+      ]
+    },
+    "work": {
+      "building": "home_b",
+      "offset": [
+        -15,
+        18
+      ]
+    },
+    "market": {
+      "building": "home_b",
+      "offset": [
+        -15,
+        18
+      ]
+    },
+    "rest": {
+      "building": "home_b",
+      "offset": [
+        -15,
+        18
+      ]
+    },
+    "life": {
+      "age_years": 1,
+      "age_group": "infant",
+      "sex": "male",
+      "job": "dependent",
+      "household_id": "chau_household",
+      "appearance_id": "infant-male",
+      "caregiver_id": "town_moc_nhi"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  },
+  {
+    "id": "town_ly_minh",
+    "world_id": "thanh_khe_thon",
+    "name": "Lý Minh",
+    "role": "villager",
+    "speed": 32,
+    "shift": 0.8,
+    "home": {
+      "building": "home_f",
+      "offset": [
+        0,
+        18
+      ]
+    },
+    "work": {
+      "point": [
+        822,
+        230
+      ]
+    },
+    "market": {
+      "point": [
+        468,
+        344
+      ]
+    },
+    "rest": {
+      "point": [
+        932,
+        560
+      ]
+    },
+    "life": {
+      "age_years": 16,
+      "age_group": "youth",
+      "sex": "male",
+      "job": "apprentice",
+      "household_id": "ly_household",
+      "appearance_id": "youth-male-apprentice"
+    },
+    "food": {
+      "point": [
+        468,
+        344
+      ]
+    }
+  }
 ]

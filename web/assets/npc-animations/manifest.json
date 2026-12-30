@@ -1,0 +1,5968 @@
+{
+  "schema_version": 1,
+  "frame_width": 48,
+  "frame_height": 56,
+  "columns": 8,
+  "anchor": [
+    24,
+    49
+  ],
+  "variants": {
+    "villager": {
+      "file": "npc-villager.png",
+      "sha256": "572f57acb5225c6fd6ac27e4ff8369fec3f00a45e90bd01eb98d7fead64ef72a",
+      "width": 384,
+      "height": 280,
+      "frame_count": 36,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              6
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              12
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              18
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              7,
+              6,
+              8,
+              6
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              19,
+              18,
+              20,
+              18
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "down": {
+            "frames": [
+              3,
+              4
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              9,
+              10
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              15,
+              16
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              21,
+              22
+            ],
+            "fps": 11,
+            "loop": true
+          }
+        },
+        "jump": {
+          "down": {
+            "frames": [
+              29,
+              5,
+              29,
+              0
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "left": {
+            "frames": [
+              6,
+              11,
+              6
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "right": {
+            "frames": [
+              12,
+              17,
+              12
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "up": {
+            "frames": [
+              18,
+              23,
+              18
+            ],
+            "fps": 8,
+            "loop": false
+          }
+        },
+        "work": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_trade": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              26
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "talk": {
+          "down": {
+            "frames": [
+              27,
+              28
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_farm": {
+          "down": {
+            "frames": [
+              30,
+              31
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_harvest": {
+          "down": {
+            "frames": [
+              32,
+              33
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_transport": {
+          "down": {
+            "frames": [
+              34,
+              35
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/villager.png",
+          "source_rect": [
+            112,
+            27,
+            240,
+            211
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/villager.png",
+          "source_rect": [
+            359,
+            27,
+            488,
+            211
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/villager.png",
+          "source_rect": [
+            592,
+            27,
+            723,
+            212
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/villager.png",
+          "source_rect": [
+            826,
+            28,
+            958,
+            211
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "down:run_a"
+        },
+        {
+          "frame": 4,
+          "source": "source/villager.png",
+          "source_rect": [
+            1059,
+            27,
+            1188,
+            211
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "down:run_b"
+        },
+        {
+          "frame": 5,
+          "source": "source/villager.png",
+          "source_rect": [
+            1297,
+            26,
+            1431,
+            189
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 7,
+          "pose": "down:leap"
+        },
+        {
+          "frame": 6,
+          "source": "source/villager.png",
+          "source_rect": [
+            112,
+            275,
+            234,
+            461
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 7,
+          "source": "source/villager.png",
+          "source_rect": [
+            350,
+            275,
+            474,
+            462
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 8,
+          "source": "source/villager.png",
+          "source_rect": [
+            588,
+            275,
+            711,
+            461
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 9,
+          "source": "source/villager.png",
+          "source_rect": [
+            812,
+            275,
+            951,
+            464
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "left:run_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/villager.png",
+          "source_rect": [
+            1050,
+            275,
+            1184,
+            463
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "left:run_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/villager.png",
+          "source_rect": [
+            1295,
+            270,
+            1427,
+            435
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 7,
+          "pose": "left:leap"
+        },
+        {
+          "frame": 12,
+          "source": "source/villager.png",
+          "source_rect": [
+            114,
+            526,
+            237,
+            709
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/villager.png",
+          "source_rect": [
+            358,
+            527,
+            479,
+            709
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/villager.png",
+          "source_rect": [
+            595,
+            527,
+            718,
+            709
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/villager.png",
+          "source_rect": [
+            810,
+            528,
+            956,
+            709
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "right:run_a"
+        },
+        {
+          "frame": 16,
+          "source": "source/villager.png",
+          "source_rect": [
+            1055,
+            527,
+            1195,
+            709
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "right:run_b"
+        },
+        {
+          "frame": 17,
+          "source": "source/villager.png",
+          "source_rect": [
+            1299,
+            521,
+            1429,
+            683
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 7,
+          "pose": "right:leap"
+        },
+        {
+          "frame": 18,
+          "source": "source/villager.png",
+          "source_rect": [
+            112,
+            778,
+            239,
+            963
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 19,
+          "source": "source/villager.png",
+          "source_rect": [
+            358,
+            778,
+            486,
+            969
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/villager.png",
+          "source_rect": [
+            590,
+            778,
+            721,
+            969
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/villager.png",
+          "source_rect": [
+            825,
+            778,
+            958,
+            969
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "up:run_a"
+        },
+        {
+          "frame": 22,
+          "source": "source/villager.png",
+          "source_rect": [
+            1057,
+            777,
+            1192,
+            965
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 0,
+          "pose": "up:run_b"
+        },
+        {
+          "frame": 23,
+          "source": "source/villager.png",
+          "source_rect": [
+            1299,
+            771,
+            1428,
+            941
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.1951219512195122,
+          "airborne_offset": 7,
+          "pose": "up:leap"
+        },
+        {
+          "frame": 24,
+          "source": "source/actions.png",
+          "source_rect": [
+            72,
+            20,
+            211,
+            237
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.1643835616438356,
+          "airborne_offset": 0,
+          "pose": "down:work_a"
+        },
+        {
+          "frame": 25,
+          "source": "source/actions.png",
+          "source_rect": [
+            312,
+            20,
+            467,
+            237
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.1643835616438356,
+          "airborne_offset": 0,
+          "pose": "down:work_b"
+        },
+        {
+          "frame": 26,
+          "source": "source/actions.png",
+          "source_rect": [
+            580,
+            40,
+            722,
+            228
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.1643835616438356,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 27,
+          "source": "source/actions.png",
+          "source_rect": [
+            830,
+            18,
+            971,
+            237
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.1643835616438356,
+          "airborne_offset": 0,
+          "pose": "down:talk_a"
+        },
+        {
+          "frame": 28,
+          "source": "source/actions.png",
+          "source_rect": [
+            1073,
+            18,
+            1229,
+            237
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.1643835616438356,
+          "airborne_offset": 0,
+          "pose": "down:talk_b"
+        },
+        {
+          "frame": 29,
+          "source": "source/actions.png",
+          "source_rect": [
+            1334,
+            45,
+            1480,
+            237
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.1643835616438356,
+          "airborne_offset": 0,
+          "pose": "down:crouch"
+        },
+        {
+          "frame": 30,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            88,
+            12,
+            277,
+            281
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:farm_a"
+        },
+        {
+          "frame": 31,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            388,
+            62,
+            560,
+            285
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:farm_b"
+        },
+        {
+          "frame": 32,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            662,
+            100,
+            821,
+            284
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:harvest_a"
+        },
+        {
+          "frame": 33,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            947,
+            20,
+            1143,
+            279
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:harvest_b"
+        },
+        {
+          "frame": 34,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            1260,
+            21,
+            1395,
+            281
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:transport_a"
+        },
+        {
+          "frame": 35,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            1564,
+            16,
+            1699,
+            284
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:transport_b"
+        }
+      ],
+      "render_scale": 1
+    },
+    "herbalist": {
+      "file": "npc-herbalist.png",
+      "sha256": "61c3ecf88e8a7ed354997532af8c542260e3460665857577a2a62f67dbd0b3c6",
+      "width": 384,
+      "height": 336,
+      "frame_count": 48,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              6
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              12
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              18
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              7,
+              6,
+              8,
+              6
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              19,
+              18,
+              20,
+              18
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "down": {
+            "frames": [
+              3,
+              4
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              9,
+              10
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              15,
+              16
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              21,
+              22
+            ],
+            "fps": 11,
+            "loop": true
+          }
+        },
+        "jump": {
+          "down": {
+            "frames": [
+              29,
+              5,
+              29,
+              0
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "left": {
+            "frames": [
+              6,
+              11,
+              6
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "right": {
+            "frames": [
+              12,
+              17,
+              12
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "up": {
+            "frames": [
+              18,
+              23,
+              18
+            ],
+            "fps": 8,
+            "loop": false
+          }
+        },
+        "work": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_gather": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              26
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "talk": {
+          "down": {
+            "frames": [
+              27,
+              28
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "feeding": {
+          "down": {
+            "frames": [
+              30,
+              31
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "eating": {
+          "down": {
+            "frames": [
+              32,
+              33
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "deliver": {
+          "down": {
+            "frames": [
+              35
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "carry_idle": {
+          "down": {
+            "frames": [
+              36
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              39
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              42
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              45
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "carry_walk": {
+          "down": {
+            "frames": [
+              37,
+              36,
+              38,
+              36
+            ],
+            "fps": 6,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              40,
+              39,
+              41,
+              39
+            ],
+            "fps": 6,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              43,
+              42,
+              44,
+              42
+            ],
+            "fps": 6,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              46,
+              45,
+              47,
+              45
+            ],
+            "fps": 6,
+            "loop": true
+          }
+        },
+        "carry": {
+          "down": {
+            "frames": [
+              36
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              39
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              42
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              45
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            109,
+            24,
+            209,
+            212
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            346,
+            24,
+            450,
+            216
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            592,
+            24,
+            694,
+            216
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            824,
+            24,
+            940,
+            216
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "down:run_a"
+        },
+        {
+          "frame": 4,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1075,
+            24,
+            1183,
+            216
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "down:run_b"
+        },
+        {
+          "frame": 5,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1303,
+            21,
+            1444,
+            197
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 7,
+          "pose": "down:leap"
+        },
+        {
+          "frame": 6,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            109,
+            275,
+            210,
+            465
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 7,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            347,
+            275,
+            450,
+            466
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 8,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            590,
+            275,
+            695,
+            466
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 9,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            819,
+            280,
+            947,
+            466
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "left:run_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1067,
+            280,
+            1193,
+            463
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "left:run_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1313,
+            271,
+            1440,
+            444
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 7,
+          "pose": "left:leap"
+        },
+        {
+          "frame": 12,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            101,
+            530,
+            205,
+            724
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            342,
+            531,
+            448,
+            724
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            582,
+            531,
+            692,
+            724
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            814,
+            539,
+            941,
+            726
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "right:run_a"
+        },
+        {
+          "frame": 16,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1065,
+            536,
+            1186,
+            722
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "right:run_b"
+        },
+        {
+          "frame": 17,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1312,
+            527,
+            1438,
+            700
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 7,
+          "pose": "right:leap"
+        },
+        {
+          "frame": 18,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            107,
+            791,
+            207,
+            981
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 19,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            346,
+            796,
+            446,
+            988
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            589,
+            796,
+            688,
+            988
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            818,
+            798,
+            943,
+            988
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "up:run_a"
+        },
+        {
+          "frame": 22,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1071,
+            798,
+            1189,
+            988
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 0,
+          "pose": "up:run_b"
+        },
+        {
+          "frame": 23,
+          "source": "source/herbalist.png",
+          "source_rect": [
+            1300,
+            791,
+            1442,
+            958
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.18947368421052632,
+          "airborne_offset": 7,
+          "pose": "up:leap"
+        },
+        {
+          "frame": 24,
+          "source": "source/actions.png",
+          "source_rect": [
+            72,
+            287,
+            206,
+            485
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:work_a"
+        },
+        {
+          "frame": 25,
+          "source": "source/actions.png",
+          "source_rect": [
+            328,
+            322,
+            469,
+            486
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:work_b"
+        },
+        {
+          "frame": 26,
+          "source": "source/actions.png",
+          "source_rect": [
+            593,
+            299,
+            705,
+            483
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 27,
+          "source": "source/actions.png",
+          "source_rect": [
+            846,
+            278,
+            961,
+            485
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:talk_a"
+        },
+        {
+          "frame": 28,
+          "source": "source/actions.png",
+          "source_rect": [
+            1071,
+            277,
+            1215,
+            486
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:talk_b"
+        },
+        {
+          "frame": 29,
+          "source": "source/actions.png",
+          "source_rect": [
+            1342,
+            309,
+            1484,
+            484
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:crouch"
+        },
+        {
+          "frame": 30,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            81,
+            311,
+            203,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.13636363636363635,
+          "airborne_offset": 0,
+          "pose": "down:feed_a"
+        },
+        {
+          "frame": 31,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            377,
+            315,
+            547,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.13636363636363635,
+          "airborne_offset": 0,
+          "pose": "down:feed_b"
+        },
+        {
+          "frame": 32,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            676,
+            311,
+            795,
+            578
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.13636363636363635,
+          "airborne_offset": 0,
+          "pose": "down:eat_a"
+        },
+        {
+          "frame": 33,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            975,
+            311,
+            1090,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.13636363636363635,
+          "airborne_offset": 0,
+          "pose": "down:eat_b"
+        },
+        {
+          "frame": 34,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            1274,
+            311,
+            1390,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.13636363636363635,
+          "airborne_offset": 0,
+          "pose": "down:cradle"
+        },
+        {
+          "frame": 35,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            1573,
+            311,
+            1683,
+            575
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.13636363636363635,
+          "airborne_offset": 0,
+          "pose": "down:serve"
+        },
+        {
+          "frame": 36,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            156,
+            20,
+            283,
+            351
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "down:carry_idle"
+        },
+        {
+          "frame": 37,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            479,
+            22,
+            613,
+            351
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "down:carry_walk_a"
+        },
+        {
+          "frame": 38,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            804,
+            21,
+            932,
+            351
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "down:carry_walk_b"
+        },
+        {
+          "frame": 39,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            149,
+            372,
+            283,
+            692
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "left:carry_idle"
+        },
+        {
+          "frame": 40,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            466,
+            376,
+            613,
+            692
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "left:carry_walk_a"
+        },
+        {
+          "frame": 41,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            804,
+            376,
+            940,
+            692
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "left:carry_walk_b"
+        },
+        {
+          "frame": 42,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            139,
+            726,
+            276,
+            1044
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "right:carry_idle"
+        },
+        {
+          "frame": 43,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            455,
+            728,
+            607,
+            1043
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "right:carry_walk_a"
+        },
+        {
+          "frame": 44,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            793,
+            728,
+            937,
+            1044
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "right:carry_walk_b"
+        },
+        {
+          "frame": 45,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            152,
+            1077,
+            280,
+            1401
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "up:carry_idle"
+        },
+        {
+          "frame": 46,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            475,
+            1080,
+            603,
+            1401
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "up:carry_walk_a"
+        },
+        {
+          "frame": 47,
+          "source": "source/herbalist-carry.png",
+          "source_rect": [
+            804,
+            1080,
+            932,
+            1401
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.11180124223602485,
+          "airborne_offset": 0,
+          "pose": "up:carry_walk_b"
+        }
+      ],
+      "render_scale": 1
+    },
+    "guard": {
+      "file": "npc-guard.png",
+      "sha256": "f7b3b7a2bde2cbafbbaa5703225f1b68491870b23e0722361c0633e9a5e68795",
+      "width": 384,
+      "height": 336,
+      "frame_count": 42,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              6
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              12
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              18
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              7,
+              6,
+              8,
+              6
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              19,
+              18,
+              20,
+              18
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "down": {
+            "frames": [
+              3,
+              4
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              9,
+              10
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              15,
+              16
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              21,
+              22
+            ],
+            "fps": 11,
+            "loop": true
+          }
+        },
+        "jump": {
+          "down": {
+            "frames": [
+              29,
+              5,
+              29,
+              0
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "left": {
+            "frames": [
+              6,
+              11,
+              6
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "right": {
+            "frames": [
+              12,
+              17,
+              12
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "up": {
+            "frames": [
+              18,
+              23,
+              18
+            ],
+            "fps": 8,
+            "loop": false
+          }
+        },
+        "work": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_guard": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              26
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "talk": {
+          "down": {
+            "frames": [
+              27,
+              28
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_smith": {
+          "down": {
+            "frames": [
+              30,
+              31,
+              32
+            ],
+            "fps": 5,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              33,
+              34,
+              35
+            ],
+            "fps": 5,
+            "loop": true
+          }
+        },
+        "eating": {
+          "down": {
+            "frames": [
+              36,
+              37
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "deliver": {
+          "down": {
+            "frames": [
+              38,
+              39
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/guard.png",
+          "source_rect": [
+            120,
+            24,
+            221,
+            226
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/guard.png",
+          "source_rect": [
+            359,
+            24,
+            465,
+            233
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/guard.png",
+          "source_rect": [
+            601,
+            24,
+            703,
+            233
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/guard.png",
+          "source_rect": [
+            831,
+            29,
+            955,
+            233
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "down:run_a"
+        },
+        {
+          "frame": 4,
+          "source": "source/guard.png",
+          "source_rect": [
+            1072,
+            29,
+            1192,
+            234
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "down:run_b"
+        },
+        {
+          "frame": 5,
+          "source": "source/guard.png",
+          "source_rect": [
+            1307,
+            24,
+            1441,
+            207
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 7,
+          "pose": "down:leap"
+        },
+        {
+          "frame": 6,
+          "source": "source/guard.png",
+          "source_rect": [
+            117,
+            277,
+            219,
+            476
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 7,
+          "source": "source/guard.png",
+          "source_rect": [
+            352,
+            281,
+            464,
+            476
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 8,
+          "source": "source/guard.png",
+          "source_rect": [
+            592,
+            281,
+            703,
+            476
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 9,
+          "source": "source/guard.png",
+          "source_rect": [
+            831,
+            286,
+            958,
+            468
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "left:run_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/guard.png",
+          "source_rect": [
+            1082,
+            286,
+            1196,
+            472
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "left:run_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/guard.png",
+          "source_rect": [
+            1311,
+            276,
+            1446,
+            456
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 7,
+          "pose": "left:leap"
+        },
+        {
+          "frame": 12,
+          "source": "source/guard.png",
+          "source_rect": [
+            110,
+            532,
+            211,
+            733
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/guard.png",
+          "source_rect": [
+            352,
+            535,
+            458,
+            733
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/guard.png",
+          "source_rect": [
+            593,
+            539,
+            703,
+            733
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/guard.png",
+          "source_rect": [
+            820,
+            543,
+            954,
+            733
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "right:run_a"
+        },
+        {
+          "frame": 16,
+          "source": "source/guard.png",
+          "source_rect": [
+            1067,
+            543,
+            1187,
+            733
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "right:run_b"
+        },
+        {
+          "frame": 17,
+          "source": "source/guard.png",
+          "source_rect": [
+            1304,
+            532,
+            1441,
+            711
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 7,
+          "pose": "right:leap"
+        },
+        {
+          "frame": 18,
+          "source": "source/guard.png",
+          "source_rect": [
+            120,
+            786,
+            221,
+            986
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 19,
+          "source": "source/guard.png",
+          "source_rect": [
+            352,
+            786,
+            465,
+            994
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/guard.png",
+          "source_rect": [
+            600,
+            786,
+            703,
+            994
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/guard.png",
+          "source_rect": [
+            831,
+            786,
+            954,
+            994
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "up:run_a"
+        },
+        {
+          "frame": 22,
+          "source": "source/guard.png",
+          "source_rect": [
+            1072,
+            786,
+            1192,
+            994
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 0,
+          "pose": "up:run_b"
+        },
+        {
+          "frame": 23,
+          "source": "source/guard.png",
+          "source_rect": [
+            1304,
+            782,
+            1442,
+            960
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.17955112219451372,
+          "airborne_offset": 7,
+          "pose": "up:leap"
+        },
+        {
+          "frame": 24,
+          "source": "source/actions.png",
+          "source_rect": [
+            82,
+            525,
+            206,
+            746
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.16143497757847533,
+          "airborne_offset": 0,
+          "pose": "down:work_a"
+        },
+        {
+          "frame": 25,
+          "source": "source/actions.png",
+          "source_rect": [
+            334,
+            527,
+            470,
+            746
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.16143497757847533,
+          "airborne_offset": 0,
+          "pose": "down:work_b"
+        },
+        {
+          "frame": 26,
+          "source": "source/actions.png",
+          "source_rect": [
+            581,
+            552,
+            719,
+            736
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.16143497757847533,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 27,
+          "source": "source/actions.png",
+          "source_rect": [
+            847,
+            523,
+            961,
+            746
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.16143497757847533,
+          "airborne_offset": 0,
+          "pose": "down:talk_a"
+        },
+        {
+          "frame": 28,
+          "source": "source/actions.png",
+          "source_rect": [
+            1071,
+            523,
+            1219,
+            746
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.16143497757847533,
+          "airborne_offset": 0,
+          "pose": "down:talk_b"
+        },
+        {
+          "frame": 29,
+          "source": "source/actions.png",
+          "source_rect": [
+            1333,
+            553,
+            1478,
+            746
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.16143497757847533,
+          "airborne_offset": 0,
+          "pose": "down:crouch"
+        },
+        {
+          "frame": 30,
+          "source": "source/smith.png",
+          "source_rect": [
+            112,
+            44,
+            361,
+            534
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.08256880733944955,
+          "airborne_offset": 0,
+          "pose": "down:smith_ready"
+        },
+        {
+          "frame": 31,
+          "source": "source/smith.png",
+          "source_rect": [
+            521,
+            132,
+            765,
+            538
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.08256880733944955,
+          "airborne_offset": 0,
+          "pose": "down:smith_strike"
+        },
+        {
+          "frame": 32,
+          "source": "source/smith.png",
+          "source_rect": [
+            935,
+            97,
+            1177,
+            533
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.08256880733944955,
+          "airborne_offset": 0,
+          "pose": "down:smith_recover"
+        },
+        {
+          "frame": 33,
+          "source": "source/smith.png",
+          "source_rect": [
+            113,
+            648,
+            370,
+            1138
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.08275862068965517,
+          "airborne_offset": 0,
+          "pose": "left:smith_ready"
+        },
+        {
+          "frame": 34,
+          "source": "source/smith.png",
+          "source_rect": [
+            471,
+            752,
+            799,
+            1138
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.08275862068965517,
+          "airborne_offset": 0,
+          "pose": "left:smith_strike"
+        },
+        {
+          "frame": 35,
+          "source": "source/smith.png",
+          "source_rect": [
+            949,
+            705,
+            1195,
+            1140
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.08275862068965517,
+          "airborne_offset": 0,
+          "pose": "left:smith_recover"
+        },
+        {
+          "frame": 36,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            72,
+            605,
+            216,
+            873
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:eat_a"
+        },
+        {
+          "frame": 37,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            378,
+            605,
+            507,
+            873
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:eat_b"
+        },
+        {
+          "frame": 38,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            677,
+            605,
+            802,
+            873
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:meal_a"
+        },
+        {
+          "frame": 39,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            975,
+            605,
+            1097,
+            873
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:meal_b"
+        },
+        {
+          "frame": 40,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            1249,
+            655,
+            1413,
+            873
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:seated"
+        },
+        {
+          "frame": 41,
+          "source": "source/adult-life.png",
+          "source_rect": [
+            1550,
+            601,
+            1701,
+            873
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.13432835820895522,
+          "airborne_offset": 0,
+          "pose": "down:adjust"
+        }
+      ],
+      "render_scale": 1
+    },
+    "wanderer": {
+      "file": "npc-wanderer.png",
+      "sha256": "735bc1362296a6bbe0b77b7e9c0a147b6d9f391864e6941199d0524adbad538b",
+      "width": 384,
+      "height": 224,
+      "frame_count": 30,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              6
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              12
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              18
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              7,
+              6,
+              8,
+              6
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              19,
+              18,
+              20,
+              18
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "down": {
+            "frames": [
+              3,
+              4
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              9,
+              10
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              15,
+              16
+            ],
+            "fps": 11,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              21,
+              22
+            ],
+            "fps": 11,
+            "loop": true
+          }
+        },
+        "jump": {
+          "down": {
+            "frames": [
+              29,
+              5,
+              29,
+              0
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "left": {
+            "frames": [
+              6,
+              11,
+              6
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "right": {
+            "frames": [
+              12,
+              17,
+              12
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "up": {
+            "frames": [
+              18,
+              23,
+              18
+            ],
+            "fps": 8,
+            "loop": false
+          }
+        },
+        "work": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work_labor": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              26
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "talk": {
+          "down": {
+            "frames": [
+              27,
+              28
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            142,
+            25,
+            241,
+            238
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            377,
+            25,
+            483,
+            238
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            607,
+            25,
+            713,
+            238
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            827,
+            28,
+            957,
+            238
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "down:run_a"
+        },
+        {
+          "frame": 4,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1055,
+            28,
+            1180,
+            238
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "down:run_b"
+        },
+        {
+          "frame": 5,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1271,
+            22,
+            1425,
+            213
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 7,
+          "pose": "down:leap"
+        },
+        {
+          "frame": 6,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            143,
+            278,
+            236,
+            486
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 7,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            375,
+            279,
+            476,
+            485
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 8,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            608,
+            279,
+            706,
+            485
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 9,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            821,
+            281,
+            963,
+            482
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "left:run_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1055,
+            280,
+            1183,
+            482
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "left:run_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1280,
+            273,
+            1429,
+            457
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 7,
+          "pose": "left:leap"
+        },
+        {
+          "frame": 12,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            141,
+            529,
+            233,
+            734
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            371,
+            530,
+            473,
+            733
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            599,
+            530,
+            704,
+            734
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            809,
+            531,
+            947,
+            727
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "right:run_a"
+        },
+        {
+          "frame": 16,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1042,
+            531,
+            1177,
+            733
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "right:run_b"
+        },
+        {
+          "frame": 17,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1272,
+            519,
+            1415,
+            700
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 7,
+          "pose": "right:leap"
+        },
+        {
+          "frame": 18,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            137,
+            776,
+            240,
+            987
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 19,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            373,
+            778,
+            478,
+            989
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            606,
+            779,
+            712,
+            990
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            828,
+            780,
+            953,
+            989
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "up:run_a"
+        },
+        {
+          "frame": 22,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1051,
+            779,
+            1181,
+            984
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 0,
+          "pose": "up:run_b"
+        },
+        {
+          "frame": 23,
+          "source": "source/wanderer.png",
+          "source_rect": [
+            1277,
+            769,
+            1433,
+            954
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.1718377088305489,
+          "airborne_offset": 7,
+          "pose": "up:leap"
+        },
+        {
+          "frame": 24,
+          "source": "source/actions.png",
+          "source_rect": [
+            48,
+            784,
+            197,
+            1006
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.16289592760180996,
+          "airborne_offset": 0,
+          "pose": "down:work_a"
+        },
+        {
+          "frame": 25,
+          "source": "source/actions.png",
+          "source_rect": [
+            335,
+            784,
+            495,
+            1004
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.16289592760180996,
+          "airborne_offset": 0,
+          "pose": "down:work_b"
+        },
+        {
+          "frame": 26,
+          "source": "source/actions.png",
+          "source_rect": [
+            580,
+            811,
+            720,
+            998
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.16289592760180996,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 27,
+          "source": "source/actions.png",
+          "source_rect": [
+            848,
+            780,
+            969,
+            1001
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.16289592760180996,
+          "airborne_offset": 0,
+          "pose": "down:talk_a"
+        },
+        {
+          "frame": 28,
+          "source": "source/actions.png",
+          "source_rect": [
+            1065,
+            780,
+            1221,
+            1001
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.16289592760180996,
+          "airborne_offset": 0,
+          "pose": "down:talk_b"
+        },
+        {
+          "frame": 29,
+          "source": "source/actions.png",
+          "source_rect": [
+            1334,
+            818,
+            1487,
+            1002
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.16289592760180996,
+          "airborne_offset": 0,
+          "pose": "down:crouch"
+        }
+      ]
+    },
+    "adult-female-cook": {
+      "file": "npc-adult-female-cook.png",
+      "sha256": "d60a489f3702f4a0b16851381dd3ffd5b25bd9e7ad49257f5b862604a352c79d",
+      "width": 384,
+      "height": 224,
+      "frame_count": 30,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              6
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              12
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              18
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              7,
+              6,
+              8,
+              6
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              19,
+              18,
+              20,
+              18
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "down": {
+            "frames": [
+              3,
+              4
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              9,
+              10
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              15,
+              16
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              21,
+              22
+            ],
+            "fps": 10,
+            "loop": true
+          }
+        },
+        "jump": {
+          "down": {
+            "frames": [
+              0,
+              5,
+              0
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "left": {
+            "frames": [
+              6,
+              11,
+              6
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "right": {
+            "frames": [
+              12,
+              17,
+              12
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "up": {
+            "frames": [
+              18,
+              23,
+              18
+            ],
+            "fps": 8,
+            "loop": false
+          }
+        },
+        "work_cook": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "work": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "eating": {
+          "down": {
+            "frames": [
+              27,
+              28
+            ],
+            "fps": 3,
+            "loop": true
+          }
+        },
+        "deliver": {
+          "down": {
+            "frames": [
+              29
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              26
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            121,
+            28,
+            233,
+            239
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            349,
+            28,
+            463,
+            239
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            583,
+            28,
+            693,
+            239
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            815,
+            31,
+            944,
+            239
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:run_a"
+        },
+        {
+          "frame": 4,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1048,
+            31,
+            1175,
+            239
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "down:run_b"
+        },
+        {
+          "frame": 5,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1272,
+            21,
+            1443,
+            215
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 5,
+          "pose": "down:leap"
+        },
+        {
+          "frame": 6,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            126,
+            278,
+            221,
+            481
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 7,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            350,
+            281,
+            457,
+            481
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 8,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            579,
+            281,
+            683,
+            482
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 9,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            808,
+            284,
+            941,
+            484
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "left:run_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1055,
+            283,
+            1181,
+            484
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "left:run_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1294,
+            266,
+            1434,
+            443
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 5,
+          "pose": "left:leap"
+        },
+        {
+          "frame": 12,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            120,
+            520,
+            219,
+            726
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            349,
+            522,
+            455,
+            722
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            579,
+            522,
+            683,
+            725
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            792,
+            526,
+            925,
+            722
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "right:run_a"
+        },
+        {
+          "frame": 16,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1040,
+            526,
+            1166,
+            726
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "right:run_b"
+        },
+        {
+          "frame": 17,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1289,
+            508,
+            1418,
+            686
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 5,
+          "pose": "right:leap"
+        },
+        {
+          "frame": 18,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            121,
+            771,
+            230,
+            981
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 19,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            348,
+            772,
+            459,
+            982
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            582,
+            772,
+            690,
+            982
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            809,
+            776,
+            943,
+            987
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "up:run_a"
+        },
+        {
+          "frame": 22,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1055,
+            775,
+            1182,
+            981
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 0,
+          "pose": "up:run_b"
+        },
+        {
+          "frame": 23,
+          "source": "source/adult-female-cook.png",
+          "source_rect": [
+            1273,
+            756,
+            1444,
+            945
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.17307692307692307,
+          "airborne_offset": 5,
+          "pose": "up:leap"
+        },
+        {
+          "frame": 24,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            80,
+            16,
+            209,
+            292
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.13043478260869565,
+          "airborne_offset": 0,
+          "pose": "down:cook_a"
+        },
+        {
+          "frame": 25,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            317,
+            18,
+            463,
+            292
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.13043478260869565,
+          "airborne_offset": 0,
+          "pose": "down:cook_b"
+        },
+        {
+          "frame": 26,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            580,
+            53,
+            719,
+            284
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.13043478260869565,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 27,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            827,
+            52,
+            967,
+            283
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.13043478260869565,
+          "airborne_offset": 0,
+          "pose": "down:eat_a"
+        },
+        {
+          "frame": 28,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1078,
+            52,
+            1215,
+            283
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.13043478260869565,
+          "airborne_offset": 0,
+          "pose": "down:eat_b"
+        },
+        {
+          "frame": 29,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1334,
+            11,
+            1440,
+            292
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.13043478260869565,
+          "airborne_offset": 0,
+          "pose": "down:serve"
+        }
+      ],
+      "render_scale": 1,
+      "age_group": "adult",
+      "native_upright_height": 36
+    },
+    "child-female": {
+      "file": "npc-child-female.png",
+      "sha256": "bd1df8cad2ea91dba6fd5941ef334b8d55ba5a6b7f69a00cf73f4cdbcee7657d",
+      "width": 384,
+      "height": 224,
+      "frame_count": 30,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              6
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              12
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              18
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              7,
+              6,
+              8,
+              6
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              19,
+              18,
+              20,
+              18
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "down": {
+            "frames": [
+              3,
+              4
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              9,
+              10
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              15,
+              16
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              21,
+              22
+            ],
+            "fps": 10,
+            "loop": true
+          }
+        },
+        "jump": {
+          "down": {
+            "frames": [
+              0,
+              5,
+              0
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "left": {
+            "frames": [
+              6,
+              11,
+              6
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "right": {
+            "frames": [
+              12,
+              17,
+              12
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "up": {
+            "frames": [
+              18,
+              23,
+              18
+            ],
+            "fps": 8,
+            "loop": false
+          }
+        },
+        "play": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 5,
+            "loop": true
+          }
+        },
+        "learn": {
+          "down": {
+            "frames": [
+              27,
+              28
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "eating": {
+          "down": {
+            "frames": [
+              29
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              26
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/child-female.png",
+          "source_rect": [
+            119,
+            43,
+            247,
+            234
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/child-female.png",
+          "source_rect": [
+            353,
+            43,
+            483,
+            240
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/child-female.png",
+          "source_rect": [
+            590,
+            43,
+            719,
+            236
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/child-female.png",
+          "source_rect": [
+            825,
+            46,
+            954,
+            238
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "down:run_a"
+        },
+        {
+          "frame": 4,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1057,
+            44,
+            1189,
+            235
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "down:run_b"
+        },
+        {
+          "frame": 5,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1275,
+            39,
+            1430,
+            218
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 5,
+          "pose": "down:leap"
+        },
+        {
+          "frame": 6,
+          "source": "source/child-female.png",
+          "source_rect": [
+            131,
+            283,
+            238,
+            478
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 7,
+          "source": "source/child-female.png",
+          "source_rect": [
+            363,
+            284,
+            468,
+            481
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 8,
+          "source": "source/child-female.png",
+          "source_rect": [
+            595,
+            286,
+            701,
+            478
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 9,
+          "source": "source/child-female.png",
+          "source_rect": [
+            816,
+            285,
+            942,
+            478
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "left:run_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1057,
+            286,
+            1175,
+            474
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "left:run_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1291,
+            272,
+            1417,
+            444
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 5,
+          "pose": "left:leap"
+        },
+        {
+          "frame": 12,
+          "source": "source/child-female.png",
+          "source_rect": [
+            123,
+            526,
+            231,
+            722
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/child-female.png",
+          "source_rect": [
+            362,
+            531,
+            472,
+            720
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/child-female.png",
+          "source_rect": [
+            598,
+            530,
+            709,
+            721
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/child-female.png",
+          "source_rect": [
+            819,
+            530,
+            946,
+            720
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "right:run_a"
+        },
+        {
+          "frame": 16,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1064,
+            530,
+            1183,
+            715
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "right:run_b"
+        },
+        {
+          "frame": 17,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1297,
+            515,
+            1423,
+            687
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 5,
+          "pose": "right:leap"
+        },
+        {
+          "frame": 18,
+          "source": "source/child-female.png",
+          "source_rect": [
+            120,
+            780,
+            244,
+            974
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 19,
+          "source": "source/child-female.png",
+          "source_rect": [
+            353,
+            782,
+            480,
+            982
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/child-female.png",
+          "source_rect": [
+            588,
+            781,
+            712,
+            978
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/child-female.png",
+          "source_rect": [
+            817,
+            783,
+            944,
+            978
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "up:run_a"
+        },
+        {
+          "frame": 22,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1056,
+            784,
+            1185,
+            978
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 0,
+          "pose": "up:run_b"
+        },
+        {
+          "frame": 23,
+          "source": "source/child-female.png",
+          "source_rect": [
+            1279,
+            771,
+            1433,
+            948
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.12853470437017994,
+          "airborne_offset": 5,
+          "pose": "up:leap"
+        },
+        {
+          "frame": 24,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            80,
+            318,
+            233,
+            526
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.12315270935960591,
+          "airborne_offset": 0,
+          "pose": "down:play_a"
+        },
+        {
+          "frame": 25,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            337,
+            325,
+            458,
+            523
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.12315270935960591,
+          "airborne_offset": 0,
+          "pose": "down:play_b"
+        },
+        {
+          "frame": 26,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            593,
+            348,
+            708,
+            513
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.12315270935960591,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 27,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            839,
+            347,
+            956,
+            514
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.12315270935960591,
+          "airborne_offset": 0,
+          "pose": "down:learn_a"
+        },
+        {
+          "frame": 28,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1081,
+            343,
+            1199,
+            514
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.12315270935960591,
+          "airborne_offset": 0,
+          "pose": "down:learn_b"
+        },
+        {
+          "frame": 29,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1329,
+            344,
+            1443,
+            513
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.12315270935960591,
+          "airborne_offset": 0,
+          "pose": "down:eat"
+        }
+      ],
+      "render_scale": 1,
+      "age_group": "child",
+      "native_upright_height": 25
+    },
+    "elder-male": {
+      "file": "npc-elder-male.png",
+      "sha256": "d73e3f63c2b7d56a34acd891dff71c2ef88176c3bc06dff5abbb6ead06310dd5",
+      "width": 384,
+      "height": 168,
+      "frame_count": 22,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              4
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              8
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              12
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 6,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              5,
+              4,
+              6,
+              4
+            ],
+            "fps": 6,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              9,
+              8,
+              10,
+              8
+            ],
+            "fps": 6,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 6,
+            "loop": true
+          }
+        },
+        "eating": {
+          "down": {
+            "frames": [
+              17,
+              18
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "talk": {
+          "down": {
+            "frames": [
+              19,
+              20
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              16
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            104,
+            42,
+            241,
+            298
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            380,
+            44,
+            527,
+            301
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            668,
+            44,
+            814,
+            298
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            968,
+            43,
+            1106,
+            297
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "down:idle_alt"
+        },
+        {
+          "frame": 4,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            104,
+            361,
+            236,
+            609
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 5,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            362,
+            360,
+            525,
+            606
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 6,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            674,
+            361,
+            817,
+            609
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 7,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            975,
+            361,
+            1105,
+            609
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "left:idle_alt"
+        },
+        {
+          "frame": 8,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            110,
+            677,
+            242,
+            919
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 9,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            385,
+            676,
+            542,
+            919
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            678,
+            677,
+            821,
+            919
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            979,
+            677,
+            1109,
+            918
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "right:idle_alt"
+        },
+        {
+          "frame": 12,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            103,
+            987,
+            247,
+            1238
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            385,
+            985,
+            549,
+            1239
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            677,
+            987,
+            826,
+            1238
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/elder-male.png",
+          "source_rect": [
+            967,
+            985,
+            1110,
+            1237
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.13226452905811623,
+          "airborne_offset": 0,
+          "pose": "up:idle_alt"
+        },
+        {
+          "frame": 16,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            78,
+            554,
+            225,
+            755
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.13865546218487396,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 17,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            321,
+            554,
+            471,
+            755
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.13865546218487396,
+          "airborne_offset": 0,
+          "pose": "down:eat_a"
+        },
+        {
+          "frame": 18,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            569,
+            557,
+            718,
+            754
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.13865546218487396,
+          "airborne_offset": 0,
+          "pose": "down:eat_b"
+        },
+        {
+          "frame": 19,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            816,
+            559,
+            970,
+            754
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.13865546218487396,
+          "airborne_offset": 0,
+          "pose": "down:talk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1063,
+            559,
+            1246,
+            755
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.13865546218487396,
+          "airborne_offset": 0,
+          "pose": "down:talk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1323,
+            531,
+            1450,
+            769
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.13865546218487396,
+          "airborne_offset": 0,
+          "pose": "down:idle_cane"
+        }
+      ],
+      "render_scale": 1,
+      "age_group": "elder",
+      "native_upright_height": 33
+    },
+    "youth-male-apprentice": {
+      "file": "npc-youth-male-apprentice.png",
+      "sha256": "cb3bbc0ec60d4dfc3f25916747a84cc3dc7a127a22a905f75c5f39ab2457465e",
+      "width": 384,
+      "height": 224,
+      "frame_count": 30,
+      "animations": {
+        "idle": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              6
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              12
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              18
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "walk": {
+          "down": {
+            "frames": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              7,
+              6,
+              8,
+              6
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              13,
+              12,
+              14,
+              12
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              19,
+              18,
+              20,
+              18
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "down": {
+            "frames": [
+              3,
+              4
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              9,
+              10
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              15,
+              16
+            ],
+            "fps": 10,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              21,
+              22
+            ],
+            "fps": 10,
+            "loop": true
+          }
+        },
+        "jump": {
+          "down": {
+            "frames": [
+              0,
+              5,
+              0
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "left": {
+            "frames": [
+              6,
+              11,
+              6
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "right": {
+            "frames": [
+              12,
+              17,
+              12
+            ],
+            "fps": 8,
+            "loop": false
+          },
+          "up": {
+            "frames": [
+              18,
+              23,
+              18
+            ],
+            "fps": 8,
+            "loop": false
+          }
+        },
+        "work_smith": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 4,
+            "loop": true
+          }
+        },
+        "work": {
+          "down": {
+            "frames": [
+              24,
+              25
+            ],
+            "fps": 4,
+            "loop": true
+          }
+        },
+        "learn": {
+          "down": {
+            "frames": [
+              27,
+              28
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "eating": {
+          "down": {
+            "frames": [
+              29
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        },
+        "rest": {
+          "down": {
+            "frames": [
+              26
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            135,
+            28,
+            218,
+            223
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "down:idle"
+        },
+        {
+          "frame": 1,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            373,
+            28,
+            462,
+            224
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "down:walk_a"
+        },
+        {
+          "frame": 2,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            617,
+            28,
+            703,
+            223
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "down:walk_b"
+        },
+        {
+          "frame": 3,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            849,
+            35,
+            952,
+            223
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "down:run_a"
+        },
+        {
+          "frame": 4,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1086,
+            34,
+            1184,
+            222
+          ],
+          "source_row": 0,
+          "source_col": 4,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "down:run_b"
+        },
+        {
+          "frame": 5,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1306,
+            22,
+            1438,
+            187
+          ],
+          "source_row": 0,
+          "source_col": 5,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 5,
+          "pose": "down:leap"
+        },
+        {
+          "frame": 6,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            136,
+            284,
+            224,
+            470
+          ],
+          "source_row": 1,
+          "source_col": 0,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "left:idle"
+        },
+        {
+          "frame": 7,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            373,
+            285,
+            462,
+            469
+          ],
+          "source_row": 1,
+          "source_col": 1,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "left:walk_a"
+        },
+        {
+          "frame": 8,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            610,
+            283,
+            704,
+            469
+          ],
+          "source_row": 1,
+          "source_col": 2,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "left:walk_b"
+        },
+        {
+          "frame": 9,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            838,
+            286,
+            958,
+            470
+          ],
+          "source_row": 1,
+          "source_col": 3,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "left:run_a"
+        },
+        {
+          "frame": 10,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1076,
+            286,
+            1185,
+            469
+          ],
+          "source_row": 1,
+          "source_col": 4,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "left:run_b"
+        },
+        {
+          "frame": 11,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1309,
+            271,
+            1435,
+            433
+          ],
+          "source_row": 1,
+          "source_col": 5,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 5,
+          "pose": "left:leap"
+        },
+        {
+          "frame": 12,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            129,
+            527,
+            216,
+            714
+          ],
+          "source_row": 2,
+          "source_col": 0,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "right:idle"
+        },
+        {
+          "frame": 13,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            368,
+            530,
+            460,
+            711
+          ],
+          "source_row": 2,
+          "source_col": 1,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "right:walk_a"
+        },
+        {
+          "frame": 14,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            611,
+            528,
+            704,
+            713
+          ],
+          "source_row": 2,
+          "source_col": 2,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "right:walk_b"
+        },
+        {
+          "frame": 15,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            823,
+            533,
+            945,
+            709
+          ],
+          "source_row": 2,
+          "source_col": 3,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "right:run_a"
+        },
+        {
+          "frame": 16,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1064,
+            533,
+            1180,
+            711
+          ],
+          "source_row": 2,
+          "source_col": 4,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "right:run_b"
+        },
+        {
+          "frame": 17,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1307,
+            518,
+            1429,
+            676
+          ],
+          "source_row": 2,
+          "source_col": 5,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 5,
+          "pose": "right:leap"
+        },
+        {
+          "frame": 18,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            135,
+            781,
+            216,
+            976
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "up:idle"
+        },
+        {
+          "frame": 19,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            372,
+            782,
+            460,
+            977
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "up:walk_a"
+        },
+        {
+          "frame": 20,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            612,
+            782,
+            697,
+            977
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "up:walk_b"
+        },
+        {
+          "frame": 21,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            838,
+            785,
+            939,
+            977
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "up:run_a"
+        },
+        {
+          "frame": 22,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1082,
+            785,
+            1173,
+            976
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 0,
+          "pose": "up:run_b"
+        },
+        {
+          "frame": 23,
+          "source": "source/youth-male-apprentice.png",
+          "source_rect": [
+            1302,
+            770,
+            1436,
+            935
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.15706806282722513,
+          "airborne_offset": 5,
+          "pose": "up:leap"
+        },
+        {
+          "frame": 24,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            66,
+            779,
+            209,
+            1014
+          ],
+          "source_row": 3,
+          "source_col": 0,
+          "scale": 0.13157894736842105,
+          "airborne_offset": 0,
+          "pose": "down:smith_a"
+        },
+        {
+          "frame": 25,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            332,
+            791,
+            465,
+            1012
+          ],
+          "source_row": 3,
+          "source_col": 1,
+          "scale": 0.13157894736842105,
+          "airborne_offset": 0,
+          "pose": "down:smith_b"
+        },
+        {
+          "frame": 26,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            581,
+            814,
+            714,
+            1008
+          ],
+          "source_row": 3,
+          "source_col": 2,
+          "scale": 0.13157894736842105,
+          "airborne_offset": 0,
+          "pose": "down:rest"
+        },
+        {
+          "frame": 27,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            821,
+            809,
+            956,
+            1007
+          ],
+          "source_row": 3,
+          "source_col": 3,
+          "scale": 0.13157894736842105,
+          "airborne_offset": 0,
+          "pose": "down:learn_a"
+        },
+        {
+          "frame": 28,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1073,
+            806,
+            1209,
+            1007
+          ],
+          "source_row": 3,
+          "source_col": 4,
+          "scale": 0.13157894736842105,
+          "airborne_offset": 0,
+          "pose": "down:learn_b"
+        },
+        {
+          "frame": 29,
+          "source": "source/family-actions.png",
+          "source_rect": [
+            1320,
+            811,
+            1453,
+            1008
+          ],
+          "source_row": 3,
+          "source_col": 5,
+          "scale": 0.13157894736842105,
+          "airborne_offset": 0,
+          "pose": "down:eat"
+        }
+      ],
+      "render_scale": 1,
+      "age_group": "youth",
+      "native_upright_height": 30
+    },
+    "infant-male": {
+      "file": "npc-infant-male.png",
+      "sha256": "bf62d0970e383ac0a183e4480f608aae66db788238c4ba642a49a1526c09f5ec",
+      "width": 384,
+      "height": 56,
+      "frame_count": 4,
+      "animations": {
+        "carried": {
+          "down": {
+            "frames": [
+              0
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "left": {
+            "frames": [
+              1
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "right": {
+            "frames": [
+              2
+            ],
+            "fps": 1,
+            "loop": true
+          },
+          "up": {
+            "frames": [
+              3
+            ],
+            "fps": 1,
+            "loop": true
+          }
+        }
+      },
+      "frame_provenance": [
+        {
+          "frame": 0,
+          "source": "source/infant-male.png",
+          "source_rect": [
+            157,
+            185,
+            379,
+            534
+          ],
+          "source_row": 0,
+          "source_col": 0,
+          "scale": 0.03840472673559823,
+          "airborne_offset": 0,
+          "pose": "down:carried"
+        },
+        {
+          "frame": 1,
+          "source": "source/infant-male.png",
+          "source_rect": [
+            665,
+            195,
+            902,
+            527
+          ],
+          "source_row": 0,
+          "source_col": 1,
+          "scale": 0.03840472673559823,
+          "airborne_offset": 0,
+          "pose": "left:carried"
+        },
+        {
+          "frame": 2,
+          "source": "source/infant-male.png",
+          "source_rect": [
+            1248,
+            195,
+            1491,
+            527
+          ],
+          "source_row": 0,
+          "source_col": 2,
+          "scale": 0.03840472673559823,
+          "airborne_offset": 0,
+          "pose": "right:carried"
+        },
+        {
+          "frame": 3,
+          "source": "source/infant-male.png",
+          "source_rect": [
+            1790,
+            189,
+            2018,
+            534
+          ],
+          "source_row": 0,
+          "source_col": 3,
+          "scale": 0.03840472673559823,
+          "airborne_offset": 0,
+          "pose": "up:carried"
+        }
+      ],
+      "render_scale": 1,
+      "age_group": "infant",
+      "dependent_only": true,
+      "native_upright_height": 13,
+      "carry_offsets": {
+        "down": [
+          1,
+          -13
+        ],
+        "left": [
+          -5,
+          -13
+        ],
+        "right": [
+          5,
+          -13
+        ],
+        "up": [
+          7,
+          -16
+        ]
+      }
+    }
+  },
+  "source": "Original generated ImageGen artwork. Fixed bottom-center world pivot; full skin sheets interchangeable.",
+  "sources": {
+    "source/actions.png": {
+      "sha256": "50e564b8f15d3347b37cf056eb9ddfd39bacd0408b1bf2512e7a055233e709b8",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/adult-female-cook.png": {
+      "sha256": "6e8cf9bfddce3a17cedc2e7111479b3132f6c0a7d210599068edeea6b65b2b5e",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/adult-life.png": {
+      "sha256": "37e5efad73c877e2a3cc56e06207974915601e303f0fa297478a3d5b9223e12c",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    "source/child-female.png": {
+      "sha256": "cca7b612996ac48af177028601ad9083a3bae271db415f328f67075d051b7dad",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/elder-male.png": {
+      "sha256": "b4adf8a19e476097ee4540b32ecf403729229d796bf769bc262269d6f8342ccc",
+      "size": [
+        1217,
+        1293
+      ]
+    },
+    "source/family-actions.png": {
+      "sha256": "f191f194a0db10c4c02e928904dcd03c4f48712a60ae5abcfbadc82368355977",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/guard.png": {
+      "sha256": "679da845f6dc8c9fa3d172d194e333819bbe417dd13bd41cfb631b311ac1dd39",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/herbalist-carry.png": {
+      "sha256": "1df69bfc0c1edee74f03428db9f95d5a01d9fbadda9ec4dc1794617dfe72b731",
+      "size": [
+        1086,
+        1448
+      ]
+    },
+    "source/herbalist.png": {
+      "sha256": "bf248fe1171542037cf24b2ba07cfb0093b66c756eb626222fdae1a392595ad1",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/infant-male.png": {
+      "sha256": "39db158bfdb1da235640580bd300ad6b5078e28a02c80c5243c1ac8713b5d2ae",
+      "size": [
+        2172,
+        724
+      ]
+    },
+    "source/smith.png": {
+      "sha256": "79661846eb00824000359a757f0dedcad88b2b4b579ff097a68ab1be73b959f1",
+      "size": [
+        1295,
+        1214
+      ]
+    },
+    "source/villager.png": {
+      "sha256": "597865e9573e4360822bdcb99044237f9ecf0bb53d813a5132855bbefa28c284",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/wanderer.png": {
+      "sha256": "1e0c530cccabbe09ce50473a12788c45acb6d0d63816da64836d6314bb3f9f5e",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "source/youth-male-apprentice.png": {
+      "sha256": "fb63a06a53572963fc99f526bc3e374b824db66746942964978b08d860741bb2",
+      "size": [
+        1536,
+        1024
+      ]
+    }
+  },
+  "appearance_aliases": {
+    "adult-male-villager": "villager",
+    "adult-female-herbalist": "herbalist",
+    "adult-male-guard": "guard"
+  }
+}

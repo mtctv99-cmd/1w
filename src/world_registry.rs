@@ -2,8 +2,27 @@
 pub const ACTIVE_WORLDS: &[(&str, &str)] = &[
     ("thanh_khe_thon", include_str!("../content/town.json")),
     ("thanh_khe_ngoai_vuc", include_str!("../content/field.json")),
+    ("thanh_khe_tea_ground", include_str!("../content/thanh_khe_tea_ground.json")),
+    ("thanh_khe_tea_second", include_str!("../content/thanh_khe_tea_second.json")),
+    ("thanh_khe_tea_attic", include_str!("../content/thanh_khe_tea_attic.json")),
+    ("thanh_khe_home_d_ground", include_str!("../content/thanh_khe_home_d_ground.json")),
 ];
 pub const ACTIVE_GATES: &[(&str, &str)] = &[
     ("thanh_khe_thon", "world_gate"),
     ("thanh_khe_ngoai_vuc", "field_west_gate"),
+    ("thanh_khe_thon", "tea_entrance"),
+    ("thanh_khe_tea_ground", "tea_exit"),
+    ("thanh_khe_tea_ground", "tea_stair_up"),
+    ("thanh_khe_tea_second", "tea_stair_down"),
+    ("thanh_khe_tea_second", "tea_stair_attic"),
+    ("thanh_khe_tea_attic", "tea_attic_down"),
+    ("thanh_khe_thon", "home_d_entrance"),
+    ("thanh_khe_home_d_ground", "home_exit"),
+];
+pub const EXTERIOR_ZONES: &[(&str, &str, [f32; 2])] = &[
+    ("thanh_khe_thon", "thanh_khe_exterior", [0.0, 0.0]),
+    ("thanh_khe_ngoai_vuc", "thanh_khe_exterior", [1024.0, -135.0]),
+];
+pub const EXTERIOR_SEAMS: &[(&str, &str, f32, [f32; 2])] = &[
+    ("thanh_khe_thon", "thanh_khe_ngoai_vuc", 1024.0, [266.0, 296.0]),
 ];

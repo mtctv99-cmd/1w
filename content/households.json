@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lam_household",
+    "world_id": "thanh_khe_thon",
+    "home_building_id": "home_e",
+    "members": [
+      "town_lam_tam",
+      "town_lam_yen",
+      "town_lam_vy"
+    ],
+    "initial_meals": 2
+  },
+  {
+    "id": "chau_household",
+    "world_id": "thanh_khe_thon",
+    "home_building_id": "home_b",
+    "members": [
+      "town_chau_son",
+      "town_moc_nhi",
+      "town_chau_nam"
+    ],
+    "initial_meals": 2
+  },
+  {
+    "id": "han_household",
+    "world_id": "thanh_khe_thon",
+    "home_building_id": "home_a",
+    "members": [
+      "town_han_du"
+    ],
+    "initial_meals": 1
+  },
+  {
+    "id": "ly_household",
+    "world_id": "thanh_khe_thon",
+    "home_building_id": "home_f",
+    "members": [
+      "town_ly_minh"
+    ],
+    "initial_meals": 1
+  },
+  {
+    "id": "field_pavilion",
+    "world_id": "thanh_khe_ngoai_vuc",
+    "home_building_id": "field_old_pavilion",
+    "members": [
+      "field_tieu_kieu",
+      "field_ly_ve"
+    ],
+    "initial_meals": 0
+  }
+]

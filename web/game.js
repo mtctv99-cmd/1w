@@ -1,4 +1,5 @@
-"use strict";
+import { NpcAnimationLibrary, measuredNpcSpeed } from "./npc-animation.js";
+import { PlaneStream, exteriorCameraY, planeRecords, globalChunkKey, originOf } from "./chunk-stream.js";
 const uiSettingsKey = "1w-ui-settings-v1";
 const uiDefaults = {
     minimapPosition: true,
@@ -27,14 +28,22 @@ const $ = (id) => document.getElementById(id);
 const cv = $("game"), ctx = cv.getContext("2d");
 const mini = $("mini"), mc = mini.getContext("2d");
 const portrait = $("portrait"), pc = portrait.getContext("2d");
-const bg = document.createElement("canvas"), bc = bg.getContext("2d");
+// Terrain canvases are allocated only for fetched, resident chunks.
+const groundCache = new Map();
+let miniDirty = true;
+const stream = new PlaneStream(new URL("chunks/", location.href), 24, 4, () => { miniDirty = true; });
+const chunkKey = globalChunkKey;
+function releaseGround() { for (const canvas of groundCache.values()) {
+    canvas.width = 0;
+    canvas.height = 0;
+} groundCache.clear(); miniDirty = true; }
 const miniBase = document.createElement("canvas"), mbc = miniBase.getContext("2d");
 const portraitArt = new Image();
 portraitArt.src = "assets/ui/thuy-mac/demo/portrait-van-du.png";
 const sprite = new Image();
 sprite.src = "assets/swordsman.png";
 const artAssets = {};
-for (const n of [
+const sceneAssetNames = new Set([
     "building-tea",
     "building-herb",
     "building-forge",
@@ -58,19 +67,56 @@ for (const n of [
     "fx-phong-nhan",
     "fx-sword-swing",
     "npc-sprites",
-]) {
-    const im = new Image();
-    im.src = `assets/${n}.png`;
-    artAssets[n] = im;
-    if (n.startsWith("fx-"))
-        im.addEventListener("load", () => icons(document));
+]);
+const sceneUse = new Map();
+function sceneArt(id) {
+    const shared = id.startsWith("fx-") || id === "npc-sprites" || id === "mob-boar";
+    if (!sceneAssetNames.has(id) && !id.startsWith("prop-village-") && !id.startsWith("prop-interior-"))
+        return;
+    let im = artAssets[id];
+    if (!im) {
+        im = new Image();
+        artAssets[id] = im;
+        im.src = id.startsWith("prop-village-") ? `assets/village/${id.slice(5)}.png` :
+            id.startsWith("prop-interior-") ? `assets/interiors/${id.slice(5)}.png` : `assets/${id}.png`;
+        if (["prop-interior-floor", "prop-interior-wall", "prop-interior-corner", "prop-interior-rug"].includes(id))
+            im.addEventListener("load", () => { if (world?.interior)
+                releaseGround(); }, { once: true });
+        if (id.startsWith("fx-"))
+            im.addEventListener("load", () => icons(document), { once: true });
+    }
+    if (!shared)
+        sceneUse.set(id, performance.now());
+    return im;
 }
-function asset(c, id, x, y) {
-    const im = artAssets[id];
+function trimSceneArt() {
+    const budget = 16 * 1024 * 1024, clock = performance.now();
+    const bytes = () => [...sceneUse.keys()].reduce((sum, id) => sum + (artAssets[id]?.naturalWidth || 0) * (artAssets[id]?.naturalHeight || 0) * 4, 0);
+    let total = bytes();
+    for (const [id, last] of [...sceneUse].sort((a, b) => a[1] - b[1])) {
+        if (sceneUse.size <= 48 && total <= budget)
+            break;
+        if (clock - last < 2000)
+            continue; // Never discard active visible art.
+        const im = artAssets[id];
+        if (im) {
+            total -= im.naturalWidth * im.naturalHeight * 4;
+            im.removeAttribute("src");
+            delete artAssets[id];
+        }
+        sceneUse.delete(id);
+    }
+    cv.dataset.sceneAssetCount = String(sceneUse.size);
+    cv.dataset.sceneAssetBytes = String(Math.max(0, total));
+}
+for (const n of ["mob-boar", "fx-linh-chan", "fx-phong-nhan", "fx-sword-swing", "npc-sprites"])
+    sceneArt(n);
+function asset(c, id, x, y, artWidth) {
+    const im = sceneArt(id);
     if (!im?.complete || !im.naturalWidth)
         return false;
-    const w = im.naturalWidth, h = im.naturalHeight;
-    c.drawImage(im, Math.round(x - w / 2), Math.round(y - h + 1));
+    const w = artWidth || im.naturalWidth, h = Math.round(im.naturalHeight * w / im.naturalWidth);
+    c.drawImage(im, Math.round(x - w / 2), Math.round(y - h + 1), w, h);
     return true;
 }
 let world, state, ready = false, zoneLoading = false, zoneEpoch = 0, connected = false, shownX = 0, shownY = 0, camX = 0, camY = 0, viewW = 560, viewH = 320, pxScale = 2, now = 0, lastFrame = 0, lastUI = 0, mouse = { x: 0, y: 0 }, panel = "", toastTimer = 0, latestTime = -1;
@@ -148,25 +194,64 @@ const townTerrainFiles = {
     falls: "waterfall",
 };
 const townTerrain = {};
-const townTerrainLoaded = Promise.all(Object.entries(townTerrainFiles).map(([key, name]) => new Promise((resolve) => {
-    const art = new Image();
-    townTerrain[key] = art;
-    art.addEventListener("load", () => resolve(), { once: true });
-    art.addEventListener("error", () => resolve(), { once: true });
-    art.src = `assets/terrain/${name}.png`;
-})));
-const townTexturesReady = () => Object.values(townTerrain).every((im) => im.complete && im.naturalWidth > 0);
-townTerrainLoaded.then(() => {
-    if (world?.id === "thanh_khe_thon" && ready && !zoneLoading && townTexturesReady()) {
-        drawGround();
-        rebuildMiniBase();
+let townTerrainStarted = false;
+function ensureTownTerrain() {
+    if (townTerrainStarted)
+        return;
+    townTerrainStarted = true;
+    for (const [key, name] of Object.entries(townTerrainFiles)) {
+        const art = new Image();
+        townTerrain[key] = art;
+        art.addEventListener("load", () => { if (stream.zones.some(z => z.space_id) && townTexturesReady())
+            releaseGround(); }, { once: true });
+        art.src = `assets/terrain/${name}.png`;
     }
+}
+const townTexturesReady = () => townTerrainStarted && Object.keys(townTerrainFiles).every(key => {
+    const im = townTerrain[key];
+    return !!im?.complete && im.naturalWidth > 0;
 });
-function terrainPattern(c, key, size = 64) {
+const villageSurfaceFiles = {
+    rice: "village-rice", vegetables: "village-vegetables", herbs: "village-herbs",
+    orchard: "village-orchard-soil", bridge: "village-bridge"
+};
+const villageSurfaces = {};
+function villageSurface(key) {
+    let im = villageSurfaces[key];
+    if (!im) {
+        im = new Image();
+        villageSurfaces[key] = im;
+        im.addEventListener("load", () => releaseGround(), { once: true });
+        im.src = `assets/village/${villageSurfaceFiles[key]}.png`;
+    }
+    return im;
+}
+function isVillageSurface(key) {
+    return Object.prototype.hasOwnProperty.call(villageSurfaceFiles, key);
+}
+function villagePatch(c, lot) {
+    if (!lot.surface || !isVillageSurface(lot.surface))
+        return;
+    const im = villageSurface(lot.surface);
+    if (!im?.complete || !im.naturalWidth)
+        return;
+    const [x, y, w, h] = lot.bounds;
+    c.save();
+    c.beginPath();
+    groundMask(c, { x, y, w, h, kind: lot.kind }, 3);
+    c.clip();
+    // Crop plots are real generated tiles, placed inside the authoritative lot.
+    // Preserve the pixel asset aspect ratio and clip overflow to the lot.
+    const scale = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+    const dw = Math.ceil(im.naturalWidth * scale), dh = Math.ceil(im.naturalHeight * scale);
+    c.drawImage(im, Math.round(x + (w - dw) / 2), Math.round(y + (h - dh) / 2), dw, dh);
+    c.restore();
+}
+function terrainPattern(c, key, size = 64, origin = [0, 0]) {
     const im = townTerrain[key];
     const pattern = c.createPattern(im, "repeat");
     if (pattern)
-        pattern.setTransform(new DOMMatrix().scale(size / im.naturalWidth, size / im.naturalHeight));
+        pattern.setTransform(new DOMMatrix().translate(-origin[0], -origin[1]).scale(size / im.naturalWidth, size / im.naturalHeight));
     return pattern;
 }
 function terrainFoot(c, key, x, y, w, mirror = false) {
@@ -200,30 +285,44 @@ function texturedGround(c, texture, areas, pad = 0) {
         return;
     c.save();
     c.beginPath();
-    areas.forEach((area, i) => groundMask(c, area, i * 11, pad));
+    areas.forEach((area, i) => groundMask(c, area, (area.sourceOrdinal ?? i) * 11, pad));
     c.clip();
     c.fillStyle = texture;
-    c.fillRect(0, 0, world.width, world.height);
+    for (const a of areas)
+        c.fillRect(a.x - pad, a.y - pad, a.w + 2 * pad, a.h + 2 * pad);
     c.restore();
 }
-function drawTexturedTown() {
-    const grass = terrainPattern(bc, "grass");
-    const earth = terrainPattern(bc, "earth", 48);
-    const stone = terrainPattern(bc, "stone");
-    const water = terrainPattern(bc, "water");
+function drawOutdoorTerrain(bc, chunk, paths, world, origin) {
+    const grass = terrainPattern(bc, "grass", 64, origin);
+    const earth = terrainPattern(bc, "earth", 48, origin);
+    const stone = terrainPattern(bc, "stone", 64, origin);
+    const water = terrainPattern(bc, "water", 64, origin);
     if (!grass || !earth || !stone || !water)
         return;
     bc.fillStyle = grass;
     bc.fillRect(0, 0, world.width, world.height);
-    const paved = world.paths.filter((p) => p.kind !== "dirt");
-    const dirt = world.paths.filter((p) => p.kind === "dirt");
+    // Lots authored in zone content drive visible ground independently of rendering code.
+    for (const lot of chunk.records.filter(r => r.category === "lots").sort((a, b) => a.source_ordinal - b.source_ordinal).map(r => r.data)) {
+        if (!lot.surface)
+            continue;
+        const [x, y, w, h] = lot.bounds;
+        if (isVillageSurface(lot.surface)) {
+            texturedGround(bc, earth, [{ x, y, w, h, kind: lot.kind }]);
+            villagePatch(bc, lot);
+        }
+        else {
+            texturedGround(bc, terrainPattern(bc, lot.surface, 48, origin), [{ x, y, w, h, kind: lot.kind }]);
+        }
+    }
+    const paved = paths.filter((p) => p.kind !== "dirt");
+    const dirt = paths.filter((p) => p.kind === "dirt");
     texturedGround(bc, earth, paved, 4);
     texturedGround(bc, earth, dirt);
     texturedGround(bc, stone, paved);
-    const { x, width, bridges } = world.river;
+    const { x, width, bridges } = chunk.river;
     // Shore overlays stay close to the true river footprint. Draw over
     // land/paths first, then restore the exact open surface at both bridges.
-    if (width > 0) {
+    if (width > 0 && x + width + 52 >= chunk.bounds_px[0] && x - 52 <= chunk.bounds_px[2]) {
         bc.fillStyle = water;
         bc.fillRect(x, 0, width, world.height);
         bc.save();
@@ -231,29 +330,45 @@ function drawTexturedTown() {
         bc.rect(x - 5, 0, width + 10, world.height);
         bc.clip();
         const step = 34;
-        for (let y = -8; y <= world.height + step; y += step) {
+        for (let y = Math.max(-8, Math.floor((chunk.bounds_px[1] - 60 + 8) / step) * step - 8); y <= chunk.bounds_px[3] + 60; y += step) {
             if (bridges.some(([lo, hi]) => y > lo - 8 && y - 52 < hi + 9))
                 continue;
             const offset = Math.floor(y / step) % 3;
             terrainFoot(bc, "bank", x + offset, y, 26, true);
             terrainFoot(bc, "bank", x + width - offset, y + 8, 26);
         }
-        // The waterfall and its rock ledges are placed inside the collision
-        // river at the north head, away from both crossing lanes.
-        const middle = x + width / 2;
-        for (const [dx, y, w, mirror] of [
-            [-37, 111, 42, 0], [31, 125, 48, 1], [-32, 154, 46, 0],
-            [35, 172, 46, 1], [-33, 190, 37, 1], [28, 219, 33, 0],
-        ])
-            terrainFoot(bc, "rock", middle + dx, y, w, mirror === 1);
-        terrainFoot(bc, "falls", middle, 169, Math.min(width - 6, 79));
+        // Waterfall artwork is clipped to the collision river. Its position and
+        // footprint come from the authored terrain feature rather than magic y.
+        const source = world.design?.terrain.river_source;
+        if (source) {
+            const [sx, sy, sw, sh] = source.bounds;
+            bc.save();
+            bc.beginPath();
+            bc.rect(sx, sy, sw, sh);
+            bc.clip();
+            for (const [dx, dy, w, mirror] of [[.1, .35, 42, true], [.9, .5, 44, false], [.1, .83, 41, true], [.9, .95, 40, false]])
+                terrainFoot(bc, "rock", sx + sw * dx, sy + sh * dy, w, mirror);
+            terrainFoot(bc, "falls", sx + sw / 2, sy + sh, Math.min(sw, 79));
+            bc.restore();
+        }
         bc.restore();
     }
     for (const [start, end] of bridges) {
+        if (end + 32 < chunk.bounds_px[1] || start - 32 > chunk.bounds_px[3] || x + width + 40 < chunk.bounds_px[0] || x - 40 > chunk.bounds_px[2])
+            continue;
         // The tile surface marks precisely the authoritative bridge lane.
         const bridge = { x: x - 9, y: start, w: width + 18, h: end - start, kind: "stone" };
         texturedGround(bc, earth, [bridge], 3);
         texturedGround(bc, stone, [bridge]);
+        const deck = villageSurface("bridge");
+        if (deck?.complete && deck.naturalWidth) {
+            bc.save();
+            bc.beginPath();
+            bc.rect(bridge.x, start, bridge.w, end - start);
+            bc.clip();
+            bc.drawImage(deck, bridge.x, start, bridge.w, end - start);
+            bc.restore();
+        }
         // Generated stone abutments on each outer corner, not inside the route.
         for (const cx of [x - 4, x + width + 4]) {
             terrainFoot(bc, "rock", cx, start + 3, 19, cx > x);
@@ -261,17 +376,20 @@ function drawTexturedTown() {
         }
     }
 }
-function drawTownWaterMotion(c, t) {
+function drawTownWaterMotion(c, t, world, origin) {
     const { x, width, bridges } = world.river;
-    if (width < 26 || !visibleBounds(x, 0, width, world.height, 0))
+    if (width < 26 || !visibleBounds(x + origin[0], origin[1], width, world.height, 0))
         return;
     const im = townTerrain.water;
     const left = x + 12, flowWidth = Math.max(6, width - 24);
     c.save();
+    c.translate(...origin);
     c.globalAlpha = 0.32;
-    for (let row = Math.max(0, Math.floor(camY / 22)); row * 22 < camY + viewH; row++) {
+    for (let row = Math.max(0, Math.floor((camY - origin[1]) / 22)); row * 22 < camY - origin[1] + viewH; row++) {
         const y = row * 22 + (Math.floor(t / 140 + row * 5) % 18);
-        if (y < 169 || y > world.height - 6 || bridges.some(([lo, hi]) => y >= lo - 6 && y <= hi + 6))
+        const source = world.design?.terrain.river_source;
+        const sourceEnd = source ? source.bounds[1] + source.bounds[3] : 0;
+        if (y < sourceEnd || y > world.height - 6 || bridges.some(([lo, hi]) => y >= lo - 6 && y <= hi + 6))
             continue;
         const xx = left + ((row * 7 + Math.floor(t / 490)) % (flowWidth - 8));
         // Replay small true ripples sampled from the generated stream tile.
@@ -281,25 +399,76 @@ function drawTownWaterMotion(c, t) {
     }
     c.restore();
 }
-function drawGround() {
+/** Real room footprint from the same chunk manifest as Rust collision.
+ * Ground cache remains per chunk, including separate house/floor scene IDs. */
+function drawInteriorChunkGround(bc, chunk, world) {
+    const [x, y, w, h] = world.interior.floor_bounds;
+    const [l, t, r, b] = chunk.bounds_px;
+    bc.fillStyle = "#242523";
+    bc.fillRect(l, t, r - l, b - t);
+    const floor = sceneArt("prop-interior-floor");
+    if (floor?.complete && floor.naturalWidth) {
+        const pattern = bc.createPattern(floor, "repeat");
+        if (pattern) {
+            pattern.setTransform(new DOMMatrix().scale(32 / floor.naturalWidth, 32 / floor.naturalHeight));
+            bc.fillStyle = pattern;
+            bc.fillRect(x, y, w, h);
+        }
+    }
+    else {
+        bc.fillStyle = "#443a31";
+        bc.fillRect(x, y, w, h);
+    }
+    bc.save();
+    bc.beginPath();
+    bc.rect(x, 0, w, y + 4);
+    bc.clip();
+    for (let xx = x + 12; xx < x + w; xx += 24)
+        asset(bc, "prop-interior-wall", xx, y + 4, 24);
+    asset(bc, "prop-interior-corner", x + 8, y + 4, 24);
+    asset(bc, "prop-interior-corner", x + w - 8, y + 4, 24);
+    bc.restore();
+    for (const record of chunk.records)
+        if (record.category === "props") {
+            const prop = record.data;
+            if (prop.kind === "interior-rug")
+                asset(bc, "prop-interior-rug", prop.x, prop.y, prop.art_width);
+        }
+}
+function drawChunkGround(chunk) {
+    const zone = stream.zones.find(z => z.zone_id === chunk.zone_id);
+    const world = worldMeta(zone);
+    const canvas = document.createElement("canvas");
+    const [left, top, right, bottom] = chunk.bounds_px;
+    canvas.width = right - left;
+    canvas.height = bottom - top;
+    const bc = canvas.getContext("2d");
+    bc.imageSmoothingEnabled = false;
+    bc.translate(-left, -top);
+    if (world.interior) {
+        drawInteriorChunkGround(bc, chunk, world);
+        return canvas;
+    }
+    const paths = chunk.records.filter(r => r.category === "paths").sort((a, b) => a.source_ordinal - b.source_ordinal).map(r => ({ ...r.data, sourceOrdinal: r.source_ordinal }));
+    const buildings = chunk.records.filter(r => r.category === "buildings").map(r => r.data);
     const town = world.id === "thanh_khe_thon";
-    if (town && townTexturesReady()) {
-        bg.width = world.width;
-        bg.height = world.height;
-        bc.imageSmoothingEnabled = false;
-        drawTexturedTown();
-        return;
+    // Exterior uses one world-space generated terrain phase on both sides of seam.
+    if (zone.space_id)
+        ensureTownTerrain();
+    if (zone.space_id && townTexturesReady()) {
+        drawOutdoorTerrain(bc, chunk, paths, world, originOf(zone));
+        return canvas;
     }
     // The same world always keeps the same terrain detail when revisited.
     rr = rng(town
         ? 1003
         : Array.from(world.id).reduce((hash, ch) => Math.imul(hash, 31) + ch.charCodeAt(0), 1003));
-    bg.width = world.width;
-    bg.height = world.height;
-    bc.imageSmoothingEnabled = false;
-    fill(bc, 0, 0, bg.width, bg.height, "#72984f");
-    for (let y = 0; y < world.height; y += 16)
-        for (let x = 0; x < world.width; x += 16) {
+    fill(bc, left, top, right - left, bottom - top, "#72984f");
+    const seed = Array.from(world.id).reduce((h, ch) => Math.imul(h, 31) + ch.charCodeAt(0), 1003);
+    const at = (x, y, salt = 0) => rng(seed ^ Math.imul(x + salt, 73856093) ^ Math.imul(y, 19349663));
+    for (let y = Math.floor(top / 16) * 16; y < bottom; y += 16)
+        for (let x = Math.floor(left / 16) * 16; x < right; x += 16) {
+            rr = at(x, y);
             let region = town
                 ? x > 790 || y > 590 || x < 90
                 : x < 48 ||
@@ -328,7 +497,8 @@ function drawGround() {
         fill(bc, x, 0, width, world.height, "#3b8390");
         fill(bc, x + 5, 0, width - 10, world.height, "#4c96a1");
         fill(bc, x + 14, 0, width - 28, world.height, "#407e96");
-        for (let y = 3; y < world.height; y += 9) {
+        for (let y = Math.max(3, Math.floor((top - 6) / 9) * 9 + 3); y < bottom; y += 9) {
+            rr = at(x, y, 17);
             for (let j = 0; j < 2; j++) {
                 const a = x + rnd(10, width - 18);
                 fill(bc, a, y + rnd(0, 5), rnd(3, 12), 1, ["#65b1b6", "#61a3ae", "#619ca8"][rnd(0, 2)]);
@@ -347,8 +517,10 @@ function drawGround() {
             }
         }
     }
-    for (const p of world.paths)
+    for (const p of paths) {
+        rr = at(p.x, p.y, 19);
         stonePath(bc, p);
+    }
     for (const b of bridges) {
         fill(bc, x - 7, b[0] - 2, width + 14, b[1] - b[0] + 4, "#4b4c42");
         fill(bc, x - 5, b[0], width + 10, b[1] - b[0], "#b38a56");
@@ -364,23 +536,28 @@ function drawGround() {
         }
     }
     // Tiny non-solid ground details stay off water, roads, buildings.
-    for (let k = 0; k < 160; k++) {
-        let xx = town ? rnd(194, 785) : rnd(24, world.width - 26), yy = town ? rnd(55, 660) : rnd(24, world.height - 26);
-        if ((width > 0 && xx >= x - 10 && xx <= x + width + 10) ||
-            world.paths.some((p) => xx > p.x - 4 &&
-                xx < p.x + p.w + 4 &&
-                yy > p.y - 4 &&
-                yy < p.y + p.h + 4) ||
-            world.buildings.some((b) => xx > b.x - 3 &&
-                xx < b.x + b.w + 3 &&
-                yy > b.y - 3 &&
-                yy < b.y + b.h + 3))
-            continue;
-        fill(bc, xx, yy, 2, 2, ["#d6c17b", "#d8b28c", "#9dbb72", "#b8c18a"][rnd(0, 3)]);
-        fill(bc, xx + 1, yy + 2, 1, 2, "#406c3f");
-    }
+    for (let yy0 = top; yy0 < bottom; yy0 += 32)
+        for (let xx0 = left; xx0 < right; xx0 += 32) {
+            rr = at(xx0, yy0, 57);
+            let xx = xx0 + rnd(4, 24), yy = yy0 + rnd(4, 24);
+            if (xx >= right || yy >= bottom)
+                continue;
+            if ((width > 0 && xx >= x - 10 && xx <= x + width + 10) ||
+                paths.some((p) => xx > p.x - 4 &&
+                    xx < p.x + p.w + 4 &&
+                    yy > p.y - 4 &&
+                    yy < p.y + p.h + 4) ||
+                buildings.some((b) => xx > b.x - 3 &&
+                    xx < b.x + b.w + 3 &&
+                    yy > b.y - 3 &&
+                    yy < b.y + b.h + 3))
+                continue;
+            fill(bc, xx, yy, 2, 2, ["#d6c17b", "#d8b28c", "#9dbb72", "#b8c18a"][rnd(0, 3)]);
+            fill(bc, xx + 1, yy + 2, 1, 2, "#406c3f");
+        }
     // Martial courtyard and original altar plinth are town landmarks.
     if (town) {
+        rr = at(699, 305, 101);
         fill(bc, 699, 305, 84, 58, "#8e8f6c");
         for (let y = 307; y < 361; y += 9)
             for (let x = 701; x < 781; x += 12)
@@ -404,7 +581,35 @@ function drawGround() {
         for (let j = 0; j < 4; j++)
             fill(bc, 500 + j * 11, 485, 3, 3, "#dde4b1");
     }
+    return canvas;
 }
+function groundFor(chunk) {
+    const k = chunkKey(chunk);
+    let canvas = groundCache.get(k);
+    if (!canvas) {
+        canvas = drawChunkGround(chunk);
+        groundCache.set(k, canvas);
+        miniDirty = true;
+    }
+    return canvas;
+}
+function evictGround() {
+    const resident = stream.resident;
+    for (const [k, canvas] of groundCache)
+        if (!resident.has(k)) {
+            canvas.width = 0;
+            canvas.height = 0;
+            groundCache.delete(k);
+            miniDirty = true;
+        }
+}
+function worldMeta(z) { return { id: z.zone_id, name: z.name, width: z.width_px, height: z.height_px, river: z.river, design: z.design, interior: z.interior }; }
+function cameraRect() { return [camX, camY, camX + viewW, camY + viewH]; }
+function chunkReady(x, y) { return stream.hasPoint(x, y); }
+function playerGlobal(s = state) { return s.exterior?.player_global ?? [s.player.x, s.player.y]; }
+function activeOrigin() { return state?.exterior?.origin_px ?? [0, 0]; }
+function actorZones() { return state.exterior?.visible_zones ?? [{ zone_id: state.world_id, origin_px: [0, 0], npcs: state.npcs ?? [], mobs: state.mobs, resource_timers: state.resource_timers }]; }
+function globalActors(list) { return actorZones().flatMap(z => list(z).map(a => ({ ...a, x: a.x + z.origin_px[0], y: a.y + z.origin_px[1] }))); }
 function tree(c, x, y, seed) {
     if (asset(c, `prop-${seed % 13 === 0 ? "cherry" : seed % 9 === 0 ? "bamboo" : seed % 5 === 0 ? "pine" : "tree"}`, x, y + 9))
         return;
@@ -472,9 +677,8 @@ function house(c, b) {
         home_e: "home_b",
     };
     let name = b.kind === "home" ? reuseHome[b.id] || b.id : b.kind;
-    if (artAssets[`building-${name}`]?.complete &&
-        artAssets[`building-${name}`].naturalWidth) {
-        const im = artAssets[`building-${name}`];
+    const im = sceneArt(`building-${name}`);
+    if (im?.complete && im.naturalWidth) {
         const dw = w + 4, dh = Math.round((im.naturalHeight * dw) / im.naturalWidth);
         c.drawImage(im, Math.round(x - 2), Math.round(y + h - dh + 2), dw, dh);
         return;
@@ -568,7 +772,10 @@ function npc(c, p) {
         : p.kind === "blacksmith"
             ? "guard"
             : "villager";
-    drawNpcFrame(c, p.x, p.y, role, "down", false);
+    if (!npcAnimations.draw(c, `service:${p.id}`, p.x, p.y, "down", {
+        role, speed: 0, moving: false, activity: "", talking: false,
+    }, now))
+        drawNpcFrame(c, p.x, p.y, role, "down");
 }
 function drawMob(c, m) {
     if (m.hp <= 0)
@@ -587,8 +794,8 @@ function drawMob(c, m) {
     }
     else if (m.kind === "boar") {
         c.save();
-        if (state.player.x > x &&
-            dist(state.player.x, state.player.y, x, y) < 104) {
+        if (playerGlobal()[0] > x &&
+            dist(...playerGlobal(), x, y) < 104) {
             c.translate(x, 0);
             c.scale(-1, 1);
             asset(c, "mob-boar", 0, y + 2);
@@ -632,31 +839,69 @@ function drawChar(c, x, y, p, moving) {
         c.restore();
     }
 }
+const npcAnimations = new NpcAnimationLibrary();
+void npcAnimations.load();
 const npcShown = new Map();
-function drawNpcFrame(c, x, y, role, facing, moving) {
+const npcTalkUntil = new Map();
+function drawNpcFrame(c, x, y, role, facing) {
     const art = artAssets["npc-sprites"];
     if (!art?.complete || !art.naturalWidth)
         return;
     const cols = { down: 0, left: 1, right: 2, up: 3 };
     const row = role === "herbalist" ? 1 : role === "guard" ? 2 : 0;
-    // Four real directional poses; tiny vertical motion indicates walking
-    // without pretending there is a generated multiframe gait cycle.
-    const bob = moving ? Math.floor(now / 130) % 2 : 0;
-    c.drawImage(art, (cols[facing] ?? 0) * 32, row * 40, 32, 40, Math.round(x) - 16, Math.round(y) - 39 - bob, 32, 40);
+    // Legacy fallback is one real pose, not an invented bobbing gait.
+    c.drawImage(art, (cols[facing] ?? 0) * 32, row * 40, 32, 40, Math.round(x) - 16, Math.round(y) - 39, 32, 40);
 }
-function drawLivingNpc(c, n, pos) {
-    drawNpcFrame(c, pos.x, pos.y, n.role, n.facing, n.moving);
+const npcAgeGroup = (npc) => npc.age_group ?? npc.age_stage ?? "adult";
+const mayUseAdultFallback = (npc) => npcAgeGroup(npc) === "adult" || npcAgeGroup(npc) === "youth";
+const missingNpcArt = new Set();
+function npcMotion(n, pos, carried = false, carrying = false) {
+    return {
+        role: n.role, speed: pos.speed, moving: pos.moving,
+        activity: n.activity, talking: !carried && (npcTalkUntil.get(n.id) ?? 0) > now,
+        appearanceId: n.appearance_id, ageGroup: npcAgeGroup(n),
+        task: n.task, job: n.job, carried, carrying,
+    };
+}
+function drawLivingNpc(c, n, pos, carrying = false) {
+    if (!npcAnimations.draw(c, n.id, pos.x, pos.y, n.facing, npcMotion(n, pos, false, carrying), now)) {
+        if (mayUseAdultFallback(n))
+            drawNpcFrame(c, pos.x, pos.y, n.role, n.facing);
+        // Never represent an infant/child/elder with invented resized adult art.
+        missingNpcArt.add(n.appearance_id ?? n.role);
+    }
+}
+function drawCarriedNpc(c, infant, carrier, pos) {
+    // Position and relationship come from Rust, not visual guesses. The
+    // offset is only the artwork's attachment point relative to carrier feet.
+    if (npcAgeGroup(infant) !== "infant" || infant.indoors || infant.carried_by !== carrier.id)
+        return;
+    const motion = npcMotion(infant, pos, true);
+    const offset = npcAnimations.carriedOffset(motion, carrier.facing);
+    if (!npcAnimations.draw(c, infant.id, pos.x + offset[0], pos.y + offset[1], carrier.facing, motion, now))
+        missingNpcArt.add(infant.appearance_id ?? infant.role);
 }
 function npcPosition(n, dt) {
     let pos = npcShown.get(n.id);
-    if (!pos || dist(pos.x, pos.y, n.x, n.y) > 100) {
-        pos = { x: n.x, y: n.y };
+    const sample = { x: n.x, y: n.y, time: state.time };
+    if (!pos || dist(pos.x, pos.y, n.x, n.y) > 100 || sample.time < pos.sample.time) {
+        pos = { x: n.x, y: n.y, speed: 0, moving: false, sample };
         npcShown.set(n.id, pos);
+        npcAnimations.forget(n.id);
     }
     else {
+        if (sample.time > pos.sample.time) {
+            pos.speed = measuredNpcSpeed(pos.sample, sample);
+            pos.sample = sample;
+        }
         const blend = 1 - Math.pow(0.00008, dt);
-        pos.x += (n.x - pos.x) * blend;
-        pos.y += (n.y - pos.y) * blend;
+        const dx = (n.x - pos.x) * blend;
+        const dy = (n.y - pos.y) * blend;
+        pos.x += dx;
+        pos.y += dy;
+        // Real movement plus remaining interpolation: no walking in place when
+        // AI route is blocked, nor a sudden run when a slow network unfreezes.
+        pos.moving = dt > 0 && Math.hypot(dx, dy) / dt > 2;
     }
     return pos;
 }
@@ -684,6 +929,7 @@ function drawFxFrame(c, id, frame, x, y, angle, size) {
 // A Rust snapshot supplies the remaining lifetime. Advance the sword cel
 // locally between snapshots so the blade does not hold until the next poll.
 const swingSampleStart = new WeakMap();
+const globalFxSamples = new WeakMap();
 function effect(c, e) {
     const dx = e.tx - e.x, dy = e.ty - e.y, range = Math.hypot(dx, dy), angle = Math.atan2(dy, dx);
     c.save();
@@ -764,24 +1010,37 @@ function effect(c, e) {
     c.restore();
 }
 function resize() {
-    let r = cv.getBoundingClientRect();
-    const town = world?.id === "thanh_khe_thon";
-    pxScale = r.width >= 1100 ? (town ? 1.8 : 2.3) : r.width >= 700 ? (town ? 1.7 : 2) : 1.5;
-    if (world)
-        pxScale = Math.max(pxScale, r.width / world.width, r.height / world.height);
-    viewW = Math.max(240, Math.floor(r.width / pxScale));
-    viewH = Math.max(170, Math.floor(r.height / pxScale));
+    const r = cv.getBoundingClientRect();
+    const exterior = !!state?.exterior;
+    pxScale = r.width >= 1100 ? (exterior ? 1.8 : 2.3) : r.width >= 700 ? (exterior ? 1.7 : 2) : 1.5;
+    if (world?.interior) {
+        const fit = Math.min(r.width / world.width, r.height / world.height);
+        // Cap interior magnification, but allow smaller mobile screens to fit the true floor.
+        pxScale = Math.max(.35, Math.min(2.2, fit * .95));
+    }
+    else if (stream.zones.length) {
+        const [l, t, r0, b] = stream.bounds;
+        pxScale = Math.max(pxScale, r.width / (r0 - l), r.height / (b - t));
+    }
+    viewW = Math.max(world?.interior ? 32 : 240, Math.floor(r.width / pxScale));
+    viewH = Math.max(world?.interior ? 32 : 170, Math.floor(r.height / pxScale));
     cv.width = viewW;
     cv.height = viewH;
     ctx.imageSmoothingEnabled = false;
 }
 function centerWorldCamera() {
-    // Wide town composition keeps the western shore in sight from the well;
-    // narrow touch viewports and the exterior retain centered tracking.
-    const panorama = world.id === "thanh_khe_thon" && viewW >= 510;
+    const [l, t, r, b] = stream.bounds;
+    if (world.interior) {
+        camX = viewW > r - l ? (l + r - viewW) / 2 : clamp(shownX - viewW / 2, l, r - viewW);
+        camY = viewH > b - t ? (t + b - viewH) / 2 : clamp(shownY - viewH / 2, t, b - viewH);
+        return;
+    }
+    // Exterior owner changes must never change camera focus, zoom or global position.
+    const panorama = !!state.exterior && viewW >= 510;
     const xFocus = panorama ? clamp(450, viewW * .565, viewW * .77) : viewW * .5;
-    camX = clamp(shownX - xFocus, 0, Math.max(0, world.width - viewW));
-    camY = clamp(shownY - viewH * (panorama ? .60 : .5), 0, Math.max(0, world.height - viewH));
+    camX = clamp(shownX - xFocus, l, Math.max(l, r - viewW));
+    const desiredY = shownY - viewH * (panorama ? .60 : .5);
+    camY = state.exterior ? exteriorCameraY(stream.zones, camX, viewW, viewH, shownY, desiredY) : clamp(desiredY, t, Math.max(t, b - viewH));
 }
 function visiblePoint(x, y, pad = 100) {
     return (x >= camX - pad &&
@@ -806,6 +1065,8 @@ function reportFps(t) {
     fpsFrames = 0;
     fpsStart = t;
     cv.dataset.fps = String(lastFps);
+    cv.dataset.npcAnimationVariants = String(npcAnimations.loadedVariants);
+    cv.dataset.npcMissingAppearance = [...missingNpcArt].join(",");
     const fpsEl = $("fps");
     if (fpsEl)
         setText(fpsEl, `${lastFps} FPS`);
@@ -813,17 +1074,23 @@ function reportFps(t) {
     if (pos)
         setAttr(pos, "title", `${cv.dataset.worldClock || ""} · ${lastFps} FPS`);
 }
+// Keep the stable POI identity in domain/content and migration. Only hide the
+// old duplicate return-gate artwork/label: it is not an outdoor portal.
+function hideLegacySeamAnchor(p) {
+    return !!state?.exterior && p.zone_id === "thanh_khe_ngoai_vuc" && p.id === "field_west_gate";
+}
 function render(t) {
     now = t;
     reportFps(t);
     let dt = Math.min(0.06, (t - lastFrame) / 1000 || 0.016);
     lastFrame = t;
     if (ready && !zoneLoading && state) {
-        let dx = state.player.x - shownX, dy = state.player.y - shownY;
+        const [gx, gy] = playerGlobal();
+        let dx = gx - shownX, dy = gy - shownY;
         let prevX = shownX, prevY = shownY;
         if (Math.hypot(dx, dy) > 100) {
-            shownX = state.player.x;
-            shownY = state.player.y;
+            shownX = gx;
+            shownY = gy;
         }
         else {
             let blend = 1 - Math.pow(0.00008, dt);
@@ -832,47 +1099,71 @@ function render(t) {
         }
         const moving = Math.hypot(shownX - prevX, shownY - prevY) > 0.12;
         centerWorldCamera();
-        ctx.fillStyle = "#496b44";
+        ctx.fillStyle = world.interior ? "#242523" : "#263433";
         ctx.fillRect(0, 0, viewW, viewH);
         ctx.save();
         const sx = Math.round(camX), sy = Math.round(camY);
         ctx.translate(-sx, -sy);
-        const sw = Math.max(0, Math.min(viewW, bg.width - sx)), sh = Math.max(0, Math.min(viewH, bg.height - sy));
-        if (sw && sh)
-            ctx.drawImage(bg, sx, sy, sw, sh, sx, sy, sw, sh);
-        const rx = world.river.x;
-        if (world.id === "thanh_khe_thon" && townTexturesReady())
-            drawTownWaterMotion(ctx, t);
-        else
-            for (let yy = Math.floor(camY / 19) * 19; world.river.width > 24 &&
-                rx + world.river.width >= camX &&
-                rx <= camX + viewW &&
-                yy < camY + viewH; yy += 19) {
-                if (world.river.bridges.some((b) => yy >= b[0] - 4 && yy <= b[1] + 4))
+        const view = cameraRect();
+        stream.update(view, state.chunk_interest);
+        evictGround();
+        const visibleEntries = stream.visible(view);
+        const visibleChunks = visibleEntries.map(e => stream.get(e)).filter((c) => !!c);
+        const visibleRecords = planeRecords(visibleChunks, stream.zones);
+        const buildings = visibleRecords.filter(r => r.category === "buildings").map(r => r.data);
+        const trees = visibleRecords.filter(r => r.category === "trees");
+        const props = visibleRecords.filter(r => r.category === "props").map(r => r.data);
+        const pois = visibleRecords.filter(r => r.category === "pois").map(r => ({ ...r.data, zone_id: r.zone_id, origin_px: r.origin_px })).filter(p => !hideLegacySeamAnchor(p));
+        for (const chunk of visibleChunks) {
+            const [x, y] = chunk.bounds_px;
+            const [ox, oy] = originOf(stream.zones.find(z => z.zone_id === chunk.zone_id));
+            ctx.drawImage(groundFor(chunk), x + ox, y + oy);
+        }
+        cv.dataset.exteriorZones = String(new Set(visibleChunks.map(c => c.zone_id)).size);
+        cv.dataset.globalPlayer = gx + "," + gy;
+        cv.dataset.globalCamera = camX + "," + camY;
+        cv.dataset.chunkRequests = String(stream.requests);
+        cv.dataset.chunkResident = String(stream.resident.size);
+        cv.dataset.chunkPending = String(stream.pending);
+        cv.dataset.chunkBytes = String(stream.bytes);
+        cv.dataset.chunkCanvases = String(groundCache.size);
+        cv.dataset.chunkCanvasBytes = String(Array.from(groundCache.values()).reduce((sum, c) => sum + c.width * c.height * 4, 0));
+        cv.dataset.chunkEvictions = String(stream.evictions);
+        cv.dataset.chunkMissing = String(visibleEntries.length - visibleChunks.length);
+        for (const zone of stream.zones) {
+            const meta = worldMeta(zone), [ox, oy] = originOf(zone), rx = meta.river.x + ox;
+            if (zone.space_id && townTexturesReady()) {
+                drawTownWaterMotion(ctx, t, meta, [ox, oy]);
+                continue;
+            }
+            for (let yy = Math.max(oy, Math.floor((camY - oy) / 19) * 19 + oy); meta.river.width > 24 && rx + meta.river.width >= camX && rx <= camX + viewW && yy < Math.min(camY + viewH, oy + meta.height); yy += 19) {
+                if (meta.river.bridges.some(b => yy >= oy + b[0] - 4 && yy <= oy + b[1] + 4))
                     continue;
-                const xx = rx +
-                    12 +
-                    ((yy * 7 + Math.floor(t / 220)) % Math.floor(world.river.width - 22));
+                const xx = rx + 12 + ((Math.floor((yy - oy) * 7) + Math.floor(t / 220)) % Math.floor(meta.river.width - 22));
                 fill(ctx, xx, yy + (Math.floor(t / 330) % 5), 9, 1, "#84c3c2");
             }
+        }
         // Render actors and world sprites in feet-Y order.
         let layers = [];
-        world.buildings.forEach((b) => {
+        buildings.forEach((b) => {
             if (visibleBounds(b.x, b.y, b.w, b.h))
                 layers.push({ y: b.y + b.h, fn: () => house(ctx, b) });
         });
-        world.trees.forEach((p, i) => {
+        trees.forEach(({ data, source_ordinal: i }) => {
+            const p = data;
             if (visiblePoint(p[0], p[1] + 9))
                 layers.push({ y: p[1] + 9, fn: () => tree(ctx, p[0], p[1], i) });
         });
-        world.props.forEach((p) => {
+        props.forEach((p) => {
+            if (p.kind === "interior-rug")
+                return;
             if (visiblePoint(p.x, p.y))
                 layers.push({
                     y: p.y,
-                    fn: () => asset(ctx, `prop-${p.kind}`, p.x, p.y),
+                    fn: () => asset(ctx, `prop-${p.kind}`, p.x, p.y, p.art_width),
                 });
         });
-        world.pois.forEach((p) => {
+        pois.forEach((p) => {
             if (!visiblePoint(p.x, p.y))
                 return;
             layers.push({
@@ -883,7 +1174,7 @@ function render(t) {
                         case "ore": {
                             ctx.save();
                             // Keep the real harvest location visible but dim it while regenerating.
-                            if (state.resource_timers[p.id])
+                            if (actorZones().find(z => z.zone_id === p.zone_id)?.resource_timers[p.id])
                                 ctx.globalAlpha = 0.28;
                             asset(ctx, `prop-${p.kind}`, p.x, p.y + 3);
                             ctx.restore();
@@ -892,10 +1183,16 @@ function render(t) {
                         case "altar":
                             asset(ctx, "prop-altar", p.x, p.y);
                             break;
+                        case "door":
+                        case "stairs_up":
+                        case "stairs_down":
+                        case "rest":
+                            // Their authored furniture/threshold props are rendered once.
+                            break;
                         case "gate": {
-                            const gate = artAssets["prop-gate"];
-                            const half = (gate.naturalWidth || 48) / 2;
-                            asset(ctx, "prop-gate", clamp(p.x, half, world.width - half), p.y);
+                            const gate = sceneArt("prop-gate");
+                            const half = (gate?.naturalWidth || 48) / 2;
+                            asset(ctx, "prop-gate", clamp(p.x, p.origin_px[0] + half, p.origin_px[0] + (stream.zones.find(z => z.zone_id === p.zone_id)?.width_px ?? world.width) - half), p.y);
                             break;
                         }
                         default:
@@ -904,21 +1201,42 @@ function render(t) {
                 },
             });
         });
-        state.mobs.forEach((m) => {
+        const activeMobs = globalActors(z => z.mobs);
+        activeMobs.forEach((m) => {
             if (m.hp > 0 && visiblePoint(m.x, m.y))
                 layers.push({ y: m.y, fn: () => drawMob(ctx, m) });
         });
-        const activeNpcs = state.npcs || [];
+        const activeNpcs = globalActors(z => z.npcs);
         const npcIds = new Set(activeNpcs.map((n) => n.id));
         for (const id of npcShown.keys())
-            if (!npcIds.has(id))
+            if (!npcIds.has(id)) {
                 npcShown.delete(id);
+                npcAnimations.forget(id);
+                npcTalkUntil.delete(id);
+            }
         const visibleNpcs = [];
+        missingNpcArt.clear();
+        const dependents = new Map();
+        for (const n of activeNpcs) {
+            if (!n.indoors && n.carried_by && npcAgeGroup(n) === "infant") {
+                const children = dependents.get(n.carried_by) ?? [];
+                children.push(n);
+                dependents.set(n.carried_by, children);
+            }
+        }
         for (const n of activeNpcs) {
             const pos = npcPosition(n, dt);
+            // A carried infant is never rendered as a second independent walking NPC.
+            if (n.indoors || n.carried_by || npcAgeGroup(n) === "infant")
+                continue;
             if (visiblePoint(pos.x, pos.y)) {
                 visibleNpcs.push({ npc: n, pos });
-                layers.push({ y: pos.y, fn: () => drawLivingNpc(ctx, n, pos) });
+                layers.push({ y: pos.y, fn: () => {
+                        const children = dependents.get(n.id) ?? [];
+                        drawLivingNpc(ctx, n, pos, children.length > 0);
+                        for (const child of children)
+                            drawCarriedNpc(ctx, child, n, pos);
+                    } });
             }
         }
         layers.push({
@@ -946,18 +1264,18 @@ function render(t) {
         }
         clearLabel(shownX, shownY - 43, state.player.name, "#f4e5a6", 10);
         if (uiSettings.worldLabels) {
-            for (const p of world.pois) {
+            for (const p of pois) {
                 const d = dist(shownX, shownY, p.x, p.y);
                 if (visiblePoint(p.x, p.y, 40) &&
                     d < 105 &&
                     ((p.kind !== "herb" && p.kind !== "ore") || d < 48))
-                    clearLabel(p.kind === "gate" ? clamp(p.x, 74, world.width - 74) : p.x, p.y -
+                    clearLabel(p.kind === "gate" ? clamp(p.x, p.origin_px[0] + 74, p.origin_px[0] + (stream.zones.find(z => z.zone_id === p.zone_id)?.width_px ?? world.width) - 74) : p.x, p.y -
                         (p.kind === "gate"
-                            ? (artAssets["prop-gate"].naturalHeight || 48) + 6
+                            ? (sceneArt("prop-gate")?.naturalHeight || 48) + 6
                             : 35), p.name, p.kind === "altar" ? "#b3ecd5" : "#f3e6c5", 9);
             }
         }
-        for (const m of state.mobs) {
+        for (const m of activeMobs) {
             if (m.hp > 0 &&
                 visiblePoint(m.x, m.y, 40) &&
                 dist(shownX, shownY, m.x, m.y) < 145)
@@ -965,43 +1283,105 @@ function render(t) {
         }
         for (const { npc: n, pos } of visibleNpcs)
             if (uiSettings.worldLabels && dist(shownX, shownY, pos.x, pos.y) < 120) {
-                clearLabel(pos.x, pos.y - 43, `${n.name} · ${roleName(n)}`, "#d6e9bb", 9);
+                clearLabel(pos.x, pos.y - 52, `${n.name} · ${roleName(n)}`, "#d6e9bb", 9);
             }
-        state.effects.forEach((e) => {
+        const [fx, fy] = activeOrigin();
+        state.effects.forEach((local) => {
+            let e = globalFxSamples.get(local);
+            if (!e) {
+                e = { ...local, x: local.x + fx, y: local.y + fy, tx: local.tx + fx, ty: local.ty + fy };
+                globalFxSamples.set(local, e);
+            }
             if (visibleBounds(Math.min(e.x, e.tx), Math.min(e.y, e.ty), Math.abs(e.tx - e.x), Math.abs(e.ty - e.y), 180))
                 effect(ctx, e);
         });
+        for (const e of visibleEntries)
+            if (!stream.get(e)) {
+                const [x, y, r, b] = e.global_bounds;
+                fill(ctx, x, y, r - x, b - y, "#263433");
+                ctx.strokeStyle = "#64736b";
+                ctx.lineWidth = 1;
+                ctx.strokeRect(x + .5, y + .5, r - x - 1, b - y - 1);
+                label(ctx, clamp(camX + viewW * .5, x + 65, r - 65), clamp(camY + viewH * .5, y + 14, b - 14), "Đang tải địa hình…", "#d1d6ca", 10);
+            }
         ctx.restore();
         if (t - lastUI > 100) {
             lastUI = t;
+            trimSceneArt();
             hud();
             drawMini();
         }
     }
     requestAnimationFrame(render);
 }
+function miniTransform() { const [l, t, r, b] = stream.bounds; return { l, t, sx: mini.width / (r - l), sy: mini.height / (b - t) }; }
 function rebuildMiniBase() {
     miniBase.width = mini.width;
     miniBase.height = mini.height;
     mbc.imageSmoothingEnabled = false;
-    mbc.drawImage(bg, 0, 0, mini.width, mini.height);
-    for (const b of world.buildings)
-        fill(mbc, (b.x / world.width) * mini.width, (b.y / world.height) * mini.height, (b.w / world.width) * mini.width, (b.h / world.height) * mini.height, "#374b48");
-    for (const p of world.pois)
-        if (["altar", "apothecary", "blacksmith", "trader", "gate"].includes(p.kind))
-            fill(mbc, (p.x / world.width) * mini.width - 1, (p.y / world.height) * mini.height - 1, 3, 3, p.kind === "gate" ? "#98e2c7" : "#d9c780");
+    fill(mbc, 0, 0, mini.width, mini.height, "#263433");
+    const { l, t, sx, sy } = miniTransform(), chunks = Array.from(stream.resident.values(), r => r.data);
+    for (const c of chunks) {
+        const [ox, oy] = originOf(stream.zones.find(z => z.zone_id === c.zone_id));
+        const [x, y, r, b] = c.bounds_px, canvas = groundCache.get(chunkKey(c));
+        const px = (x + ox - l) * sx, py = (y + oy - t) * sy, w = (r - x) * sx, h = (b - y) * sy;
+        if (canvas)
+            mbc.drawImage(canvas, px, py, w, h);
+        else {
+            mbc.save();
+            mbc.beginPath();
+            mbc.rect(px, py, w, h);
+            mbc.clip();
+            fill(mbc, px, py, w, h, "#57744e");
+            for (const rec of c.records) {
+                if (rec.category === "paths") {
+                    const p = rec.data;
+                    fill(mbc, (p.x + ox - l) * sx, (p.y + oy - t) * sy, p.w * sx, p.h * sy, p.kind === "dirt" ? "#b29b72" : "#b4b3a0");
+                }
+            }
+            const river = c.river;
+            if (river.width > 0) {
+                fill(mbc, (river.x + ox - l) * sx, py, river.width * sx, h, "#3b8390");
+                for (const [lo, hi] of river.bridges)
+                    fill(mbc, (river.x + ox - l - 9) * sx, (lo + oy - t) * sy, (river.width + 18) * sx, (hi - lo) * sy, "#b29b72");
+            }
+            mbc.restore();
+        }
+    }
+    for (const rec of planeRecords(chunks, stream.zones)) {
+        if (rec.category === "buildings") {
+            const b = rec.data;
+            fill(mbc, (b.x - l) * sx, (b.y - t) * sy, b.w * sx, b.h * sy, "#374b48");
+        }
+        if (rec.category === "pois") {
+            const p = rec.data;
+            if (!hideLegacySeamAnchor({ ...p, zone_id: rec.zone_id }) && ["altar", "apothecary", "blacksmith", "trader", "gate", "door", "stairs_up", "stairs_down", "rest"].includes(p.kind))
+                fill(mbc, (p.x - l) * sx - 1, (p.y - t) * sy - 1, 3, 3, p.kind === "gate" ? "#98e2c7" : "#d9c780");
+        }
+        if (rec.category === "props") {
+            const p = rec.data;
+            if (["tree", "pine", "bamboo", "cherry"].includes(p.kind))
+                fill(mbc, (p.x - l) * sx - 1, (p.y - t) * sy - 1, 2, 2, "#425948");
+        }
+    }
+    miniDirty = false;
 }
 function drawMini() {
     if (!ready || zoneLoading)
         return;
+    if (miniDirty)
+        rebuildMiniBase();
     mc.imageSmoothingEnabled = false;
     mc.drawImage(miniBase, 0, 0);
-    for (const n of state.npcs || [])
-        fill(mc, (n.x / world.width) * mini.width - 1, (n.y / world.height) * mini.height - 1, 2, 2, "#d6e9bb");
-    fill(mc, (shownX / world.width) * mini.width - 2, (shownY / world.height) * mini.height - 2, 4, 4, "#faf0b3");
+    const { l, t, sx, sy } = miniTransform();
+    for (const n of globalActors(z => z.npcs)) {
+        if (!n.indoors && !n.carried_by && npcAgeGroup(n) !== "infant" && chunkReady(n.x, n.y))
+            fill(mc, (n.x - l) * sx - 1, (n.y - t) * sy - 1, 2, 2, "#d6e9bb");
+    }
+    fill(mc, (shownX - l) * sx - 2, (shownY - t) * sy - 2, 4, 4, "#faf0b3");
     mc.strokeStyle = "#e2d2a9";
-    mc.lineWidth = 0.8;
-    mc.strokeRect((camX / world.width) * mini.width, (camY / world.height) * mini.height, (viewW / world.width) * mini.width, (viewH / world.height) * mini.height);
+    mc.lineWidth = .8;
+    mc.strokeRect((camX - l) * sx, (camY - t) * sy, viewW * sx, viewH * sy);
 }
 // UI imagery is generated pixel art; the canvas only places the image.
 const uiIconImages = {};
@@ -1191,7 +1571,13 @@ function nearestPoi() {
     if (!ready || zoneLoading || !world || !state)
         return undefined;
     let best, nearest = 34;
-    for (const p of world.pois) {
+    const { x, y } = state.player, [ox, oy] = activeOrigin();
+    const nearbyChunks = stream.visible([x + ox - 35, y + oy - 35, x + ox + 35, y + oy + 35]).map(e => stream.get(e)).filter((c) => !!c);
+    for (const p of planeRecords(nearbyChunks, stream.zones).filter(r => r.category === "pois" && r.zone_id === state.world_id).map(r => { const q = r.data; return { ...q, x: q.x - ox, y: q.y - oy }; })) {
+        if (state.exterior && p.kind === "gate" && stream.zones.some(z => z.zone_id === p.target_world))
+            continue;
+        if (!chunkReady(p.x + ox, p.y + oy))
+            continue;
         const d = dist(state.player.x, state.player.y, p.x, p.y);
         if (d <= nearest) {
             best = p;
@@ -1211,6 +1597,8 @@ function nearbyTarget() {
         ? { kind: "poi", object: poi }
         : undefined;
     for (const npc of state.npcs || []) {
+        if (npc.indoors || npc.carried_by || npcAgeGroup(npc) === "infant")
+            continue;
         const d = dist(state.player.x, state.player.y, npc.x, npc.y);
         if (d <= 34 && d < nearest) {
             result = { kind: "npc", object: npc };
@@ -1225,7 +1613,12 @@ const npcRole = {
     herbalist: "Hái dược",
     wanderer: "Lữ khách",
 };
-const roleName = (n) => npcRole[n.role] || n.role;
+const npcJobs = {
+    farmer: "Nông dân", cook: "Nấu ăn", smith: "Thợ rèn", blacksmith: "Thợ rèn",
+    merchant: "Thương nhân", apprentice: "Học nghề", student: "Trẻ đi học",
+    herbalist: "Hái dược", guard: "Hộ vệ", elder: "Trưởng lão", dependent: "Em bé",
+};
+const roleName = (n) => (n.job && npcJobs[n.job]) || npcRole[n.role] || n.role;
 const activities = {
     returning_home: "Đang về nhà",
     sleeping: "Đang ngủ",
@@ -1240,7 +1633,25 @@ const activities = {
     resting: "Đang nghỉ ngơi",
     blocked: "Đang tìm đường khác",
 };
-const npcActivity = (n) => activities[n.activity] || n.activity;
+const npcTasks = {
+    tending_crop: "Đang chăm ruộng", harvesting: "Đang thu hoạch",
+    transporting_crop: "Đang đưa thóc về chợ", cooking_meal: "Đang nấu ăn",
+    eating: "Đang dùng bữa", feeding: "Đang cho em bé ăn", playing: "Đang chơi",
+    learning: "Đang học", resting: "Đang nghỉ ngơi", guarding: "Đang canh gác",
+    tending_herbs: "Đang chăm dược liệu", cultivating: "Đang tu luyện",
+    traveling: "Đang đi đến nơi làm việc", waiting_food: "Đang chờ bữa",
+    waiting_market: "Đang đợi ở chợ", sleeping: "Đang ngủ",
+    visiting_market: "Đang ghé chợ", working: "Đang làm việc", dependent: "Đang được bế",
+    delivering_meals: "Đang mang thức ăn",
+};
+const npcActivity = (n) => {
+    const task = n.task === "traveling"
+        ? (activities[n.activity] || npcTasks.traveling)
+        : (n.task && npcTasks[n.task]);
+    const detail = task || activities[n.activity] || n.activity;
+    const carrying = (state.npcs ?? []).some(child => !child.indoors && child.carried_by === n.id && npcAgeGroup(child) === "infant");
+    return carrying && n.task !== "feeding" ? detail + " · Bế em bé" : detail;
+};
 function setMeter(id, v, max, t) {
     setWidth($(id), (v / max) * 100);
     setText($(id + "Text"), t);
@@ -1293,13 +1704,16 @@ function hud() {
     setMeter("stamina", p.stamina, 100, `${Math.floor(p.stamina)}/100`);
     setWidth($("cult"), (p.cultivation / state.breakthrough_need) * 100);
     setText($("cultText"), `${Math.floor(p.cultivation)}/${state.breakthrough_need}`);
-    setText($("cultState"), p.meditating
-        ? "Đang vận công · hấp thu linh khí"
-        : p.cultivation >= state.breakthrough_need
-            ? "Đã đủ tu vi · Có thể đột phá"
-            : "Chưa vận công");
+    setText($("cultState"), p.resting
+        ? "Đang nghỉ ngơi · hồi sinh lực"
+        : p.meditating
+            ? "Đang vận công · hấp thu linh khí"
+            : p.cultivation >= state.breakthrough_need
+                ? "Đã đủ tu vi · Có thể đột phá"
+                : "Chưa vận công");
     setText($("pillCount"), String(p.inventory.pill || 0));
-    setText($("pos"), `X ${Math.round(p.x)} · Y ${Math.round(p.y)}`);
+    const [px, py] = playerGlobal();
+    setText($("pos"), `X ${Math.round(px)} · Y ${Math.round(py)}`);
     if (state.world_hour !== undefined && state.world_day !== undefined) {
         const min = Math.floor(state.world_hour * 60) % 1440;
         const clock = `Ngày ${state.world_day} · ${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
@@ -1313,11 +1727,11 @@ function hud() {
     $("context").hidden = !target;
     const interactText = nearby?.kind === "npc"
         ? "Trò chuyện"
-        : nearby?.kind === "poi" &&
-            nearby.object.kind === "gate" &&
-            nearby.object.target_world
-            ? "Qua cổng"
-            : "Tương tác";
+        : nearby?.kind === "poi" && nearby.object.target_world
+            ? ({ gate: "Qua cổng", door: "Qua cửa", stairs_up: "Lên tầng", stairs_down: "Xuống tầng" }[nearby.object.kind] || "Tương tác")
+            : nearby?.kind === "poi" && nearby.object.kind === "rest"
+                ? (p.resting ? "Ngừng nghỉ" : "Nghỉ ngơi")
+                : "Tương tác";
     setText($("mobileInteract"), interactText);
     setAttr($("mobileInteract"), "aria-label", target ? `${interactText}: ${target.name}` : interactText);
     if (nearby?.kind === "npc") {
@@ -1376,8 +1790,9 @@ function updateWorldLabels() {
     setText($("zoneBadge"), world.name);
     $("zoneMini").textContent = world.name;
     $("zoneMini").title = world.name;
-    mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name}`);
-    document.title = `1W Alpha 0.5.0 · ${world.name}`;
+    mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name} · vùng chưa tải màu tối`);
+    mini.title = "Mở đại bản đồ; vùng chưa tải hiển thị màu tối";
+    document.title = `1W Alpha 0.6.0 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -1409,6 +1824,8 @@ async function getJson(path) {
 function beginZoneLoad() {
     zoneLoading = true;
     zoneEpoch++;
+    stream.abort();
+    releaseGround();
     $("zoneLoading").hidden = false;
     $("context").hidden = true;
     closePanel();
@@ -1420,20 +1837,8 @@ function beginZoneLoad() {
     touchAim.dx = 0;
     touchAim.dy = 1;
 }
-// The API has independent world/state endpoints. Pair by ID before drawing any
-// destination actors/coordinates. A concurrent native client changing zones
-// during the read is handled by rereading state, not by guessing the map.
-async function matchingWorld(s) {
-    for (let attempt = 0; attempt < 4; attempt++) {
-        if (!s.world_id)
-            throw new Error("State lacks world_id");
-        const w = await getJson("/api/world");
-        if (w.id === s.world_id)
-            return { w, s };
-        s = await getJson("/api/state");
-    }
-    throw new Error("Could not match current world and state");
-}
+// State.world_id is authoritative. Static visual metadata comes from the small
+// immutable manifest, not /api/world (which would send the entire zone).
 let zoneRetryTimer = 0;
 function scheduleZoneRecovery() {
     if (!zoneLoading || zoneRetryTimer)
@@ -1454,23 +1859,33 @@ function scheduleZoneRecovery() {
 async function setState(s) {
     if (s.time < latestTime && connected && !zoneLoading)
         return;
-    if (!world || world.id !== s.world_id || zoneLoading) {
+    const space = s.exterior?.space_id ?? s.world_id;
+    if (!world || stream.spaceId !== space || zoneLoading) {
         const previous = world?.id;
         if (!zoneLoading)
             beginZoneLoad();
         // While this awaits, rendering and new commands are paused; there is
         // never an intermediate frame using new world coordinates on the old map.
-        const match = await matchingWorld(s);
-        world = match.w;
-        s = match.s;
+        const loadingEpoch = zoneEpoch;
+        await stream.init();
+        if (loadingEpoch !== zoneEpoch)
+            return;
+        const zone = stream.manifest?.zones.find(z => z.zone_id === s.world_id);
+        if (!zone || !s.chunk_interest || s.chunk_interest.zone_id !== zone.zone_id || s.chunk_interest.chunk_px !== zone.chunk_px)
+            throw Error("Chunk metadata does not match authoritative state");
+        if ((zone.space_id ?? zone.zone_id) !== space || s.exterior && String(originOf(zone)) !== String(s.exterior.origin_px))
+            throw Error("Exterior transform mismatch");
+        stream.reset(zone.zone_id, zone.width_px, zone.height_px);
+        world = worldMeta(zone);
         state = s;
         latestTime = s.time;
-        shownX = s.player.x;
-        shownY = s.player.y;
+        [shownX, shownY] = playerGlobal(s);
         resize();
         centerWorldCamera();
         npcShown.clear();
-        drawGround();
+        npcAnimations.clear();
+        npcTalkUntil.clear();
+        stream.update(cameraRect(), s.chunk_interest);
         rebuildMiniBase();
         updateWorldLabels();
         zoneLoading = false;
@@ -1483,20 +1898,32 @@ async function setState(s) {
         }
     }
     else {
+        const ownerChanged = world.id !== s.world_id;
         latestTime = s.time;
         state = s;
+        if (ownerChanged) {
+            const zone = stream.manifest?.zones.find(z => z.zone_id === s.world_id);
+            if (!zone || s.exterior && String(originOf(zone)) !== String(s.exterior.origin_px))
+                throw Error("Missing or mismatched adjacent owner zone");
+            world = worldMeta(zone);
+            updateWorldLabels();
+            miniDirty = true;
+        }
     }
     markConnected();
 }
-// Serializing commands also keeps an old-zone movement or skill from racing
-// an interact packet. Commands queued for a previous zone are discarded.
+// Epoch only changes for a different physical space (interior/floor), not
+// an outdoor owner seam. Local-target actions queued for the old owner are
+// invalid after crossing; continuous direction input remains valid.
 let commandTail = Promise.resolve();
 function send(cmd, silent = false) {
     if (!ready || zoneLoading)
         return Promise.resolve(false);
-    const epoch = zoneEpoch;
+    const epoch = zoneEpoch, owner = state.world_id;
     const next = commandTail.then(async () => {
         if (epoch !== zoneEpoch || zoneLoading)
+            return false;
+        if (owner !== state.world_id && ["strike", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade"].includes(cmd.type))
             return false;
         // A map view only allows zero movement commands (also used to poll state).
         if (worldMapDialog.open &&
@@ -1547,12 +1974,24 @@ function setTouchAim(dx, dy) {
         touchAim.dy = dy / length;
     }
 }
-const inputVector = () => worldMapDialog.open
-    ? { dx: 0, dy: 0 }
-    : {
-        dx: (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0) + joystick.dx,
-        dy: (keys.has("s") ? 1 : 0) - (keys.has("w") ? 1 : 0) + joystick.dy,
-    };
+const inputVector = () => {
+    if (worldMapDialog.open)
+        return { dx: 0, dy: 0 };
+    const dx = (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0) + joystick.dx;
+    const dy = (keys.has("s") ? 1 : 0) - (keys.has("w") ? 1 : 0) + joystick.dy;
+    if (!state)
+        return { dx: 0, dy: 0 };
+    const [x, y] = playerGlobal();
+    if (!chunkReady(x, y))
+        return { dx: 0, dy: 0 };
+    const n = Math.hypot(dx, dy);
+    if (n > 0) {
+        const tx = x + dx / n * 24, ty = y + dy / n * 24;
+        if (stream.visible([tx, ty, tx + .01, ty + .01]).length && !chunkReady(tx, ty))
+            return { dx: 0, dy: 0 };
+    }
+    return { dx, dy };
+};
 async function sendInput() {
     if (!ready || zoneLoading)
         return;
@@ -1581,11 +2020,12 @@ setInterval(() => {
     prevVec = k;
 }, 85);
 function aimTarget() {
+    const [ox, oy] = activeOrigin();
     if (document.documentElement.dataset.control === "touch")
-        return { x: shownX + touchAim.dx * 90, y: shownY + touchAim.dy * 90 };
+        return { x: shownX + touchAim.dx * 90 - ox, y: shownY + touchAim.dy * 90 - oy };
     if (!mouse.x && !mouse.y)
-        return { x: shownX + 40, y: shownY };
-    return { x: camX + mouse.x, y: camY + mouse.y };
+        return { x: shownX + 40 - ox, y: shownY - oy };
+    return { x: camX + mouse.x - ox, y: camY + mouse.y - oy };
 }
 function useSkill(s) {
     if (!ready || zoneLoading)
@@ -1603,8 +2043,16 @@ function useSkill(s) {
         void send({ type: "strike", ...a });
     else if (["q", "e", "r", "x"].includes(s))
         void send({ type: "skill", slot: s, ...a });
-    else if (s === "dodge")
-        void send({ type: "dodge", ...inputVector() });
+    else if (s === "dodge") {
+        const v = inputVector(), n = Math.hypot(v.dx, v.dy);
+        const facing = state.player.facing;
+        const dx = n ? v.dx / n : facing === "left" ? -1 : facing === "right" ? 1 : 0;
+        const dy = n ? v.dy / n : facing === "up" ? -1 : facing === "down" ? 1 : 0;
+        const [px, py] = playerGlobal();
+        if (!chunkReady(px, py) || !chunkReady(px + dx * 40, py + dy * 40))
+            return;
+        void send({ type: "dodge", dx, dy });
+    }
     else if (s === "pill")
         void send({ type: "use_item", item: "pill" });
 }
@@ -1618,7 +2066,10 @@ async function interact() {
     }
     if (nearby.kind === "npc") {
         const npcId = nearby.object.id;
+        const talkZone = world.id;
         if (await send({ type: "talk_npc", npc_id: npcId })) {
+            if (world.id === talkZone)
+                npcTalkUntil.set(npcId, performance.now() + 1400);
             showToast(state.last_message);
             if ((state.npc_quests ?? []).some(quest => quest.npc_id === npcId && quest.status !== "completed")) {
                 guideNpc = npcId;

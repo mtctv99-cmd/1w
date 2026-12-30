@@ -263,6 +263,358 @@
       ],
       "anchor": "wrist pivot 8,32 per cel; +X is attack direction",
       "collision": "none; uses existing authoritative Rust strike event"
+    },
+    {
+      "file": "npc-animations/npc-villager.png",
+      "width": 384,
+      "height": 280,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 36,
+      "sha256": "572f57acb5225c6fd6ac27e4ff8369fec3f00a45e90bd01eb98d7fead64ef72a",
+      "role": "villager",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-herbalist.png",
+      "width": 384,
+      "height": 336,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 48,
+      "sha256": "61c3ecf88e8a7ed354997532af8c542260e3460665857577a2a62f67dbd0b3c6",
+      "role": "herbalist",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-guard.png",
+      "width": 384,
+      "height": 336,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 42,
+      "sha256": "f7b3b7a2bde2cbafbbaa5703225f1b68491870b23e0722361c0633e9a5e68795",
+      "role": "guard",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-wanderer.png",
+      "width": 384,
+      "height": 224,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 30,
+      "sha256": "735bc1362296a6bbe0b77b7e9c0a147b6d9f391864e6941199d0524adbad538b",
+      "role": "wanderer",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-adult-female-cook.png",
+      "width": 384,
+      "height": 224,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 30,
+      "sha256": "d60a489f3702f4a0b16851381dd3ffd5b25bd9e7ad49257f5b862604a352c79d",
+      "role": "adult-female-cook",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-child-female.png",
+      "width": 384,
+      "height": 224,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 30,
+      "sha256": "bd1df8cad2ea91dba6fd5941ef334b8d55ba5a6b7f69a00cf73f4cdbcee7657d",
+      "role": "child-female",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-elder-male.png",
+      "width": 384,
+      "height": 168,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 22,
+      "sha256": "d73e3f63c2b7d56a34acd891dff71c2ef88176c3bc06dff5abbb6ead06310dd5",
+      "role": "elder-male",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-youth-male-apprentice.png",
+      "width": 384,
+      "height": 224,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 30,
+      "sha256": "cb3bbc0ec60d4dfc3f25916747a84cc3dc7a127a22a905f75c5f39ab2457465e",
+      "role": "youth-male-apprentice",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "npc-animations/npc-infant-male.png",
+      "width": 384,
+      "height": 56,
+      "alpha": true,
+      "source": "ImageGen exact crop provenance: art/source/npc-family-animations/source/ + web/assets/npc-animations/manifest.json",
+      "anchor": "per cell [24,49]",
+      "frame_size": [
+        48,
+        56
+      ],
+      "frames": 4,
+      "sha256": "bf62d0970e383ac0a183e4480f608aae66db788238c4ba642a49a1526c09f5ec",
+      "role": "infant-male",
+      "collision": "none; Rust authoritative positions and collision"
+    },
+    {
+      "file": "interiors/interior-floor.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 16,
+        "y": 16
+      },
+      "sha256": "eba497c34efccdec664278c8ff3b2efd7a1448bff374700249cda0986ec4feb4",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-wall.png",
+      "width": 64,
+      "height": 48,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 48
+      },
+      "sha256": "1d344a43d38cd4cc79b7b7b517daaaf6fba32529a9dce2de53c4c7c1b52229c0",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-corner.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "sha256": "f5a55091cf754f6aeccf6419849b1c3adf858edaafceff6ee3519a5f8c3c211d",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-door-closed.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "sha256": "f6479c5873e0b5162a7936738037c828f2f1cacfcfe23f74936ea2e7b5ec9871",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-door-open.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "sha256": "eb1537a3d4f771a435d453a039b446705fdc78215dcca95b64a15c11c9bbb1c3",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-stairs-up.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 64
+      },
+      "sha256": "aabbb964ac9c100612c32680b461652ba5d8315c336b6257c1c1d67ca4115510",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-stairs-down.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 64
+      },
+      "sha256": "525b203b6dfdd010f556eba93aedfb84d47e02d7bc180fdf119b26dc2c0e7a12",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-bed.png",
+      "width": 48,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 64
+      },
+      "sha256": "ea137c0e23805680bc7e3ff33e58ea04820e3636a53ca5c23f1bf163b42f2b2e",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-cradle.png",
+      "width": 48,
+      "height": 40,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 40
+      },
+      "sha256": "30b4a4fe49341a17fb8878e360b9fde7ad2454f84eb6ebf83603fbd118bca304",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-table.png",
+      "width": 64,
+      "height": 56,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 56
+      },
+      "sha256": "9256e7dde78e2ae9fe3cf1fbf692539580edd94f902610f043ebdd967cda22a7",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-chair.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 16,
+        "y": 32
+      },
+      "sha256": "75faa9dc21573808ac8d319ea8057b30ed168cbfcf893497526c1ded3837a7e2",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-hearth.png",
+      "width": 64,
+      "height": 60,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "sha256": "6a6e83f863d6ef4e1319772e780ce1339670c7c91d914c89d36ed723fbd69a8e",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-shelf.png",
+      "width": 48,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 64
+      },
+      "sha256": "32a74960db2c827ad2566ceb2b4fd1e6d7318f0ee8981f31fd682a258bc4727c",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-chest.png",
+      "width": 48,
+      "height": 40,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 40
+      },
+      "sha256": "465349dc5d1c5fe1a3e19fddc11f4f5d8aed7b91de54b2f7c4efb1cf9e805f6a",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-utensils.png",
+      "width": 48,
+      "height": 36,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 24,
+        "y": 36
+      },
+      "sha256": "c6d09585ff7f28ff6fece49db43ec8fd2ae7c136552fb4262cc5017874346286",
+      "collision": "Rust scene geometry, not inferred from sprite"
+    },
+    {
+      "file": "interiors/interior-rug.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen; art/source/interiors + web/assets/interiors/manifest.json",
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "sha256": "79f7eef3aac006e066f5cd8d7e70731f4ff20d91e0057be81e2dedaadb045d6d",
+      "collision": "Rust scene geometry, not inferred from sprite"
     }
   ]
 }

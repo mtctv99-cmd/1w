@@ -69,7 +69,7 @@ game.cmd({type:'learn_skill',skill:'r'});
 game.cmd({type:'learn_skill',skill:'r'},false);
 game.cmd({type:'learn_skill',skill:'x'});
 assert.equal(game.state().player.spirit_stones,8);
-game.walk(519,281); game.walk(846,281);game.walk(846,184);
+game.walk(519,281); game.walk(959,281);game.walk(959,180);
 for(let i=0;i<6;i++){
   game.cmd({type:'interact'});
   game.cmd({type:'interact'},false);
@@ -77,29 +77,29 @@ for(let i=0;i<6;i++){
 }
 assert.equal(game.state().player.inventory.ore,6);
 assert.equal(game.state().player.profession_xp.mining,6);
-game.walk(846,281);game.walk(724,281);game.walk(724,250);
+game.walk(959,281);game.walk(855,281);game.walk(855,218);
 for(const weapon of ['blade','fan','seal']){
   game.cmd({type:'craft',recipe:weapon});
   assert.equal(game.state().player.weapons[weapon],1);
 }
 assert.equal(game.state().player.inventory.ore,0);
 assert.equal(game.state().player.profession_xp.smithing,9);
-game.walk(724,281);game.walk(730,335);
+game.walk(855,281);game.walk(775,360);
 for(const [weapon,fx] of [['blade','blade_slash'],['fan','fan_wave'],['seal','seal_strike'],['sword','slash']]){
   game.cmd({type:'equip_weapon',weapon});
-  game.cmd({type:'skill',slot:'q',x:751,y:335});
+  game.cmd({type:'skill',slot:'q',x:796,y:360});
   const state=game.state();
   assert(state.effects.some(e=>e.kind===fx));
   assert.equal(state.player.weapon_xp[weapon],3);
-  game.cmd({type:'skill',slot:'q',x:751,y:335},false);
+  game.cmd({type:'skill',slot:'q',x:796,y:360},false);
   game.wait(6);
 }
 // Finish while actually equipped with fan and validate universal skills not class-locked.
 game.cmd({type:'equip_weapon',weapon:'fan'});
-game.cmd({type:'skill',slot:'r',x:600,y:335});
+game.cmd({type:'skill',slot:'r',x:600,y:360});
 assert.equal(game.state().player.skill_mastery.r,3);
 assert.equal(game.state().cooldowns.burst,6);
-game.cmd({type:'skill',slot:'x',x:751,y:335});
+game.cmd({type:'skill',slot:'x',x:796,y:360});
 assert.equal(game.state().player.skill_mastery.x,3);
 assert.equal(game.state().player.cultivation,0);
 const save=game.save();
@@ -109,6 +109,6 @@ assert.equal(p.equipped_weapon,'fan');
 assert.deepEqual(p.weapons,save.player.weapons);
 assert.deepEqual(p.skill_mastery,save.player.skill_mastery);
 assert.deepEqual(p.profession_xp,save.player.profession_xp);
-game.cmd({type:'skill',slot:'r',x:751,y:335},false);
-game.cmd({type:'skill',slot:'x',x:751,y:335},false);
+game.cmd({type:'skill',slot:'r',x:796,y:360},false);
+game.cmd({type:'skill',slot:'x',x:796,y:360},false);
 console.log('PASS real Rust WASM commands: 4 weapons, acquisition, equip validation, 2 learned skills, costs/cooldowns, mastery and save/reload');

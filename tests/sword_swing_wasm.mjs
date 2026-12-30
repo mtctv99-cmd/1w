@@ -22,8 +22,8 @@ assert.equal(s.player.equipped_weapon, "sword");
 const initial = s.player, target = s.mobs.find(m => m.id === "dummy");
 assert(target);
 // Walk down the real town path until the stationary dummy is in melee range.
-for (let i = 0; i < 30 && Math.hypot(s.player.x - target.x, s.player.y - target.y) > 42; i++) {
-  cmd({type:"input", dx:1, dy:0});
+for (let i = 0; i < 60 && Math.hypot(s.player.x - target.x, s.player.y - target.y) > 42; i++) {
+  cmd({type:"input", dx:target.x-s.player.x, dy:target.y-s.player.y});
   e.web_tick(.1);
   s = state();
 }

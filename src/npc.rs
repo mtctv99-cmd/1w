@@ -1,6 +1,12 @@
 //! Data-driven resident simulation. Uses precisely the same collision query as
 //! players and MOBs. No LLM calls, client-trusted coordinates, or NPC loot.
 use super::World;
+#[path = "npc_life.rs"]
+mod life;
+pub use life::VillageLifeView;
+use life::{
+    AgeGroup, HouseholdDefinition, HouseholdView, Job, Profile, Sex, Task, VillageLifeSave,
+};
 use serde::{Deserialize, Serialize};
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap, VecDeque};
@@ -51,6 +57,8 @@ struct Definition {
     work: Anchor,
     market: Anchor,
     rest: Anchor,
+    food: Anchor,
+    life: Profile,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -59,6 +67,7 @@ enum Goal {
     Work,
     Market,
     Rest,
+    Meal,
 }
 impl Goal {
     fn anchor(self, def: &Definition) -> &Anchor {
@@ -67,6 +76,7 @@ impl Goal {
             Self::Work => &def.work,
             Self::Market => &def.market,
             Self::Rest => &def.rest,
+            Self::Meal => &def.food,
         }
     }
     fn activity(self, role: &str, moving: bool) -> &'static str {
@@ -82,6 +92,8 @@ impl Goal {
             (Self::Market, false, _) => "visiting_market",
             (Self::Rest, true, _) => "going_to_rest",
             (Self::Rest, false, _) => "resting",
+            (Self::Meal, true, _) => "going_to_market",
+            (Self::Meal, false, _) => "visiting_market",
         }
     }
 }
@@ -93,13 +105,29 @@ pub struct ResidentSave {
     energy: f32,
     #[serde(default)]
     goal: Option<Goal>,
+    #[serde(default = "initial_hunger")]
+    hunger: f32,
+    #[serde(default)]
+    carried_grain: u32,
+    #[serde(default)]
+    carried_meals: u32,
+    #[serde(default)]
+    task: Task,
+    #[serde(default)]
+    work_progress: f32,
 }
+fn initial_hunger() -> f32 {
+    30.
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct NpcSave {
     #[serde(default)]
     elapsed: f64,
     #[serde(default)]
     residents: BTreeMap<String, ResidentSave>,
+    #[serde(default)]
+    life: Option<VillageLifeSave>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -113,6 +141,18 @@ pub struct NpcView {
     pub activity: String,
     pub moving: bool,
     pub energy: f32,
+    pub hunger: f32,
+    pub age_years: u8,
+    pub age_group: AgeGroup,
+    pub sex: Sex,
+    pub job: Job,
+    pub task: Task,
+    pub household_id: String,
+    pub appearance_id: String,
+    pub carried_by: Option<String>,
+    pub indoors: bool,
+    pub carried_grain: u32,
+    pub carried_meals: u32,
 }
 
 #[derive(Debug)]
@@ -120,6 +160,7 @@ struct NavGrid {
     cols: usize,
     rows: usize,
     walkable: Vec<bool>,
+    walk_cost: Vec<u32>,
 }
 fn distance(a: Point, b: Point) -> f32 {
     (a[0] - b[0]).hypot(a[1] - b[1])
@@ -139,11 +180,18 @@ impl NavGrid {
             cols,
             rows,
             walkable: vec![],
+            walk_cost: vec![],
         };
         result.walkable = (0..cols * rows)
             .map(|i| {
                 let p = result.center(i);
                 !world.blocked(p[0], p[1])
+            })
+            .collect();
+        result.walk_cost = (0..cols * rows)
+            .map(|i| {
+                let p = result.center(i);
+                world.npc_walk_cost(p[0], p[1])
             })
             .collect();
         result
@@ -207,7 +255,7 @@ impl NavGrid {
         best.map(|(_, p)| p)
     }
     fn route(&self, world: &World, start: Point, goal: Point) -> Option<VecDeque<Point>> {
-        if segment_clear(world, start, goal) {
+        if world.design.is_none() && segment_clear(world, start, goal) {
             return Some(VecDeque::from([goal]));
         }
         let source = self.nearest(world, start)?;
@@ -246,6 +294,7 @@ impl NavGrid {
                     continue;
                 }
                 let j = ny as usize * self.cols + nx as usize;
+                let w: u32 = w * self.walk_cost[j];
                 if !self.walkable[j] || spent + w >= cost[j] {
                     continue;
                 }
@@ -278,7 +327,10 @@ impl NavGrid {
                 continue;
             }
             let mut best = i;
-            while best + 1 < reverse.len() && segment_clear(world, current, reverse[best + 1]) {
+            while world.design.is_none()
+                && best + 1 < reverse.len()
+                && segment_clear(world, current, reverse[best + 1])
+            {
                 best += 1;
             }
             simplified.push_back(reverse[best]);
@@ -300,6 +352,11 @@ struct Resident {
     route: VecDeque<Point>,
     retry: f32,
     activity: String,
+    hunger: f32,
+    carried_grain: u32,
+    carried_meals: u32,
+    task: Task,
+    work_progress: f32,
 }
 impl Resident {
     fn new(
@@ -332,6 +389,19 @@ impl Resident {
             route: VecDeque::new(),
             retry: 0.,
             activity: "resting".into(),
+            hunger: save
+                .map(|s| s.hunger)
+                .filter(|h| h.is_finite())
+                .unwrap_or_else(initial_hunger)
+                .clamp(0., 100.),
+            carried_grain: save.map_or(0, |s| s.carried_grain.min(2)),
+            carried_meals: save.map_or(0, |s| s.carried_meals.min(2)),
+            task: save.map_or(Task::Resting, |s| s.task),
+            work_progress: save
+                .map(|s| s.work_progress)
+                .filter(|p| p.is_finite())
+                .unwrap_or(0.)
+                .clamp(0., 5.),
         })
     }
     fn choose_goal(&self, hour: f32) -> Goal {
@@ -350,8 +420,205 @@ impl Resident {
             Goal::Rest
         }
     }
-    fn tick(&mut self, world: &World, grid: &NavGrid, hour: f32, dt: f32) {
-        let goal = self.choose_goal(hour);
+    fn choose_life_goal(&self, hour: f32, econ: &VillageLifeSave, dependent_hungry: bool) -> Goal {
+        let h = (hour + self.def.shift).rem_euclid(24.);
+        if self.carried_meals > 0 || !(6.0..21.5).contains(&h) {
+            return Goal::Home;
+        }
+        if self.hunger >= life::FOOD_HUNGER || dependent_hungry {
+            if econ.pantry(&self.def.life.household_id) > 0 {
+                return Goal::Home;
+            }
+            if econ.market_meals > 0 {
+                return Goal::Meal;
+            }
+        }
+        if self.energy < 25. || (self.goal == Some(Goal::Rest) && self.energy < 60.) {
+            return Goal::Rest;
+        }
+        match self.def.life.job {
+            Job::Farmer => {
+                if self.carried_grain >= 2 || (self.carried_grain > 0 && h >= 17.5) {
+                    Goal::Market
+                } else if h < 18. {
+                    Goal::Work
+                } else {
+                    Goal::Rest
+                }
+            }
+            Job::Cook => {
+                if h < 19.5 {
+                    Goal::Work
+                } else {
+                    Goal::Rest
+                }
+            }
+            Job::Student => {
+                if (7.0..11.0).contains(&h) || (13.0..16.0).contains(&h) {
+                    Goal::Work
+                } else {
+                    Goal::Rest
+                }
+            }
+            Job::Apprentice => {
+                if (7.0..18.0).contains(&h) {
+                    Goal::Work
+                } else {
+                    Goal::Rest
+                }
+            }
+            Job::Elder => {
+                if (8.0..12.0).contains(&h) {
+                    Goal::Work
+                } else {
+                    Goal::Rest
+                }
+            }
+            _ => self.choose_goal(hour),
+        }
+    }
+    fn arrived(&self) -> bool {
+        self.destination
+            .is_some_and(|p| distance(p, self.pos) <= 0.3)
+    }
+    fn set_task(&mut self, task: Task) {
+        if self.task != task {
+            self.task = task;
+            self.work_progress = 0.;
+        }
+    }
+    fn advance_task(&mut self, task: Task, dt: f32, seconds: f32) -> bool {
+        self.set_task(task);
+        self.work_progress += dt;
+        if dt > 0. && self.work_progress >= seconds {
+            self.work_progress -= seconds;
+            true
+        } else {
+            false
+        }
+    }
+    fn life_tick(&mut self, econ: &mut VillageLifeSave, dt: f32) {
+        if dt > 0. {
+            self.hunger = (self.hunger + 0.25 * dt).min(100.);
+        }
+        let goal = self.goal.unwrap_or(Goal::Rest);
+        if !self.arrived() {
+            self.set_task(if self.carried_meals > 0 {
+                Task::DeliveringMeals
+            } else if self.def.life.job == Job::Farmer
+                && self.carried_grain > 0
+                && goal == Goal::Market
+            {
+                Task::TransportingCrop
+            } else {
+                Task::Traveling
+            });
+            return;
+        }
+        let household = &self.def.life.household_id.clone();
+        if goal == Goal::Home {
+            if self.carried_meals > 0 && dt > 0. {
+                let room = life::PANTRY_MAX.saturating_sub(econ.pantry(household));
+                let sent = self.carried_meals.min(room);
+                *econ.pantries.entry(household.clone()).or_default() += sent;
+                self.carried_meals -= sent;
+                econ.meals_delivered += sent as u64;
+                self.set_task(Task::DeliveringMeals);
+                return;
+            }
+            if self.hunger >= 40. && econ.pantry(household) > 0 {
+                if dt > 0. && econ.eat_home(household) {
+                    self.hunger = (self.hunger - 60.).max(0.);
+                    self.energy = (self.energy + 10.).min(100.);
+                }
+                self.set_task(Task::Eating);
+            } else {
+                self.set_task(Task::Sleeping);
+            }
+            return;
+        }
+        if goal == Goal::Meal {
+            if self.hunger >= 40. && econ.market_meals > 0 {
+                if dt > 0. && econ.eat_market() {
+                    self.hunger = (self.hunger - 60.).max(0.);
+                    self.energy = (self.energy + 10.).min(100.);
+                }
+                self.set_task(Task::Eating);
+            } else {
+                self.set_task(Task::WaitingFood);
+            }
+            return;
+        }
+        if self.def.life.job == Job::Farmer && goal == Goal::Market {
+            let room = life::GRAIN_MAX.saturating_sub(econ.market_grain);
+            let sent = self.carried_grain.min(room);
+            if sent > 0 && dt > 0. {
+                self.carried_grain -= sent;
+                econ.market_grain += sent;
+                econ.grain_delivered += sent as u64;
+            }
+            self.set_task(if room == 0 {
+                Task::WaitingMarket
+            } else {
+                Task::TransportingCrop
+            });
+            return;
+        }
+        if goal == Goal::Work {
+            match self.def.life.job {
+                Job::Farmer => {
+                    if self.carried_grain < 2 && econ.crop_ready > 0 {
+                        if self.advance_task(Task::Harvesting, dt, 2.) {
+                            econ.crop_ready -= 1;
+                            self.carried_grain += 1;
+                            econ.grain_harvested += 1;
+                        }
+                    } else if econ.crop_ready < life::CROP_MAX && self.carried_grain < 2 {
+                        if self.advance_task(Task::TendingCrop, dt, 4.) {
+                            econ.crop_ready += 1;
+                            econ.crop_produced += 1;
+                        }
+                    } else {
+                        self.set_task(Task::Resting);
+                    }
+                }
+                Job::Cook => {
+                    if econ.pantry(household) < 2
+                        && econ.market_meals >= 4
+                        && self.carried_meals == 0
+                    {
+                        if dt > 0. {
+                            econ.market_meals -= 2;
+                            self.carried_meals = 2;
+                        }
+                        self.set_task(Task::DeliveringMeals);
+                    } else if econ.market_grain > 0 && econ.market_meals + 2 <= life::MEAL_MAX {
+                        if self.advance_task(Task::CookingMeal, dt, 3.) {
+                            econ.market_grain -= 1;
+                            econ.market_meals += 2;
+                            econ.grain_cooked += 1;
+                        }
+                    } else {
+                        self.set_task(Task::WaitingFood);
+                    }
+                }
+                Job::Student | Job::Apprentice => self.set_task(Task::Learning),
+                Job::Herbalist => self.set_task(Task::TendingHerbs),
+                Job::Guard => self.set_task(Task::Guarding),
+                Job::Elder => self.set_task(Task::Cultivating),
+                Job::Dependent => self.set_task(Task::Dependent),
+            }
+        } else if goal == Goal::Rest {
+            self.set_task(if self.def.life.job == Job::Student {
+                Task::Playing
+            } else {
+                Task::Resting
+            });
+        } else {
+            self.set_task(Task::VisitingMarket);
+        }
+    }
+    fn tick(&mut self, world: &World, grid: &NavGrid, goal: Goal, dt: f32) {
         self.retry = (self.retry - dt).max(0.);
         if self.goal != Some(goal) || (self.route.is_empty() && self.retry <= 0.) {
             let changed = self.goal != Some(goal);
@@ -367,6 +634,7 @@ impl Resident {
                 .unwrap_or_default();
             self.retry = if changed { 2. } else { 5. };
         }
+        let tick_start = self.pos;
         let mut budget = self.def.speed.clamp(10., 60.) * dt;
         let mut moved = false;
         while budget > 0.01 {
@@ -388,6 +656,11 @@ impl Resident {
             if !segment_clear(world, self.pos, p) {
                 self.route.clear();
                 self.retry = 0.;
+                break;
+            }
+            // A tick can cross several tight route corners. Keep the published
+            // interpolation segment collision-free as well as each internal step.
+            if moved && !segment_clear(world, tick_start, p) {
                 break;
             }
             self.pos = p;
@@ -413,6 +686,7 @@ impl Resident {
                 Goal::Rest => 3.,
                 Goal::Market => 0.9,
                 Goal::Work => -0.85,
+                Goal::Meal => 0.9,
             }
         };
         self.energy = (self.energy + rate * dt).clamp(0., 100.);
@@ -434,6 +708,18 @@ impl Resident {
             activity: self.activity.clone(),
             moving: !self.route.is_empty(),
             energy: self.energy,
+            hunger: self.hunger,
+            age_years: self.def.life.age_years,
+            age_group: self.def.life.age_group,
+            sex: self.def.life.sex,
+            job: self.def.life.job,
+            task: self.task,
+            household_id: self.def.life.household_id.clone(),
+            appearance_id: self.def.life.appearance_id.clone(),
+            carried_by: self.def.life.caregiver_id.clone(),
+            indoors: false,
+            carried_grain: self.carried_grain,
+            carried_meals: self.carried_meals,
         }
     }
 }
@@ -443,12 +729,60 @@ pub struct NpcSimulation {
     elapsed: f64,
     residents: BTreeMap<String, Resident>,
     grids: BTreeMap<String, NavGrid>,
+    household_defs: Vec<HouseholdDefinition>,
+    life: VillageLifeSave,
 }
 impl NpcSimulation {
     pub fn new(worlds: &BTreeMap<String, World>, saved: NpcSave) -> Self {
         let definitions: Vec<Definition> =
             serde_json::from_str(include_str!("../content/npcs.json"))
                 .expect("valid NPC schedule content");
+        let household_defs: Vec<HouseholdDefinition> =
+            serde_json::from_str(include_str!("../content/households.json"))
+                .expect("valid household content");
+        let mut members = std::collections::BTreeSet::new();
+        let mut households = std::collections::BTreeSet::new();
+        for h in &household_defs {
+            assert!(households.insert(&h.id), "duplicate household");
+            assert!(
+                worlds
+                    .get(&h.world_id)
+                    .is_some_and(|w| w.buildings.iter().any(|b| b.id == h.home_building_id)),
+                "household home must exist"
+            );
+            for id in &h.members {
+                assert!(
+                    members.insert(id),
+                    "resident belongs to exactly one household"
+                );
+                let d = definitions
+                    .iter()
+                    .find(|d| &d.id == id)
+                    .expect("registered household resident");
+                assert_eq!(d.life.household_id, h.id);
+                assert_eq!(d.world_id, h.world_id);
+                assert_eq!(
+                    d.home.building.as_deref(),
+                    Some(h.home_building_id.as_str())
+                );
+            }
+        }
+        assert_eq!(members.len(), definitions.len());
+        for d in &definitions {
+            if d.life.age_group == AgeGroup::Infant {
+                let caregiver = definitions
+                    .iter()
+                    .find(|c| Some(c.id.as_str()) == d.life.caregiver_id.as_deref())
+                    .expect("infant needs caregiver");
+                assert_eq!(caregiver.life.household_id, d.life.household_id);
+                assert_eq!(caregiver.life.age_group, AgeGroup::Adult);
+            } else {
+                assert!(d.life.caregiver_id.is_none());
+            }
+        }
+        let life = saved
+            .life
+            .unwrap_or_else(|| VillageLifeSave::new(&household_defs));
         let grids: BTreeMap<_, _> = worlds
             .iter()
             .map(|(id, w)| (id.clone(), NavGrid::new(w)))
@@ -471,6 +805,8 @@ impl NpcSimulation {
             },
             residents,
             grids,
+            household_defs,
+            life,
         };
         // Determine intended activities immediately, including after save restore.
         simulation.tick(worlds, 0.);
@@ -485,13 +821,114 @@ impl NpcSimulation {
     pub fn tick(&mut self, worlds: &BTreeMap<String, World>, dt: f32) {
         self.elapsed += dt as f64;
         let hour = self.hour();
+        let dependents: Vec<(String, String)> = self
+            .residents
+            .values()
+            .filter_map(|r| {
+                r.def
+                    .life
+                    .caregiver_id
+                    .as_ref()
+                    .map(|g| (r.def.id.clone(), g.clone()))
+            })
+            .collect();
+        let hungry_caregivers: std::collections::BTreeSet<String> = dependents
+            .iter()
+            .filter(|(d, _)| self.residents.get(d).is_some_and(|r| r.hunger >= 45.))
+            .map(|(_, g)| g.clone())
+            .collect();
         for resident in self.residents.values_mut() {
+            if resident.def.life.age_group == AgeGroup::Infant {
+                continue;
+            }
             if let (Some(world), Some(grid)) = (
                 worlds.get(&resident.def.world_id),
                 self.grids.get(&resident.def.world_id),
             ) {
-                resident.tick(world, grid, hour, dt);
+                let town = resident.def.world_id == super::TOWN_ID;
+                let goal = if town {
+                    resident.choose_life_goal(
+                        hour,
+                        &self.life,
+                        hungry_caregivers.contains(&resident.def.id),
+                    )
+                } else {
+                    resident.choose_goal(hour)
+                };
+                resident.tick(world, grid, goal, dt);
+                if town {
+                    resident.life_tick(&mut self.life, dt);
+                } else {
+                    resident.set_task(if !resident.arrived() {
+                        Task::Traveling
+                    } else {
+                        match goal {
+                            Goal::Home => Task::Sleeping,
+                            Goal::Rest => Task::Resting,
+                            Goal::Market | Goal::Meal => Task::VisitingMarket,
+                            Goal::Work => {
+                                if resident.def.life.job == Job::Guard {
+                                    Task::Guarding
+                                } else {
+                                    Task::TendingHerbs
+                                }
+                            }
+                        }
+                    });
+                }
             }
+        }
+        // Dependents are not independent route agents; location is the actual
+        // caregiver position. Meal consumption uses the same household ledger.
+        for (id, caregiver_id) in dependents {
+            let caregiver = &self.residents[&caregiver_id];
+            let pos = caregiver.pos;
+            let facing = caregiver.facing.clone();
+            let household = caregiver.def.life.household_id.clone();
+            let arrived = caregiver.arrived();
+            let goal = caregiver.goal;
+            let child = self.residents.get_mut(&id).expect("registered dependent");
+            child.pos = pos;
+            child.facing = facing;
+            child.route.clear();
+            child.goal = None;
+            child.activity = "dependent".into();
+            child.set_task(Task::Dependent);
+            if dt > 0. {
+                child.hunger = (child.hunger + 0.20 * dt).min(100.);
+            }
+            let feed = dt > 0.
+                && arrived
+                && child.hunger >= 45.
+                && match goal {
+                    Some(Goal::Home) => self.life.eat_home(&household),
+                    Some(Goal::Meal) => self.life.eat_market(),
+                    _ => false,
+                };
+            if feed {
+                child.hunger = (child.hunger - 60.).max(0.);
+                self.residents
+                    .get_mut(&caregiver_id)
+                    .unwrap()
+                    .set_task(Task::Feeding);
+            }
+        }
+    }
+    pub fn life_view(&self) -> VillageLifeView {
+        VillageLifeView {
+            economy: self.life.clone(),
+            households: self
+                .household_defs
+                .iter()
+                .map(|h| HouseholdView {
+                    id: h.id.clone(),
+                    world_id: h.world_id.clone(),
+                    home_building_id: h.home_building_id.clone(),
+                    members: h.members.clone(),
+                    pantry_meals: self.life.pantry(&h.id),
+                })
+                .collect(),
+            crop_lot_id: "farm_paddy_a",
         }
     }
     pub fn snapshot(&self, world_id: &str) -> Vec<NpcView> {
@@ -515,10 +952,16 @@ impl NpcSimulation {
                             y: n.pos[1],
                             energy: n.energy,
                             goal: n.goal,
+                            hunger: n.hunger,
+                            carried_grain: n.carried_grain,
+                            carried_meals: n.carried_meals,
+                            task: n.task,
+                            work_progress: n.work_progress,
                         },
                     )
                 })
                 .collect(),
+            life: Some(self.life.clone()),
         }
     }
     pub(super) fn identity(&self, id: &str) -> Option<(&str, &str)> {
@@ -546,6 +989,7 @@ impl NpcSimulation {
         self.require_near(world_id, player, id)?;
         let npc = &self.residents[id];
         let activity = match npc.activity.as_str() {
+            "dependent" => "đang được người thân chăm sóc",
             "returning_home" => "đang về nhà",
             "sleeping" => "đang nghỉ tại nhà",
             "going_to_work" => "đang đến chỗ làm",
@@ -576,7 +1020,7 @@ mod tests {
         let field = World::load_id(FIELD_ID).unwrap();
         let baseline = g.npc_sim.snapshot(TOWN_ID);
         let field_baseline = g.npc_sim.snapshot(FIELD_ID);
-        assert_eq!(baseline.len(), 4);
+        assert_eq!(baseline.len(), 8);
         assert_eq!(field_baseline.len(), 2);
         let mut observed_activities = BTreeMap::<String, usize>::new();
         // Check every tick for a full game day, incl. NPCs in inactive zone.
@@ -615,6 +1059,42 @@ mod tests {
         assert!(observed_activities.contains_key("visiting_market"));
         assert!(observed_activities.contains_key("sleeping"));
         assert!(observed_activities.contains_key("resting"));
+    }
+
+    #[test]
+    fn household_economy_is_actual_bounded_and_persistent() {
+        let mut game=Game::new(World::load(),None);
+        let initial=game.snapshot().village_life.economy;
+        let initial_grain=initial.crop_ready as u64+initial.market_grain as u64;
+        let initial_meals=initial.market_meals as u64+initial.pantries.values().map(|&v|v as u64).sum::<u64>();
+        let mut seen=std::collections::BTreeSet::new();
+        for _ in 0..2500 {
+            game.tick(0.2);
+            let s=game.snapshot();
+            let life=&s.village_life.economy;
+            let residents=&s.npcs;
+            let infant=residents.iter().find(|n|n.id=="town_chau_nam").unwrap();
+            let caregiver=residents.iter().find(|n|n.id=="town_moc_nhi").unwrap();
+            assert_eq!((infant.x,infant.y),(caregiver.x,caregiver.y));
+            assert_eq!(infant.carried_by.as_deref(),Some(caregiver.id.as_str()));
+            let carried_grain=residents.iter().map(|n|n.carried_grain as u64).sum::<u64>();
+            let carried_meals=residents.iter().map(|n|n.carried_meals as u64).sum::<u64>();
+            assert_eq!(life.crop_ready as u64+life.market_grain as u64+carried_grain+life.grain_cooked,initial_grain+life.crop_produced);
+            assert_eq!(life.market_meals as u64+carried_meals+life.pantries.values().map(|&v|v as u64).sum::<u64>()+life.meals_eaten,initial_meals+life.grain_cooked*2);
+            assert!(life.crop_ready<=life::CROP_MAX && life.market_grain<=life::GRAIN_MAX && life.market_meals<=life::MEAL_MAX);
+            for n in residents {assert!(n.hunger>=0.&&n.hunger<=100.);seen.insert(format!("{:?}",n.task));}
+        }
+        let before=game.snapshot();
+        let e=&before.village_life.economy;
+        eprintln!("Life after real day cycles: harvest {}, delivered {}, cooked {}, eaten {}, grown {}, tasks {:?}",e.grain_harvested,e.grain_delivered,e.grain_cooked,e.meals_eaten,e.crop_produced,seen);
+        assert!(e.crop_produced>0 && e.grain_harvested>0 && e.grain_delivered>0 && e.grain_cooked>0 && e.meals_eaten>0);
+        assert!(seen.contains("Learning") && seen.contains("Playing"));
+        let save:SaveData=serde_json::from_str(&serde_json::to_string(&game.save_data()).unwrap()).unwrap();
+        let after=Game::new(World::load(),Some(save)).snapshot();
+        assert_eq!(serde_json::to_value(&after.village_life).unwrap(),serde_json::to_value(&before.village_life).unwrap());
+        for (a,b) in before.npcs.iter().zip(after.npcs) {
+            assert_eq!((a.hunger,a.carried_grain,a.carried_meals),(b.hunger,b.carried_grain,b.carried_meals));
+        }
     }
 
     #[test]

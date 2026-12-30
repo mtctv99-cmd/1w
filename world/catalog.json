@@ -12,13 +12,146 @@
     "hai_lam_quoc": "Hải Lam Quốc"
   },
   "zones": [
-    {"id": "thanh_khe_thon", "content_file": "town.json", "status": "active", "location_id": "thanh_khe_thon"},
-    {"id": "thanh_khe_ngoai_vuc", "content_file": "field.json", "status": "active", "location_id": null, "parent_location_id": "thanh_khe_thon"}
+    {
+      "id": "thanh_khe_thon",
+      "content_file": "town.json",
+      "status": "active",
+      "location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "thanh_khe_ngoai_vuc",
+      "content_file": "field.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        1024,
+        -135
+      ]
+    },
+    {
+      "id": "thanh_khe_tea_ground",
+      "content_file": "thanh_khe_tea_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "tea",
+      "floor": 0
+    },
+    {
+      "id": "thanh_khe_tea_second",
+      "content_file": "thanh_khe_tea_second.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "tea",
+      "floor": 1
+    },
+    {
+      "id": "thanh_khe_tea_attic",
+      "content_file": "thanh_khe_tea_attic.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "tea",
+      "floor": 2
+    },
+    {
+      "id": "thanh_khe_home_d_ground",
+      "content_file": "thanh_khe_home_d_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "home_d",
+      "floor": 0
+    }
   ],
   "links": [
-    {"id": "thanh_khe_east", "status": "active", "ends": [
-      {"zone_id": "thanh_khe_thon", "poi_id": "world_gate"},
-      {"zone_id": "thanh_khe_ngoai_vuc", "poi_id": "field_west_gate"}
-    ]}
+    {
+      "id": "thanh_khe_east",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "world_gate"
+        },
+        {
+          "zone_id": "thanh_khe_ngoai_vuc",
+          "poi_id": "field_west_gate"
+        }
+      ],
+      "travel_mode": "walk_seam",
+      "global_seam_x": 1024,
+      "corridor_y": [
+        266,
+        296
+      ]
+    },
+    {
+      "id": "tea_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "tea_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_tea_ground",
+          "poi_id": "tea_exit"
+        }
+      ]
+    },
+    {
+      "id": "tea_stairs_ground_second",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tea_ground",
+          "poi_id": "tea_stair_up"
+        },
+        {
+          "zone_id": "thanh_khe_tea_second",
+          "poi_id": "tea_stair_down"
+        }
+      ]
+    },
+    {
+      "id": "tea_stairs_second_attic",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tea_second",
+          "poi_id": "tea_stair_attic"
+        },
+        {
+          "zone_id": "thanh_khe_tea_attic",
+          "poi_id": "tea_attic_down"
+        }
+      ]
+    },
+    {
+      "id": "home_d_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "home_d_entrance"
+        },
+        {
+          "zone_id": "thanh_khe_home_d_ground",
+          "poi_id": "home_exit"
+        }
+      ]
+    }
   ]
 }

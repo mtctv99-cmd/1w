@@ -58,11 +58,13 @@ const GEO = (() => {
     return focusCamera(c,p,separation>0?Math.max(minZoom,minPixels/(separation*c.fitScale)):minZoom);
   };
   const wheelFactor=(delta,mode,height)=>Math.exp(clamp(-delta*(mode===1?16:mode===2?height:1)*.002,-1.5,1.5));
-  const extra=CATALOG.zones.filter(z=>!z.location_id).map(z=>({
+  // Interior floors are playable spaces within a building, never independent macro landmarks.
+  const macroZones=CATALOG.zones.filter(z=>z.kind!=="interior"&&!z.interior&&z.floor==null);
+  const extra=macroZones.filter(z=>!z.location_id).map(z=>({
     id:z.id,name:z.name,region_id:z.region_id,type:'field',world_position:z.macro_position,
     content_status:z.status==='active'?'playable':'planned',parent_id:z.parent_location_id
   }));
-  const activeIds=new Set(CATALOG.zones.filter(z=>z.status==='active').map(z=>z.location_id||z.id));
+  const activeIds=new Set(macroZones.filter(z=>z.status==='active').map(z=>z.location_id||z.id));
   const locations=[...WORLD.locations,...extra];
   const active = locations.filter(l=>activeIds.has(l.id));
   return {polygonContains,landContains,regionAt,bounds,dimensions,worldCenter,canonicalLand,locations,active,project,unproject,toMini,fromMini,MAX_ZOOM,viewBounds,cameraView,clampCamera,makeCamera,resizeCamera,zoomCamera,panCamera,focusCamera,focusClosePair,wheelFactor};

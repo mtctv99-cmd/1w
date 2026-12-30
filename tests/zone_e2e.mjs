@@ -126,6 +126,23 @@ async function worldState(id){
 }
 const report=(label, details='')=>console.log(`PASS ${mode} ${label}${details?' — '+details:''}`);
 
+async function moveGlobal(target,tolerance=6){
+  let state=await engine.state(),best=Infinity,stuck=0;
+  for(let attempt=0;attempt<300;attempt++){
+    const [x,y]=state.exterior.player_global,d=Math.hypot(target.x-x,target.y-y);
+    if(d<=tolerance)break;
+    if(d<best-1){best=d;stuck=0;}else if(++stuck>30)throw Error("seam movement blocked");
+    await ok({type:"input",dx:(target.x-x)/d,dy:(target.y-y)/d});
+    await engine.tick(.1);
+    const next=await engine.state();
+    assert(Math.hypot(next.exterior.player_global[0]-x,next.exterior.player_global[1]-y)<35,"no teleport crossing outdoor map");
+    state=next;
+  }
+  await stop();state=await engine.state();
+  approx(point(...state.exterior.player_global),target,tolerance+6,"global exterior target");
+  return state;
+}
+
 async function scenario(){
   let {world,state}=await worldState(TOWN);
   approx(state.player,point(...world.spawn),2,'fresh character spawn');
@@ -136,13 +153,11 @@ async function scenario(){
   assert.equal((await engine.world()).id,TOWN);
   report('remote interaction rejected');
   await route([[519,281],[700,281],[910,281],[985,281]]);
-  const enter=await ok({type:'interact'});
+  assert(!(await engine.cmd({type:'interact'})).ok,"gate F disallowed for continuous outdoors");
+  const enter=await moveGlobal(point(1096,281),6);
   assert.equal(enter.world_id,FIELD);
   ({world,state}=await worldState(FIELD));
-  approx(state.player,point(...world.spawn),6,'field gate spawn');
-  const firstSpawn=point(state.player.x,state.player.y);
-  await engine.tick(.3);
-  approx((await engine.state()).player,firstSpawn,4,'gate transition resets movement');
+  approx(state.player,point(72,416),8,'walk reached field position');
   report('real zone travel',`${TOWN} → ${FIELD} (${world.width}×${world.height})`);
   const herb=world.pois.find(p=>p.kind==='herb' && p.x<300);
   assert(herb,'field has western herb resource');
@@ -164,8 +179,8 @@ async function scenario(){
   report('save and reload actual engine',`field position (${state.player.x.toFixed(1)},${state.player.y.toFixed(1)}), herb retained`);
   // Leave and immediately re-enter; short western loop should not exhaust an 18s cooldown.
   await route([[160,416],[72,416],[43,416]]);
-  await ok({type:'interact'});({state}=await worldState(TOWN));
-  await moveTo(point(985,281),10);await ok({type:'interact'});({state}=await worldState(FIELD));
+  await moveGlobal(point(985,281));({state}=await worldState(TOWN));
+  await moveGlobal(point(1096,281));({state}=await worldState(FIELD));
   await route([[160,416]]);
   await moveTo(herb,20);
   state=await engine.state();
@@ -204,8 +219,8 @@ async function scenario(){
   report('real boar combat and loot',`sword XP ${xp} → ${state.player.sword_xp}; tu vi ${cult.toFixed(2)} unchanged`);
   const progress={herb:state.player.inventory.herb,ore:state.player.inventory.ore,xp:state.player.sword_xp,cult};
   await route([[560,416],[420,416],[224,416],[72,416],[43,416]]);
-  await ok({type:'interact'});({state}=await worldState(TOWN));
-  approx(state.player,point(955,281),6,'return spawn');
+  await moveGlobal(point(955,281));({state}=await worldState(TOWN));
+  approx(state.player,point(955,281),8,'walk return');
   assert.deepEqual({herb:state.player.inventory.herb,ore:state.player.inventory.ore,xp:state.player.sword_xp,cult:state.player.cultivation},progress,'zone transfer persists progression');
   report('return to village with progression retained');
 }

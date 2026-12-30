@@ -51,10 +51,10 @@ async function open(file, save = "") {
 const old = await open(previous);
 assert(old.state().mobs.some(mob => mob.kind === "boar"), "prior runtime has the retired town threat");
 assert(!old.world().buildings.some(building => building.id === "home_c"));
-old.walk(519,281); old.walk(252,281); old.walk(252,115);
+old.walk(519,281); old.walk(264,281); old.walk(264,83);
 old.cmd({type:"save"});
 const actualSave = old.save();
-assert(Math.hypot(actualSave.player.x - 252, actualSave.player.y - 115) < 2);
+assert(Math.hypot(actualSave.player.x - 264, actualSave.player.y - 83) < 2);
 const current = await open(next, JSON.stringify(actualSave));
 const world = current.world(), initial = current.state();
 assert.equal(world.id, "thanh_khe_thon");

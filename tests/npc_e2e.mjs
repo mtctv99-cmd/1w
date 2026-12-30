@@ -34,7 +34,7 @@ async function wasmTest(){
    oldSave=JSON.stringify(o.save()); console.log('Previous actual WASM generated a save.');
  }
  const e=await openWasm(wasm,oldSave);
- let s=e.state();assert.equal(s.npcs.length,4);assert.equal(s.world_hour,6);
+ let s=e.state();assert.equal(s.npcs.length,8);assert.equal(s.world_hour,6);
  const start=s.npcs.map(n=>({...n}));
  assert.equal(e.cmd({type:'talk_npc',npc_id:'field_ly_ve'}).ok,false);
  e.tick(4);
@@ -73,7 +73,7 @@ async function nativeTest(){
  async function state(){return await (await fetch(base+'/api/state')).json()}
  async function command(cmd){return await (await fetch(base+'/api/command',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(cmd)})).json()}
  try{
-   await start();let s=await state();assert.equal(s.npcs.length,4);
+   await start();let s=await state();assert.equal(s.npcs.length,8);
    const initial=s.npcs;
    assert.equal((await command({type:'talk_npc',npc_id:'field_ly_ve'})).ok,false);
    await sleep(2000);s=await state();

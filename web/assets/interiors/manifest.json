@@ -1,0 +1,446 @@
+{
+  "source": "source/interior-atlas.png",
+  "generator": "OpenAI ImageGen transparent atlas based on existing village generated prop sheet; crop and nearest-neighbor downsampling only",
+  "notes": "Visual sizes/pivots are sprite-local. Collider is x,y,w,h in world px relative to bottom-center pivot. Closed doors block; open doors and stair transitions remain passable; actual game state controls interactions. Floor repeat tile is fully opaque; rug uses centered ground pivot. Corner sprite shows a right-hand turn; optionally mirror horizontally.",
+  "assets": [
+    {
+      "id": "interior-floor",
+      "file": "interior-floor.png",
+      "worldWidth": 32,
+      "worldHeight": 32,
+      "layer": "ground",
+      "pivot": {
+        "x": 16,
+        "y": 16
+      },
+      "suggestedColliderRelativeToPivot": null,
+      "triggerPassable": false,
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        60,
+        73,
+        260,
+        274
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-wall",
+      "file": "interior-wall.png",
+      "worldWidth": 64,
+      "worldHeight": 48,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 48
+      },
+      "suggestedColliderRelativeToPivot": [
+        -32,
+        -10,
+        64,
+        12
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        35,
+        76,
+        285,
+        271
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-corner",
+      "file": "interior-corner.png",
+      "worldWidth": 48,
+      "worldHeight": 48,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 48
+      },
+      "suggestedColliderRelativeToPivot": [
+        -24,
+        -10,
+        48,
+        12
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        48,
+        51,
+        236,
+        278
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-door-closed",
+      "file": "interior-door-closed.png",
+      "worldWidth": 48,
+      "worldHeight": 48,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 48
+      },
+      "suggestedColliderRelativeToPivot": [
+        -24,
+        -8,
+        48,
+        10
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        3,
+        0
+      ],
+      "sourceCrop": [
+        42,
+        62,
+        274,
+        284
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-door-open",
+      "file": "interior-door-open.png",
+      "worldWidth": 48,
+      "worldHeight": 48,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 48
+      },
+      "suggestedColliderRelativeToPivot": null,
+      "triggerPassable": true,
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        44,
+        52,
+        274,
+        286
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-stairs-up",
+      "file": "interior-stairs-up.png",
+      "worldWidth": 64,
+      "worldHeight": 64,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 64
+      },
+      "suggestedColliderRelativeToPivot": null,
+      "triggerPassable": true,
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        52,
+        46,
+        264,
+        286
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-stairs-down",
+      "file": "interior-stairs-down.png",
+      "worldWidth": 64,
+      "worldHeight": 64,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 64
+      },
+      "suggestedColliderRelativeToPivot": null,
+      "triggerPassable": true,
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceCrop": [
+        33,
+        76,
+        282,
+        282
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-bed",
+      "file": "interior-bed.png",
+      "worldWidth": 48,
+      "worldHeight": 64,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 64
+      },
+      "suggestedColliderRelativeToPivot": [
+        -20,
+        -50,
+        40,
+        48
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        3,
+        1
+      ],
+      "sourceCrop": [
+        64,
+        61,
+        254,
+        287
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-cradle",
+      "file": "interior-cradle.png",
+      "worldWidth": 48,
+      "worldHeight": 40,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 40
+      },
+      "suggestedColliderRelativeToPivot": [
+        -19,
+        -23,
+        38,
+        21
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        0,
+        2
+      ],
+      "sourceCrop": [
+        46,
+        73,
+        268,
+        257
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-table",
+      "file": "interior-table.png",
+      "worldWidth": 64,
+      "worldHeight": 56,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 56
+      },
+      "suggestedColliderRelativeToPivot": [
+        -28,
+        -35,
+        56,
+        34
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        1,
+        2
+      ],
+      "sourceCrop": [
+        49,
+        62,
+        269,
+        260
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-chair",
+      "file": "interior-chair.png",
+      "worldWidth": 32,
+      "worldHeight": 32,
+      "layer": "prop",
+      "pivot": {
+        "x": 16,
+        "y": 32
+      },
+      "suggestedColliderRelativeToPivot": [
+        -13,
+        -17,
+        26,
+        16
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        2,
+        2
+      ],
+      "sourceCrop": [
+        79,
+        97,
+        234,
+        233
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-hearth",
+      "file": "interior-hearth.png",
+      "worldWidth": 64,
+      "worldHeight": 60,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 60
+      },
+      "suggestedColliderRelativeToPivot": [
+        -28,
+        -33,
+        56,
+        32
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        3,
+        2
+      ],
+      "sourceCrop": [
+        42,
+        42,
+        279,
+        264
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-shelf",
+      "file": "interior-shelf.png",
+      "worldWidth": 48,
+      "worldHeight": 64,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 64
+      },
+      "suggestedColliderRelativeToPivot": [
+        -21,
+        -18,
+        42,
+        18
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        0,
+        3
+      ],
+      "sourceCrop": [
+        45,
+        27,
+        271,
+        275
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-chest",
+      "file": "interior-chest.png",
+      "worldWidth": 48,
+      "worldHeight": 40,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 40
+      },
+      "suggestedColliderRelativeToPivot": [
+        -21,
+        -25,
+        42,
+        24
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        1,
+        3
+      ],
+      "sourceCrop": [
+        56,
+        85,
+        263,
+        247
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-utensils",
+      "file": "interior-utensils.png",
+      "worldWidth": 48,
+      "worldHeight": 36,
+      "layer": "prop",
+      "pivot": {
+        "x": 24,
+        "y": 36
+      },
+      "suggestedColliderRelativeToPivot": [
+        -19,
+        -17,
+        38,
+        16
+      ],
+      "triggerPassable": false,
+      "sourceCell": [
+        2,
+        3
+      ],
+      "sourceCrop": [
+        41,
+        85,
+        272,
+        247
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "interior-rug",
+      "file": "interior-rug.png",
+      "worldWidth": 64,
+      "worldHeight": 64,
+      "layer": "ground",
+      "pivot": {
+        "x": 32,
+        "y": 32
+      },
+      "suggestedColliderRelativeToPivot": null,
+      "triggerPassable": false,
+      "sourceCell": [
+        3,
+        3
+      ],
+      "sourceCrop": [
+        56,
+        64,
+        258,
+        248
+      ],
+      "mode": "RGBA"
+    }
+  ]
+}

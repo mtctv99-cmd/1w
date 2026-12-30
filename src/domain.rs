@@ -6,6 +6,10 @@ mod npc;
 mod npc_quests;
 #[path = "world_registry.rs"]
 mod world_registry;
+#[path = "chunks.rs"]
+mod chunks;
+#[path="exterior.rs"]
+mod exterior;
 use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 
 pub const MAX_HP: f32 = 100.0;
@@ -70,6 +74,63 @@ pub struct Decor {
     pub x: f32,
     pub y: f32,
     pub radius: f32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub art_width: Option<f32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub block_size: Option<[f32;2]>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VillageRoad {
+    pub id: String,
+    pub width: f32,
+    pub kind: String,
+    pub points: Vec<[f32; 2]>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VillageLot {
+    pub id: String,
+    pub bounds: [f32; 4],
+    pub kind: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface: Option<String>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VillageDistrict {
+    pub id: String,
+    pub name: String,
+    pub bounds: [f32; 4],
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RiverSource {
+    pub id: String,
+    pub bounds: [f32; 4],
+    pub flow: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VillageRiverBasin {
+    pub macro_basin: String, pub width: f32, pub outflow: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VillageTerrain {
+    pub river_source: RiverSource,
+    pub west_river: VillageRiverBasin,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VillageDesign {
+    pub status: String,
+    pub layout_revision: String,
+    pub road_graph: Vec<VillageRoad>,
+    pub terrain: VillageTerrain,
+    pub lots: Vec<VillageLot>,
+    pub districts: Vec<VillageDistrict>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InteriorFloor {
+    pub parent_zone_id: String,
+    pub building_id: String,
+    pub floor: u8,
+    pub floor_bounds: [f32; 4],
+    pub access: String,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct World {
@@ -88,6 +149,10 @@ pub struct World {
     pub props: Vec<Decor>,
     pub pois: Vec<Poi>,
     pub mobs: Vec<MobDef>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub design: Option<VillageDesign>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub interior: Option<InteriorFloor>,
 }
 impl World {
     pub fn load() -> Self {
@@ -112,6 +177,15 @@ impl World {
         {
             return true;
         }
+        if let Some(floor) = &self.interior {
+            let [fx,fy,fw,fh] = floor.floor_bounds;
+            if x-r < fx || x+r > fx+fw || y-r < fy || y+r > fy+fh { return true; }
+        }
+        self.blocked_geometry(x,y)
+    }
+    pub(super) fn blocked_geometry(&self,x:f32,y:f32)->bool {
+        let r=5.;
+        if !x.is_finite() || !y.is_finite(){return true}
         if x + r > self.river.x
             && x - r < self.river.x + self.river.width
             && !self
@@ -136,7 +210,24 @@ impl World {
             || self
                 .props
                 .iter()
-                .any(|p| p.radius > 0. && distance(x, y, p.x, p.y) < p.radius + 3.)
+                .any(|p| {
+                    if let Some([w,h]) = p.block_size {
+                        (x-p.x).abs() < w/2. + r && (y-p.y).abs() < h/2. + r
+                    } else {
+                        p.radius > 0. && distance(x, y, p.x, p.y) < p.radius + 3.
+                    }
+                })
+    }
+    pub fn npc_walk_cost(&self, x: f32, y: f32) -> u32 {
+        let Some(design) = &self.design else { return 1; };
+        if self.paths.iter().any(|p| x >= p.x && x <= p.x+p.w && y >= p.y && y <= p.y+p.h) {
+            return 1;
+        }
+        if design.lots.iter().any(|p| {
+            let [lx,ly,lw,lh] = p.bounds;
+            matches!(p.kind.as_str(), "crop" | "orchard" | "ridge") && x >= lx && x <= lx+lw && y >= ly && y <= ly+lh
+        }) { return 6; }
+        3
     }
     pub fn nearby(&self, x: f32, y: f32, kind: Option<&str>, range: f32) -> Option<&Poi> {
         self.pois
@@ -296,6 +387,8 @@ pub struct Player {
     #[serde(default)]
     pub profession_xp: BTreeMap<String, u32>,
     pub meditating: bool,
+    #[serde(default)]
+    pub resting: bool,
     pub alive: bool,
 }
 impl Player {
@@ -323,6 +416,7 @@ impl Player {
             skill_mastery: BTreeMap::new(),
             profession_xp: BTreeMap::new(),
             meditating: false,
+            resting: false,
             alive: true,
         }
     }
@@ -500,7 +594,7 @@ impl ZoneState {
                 fresh.hp = finite(prior.hp).clamp(0., def.max_hp);
                 fresh.respawn = finite(prior.respawn).clamp(0., 9.);
                 fresh.attack_cd = finite(prior.attack_cd).clamp(0., 1.2);
-                if !world.blocked(prior.x, prior.y) {
+                if def.kind != "dummy" && !world.blocked(prior.x, prior.y) {
                     fresh.x = prior.x;
                     fresh.y = prior.y;
                 }
@@ -542,7 +636,10 @@ impl ZoneState {
 #[derive(Debug, Clone, Serialize)]
 pub struct State {
     pub world_id: String,
+    pub chunk_interest: chunks::ChunkInterest,
+    pub exterior:Option<exterior::ExteriorView>,
     pub npcs: Vec<npc::NpcView>,
+    pub village_life: npc::VillageLifeView,
     pub npc_quests: Vec<NpcQuestView>,
     pub world_hour: f32,
     pub world_day: u32,
@@ -686,9 +783,13 @@ impl Game {
             g.player = s.player;
             g.player.restore_equipment();
             g.player.meditating = false;
+            g.player.resting = false;
             g.logs = s.logs;
             g.next_id = s.next_id.max(1);
-            if s.world_id != g.world.id || g.world.blocked(g.player.x, g.player.y) {
+            let local_valid=if let Some((space,_))=exterior::origin(&g.world.id) {
+                exterior::to_global(&g.world.id,[g.player.x,g.player.y]).and_then(|p|exterior::locate(&g.worlds,space,p)).is_some_and(|(id,_)|id==g.world.id)
+            } else { !g.world.blocked(g.player.x,g.player.y) };
+            if s.world_id != g.world.id || !local_valid {
                 [g.player.x, g.player.y] = g.world.spawn;
             }
             let active = ZoneState::restore(&g.world, s.zone_states.remove(&g.world.id));
@@ -726,9 +827,21 @@ impl Game {
         g
     }
     pub fn snapshot(&self) -> State {
+        let speed = if self.player.alive && self.input_age < 0.35 {
+            92. + self.player.realm as f32 * 7.
+        } else {
+            0.
+        };
         State {
             world_id: self.world.id.clone(),
+            exterior:self.exterior_view(),
+            chunk_interest: chunks::interest(
+                &self.world,
+                [self.player.x,self.player.y],
+                [self.movement.0 * speed,self.movement.1 * speed],
+            ),
             npcs: self.npc_sim.snapshot(&self.world.id),
+            village_life:self.npc_sim.life_view(),
             npc_quests: self
                 .quests
                 .snapshot(&self.npc_sim, &self.world.id, &self.player),
@@ -769,6 +882,9 @@ impl Game {
     }
     fn enter_world(&mut self, target_id: &str, spawn: [f32; 2]) -> Result<(), String> {
         let target = self.worlds.get(target_id).ok_or("Vùng đất chưa mở.")?;
+        if target.interior.as_ref().is_some_and(|f| f.access != "public_demo") {
+            return Err("Chưa có quyền vào nhà này.".into());
+        }
         if target.blocked(spawn[0], spawn[1]) {
             return Err("Lối vào vùng đất không hợp lệ.".into());
         }
@@ -789,6 +905,7 @@ impl Game {
         }
         [self.player.x, self.player.y] = spawn;
         self.player.meditating = false;
+        self.player.resting = false;
         self.movement = (0., 0.);
         self.input_age = 1.;
         self.effects.clear();
@@ -824,16 +941,52 @@ impl Game {
     fn cd(&self, k: &str) -> bool {
         self.cooldowns.get(k).copied().unwrap_or(0.) > 0.
     }
+    fn exterior_view(&self)->Option<exterior::ExteriorView> {
+        let (space,origin)=exterior::origin(&self.world.id)?;
+        let global=exterior::to_global(&self.world.id,[self.player.x,self.player.y])?;
+        let visible_zones=world_registry::EXTERIOR_ZONES.iter().filter(|(_,s,_)|*s==space).filter_map(|(id,_,o)| {
+            let w=self.worlds.get(*id)?;
+            let (mobs,resource_timers)=if self.world.id==*id {
+                (self.mobs.clone(),self.resource_timers.clone())
+            } else if let Some(state)=self.inactive_zones.get(*id) {
+                (state.mobs.clone(),state.resource_timers.clone())
+            } else { (w.mobs.iter().map(Mob::new).collect(),BTreeMap::new()) };
+            Some(exterior::ExteriorZoneView{zone_id:(*id).to_owned(),origin_px:*o,npcs:self.npc_sim.snapshot(id),mobs,resource_timers})
+        }).collect();
+        Some(exterior::ExteriorView{space_id:space.to_owned(),origin_px:origin,player_global:global,visible_zones})
+    }
+    fn try_exterior_step(&mut self,space:&str,global:[f32;2])->bool {
+        let Some((target_id,local))=exterior::locate(&self.worlds,space,global) else{return false};
+        if target_id!=self.world.id {
+            let target=self.worlds[target_id].clone();
+            let old_origin=exterior::origin(&self.world.id).unwrap().1;
+            let new_origin=exterior::origin(target_id).unwrap().1;
+            let current=ZoneState{mobs:std::mem::take(&mut self.mobs),resource_timers:std::mem::take(&mut self.resource_timers)};
+            self.inactive_zones.insert(self.world.id.clone(),current);
+            let next=self.inactive_zones.remove(target_id).unwrap_or_else(||ZoneState::fresh(&target));
+            self.mobs=next.mobs;self.resource_timers=next.resource_timers;
+            self.world=target;
+            // Existing casts retain global position across a seamless zone handoff.
+            for e in &mut self.effects {e.x+=old_origin[0]-new_origin[0];e.y+=old_origin[1]-new_origin[1];e.tx+=old_origin[0]-new_origin[0];e.ty+=old_origin[1]-new_origin[1];}
+        }
+        [self.player.x,self.player.y]=local;
+        true
+    }
     fn move_player(&mut self, dx: f32, dy: f32) {
         let n = (dx.abs().max(dy.abs()) / 3.).ceil().clamp(1., 24.) as u32;
+        if let Some((space,_))=exterior::origin(&self.world.id) {
+            for _ in 0..n {
+                let p=exterior::to_global(&self.world.id,[self.player.x,self.player.y]).unwrap();
+                self.try_exterior_step(space,[p[0]+dx/n as f32,p[1]]);
+                let p=exterior::to_global(&self.world.id,[self.player.x,self.player.y]).unwrap();
+                self.try_exterior_step(space,[p[0],p[1]+dy/n as f32]);
+            }
+            return;
+        }
         for _ in 0..n {
             let (x, y) = (self.player.x + dx / n as f32, self.player.y + dy / n as f32);
-            if !self.world.blocked(x, self.player.y) {
-                self.player.x = x
-            }
-            if !self.world.blocked(self.player.x, y) {
-                self.player.y = y
-            }
+            if !self.world.blocked(x, self.player.y) {self.player.x=x;}
+            if !self.world.blocked(self.player.x,y){self.player.y=y;}
         }
     }
     pub fn tick(&mut self, dt: f32) {
@@ -862,11 +1015,18 @@ impl Game {
         if self.player.alive {
             if self.input_age < 0.35 && (self.movement.0 != 0. || self.movement.1 != 0.) {
                 self.player.meditating = false;
+                self.player.resting = false;
                 self.player.facing = dir(self.movement.0, self.movement.1);
                 let sp = 92. + self.player.realm as f32 * 7.;
                 self.move_player(self.movement.0 * dt * sp, self.movement.1 * dt * sp)
             }
-            if self.player.meditating {
+            if self.player.resting && self.world.nearby(self.player.x,self.player.y,Some("rest"),34.).is_none() {
+                self.player.resting = false;
+            }
+            if self.player.resting {
+                self.player.qi=(self.player.qi+8.*dt).min(MAX_QI);
+                self.player.hp=(self.player.hp+5.*dt).min(MAX_HP);
+            } else if self.player.meditating {
                 let bonus = if self
                     .world
                     .nearby(self.player.x, self.player.y, Some("altar"), 55.)
@@ -923,6 +1083,7 @@ impl Game {
                 self.guard_mastery_awarded = true;
             }
             self.player.meditating = false;
+            self.player.resting = false;
             self.player.hp = (self.player.hp - hurt).max(0.);
             let (x, y) = hurt_pos.unwrap();
             self.effect("hurt", [x, y, px, py], hurt, 0.65);
@@ -945,15 +1106,18 @@ impl Game {
                 self.input_age = 0.;
                 if self.movement != (0., 0.) {
                     self.player.meditating = false;
+                    self.player.resting = false;
                 }
                 Ok(())
             }
             Command::Strike { x, y } => {
+                self.player.resting = false;
                 let spec = AttackSpec::weapon_attack(&self.player.equipped_weapon, false)
                     .ok_or("Vũ khí đang trang bị không hợp lệ.")?;
                 self.attack(spec, x, y)
             }
             Command::Skill { slot, x, y } => {
+                self.player.resting = false;
                 if !self.player.learned_skills.contains(&slot) {
                     return Err("Chưa học kỹ năng này.".into());
                 }
@@ -1005,6 +1169,7 @@ impl Game {
                 }
                 let (x, y) = (self.player.x, self.player.y);
                 self.player.stamina -= 20.;
+                self.player.resting = false;
                 self.player.meditating = false;
                 self.cooldowns.insert("dodge".into(), 0.8);
                 self.move_player(dx * 38., dy * 38.);
@@ -1012,6 +1177,7 @@ impl Game {
                 Ok(())
             }
             Command::Meditate { active } => {
+                self.player.resting = false;
                 self.player.meditating = active;
                 if active {
                     self.movement = (0., 0.);
@@ -1028,6 +1194,7 @@ impl Game {
                 if self.player.cultivation + 0.001 < self.player.breakthrough_need() {
                     return Err("Tu vi chưa đủ để đột phá.".into());
                 }
+                self.player.resting = false;
                 self.player.realm += 1;
                 self.player.cultivation = 0.;
                 self.player.meditating = false;
@@ -1201,12 +1368,22 @@ impl Game {
             "altar" => self.command(Command::Meditate {
                 active: !self.player.meditating,
             }),
-            "gate" => {
+            "rest" => {
+                if self.world.interior.is_none() {return Err("Không có giường nghỉ tại đây.".into());}
+                self.player.resting = !self.player.resting;
+                self.player.meditating = false;
+                self.movement = (0.,0.);
+                self.input_age = 1.;
+                self.note(if self.player.resting {"Bắt đầu nghỉ ngơi; phục hồi sinh lực và linh lực, không tăng tu vi."} else {"Kết thúc nghỉ ngơi."},"world");
+                Ok(())
+            }
+            "gate" | "door" | "stairs_up" | "stairs_down" => {
                 if !world_registry::ACTIVE_GATES.contains(&(self.world.id.as_str(), p.id.as_str()))
                 {
                     return Err("Lối đi chưa mở.".into());
                 }
                 let target_id = p.target_world.as_deref().ok_or("Vùng đất chưa mở.")?;
+                if exterior::is_seam(&self.world.id,target_id) {return Err("Đường nối ngoại cảnh: hãy đi bộ tiếp, không cần tương tác.".into());}
                 let spawn = p
                     .target_spawn
                     .ok_or("Lối vào vùng đất chưa được thiết lập.")?;
@@ -1404,12 +1581,112 @@ impl Game {
 mod tests {
     use super::*;
     #[test]
+    fn interior_door_stairs_bed_trade_and_save_roundtrip() {
+        let mut g=Game::new(World::load(),None);
+        let inventory=g.player.inventory.clone();
+        assert!(g.command(Command::Interact).is_err());
+        walk_to(&mut g,519.,281.);walk_to(&mut g,504.,281.);walk_to(&mut g,504.,198.);
+        g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,"thanh_khe_tea_ground");
+        assert_eq!(g.world.interior.as_ref().unwrap().floor,0);
+        assert_eq!([g.player.x,g.player.y],[160.,192.]);
+        assert_eq!(g.player.inventory,inventory);
+        let stones=g.player.spirit_stones;
+        walk_to(&mut g,160.,106.);walk_to(&mut g,65.,105.);
+        g.command(Command::Trade{action:"buy_pill".into()}).unwrap();
+        assert!(g.player.spirit_stones<stones);
+        walk_to(&mut g,160.,106.);walk_to(&mut g,264.,106.);
+        g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,"thanh_khe_tea_second");
+        assert_eq!(g.world.interior.as_ref().unwrap().floor,1);
+        assert!(g.world.blocked(8.,72.)); // wall
+        assert!(g.world.blocked(186.,174.)); // furniture
+        walk_to(&mut g,186.,137.);
+        g.command(Command::Skill{slot:"e".into(),x:186.,y:137.}).unwrap();
+        let qi=g.player.qi;let cultivation=g.player.cultivation;
+        g.command(Command::Interact).unwrap();
+        assert!(g.player.resting);
+        g.tick(0.2);
+        assert!(g.player.qi>qi);
+        assert_eq!(g.player.cultivation,cultivation);
+        let life_before=serde_json::to_value(g.snapshot().village_life).unwrap();
+        let save=g.save_data();
+        let mut g=Game::new(World::load(),Some(serde_json::from_slice(&serde_json::to_vec(&save).unwrap()).unwrap()));
+        assert_eq!(serde_json::to_value(g.snapshot().village_life).unwrap(),life_before);
+        assert_eq!(g.world.id,"thanh_khe_tea_second");
+        assert_eq!(g.player.inventory,save.player.inventory);
+        assert_eq!([g.player.x,g.player.y],[save.player.x,save.player.y]);
+        assert!(!g.player.resting);
+        walk_to(&mut g,52.,137.);walk_to(&mut g,52.,90.);
+        g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,"thanh_khe_tea_attic");
+        assert_eq!(g.world.interior.as_ref().unwrap().floor,2);
+        walk_to(&mut g,202.,90.);g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,"thanh_khe_tea_second");
+        walk_to(&mut g,202.,130.);walk_to(&mut g,202.,90.);g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,"thanh_khe_tea_ground");
+        walk_to(&mut g,160.,106.);walk_to(&mut g,160.,231.);g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,TOWN_ID);
+        assert_eq!([g.player.x,g.player.y],[472.,218.]);
+        walk_to(&mut g,472.,281.);walk_to(&mut g,272.,281.);walk_to(&mut g,272.,240.);
+        g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,"thanh_khe_home_d_ground");
+        walk_to(&mut g,42.,125.);g.command(Command::Interact).unwrap();
+        assert!(g.player.resting);
+        walk_to(&mut g,96.,130.);assert!(!g.player.resting);
+        walk_to(&mut g,96.,169.);g.command(Command::Interact).unwrap();
+        assert_eq!(g.world.id,TOWN_ID);
+        assert_eq!([g.player.x,g.player.y],[272.,275.]);
+    }
+    #[test]
+    fn village_planned_roads_and_doors_clear_real_colliders() {
+        let world = World::load();
+        let design = world.design.as_ref().expect("planned village data");
+        assert_eq!(world.macro_position,[6300,4100]);
+        assert_eq!(design.road_graph.len(),19);
+        for road in &design.road_graph {
+            for pair in road.points.windows(2) {
+                let [a,b] = pair[0];
+                let [c,d] = pair[1];
+                let n = (distance(a,b,c,d)/2.).ceil().max(1.) as usize;
+                for i in 0..=n {
+                    let t=i as f32/n as f32;
+                    let (x,y)=(a+(c-a)*t,b+(d-b)*t);
+                    assert!(!world.blocked(x,y),"road {} blocked at {x},{y}",road.id);
+                }
+            }
+        }
+        let mut seen = vec![false; (world.width/4.) as usize*(world.height/4.) as usize];
+        let cols=(world.width/4.) as usize; let rows=(world.height/4.) as usize;
+        let spawn=(world.spawn[1]/4.).round() as usize*cols+(world.spawn[0]/4.).round() as usize;
+        let mut q=std::collections::VecDeque::from([spawn]); seen[spawn]=true;
+        while let Some(i)=q.pop_front() {
+            let (x,y)=((i%cols) as i32,(i/cols) as i32);
+            for (dx,dy) in [(-1,0),(1,0),(0,-1),(0,1)] {
+                let (a,b)=(x+dx,y+dy);
+                if a<0 || b<0 || a>=cols as i32 || b>=rows as i32 {continue;}
+                let j=b as usize*cols+a as usize;
+                if !seen[j] && !world.blocked(a as f32*4.,b as f32*4.) &&
+                    !world.blocked((a+x) as f32*2.,(b+y) as f32*2.) {
+                    seen[j]=true;q.push_back(j);
+                }
+            }
+        }
+        let near=|x:f32,y:f32,r:f32| seen.iter().enumerate().any(|(i,ok)| *ok && distance(x,y,(i%cols) as f32*4.,(i/cols) as f32*4.)<=r);
+        for b in &world.buildings {
+            assert!(near(b.x+b.w/2., b.y+b.h+18.,8.), "door {} unreachable",b.id);
+        }
+        for p in &world.pois {
+            assert!(!world.blocked(p.x,p.y)&&near(p.x,p.y,16.),"POI {} unreachable",p.id);
+        }
+    }
+    #[test]
     fn cultivation_only_from_meditation() {
         let mut g = Game::new(World::load(), None);
-        g.player.x = 730.;
-        g.player.y = 335.;
+        g.player.x = 775.;
+        g.player.y = 360.;
         let initial = g.player.cultivation;
-        g.command(Command::Strike { x: 751., y: 335. }).unwrap();
+        g.command(Command::Strike { x: 796., y: 360. }).unwrap();
         assert!(g.player.sword_xp > 0);
         assert_eq!(g.player.cultivation, initial);
         g.command(Command::Meditate { active: true }).unwrap();
@@ -1444,8 +1721,8 @@ mod tests {
             })
             .is_err()
         );
-        g.player.x = 485.;
-        g.player.y = 221.;
+        g.player.x = 640.;
+        g.player.y = 227.;
         g.command(Command::Craft {
             recipe: "pill".into(),
         })
@@ -1462,8 +1739,8 @@ mod tests {
     #[test]
     fn resource_respawn_prevents_dupe() {
         let mut g = Game::new(World::load(), None);
-        g.player.x = 360.;
-        g.player.y = 535.;
+        g.player.x = 400.;
+        g.player.y = 520.;
         g.command(Command::Interact).unwrap();
         assert!(g.command(Command::Interact).is_err());
         assert_eq!(g.player.inventory["herb"], 1)
@@ -1506,52 +1783,60 @@ mod tests {
         walk_to(g, 990., 281.);
     }
 
+    fn walk_global(g:&mut Game,x:f32,y:f32) {
+        for _ in 0..1500 {
+            let p=g.snapshot().exterior.unwrap().player_global;
+            let (dx,dy)=(x-p[0],y-p[1]);let d=dx.hypot(dy);
+            if d<0.2 {g.command(Command::Input{dx:0.,dy:0.}).unwrap();return;}
+            g.command(Command::Input{dx,dy}).unwrap();
+            let speed=92.+g.player.realm as f32*7.;
+            g.tick((d/speed).min(0.1));
+        }
+        panic!("stuck crossing seamless outdoors to ({x},{y})")
+    }
+    fn enter_field_by_walk(g:&mut Game){walk_global(g,1096.,281.);assert_eq!(g.world.id,FIELD_ID);}
+    fn enter_town_by_walk(g:&mut Game){walk_global(g,955.,281.);assert_eq!(g.world.id,TOWN_ID);}
+
     #[test]
-    fn real_map_gate_roundtrip_preserves_player_and_resets_motion() {
-        let mut g = Game::new(World::load(), None);
+    fn seamless_exterior_roundtrip_preserves_coordinates_motion_and_save() {
+        let mut g=Game::new(World::load(),None);
         assert!(g.command(Command::Interact).is_err());
-        assert_eq!(g.world.id, TOWN_ID);
         reach_town_gate(&mut g);
-        g.command(Command::Meditate { active: true }).unwrap();
+        assert!(g.command(Command::Interact).is_err(),"F is not an exterior transition");
+        g.command(Command::Meditate{active:true}).unwrap();
         g.tick(0.2);
-        let before = g.player.cultivation;
-        let stones = g.player.spirit_stones;
-        let items = g.player.inventory.clone();
-        let gate = g
-            .world
-            .nearby(g.player.x, g.player.y, Some("gate"), 34.)
-            .unwrap();
-        let expected_spawn = gate.target_spawn.unwrap();
-        g.command(Command::Interact).unwrap();
-        assert_eq!(g.snapshot().world_id, FIELD_ID);
-        assert_eq!([g.player.x, g.player.y], expected_spawn);
-        assert_eq!(g.player.cultivation, before);
-        assert!(!g.player.meditating);
-        assert_eq!(g.player.spirit_stones, stones);
-        assert_eq!(g.player.inventory, items);
-        assert!(g.effects.is_empty());
-        assert!(!g.world.blocked(g.player.x, g.player.y));
+        let before=g.player.cultivation;let items=g.player.inventory.clone();let stones=g.player.spirit_stones;
+        walk_global(&mut g,1018.,281.);
+        g.command(Command::Input{dx:1.,dy:0.}).unwrap();
+        g.tick(8./92.);
+        let crossed=g.snapshot();
+        assert_eq!(crossed.world_id,FIELD_ID);
+        assert!((crossed.exterior.as_ref().unwrap().player_global[0]-1026.).abs()<0.25);
+        assert!((g.player.y-416.).abs()<0.05);
+        assert_eq!(g.movement,(1.,0.));
+        assert!(g.input_age < 0.35);
+        // Near seam, local x <5 is valid because continuous geometry straddles both maps.
+        let restored=Game::new(World::load(),Some(g.save_data())).snapshot();
+        assert_eq!(restored.world_id,FIELD_ID);
+        assert_eq!(restored.exterior.as_ref().unwrap().player_global,crossed.exterior.as_ref().unwrap().player_global);
+        let x=crossed.exterior.unwrap().player_global[0];
         g.tick(0.1);
-        assert_eq!([g.player.x, g.player.y], expected_spawn);
-        let return_gate = g
-            .world
-            .pois
-            .iter()
-            .find(|p| p.target_world.as_deref() == Some(TOWN_ID))
-            .unwrap()
-            .clone();
-        walk_to(&mut g, return_gate.x + 10., return_gate.y);
-        g.command(Command::Interact).unwrap();
-        assert_eq!(g.snapshot().world_id, TOWN_ID);
-        assert_eq!([g.player.x, g.player.y], return_gate.target_spawn.unwrap());
-        assert_eq!(g.player.cultivation, before);
+        assert!((g.snapshot().exterior.unwrap().player_global[0]-x-9.2).abs()<0.1,"input must survive crossing");
+        enter_town_by_walk(&mut g);
+        assert_eq!(g.player.cultivation,before);
+        assert_eq!(g.player.inventory,items);assert_eq!(g.player.spirit_stones,stones);
+        assert!(!g.player.meditating);
+        walk_to(&mut g,990.,320.);
+        for _ in 0..10 {g.command(Command::Input{dx:1.,dy:0.}).unwrap();g.tick(0.1);}
+        assert_eq!(g.world.id,TOWN_ID,"off-road seam must not cross");
+        assert!(g.player.x<=1019.01);
     }
 
     #[test]
     fn world_save_preserves_resource_cooldown_and_old_save_migrates() {
         let mut g = Game::new(World::load(), None);
         reach_town_gate(&mut g);
-        g.command(Command::Interact).unwrap();
+        enter_field_by_walk(&mut g);
         let node = g
             .world
             .pois
@@ -1586,7 +1871,7 @@ mod tests {
         walk_to(&mut restored, 72., node.y);
         walk_to(&mut restored, 72., return_gate.y);
         walk_to(&mut restored, return_gate.x + 10., return_gate.y);
-        restored.command(Command::Interact).unwrap();
+        enter_town_by_walk(&mut restored);
         assert_eq!(restored.world.id, TOWN_ID);
         assert!(!restored.resource_timers.contains_key(&node.id));
         let remaining = restored.inactive_zones[FIELD_ID].resource_timers[&node.id];
@@ -1603,7 +1888,7 @@ mod tests {
             .unwrap()
             .clone();
         walk_to(&mut restored, town_gate.x - 10., town_gate.y);
-        restored.command(Command::Interact).unwrap();
+        enter_field_by_walk(&mut restored);
         assert!(restored.resource_timers[&node.id] > 0.);
         let start_x = restored.player.x;
         walk_to(&mut restored, start_x, node.y);
@@ -1631,7 +1916,7 @@ mod tests {
         assert_eq!(g.world.id, TOWN_ID);
         assert_eq!([g.player.x, g.player.y], before);
         reach_town_gate(&mut g);
-        g.command(Command::Interact).unwrap();
+        enter_field_by_walk(&mut g);
         assert_eq!(g.world.id, FIELD_ID);
         // Cross the real bridge and let a wild creature attack until the player falls.
         walk_to(&mut g, 660., 416.);
@@ -1654,7 +1939,7 @@ mod tests {
     fn inactive_zone_mob_respawn_and_save() {
         let mut g = Game::new(World::load(), None);
         reach_town_gate(&mut g);
-        g.command(Command::Interact).unwrap();
+        enter_field_by_walk(&mut g);
         // Combat in the field uses the same commands as the web and native clients.
         walk_to(&mut g, 630., 416.);
         let id = g.mobs.iter().find(|m| m.kind == "boar").unwrap().id.clone();
@@ -1692,7 +1977,7 @@ mod tests {
             .unwrap()
             .clone();
         walk_to(&mut g, return_gate.x + 10., return_gate.y);
-        g.command(Command::Interact).unwrap();
+        enter_town_by_walk(&mut g);
         let mut restored = Game::new(World::load(), Some(g.save_data()));
         assert_eq!(
             restored.inactive_zones[FIELD_ID]
@@ -1743,8 +2028,8 @@ mod tests {
             .is_err()
         );
         walk_to(&mut g, 519., 281.);
-        walk_to(&mut g, 846., 281.);
-        walk_to(&mut g, 846., 184.);
+        walk_to(&mut g, 959., 281.);
+        walk_to(&mut g, 959., 180.);
         // Legitimate mining (actual production node, repeated regrowth) supplies ore.
         for _ in 0..6 {
             g.command(Command::Interact).unwrap();
@@ -1753,9 +2038,9 @@ mod tests {
         }
         assert_eq!(g.player.inventory["ore"], 6);
         assert_eq!(g.player.profession_xp["mining"], 6);
-        walk_to(&mut g, 846., 281.);
-        walk_to(&mut g, 724., 281.);
-        walk_to(&mut g, 724., 250.);
+        walk_to(&mut g, 959., 281.);
+        walk_to(&mut g, 855., 281.);
+        walk_to(&mut g, 855., 218.);
         for weapon in ["blade", "fan", "seal"] {
             g.command(Command::Craft {
                 recipe: weapon.into(),
@@ -1774,8 +2059,8 @@ mod tests {
         );
         assert_eq!(g.player.profession_xp["smithing"], 9);
         // Real dummy can be attacked with every acquired weapon.
-        walk_to(&mut g, 724., 281.);
-        walk_to(&mut g, 730., 335.);
+        walk_to(&mut g, 855., 281.);
+        walk_to(&mut g, 775., 360.);
         let before = g.player.cultivation;
         for (weapon, effect) in [
             ("blade", "blade_slash"),
@@ -1790,8 +2075,8 @@ mod tests {
             assert_eq!(g.player.equipped_weapon, weapon);
             g.command(Command::Skill {
                 slot: "q".into(),
-                x: 751.,
-                y: 335.,
+                x: 796.,
+                y: 360.,
             })
             .unwrap();
             assert!(g.effects.iter().any(|fx| fx.kind == effect));
@@ -1799,8 +2084,8 @@ mod tests {
             assert!(
                 g.command(Command::Skill {
                     slot: "q".into(),
-                    x: 751.,
-                    y: 335.
+                    x: 796.,
+                    y: 360.
                 })
                 .is_err()
             );
@@ -1852,15 +2137,15 @@ mod tests {
         assert_eq!(g.player.spirit_stones, stones - 4);
         assert_eq!(g.player.realm, 0); // No realm/class gate.
         walk_to(&mut g, 519., 281.);
-        walk_to(&mut g, 730., 281.);
-        walk_to(&mut g, 730., 335.);
+        walk_to(&mut g, 775., 281.);
+        walk_to(&mut g, 775., 360.);
         let hp = g.mobs.iter().find(|m| m.kind == "dummy").unwrap().hp;
         let qi = g.player.qi;
         // Aim away from dummy: R is radial and still hits.
         g.command(Command::Skill {
             slot: "r".into(),
             x: 600.,
-            y: 335.,
+            y: 360.,
         })
         .unwrap();
         assert_eq!(g.player.qi, qi - 22.);
@@ -1875,7 +2160,7 @@ mod tests {
             g.command(Command::Skill {
                 slot: "r".into(),
                 x: 600.,
-                y: 335.
+                y: 360.
             })
             .is_err()
         );
@@ -1885,7 +2170,7 @@ mod tests {
                 .command(Command::Skill {
                     slot: "r".into(),
                     x: 600.,
-                    y: 335.
+                    y: 360.
                 })
                 .is_err()
         );
@@ -1894,7 +2179,7 @@ mod tests {
             .command(Command::Skill {
                 slot: "x".into(),
                 x: 600.,
-                y: 335.,
+                y: 360.,
             })
             .unwrap();
         assert_eq!(restored.player.skill_mastery["x"], 0);
@@ -1903,8 +2188,8 @@ mod tests {
         restored
             .command(Command::Skill {
                 slot: "x".into(),
-                x: 751.,
-                y: 335.,
+                x: 796.,
+                y: 360.,
             })
             .unwrap();
         assert_eq!(restored.player.skill_mastery["x"], 3);
@@ -1917,25 +2202,25 @@ mod tests {
     fn professions_progress_from_real_actions_without_class_lock() {
         let mut g = Game::new(World::load(), None);
         walk_to(&mut g, 519., 281.);
-        walk_to(&mut g, 836., 281.);
-        walk_to(&mut g, 836., 380.);
+        walk_to(&mut g, 952., 281.);
+        walk_to(&mut g, 952., 384.);
         for _ in 0..3 {
             g.command(Command::Interact).unwrap();
             step_seconds(&mut g, 19.);
         }
         assert_eq!(g.player.profession_xp["herbalism"], 3);
-        walk_to(&mut g, 836., 281.);
-        walk_to(&mut g, 485., 281.);
-        walk_to(&mut g, 485., 221.);
+        walk_to(&mut g, 952., 281.);
+        walk_to(&mut g, 640., 281.);
+        walk_to(&mut g, 640., 227.);
         g.command(Command::Craft {
             recipe: "pill".into(),
         })
         .unwrap();
         assert_eq!(g.player.profession_xp["alchemy"], 3);
         assert_eq!(g.player.inventory["herb"], 1);
-        walk_to(&mut g, 485., 281.);
-        walk_to(&mut g, 327., 281.);
-        walk_to(&mut g, 327., 252.);
+        walk_to(&mut g, 640., 281.);
+        walk_to(&mut g, 504., 281.);
+        walk_to(&mut g, 504., 218.);
         g.command(Command::Trade {
             action: "sell_herb".into(),
         })
@@ -1963,7 +2248,7 @@ mod tests {
         step_seconds(&mut g, 6.);
         assert_eq!(g.player.skill_mastery.get("e"), None);
         reach_town_gate(&mut g);
-        g.command(Command::Interact).unwrap();
+        enter_field_by_walk(&mut g);
         walk_to(&mut g, 660., 416.);
         g.command(Command::Skill {
             slot: "e".into(),

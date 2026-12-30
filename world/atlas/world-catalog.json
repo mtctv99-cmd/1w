@@ -300,6 +300,11 @@
       "content_file": "town.json",
       "status": "active",
       "location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        0,
+        0
+      ],
       "name": "Thanh Khê Thôn",
       "region_id": "trung_chau",
       "macro_position": [
@@ -320,6 +325,11 @@
       "status": "active",
       "location_id": null,
       "parent_location_id": "thanh_khe_thon",
+      "space_id": "thanh_khe_exterior",
+      "exterior_origin_px": [
+        1024,
+        -135
+      ],
       "name": "Thanh Khê Ngoại Vực",
       "region_id": "trung_chau",
       "macro_position": [
@@ -332,6 +342,98 @@
       "spawn_px": [
         72,
         416
+      ]
+    },
+    {
+      "id": "thanh_khe_tea_ground",
+      "content_file": "thanh_khe_tea_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "tea",
+      "floor": 0,
+      "name": "Thanh Khê Trà Quán · Tầng trệt",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 320,
+      "height_px": 256,
+      "tile_px": 16,
+      "spawn_px": [
+        160,
+        192
+      ]
+    },
+    {
+      "id": "thanh_khe_tea_second",
+      "content_file": "thanh_khe_tea_second.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "tea",
+      "floor": 1,
+      "name": "Thanh Khê Trà Quán · Tầng hai",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 256,
+      "height_px": 224,
+      "tile_px": 16,
+      "spawn_px": [
+        202,
+        129
+      ]
+    },
+    {
+      "id": "thanh_khe_tea_attic",
+      "content_file": "thanh_khe_tea_attic.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "tea",
+      "floor": 2,
+      "name": "Thanh Khê Trà Quán · Gác mái",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 256,
+      "height_px": 224,
+      "tile_px": 16,
+      "spawn_px": [
+        202,
+        129
+      ]
+    },
+    {
+      "id": "thanh_khe_home_d_ground",
+      "content_file": "thanh_khe_home_d_ground.json",
+      "status": "active",
+      "location_id": null,
+      "parent_location_id": "thanh_khe_thon",
+      "kind": "interior",
+      "building_id": "home_d",
+      "floor": 0,
+      "name": "Nhà khách Thanh Khê · Tầng trệt",
+      "region_id": "trung_chau",
+      "macro_position": [
+        6300,
+        4100
+      ],
+      "width_px": 192,
+      "height_px": 192,
+      "tile_px": 16,
+      "spawn_px": [
+        96,
+        130
       ]
     }
   ],
@@ -364,6 +466,140 @@
           "target_spawn_px": [
             955,
             281
+          ]
+        }
+      ],
+      "travel_mode": "walk_seam",
+      "global_seam_x": 1024,
+      "corridor_y": [
+        266,
+        296
+      ]
+    },
+    {
+      "id": "tea_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "tea_entrance",
+          "position_px": [
+            504,
+            198
+          ],
+          "target_zone_id": "thanh_khe_tea_ground",
+          "target_spawn_px": [
+            160,
+            192
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tea_ground",
+          "poi_id": "tea_exit",
+          "position_px": [
+            160,
+            231
+          ],
+          "target_zone_id": "thanh_khe_thon",
+          "target_spawn_px": [
+            472,
+            218
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tea_stairs_ground_second",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tea_ground",
+          "poi_id": "tea_stair_up",
+          "position_px": [
+            264,
+            106
+          ],
+          "target_zone_id": "thanh_khe_tea_second",
+          "target_spawn_px": [
+            202,
+            129
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tea_second",
+          "poi_id": "tea_stair_down",
+          "position_px": [
+            202,
+            90
+          ],
+          "target_zone_id": "thanh_khe_tea_ground",
+          "target_spawn_px": [
+            226,
+            106
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tea_stairs_second_attic",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_tea_second",
+          "poi_id": "tea_stair_attic",
+          "position_px": [
+            52,
+            90
+          ],
+          "target_zone_id": "thanh_khe_tea_attic",
+          "target_spawn_px": [
+            202,
+            129
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_tea_attic",
+          "poi_id": "tea_attic_down",
+          "position_px": [
+            202,
+            90
+          ],
+          "target_zone_id": "thanh_khe_tea_second",
+          "target_spawn_px": [
+            52,
+            130
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home_d_entry",
+      "status": "active",
+      "ends": [
+        {
+          "zone_id": "thanh_khe_thon",
+          "poi_id": "home_d_entrance",
+          "position_px": [
+            272,
+            240
+          ],
+          "target_zone_id": "thanh_khe_home_d_ground",
+          "target_spawn_px": [
+            96,
+            130
+          ]
+        },
+        {
+          "zone_id": "thanh_khe_home_d_ground",
+          "poi_id": "home_exit",
+          "position_px": [
+            96,
+            169
+          ],
+          "target_zone_id": "thanh_khe_thon",
+          "target_spawn_px": [
+            272,
+            275
           ]
         }
       ]

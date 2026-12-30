@@ -26,12 +26,24 @@ class CatalogValidation(unittest.TestCase):
         self.assertEqual(places["thanh_khe_thon"]["parent_location_id"],"thanh_ha")
         self.assertEqual(places["thanh_ha"]["parent_location_id"],"van_lac")
         self.assertEqual(places["van_lac"]["starting_country_id"],"dai_chu_quoc")
-        self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},{"thanh_khe_thon","thanh_khe_ngoai_vuc"})
-        self.assertEqual(len(out["links"]),1)
+        self.assertEqual({z["id"] for z in out["zones"] if z["status"]=="active"},{"thanh_khe_thon","thanh_khe_ngoai_vuc","thanh_khe_tea_ground","thanh_khe_tea_second","thanh_khe_tea_attic","thanh_khe_home_d_ground"})
+        self.assertEqual(len(out["links"]),5)
         self.assertEqual(out["links"][0]["ends"][0]["target_spawn_px"],[72,416])
         self.assertEqual(out["links"][0]["ends"][1]["target_spawn_px"],[955,281])
         for path, data in module.outputs().items():
             self.assertEqual(path.read_bytes(), data, f"stale {path.relative_to(ROOT)}")
+
+    def test_rejects_stair_skip_and_cross_building(self):
+        self.spec["zones"][3]["floor"]=4
+        self.maps["thanh_khe_tea_second"]["interior"]["floor"]=4
+        with self.assertRaisesRegex(ValueError,"adjacent floors"):
+            self.derive()
+
+    def test_rejects_door_away_from_building(self):
+        door=next(p for p in self.maps["thanh_khe_thon"]["pois"] if p["id"]=="tea_entrance")
+        door["x"]+=60
+        with self.assertRaisesRegex(ValueError,"physical building foot"):
+            self.derive()
 
     def test_rejects_relocated_legacy_town(self):
         self.maps["thanh_khe_thon"]["macro_position"]=[6301,4100]

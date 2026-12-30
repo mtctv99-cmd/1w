@@ -31,8 +31,8 @@
       "id": "tea",
       "name": "Thanh Khê Trà Quán",
       "kind": "tea",
-      "x": 272,
-      "y": 158,
+      "x": 448,
+      "y": 112,
       "w": 112,
       "h": 74
     },
@@ -40,8 +40,8 @@
       "id": "apothecary",
       "name": "Bách Thảo Đường",
       "kind": "herb",
-      "x": 438,
-      "y": 126,
+      "x": 584,
+      "y": 120,
       "w": 111,
       "h": 75
     },
@@ -49,8 +49,8 @@
       "id": "forge",
       "name": "Luyện Khí Phường",
       "kind": "forge",
-      "x": 670,
-      "y": 149,
+      "x": 800,
+      "y": 104,
       "w": 110,
       "h": 82
     },
@@ -58,8 +58,8 @@
       "id": "home_a",
       "name": "Nhà dân",
       "kind": "home",
-      "x": 266,
-      "y": 385,
+      "x": 336,
+      "y": 48,
       "w": 96,
       "h": 70
     },
@@ -67,8 +67,8 @@
       "id": "home_b",
       "name": "Nhà dân",
       "kind": "home",
-      "x": 670,
-      "y": 442,
+      "x": 720,
+      "y": 480,
       "w": 96,
       "h": 70
     },
@@ -76,8 +76,8 @@
       "id": "sect_shrine",
       "name": "Linh Khê Đài",
       "kind": "shrine",
-      "x": 472,
-      "y": 506,
+      "x": 512,
+      "y": 536,
       "w": 98,
       "h": 64
     },
@@ -85,8 +85,8 @@
       "id": "home_c",
       "name": "Nhà dân ven bắc",
       "kind": "home",
-      "x": 204,
-      "y": 56,
+      "x": 224,
+      "y": 32,
       "w": 96,
       "h": 70
     },
@@ -94,8 +94,8 @@
       "id": "home_d",
       "name": "Nhà dân xóm lò rèn",
       "kind": "home",
-      "x": 818,
-      "y": 84,
+      "x": 224,
+      "y": 152,
       "w": 96,
       "h": 70
     },
@@ -103,8 +103,8 @@
       "id": "home_e",
       "name": "Nhà dân nam viên",
       "kind": "home",
-      "x": 276,
-      "y": 574,
+      "x": 240,
+      "y": 408,
       "w": 96,
       "h": 70
     },
@@ -112,8 +112,8 @@
       "id": "home_f",
       "name": "Nhà dân xóm đông",
       "kind": "home",
-      "x": 842,
-      "y": 438,
+      "x": 872,
+      "y": 464,
       "w": 96,
       "h": 70
     }
@@ -121,644 +121,377 @@
   "paths": [
     {
       "x": 0,
-      "y": 267,
-      "w": 1024,
-      "h": 26,
+      "y": 265.0,
+      "w": 672.0,
+      "h": 32.0,
       "kind": "stone"
     },
     {
-      "x": 490,
-      "y": 215,
-      "w": 38,
-      "h": 252,
+      "x": 640.0,
+      "y": 251.0,
+      "w": 32.0,
+      "h": 46.0,
       "kind": "stone"
     },
     {
-      "x": 331,
-      "y": 295,
-      "w": 341,
-      "h": 109,
-      "kind": "plaza"
+      "x": 640.0,
+      "y": 251.0,
+      "w": 272.0,
+      "h": 32.0,
+      "kind": "stone"
+    },
+    {
+      "x": 880.0,
+      "y": 251.0,
+      "w": 32.0,
+      "h": 46.0,
+      "kind": "stone"
+    },
+    {
+      "x": 880.0,
+      "y": 265.0,
+      "w": 140.0,
+      "h": 32.0,
+      "kind": "stone"
+    },
+    {
+      "x": 196.0,
+      "y": 0,
+      "w": 24.0,
+      "h": 293.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 260.0,
+      "y": 228.0,
+      "w": 24.0,
+      "h": 65.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 260.0,
+      "y": 228.0,
+      "w": 88.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 324.0,
+      "y": 124.0,
+      "w": 24.0,
+      "h": 128.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 260.0,
+      "y": 124.0,
+      "w": 88.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 324.0,
+      "y": 124.0,
+      "w": 72.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 492.0,
+      "y": 192.0,
+      "w": 24.0,
+      "h": 101.0,
+      "kind": "stone"
+    },
+    {
+      "x": 628.0,
+      "y": 201.0,
+      "w": 24.0,
+      "h": 92.0,
+      "kind": "stone"
+    },
+    {
+      "x": 843.0,
+      "y": 192.0,
+      "w": 24.0,
+      "h": 87.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 843.0,
+      "y": 232.0,
+      "w": 105.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 924.0,
+      "y": 168.0,
+      "w": 24.0,
+      "h": 88.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 924.0,
+      "y": 168.0,
+      "w": 47.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 784.0,
+      "y": 255.0,
+      "w": 24.0,
+      "h": 77.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 24.0,
+      "y": 269.0,
+      "w": 24.0,
+      "h": 287.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 26.0,
+      "y": 454.0,
+      "w": 49.0,
+      "h": 20.0,
+      "kind": "dirt"
     },
     {
       "x": 0,
-      "y": 534,
-      "w": 472,
-      "h": 24,
+      "y": 532.0,
+      "w": 364.0,
+      "h": 24.0,
       "kind": "dirt"
     },
     {
-      "x": 22,
-      "y": 281,
-      "w": 23,
-      "h": 265,
+      "x": 340.0,
+      "y": 396.0,
+      "w": 24.0,
+      "h": 160.0,
       "kind": "dirt"
     },
     {
-      "x": 243,
-      "y": 126,
-      "w": 22,
-      "h": 155,
+      "x": 340.0,
+      "y": 396.0,
+      "w": 88.0,
+      "h": 24.0,
       "kind": "dirt"
     },
     {
-      "x": 312,
-      "y": 232,
-      "w": 30,
-      "h": 49,
-      "kind": "stone"
-    },
-    {
-      "x": 474,
-      "y": 201,
-      "w": 25,
-      "h": 81,
-      "kind": "stone"
-    },
-    {
-      "x": 709,
-      "y": 231,
-      "w": 30,
-      "h": 50,
-      "kind": "stone"
-    },
-    {
-      "x": 855,
-      "y": 154,
-      "w": 22,
-      "h": 127,
+      "x": 404.0,
+      "y": 380.0,
+      "w": 24.0,
+      "h": 40.0,
       "kind": "dirt"
     },
     {
-      "x": 699,
-      "y": 281,
-      "w": 30,
-      "h": 25,
-      "kind": "stone"
-    },
-    {
-      "x": 290,
-      "y": 454,
-      "w": 26,
-      "h": 92,
+      "x": 276.0,
+      "y": 484.0,
+      "w": 24.0,
+      "h": 72.0,
       "kind": "dirt"
     },
     {
-      "x": 241,
-      "y": 545,
-      "w": 24,
-      "h": 118,
+      "x": 340.0,
+      "y": 532.0,
+      "w": 40.0,
+      "h": 24.0,
       "kind": "dirt"
     },
     {
-      "x": 250,
-      "y": 653,
-      "w": 190,
-      "h": 22,
+      "x": 356.0,
+      "y": 508.0,
+      "w": 24.0,
+      "h": 48.0,
       "kind": "dirt"
     },
     {
-      "x": 312,
-      "y": 644,
-      "w": 24,
-      "h": 20,
+      "x": 356.0,
+      "y": 508.0,
+      "w": 56.0,
+      "h": 24.0,
       "kind": "dirt"
     },
     {
-      "x": 418,
-      "y": 467,
-      "w": 24,
-      "h": 197,
+      "x": 548.0,
+      "y": 380.0,
+      "w": 24.0,
+      "h": 128.0,
       "kind": "dirt"
     },
     {
-      "x": 430,
-      "y": 469,
-      "w": 70,
-      "h": 24,
-      "kind": "stone"
-    },
-    {
-      "x": 800,
-      "y": 290,
-      "w": 30,
-      "h": 300,
+      "x": 484.0,
+      "y": 484.0,
+      "w": 88.0,
+      "h": 24.0,
       "kind": "dirt"
     },
     {
-      "x": 706,
-      "y": 513,
-      "w": 24,
-      "h": 77,
+      "x": 484.0,
+      "y": 484.0,
+      "w": 24.0,
+      "h": 152.0,
       "kind": "dirt"
     },
     {
-      "x": 718,
-      "y": 577,
-      "w": 223,
-      "h": 24,
+      "x": 484.0,
+      "y": 612.0,
+      "w": 88.0,
+      "h": 24.0,
       "kind": "dirt"
     },
     {
-      "x": 879,
-      "y": 508,
-      "w": 24,
-      "h": 82,
+      "x": 884.0,
+      "y": 255.0,
+      "w": 24.0,
+      "h": 181.0,
       "kind": "dirt"
     },
     {
-      "x": 337,
-      "y": 283,
-      "w": 61,
-      "h": 45,
+      "x": 828.0,
+      "y": 412.0,
+      "w": 80.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 828.0,
+      "y": 412.0,
+      "w": 24.0,
+      "h": 168.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 756.0,
+      "y": 556.0,
+      "w": 96.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 828.0,
+      "y": 556.0,
+      "w": 104.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 908.0,
+      "y": 556.0,
+      "w": 24.0,
+      "h": 82.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 908.0,
+      "y": 614.0,
+      "w": 74.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 884.0,
+      "y": 372.0,
+      "w": 80.0,
+      "h": 24.0,
+      "kind": "dirt"
+    },
+    {
+      "x": 392,
+      "y": 296,
+      "w": 244,
+      "h": 96,
       "kind": "plaza"
     },
     {
-      "x": 447,
-      "y": 279,
-      "w": 155,
-      "h": 54,
-      "kind": "plaza"
-    },
-    {
-      "x": 613,
-      "y": 282,
-      "w": 54,
-      "h": 46,
-      "kind": "plaza"
-    },
-    {
-      "x": 351,
-      "y": 390,
-      "w": 69,
-      "h": 35,
-      "kind": "plaza"
-    },
-    {
-      "x": 536,
-      "y": 390,
-      "w": 70,
-      "h": 26,
-      "kind": "plaza"
-    },
-    {
-      "x": 699,
-      "y": 305,
-      "w": 84,
-      "h": 58,
-      "kind": "plaza"
-    },
-    {
-      "x": 493,
-      "y": 467,
-      "w": 54,
-      "h": 35,
-      "kind": "plaza"
-    },
-    {
-      "x": 195,
-      "y": 187,
-      "w": 23,
-      "h": 86,
+      "x": 736,
+      "y": 320,
+      "w": 120,
+      "h": 88,
       "kind": "dirt"
     },
     {
-      "x": 195,
-      "y": 293,
-      "w": 22,
-      "h": 55,
-      "kind": "dirt"
+      "x": 528,
+      "y": 464,
+      "w": 64,
+      "h": 64,
+      "kind": "plaza"
     },
     {
-      "x": 188,
-      "y": 342,
-      "w": 24,
-      "h": 57,
-      "kind": "dirt"
-    },
-    {
-      "x": 194,
-      "y": 392,
-      "w": 25,
-      "h": 63,
-      "kind": "dirt"
-    },
-    {
-      "x": 197,
-      "y": 442,
-      "w": 29,
-      "h": 79,
-      "kind": "dirt"
-    },
-    {
-      "x": 190,
-      "y": 514,
-      "w": 24,
-      "h": 32,
+      "x": 784,
+      "y": 200,
+      "w": 136,
+      "h": 48,
       "kind": "dirt"
     }
   ],
-  "trees": [
-    [
-      49,
-      92
-    ],
-    [
-      57,
-      139
-    ],
-    [
-      63,
-      208
-    ],
-    [
-      60,
-      351
-    ],
-    [
-      62,
-      420
-    ],
-    [
-      55,
-      606
-    ],
-    [
-      73,
-      647
-    ],
-    [
-      197,
-      161
-    ],
-    [
-      323,
-      74
-    ],
-    [
-      339,
-      108
-    ],
-    [
-      391,
-      69
-    ],
-    [
-      428,
-      78
-    ],
-    [
-      591,
-      66
-    ],
-    [
-      619,
-      112
-    ],
-    [
-      772,
-      72
-    ],
-    [
-      805,
-      66
-    ],
-    [
-      935,
-      60
-    ],
-    [
-      964,
-      120
-    ],
-    [
-      947,
-      202
-    ],
-    [
-      898,
-      251
-    ],
-    [
-      965,
-      305
-    ],
-    [
-      938,
-      374
-    ],
-    [
-      951,
-      428
-    ],
-    [
-      973,
-      480
-    ],
-    [
-      908,
-      557
-    ],
-    [
-      961,
-      628
-    ],
-    [
-      870,
-      649
-    ],
-    [
-      806,
-      630
-    ],
-    [
-      753,
-      622
-    ],
-    [
-      685,
-      645
-    ],
-    [
-      625,
-      641
-    ],
-    [
-      458,
-      627
-    ],
-    [
-      381,
-      610
-    ],
-    [
-      289,
-      686
-    ],
-    [
-      214,
-      607
-    ],
-    [
-      219,
-      473
-    ],
-    [
-      225,
-      409
-    ],
-    [
-      230,
-      225
-    ],
-    [
-      390,
-      465
-    ],
-    [
-      598,
-      459
-    ],
-    [
-      600,
-      214
-    ],
-    [
-      570,
-      90
-    ],
-    [
-      795,
-      245
-    ],
-    [
-      885,
-      385
-    ],
-    [
-      778,
-      400
-    ],
-    [
-      219,
-      344
-    ],
-    [
-      68,
-      72
-    ],
-    [
-      63,
-      588
-    ],
-    [
-      77,
-      220
-    ],
-    [
-      77,
-      582
-    ],
-    [
-      212,
-      359
-    ],
-    [
-      230,
-      493
-    ],
-    [
-      390,
-      590
-    ],
-    [
-      611,
-      385
-    ],
-    [
-      611,
-      593
-    ],
-    [
-      950,
-      571
-    ],
-    [
-      945,
-      678
-    ],
-    [
-      51,
-      58
-    ],
-    [
-      69,
-      34
-    ],
-    [
-      36,
-      121
-    ],
-    [
-      73,
-      169
-    ],
-    [
-      67,
-      320
-    ],
-    [
-      71,
-      386
-    ],
-    [
-      57,
-      565
-    ],
-    [
-      74,
-      625
-    ],
-    [
-      194,
-      54
-    ],
-    [
-      195,
-      132
-    ],
-    [
-      207,
-      194
-    ],
-    [
-      214,
-      215
-    ],
-    [
-      211,
-      377
-    ],
-    [
-      209,
-      433
-    ],
-    [
-      315,
-      114
-    ],
-    [
-      365,
-      125
-    ],
-    [
-      408,
-      111
-    ],
-    [
-      541,
-      85
-    ],
-    [
-      565,
-      61
-    ],
-    [
-      637,
-      81
-    ],
-    [
-      654,
-      128
-    ],
-    [
-      798,
-      127
-    ],
-    [
-      925,
-      108
-    ],
-    [
-      955,
-      145
-    ],
-    [
-      993,
-      188
-    ],
-    [
-      981,
-      365
-    ],
-    [
-      974,
-      424
-    ]
-  ],
+  "trees": [],
   "pois": [
     {
       "id": "herb_npc",
       "name": "Đan sư · Bách Thảo Đường",
       "kind": "apothecary",
-      "x": 485,
-      "y": 221,
+      "x": 640,
+      "y": 227,
       "description": "Đổi dược liệu lấy đan dược phục hồi."
     },
     {
       "id": "forge_npc",
       "name": "Luyện khí sư",
       "kind": "blacksmith",
-      "x": 724,
-      "y": 250,
+      "x": 855,
+      "y": 218,
       "description": "Luyện khí từ linh khoáng, nâng cấp phôi kiếm."
     },
     {
       "id": "trader",
       "name": "Thương nhân · Trà Quán",
       "kind": "trader",
-      "x": 327,
-      "y": 252,
+      "x": 504,
+      "y": 218,
       "description": "Giao dịch linh thạch và dược liệu."
     },
     {
       "id": "altar",
       "name": "Linh Khê Đài",
       "kind": "altar",
-      "x": 520,
-      "y": 483,
+      "x": 561,
+      "y": 496,
       "description": "Linh khí hội tụ, thích hợp bế quan tu luyện."
     },
     {
       "id": "herb_a",
       "name": "Thanh Linh Thảo",
       "kind": "herb",
-      "x": 360,
-      "y": 535,
+      "x": 400,
+      "y": 520,
       "description": "Dược liệu trong nam viên của làng, gần đường xuống cầu nam."
     },
     {
       "id": "herb_b",
       "name": "Thanh Linh Thảo",
       "kind": "herb",
-      "x": 836,
-      "y": 380,
+      "x": 952,
+      "y": 384,
       "description": "Dược liệu đầu lối mòn phía đông, trước khi ra Ngoại Vực."
     },
     {
       "id": "ore_a",
       "name": "Linh Thiết Khoáng",
       "kind": "ore",
-      "x": 846,
-      "y": 184,
+      "x": 959,
+      "y": 180,
       "description": "Linh khoáng lộ thiên dưới chân đồi phía đông bắc."
     },
     {
       "id": "ore_b",
       "name": "Linh Thiết Khoáng",
       "kind": "ore",
-      "x": 889,
-      "y": 548,
+      "x": 970,
+      "y": 626,
       "description": "Linh khoáng phía đông nam, bên đường đất qua xóm nhà dân."
     },
     {
@@ -781,6 +514,32 @@
       "x": 65,
       "y": 464,
       "description": "Dược thảo mọc trên bờ tây nhánh suối, có thể tới bằng một trong hai cầu."
+    },
+    {
+      "id": "tea_entrance",
+      "name": "Vào Thanh Khê Trà Quán",
+      "kind": "door",
+      "x": 504,
+      "y": 198,
+      "description": "Nhấn F/chạm để qua cửa vào tầng trệt.",
+      "target_world": "thanh_khe_tea_ground",
+      "target_spawn": [
+        160,
+        192
+      ]
+    },
+    {
+      "id": "home_d_entrance",
+      "name": "Vào nhà khách",
+      "kind": "door",
+      "x": 272,
+      "y": 240,
+      "description": "Nhấn F/chạm tại cửa nhà.",
+      "target_world": "thanh_khe_home_d_ground",
+      "target_spawn": [
+        96,
+        130
+      ]
     }
   ],
   "mobs": [
@@ -788,8 +547,8 @@
       "id": "dummy",
       "name": "Mộc nhân luyện kiếm",
       "kind": "dummy",
-      "x": 751,
-      "y": 335,
+      "x": 796,
+      "y": 360,
       "max_hp": 100
     }
   ],
@@ -797,319 +556,1139 @@
     {
       "id": "well",
       "kind": "well",
-      "x": 573,
-      "y": 390,
+      "x": 630,
+      "y": 382,
       "radius": 12
     },
     {
-      "id": "lantern1",
-      "kind": "lantern",
-      "x": 403,
-      "y": 298,
-      "radius": 3
-    },
-    {
-      "id": "lantern2",
-      "kind": "lantern",
-      "x": 609,
-      "y": 298,
-      "radius": 3
-    },
-    {
-      "id": "lantern3",
-      "kind": "lantern",
-      "x": 445,
-      "y": 365,
-      "radius": 3
-    },
-    {
-      "id": "lantern4",
-      "kind": "lantern",
-      "x": 633,
-      "y": 384,
-      "radius": 3
-    },
-    {
-      "id": "rock1",
-      "kind": "rock",
-      "x": 909,
-      "y": 166,
+      "id": "west_tree_01",
+      "kind": "tree",
+      "x": 49,
+      "y": 84,
       "radius": 8
     },
     {
-      "id": "rock2",
-      "kind": "rock",
-      "x": 779,
-      "y": 538,
+      "id": "west_tree_02",
+      "kind": "tree",
+      "x": 75,
+      "y": 142,
       "radius": 8
     },
     {
-      "id": "west_lantern_north",
+      "id": "west_tree_03",
+      "kind": "tree",
+      "x": 42,
+      "y": 210,
+      "radius": 8
+    },
+    {
+      "id": "west_tree_04",
+      "kind": "tree",
+      "x": 63,
+      "y": 336,
+      "radius": 8
+    },
+    {
+      "id": "west_tree_05",
+      "kind": "tree",
+      "x": 65,
+      "y": 399,
+      "radius": 8
+    },
+    {
+      "id": "west_tree_06",
+      "kind": "tree",
+      "x": 65,
+      "y": 593,
+      "radius": 8
+    },
+    {
+      "id": "west_tree_07",
+      "kind": "tree",
+      "x": 37,
+      "y": 650,
+      "radius": 8
+    },
+    {
+      "id": "source_pine_01",
+      "kind": "pine",
+      "x": 27,
+      "y": 52,
+      "radius": 8
+    },
+    {
+      "id": "source_pine_02",
+      "kind": "pine",
+      "x": 66,
+      "y": 38,
+      "radius": 8
+    },
+    {
+      "id": "source_pine_03",
+      "kind": "pine",
+      "x": 83,
+      "y": 70,
+      "radius": 8
+    },
+    {
+      "id": "source_pine_04",
+      "kind": "pine",
+      "x": 191,
+      "y": 44,
+      "radius": 8
+    },
+    {
+      "id": "source_pine_05",
+      "kind": "pine",
+      "x": 194,
+      "y": 88,
+      "radius": 8
+    },
+    {
+      "id": "east_bank_tree_01",
+      "kind": "tree",
+      "x": 191,
+      "y": 337,
+      "radius": 8
+    },
+    {
+      "id": "east_bank_tree_02",
+      "kind": "tree",
+      "x": 192,
+      "y": 400,
+      "radius": 8
+    },
+    {
+      "id": "east_bank_tree_03",
+      "kind": "tree",
+      "x": 191,
+      "y": 604,
+      "radius": 8
+    },
+    {
+      "id": "east_bank_tree_04",
+      "kind": "tree",
+      "x": 195,
+      "y": 654,
+      "radius": 8
+    },
+    {
+      "id": "north_homes_tree_01",
+      "kind": "tree",
+      "x": 330,
+      "y": 23,
+      "radius": 8
+    },
+    {
+      "id": "north_homes_tree_02",
+      "kind": "tree",
+      "x": 408,
+      "y": 25,
+      "radius": 8
+    },
+    {
+      "id": "north_homes_tree_03",
+      "kind": "tree",
+      "x": 427,
+      "y": 182,
+      "radius": 8
+    },
+    {
+      "id": "market_tree_01",
+      "kind": "tree",
+      "x": 458,
+      "y": 78,
+      "radius": 8
+    },
+    {
+      "id": "market_tree_02",
+      "kind": "tree",
+      "x": 700,
+      "y": 70,
+      "radius": 8
+    },
+    {
+      "id": "market_tree_03",
+      "kind": "tree",
+      "x": 708,
+      "y": 189,
+      "radius": 8
+    },
+    {
+      "id": "forge_ridge_pine_01",
+      "kind": "pine",
+      "x": 936,
+      "y": 58,
+      "radius": 8
+    },
+    {
+      "id": "forge_ridge_pine_02",
+      "kind": "pine",
+      "x": 984,
+      "y": 92,
+      "radius": 8
+    },
+    {
+      "id": "forge_ridge_pine_03",
+      "kind": "pine",
+      "x": 984,
+      "y": 223,
+      "radius": 8
+    },
+    {
+      "id": "south_farm_tree_01",
+      "kind": "tree",
+      "x": 382,
+      "y": 612,
+      "radius": 8
+    },
+    {
+      "id": "south_farm_tree_02",
+      "kind": "tree",
+      "x": 430,
+      "y": 612,
+      "radius": 8
+    },
+    {
+      "id": "south_farm_tree_03",
+      "kind": "tree",
+      "x": 382,
+      "y": 650,
+      "radius": 8
+    },
+    {
+      "id": "south_farm_tree_04",
+      "kind": "tree",
+      "x": 430,
+      "y": 650,
+      "radius": 8
+    },
+    {
+      "id": "shrine_bamboo_01",
+      "kind": "bamboo",
+      "x": 474,
+      "y": 460,
+      "radius": 6
+    },
+    {
+      "id": "shrine_bamboo_02",
+      "kind": "bamboo",
+      "x": 485,
+      "y": 442,
+      "radius": 6
+    },
+    {
+      "id": "shrine_bamboo_03",
+      "kind": "bamboo",
+      "x": 638,
+      "y": 455,
+      "radius": 6
+    },
+    {
+      "id": "shrine_bamboo_04",
+      "kind": "bamboo",
+      "x": 647,
+      "y": 506,
+      "radius": 6
+    },
+    {
+      "id": "shrine_bamboo_05",
+      "kind": "bamboo",
+      "x": 641,
+      "y": 548,
+      "radius": 6
+    },
+    {
+      "id": "shrine_bamboo_06",
+      "kind": "bamboo",
+      "x": 478,
+      "y": 657,
+      "radius": 6
+    },
+    {
+      "id": "shrine_cherry_01",
+      "kind": "cherry",
+      "x": 506,
+      "y": 646,
+      "radius": 8
+    },
+    {
+      "id": "shrine_cherry_02",
+      "kind": "cherry",
+      "x": 616,
+      "y": 646,
+      "radius": 8
+    },
+    {
+      "id": "east_edge_pine_01",
+      "kind": "pine",
+      "x": 985,
+      "y": 340,
+      "radius": 8
+    },
+    {
+      "id": "east_edge_pine_02",
+      "kind": "pine",
+      "x": 999,
+      "y": 442,
+      "radius": 8
+    },
+    {
+      "id": "east_edge_pine_03",
+      "kind": "pine",
+      "x": 989,
+      "y": 595,
+      "radius": 8
+    },
+    {
+      "id": "east_edge_pine_04",
+      "kind": "pine",
+      "x": 995,
+      "y": 669,
+      "radius": 8
+    },
+    {
+      "id": "east_homes_tree_01",
+      "kind": "tree",
+      "x": 707,
+      "y": 450,
+      "radius": 8
+    },
+    {
+      "id": "east_homes_tree_02",
+      "kind": "tree",
+      "x": 818,
+      "y": 442,
+      "radius": 8
+    },
+    {
+      "id": "east_homes_tree_03",
+      "kind": "tree",
+      "x": 712,
+      "y": 643,
+      "radius": 8
+    },
+    {
+      "id": "east_homes_tree_04",
+      "kind": "tree",
+      "x": 784,
+      "y": 650,
+      "radius": 8
+    },
+    {
+      "id": "east_homes_tree_05",
+      "kind": "tree",
+      "x": 868,
+      "y": 640,
+      "radius": 8
+    },
+    {
+      "id": "lantern_north_bridge_w",
       "kind": "lantern",
       "x": 82,
       "y": 246,
       "radius": 3
     },
     {
-      "id": "west_lantern_south",
+      "id": "lantern_north_bridge_e",
       "kind": "lantern",
-      "x": 78,
+      "x": 194,
+      "y": 246,
+      "radius": 3
+    },
+    {
+      "id": "lantern_south_bridge_w",
+      "kind": "lantern",
+      "x": 82,
+      "y": 506,
+      "radius": 3
+    },
+    {
+      "id": "lantern_south_bridge_e",
+      "kind": "lantern",
+      "x": 194,
       "y": 510,
       "radius": 3
     },
     {
-      "id": "market_lantern_west",
+      "id": "lantern_market_w",
       "kind": "lantern",
-      "x": 369,
-      "y": 309,
+      "x": 382,
+      "y": 312,
       "radius": 3
     },
     {
-      "id": "market_lantern_east",
+      "id": "lantern_market_e",
       "kind": "lantern",
-      "x": 657,
-      "y": 309,
+      "x": 646,
+      "y": 312,
       "radius": 3
     },
     {
-      "id": "garden_bamboo_a",
-      "kind": "bamboo",
-      "x": 458,
-      "y": 515,
-      "radius": 5
+      "id": "lantern_gate_n",
+      "kind": "lantern",
+      "x": 968,
+      "y": 246,
+      "radius": 3
     },
     {
-      "id": "garden_bamboo_b",
-      "kind": "bamboo",
-      "x": 585,
-      "y": 515,
-      "radius": 5
+      "id": "lantern_gate_s",
+      "kind": "lantern",
+      "x": 968,
+      "y": 312,
+      "radius": 3
     },
     {
-      "id": "shrine_cherry_a",
-      "kind": "cherry",
-      "x": 456,
-      "y": 580,
+      "id": "lantern_shrine_n",
+      "kind": "lantern",
+      "x": 538,
+      "y": 447,
+      "radius": 3
+    },
+    {
+      "id": "ridge_rock_0",
+      "kind": "rock",
+      "x": 945,
+      "y": 106,
       "radius": 8
     },
     {
-      "id": "shrine_cherry_b",
-      "kind": "cherry",
-      "x": 586,
-      "y": 580,
+      "id": "ridge_rock_1",
+      "kind": "rock",
+      "x": 997,
+      "y": 138,
       "radius": 8
     },
     {
-      "id": "east_lantern_gate",
-      "kind": "lantern",
-      "x": 976,
-      "y": 248,
-      "radius": 3
-    },
-    {
-      "id": "east_lantern_road",
-      "kind": "lantern",
+      "id": "ridge_rock_2",
+      "kind": "rock",
       "x": 947,
-      "y": 315,
-      "radius": 3
+      "y": 152,
+      "radius": 8
+    },
+    {
+      "id": "ridge_rock_3",
+      "kind": "rock",
+      "x": 988,
+      "y": 655,
+      "radius": 8
+    },
+    {
+      "id": "ridge_rock_4",
+      "kind": "rock",
+      "x": 945,
+      "y": 670,
+      "radius": 8
+    },
+    {
+      "id": "farm_fence_north",
+      "kind": "village-fence-h",
+      "x": 272,
+      "y": 578,
+      "radius": 0,
+      "art_width": 94,
+      "block_size": [
+        86,
+        6
+      ]
+    },
+    {
+      "id": "farm_fence_south",
+      "kind": "village-fence-h",
+      "x": 272,
+      "y": 660,
+      "radius": 0,
+      "art_width": 94,
+      "block_size": [
+        86,
+        6
+      ]
+    },
+    {
+      "id": "farm_baskets",
+      "kind": "village-baskets",
+      "x": 250,
+      "y": 534,
+      "radius": 6,
+      "art_width": 28
+    },
+    {
+      "id": "forge_logs",
+      "kind": "village-logs",
+      "x": 806,
+      "y": 238,
+      "radius": 8,
+      "art_width": 36
+    },
+    {
+      "id": "forge_stones",
+      "kind": "village-stones",
+      "x": 915,
+      "y": 232,
+      "radius": 8,
+      "art_width": 36
+    },
+    {
+      "id": "market_stall_w",
+      "kind": "village-stall",
+      "x": 426,
+      "y": 328,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        38,
+        14
+      ]
+    },
+    {
+      "id": "market_stall_e",
+      "kind": "village-stall",
+      "x": 606,
+      "y": 328,
+      "radius": 0,
+      "art_width": 44,
+      "block_size": [
+        34,
+        14
+      ]
+    },
+    {
+      "id": "east_yard_fence",
+      "kind": "village-fence-h",
+      "x": 953,
+      "y": 576,
+      "radius": 0,
+      "art_width": 48,
+      "block_size": [
+        40,
+        5
+      ]
     }
   ],
   "design": {
-    "status": "candidate_not_deployed",
-    "layout_revision": "vNext.2",
-    "predecessor": "alpha0.2",
-    "macro_cluster": {
-      "region_id": "trung_chau",
-      "parent_id": "thanh_ha",
-      "anchor": [
-        6300,
-        4100
-      ]
-    },
-    "terrain": {
-      "west_river": {
-        "interpretation": "Nhánh suối địa phương thuộc lưu vực Thanh Khê, không phải điểm cắt tỷ lệ tuyệt đối của sông vĩ mô.",
-        "flow": "north_to_south_towards_thien_ha",
-        "width": 84,
-        "fall_landmark": "Thác và đá nghệ thuật dựa trên dải đất đã bị chặn bởi suối; không đổi va chạm hay hai cầu."
-      },
-      "west_bank": "Vạt cây, thảo dược, đường bộ; đất trũng không dựng nhà.",
-      "east_ridge": "Rìa đồi thấp, linh khoáng, đường sang Ngoại Vực."
-    },
-    "districts": [
+    "status": "isolated_playable_candidate",
+    "layout_revision": "0.5-draft",
+    "road_graph": [
       {
-        "id": "north_commercial",
-        "name": "Phố Bắc",
-        "bounds": [
-          265,
-          120,
-          790,
-          260
-        ],
-        "role": "Trà quán, Bách Thảo Đường, Luyện Khí Phường."
+        "id": "main",
+        "width": 32,
+        "kind": "stone",
+        "points": [
+          [
+            8,
+            281
+          ],
+          [
+            656,
+            281
+          ],
+          [
+            656,
+            267
+          ],
+          [
+            896,
+            267
+          ],
+          [
+            896,
+            281
+          ],
+          [
+            1004,
+            281
+          ]
+        ]
       },
       {
-        "id": "market",
-        "name": "Chợ Thanh Khê",
-        "bounds": [
-          331,
-          282,
-          672,
-          416
-        ],
-        "role": "Quảng trường, giếng, giao thương; các ô quầy là dự trữ nội dung."
+        "id": "north_outer",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            208,
+            8
+          ],
+          [
+            208,
+            281
+          ]
+        ]
+      },
+      {
+        "id": "north_homes",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            272,
+            281
+          ],
+          [
+            272,
+            240
+          ],
+          [
+            336,
+            240
+          ],
+          [
+            336,
+            136
+          ],
+          [
+            272,
+            136
+          ]
+        ]
+      },
+      {
+        "id": "north_homes_b",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            336,
+            136
+          ],
+          [
+            384,
+            136
+          ]
+        ]
+      },
+      {
+        "id": "tea",
+        "width": 24,
+        "kind": "stone",
+        "points": [
+          [
+            504,
+            204
+          ],
+          [
+            504,
+            281
+          ]
+        ]
+      },
+      {
+        "id": "herb",
+        "width": 24,
+        "kind": "stone",
+        "points": [
+          [
+            640,
+            213
+          ],
+          [
+            640,
+            281
+          ]
+        ]
+      },
+      {
+        "id": "forge",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            855,
+            204
+          ],
+          [
+            855,
+            267
+          ]
+        ]
+      },
+      {
+        "id": "ore_a",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            855,
+            244
+          ],
+          [
+            936,
+            244
+          ],
+          [
+            936,
+            180
+          ],
+          [
+            959,
+            180
+          ]
+        ]
       },
       {
         "id": "training",
-        "name": "Sân Luyện Kiếm",
-        "bounds": [
-          699,
-          305,
-          783,
-          363
-        ],
-        "role": "Mộc nhân vô hại; không sinh yêu thú."
-      },
-      {
-        "id": "meditation",
-        "name": "Tĩnh Viên · Linh Khê Đài",
-        "bounds": [
-          450,
-          457,
-          595,
-          595
-        ],
-        "role": "Tu luyện và tĩnh dưỡng, không giết quái."
-      },
-      {
-        "id": "southwest_homes",
-        "name": "Xóm Nam Viên",
-        "bounds": [
-          205,
-          380,
-          400,
-          676
-        ],
-        "role": "Nhà dân, vườn dược liệu, lối xuống cầu nam."
-      },
-      {
-        "id": "southeast_homes",
-        "name": "Xóm Đông",
-        "bounds": [
-          650,
-          425,
-          950,
-          605
-        ],
-        "role": "Nhà dân, nghề thủ công, đường quanh sườn đồi."
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            796,
+            267
+          ],
+          [
+            796,
+            320
+          ]
+        ]
       },
       {
         "id": "west_bank",
-        "name": "Bờ Tây",
-        "bounds": [
-          0,
-          0,
-          96,
-          704
-        ],
-        "role": "Đường bộ, thảo dược, bến đánh cá dự trữ."
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            36,
+            281
+          ],
+          [
+            36,
+            544
+          ]
+        ]
       },
       {
-        "id": "east_edge",
-        "name": "Đầu đường Ngoại Vực",
-        "bounds": [
-          950,
-          230,
-          1024,
-          330
-        ],
-        "role": "Cổng Đông và lối đi bên ngoài làng."
+        "id": "west_herb",
+        "width": 20,
+        "kind": "dirt",
+        "points": [
+          [
+            36,
+            464
+          ],
+          [
+            65,
+            464
+          ]
+        ]
+      },
+      {
+        "id": "south_bridge",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            8,
+            544
+          ],
+          [
+            352,
+            544
+          ],
+          [
+            352,
+            408
+          ],
+          [
+            416,
+            408
+          ],
+          [
+            416,
+            392
+          ]
+        ]
+      },
+      {
+        "id": "farm_home",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            288,
+            496
+          ],
+          [
+            288,
+            544
+          ]
+        ]
+      },
+      {
+        "id": "farm_access",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            352,
+            544
+          ],
+          [
+            368,
+            544
+          ],
+          [
+            368,
+            520
+          ],
+          [
+            400,
+            520
+          ]
+        ]
+      },
+      {
+        "id": "shrine",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            560,
+            392
+          ],
+          [
+            560,
+            496
+          ],
+          [
+            496,
+            496
+          ],
+          [
+            496,
+            624
+          ],
+          [
+            560,
+            624
+          ]
+        ]
+      },
+      {
+        "id": "east_homes",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            896,
+            267
+          ],
+          [
+            896,
+            424
+          ],
+          [
+            840,
+            424
+          ],
+          [
+            840,
+            568
+          ],
+          [
+            768,
+            568
+          ]
+        ]
+      },
+      {
+        "id": "east_home_f",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            840,
+            568
+          ],
+          [
+            920,
+            568
+          ]
+        ]
+      },
+      {
+        "id": "east_ore",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            920,
+            568
+          ],
+          [
+            920,
+            626
+          ],
+          [
+            970,
+            626
+          ]
+        ]
+      },
+      {
+        "id": "east_herb",
+        "width": 24,
+        "kind": "dirt",
+        "points": [
+          [
+            896,
+            384
+          ],
+          [
+            952,
+            384
+          ]
+        ]
       }
     ],
-    "reserved_lots": [
-      {
-        "id": "market_stall_west",
+    "terrain": {
+      "river_source": {
+        "id": "north_falls",
         "bounds": [
-          384,
-          310,
-          433,
-          336
+          103,
+          64,
+          70,
+          112
         ],
-        "status": "reserved_for_player_shop",
-        "collidable": false
+        "flow": "south"
       },
-      {
-        "id": "market_stall_east",
-        "bounds": [
-          611,
-          310,
-          650,
-          335
-        ],
-        "status": "reserved_for_player_shop",
-        "collidable": false
-      },
-      {
-        "id": "west_dock",
-        "bounds": [
-          52,
-          343,
-          88,
-          385
-        ],
-        "status": "reserved_for_fishing",
-        "collidable": false
-      },
-      {
-        "id": "craft_yard",
-        "bounds": [
-          562,
-          151,
-          643,
-          198
-        ],
-        "status": "reserved_for_future_craft",
-        "collidable": false
+      "west_river": {
+        "macro_basin": "thanh_khe",
+        "width": 84,
+        "outflow": "south_to_thien_ha"
       }
-    ],
-    "planned_connectors": [
-      {
-        "id": "west_road_to_thanh_ha",
-        "name": "Đường Tây Bắc · Thanh Hà Trấn",
-        "at": [
-          22,
-          281
-        ],
-        "macro_target": [
-          6100,
-          3940
-        ],
-        "status": "planned_not_active"
-      },
-      {
-        "id": "south_bank_trail",
-        "name": "Đường bờ nam · hướng Thiên Hà",
-        "at": [
-          418,
-          695
-        ],
-        "status": "reserved_not_active"
-      }
-    ],
-    "art_key_overrides": {
-      "home_c": "building-home_a",
-      "home_d": "building-home_b",
-      "home_e": "building-home_b",
-      "home_f": "building-home_a"
     },
-    "migration": {
-      "stable_ids": true,
-      "preserve_player_coordinate_when_walkable": true,
-      "fallback_if_new_obstacle": "existing Game::new moves to town spawn [519,359]; recommended next iteration nearest reachable safe point before fallback",
-      "remove_mob_ids": [
-        "boar"
-      ],
-      "note": "Retired hostile mob filtered by ZoneState::restore; retain existing herb/ore IDs and their cooldowns. No change to field gate."
-    }
+    "lots": [
+      {
+        "id": "market_stall_w",
+        "bounds": [
+          402,
+          304,
+          48,
+          24
+        ],
+        "kind": "reserved_shop"
+      },
+      {
+        "id": "market_stall_e",
+        "bounds": [
+          584,
+          304,
+          44,
+          24
+        ],
+        "kind": "reserved_shop"
+      },
+      {
+        "id": "farm_paddy_a",
+        "bounds": [
+          216,
+          580,
+          112,
+          72
+        ],
+        "kind": "crop",
+        "surface": "rice"
+      },
+      {
+        "id": "farm_herbs",
+        "bounds": [
+          376,
+          488,
+          72,
+          112
+        ],
+        "kind": "herb_garden",
+        "surface": "herbs"
+      },
+      {
+        "id": "farm_orchard",
+        "bounds": [
+          352,
+          592,
+          96,
+          72
+        ],
+        "kind": "orchard",
+        "surface": "orchard"
+      },
+      {
+        "id": "forge_yard",
+        "bounds": [
+          784,
+          200,
+          136,
+          48
+        ],
+        "kind": "workshop",
+        "surface": "earth"
+      },
+      {
+        "id": "forge_ridge",
+        "bounds": [
+          928,
+          32,
+          80,
+          188
+        ],
+        "kind": "ridge",
+        "surface": "earth"
+      },
+      {
+        "id": "east_ore_edge",
+        "bounds": [
+          936,
+          596,
+          64,
+          84
+        ],
+        "kind": "ridge",
+        "surface": "earth"
+      },
+      {
+        "id": "shrine_front",
+        "bounds": [
+          528,
+          464,
+          64,
+          64
+        ],
+        "kind": "shrine_court",
+        "surface": "stone"
+      },
+      {
+        "id": "east_herb_patch",
+        "bounds": [
+          920,
+          352,
+          64,
+          64
+        ],
+        "kind": "herb_garden",
+        "surface": "herbs"
+      },
+      {
+        "id": "west_herb_patch",
+        "bounds": [
+          55,
+          432,
+          35,
+          72
+        ],
+        "kind": "herb_garden",
+        "surface": "herbs"
+      },
+      {
+        "id": "farm_vegetables",
+        "bounds": [
+          214,
+          496,
+          55,
+          30
+        ],
+        "kind": "crop",
+        "surface": "vegetables"
+      }
+    ],
+    "districts": [
+      {
+        "id": "river_valley",
+        "name": "Khê Cốc",
+        "bounds": [
+          0,
+          0,
+          200,
+          704
+        ]
+      },
+      {
+        "id": "north_homes",
+        "name": "Xóm Bắc",
+        "bounds": [
+          208,
+          16,
+          232,
+          224
+        ]
+      },
+      {
+        "id": "north_market",
+        "name": "Phố Chợ",
+        "bounds": [
+          432,
+          72,
+          304,
+          208
+        ]
+      },
+      {
+        "id": "village_square",
+        "name": "Sân Làng",
+        "bounds": [
+          360,
+          288,
+          312,
+          120
+        ]
+      },
+      {
+        "id": "forge_quarter",
+        "name": "Xóm Lò",
+        "bounds": [
+          752,
+          24,
+          240,
+          224
+        ]
+      },
+      {
+        "id": "west_farms",
+        "name": "Nam Điền",
+        "bounds": [
+          208,
+          384,
+          240,
+          280
+        ]
+      },
+      {
+        "id": "shrine_grove",
+        "name": "Tĩnh Viên",
+        "bounds": [
+          464,
+          448,
+          192,
+          224
+        ]
+      },
+      {
+        "id": "training_yard",
+        "name": "Võ Trường",
+        "bounds": [
+          720,
+          304,
+          152,
+          112
+        ]
+      },
+      {
+        "id": "east_homes",
+        "name": "Xóm Đông",
+        "bounds": [
+          712,
+          432,
+          280,
+          240
+        ]
+      },
+      {
+        "id": "east_exit",
+        "name": "Cổng Đông",
+        "bounds": [
+          904,
+          240,
+          120,
+          88
+        ]
+      }
+    ]
   }
 }

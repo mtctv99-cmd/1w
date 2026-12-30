@@ -1,0 +1,174 @@
+{
+  "id": "thanh_khe_tea_ground",
+  "name": "Thanh Khê Trà Quán · Tầng trệt",
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "width": 320,
+  "height": 256,
+  "tile_size": 16,
+  "spawn": [
+    160,
+    192
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "tea_counter",
+      "kind": "interior-table",
+      "x": 60,
+      "y": 80,
+      "radius": 0,
+      "art_width": 58,
+      "block_size": [
+        48,
+        24
+      ]
+    },
+    {
+      "id": "tea_shelf",
+      "kind": "interior-shelf",
+      "x": 60,
+      "y": 48,
+      "radius": 0,
+      "art_width": 65,
+      "block_size": [
+        50,
+        12
+      ]
+    },
+    {
+      "id": "tea_table_a",
+      "kind": "interior-table",
+      "x": 82,
+      "y": 144,
+      "radius": 0,
+      "art_width": 58,
+      "block_size": [
+        42,
+        24
+      ]
+    },
+    {
+      "id": "tea_chair_a",
+      "kind": "interior-chair",
+      "x": 40,
+      "y": 144,
+      "radius": 0,
+      "art_width": 26,
+      "block_size": [
+        15,
+        13
+      ]
+    },
+    {
+      "id": "tea_table_b",
+      "kind": "interior-table",
+      "x": 238,
+      "y": 150,
+      "radius": 0,
+      "art_width": 58,
+      "block_size": [
+        42,
+        24
+      ]
+    },
+    {
+      "id": "tea_chair_b",
+      "kind": "interior-chair",
+      "x": 280,
+      "y": 150,
+      "radius": 0,
+      "art_width": 26,
+      "block_size": [
+        14,
+        13
+      ]
+    },
+    {
+      "id": "tea_rug",
+      "kind": "interior-rug",
+      "x": 160,
+      "y": 214,
+      "radius": 0,
+      "art_width": 90
+    },
+    {
+      "id": "tea_stairs_0",
+      "kind": "interior-stairs-up",
+      "x": 264,
+      "y": 82,
+      "radius": 0,
+      "art_width": 64,
+      "block_size": [
+        50,
+        16
+      ]
+    },
+    {
+      "id": "tea_entry_threshold",
+      "kind": "interior-door-open",
+      "x": 160,
+      "y": 239,
+      "radius": 0,
+      "art_width": 36
+    }
+  ],
+  "pois": [
+    {
+      "id": "tea_exit",
+      "name": "Ra đường làng",
+      "kind": "door",
+      "x": 160,
+      "y": 231,
+      "description": "Qua cửa chính trở lại đường làng.",
+      "target_world": "thanh_khe_thon",
+      "target_spawn": [
+        472,
+        218
+      ]
+    },
+    {
+      "id": "tea_stair_up",
+      "name": "Lên tầng hai",
+      "kind": "stairs_up",
+      "x": 264,
+      "y": 106,
+      "description": "Bước lên cầu thang gỗ.",
+      "target_world": "thanh_khe_tea_second",
+      "target_spawn": [
+        202,
+        129
+      ]
+    },
+    {
+      "id": "tea_innkeeper",
+      "name": "Chủ trà quán",
+      "kind": "trader",
+      "x": 65,
+      "y": 105,
+      "description": "Mua bán vật phẩm thật tại quầy."
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_thon",
+    "building_id": "tea",
+    "floor": 0,
+    "floor_bounds": [
+      16,
+      32,
+      288,
+      208
+    ],
+    "access": "public_demo"
+  }
+}

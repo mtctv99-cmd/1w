@@ -1,0 +1,150 @@
+{
+  "id": "thanh_khe_tea_second",
+  "name": "Thanh Khê Trà Quán · Tầng hai",
+  "macro_position": [
+    6300,
+    4100
+  ],
+  "width": 256,
+  "height": 224,
+  "tile_size": 16,
+  "spawn": [
+    202,
+    129
+  ],
+  "river": {
+    "x": -100,
+    "width": 0,
+    "bridges": []
+  },
+  "buildings": [],
+  "paths": [],
+  "trees": [],
+  "props": [
+    {
+      "id": "tea_stairs_down_1",
+      "kind": "interior-stairs-down",
+      "x": 202,
+      "y": 66,
+      "radius": 0,
+      "art_width": 60,
+      "block_size": [
+        48,
+        16
+      ]
+    },
+    {
+      "id": "tea_stairs_up_1",
+      "kind": "interior-stairs-up",
+      "x": 52,
+      "y": 68,
+      "radius": 0,
+      "art_width": 60,
+      "block_size": [
+        48,
+        16
+      ]
+    },
+    {
+      "id": "tea_bed_1",
+      "kind": "interior-bed",
+      "x": 62,
+      "y": 174,
+      "radius": 0,
+      "art_width": 66,
+      "block_size": [
+        48,
+        32
+      ]
+    },
+    {
+      "id": "tea_bed_2",
+      "kind": "interior-bed",
+      "x": 186,
+      "y": 174,
+      "radius": 0,
+      "art_width": 66,
+      "block_size": [
+        48,
+        32
+      ]
+    },
+    {
+      "id": "tea_rug_1",
+      "kind": "interior-rug",
+      "x": 124,
+      "y": 119,
+      "radius": 0,
+      "art_width": 80
+    },
+    {
+      "id": "tea_chest_1",
+      "kind": "interior-chest",
+      "x": 124,
+      "y": 65,
+      "radius": 0,
+      "art_width": 40,
+      "block_size": [
+        32,
+        15
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "tea_stair_down",
+      "name": "Xuống tầng trệt",
+      "kind": "stairs_down",
+      "x": 202,
+      "y": 90,
+      "description": "Đi xuống cầu thang.",
+      "target_world": "thanh_khe_tea_ground",
+      "target_spawn": [
+        226,
+        106
+      ]
+    },
+    {
+      "id": "tea_stair_attic",
+      "name": "Lên gác mái",
+      "kind": "stairs_up",
+      "x": 52,
+      "y": 90,
+      "description": "Đi lên cầu thang tới gác.",
+      "target_world": "thanh_khe_tea_attic",
+      "target_spawn": [
+        202,
+        129
+      ]
+    },
+    {
+      "id": "tea_guest_bed_a",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 62,
+      "y": 137,
+      "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
+    },
+    {
+      "id": "tea_guest_bed_b",
+      "name": "Nghỉ tại giường",
+      "kind": "rest",
+      "x": 186,
+      "y": 137,
+      "description": "Nghỉ hồi sinh lực, linh lực; không tăng tu vi."
+    }
+  ],
+  "mobs": [],
+  "interior": {
+    "parent_zone_id": "thanh_khe_thon",
+    "building_id": "tea",
+    "floor": 1,
+    "floor_bounds": [
+      16,
+      32,
+      224,
+      176
+    ],
+    "access": "public_demo"
+  }
+}

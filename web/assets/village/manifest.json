@@ -1,0 +1,271 @@
+{
+  "source": "source/village-props-sheet.png",
+  "generator": "OpenAI ImageGen transparent 4x3 atlas; generated using existing pixel prop sheet style reference",
+  "notes": "Ground center pivot. Prop bottom center pivot. Bridge decking runs north-south in source art. Short vertical fence is an upright two-post variant, not a true side-on connector. Orchard is floor only.",
+  "assets": [
+    {
+      "id": "village-rice",
+      "file": "village-rice.png",
+      "worldWidth": 96,
+      "worldHeight": 80,
+      "layer": "ground",
+      "pivot": {
+        "x": 48,
+        "y": 40
+      },
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        27,
+        88,
+        337,
+        359
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-vegetables",
+      "file": "village-vegetables.png",
+      "worldWidth": 96,
+      "worldHeight": 80,
+      "layer": "ground",
+      "pivot": {
+        "x": 48,
+        "y": 40
+      },
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        27,
+        88,
+        335,
+        359
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-herbs",
+      "file": "village-herbs.png",
+      "worldWidth": 96,
+      "worldHeight": 80,
+      "layer": "ground",
+      "pivot": {
+        "x": 48,
+        "y": 40
+      },
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        34,
+        88,
+        343,
+        358
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-orchard-soil",
+      "file": "village-orchard-soil.png",
+      "worldWidth": 96,
+      "worldHeight": 80,
+      "layer": "ground",
+      "pivot": {
+        "x": 48,
+        "y": 40
+      },
+      "sourceCell": [
+        3,
+        0
+      ],
+      "sourceCrop": [
+        23,
+        88,
+        333,
+        359
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-fence-h",
+      "file": "village-fence-h.png",
+      "worldWidth": 96,
+      "worldHeight": 40,
+      "layer": "prop",
+      "pivot": {
+        "x": 48,
+        "y": 40
+      },
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        27,
+        147,
+        329,
+        270
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-fence-v",
+      "file": "village-fence-v.png",
+      "worldWidth": 40,
+      "worldHeight": 72,
+      "layer": "prop",
+      "pivot": {
+        "x": 20,
+        "y": 72
+      },
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        95,
+        80,
+        259,
+        289
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-gate",
+      "file": "village-gate.png",
+      "worldWidth": 96,
+      "worldHeight": 88,
+      "layer": "prop",
+      "pivot": {
+        "x": 48,
+        "y": 88
+      },
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceCrop": [
+        11,
+        27,
+        342,
+        317
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-stall",
+      "file": "village-stall.png",
+      "worldWidth": 96,
+      "worldHeight": 84,
+      "layer": "prop",
+      "pivot": {
+        "x": 48,
+        "y": 84
+      },
+      "sourceCell": [
+        3,
+        1
+      ],
+      "sourceCrop": [
+        23,
+        51,
+        332,
+        310
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-baskets",
+      "file": "village-baskets.png",
+      "worldWidth": 64,
+      "worldHeight": 44,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 44
+      },
+      "sourceCell": [
+        0,
+        2
+      ],
+      "sourceCrop": [
+        25,
+        52,
+        328,
+        251
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-logs",
+      "file": "village-logs.png",
+      "worldWidth": 64,
+      "worldHeight": 44,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 44
+      },
+      "sourceCell": [
+        1,
+        2
+      ],
+      "sourceCrop": [
+        30,
+        62,
+        329,
+        241
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-stones",
+      "file": "village-stones.png",
+      "worldWidth": 64,
+      "worldHeight": 44,
+      "layer": "prop",
+      "pivot": {
+        "x": 32,
+        "y": 44
+      },
+      "sourceCell": [
+        2,
+        2
+      ],
+      "sourceCrop": [
+        36,
+        65,
+        328,
+        237
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "village-bridge",
+      "file": "village-bridge.png",
+      "worldWidth": 96,
+      "worldHeight": 60,
+      "layer": "prop",
+      "pivot": {
+        "x": 48,
+        "y": 60
+      },
+      "sourceCell": [
+        3,
+        2
+      ],
+      "sourceCrop": [
+        14,
+        55,
+        340,
+        249
+      ],
+      "mode": "RGBA"
+    }
+  ]
+}
