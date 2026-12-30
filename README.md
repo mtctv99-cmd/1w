@@ -1,6 +1,9 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.21
+# 1W — Tu Tiên Sandbox | Alpha 0.21.1
 
 **Bản chơi thử cục bộ với bốn khu vực ngoại cảnh liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
+
+## Alpha 0.21.1 — Bảng nhân vật
+- Bảng chung nằm sát đáy minimap, rộng 1/4 màn hình desktop và cao 2/3; chuyển tab không làm đổi camera hay dời minimap. Hành trang có tên vật phẩm, bộ lọc đơn giản, chi tiết chỉ hiện khi chọn. Mobile giữ bảng đọc an toàn như cũ.
 
 ## Alpha 0.21 — Thanh Khê Tây Bắc Lộ
 - Tây Lộ tiếp nối Tây Bắc Lộ trên cùng mặt phẳng ngoại cảnh. Đường núi dry 1024×832, cao độ nối chính xác tại x−1280, y74..104; đi qua bằng WASD/joystick, không bấm F.

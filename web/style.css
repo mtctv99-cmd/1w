@@ -1314,20 +1314,6 @@ button:not(.skill):not(.bag-slot):not(.character-tabs button)[aria-pressed="true
   border-image: var(--panel-art) 4 fill / 4px stretch;
 }
 
-@media (min-width: 1120px) and (min-height: 600px) {
-  html:not([data-control="touch"]) #view[data-open-panel="inventory"] {
-    --play-cut: calc(var(--inventory-w) + var(--hud-right) + 8px);
-  }
-  html:not([data-control="touch"]) .panel[data-panel="inventory"] {
-    top: var(--hud-top);
-    bottom: var(--hud-bottom);
-  }
-}
-@media (max-width: 1500px) {
-  #view[data-open-panel="inventory"] .zone-badge {
-    display: none;
-  }
-}
 @media (max-width: 1050px) {
   .zone-badge {
     display: none;
@@ -1474,7 +1460,7 @@ html[data-control="touch"] .panel[data-panel="inventory"] .panel-title {
   }
 }
 
-/* Journey controls follow the minimap, including while inventory is docked. */
+/* Journey controls follow the minimap without resizing the play surface. */
 .map-sidebar {
   position: absolute;
   top: var(--hud-top);
@@ -1729,8 +1715,6 @@ button.portrait canvas {
   #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
 }
 @media (min-width: 1120px) and (max-width: 1500px) {
-  #view[data-open-panel="inventory"] .context { top: calc(var(--hud-top) + 100px); }
-  #view[data-open-panel="inventory"] #context:not([hidden]) ~ #toast { top: calc(var(--hud-top) + 155px); }
 }
 @media (max-width: 740px) {
   /* A two-line zone title, coordinates and 44px journey controls.
@@ -2521,3 +2505,193 @@ html[data-control=touch] .appearance-back{min-height:44px}
 /* Immediate non-authoritative cue while Rust classifies one/two taps. */
 .skill[data-skill="dodge"].dash-pending:not(.cooling){outline:1px solid #a7c6ad;outline-offset:2px;box-shadow:0 0 8px #afcbb364;}
 .skill[data-skill="dodge"].dash-pending span{color:#d8efd8;}
+
+/* Alpha 0.21.1 — shared character window. Desktop overlay stays directly
+   beneath the actual minimap card; ResizeObserver publishes its live bottom.
+   Game canvas always retains its full viewport and camera. Touch and tiny
+   keyboard windows keep the existing full-height reading overlay. */
+@media (min-width: 741px) and (min-height: 526px) {
+  html:not([data-control="touch"]) #view {
+    --character-panel-top: calc(var(--hud-top) + 150px);
+    --character-panel-width: min(calc(100% - var(--hud-left) - var(--hud-right)), max(280px, 25%));
+  }
+  html:not([data-control="touch"]) #view #panel:not([hidden]) {
+    top: var(--character-panel-top);
+    right: var(--hud-right);
+    bottom: auto;
+    width: var(--character-panel-width);
+    height: min(66.666667%, calc(100% - var(--character-panel-top) - var(--hud-bottom)));
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    container: character-panel / inline-size;
+  }
+  html:not([data-control="touch"]) #panel .panel-head {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+    background: var(--ink);
+  }
+  html:not([data-control="touch"]) #panel #panelBody {
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+  }
+  html:not([data-control="touch"]) #panel :is(.character-tabs button,.section,.row,.storage-heading,.storage-offer,.bag-detail,.bag-items,.bag-wallet,.equipped-slot,.bag-actions,.appearance-section,.appearance-preview,.appearance-choices,.ui-setting) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  html:not([data-control="touch"]) #panel .character-tabs button span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  html:not([data-control="touch"]) #panel .inventory-content {
+    flex: 0 0 auto;
+    min-height: 100%;
+  }
+  html:not([data-control="touch"]) #panel .inventory-layout {
+    flex: 0 0 auto;
+    align-items: start;
+    min-height: 0;
+  }
+  html:not([data-control="touch"]) #panel .bag-slot canvas {
+    width: min(44px,100%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  /* A real fullscreen button beside (rather than under) the minimap when
+     the shared window occupies the space below it. */
+  html:not([data-control="touch"]) #view[data-open-panel] .map-sidebar .map-sidebar-actions {
+    position: absolute;
+    right: calc(100% + var(--hud-gap));
+    bottom: 0;
+    width: 44px;
+    min-height: 44px;
+    margin: 0;
+  }
+  html:not([data-control="touch"]) #panel .bag-detail {
+    scroll-margin-top: 0;
+  }
+  @container character-panel (max-width: 440px) {
+    html:not([data-control="touch"]) #panel .appearance-preview {
+      grid-template-columns: minmax(90px,112px) minmax(0,1fr);
+    }
+  }
+}
+
+/* Compact inventory hierarchy: capacity, equipped, owned grid, optional inline
+   item detail. Actual item labels and count badges remain visible; no unused
+   detail column or automatic selection. Uses the existing generated surfaces. */
+#panel[data-panel="inventory"] .inventory-content {
+  gap: 9px;
+  min-width: 0;
+}
+#panel[data-panel="inventory"] .bag-equipped {
+  margin: 0;
+  padding: 0 0 6px;
+}
+.bag-equipped-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.bag-equipped-row .equipped-slot {
+  flex: 1 1 120px;
+  min-width: 0;
+  min-height: 44px;
+}
+.bag-equipped-row .equipped-slot span { min-width: 0; overflow-wrap: anywhere; }
+.bag-no-equipped { color: var(--muted); font-size: 11px; }
+.bag-list-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 6px;
+}
+.bag-list-heading h3 { margin: 0; }
+#panel[data-panel="inventory"] #bagSlotCount { flex: none; min-width: 0; padding: 0; }
+#panel[data-panel="inventory"] .bag-search-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 4px;
+}
+#bagFilters {
+  flex: 0 1 40%;
+  min-width: 0;
+  max-width: 48%;
+  min-height: 36px;
+  padding: 4px 6px;
+  color: var(--text);
+  background: var(--mid-ink);
+  border: 4px solid transparent;
+  border-image: var(--button-art) 4 fill / 4px stretch;
+  font: inherit;
+  font-size: 12px;
+}
+#panel[data-panel="inventory"] #bagSearch { flex: 1 1 0; min-width: 0; width: 0; }
+#bagReset { justify-self: start; font-size: 11px; padding: 3px 7px; min-height: 30px; }
+#panel[data-panel="inventory"] .inventory-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 5px;
+}
+@media (min-width: 1760px) and (min-height: 600px) {
+  html:not([data-control="touch"]) #panel[data-panel="inventory"] .inventory-grid {grid-template-columns: repeat(5,minmax(0,1fr));}
+}
+#panel[data-panel="inventory"] .bag-slot {
+  min-height: 70px;
+  padding: 7px 3px 11px;
+  justify-content: start;
+}
+#panel[data-panel="inventory"] .bag-slot canvas { width: min(34px,100%); height: auto; aspect-ratio: 1; }
+#panel[data-panel="inventory"] .bag-slot small:not(.equipped-tag) {
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+  white-space: normal;
+  font-size: 10px;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+#panel[data-panel="inventory"] .bag-slot em { top: 3px; bottom: auto; right: 3px; }
+#panel[data-panel="inventory"] .bag-detail {
+  min-height: 0;
+  padding: 8px;
+  text-align: left;
+  scroll-margin-top: 0;
+}
+#panel[data-panel="inventory"] .bag-detail-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr) 32px;
+  align-items: center;
+  gap: 6px;
+}
+#panel[data-panel="inventory"] .bag-detail canvas {
+  float: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 3px;
+}
+#bagDetailName { overflow-wrap: anywhere; }
+#bagDetailClose { width: 32px; height: 32px; padding: 0; font-size: 18px; }
+#panel[data-panel="inventory"] .bag-actions { align-items: stretch; }
+#panel[data-panel="inventory"] .bag-actions button { flex: 1 1 125px; width: auto; min-width: 0; margin: 0; clear: none; }
+#panel[data-panel="inventory"] #bagStatus { margin: 0; font-size: 12px; color: var(--accent); overflow-wrap: anywhere; }
+#panel[data-panel="inventory"] .bag-wallet { margin-top: auto; flex: none; }
+html[data-control="touch"] #bagFilters,html[data-control="touch"] #bagReset,
+html[data-control="touch"] #bagDetailClose { min-height: 44px; }
+html[data-control="touch"] #panel[data-panel="inventory"] .bag-detail-head { grid-template-columns: 44px minmax(0,1fr) 44px; }
+html[data-control="touch"] #bagDetailClose { width: 44px; height: 44px; }

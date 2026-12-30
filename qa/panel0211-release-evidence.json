@@ -1,0 +1,243 @@
+{
+  "scope": "Alpha 0.21.1 independent managed browser QA (panel layout and inventory only), final candidate exact",
+  "result": "PASS_NO_P0_P1",
+  "previous_engine_unchanged": true,
+  "served_hashes": {
+    "game.js": "af6cd1334bcb0ee35e7c7b93fdc298a8b3b1f3835a090951917ffc14d554d080",
+    "style.css": "29d6de8178a2a76cb61d3346895c38494c8dc640f8050d0d25709c66315854e2",
+    "engine.wasm": "4acccd54a1744b78b1237f54c17a95507bfb49fb6038fa92fb5499cc85cd6d8f",
+    "local-engine.js": "d5c04dbcc8fbf295a284a3e15b39afb28ee38601fc7dc151973fd348eedd2c4f",
+    "index.html": "bf70bff0fffe537598d616a35cd2e84fdd80378a1cdacaa17b8173daae97c64f"
+  },
+  "source_hashes": {
+    "client/game.ts": "0359a382f573069e709909da41e89db6ba027d4a14595fcdbce3734628e63147",
+    "web/game.js": "af6cd1334bcb0ee35e7c7b93fdc298a8b3b1f3835a090951917ffc14d554d080",
+    "web/style.css": "29d6de8178a2a76cb61d3346895c38494c8dc640f8050d0d25709c66315854e2",
+    "web/index.html": "2371021b9f77df2d4819ba660d9d2598cdab43047c0d120fe548ffbf16c6323f",
+    "web-hosted/local-engine.js": "d5c04dbcc8fbf295a284a3e15b39afb28ee38601fc7dc151973fd348eedd2c4f"
+  },
+  "qa_isolation": "Exact actual served files except storage-key substitution to separate browser test save; old raw real engine-generated fixture and real authored NW exterior/room. No mock engine or fake game UI. Root additionally verified original-key live bridge. No production publication performed.",
+  "desktop_mobile_measurements": [
+    {
+      "viewport": [
+        1608,
+        1230
+      ],
+      "panel": [
+        1192,
+        159.609375,
+        402,
+        819.984375
+      ],
+      "mini": [
+        1438,
+        14,
+        156,
+        145.609375
+      ],
+      "canvas": [
+        0,
+        0,
+        1608,
+        1230
+      ],
+      "bitmap": [
+        893,
+        683
+      ],
+      "stable_tab_switches": 8,
+      "pos": "X -1256 · Y 89 · Z 48",
+      "body_no_horizontal": true,
+      "action_height": 44,
+      "notes": "Desktop reference: full width canvas undisturbed; no HUD overlaps. All five tabs verified across eight switches."
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "panel": [
+        1010.5,
+        159.609375,
+        341.5,
+        511.984375
+      ],
+      "mini": [
+        1196,
+        14,
+        156,
+        145.609375
+      ],
+      "canvas": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "bitmap": [
+        758,
+        426
+      ],
+      "pos": "X -1799 · Y 281 · Z 50",
+      "body_no_horizontal": true,
+      "action": [
+        1036.5,
+        611.3125,
+        279.5,
+        44
+      ],
+      "notes": "Selected item automatically scrolls into visible action, no camera/entity displacement."
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "panel": [
+        1426,
+        174,
+        480,
+        719.984375
+      ],
+      "mini": [
+        1750,
+        14,
+        156,
+        160
+      ],
+      "canvas": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "bitmap": [
+        872,
+        490
+      ],
+      "pos": "X 96 · Y 85 · Z 50",
+      "body_no_horizontal": true,
+      "action": [
+        1452,
+        693.328125,
+        418,
+        44
+      ],
+      "notes": "Actual long title wraps; panel top exactly map-card bottom174."
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "panel": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "canvas": [
+        0,
+        0,
+        390,
+        780
+      ],
+      "bitmap": [
+        260,
+        520
+      ],
+      "pos": "X -1799 · Y 281 · Z 50",
+      "body_no_horizontal": true,
+      "action": [
+        33,
+        556.140625,
+        324,
+        44
+      ],
+      "notes": "Touch portrait fallback; panel and close usable, HUD restored."
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "panel": [
+        226,
+        14,
+        540,
+        363
+      ],
+      "canvas": [
+        0,
+        0,
+        780,
+        390
+      ],
+      "bitmap": [
+        458,
+        229
+      ],
+      "pos": "X -1256 · Y 89 · Z 48",
+      "body_no_horizontal": true,
+      "action": [
+        252,
+        316.765625,
+        478,
+        44
+      ],
+      "notes": "Touch landscape fallback; actual action scroll accessible; HUD/joystick restored."
+    },
+    {
+      "viewport": [
+        680,
+        480
+      ],
+      "panel": [
+        7,
+        7,
+        666,
+        466
+      ],
+      "canvas": [
+        0,
+        0,
+        680,
+        480
+      ],
+      "bitmap": [
+        453,
+        320
+      ],
+      "pos": "X -1256 · Y 89 · Z 48",
+      "body_no_horizontal": true,
+      "action": [
+        33,
+        412.953125,
+        604,
+        44
+      ],
+      "notes": "Narrow keyboard fallback, no joystick, no clipping; restore minimap on close."
+    }
+  ],
+  "final_exact_checks": {
+    "repeated_skill_inventory": "PASS canvas, bitmap, minimap, panel, and resting core coordinates stable; visual world framing unchanged; 8 desktop tab switches after last JS fix plus all five other viewports rechecked",
+    "direct_equipped_row": "PASS direct row opens real sword detail and aria-pressed true with no action. Close via small ×, reopen, actual unequip shows no weapon, actual re-equip restores sword. From empty material category, direct row resets filter all and opens same detail. Direct row rechecked at six viewport sizes, actual visible enabled 44px action.",
+    "conditional_detail": "PASS initial/reentry hidden, selected appears inline, depleted pill dismisses and count/storage updates.",
+    "actual_pill": "PASS count2→1, capacity1/24→0/24, real message on final candidate.",
+    "final_category": "PASS empty material 0/2 and equipped row cleared to all.",
+    "console": "No app-origin error for final run.",
+    "root_actual_original_key": "PASS root observed same 1366x768 geometry and direct equip detail, HUD unarmed/restored, repeated Skill↔Inventory, no overflows."
+  },
+  "unchanged_css_provisional_visual_checks": {
+    "search": "PASS missing query 0/2 clear resets item list; empty filter reset button restores 2 items; unchanged from earlier exact CSS29d6 candidate and no search code change in final row fix.",
+    "scroll": "PASS body PageDown610 desktop header/tabs exact, portrait panel scroll519 header exact, landscape auto-scroll232 item action visible. Repeated exact final selection in all sizes.",
+    "storage": "PASS first click shows actual risk confirmation, cancel retains storage; no destructive tested action.",
+    "mobile_joystick": "PASS visible and operational UI restored after closing. Final visual/rect regression rechecked."
+  },
+  "limits": [
+    "Managed Chrome real viewport dimensions via wrapper, not physical Android/iOS; no hardware FPS or MMO test.",
+    "Direct owned mount UI not exercised in independent browser: same code selection path covered by actual runtime specialist regression; no claim of independent mount UI test.",
+    "Header/tabs sticky during scroll; minor per-tab internal header text line wrap differs 2–5px, panel outer/camera geometry exact. Not P0/P1."
+  ],
+  "signoff": "Independent GUI QC PASS final exact af6cd133, CSS29d6de81; 2026-12-30"
+}

@@ -2505,7 +2505,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = "Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-    document.title = `1W Alpha 0.21.0 · ${world.name}`;
+    document.title = `1W Alpha 0.21.1 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -3426,6 +3426,7 @@ function inventoryButton(entry) {
         entry.kind === "weapon" ? `P${entry.rank}` : `×${entry.quantity}`;
     const title = document.createElement("small");
     title.textContent = entry.name;
+    title.title = entry.name;
     btn.append(badge, makeIcon(entry.icon), title);
     if (equippedEntry(entry)) {
         const equipped = document.createElement("small");
@@ -3439,7 +3440,7 @@ function inventoryButton(entry) {
             setText($("bagStatus"), "");
         inventorySelected = entry.key;
         refreshInventoryDetails();
-        if (ev.detail > 0 && matchMedia("(max-width: 600px)").matches)
+        if (ev.detail > 0)
             $("bagDetail").scrollIntoView({ block: "nearest" });
     });
     return btn;
@@ -3451,6 +3452,8 @@ function refreshInventoryDetails() {
     for (const b of $("inventoryGrid").querySelectorAll("button[data-inv-key]"))
         b.setAttribute("aria-pressed", String(b.dataset.invKey === inventorySelected));
     $("equippedSlot").setAttribute("aria-pressed", String(inventorySelected === selectedEquippedEntry()?.key));
+    const selectedMount = state.traversal?.options.find(o => o.kind === state.traversal?.selected && o.owned);
+    $("equippedMount").setAttribute("aria-pressed", String(!!selectedMount && entry?.id === selectedMount.item_id));
     const action = $("bagAction");
     action.hidden = true;
     action.disabled = true;
@@ -3462,6 +3465,7 @@ function refreshInventoryDetails() {
     drop.title = "";
     const why = groundActionBlock(state);
     const icon = $("bagDetailIcon");
+    $("bagDetail").hidden = !entry;
     if (!entry) {
         setText($("bagDetailName"), "Chưa chọn vật phẩm");
         setText($("bagDetailQuantity"), "");
@@ -3536,11 +3540,7 @@ function refreshInventory(force = false) {
         ? currentFocus?.dataset.invKey
         : null;
     if (!entries.some((e) => e.key === inventorySelected))
-        inventorySelected =
-            entries.find((e) => e.id === p.equipped_weapon && e.kind === "weapon")
-                ?.key ||
-                entries[0]?.key ||
-                "";
+        inventorySelected = "";
     refreshStorageUi();
     setText($("pStones"), String(p.spirit_stones));
     setText($("equippedName"), weaponName(p.equipped_weapon));
@@ -3552,10 +3552,15 @@ function refreshInventory(force = false) {
     eqIcon.hidden = !eqIcon.dataset.icon;
     if (!eqIcon.hidden)
         drawIcon(eqIcon.getContext("2d"), eqIcon.dataset.icon);
-    $("equippedSlot").disabled = !ownedRank(p.equipped_weapon);
-    for (const b of $("bagFilters").querySelectorAll("[data-bag-filter]")) {
-        b.setAttribute("aria-pressed", String(b.dataset.bagFilter === inventoryFilter));
-    }
+    const equipped = $("equippedSlot");
+    equipped.hidden = isUnarmed() || !ownedRank(p.equipped_weapon);
+    equipped.disabled = equipped.hidden;
+    $("noEquipped").hidden = !equipped.hidden;
+    const selectedMount = state.traversal?.options.find(o => o.kind === state.traversal?.selected && o.owned);
+    $("equippedMount").hidden = !selectedMount;
+    setText($("equippedMountName"), selectedMount?.name || "");
+    $("bagFilters").value = inventoryFilter;
+    $("bagReset").hidden = inventoryFilter === "all" && !inventoryQuery;
     $("bagClearSearch").hidden = !inventoryQuery;
     grid.replaceChildren();
     for (const entry of entries)
@@ -3564,7 +3569,7 @@ function refreshInventory(force = false) {
         const empty = document.createElement("p");
         empty.className = "bag-empty";
         empty.textContent = owned.length
-            ? "Không tìm thấy vật phẩm phù hợp."
+            ? "Không có vật phẩm phù hợp. Xóa lọc hoặc đổi nhóm để xem lại."
             : "Túi đồ đang trống.";
         grid.append(empty);
     }
@@ -3668,33 +3673,35 @@ function initInventory() {
       <button id="storageCancel" type="button" hidden>Giữ lại</button>
       <div id="storageOffers" class="storage-offers" hidden></div><p id="storageStatus" role="status"></p>
     </section>
-    <div class="bag-browse">
-      <div id="bagFilters" class="bag-filters" role="group" aria-label="Nhóm vật phẩm">
-        ${bagFilters.map(([id, label]) => `<button type="button" data-bag-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("")}
+    <section class="bag-equipped section" aria-labelledby="bagEquippedHeading">
+      <h3 id="bagEquippedHeading">Đang trang bị</h3>
+      <div class="bag-equipped-row">
+        <button type="button" id="equippedSlot" class="equipped-slot" aria-pressed="false" hidden><canvas id="equippedIcon" width="38" height="38" data-icon="" aria-hidden="true"></canvas><span><b id="equippedName"></b><small id="equippedRank"></small></span></button>
+        <span id="noEquipped" class="bag-no-equipped">Chưa trang bị vũ khí</span>
+        <button id="equippedMount" type="button" class="equipped-slot" aria-pressed="false" hidden><canvas width="32" height="32" data-icon="mount" aria-hidden="true"></canvas><span><b id="equippedMountName"></b><small>Ngự hành đã chọn</small></span></button>
       </div>
-      <div class="bag-search-row">
-        <small id="bagSlotCount" role="status"></small>
-        <label class="sr-only" for="bagSearch">Tìm vật phẩm trong túi</label>
-        <input id="bagSearch" type="search" placeholder="Tìm vật phẩm…" autocomplete="off" maxlength="80" enterkeyhint="search">
-        <button type="button" id="bagClearSearch" aria-label="Xóa từ khóa" hidden>×</button>
-      </div>
-    </div>
-    <div class="inventory-layout">
-      <section class="bag-items" aria-labelledby="bagItemsHeading">
-        <h3 id="bagItemsHeading" class="sr-only">Túi đồ</h3>
-        <div id="inventoryGrid" class="inventory-grid" role="group" aria-label="Vật phẩm sở hữu"></div>
-    <section class="bag-equipped" aria-labelledby="bagEquippedHeading">
-      <h3 id="bagEquippedHeading">Đang dùng</h3>
-      <button type="button" id="equippedSlot" class="equipped-slot" aria-pressed="false"><canvas id="equippedIcon" width="38" height="38" data-icon="" aria-hidden="true"></canvas><span><b id="equippedName"></b><small id="equippedRank"></small></span></button>
     </section>
-      </section>
-      <section id="bagDetail" class="bag-detail" aria-labelledby="bagDetailName">
-        <canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
-        <h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small>
-        <p id="bagDetailDescription"></p><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button></div>
-        <small id="bagActionHint"></small><p id="bagStatus" role="status" aria-live="polite"></p>
-      </section>
-    </div>
+    <section class="bag-items" aria-labelledby="bagItemsHeading">
+      <div class="bag-list-heading"><h3 id="bagItemsHeading">Đồ trong túi</h3><small id="bagSlotCount" role="status"></small></div>
+      <div class="bag-browse">
+        <div class="bag-search-row">
+          <label class="sr-only" for="bagFilters">Nhóm vật phẩm</label>
+          <select id="bagFilters" aria-label="Nhóm vật phẩm">${bagFilters.map(([id, label]) => `<option value="${id}">${label}</option>`).join("")}</select>
+          <label class="sr-only" for="bagSearch">Tìm vật phẩm trong túi</label>
+          <input id="bagSearch" type="search" placeholder="Tìm đồ…" autocomplete="off" maxlength="80" enterkeyhint="search">
+          <button type="button" id="bagClearSearch" aria-label="Xóa từ khóa" hidden>×</button>
+        </div>
+        <button id="bagReset" type="button" hidden>Xóa lọc · Xem tất cả</button>
+      </div>
+      <div id="inventoryGrid" class="inventory-grid" role="group" aria-label="Vật phẩm sở hữu"></div>
+    </section>
+    <section id="bagDetail" class="bag-detail" aria-labelledby="bagDetailName" hidden>
+      <div class="bag-detail-head"><canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
+        <div><h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small></div><button id="bagDetailClose" type="button" aria-label="Đóng chi tiết">×</button></div>
+      <p id="bagDetailDescription"></p><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button></div>
+      <small id="bagActionHint"></small>
+    </section>
+    <p id="bagStatus" role="status" aria-live="polite"></p>
     <div class="bag-wallet"><img src="assets/ui/icon-stone.png" alt=""><span>Linh thạch</span><strong id="pStones"></strong></div>
   </div>`;
     inventorySignature = "";
@@ -3702,6 +3709,7 @@ function initInventory() {
     storageDropArmed = null;
     inventoryFilter = "all";
     inventoryQuery = "";
+    inventorySelected = "";
     const search = $("bagSearch");
     const setSearch = (query) => {
         inventoryQuery = query;
@@ -3723,21 +3731,44 @@ function initInventory() {
         setSearch("");
         search.focus();
     });
-    for (const [id] of bagFilters) {
-        $("bagFilters")
-            .querySelector(`[data-bag-filter="${id}"]`)
-            .addEventListener("click", () => {
-            inventoryFilter = id;
-            setText($("bagStatus"), "");
-            refreshInventory();
-        });
-    }
-    $("equippedSlot").addEventListener("click", () => {
-        inventoryFilter = "equipment";
-        search.value = "";
-        inventorySelected = selectedEquippedEntry()?.key ?? "";
-        setSearch("");
+    const filter = $("bagFilters");
+    filter.addEventListener("change", () => {
+        inventoryFilter = filter.value;
+        inventorySelected = "";
+        setText($("bagStatus"), "");
+        refreshInventory();
     });
+    $("bagReset").onclick = () => {
+        inventoryFilter = "all";
+        inventorySelected = "";
+        search.value = "";
+        setSearch("");
+        filter.focus();
+    };
+    const showEquipped = (key) => {
+        inventoryFilter = "all";
+        search.value = "";
+        inventoryQuery = "";
+        inventorySelected = key;
+        setText($("bagStatus"), "");
+        // A selected equipped item may not change any inventory/filter signature.
+        // Force a refresh so its matching detail is shown even in the All view.
+        refreshInventory(true);
+        if (key && !$("bagDetail").hidden)
+            $("bagDetail").scrollIntoView({ block: "nearest" });
+    };
+    $("equippedSlot").onclick = () => showEquipped(selectedEquippedEntry()?.key ?? "");
+    $("equippedMount").onclick = () => {
+        const mount = state.traversal?.options.find(o => o.kind === state.traversal?.selected && o.owned);
+        if (mount)
+            showEquipped(inventoryEntries().find(e => e.id === mount.item_id)?.key ?? "");
+    };
+    $("bagDetailClose").onclick = () => {
+        const focus = $("inventoryGrid").querySelector('[aria-pressed="true"]') || $("bagFilters");
+        inventorySelected = "";
+        refreshInventoryDetails();
+        focus.focus({ preventScroll: true });
+    };
     $("bagAction").addEventListener("click", async () => {
         if (inventoryBusy || panel !== "inventory" || groundActionBlock(state))
             return;
@@ -4620,6 +4651,7 @@ function openPanel(which, options = {}) {
     $("view").dataset.openPanel = which;
     $("panel").hidden = false;
     $("panel").scrollTop = 0;
+    $("panelBody").scrollTop = 0;
     characterTabs.hidden = false;
     setAttr(avatarBtn, "aria-expanded", "true");
     const activeTab = tabButtons.find((tab) => tab.dataset.characterTab === ((which === "guide" || which === "appearance") ? "settings" : which));
@@ -5165,6 +5197,15 @@ async function boot() {
         resize();
         hud();
         new ResizeObserver(resize).observe(cv);
+        // Measure the complete card (title and coordinates may wrap or be hidden).
+        // The panel is an independent overlay; resizing it must not resize cv.
+        const mapCard = document.querySelector(".map-sidebar .mini");
+        const view = $("view");
+        const alignCharacterPanel = () => view.style.setProperty("--character-panel-top", (mapCard.getBoundingClientRect().bottom - view.getBoundingClientRect().top) + "px");
+        const mapLayout = new ResizeObserver(alignCharacterPanel);
+        mapLayout.observe(mapCard);
+        mapLayout.observe(view);
+        alignCharacterPanel();
         refreshPortrait();
         cv.focus();
         requestAnimationFrame(render);

@@ -9,6 +9,7 @@ assert(url,'Actual game URL required');
 if(out)fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 const sizes=[
+ {w:1608,h:1230,touch:false},{w:1920,h:1080,touch:false},
  {w:1366,h:768,touch:false},{w:1024,h:600,touch:false},{w:800,h:480,touch:false},
  {w:320,h:568,touch:true},{w:360,h:640,touch:true},{w:390,h:780,touch:true},
  {w:430,h:932,touch:true},{w:568,h:320,touch:true},{w:640,h:360,touch:true},{w:780,h:390,touch:true},{w:844,h:390,touch:true}
@@ -53,6 +54,8 @@ try {
   }
   const context=await bbox(p.locator('#context'));
   if(context){assert(context.width>=44&&context.height>=44,'available context target');assert(await p.locator('#context').getAttribute('data-target-id'));}
+  const canvasGeometry=()=>p.locator('#game').evaluate(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height,e.width,e.height]});
+  const initialCanvas=await canvasGeometry();
   await p.locator('#avatarBtn').click();
   if(touch||w<=740||h<=525){
    for(const s of ['.char','.map-sidebar','.action-belt','.quick-items'])assert.equal(await p.locator(s).isVisible(),false,'covered '+s+' must not receive tap');
@@ -64,11 +67,55 @@ try {
    assert(panel.height>=h-30,'open panel uses actual safe height');
    assert(panel.y+panel.height-head.y-head.height>=105,'readable panel body after sticky header');
   }
+  const desktop=!touch&&w>=741&&h>=526;
+  const geometry=()=>p.locator('#panel').evaluate(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]});
+  const shared=await geometry();
+  if(desktop){
+    const mini=await bbox(p.locator('.map-sidebar .mini'));
+    assert(Math.abs(panel.y-(mini.y+mini.height))<1,'align live minimap card bottom');
+    assert(Math.abs(panel.x+panel.width-mini.x-mini.width)<1,'same right edge');
+    assert(Math.abs(panel.width-Math.max(280,w/4))<1,'normal quarter width');
+    assert(Math.abs(panel.height-Math.min(h*2/3,h-mini.y-mini.height-13))<1,'normal two thirds height');
+    const fs=await bbox(p.locator('#hudFullscreenBtn'));assert(!overlap(fs,panel));
+  }
+  for(const sel of ['#skillBtn','#inventoryBtn','#skillBtn','#inventoryBtn','#craftBtn','#cultBtn','#settingsBtn']){
+    await p.locator(sel).click();await p.waitForTimeout(100);
+    assert.deepEqual(await canvasGeometry(),initialCanvas,'opening/tab switching cannot resize actual canvas');
+    assert.deepEqual(await geometry(),shared,'shared panel geometry across tabs');
+    if(sel==='#inventoryBtn'){
+      assert.equal(await p.locator('#bagDetail').isVisible(),false,'nothing auto-selected');
+      const equipped=p.locator('#equippedSlot');
+      if(await equipped.isVisible()){
+        const name=await p.locator('#equippedName').innerText();
+        await equipped.click();assert(await p.locator('#bagDetail').isVisible(),'equipped shortcut opens matching detail even when all/search initially unchanged');
+        assert.equal(await p.locator('#bagDetailName').innerText(),name);
+        assert.equal(await equipped.getAttribute('aria-pressed'),'true');
+        await p.locator('#bagDetailClose').click();assert.equal(await p.locator('#bagDetail').isVisible(),false);
+        await equipped.click();assert(await p.locator('#bagDetail').isVisible(),'equipped detail opens again after explicit close');
+        await p.locator('#bagDetailClose').click();
+      }
+      const first=p.locator('#inventoryGrid .bag-slot').first();assert(await first.isVisible());
+      await first.click();assert(await p.locator('#bagDetail').isVisible());assert((await p.locator('#bagDetailName').innerText()).trim());
+      await p.locator('#bagDetailClose').click();assert.equal(await p.locator('#bagDetail').isVisible(),false);
+      await p.locator('#bagSearch').fill('zz-no-match-zz');assert.equal(await p.locator('#inventoryGrid .bag-slot').count(),0);
+      assert(await p.locator('#bagReset').isVisible());await p.locator('#bagReset').click();assert(await first.isVisible());
+      await p.locator('#bagFilters').selectOption('material');await p.locator('#skillBtn').click();await p.locator('#inventoryBtn').click();
+      assert.equal(await p.locator('#bagFilters').inputValue(),'all','filter reset on reentry');
+      assert.equal(await p.locator('#bagDetail').isVisible(),false);
+    }
+  }
+  if(desktop){
+    const toggle=p.locator('[data-ui-setting="minimapPosition"]');
+    await toggle.click();await p.waitForTimeout(150);const mini=await bbox(p.locator('.map-sidebar .mini'));const changed=await bbox(p.locator('#panel'));
+    assert(Math.abs(changed.y-mini.y-mini.height)<1,'coordinate setting updates measured minimap alignment');
+    await toggle.click();await p.waitForTimeout(150);assert.deepEqual(await geometry(),shared);
+  }
   await shot(p,`${w}x${h}-settings`);
-  await p.locator('#panel').evaluate(el=>el.scrollTop=el.scrollHeight);
-  const scroll=await p.locator('#panel').evaluate(el=>({top:el.scrollTop,max:el.scrollHeight-el.clientHeight}));
+  const scroller=p.locator(desktop?'#panelBody':'#panel');
+  await scroller.evaluate(el=>el.scrollTop=el.scrollHeight);
+  const scroll=await scroller.evaluate(el=>({top:el.scrollTop,max:el.scrollHeight-el.clientHeight}));
   if(scroll.max>5)assert(scroll.top>0,'actual panel scroll');
-  await p.locator('#panel').evaluate(el=>el.scrollTop=0);
+  await scroller.evaluate(el=>el.scrollTop=0);
   await p.locator('#openJourneyBtn').click();
   assert.equal(await p.locator('#guideTasks').isVisible(),true,'actual NPC tasks remain accessible');
   for(const id of ['#guideTasksBtn','#guideJournalBtn','#guideControlsBtn']){
