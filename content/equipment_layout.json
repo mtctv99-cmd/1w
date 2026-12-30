@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "slots": [
+    {
+      "id": "right_hand",
+      "label": "Tay phải",
+      "group": "hand",
+      "requires_belt": false
+    },
+    {
+      "id": "left_hand",
+      "label": "Tay trái",
+      "group": "hand",
+      "requires_belt": false
+    },
+    {
+      "id": "left_foot",
+      "label": "Chân trái",
+      "group": "feet",
+      "requires_belt": false
+    },
+    {
+      "id": "right_foot",
+      "label": "Chân phải",
+      "group": "feet",
+      "requires_belt": false
+    },
+    {
+      "id": "outer_top",
+      "label": "Áo ngoài",
+      "group": "outer",
+      "requires_belt": false
+    },
+    {
+      "id": "outer_bottom",
+      "label": "Quần ngoài",
+      "group": "outer",
+      "requires_belt": false
+    },
+    {
+      "id": "inner_top",
+      "label": "Áo lót",
+      "group": "inner",
+      "requires_belt": false
+    },
+    {
+      "id": "inner_bottom",
+      "label": "Quần lót",
+      "group": "inner",
+      "requires_belt": false
+    },
+    {
+      "id": "belt",
+      "label": "Đai lưng",
+      "group": "belt",
+      "requires_belt": false
+    },
+    {
+      "id": "belt_1",
+      "label": "Đai · 1",
+      "group": "belt_attachment",
+      "requires_belt": true
+    },
+    {
+      "id": "belt_2",
+      "label": "Đai · 2",
+      "group": "belt_attachment",
+      "requires_belt": true
+    },
+    {
+      "id": "belt_3",
+      "label": "Đai · 3",
+      "group": "belt_attachment",
+      "requires_belt": true
+    },
+    {
+      "id": "neck",
+      "label": "Cổ",
+      "group": "neck",
+      "requires_belt": false
+    },
+    {
+      "id": "left_ring_1",
+      "label": "Nhẫn trái · 1",
+      "group": "ring_left",
+      "requires_belt": false
+    },
+    {
+      "id": "left_ring_2",
+      "label": "Nhẫn trái · 2",
+      "group": "ring_left",
+      "requires_belt": false
+    },
+    {
+      "id": "right_ring_1",
+      "label": "Nhẫn phải · 1",
+      "group": "ring_right",
+      "requires_belt": false
+    },
+    {
+      "id": "right_ring_2",
+      "label": "Nhẫn phải · 2",
+      "group": "ring_right",
+      "requires_belt": false
+    },
+    {
+      "id": "pet",
+      "label": "Linh thú",
+      "group": "pet",
+      "requires_belt": false
+    }
+  ],
+  "items": [
+    {
+      "item_id": "sword",
+      "slots": [
+        "right_hand",
+        "left_hand"
+      ]
+    },
+    {
+      "item_id": "blade",
+      "slots": [
+        "right_hand",
+        "left_hand"
+      ]
+    },
+    {
+      "item_id": "fan",
+      "slots": [
+        "right_hand",
+        "left_hand"
+      ]
+    },
+    {
+      "item_id": "seal",
+      "slots": [
+        "right_hand",
+        "left_hand"
+      ]
+    },
+    {
+      "item_id": "wood_shield",
+      "slots": [
+        "left_hand"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "cloth_shoe_left",
+      "slots": [
+        "left_foot"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "cloth_shoe_right",
+      "slots": [
+        "right_foot"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "cloth_robe",
+      "slots": [
+        "outer_top"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "cloth_trousers",
+      "slots": [
+        "outer_bottom"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "linen_inner_top",
+      "slots": [
+        "inner_top"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "linen_inner_bottom",
+      "slots": [
+        "inner_bottom"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "cloth_belt",
+      "slots": [
+        "belt"
+      ],
+      "price": 2
+    },
+    {
+      "item_id": "copper_necklace",
+      "slots": [
+        "neck"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "copper_ring",
+      "slots": [
+        "left_ring_1",
+        "left_ring_2",
+        "right_ring_1",
+        "right_ring_2"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "belt_jade",
+      "slots": [
+        "belt_1",
+        "belt_2",
+        "belt_3"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "belt_gourd",
+      "slots": [
+        "belt_1",
+        "belt_2",
+        "belt_3"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "belt_talisman",
+      "slots": [
+        "belt_1",
+        "belt_2",
+        "belt_3"
+      ],
+      "price": 1
+    },
+    {
+      "item_id": "pet_rabbit",
+      "slots": [
+        "pet"
+      ],
+      "price": 4
+    }
+  ]
+}

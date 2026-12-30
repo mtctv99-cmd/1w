@@ -1,6 +1,6 @@
 //! One authoritative carried inventory projection. Slots are stack cells, grams
 //! are physical mass including equipped weapons. Capacity is derived, not saved.
-use super::{Player,loot::{self,EquipmentInstance,StorageKind}};
+use super::{Player,equipment_layout,loot::{self,EquipmentInstance,StorageKind}};
 use serde::{Deserialize,Serialize};
 use std::{collections::BTreeMap,sync::OnceLock};
 pub(super) const CURRENT_INVENTORY_REVISION:u32=1;
@@ -48,11 +48,9 @@ pub(super) fn capacity(player:&Player)->Capacity{
         bonus_slots:b.slots,bonus_weight_grams:b.weight_grams,slots:r.base_slots+b.slots,weight_grams:r.base_weight_grams+cultivation+b.weight_grams,
     }
 }
-/// One deterministic effective equipment instance: highest actual rank then
-/// stable ID tie-break. Every physical weapon's mass counts, even when in hand.
+/// The exact instance in the authoritative right-hand slot.
 pub(super) fn active_equipment_id(player:&Player)->Option<&str>{
-    player.equipment_instances.iter().filter(|e|e.item_id==player.equipped_weapon)
-        .max_by(|a,b|a.rank.cmp(&b.rank).then_with(||b.id.cmp(&a.id))).map(|e|e.id.as_str())
+    equipment_layout::right_instance(player).map(|e|e.id.as_str())
 }
 #[derive(Debug,Clone,Serialize)]
 pub struct SlotRun {
@@ -71,31 +69,39 @@ pub(super) fn slot_runs(inventory:&BTreeMap<String,u32>)->Vec<SlotRun>{
     }).collect()
 }
 pub(super) fn payload_usage(inventory:&BTreeMap<String,u32>,equipment:&[EquipmentInstance],active:Option<&str>)->Result<Usage,String>{
+    payload_usage_with(inventory,equipment,|id|active==Some(id))
+}
+fn payload_usage_with(inventory:&BTreeMap<String,u32>,equipment:&[EquipmentInstance],equipped:impl Fn(&str)->bool)->Result<Usage,String>{
     let mut use_=Usage::default();
     for (id,q) in inventory{if let Some(d)=normal_stack(id){
         use_.add(u64::from(*q).div_ceil(u64::from(d.stack_limit)),u64::from(*q).checked_mul(u64::from(d.weight_grams)).ok_or("Vượt khối lượng chứa.")?)?;
     }}
     for e in equipment{
         let d=loot::item(&e.item_id).filter(|d|d.kind=="equipment").ok_or("Trang bị không hợp lệ.")?;
-        use_.add(u64::from(active!=Some(e.id.as_str())),u64::from(d.weight_grams))?;
+        use_.add(u64::from(!equipped(e.id.as_str())),u64::from(d.weight_grams))?;
     }
     Ok(use_)
 }
-pub(super) fn usage(p:&Player)->Result<Usage,String>{payload_usage(&p.inventory,&p.equipment_instances,active_equipment_id(p))}
+pub(super) fn usage(p:&Player)->Result<Usage,String>{payload_usage_with(&p.inventory,&p.equipment_instances,|id|equipment_layout::equipped(p,id))}
 #[derive(Clone,Copy)]
 pub(super) enum Admission {Acquire,Transform,RecoverOwn(Usage)}
 fn overflow(use_:Usage,cap:Capacity)->Usage{
     Usage{slots:use_.slots.saturating_sub(cap.slots),weight_grams:use_.weight_grams.saturating_sub(cap.weight_grams)}
 }
 pub(super) fn validate(before:&Player,candidate:&Player,mode:Admission)->Result<(),String>{
-    let old=usage(before)?;let next=usage(candidate)?;let cap=capacity(candidate);
+    validate_usage(usage(before)?,capacity(before),usage(candidate)?,capacity(candidate),mode)
+}
+/// Shared final usage/capacity gate for actual commands and exact calculated
+/// previews. Previews never mutate the Player; commands still stage/validate
+/// the entire candidate, so a client cannot bypass authoritative admission.
+pub(super) fn validate_usage(old:Usage,old_cap:Capacity,next:Usage,cap:Capacity,mode:Admission)->Result<(),String>{
     let excess=overflow(next,cap);
     if excess==Usage::default(){return Ok(())}
     if let Admission::RecoverOwn(max)=mode {
         if next.slots<=cap.slots.max(max.slots)&&next.weight_grams<=cap.weight_grams.max(max.weight_grams){return Ok(())}
     }
     if matches!(mode,Admission::Acquire)&&old==next{return Ok(())} // wallet-only; no added mass/slots
-    let old_excess=overflow(old,capacity(before));
+    let old_excess=overflow(old,old_cap);
     if matches!(mode,Admission::Transform)&&excess.slots<=old_excess.slots&&excess.weight_grams<=old_excess.weight_grams{return Ok(())}
     match (excess.slots>0,excess.weight_grams>0){
         (true,true)=>Err("Hết ô hành trang và vượt cân nặng.".into()),

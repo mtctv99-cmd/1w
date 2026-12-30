@@ -1,0 +1,245 @@
+{
+  "asset_id": "pet_rabbit",
+  "generator": "OpenAI ImageGen built-in original",
+  "source": {
+    "path": "art/source/equipment-025/pet-rabbit-imagegen-source.png",
+    "sha256": "d788255474c76427944f1f23b617f6e558a8ce0925880ab096f001b446624c08",
+    "dimensions": [
+      1086,
+      1448
+    ]
+  },
+  "runtime": {
+    "path": "web/assets/pet-rabbit-walk.png",
+    "sha256": "305ec997f2811c3ee7b4d9bfb163d1f050fe562e683a8ec0caba4433c551d8ed",
+    "dimensions": [
+      72,
+      96
+    ],
+    "cell_size": [
+      24,
+      24
+    ],
+    "rows": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "columns": [
+      "idle",
+      "walk1",
+      "walk2"
+    ],
+    "feet_anchor_y": 22,
+    "transparent_alpha": "binary 0/255",
+    "palette_colors": 20
+  },
+  "conversion": "Fixed transparent-gutter crops; largest connected opaque region; common isotropic scale with max extent 20 px; BOX sample to native pixels; binary alpha; one shared ImageGen-derived 20-color palette; centered and foot-bottom aligned. All 12 cels distinct; no duplicate or handdrawn art.",
+  "frames": [
+    {
+      "row": 0,
+      "column": 0,
+      "source_bbox": [
+        120,
+        106,
+        265,
+        315
+      ],
+      "runtime_bbox": [
+        6,
+        5,
+        18,
+        22
+      ],
+      "opaque_pixels": 153
+    },
+    {
+      "row": 0,
+      "column": 1,
+      "source_bbox": [
+        463,
+        102,
+        616,
+        320
+      ],
+      "runtime_bbox": [
+        6,
+        4,
+        18,
+        22
+      ],
+      "opaque_pixels": 152
+    },
+    {
+      "row": 0,
+      "column": 2,
+      "source_bbox": [
+        812,
+        97,
+        963,
+        321
+      ],
+      "runtime_bbox": [
+        6,
+        4,
+        18,
+        22
+      ],
+      "opaque_pixels": 144
+    },
+    {
+      "row": 1,
+      "column": 0,
+      "source_bbox": [
+        75,
+        433,
+        295,
+        631
+      ],
+      "runtime_bbox": [
+        3,
+        6,
+        21,
+        22
+      ],
+      "opaque_pixels": 171
+    },
+    {
+      "row": 1,
+      "column": 1,
+      "source_bbox": [
+        415,
+        431,
+        649,
+        634
+      ],
+      "runtime_bbox": [
+        2,
+        5,
+        21,
+        22
+      ],
+      "opaque_pixels": 184
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "source_bbox": [
+        763,
+        432,
+        1005,
+        634
+      ],
+      "runtime_bbox": [
+        2,
+        6,
+        22,
+        22
+      ],
+      "opaque_pixels": 178
+    },
+    {
+      "row": 2,
+      "column": 0,
+      "source_bbox": [
+        75,
+        739,
+        299,
+        938
+      ],
+      "runtime_bbox": [
+        3,
+        6,
+        21,
+        22
+      ],
+      "opaque_pixels": 165
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "source_bbox": [
+        422,
+        739,
+        656,
+        938
+      ],
+      "runtime_bbox": [
+        2,
+        6,
+        21,
+        22
+      ],
+      "opaque_pixels": 169
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "source_bbox": [
+        765,
+        736,
+        999,
+        938
+      ],
+      "runtime_bbox": [
+        2,
+        6,
+        21,
+        22
+      ],
+      "opaque_pixels": 165
+    },
+    {
+      "row": 3,
+      "column": 0,
+      "source_bbox": [
+        123,
+        1062,
+        261,
+        1297
+      ],
+      "runtime_bbox": [
+        6,
+        3,
+        17,
+        22
+      ],
+      "opaque_pixels": 151
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "source_bbox": [
+        470,
+        1065,
+        610,
+        1299
+      ],
+      "runtime_bbox": [
+        6,
+        3,
+        17,
+        22
+      ],
+      "opaque_pixels": 147
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "source_bbox": [
+        818,
+        1060,
+        957,
+        1305
+      ],
+      "runtime_bbox": [
+        6,
+        2,
+        17,
+        22
+      ],
+      "opaque_pixels": 149
+    }
+  ]
+}

@@ -58,3 +58,9 @@ Alpha 0.24.1 changes only gear presentation. Use the exact signed Alpha 0.24 eng
 Alpha 0.24.2 changes only desktop/touch layout and UI preference. Reuse exact signed Alpha 0.24.1 engine/bridge (all save migrations unchanged), replacing only game.js/style.css/index.html with cache tag 0.24.2. See docs/DESKTOP_LAYOUT_0242.md.
 
 Alpha 0.24.3 moves the actual character/equipment interface into a single global side drawer shared across avatar tabs. Reuse the exact signed Alpha 0.24.2 engine/bridge and 508-file base, replacing only game.js/style.css/index.html with client cache tag 0.24.3. See docs/SHARED_GEAR_0243.md.
+
+Alpha 0.25 maps exact-instance `equip_gear`, `unequip_gear` and `buy_gear`
+through the same native/WASM Rust authority. Use the matching bridge and WASM
+together, with the same save key. The generated equipment icons and four-direction
+rabbit sprite are static raster assets under `assets/`; the companion's position
+and state are supplied by the engine, not invented by the UI.

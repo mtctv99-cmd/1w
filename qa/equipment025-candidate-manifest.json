@@ -1,0 +1,90 @@
+{
+  "source_base": "cbccb422b1308e32f6705db91aa4a9ed55fdca8b",
+  "hosted_base": "b5c7b49829b5a34bcfc98d0def7337e5734d7d46",
+  "engine_source_manifest_sha256": "c91b5f6fc8658799964586eec35c0a3f91ad94cc937e45b55ac79708fb36e38a",
+  "source": {
+    "modified": {
+      "README.md": "f6257b34445077a1590977f1c080f2cb87941ad34cc8021c40e8e1553f43fdd1",
+      "client/combat-loot-ui.ts": "14992b4c29a05698bc0a329d662873fd36f9749f732429408d90f1e951f87b43",
+      "client/game.ts": "c6a52cfa99b44c6a86ee90932f20a046e9cc46033e2bd143b117edf882c9a42a",
+      "content/items.json": "813a624cd35f9099c30de1c8c5838c97d85e5124dd1746d0f779ff2784764e81",
+      "docs/IMPLEMENTATION_STATUS.md": "cb753e1b6735946aed7105a55fd11f0520ad5fcdbfb2183dbb5766efb323a540",
+      "src/carry.rs": "55b8bb22d94d7bec69f35bdfe35527dc107433f0ac95005f99abef78c4d574e8",
+      "src/domain.rs": "5f3197383870815eb4be9a2847884e40171b9ba3ee8b9b897c1e251e33d739c8",
+      "src/loot.rs": "cb3a88637b8759d055a38b700e27037b7e7fd21abc647a5229f575745e2fe4d2",
+      "src/main.rs": "4df497454d95acbb538cc7fc662990f78374688d3feb0a9f9104f6cc14ef4f35",
+      "src/storage.rs": "536fdae1e1e01e2368c94cb174b2e1d529ffb63fbf6f52683617ed55844c776e",
+      "tests/verify-inventory-equipment0224-browser.mjs": "9da578d43eaf592b9c27334ce15233121ec1351de3c5178295fb204b1a8653b2",
+      "web-hosted/README.md": "cbc1bd877f1f1acd0f6be16378449881849931c0180017d8434f1c27d5243432",
+      "web-hosted/local-engine.js": "9ac389839a914103a169b1c76a90f7a37528328dc1934d72c730ad49b530cbcb",
+      "web/game.js": "7e73dfc1e94048a62c5e516d66ae215b69d840d48d0207444fa2a08574693ca1",
+      "web/index.html": "f113418e942e76481143d21693a586da6acfb4d2d0c2ea8e8df4d45b8494cb88",
+      "web/style.css": "910121807afec48d3572a365febf090c771e481f92620b5d9271a36d9565d756"
+    },
+    "added": {
+      "art/source/equipment-025/derive-pet-rabbit.py": "90f8a93e6805553b841f72e6e604612ccb845df92697e5cfe84ef8c81e5659b2",
+      "art/source/equipment-025/pet-rabbit-imagegen-source.png": "d788255474c76427944f1f23b617f6e558a8ce0925880ab096f001b446624c08",
+      "art/source/equipment-025/pet-rabbit-manifest.json": "9a61c773ad6022658daf3722f989dd436c48b641f2fce17ea88b139bd6051f11",
+      "art/source/equipment025/extract.py": "69ab76270c1e912d7df450fdceb9bfba6cd6a3051d2ef448315b533a0d681439",
+      "art/source/equipment025/icons-40px-atlas.png": "53e2d7a485db72ff71cc5bfb09cd095b280114d34fbfca3e3ae394114dc27097",
+      "art/source/equipment025/icons-original.png": "0fadbbd1801cfb90bb915fd03791356d01cf8e1ac4cca80b21ba515a80393b2f",
+      "art/source/equipment025/manifest.json": "11ff910a1deafe9250284b1d17c70a6a83b9b5904c86da63af8f54722259f31f",
+      "content/equipment_layout.json": "06fb02ee8d66a6307f352f4b4300f72062a792c144d7639b704e9e1c80f30c20",
+      "docs/EQUIPMENT_LAYOUT_025.md": "388aa43c9fa35d39b9c8a2584ea31ba0f60b08acbd54b701a4e5c788d2e21dfc",
+      "docs/EQUIPMENT_UI_025.md": "0d1e32351d4e866df5ab7e7b1080a6f66ccdef863995c49970dea674eec00984",
+      "src/equipment_layout.rs": "d9439b05eece593c34a1caf47e9e7f78f606965d02c6b5839fe027f712966419",
+      "web/assets/pet-rabbit-walk.png": "305ec997f2811c3ee7b4d9bfb163d1f050fe562e683a8ec0caba4433c551d8ed",
+      "web/assets/ui/item-belt_gourd.png": "34e8b13d8c74159387d2ba3c85e783d323e2aef1cf929c37d1887f0f07aa87a7",
+      "web/assets/ui/item-belt_jade.png": "96cb6181e1cefddef8d9c7d850c7bcb8b666cb87763d59499b59f5b67c5f505e",
+      "web/assets/ui/item-belt_talisman.png": "75419b3b3901427bb0bae56085e5c9025f2fe0ede7c8529169ce37a38c790a4a",
+      "web/assets/ui/item-cloth_belt.png": "9c432280ae4c82dbfebc894bd13b2df076f668bb6097cc2e04005206ae1a46fb",
+      "web/assets/ui/item-cloth_robe.png": "ab38819ba36db62a2ff27b3b79e96615da3e0cc232515f120a5e3c1c4eb8de73",
+      "web/assets/ui/item-cloth_shoe_left.png": "a453cb3e5f44a5409bbfa0cdf92d306e805bb9a929e5c0649f1da2d2821c4bdb",
+      "web/assets/ui/item-cloth_shoe_right.png": "928866f488a4fca8c6a157482dc793fc145803378f31ceafc6423936027f3147",
+      "web/assets/ui/item-cloth_trousers.png": "e3843e73e0fb8a422788eb9b3736f5212c96f91d18ad8383cceba4d838e8810a",
+      "web/assets/ui/item-copper_necklace.png": "38795baca1c6a55c963816833651b4376a6c760ee8508d677b8fee742b707578",
+      "web/assets/ui/item-copper_ring.png": "330474118cb8d71858e5935fe1675c8c973086c840eda57fa880cdc8e45c07fd",
+      "web/assets/ui/item-linen_inner_bottom.png": "fa21a620c0123fd6a7c70b3cba5eb80f6180e9c8855e2e21bc4b920796788c96",
+      "web/assets/ui/item-linen_inner_top.png": "38d4074d50faa02b9759798c255be1e685fade68ae442b0e89851f785ece4b44",
+      "web/assets/ui/item-pet_rabbit.png": "40937fc85c7019555e6e17b505d231b79cdeaa999cccfca7a7fe84f58ed85ed0",
+      "web/assets/ui/item-wood_shield.png": "69e9fbb266d08e47cf68f5476c5ab4e105ede8cf8c44421be95f3cd0c0cf0f8c"
+    },
+    "removed": []
+  },
+  "hosted": {
+    "modified": {
+      "engine.wasm": "52115bf6ca72aad2c67918f233eeb86403606e6d22b9cd35f615021404119e8d",
+      "game.js": "7e73dfc1e94048a62c5e516d66ae215b69d840d48d0207444fa2a08574693ca1",
+      "index.html": "7a9324c33aa2ce72a2dc0072727066fb75b25b0b6e5a86d2e921a4a1976fd05d",
+      "local-engine.js": "9ac389839a914103a169b1c76a90f7a37528328dc1934d72c730ad49b530cbcb",
+      "style.css": "910121807afec48d3572a365febf090c771e481f92620b5d9271a36d9565d756"
+    },
+    "added": {
+      "assets/pet-rabbit-walk.png": "305ec997f2811c3ee7b4d9bfb163d1f050fe562e683a8ec0caba4433c551d8ed",
+      "assets/ui/item-belt_gourd.png": "34e8b13d8c74159387d2ba3c85e783d323e2aef1cf929c37d1887f0f07aa87a7",
+      "assets/ui/item-belt_jade.png": "96cb6181e1cefddef8d9c7d850c7bcb8b666cb87763d59499b59f5b67c5f505e",
+      "assets/ui/item-belt_talisman.png": "75419b3b3901427bb0bae56085e5c9025f2fe0ede7c8529169ce37a38c790a4a",
+      "assets/ui/item-cloth_belt.png": "9c432280ae4c82dbfebc894bd13b2df076f668bb6097cc2e04005206ae1a46fb",
+      "assets/ui/item-cloth_robe.png": "ab38819ba36db62a2ff27b3b79e96615da3e0cc232515f120a5e3c1c4eb8de73",
+      "assets/ui/item-cloth_shoe_left.png": "a453cb3e5f44a5409bbfa0cdf92d306e805bb9a929e5c0649f1da2d2821c4bdb",
+      "assets/ui/item-cloth_shoe_right.png": "928866f488a4fca8c6a157482dc793fc145803378f31ceafc6423936027f3147",
+      "assets/ui/item-cloth_trousers.png": "e3843e73e0fb8a422788eb9b3736f5212c96f91d18ad8383cceba4d838e8810a",
+      "assets/ui/item-copper_necklace.png": "38795baca1c6a55c963816833651b4376a6c760ee8508d677b8fee742b707578",
+      "assets/ui/item-copper_ring.png": "330474118cb8d71858e5935fe1675c8c973086c840eda57fa880cdc8e45c07fd",
+      "assets/ui/item-linen_inner_bottom.png": "fa21a620c0123fd6a7c70b3cba5eb80f6180e9c8855e2e21bc4b920796788c96",
+      "assets/ui/item-linen_inner_top.png": "38d4074d50faa02b9759798c255be1e685fade68ae442b0e89851f785ece4b44",
+      "assets/ui/item-pet_rabbit.png": "40937fc85c7019555e6e17b505d231b79cdeaa999cccfca7a7fe84f58ed85ed0",
+      "assets/ui/item-wood_shield.png": "69e9fbb266d08e47cf68f5476c5ab4e105ede8cf8c44421be95f3cd0c0cf0f8c"
+    },
+    "removed": []
+  },
+  "hosted_file_count": 523,
+  "hosted_unchanged_count": 503,
+  "runtime_sha256": {
+    "engine.wasm": "52115bf6ca72aad2c67918f233eeb86403606e6d22b9cd35f615021404119e8d",
+    "local-engine.js": "9ac389839a914103a169b1c76a90f7a37528328dc1934d72c730ad49b530cbcb",
+    "game.js": "7e73dfc1e94048a62c5e516d66ae215b69d840d48d0207444fa2a08574693ca1",
+    "style.css": "910121807afec48d3572a365febf090c771e481f92620b5d9271a36d9565d756",
+    "index.html": "7a9324c33aa2ce72a2dc0072727066fb75b25b0b6e5a86d2e921a4a1976fd05d"
+  }
+}

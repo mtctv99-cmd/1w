@@ -31,12 +31,13 @@ pub fn catalog()->&'static [ItemDefinition]{
 pub fn item(id:&str)->Option<&'static ItemDefinition>{catalog().iter().find(|i|i.id==id)}
 pub fn stack_item(id:&str)->bool{item(id).is_some_and(|i|i.kind!="equipment")}
 pub fn stack_is_protected(id:&str)->bool{item(id).is_none_or(|i|i.quest_exclusive)}
-pub fn weapon_item(id:&str)->bool{item(id).is_some_and(|i|i.kind=="equipment")}
+pub fn weapon_item(id:&str)->bool{matches!(id,"sword"|"blade"|"fan"|"seal")}
+pub fn equipment_item(id:&str)->bool{item(id).is_some_and(|i|i.kind=="equipment")}
 
 #[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize)]
 pub struct EquipmentInstance {pub id:String,pub item_id:String,pub rank:u8}
 impl EquipmentInstance {
-    pub fn valid(&self)->bool{!self.id.is_empty()&&self.id.len()<=128&&weapon_item(&self.item_id)&&(1..=3).contains(&self.rank)}
+    pub fn valid(&self)->bool{!self.id.is_empty()&&self.id.len()<=128&&equipment_item(&self.item_id)&&(1..=3).contains(&self.rank)}
 }
 #[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize)]
 #[serde(rename_all="snake_case")]

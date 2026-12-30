@@ -30,6 +30,8 @@ mod appearance;
 mod storage;
 #[path="carry.rs"]
 mod carry;
+#[path="equipment_layout.rs"]
+mod equipment_layout;
 #[path="traversal.rs"]
 mod traversal;
 #[path="village_migration.rs"]
@@ -628,6 +630,9 @@ pub struct Player {
     pub weapons: BTreeMap<String, u8>,
     #[serde(default)]
     pub equipment_instances:Vec<loot::EquipmentInstance>,
+    #[serde(default)] pub gear_slots:BTreeMap<String,String>,
+    #[serde(default)] pub equipment_layout_version:u8,
+    #[serde(default)] pub gear_right_hand_exact:bool,
     #[serde(default)]
     pub weapon_xp: BTreeMap<String, u32>,
     #[serde(default = "skill_learning::missing_list")]
@@ -676,6 +681,8 @@ impl Player {
             equipped_weapon: default_weapon(),
             weapons: BTreeMap::from([("sword".into(), 1)]),
             equipment_instances:vec![loot::EquipmentInstance{id:"equipment:starter-sword".into(),item_id:"sword".into(),rank:1}],
+            gear_slots:BTreeMap::from([(equipment_layout::RIGHT.into(),"equipment:starter-sword".into())]),
+            equipment_layout_version:equipment_layout::VERSION,gear_right_hand_exact:false,
             weapon_xp: BTreeMap::from([("sword".into(), 0)]),
             learned_skills: Vec::new(),
             skill_learning_version:skill_learning::VERSION,
@@ -691,7 +698,12 @@ impl Player {
             traversal:traversal::TraversalState::default(),
         }
     }
-    fn restore_equipment(&mut self) {
+    fn restore_equipment(&mut self)->Result<(),String> {
+        if self.equipment_layout_version>equipment_layout::VERSION{return Err(format!("Bản lưu trang bị thuộc phiên bản mới hơn ({}).",self.equipment_layout_version));}
+        if self.equipment_layout_version==equipment_layout::VERSION {
+            // Do not silently discard, duplicate or grant any gear in current saves.
+            equipment_layout::validate(self)?;
+        }else{
         // Original Alpha saves only had sword_rank and sword_xp.
         if self.equipment_instances.is_empty() {
             self.weapons.retain(|id,rank|WEAPONS.contains(&id.as_str())&&*rank>0);
@@ -704,6 +716,7 @@ impl Player {
             let mut ids=std::collections::BTreeSet::new();
             self.equipment_instances.retain(|e|e.valid()&&ids.insert(e.id.clone()));
         }
+        }
         self.rebuild_weapon_projection();
         self.weapon_xp
             .retain(|id, _| WEAPONS.contains(&id.as_str()));
@@ -711,27 +724,28 @@ impl Player {
             .entry("sword".into())
             .or_insert(self.sword_xp);
         self.sword_xp = self.weapon_xp["sword"];
-        if self.equipped_weapon != UNARMED && !self.weapons.contains_key(&self.equipped_weapon) {
-            self.equipped_weapon = default_weapon();
-        }
+        if self.equipment_layout_version==0{equipment_layout::migrate_legacy(self)?;}else{equipment_layout::validate(self)?;}
         self.learned_skills
             .retain(|id| LEARNABLE_SKILLS.contains(&id.as_str()));
         self.learned_skills.sort();
         self.learned_skills.dedup();
         self.skill_mastery
             .retain(|id, _| matches!(id.as_str(), "strike" | "punch" | "kick") || LEARNABLE_SKILLS.contains(&id.as_str()));
-
+        Ok(())
     }
     pub(super) fn rebuild_weapon_projection(&mut self){
         self.weapons.clear();
         for e in &self.equipment_instances{
+            if !loot::weapon_item(&e.item_id){continue;}
             let rank=self.weapons.entry(e.item_id.clone()).or_default();
             *rank=(*rank).max(e.rank);
         }
         self.sword_rank=self.weapons.get("sword").copied().unwrap_or(1);
-        if self.equipped_weapon!="unarmed"&&!self.weapons.contains_key(&self.equipped_weapon) {
-            self.equipped_weapon=self.weapons.keys().next().cloned().unwrap_or_else(||"unarmed".into());
-        }
+        if self.equipment_layout_version==0 {
+            if self.equipped_weapon!="unarmed"&&!self.weapons.contains_key(&self.equipped_weapon) {
+                self.equipped_weapon=self.weapons.keys().next().cloned().unwrap_or_else(||"unarmed".into());
+            }
+        }else{equipment_layout::refresh_right(self);}
     }
     pub(super) fn receive_equipment_instances(&mut self,items:&[loot::EquipmentInstance])->Result<(),String>{
         let mut ids=self.equipment_instances.iter().map(|e|e.id.as_str()).collect::<std::collections::BTreeSet<_>>();
@@ -838,11 +852,7 @@ impl Player {
         out
     }
     fn equipped_rank(&self) -> u8 {
-        self.weapons
-            .get(&self.equipped_weapon)
-            .copied()
-            .unwrap_or(1)
-            .clamp(1, MAX_WEAPON_RANK)
+        equipment_layout::right_instance(self).map(|e|e.rank).unwrap_or(1).clamp(1,MAX_WEAPON_RANK)
     }
     fn weapon_mastery(&self) -> u32 {
         self.weapon_xp
@@ -1099,6 +1109,7 @@ pub struct State {
     pub appearance_catalog:Vec<appearance::Preset>,
     pub appearance_reason:Option<String>,
     pub storage: storage::StorageView,
+    pub equipment:equipment_layout::EquipmentView,
     pub traversal:traversal::TraversalView,
     pub elevation:elevation::ElevationView,
     pub dodge_charge:DodgeChargeView,
@@ -1190,6 +1201,9 @@ pub enum Command {
     EquipWeapon {
         weapon: String,
     },
+    EquipGear {slot:String,instance_id:String},
+    UnequipGear {slot:String},
+    BuyGear {item_id:String},
     LearnSkill {
         skill: String,
         #[serde(default)] source_id:String,
@@ -1231,6 +1245,7 @@ pub struct Game {
     inactive_zones: BTreeMap<String, ZoneState>,
     npc_sim: npc::NpcSimulation,
     quests: QuestBook,
+    pet_motion:Option<equipment_layout::PetMotion>,
 }
 impl Game {
     pub fn new(world: World, save: Option<SaveData>) -> Self {
@@ -1311,10 +1326,11 @@ impl Game {
             inactive_zones: BTreeMap::new(),
             npc_sim,
             quests,
+            pet_motion:None,
         };
         if let Some(mut s) = save {
             g.player = s.player;
-            g.player.restore_equipment();
+            g.player.restore_equipment()?;
             g.player.restore_storage()?;
             // Old sealed packages may be carried by a monster or lie in an
             // inactive region; capture the owner recovery ceiling exactly once
@@ -1411,6 +1427,7 @@ impl Game {
             appearance_catalog:appearance::catalog().to_vec(),
             appearance_reason:self.appearance_reason().map(str::to_owned),
             storage:self.storage_view(),
+            equipment:self.equipment_view(),
             traversal:self.traversal_view(),
             elevation:self.elevation_view(),
             dodge_charge:self.dodge_charge_view(),
@@ -1486,6 +1503,7 @@ impl Game {
             self.world = target.clone();
         }
         self.player.traversal.active=false;
+        self.pet_motion=None;
         [self.player.x, self.player.y] = spawn;
         self.player.meditating = false;
         self.player.resting = false;
@@ -1707,6 +1725,7 @@ impl Game {
             let next=self.inactive_zones.remove(target_id).unwrap_or_else(||ZoneState::fresh(&target));
             self.mobs=next.mobs;self.resource_timers=next.resource_timers;self.ground_loot=next.ground_loot;self.corpses=next.corpses;
             self.world=target;
+            self.pet_motion=None;
             // Existing casts retain global position across a seamless zone handoff.
             for e in &mut self.effects {e.x+=old_origin[0]-new_origin[0];e.y+=old_origin[1]-new_origin[1];e.tx+=old_origin[0]-new_origin[0];e.ty+=old_origin[1]-new_origin[1];}
         }
@@ -1883,6 +1902,7 @@ impl Game {
                 self.validate_traversal();
             }
         }
+        self.update_pet(dt);
     }
     fn appearance_reason(&self)->Option<&'static str>{
         if !self.player.alive {return Some("Cần hồi sinh trước khi đổi diện mạo.");}
@@ -1903,6 +1923,12 @@ impl Game {
     pub fn command(&mut self, cmd: Command) -> Result<(), String> {
         // Rejected or stale cosmetic requests must not alter mobility.
         if let Command::SetAppearance(ref request)=cmd {return self.set_appearance(request);}
+        match &cmd{
+            Command::EquipGear{slot,instance_id}=>return self.equip_gear(slot,instance_id),
+            Command::UnequipGear{slot}=>return self.unequip_gear(slot),
+            Command::BuyGear{item_id}=>return self.buy_gear(item_id),
+            _=>{}
+        }
         if matches!(cmd,Command::DodgeCancel){self.dodge_charge=None;self.dodge_pending=None;return Ok(());}
         if !self.player.alive{self.dodge_charge=None;self.dodge_pending=None;}
         if !self.player.alive && !matches!(cmd, Command::Respawn | Command::Save) {
@@ -2055,6 +2081,7 @@ impl Game {
             Command::TurnInQuest { quest_id } => self.turn_in_quest(&quest_id),
             Command::Craft { recipe } => self.craft(&recipe),
             Command::EquipWeapon { weapon } => self.equip_weapon(&weapon),
+            Command::EquipGear{..}|Command::UnequipGear{..}|Command::BuyGear{..}=>unreachable!("handled above"),
             Command::LearnSkill { skill,source_id } => self.learn_skill(&skill,&source_id),
             Command::LearnProfession { profession_id, source_kind, source_id }=>self.learn_profession(&profession_id,source_kind,&source_id),
             Command::UseItem { item } => {
@@ -2315,16 +2342,7 @@ impl Game {
     }
     fn equip_candidate(&self,weapon:&str)->Result<Player,String>{
         self.inventory_ground_check()?;
-        if weapon!=UNARMED{
-            if !WEAPONS.contains(&weapon){return Err("Loại vũ khí không hợp lệ.".into())}
-            if self.player.weapons.get(weapon).copied().unwrap_or(0)==0{return Err("Chưa sở hữu vũ khí này.".into())}
-        }
-        let mut next=self.player.clone();
-        if next.equipped_weapon!=weapon{
-            next.equipped_weapon=weapon.into();next.meditating=false;
-            carry::validate(&self.player,&next,carry::Admission::Transform)?;
-        }
-        Ok(next)
+        equipment_layout::legacy_equip_candidate(&self.player,weapon)
     }
     fn equip_weapon(&mut self,weapon:&str)->Result<(),String>{
         let changed=self.player.equipped_weapon!=weapon;
@@ -4022,6 +4040,9 @@ mod tests {
             "equipped_weapon",
             "weapons",
             "equipment_instances",
+            "equipment_layout_version",
+            "gear_slots",
+            "gear_right_hand_exact",
             "weapon_xp",
             "learned_skills",
             "skill_mastery",

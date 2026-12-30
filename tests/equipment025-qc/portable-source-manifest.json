@@ -1,0 +1,17 @@
+{
+  "schema": "equipment025-portable-tests-v1",
+  "files": {
+    "README.md": "acd610daac4e00c29aebf16d1485cecf56f7d7e16c296c0fb6232137a1dc0aeb",
+    "core/bench-equipment.mjs": "ee71ba45dda5188ec5b0f267d6f536fd0c1ac0bd5a0243d53e1fb08e8047c2e1",
+    "core/equipment025_prior_extended.mjs": "022178484ae9851cf7cb7f1fee164529f3401e3f355968e9cc5c58dfea7f947d",
+    "core/equipment025_prior_fixtures.mjs": "2a1da6ab57b35f23e73cd09b909bc15dfafce459df064c362a396ecd7dee3f60",
+    "core/projection-parity.mjs": "bf99e11eb5c7ebdca99c144b6ee4a020d330debf8f8cd926ab28b6f74b7b3086",
+    "core/verify-equipment.mjs": "78b211e83fd9075192feeeea409577ad8c880d51d453fe8332c025e5f7117b8e",
+    "core/verify-native-equipment.py": "aa4faf8d2defe243d1bfd1745d45add9f13eab8fb5471535c1e24e9676a94288",
+    "core/verify-native.py": "87e5dd82c0d88ceb7454bb267e28dd62a338b73f28df45e544a0e8155434c63b",
+    "repo-test-overrides/hosted_appearance_mobility_persistence.mjs": "d7143720f16f1b61d289e8bb48315dd5f7e955ff8bf07336125bac11f2c9240d",
+    "repo-test-overrides/legacy_skill_fixture.mjs": "fb943d799d46304452bc5003b7f5ecfea2532a95d6ab44a50af8996bbdc5c60c",
+    "repo-test-overrides/mob_visual_wasm_e2e.mjs": "2974598dbc42bf6d14432c568acb793f6987ec9a60e6aee6cce423a35b5efba9",
+    "repo-test-overrides/player_appearance_wasm_e2e.mjs": "0633de3570a1dfeb5080f0a84a336860da6fc7ddf62bda514757cf8aa82d7a2a"
+  }
+}

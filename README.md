@@ -181,3 +181,7 @@ PC uses a compact key-labelled dock and desktop vitals/minimap; touch keeps joys
 
 ### Alpha 0.24.3 — Shared character and equipment drawer
 The independent character/equipment window opens beside the same avatar panel from all five tabs. On narrow screens it overlays the body without resizing the chosen tab. Actual gear management stays available on every tab, and inventory retains its full width. See [shared drawer contract](docs/SHARED_GEAR_0243.md).
+
+### Alpha 0.25 · Trang bị nhân vật
+
+The shared drawer now exposes 18 engine-backed equipment slots, including equipment layers, independent hands and feet, four rings, belt plus three conditional attachments and a real noncombat companion. Mount and storage retain their own managers. Physical gear and cosmetic portrait remain distinct. See [equipment rules](docs/EQUIPMENT_LAYOUT_025.md) and [equipment UI](docs/EQUIPMENT_UI_025.md) for the authoritative slot contract, assets, inventory projection and regression requirements.

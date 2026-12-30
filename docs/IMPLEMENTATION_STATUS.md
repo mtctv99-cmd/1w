@@ -264,3 +264,7 @@ Nam Vân Du và nữ Bạch Y Nữ Tu có asset thực, lựa chọn/lưu do Rus
 
 ## Alpha 0.21 candidate — Tây Bắc Lộ
 Implemented contiguous approach-only terrain, one actual reciprocal 160×112 floor room, side trader, 3 actual resource nodes and one boar, isolated resident schedule. No future town marker, no expanded flight rules. All exterior geometry derived from same source, projected raster exact and client cache bounded; root managed browser, native, WASM and actual HTTP passed on frozen candidate. Independent signed evidence and strict geography-expansion gate passed with no P0/P1 on exact frozen build; no production certification or physical-device claim. See NORTHWEST_APPROACH_RUNTIME.md.
+
+## Alpha 0.25 equipment candidate
+
+18 authoritative slots and generated original 40px item icons; paper doll shared among all five tabs, independent of bag geometry. Exact-instance equip, unequip, item purchase, belt unlock, two rings per hand, and real noncombat ground companion. Documentation: [rules](EQUIPMENT_LAYOUT_025.md), [UI](EQUIPMENT_UI_025.md). Art provenance is under art/source/equipment025 and art/source/equipment-025. The generated portrait's visible clothes are cosmetic until layered character replacement art exists. Independent real engine and browser QA remains the release gate.

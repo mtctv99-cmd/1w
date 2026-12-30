@@ -43,8 +43,11 @@ try{
   await toggle.click();
   assert.equal(await toggle.getAttribute("aria-expanded"),"true");
   assert.equal(await details.isVisible(),true);
-  assert.equal(await p.locator(".gear-slot-grid > :is(.gear-weapon-cell,#bagMountManager,#storagePanel)").count(),3,"only implemented real categories, no fake armor slots");
-  assert.equal(await p.locator(".gear-outfit small").innerText(),"Y phục · ngoại hình","outfit is cosmetic");
+  assert.equal(await p.locator(".equipment-slot:visible").count(),18,"all 18 authoritative slots");
+  assert.equal(await p.locator(".equipment-slot[data-equipment-slot*=ring]:visible").count(),4,"two rings per hand");
+  assert.equal(await p.locator(".equipment-slot[data-equipment-slot^=belt_][data-slot-unlocked=false]:visible").count(),3,"starter belt attachments locked");
+  assert.equal(await p.locator(".gear-slot-grid > :is(#gearPetSlot,#bagMountManager,#storagePanel)").count(),3,"pet, mount and storage separate");
+  assert.equal(await p.locator(".gear-outfit small").innerText(),"Y phục hiển thị · Ngoại hình","outfit is cosmetic");
   assert(await p.locator(".gear-portrait").evaluate(el=>getComputedStyle(el).backgroundImage.includes("gear-portrait-alcove.png")),"original generated alcove");
   assert(await p.locator("#storageIcon").evaluate(c=>!c.hidden&&!!c.dataset.icon),"actual storage or base bag icon");
   assert.equal(await p.locator("#bagCharacterName").textContent(),name);
@@ -74,7 +77,7 @@ try{
   if(touch&&width>height&&height<=500){
     const portrait=await box(".gear-portrait");
     assert(portrait[3]<=100.01,"compact touch-landscape portrait");
-    const rail=await box(".bag-equipped"),slots=await box(".gear-slot-grid");
+    const rail=await box(".bag-equipped"),slots=await box(".gear-paper-doll");
     assert(slots[1]<rail[1]+rail[3],"gear slots start in first fold");
   }
   const mountSummary=p.locator("#bagMountSummary");

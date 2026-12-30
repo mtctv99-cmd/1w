@@ -23,7 +23,7 @@ export type StorageState = {
   base_slots:number;base_weight_grams:number;cultivation_bonus_grams:number;
   bonus_slots:number;bonus_weight_grams:number;slot_capacity:number;weight_capacity_grams:number;
   used_slots:number;used_weight_grams:number;overflow_slots:number;overflow_weight_grams:number;
-  active_equipment_id:string|null;slot_runs:StorageSlotRun[];
+  active_equipment_id:string|null;equipped_instance_ids?:string[];slot_runs:StorageSlotRun[];
   action_checks:Record<string,string>;
   // Historical DTO fields only, never used to project new physical capacity.
   used_units?:number;capacity?:number;

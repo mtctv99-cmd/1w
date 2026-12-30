@@ -1,0 +1,159 @@
+{
+  "schema": "equipment025-independent-engine-qc-v1",
+  "verdict": "PASS for equipment scope; inherited unrelated save-position weakness documented, not counted as pass",
+  "test_method": "Compiled actual Rust native HTTP and WASM commands, genuine prior historical engine saves, real generated-art canvas draws, actual hosted bridge harness. Deliberate input modifications used only in negative validation tests. No success scenario injected.",
+  "candidate": {
+    "wasm_sha256": "52115bf6ca72aad2c67918f233eeb86403606e6d22b9cd35f615021404119e8d",
+    "native_sha256": "c5f39380d22b37f5e9d0a5d21391925844168c2ae29b7209e7ecde9e65032b6b",
+    "source_manifest_sha256": "c91b5f6fc8658799964586eec35c0a3f91ad94cc937e45b55ac79708fb36e38a",
+    "bridge_sha256": "9ac389839a914103a169b1c76a90f7a37528328dc1934d72c730ad49b530cbcb",
+    "prior_0243_wasm_sha256": "82f972feaccf570b4aa4ebf76017717aa26f129472f2c05e18ccdb5865fac254"
+  },
+  "new_equipment": {
+    "milestones": 21,
+    "projection_branches": 514,
+    "native_http_gear_transaction": "PASS",
+    "native_raw_migration_backup": "PASS",
+    "genuine_prior_save_cases": 8,
+    "benchmark": {
+      "baseline": {
+        "median_ms": 0.9423120000000154,
+        "p95_ms": 1.2851379999999608,
+        "max_ms": 2.1779229999999643,
+        "mean_ms": 0.9271579700000012
+      },
+      "full": {
+        "median_ms": 1.3295939999998154,
+        "p95_ms": 1.9576139999999214,
+        "max_ms": 2.6155429999998887,
+        "mean_ms": 1.3955058599999892
+      },
+      "slots": 80,
+      "capacity": 80,
+      "instances": 80,
+      "bytes": 77501,
+      "coins": 3
+    }
+  },
+  "broad_engine_regressions": {
+    "passed_scripts": 58,
+    "mob_visual_parity_checks": 747,
+    "appearance_generated_draws": 508,
+    "test_only_changes": {
+      "mob_visual": "explicit --equipment-expanded parity; same genuinely learned old save in both engines; compare exact gameplay/save after verifying and removing only additive equipment schema/catalog",
+      "appearance": "check actual new equipment revision/right-hand projection then preserve old exact equality",
+      "hosted_bridge": "version URL only 024 to 025"
+    },
+    "logs": {
+      "final-regressions/aim_gesture_wasm_e2e.log": "f7f865858650fb2d53ab3411aa0e094acd3b7966026ecb6784ca898d9fa3f703",
+      "final-regressions/appearance_blink_wasm_e2e.log": "bd4b693f96acd1b0ed536822a969aa4606cd5911ca44e0f8fbdf506075bb7d37",
+      "final-regressions/basic_combat_http_e2e.log": "946f60d7edc728a250b1bb6188997c142a953d3efa3133d79fa4adb471f54405",
+      "final-regressions/basic_combat_wasm_e2e.log": "18b8146dcfcc300973813297e4e1ae516de732011473a230461c46a88602ef87",
+      "final-regressions/boar_animation_wasm.log": "6409f30420a812bea65a2d4464bee673a022cfc86be2fea4a83e001b06c0fdc7",
+      "final-regressions/chunk_http_smoke.log": "d843546307de1644de29c982d5c59215e5615673690cfa0d1364e705fff44acb",
+      "final-regressions/chunk_interest_wasm_e2e.log": "65cb1ac7187b4ca2be2a266da6bb8a1ed92ff6d595f6546e284ca88a6601acb5",
+      "final-regressions/combat_aim_http_e2e.log": "86fc10d7abfaefb528ea9b0e6f9e0b9d095b80b50fab2b468b26500580a4d012",
+      "final-regressions/combat_aim_wasm_e2e.log": "1b006d9cc48977572e4d5523a2645532a828bcfecf962898923c24ba2af6fe48",
+      "final-regressions/combat_loot_ui_wasm_e2e.log": "ab276cde0e47b9f42842aa93c98b6aceb2d02ba9b478df679662ae6898a519d2",
+      "final-regressions/combat_loot_wasm_e2e.log": "b6a6f51fa8562367db2551e2015a3806b560ac157eab95326f64d66b2ae2c90c",
+      "final-regressions/combat_wasm_e2e.log": "17eb2ddd518830f062940057c80b9579193abfa68724d2110881f1180a831bf9",
+      "final-regressions/dash_charge_http_e2e.log": "481d97fd5dc548b4ffa71d2ca598ac87465c2cf0918a27db3055a9ba46b11e6b",
+      "final-regressions/dash_charge_wasm_e2e.log": "15549e557ca409d024b8e648cd539d03cddf3cdf95ebc8dd79b58f566c729394",
+      "final-regressions/day_night_wasm_e2e.log": "7d4a9f5b367c0693d8b53eef03734537d9db386e913fd6b5222d864b29469f32",
+      "final-regressions/double_dodge_http_e2e.log": "42e7375b34edcaad15382567ba3bf826dc576e9af06abb07d8b0e10ee3c9f5c7",
+      "final-regressions/double_dodge_wasm_e2e.log": "da06d672d2874c22652bec5478cb71e3fcba9d16326c665456152746b7315990",
+      "final-regressions/exterior_seam_wasm_e2e.log": "1b8bd1df20a0b5aa688c8535f2d03e42d69745074659cb9ed5d7c3c0007afaf5",
+      "final-regressions/field_landscape_wasm_e2e.log": "a66e01b8cd3dafae7ab4c21f32f2e16dd1f63d62c281a8cd72daa861ce4cb3e2",
+      "final-regressions/floating_joystick_wasm_e2e.log": "75a6e2df0d78557e963c490758ae7755fd0ea76ae137ad3844c1df18df5d3b0c",
+      "final-regressions/hosted_appearance_mobility_persistence.log": "67a1b37e5c209208889619905108d6642de50bde2c235e0b147b8d0e048786fc",
+      "final-regressions/household_life_wasm_e2e.log": "ca2b53a21bb316b6e5f8291adefc7f59aed8822b56a69ea0ffe7148e30108569",
+      "final-regressions/hud_action_wasm_e2e.log": "754b3bb62bd8b806b0e9d2ef7caf19b1997f199637f9b088ca895a08a14e8389",
+      "final-regressions/hud_context_wasm_e2e.log": "f8168a76934a23f6a47cbc940d3e08d97c2bd06a5a831f866112f35fa52803a4",
+      "final-regressions/interior_http_e2e.log": "0bfb8a435159aa61318f8987c4862df93c8a090d767efa596499a6d5f3bca328",
+      "final-regressions/interior_wasm_e2e.log": "b397ba9c72eb8aeea35284cd165faa69be13c60d8e646deaf6fa50251fb3c99f",
+      "final-regressions/inventory_migration_http_e2e.log": "cd59bc59dec53aa36dc9c0c092f734355d71296acf5efef4611d20c22b068a8d",
+      "final-regressions/keyboard_dash0212_http_e2e.log": "2135eb5c22ef058d50ccf0ba03ff9f9e42bd49633fb33f880cea53d9ce49db5e",
+      "final-regressions/keyboard_dash0212_wasm_e2e.log": "db678a74ac946ccc7c6a32e95de53045f0ca41ff9b2e63485ef3ab9682845f74",
+      "final-regressions/mob_visual_precise_equipment_parity.log": "213e58d183124a8cb98e4259f5e67f38ce52316487d5aafefe20fe1373bf7149",
+      "final-regressions/mount_visual_wasm.log": "0fa85f057edaac1c3934df6bce4efb6366a0f64f20c3935f61ae330c152431ae",
+      "final-regressions/natural_alpha080_save_wasm_e2e.log": "05a375ff473a30a76ddb070ea8a76421969cd80df283332a9d52e21d81108ca3",
+      "final-regressions/npc_animation_wasm.log": "9bc085384f284635c76e0b69b271cd1f46700526b072cab37fa1fd4c9c212b37",
+      "final-regressions/npc_family_animation_wasm.log": "cf4e6ebbd23b765cab329a767241edc6c88f76d79d87cd5ffce5dbfdbae1efca",
+      "final-regressions/npc_quests_http_smoke.log": "831953473db2aac306d19392f80debf160d07e6f790d725f17670004dbaeefe3",
+      "final-regressions/npc_quests_wasm_e2e.log": "3b4252e82d1443aa7ec2ff20d3c7d18f7a736a3a4b4206a4812117c73b4640e9",
+      "final-regressions/npc_scene_client_wasm_e2e.log": "55013033a35a89c1bc2052cdec95b79ec00d264c5375785a74dc186525ceb306",
+      "final-regressions/plane_stream_wasm_e2e.log": "f7951a379a8f72959f74b27714c9e7aeabc7caeb7bcf3bf580aa3c022924dc21",
+      "final-regressions/player-posture-wasm.log": "34608ed6b996fe4e10c224904a6c06a9f3fd5f504dd9ef2430664188e4bde2ab",
+      "final-regressions/player_appearance_http_e2e.log": "0d41e1fbf8b32e3958bb07cd6aea191824002d547d065b3de962ce1e3ee5276f",
+      "final-regressions/player_appearance_wasm_e2e.log": "96f8530c2e3231d7dd850252b69d15b6b522683e82f2702ec739154e8a0967de",
+      "final-regressions/player_progression_http_smoke.log": "15cf510aacc316e4264d2a36b6dd4afd3ec3bf7217ac7407ae6d5f51ac860aea",
+      "final-regressions/player_progression_universal_kick_wasm_e2e.log": "5d39235b7f0644b9fd27ce479eebe791b829f4a44c2e127fc89f1b9c51a22582",
+      "final-regressions/player_progression_wasm_e2e.log": "a9da101b86859fcb04012012dcfca97ddfe79fb77558e01eaa9c19258c9161ae",
+      "final-regressions/player_strike_wasm.log": "adb8018acdd1dcc466ef84378f00a00288bb4393478f3cfd0942dab33928e94d",
+      "final-regressions/professions_wasm_e2e.log": "8b6037e6f299b9fd94b8be4d3aca9bb87aadad499a891c4d013f70ee901fe0a6",
+      "final-regressions/save_migration_fail_closed_http.log": "6737612f8d4cc065a46a535bb895b86389c81c1fd2fff981c9f61740c378cd0a",
+      "final-regressions/skill_cooldown_wasm_e2e.log": "bdeb2ba23dd349aa9793e02ce97b7d71617ccd8683d253149fcd89514c59c74d",
+      "final-regressions/skill_learning024_http_e2e.log": "bc0dde918aeb87d37bf828623d4d208943d547aafc9593bb3aaf4eb0b8fc1f73",
+      "final-regressions/skill_learning024_wasm_e2e.log": "8b2b4ae9dbdb7beb3c086269de023ee69092d6ed035986b1d75c17ebdb2edad0",
+      "final-regressions/storage_death_wasm_e2e.log": "d32e92c6e86a4248b893c1a44218e5b4bb9372854ea71fc36f7c799a5c5d7817",
+      "final-regressions/sword_swing_wasm.log": "919194d61d7895aef8de8240cb9a3a1ec2bfef376e03f043dc04a7d4780f56ab",
+      "final-regressions/tay_lo_scene_wasm_e2e.log": "0c6085dce7c6f3eb381ebfce7b56a3f5b3fac9130ca3cc07f83485f9efc2bba8",
+      "final-regressions/traversal-quick-tap-wasm.log": "465e49248d15032f7cae278552e6a5ca5760c241a435da557e4f98608b50c42b",
+      "final-regressions/traversal_http_e2e.log": "fa61b48266ae906c418df5a0781539ea3fb6ccd64275381a65ba37a3845f7f5f",
+      "final-regressions/traversal_wasm_e2e.log": "71a1eee68337cf2ff86e8e673747d304f05e88cd77fb8096a4ce3e51f5028845",
+      "final-regressions/village_complete_interiors_wasm_e2e.log": "dce780453aa4212b5a9fa79b35a99fd35dcdcd4862da81f8e03ac0a4be357c87",
+      "final-regressions/zone_e2e.log": "894e48e3188f7d6e06a8424bf817f59eba65f41ad3f08f6ed573d1e67fe5c409"
+    }
+  },
+  "inherited_findings": [
+    {
+      "name": "save_migration_fail_closed modern coordinate assumption",
+      "status": "FAIL in both exact 0.24.3 baseline and 0.25 candidate, not counted as pass",
+      "details": "Both actual engines accept invalid historical town coordinate 264,83 (and test-only 500,100 used to probe tea-house position). Future village version fails closed. Native malformed/future, new equipment malformed/future, exact backup remain PASS. No unrelated runtime changes made.",
+      "logs": {
+        "final-regressions/inherited-position-baseline.log": "7205b0cb1769844af6ca6c206f9006e0959840c363e3e2b948f57d2679e1de70",
+        "final-regressions/inherited-position-candidate.log": "afb1a30cd946ac84b03dfb5068c9691efd248ff656ea5af43c238231d1e0389a"
+      }
+    }
+  ],
+  "functional_limits": [
+    "No claim of visible clothing overlay or combat stat bonuses; body slots authoritative, right hand combat, left hand inventory/placement, pet ground follower only, no pet combat.",
+    "No physical mobile/browser visual QA claimed by this engine gate. Separate QA covers UI/asset.",
+    "Not all historical asset/browser-only commands rerun. Modern coordinate weakness inherited; old legacy fixture and version validation otherwise covered."
+  ],
+  "new_test_logs": {
+    "final-optimized-acceptance.log": "99f48e77e5a76574ed1cce92f4da6047425cfaf925ad5da47847d18a84b14e7a",
+    "projection-final.log": "70cd1e055da432b6cc2af6f71c340f48268cc20c3fdc5d377f3309c4be93622d",
+    "bench-final.json": "4851536b88356c15163e75eb06a50db26d7b6548e7eaf2c659ff602a1e577feb",
+    "final-native-backup.log": "8a5dbba0af98c33a44e79349f5e632ccb7d079bd9b0a9ab4577f09c06fda1d7f",
+    "final-native-equipment.log": "ce052884073e4e5db6fdef6948815a0f8abddddb4506aafde17151abf0df370b"
+  },
+  "reproducible_test_sources": {
+    "verify-equipment.mjs": "78b211e83fd9075192feeeea409577ad8c880d51d453fe8332c025e5f7117b8e",
+    "verify-native.py": "87e5dd82c0d88ceb7454bb267e28dd62a338b73f28df45e544a0e8155434c63b",
+    "verify-native-equipment.py": "aa4faf8d2defe243d1bfd1745d45add9f13eab8fb5471535c1e24e9676a94288",
+    "equipment025_prior_fixtures.mjs": "2a1da6ab57b35f23e73cd09b909bc15dfafce459df064c362a396ecd7dee3f60",
+    "equipment025_prior_extended.mjs": "022178484ae9851cf7cb7f1fee164529f3401e3f355968e9cc5c58dfea7f947d",
+    "projection-parity.mjs": "bf99e11eb5c7ebdca99c144b6ee4a020d330debf8f8cd926ab28b6f74b7b3086",
+    "bench-equipment.mjs": "ee71ba45dda5188ec5b0f267d6f536fd0c1ac0bd5a0243d53e1fb08e8047c2e1",
+    "adapter/tests/mob_visual_wasm_e2e.mjs": "2974598dbc42bf6d14432c568acb793f6987ec9a60e6aee6cce423a35b5efba9",
+    "adapter/tests/player_appearance_wasm_e2e.mjs": "0633de3570a1dfeb5080f0a84a336860da6fc7ddf62bda514757cf8aa82d7a2a",
+    "adapter/tests/hosted_appearance_mobility_persistence.mjs": "d7143720f16f1b61d289e8bb48315dd5f7e955ff8bf07336125bac11f2c9240d"
+  },
+  "prior_fixture_sha256": {
+    "all-five.json": "d3185edb5496ced72b15987309e0cc23e1bbe42d9d6b2a323c7a1a4650abee53",
+    "female.json": "7862dcf2ede980014c73d47a699590974265b60271885347959de8c3d096591b",
+    "flight.json": "2d62de1fad33a9c0439cadd86815d441f505542c89eaf5e4ad7d8f4e02b62b4b",
+    "fresh.json": "05624adef8971a7385d3898de6a519cd631ee45c9554ffa852d38dfbff33e5ad",
+    "guard-trained.json": "efb8aa3d6f44c19107f68f575f11a207ed5bd53468a27fdd4267d9f23d09982d",
+    "guard.json": "413ad6da7d362428b1897a3debe7078a49bf991c78eb3ee995fe2b247a117967",
+    "horse.json": "c80e4824dfc191628f60fc2181cd71ff15fd7c14c85a41cd6c0189e2050b7d58",
+    "index.json": "a5cdde14083ef407be6b58dfe018cc5474df5dbb21f1595649e2549fb04bb5f5",
+    "ring.json": "87233adac90eb9e8045e96022e6c995fc7c11e1d324a6b8fbfbedc378effd42a",
+    "road-fresh.json": "d7354cae0d9fa81672f8858bf8a22f2a8cee4aeb65b011d4a029263680f5e1b0",
+    "road-trained.json": "0dd8df65f612cc777005f0355c08994c11c2b18e3d6e42f1972a4f03f5b4f60b",
+    "space.json": "862ba583f81443e0c7e18b5f70c7de1b76f73cb08d69e019a93831ae7ee2f690",
+    "trader.json": "702be34db3f3a25a5736cf3b50f96d854f2736240da70598d4a27e9b17ec6749",
+    "unarmed.json": "3b968396820007f4d785940bfa5fbca79f027c079599764519be8253f83c4a02"
+  }
+}

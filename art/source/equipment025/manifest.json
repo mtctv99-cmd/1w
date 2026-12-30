@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "art_origin": "OpenAI ImageGen original generated source; no hand-drawn or procedural art",
+  "source": "art/source/equipment025/icons-original.png",
+  "source_dimensions": [
+    1254,
+    1254
+  ],
+  "source_sha256": "0fadbbd1801cfb90bb915fd03791356d01cf8e1ac4cca80b21ba515a80393b2f",
+  "atlas": "art/source/equipment025/icons-40px-atlas.png",
+  "atlas_sha256": "53e2d7a485db72ff71cc5bfb09cd095b280114d34fbfca3e3ae394114dc27097",
+  "atlas_cell_size": [
+    40,
+    40
+  ],
+  "extraction": "exact 4x4 grid; alpha threshold 128; content crop; nearest-neighbor scaling to max 34 px; centered 40x40 RGBA; transparent RGB zeroed",
+  "items": {
+    "cloth_robe": {
+      "icon_key": "ui/item-cloth_robe.png",
+      "atlas_cell": [
+        0,
+        0
+      ],
+      "source_cell": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "source_bbox": [
+        61,
+        61,
+        280,
+        285
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        33,
+        34
+      ],
+      "sha256": "ab38819ba36db62a2ff27b3b79e96615da3e0cc232515f120a5e3c1c4eb8de73"
+    },
+    "cloth_trousers": {
+      "icon_key": "ui/item-cloth_trousers.png",
+      "atlas_cell": [
+        1,
+        0
+      ],
+      "source_cell": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "source_bbox": [
+        66,
+        59,
+        256,
+        287
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        28,
+        34
+      ],
+      "sha256": "e3843e73e0fb8a422788eb9b3736f5212c96f91d18ad8383cceba4d838e8810a"
+    },
+    "linen_inner_top": {
+      "icon_key": "ui/item-linen_inner_top.png",
+      "atlas_cell": [
+        2,
+        0
+      ],
+      "source_cell": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "source_bbox": [
+        55,
+        91,
+        255,
+        263
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        29
+      ],
+      "sha256": "38d4074d50faa02b9759798c255be1e685fade68ae442b0e89851f785ece4b44"
+    },
+    "linen_inner_bottom": {
+      "icon_key": "ui/item-linen_inner_bottom.png",
+      "atlas_cell": [
+        3,
+        0
+      ],
+      "source_cell": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "source_bbox": [
+        48,
+        89,
+        248,
+        265
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        30
+      ],
+      "sha256": "fa21a620c0123fd6a7c70b3cba5eb80f6180e9c8855e2e21bc4b920796788c96"
+    },
+    "cloth_shoe_left": {
+      "icon_key": "ui/item-cloth_shoe_left.png",
+      "atlas_cell": [
+        0,
+        1
+      ],
+      "source_cell": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "source_bbox": [
+        65,
+        96,
+        274,
+        240
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        23
+      ],
+      "sha256": "a453cb3e5f44a5409bbfa0cdf92d306e805bb9a929e5c0649f1da2d2821c4bdb"
+    },
+    "cloth_shoe_right": {
+      "icon_key": "ui/item-cloth_shoe_right.png",
+      "atlas_cell": [
+        1,
+        1
+      ],
+      "source_cell": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "source_bbox": [
+        50,
+        98,
+        259,
+        239
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        23
+      ],
+      "sha256": "928866f488a4fca8c6a157482dc793fc145803378f31ceafc6423936027f3147"
+    },
+    "cloth_belt": {
+      "icon_key": "ui/item-cloth_belt.png",
+      "atlas_cell": [
+        2,
+        1
+      ],
+      "source_cell": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "source_bbox": [
+        43,
+        89,
+        248,
+        278
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        31
+      ],
+      "sha256": "9c432280ae4c82dbfebc894bd13b2df076f668bb6097cc2e04005206ae1a46fb"
+    },
+    "copper_necklace": {
+      "icon_key": "ui/item-copper_necklace.png",
+      "atlas_cell": [
+        3,
+        1
+      ],
+      "source_cell": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "source_bbox": [
+        48,
+        55,
+        253,
+        271
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        32,
+        34
+      ],
+      "sha256": "38795baca1c6a55c963816833651b4376a6c760ee8508d677b8fee742b707578"
+    },
+    "copper_ring": {
+      "icon_key": "ui/item-copper_ring.png",
+      "atlas_cell": [
+        0,
+        2
+      ],
+      "source_cell": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "source_bbox": [
+        97,
+        100,
+        240,
+        216
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        34,
+        28
+      ],
+      "sha256": "330474118cb8d71858e5935fe1675c8c973086c840eda57fa880cdc8e45c07fd"
+    },
+    "wood_shield": {
+      "icon_key": "ui/item-wood_shield.png",
+      "atlas_cell": [
+        1,
+        2
+      ],
+      "source_cell": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "source_bbox": [
+        57,
+        51,
+        257,
+        263
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        32,
+        34
+      ],
+      "sha256": "69e9fbb266d08e47cf68f5476c5ab4e105ede8cf8c44421be95f3cd0c0cf0f8c"
+    },
+    "belt_jade": {
+      "icon_key": "ui/item-belt_jade.png",
+      "atlas_cell": [
+        2,
+        2
+      ],
+      "source_cell": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "source_bbox": [
+        72,
+        37,
+        209,
+        263
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        21,
+        34
+      ],
+      "sha256": "96cb6181e1cefddef8d9c7d850c7bcb8b666cb87763d59499b59f5b67c5f505e"
+    },
+    "belt_gourd": {
+      "icon_key": "ui/item-belt_gourd.png",
+      "atlas_cell": [
+        3,
+        2
+      ],
+      "source_cell": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "source_bbox": [
+        62,
+        56,
+        238,
+        260
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        29,
+        34
+      ],
+      "sha256": "34e8b13d8c74159387d2ba3c85e783d323e2aef1cf929c37d1887f0f07aa87a7"
+    },
+    "belt_talisman": {
+      "icon_key": "ui/item-belt_talisman.png",
+      "atlas_cell": [
+        0,
+        3
+      ],
+      "source_cell": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "source_bbox": [
+        82,
+        27,
+        217,
+        268
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        19,
+        34
+      ],
+      "sha256": "75419b3b3901427bb0bae56085e5c9025f2fe0ede7c8529169ce37a38c790a4a"
+    },
+    "pet_rabbit": {
+      "icon_key": "ui/item-pet_rabbit.png",
+      "atlas_cell": [
+        1,
+        3
+      ],
+      "source_cell": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "source_bbox": [
+        51,
+        41,
+        256,
+        258
+      ],
+      "output_size": [
+        40,
+        40
+      ],
+      "content_size": [
+        32,
+        34
+      ],
+      "sha256": "40937fc85c7019555e6e17b505d231b79cdeaa999cccfca7a7fe84f58ed85ed0"
+    }
+  }
+}

@@ -99,6 +99,7 @@ async fn main() {
     let old_inventory=prior.as_ref().map(|s|s.inventory_revision);
     let old_profession=prior.as_ref().map(|s|s.player.profession_learning_version);
     let old_skill=prior.as_ref().map(|s|s.player.skill_learning_version);
+    let old_equipment=prior.as_ref().map(|s|s.player.equipment_layout_version);
     let game=match Game::try_new(World::load(),prior){Ok(g)=>g,Err(e)=>{eprintln!("Không thể nâng cấp bản lưu; tệp được giữ nguyên: {e}");std::process::exit(1)}};
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_revision){
         let current=game.save_data().village_layout_revision;
@@ -115,6 +116,10 @@ async fn main() {
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_skill){
         let current=game.save_data().player.skill_learning_version;
         if current>old{if let Err(e)=backup_prior_revision(&save,bytes,"skill",u32::from(current)){eprintln!("Không thể sao lưu kỹ năng trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
+    }
+    if let (Some(bytes),Some(old))=(raw.as_ref(),old_equipment){
+        let current=game.save_data().player.equipment_layout_version;
+        if current>old{if let Err(e)=backup_prior_revision(&save,bytes,"equipment",u32::from(current)){eprintln!("Không thể sao lưu trang bị trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
     }
     let app = App {game: Arc::new(Mutex::new(game)),save,};
     let tick = app.clone();

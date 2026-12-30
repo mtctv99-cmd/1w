@@ -280,6 +280,7 @@ const sceneAssetNames = new Set([
     "fx-sword-swing",
     "fx-blink-ripple",
     "npc-sprites",
+    "pet-rabbit-walk",
 ]);
 const sceneUse = new Map();
 function sceneArt(id) {
@@ -1329,6 +1330,19 @@ function reportFps(t) {
 function hideWalkSeamAnchor(p) {
     return !!state?.exterior && isWalkSeamAnchor(stream.manifest, p.zone_id, p.id);
 }
+let drawnPet = null;
+function drawActualPet(c, pet, x, y, frame) {
+    const art = sceneArt("pet-rabbit-walk");
+    if (!art?.complete || art.naturalWidth !== 72 || art.naturalHeight !== 96)
+        return;
+    const facing = cardinalFacing(pet.facing), row = { down: 0, left: 1, right: 2, up: 3 }[facing] ?? 0;
+    c.drawImage(art, frame * 24, row * 24, 24, 24, Math.round(x - 12), Math.round(y - 22), 24, 24);
+    cv.dataset.petDrawn = pet.instance_id;
+    cv.dataset.petFacing = facing;
+    cv.dataset.petFrame = String(frame);
+    cv.dataset.petWorldX = String(x);
+    cv.dataset.petWorldY = String(y);
+}
 function render(t) {
     now = t;
     reportFps(t);
@@ -1634,6 +1648,27 @@ function render(t) {
                     } });
             }
         }
+        delete cv.dataset.petDrawn;
+        delete cv.dataset.petFacing;
+        delete cv.dataset.petFrame;
+        delete cv.dataset.petWorldX;
+        delete cv.dataset.petWorldY;
+        const pet = state.equipment?.pet;
+        if (pet?.active && pet.item_id === "pet_rabbit" && Number.isFinite(pet.x) && Number.isFinite(pet.y)) {
+            const [ox, oy] = activeOrigin(), x = pet.x + ox, y = pet.y + oy;
+            if (!drawnPet || drawnPet.id !== pet.instance_id || drawnPet.zone !== state.world_id)
+                drawnPet = { id: pet.instance_id, zone: state.world_id, x, y, lastMove: -Infinity };
+            else if (Math.hypot(x - drawnPet.x, y - drawnPet.y) > 0.1) {
+                drawnPet.x = x;
+                drawnPet.y = y;
+                drawnPet.lastMove = t;
+            }
+            const frame = t - drawnPet.lastMove < 220 ? 1 + Math.floor(t / 140) % 2 : 0;
+            if (visiblePoint(x, y, 30) && chunkReady(x, y))
+                layers.push({ x, y, fn: () => drawActualPet(ctx, pet, x, y, frame) });
+        }
+        else
+            drawnPet = null;
         layers.push({
             x: shownX, y: shownY,
             fn: () => drawChar(ctx, shownX, shownY, state.player, moving, renderedStrike, state.traversal),
@@ -1971,7 +2006,8 @@ for (const type of [
     uiIconImages[type] = im;
     im.addEventListener("load", () => icons(document));
 }
-const itemUiIcons = new Set(["item-boar_meat", "item-boar_bone", "item-boar_tusk", "item-spirit_stone", "item-demon_core", "item-mount_horse", "item-flying_sword"]);
+const itemUiIcons = new Set(["item-boar_meat", "item-boar_bone", "item-boar_tusk", "item-spirit_stone", "item-demon_core", "item-mount_horse", "item-flying_sword",
+    "item-wood_shield", "item-cloth_shoe_left", "item-cloth_shoe_right", "item-cloth_robe", "item-cloth_trousers", "item-linen_inner_top", "item-linen_inner_bottom", "item-cloth_belt", "item-copper_necklace", "item-copper_ring", "item-belt_jade", "item-belt_gourd", "item-belt_talisman", "item-pet_rabbit"]);
 function extraUiIcon(type) {
     if (!itemUiIcons.has(type) && !["punch", "kick", "storage-pouch", "storage-ring", "storage-space", "mount", "dismount", "mount-horse", "mount-flying-sword"].includes(type))
         return;
@@ -2589,7 +2625,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = `${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-    document.title = `1W Alpha 0.24.3 · ${world.name}`;
+    document.title = `1W Alpha 0.25 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -3584,7 +3620,8 @@ const bagFilters = [
 let inventorySelected = "", inventorySignature = "", inventoryBusy = false, inventoryDetailOpen = false, storageManageOpen = false, inventoryGearOpen = false, inventoryFilter = "all", inventoryQuery = "";
 let inventoryDetailReturn = null;
 let inventoryDetailOwner = "bag", inventoryBagSelected = "";
-let gearSignature = "", gearWeaponPickerOpen = false, gearWeaponPickerSignature = "";
+let gearSignature = "", gearWeaponPickerOpen = false, gearWeaponPickerSignature = "", gearShopOpen = false, gearShopSignature = "";
+let gearPickerSlot = "right_hand", inventoryDetailSlot = null;
 let inventoryPage = 0;
 const inventoryPageSize = 60;
 function bagSearchKey(value) {
@@ -3610,11 +3647,12 @@ let panelReturnFocus = null;
 function inventoryEntries() {
     const p = state.player;
     const gear = p.equipment_instances;
-    const weapons = gear ? gear.map(g => ({
-        key: `gear:${g.id}`, id: g.item_id, kind: "weapon", category: "equipment", instanceId: g.id,
-        name: weaponName(g.item_id), description: weaponCatalog[g.item_id]?.description || "Vũ khí sở hữu.",
-        icon: weaponCatalog[g.item_id]?.icon, quantity: 1, rank: g.rank,
-    })) : Object.entries(p.weapons || {}).filter(([id, rank]) => id !== "unarmed" && rank > 0).map(([id, rank]) => ({
+    const weapons = gear ? gear.map(g => {
+        const weapon = weaponCatalog[g.item_id], info = catalogInfo(g.item_id);
+        return { key: `gear:${g.id}`, id: g.item_id, kind: weapon ? "weapon" : "gear", category: "equipment", instanceId: g.id,
+            name: weapon ? weaponName(g.item_id) : info.name, description: weapon?.description || "Trang bị sở hữu. Dùng đúng ô tương thích do hệ thống xác nhận.",
+            icon: weapon?.icon || info.icon, quantity: 1, rank: g.rank };
+    }) : Object.entries(p.weapons || {}).filter(([id, rank]) => id !== "unarmed" && rank > 0).map(([id, rank]) => ({
         key: `weapon:${id}`, id, kind: "weapon", category: "equipment", name: weaponName(id),
         description: weaponCatalog[id]?.description || "Vũ khí sở hữu.", icon: weaponCatalog[id]?.icon, quantity: 1, rank,
     }));
@@ -3628,12 +3666,20 @@ function inventoryEntries() {
         description: "Linh thạch trong ví để giao dịch; không tính vào dung lượng vật trữ.", icon: "item-spirit_stone", quantity: p.spirit_stones };
     return [wallet, ...weapons, ...items];
 }
+function gearSlot(id) { return state.equipment?.slots.find(slot => slot.id === id); }
+function equippedGearSlot(entry) { return entry.instanceId ? state.equipment?.slots.find(slot => slot.instance_id === entry.instanceId) : undefined; }
+function equipmentEntry(entry) { return entry.kind === "weapon" || entry.kind === "gear"; }
 function equippedEntry(entry) {
-    return entry.kind === "weapon" && !!entry.instanceId && entry.instanceId === state.storage?.active_equipment_id;
+    if (!equipmentEntry(entry) || !entry.instanceId)
+        return false;
+    const ids = state.storage?.equipped_instance_ids;
+    return ids ? ids.includes(entry.instanceId) : !!equippedGearSlot(entry) || entry.instanceId === state.storage?.active_equipment_id;
 }
 function selectedEquippedEntry() {
-    return inventoryEntries().filter(e => equippedEntry(e)).sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0))[0];
+    const right = gearSlot("right_hand")?.instance_id ?? state.storage?.active_equipment_id;
+    return inventoryEntries().find(e => equipmentEntry(e) && e.instanceId === right);
 }
+function compatibleGearSlots(entry) { return state.equipment?.slots.filter(slot => slot.compatible_instances.some(c => c.id === entry.instanceId) || slot.instance_id === entry.instanceId) ?? []; }
 /** Backend projects stack runs; this view only slices them into physical cells.
  * No client-side capacity rule or acceptance estimate. Legacy overflow is paged.
  */
@@ -3643,7 +3689,7 @@ function carryProjection() {
     const countedIds = new Set(runs.map(run => run.item_id));
     const groups = [];
     for (const entry of entries) {
-        if (entry.kind === "weapon" && !equippedEntry(entry))
+        if (equipmentEntry(entry) && !equippedEntry(entry))
             groups.push({ entry, count: 1 });
         if (entry.kind === "item") {
             const run = runs.find(row => row.item_id === entry.id);
@@ -3698,11 +3744,11 @@ function inventoryButton(entry) {
     btn.className = "item bag-slot";
     btn.dataset.invKey = entry.key;
     btn.title = entry.kind === "currency" ? "Linh thạch trong ví" : entry.name;
-    if (entry.kind === "weapon" && entry.rank !== undefined)
+    if (equipmentEntry(entry) && entry.rank !== undefined)
         btn.dataset.rank = String(entry.rank);
     const badge = document.createElement("em");
     badge.textContent =
-        entry.kind === "weapon" ? `P${entry.rank}` : String(entry.quantity);
+        equipmentEntry(entry) ? `P${entry.rank}` : String(entry.quantity);
     const title = document.createElement("small");
     title.className = "bag-item-name";
     title.textContent = entry.name;
@@ -3715,7 +3761,7 @@ function inventoryButton(entry) {
         equipped.title = "Trang bị đang sử dụng";
         btn.append(equipped);
     }
-    btn.setAttribute("aria-label", `${entry.name}, ${entry.kind === "weapon" ? `phẩm ${entry.rank}` : entry.kind === "currency" ? `${entry.quantity} trong ví` : `${entry.quantity} vật phẩm`}`);
+    btn.setAttribute("aria-label", `${entry.name}, ${equipmentEntry(entry) ? `phẩm ${entry.rank}` : entry.kind === "currency" ? `${entry.quantity} trong ví` : `${entry.quantity} vật phẩm`}`);
     btn.addEventListener("click", () => {
         openInventoryDetail(entry.key, btn);
     });
@@ -3747,9 +3793,9 @@ function layoutSharedGear() {
     const relLeft = box.left - view.left, relTop = box.top - view.top, headerBottom = (head?.bottom ?? box.top + 50) - view.top;
     // Desktop has room for a useful 260–320px separate paper doll. Touch
     // landscape/narrow desktops use an overlay below the unchanged tab rail.
-    const pad = 6, handle = touchMode() ? 44 : 34, minWidth = 260;
+    const pad = 6, handle = touchMode() ? 44 : 34, minWidth = 286;
     const side = relLeft >= minWidth + handle + pad;
-    const width = side ? Math.min(310, relLeft - handle - pad) : box.width;
+    const width = side ? Math.min(362, relLeft - handle - pad) : box.width;
     drawer.dataset.dock = side ? "left" : "overlay";
     toggle.dataset.dock = side ? "left" : "overlay";
     $("panel").dataset.gearDock = side ? "left" : "overlay";
@@ -3834,7 +3880,7 @@ function positionInventoryDetail() {
     if (!side && body.contains(document.activeElement))
         $("bagDetailClose").focus({ preventScroll: true });
 }
-function openInventoryDetail(key, trigger = null, focusDetail = true, owner = "bag") {
+function openInventoryDetail(key, trigger = null, focusDetail = true, owner = "bag", slot = null) {
     if (!panel || (owner === "bag" ? panel !== "inventory" : !gearDrawerVisible()))
         return;
     const previousOwner = inventoryDetailOwner;
@@ -3843,8 +3889,9 @@ function openInventoryDetail(key, trigger = null, focusDetail = true, owner = "b
         inventoryDetailOwner = previousOwner;
         return;
     }
-    if (inventorySelected !== key || previousOwner !== owner)
+    if (inventorySelected !== key || previousOwner !== owner || slot !== inventoryDetailSlot)
         setText($("bagStatus"), "");
+    inventoryDetailSlot = slot;
     inventorySelected = key;
     if (owner === "bag")
         inventoryBagSelected = key;
@@ -3876,6 +3923,8 @@ function refreshInventoryDetails() {
     const selectedMount = state.traversal?.options.find(o => o.kind === state.traversal?.selected && o.owned);
     $("equippedMount").setAttribute("aria-pressed", String(!!selectedMount && entry?.id === selectedMount.item_id));
     const action = $("bagAction");
+    $("bagEquipSlotRow").hidden = true;
+    $("bagChooseOtherGear").hidden = true;
     action.hidden = true;
     action.disabled = true;
     action.title = "";
@@ -3912,14 +3961,54 @@ function refreshInventoryDetails() {
     setText($("bagDetailName"), entry.name);
     setText($("bagDetailQuantity"), entry.kind === "weapon"
         ? `Phẩm ${entry.rank} / 3 · Thuần thục ${state.player.weapon_xp?.[entry.id] || 0}`
-        : entry.kind === "currency" ? `Trong ví: ${entry.quantity} linh thạch` : entry.stackLimit ? `Ô này: ${entry.quantity}/${entry.stackLimit} · Tổng: ${entry.totalQuantity}` : `Số lượng: ${entry.quantity}`);
+        : entry.kind === "gear" ? `Phẩm ${entry.rank ?? 1}${equippedGearSlot(entry) ? ` · ${equippedGearSlot(entry)?.label}` : " · Chưa trang bị"}`
+            : entry.kind === "currency" ? `Trong ví: ${entry.quantity} linh thạch` : entry.stackLimit ? `Ô này: ${entry.quantity}/${entry.stackLimit} · Tổng: ${entry.totalQuantity}` : `Số lượng: ${entry.quantity}`);
     setText($("bagDetailDescription"), entry.description);
     const definition = state.item_catalog?.find(d => d.id === entry.id);
     const grams = entry.unitWeightGrams ?? definition?.weight_grams;
     setText($("bagDetailWeight"), entry.kind === "currency" ? "Ngoài hành trang · không tính ô hoặc cân nặng" :
         grams !== undefined ? `${grams} g / món${entry.stackLimit ? ` · Tối đa ${entry.stackLimit}/ô` : ""}${equippedEntry(entry) ? " · Đang trang bị, chỉ tính cân nặng" : ""}` :
             "Vật phẩm riêng · không thuộc ô chứa thông thường");
-    if (entry.kind === "weapon") {
+    if (equipmentEntry(entry) && state.equipment) {
+        const slots = compatibleGearSlots(entry), current = equippedGearSlot(entry);
+        let chosen = slots.find(slot => slot.id === inventoryDetailSlot);
+        if (!chosen)
+            chosen = current ?? slots.find(slot => slot.unlocked && !slot.instance_id && slot.compatible_instances.some(c => c.id === entry.instanceId && c.can_equip)) ?? slots.find(slot => slot.compatible_instances.some(c => c.id === entry.instanceId && c.can_equip)) ?? slots[0];
+        inventoryDetailSlot = chosen?.id ?? null;
+        const select = $("bagEquipSlot");
+        const signature = JSON.stringify(slots.map(slot => [slot.id, slot.label, slot.unlocked, slot.instance_id, slot.reason, slot.compatible_instances.find(c => c.id === entry.instanceId)]));
+        if (select.dataset.signature !== signature) {
+            select.dataset.signature = signature;
+            select.replaceChildren();
+            for (const slot of slots) {
+                const candidate = slot.compatible_instances.find(c => c.id === entry.instanceId);
+                const active = slot.instance_id === entry.instanceId;
+                const option = new Option(slot.label + (active ? " · Đang dùng" : !slot.unlocked ? " · Khóa" : slot.instance_id ? " · Có trang bị" : ""), slot.id);
+                option.disabled = !active && (!slot.unlocked || !candidate?.can_equip);
+                option.title = candidate?.reason || slot.reason || "";
+                select.add(option);
+            }
+        }
+        if (chosen)
+            select.value = chosen.id;
+        $("bagEquipSlotRow").hidden = !slots.length;
+        select.disabled = inventoryBusy || mountPending || !!why;
+        action.hidden = false;
+        const same = chosen?.instance_id === entry.instanceId;
+        const check = chosen?.compatible_instances.find(c => c.id === entry.instanceId);
+        const reason = why || (!chosen ? "Không có ô phù hợp." : same ? (!chosen.can_unequip ? chosen.reason || "Chưa thể tháo." : "") : !chosen.unlocked ? chosen.reason || "Ô đang khóa." : !check?.can_equip ? check?.reason || "Chưa thể trang bị." : "");
+        action.disabled = inventoryBusy || mountPending || !!reason;
+        action.title = reason;
+        setText(action, same ? (entry.kind === "weapon" ? "Tháo vũ khí" : "Tháo trang bị") : chosen?.instance_id ? "Đổi vào ô đã chọn" : "Trang bị vào ô đã chọn");
+        drop.hidden = !entry.instanceId || entry.instanceId === "equipment:starter-sword" || equippedEntry(entry);
+        drop.disabled = drop.hidden || inventoryBusy || mountPending || !!why;
+        drop.title = why;
+        setText(drop, "Bỏ trang bị");
+        const other = $("bagChooseOtherGear");
+        other.hidden = inventoryDetailOwner !== "gear" || !chosen || !chosen.compatible_instances.some(c => c.id !== entry.instanceId && c.can_equip);
+        other.disabled = inventoryBusy || mountPending || !!why;
+    }
+    else if (entry.kind === "weapon") {
         action.hidden = false;
         const equipped = equippedEntry(entry);
         const reason = equipBlock(state, equipped ? "unarmed" : entry.id);
@@ -3965,7 +4054,7 @@ function refreshInventory(force = false) {
         p.inventory,
         p.weapons,
         p.weapon_xp,
-        p.spirit_stones, p.equipment_instances, state.storage, state.item_catalog, p.alive, state.traversal, inventoryBusy,
+        p.spirit_stones, p.equipment_instances, state.storage, state.item_catalog, equipmentUiSnapshot(), p.alive, state.traversal, inventoryBusy,
         inventoryFilter,
         inventoryQuery, inventoryPage,
     ]);
@@ -4049,13 +4138,22 @@ function refreshInventory(force = false) {
 /** UI-only expanded state survives tab switches for this browser session.
  * Uses the actual committed appearance's loaded idle sprite and actual gear.
  * No authored paper-doll armor slots or gameplay commands are invented. */
+function equipmentUiSnapshot() {
+    const e = state.equipment;
+    if (!e)
+        return null;
+    // Pet position and facing update at movement cadence, not equipment cadence.
+    // Keep selectors/focus stable while the companion moves.
+    return { slots: e.slots, offers: e.offers, near_trader: e.near_trader,
+        pet: e.pet ? { instance_id: e.pet.instance_id, item_id: e.pet.item_id, active: e.pet.active } : null };
+}
 function refreshSharedGear(force = false) {
     if (!panel || !$("characterGearDrawer"))
         return;
     if (!inventoryGearOpen)
         return;
     const p = state.player;
-    const signature = JSON.stringify([p.name, p.appearance?.preset_id, p.equipped_weapon, p.weapons, p.weapon_xp, p.equipment_instances, state.storage, state.traversal, inventoryBusy, mountPending, p.alive, groundActionBlock(state)]);
+    const signature = JSON.stringify([p.name, p.appearance?.preset_id, p.equipped_weapon, p.weapons, p.weapon_xp, p.equipment_instances, state.storage, state.traversal, equipmentUiSnapshot(), state.item_catalog, p.spirit_stones, inventoryBusy, mountPending, p.alive, groundActionBlock(state)]);
     if (force || signature !== gearSignature) {
         gearSignature = signature;
         refreshStorageUi();
@@ -4089,7 +4187,9 @@ function refreshSharedGear(force = false) {
         const equippedMountIcon = $("equippedMountIcon");
         equippedMountIcon.dataset.icon = mountIcon.dataset.icon;
         drawIcon(equippedMountIcon.getContext("2d"), equippedMountIcon.dataset.icon);
+        refreshEquipmentSlots();
         refreshGearWeaponPicker();
+        refreshGearShop();
         if (inventoryDetailOpen && inventoryDetailOwner === "gear")
             refreshInventoryDetails();
     }
@@ -4102,7 +4202,7 @@ function refreshInventoryGearPortrait() {
     setText($("bagCharacterName"), p.name);
     setText($("bagCharacterAppearance"), preset?.name || "Diện mạo đang tải…");
     setText($("bagCharacterOutfit"), preset?.outfit_name || "Đang tải y phục");
-    setText($("bagCharacterWeapon"), isUnarmed() ? "Tay không" : `${weaponName(p.equipped_weapon)} · P${ownedRank(p.equipped_weapon)}`);
+    setText($("bagCharacterWeapon"), isUnarmed() ? "Tay không" : `${weaponName(p.equipped_weapon)} · P${gearSlot("right_hand")?.rank ?? ownedRank(p.equipped_weapon)}`);
     const mount = state.traversal?.options.find(o => o.kind === state.traversal?.selected && o.owned);
     $("bagCharacterNoMount").hidden = !!mount;
     const sprite = $("bagCharacterSprite"), ctx = sprite.getContext("2d");
@@ -4214,51 +4314,223 @@ function refreshStorageUi() {
             }
     }
 }
-function setGearWeaponPicker(open) {
+const equipmentGroups = {
+    gearLeftSlots: ["left_hand", "left_ring_1", "left_ring_2", "left_foot"],
+    gearRightSlots: ["right_hand", "right_ring_1", "right_ring_2", "right_foot"],
+    gearNeckSlot: ["neck"],
+    gearClothesSlots: ["outer_top", "outer_bottom", "inner_top", "inner_bottom"],
+    gearBeltSlots: ["belt", "belt_1", "belt_2", "belt_3"],
+    gearPetSlot: ["pet"],
+};
+const equipmentShortLabel = {
+    right_hand: "Tay phải", left_hand: "Tay trái", left_foot: "Chân trái", right_foot: "Chân phải",
+    outer_top: "Áo ngoài", outer_bottom: "Quần ngoài", inner_top: "Áo lót", inner_bottom: "Quần lót",
+    belt: "Đai lưng", belt_1: "Đồ đeo 1", belt_2: "Đồ đeo 2", belt_3: "Đồ đeo 3", neck: "Cổ",
+    left_ring_1: "Nhẫn 1", left_ring_2: "Nhẫn 2", right_ring_1: "Nhẫn 1", right_ring_2: "Nhẫn 2", pet: "Pet",
+};
+function gearSlotEntry(slot) { return slot.instance_id ? inventoryEntries().find(e => e.instanceId === slot.instance_id) : undefined; }
+function openGearSlot(id, trigger) {
+    if (!gearDrawerVisible())
+        return;
+    const slot = gearSlot(id);
+    if (slot) {
+        const entry = gearSlotEntry(slot);
+        if (entry) {
+            openInventoryDetail(entry.key, trigger, true, "gear", id);
+            return;
+        }
+        if (slot.unlocked && slot.compatible_instances.some(c => c.can_equip))
+            setGearWeaponPicker(true, id);
+    }
+    else if (id === "right_hand") {
+        const entry = selectedEquippedEntry();
+        if (entry)
+            openInventoryDetail(entry.key, trigger, true, "gear");
+    }
+}
+function decorateEquipmentSlot(button, slot, entry) {
+    const canPick = slot.unlocked && slot.compatible_instances.some(c => c.can_equip);
+    button.dataset.equipmentSlot = slot.id;
+    button.dataset.slotUnlocked = String(slot.unlocked);
+    button.dataset.slotInstance = slot.instance_id || "";
+    button.dataset.slotItem = slot.item_id || "";
+    button.dataset.occupied = String(!!entry);
+    button.disabled = !slot.unlocked || (!entry && !canPick);
+    setAttr(button, "aria-label", `${slot.label}: ${entry ? entry.name + " · P" + entry.rank : slot.unlocked ? "Trống" : "Khóa"}`);
+    button.title = entry ? `${slot.label} · ${entry.name} · P${entry.rank}` : slot.reason || (!canPick ? "Chưa sở hữu trang bị phù hợp." : `${slot.label} · Chọn trang bị`);
+    setAttr(button, "aria-pressed", String(inventoryDetailOpen && inventoryDetailSlot === slot.id && inventorySelected === entry?.key));
+}
+function refreshEquipmentSlots() {
+    const gear = state.equipment;
+    for (const [groupId, ids] of Object.entries(equipmentGroups)) {
+        const group = $(groupId);
+        if (!group)
+            continue;
+        for (const id of ids) {
+            const slot = gearSlot(id);
+            if (id === "right_hand") {
+                if (!slot)
+                    continue;
+                const entry = gearSlotEntry(slot), occupied = $("equippedSlot"), empty = $("noEquipped");
+                occupied.hidden = !entry;
+                empty.hidden = !!entry;
+                decorateEquipmentSlot(occupied, slot, entry);
+                decorateEquipmentSlot(empty, slot, entry);
+                setText(occupied.querySelector(".gear-slot-caption"), equipmentShortLabel[id]);
+                setText(empty.querySelector(".gear-slot-caption"), "Tay phải");
+                if (entry) {
+                    const icon = $("equippedIcon");
+                    icon.dataset.icon = entry.icon || "";
+                    icon.hidden = !entry.icon;
+                    if (entry.icon)
+                        drawIcon(icon.getContext("2d"), entry.icon);
+                    setText($("equippedName"), entry.name);
+                    setText($("equippedRank"), "P" + entry.rank);
+                    setText($("bagWeaponBadge"), "P" + entry.rank);
+                }
+                continue;
+            }
+            const key = "gearSlot-" + id;
+            let button = $(key);
+            if (!slot) {
+                if (button)
+                    button.hidden = true;
+                continue;
+            }
+            if (!button) {
+                button = document.createElement("button");
+                button.id = key;
+                button.type = "button";
+                button.className = "gear-slot equipment-slot";
+                button.innerHTML = '<canvas width="40" height="40" aria-hidden="true"></canvas><span class="equipment-empty-symbol" aria-hidden="true">—</span><span class="gear-slot-caption"></span><small class="equipment-slot-state"></small>';
+                button.onclick = () => openGearSlot(id, button);
+                group.append(button);
+            }
+            button.hidden = false;
+            const entry = gearSlotEntry(slot);
+            decorateEquipmentSlot(button, slot, entry);
+            const icon = button.querySelector("canvas");
+            icon.hidden = !entry?.icon;
+            icon.dataset.icon = entry?.icon || "";
+            if (entry?.icon)
+                drawIcon(icon.getContext("2d"), entry.icon);
+            const empty = button.querySelector(".equipment-empty-symbol");
+            empty.hidden = !!entry;
+            setText(empty, slot.unlocked ? "—" : "×");
+            setText(button.querySelector(".gear-slot-caption"), equipmentShortLabel[id]);
+            setText(button.querySelector(".equipment-slot-state"), entry ? `P${entry.rank}` : slot.unlocked ? "Trống" : "Khóa");
+        }
+    }
+    const pet = gear?.pet;
+    setText($("gearPetState"), pet ? (pet.active ? "Pet · Đang theo chân" : "Pet · Đang nghỉ") : "Pet · Chưa chọn");
+}
+function setGearWeaponPicker(open, slotId = gearPickerSlot) {
     gearWeaponPickerOpen = open;
+    if (open)
+        gearPickerSlot = slotId;
     if (open) {
+        gearShopOpen = false;
+        refreshGearShop();
         storageManageOpen = false;
         storageDropArmed = null;
         $("bagMountManager") && ($("bagMountManager").open = false);
         refreshStorageUi();
     }
     refreshGearWeaponPicker();
+    if (open) {
+        $("gearWeaponPicker")?.scrollIntoView({ block: "nearest" });
+        $("gearWeaponPickerToggle")?.focus({ preventScroll: true });
+    }
 }
 function refreshGearWeaponPicker() {
-    const picker = $("gearWeaponPicker"), toggle = $("gearWeaponPickerToggle");
-    if (!picker || !toggle)
+    const picker = $("gearWeaponPicker"), toggle = $("gearWeaponPickerToggle"), rowsRoot = $("gearPickerRows");
+    if (!picker || !toggle || !rowsRoot)
         return;
     picker.hidden = !gearWeaponPickerOpen;
     setAttr(toggle, "aria-expanded", String(gearWeaponPickerOpen));
-    setAttr($("noEquipped"), "aria-expanded", String(gearWeaponPickerOpen));
-    setText(toggle, gearWeaponPickerOpen ? "Ẩn vũ khí sở hữu" : "Đổi vũ khí");
+    setAttr($("noEquipped"), "aria-expanded", String(gearWeaponPickerOpen && gearPickerSlot === "right_hand"));
+    setText(toggle, gearWeaponPickerOpen ? "Ẩn danh sách trang bị" : "Đổi vũ khí");
     if (!gearWeaponPickerOpen)
         return;
-    const rows = inventoryEntries().filter(e => e.kind === "weapon");
-    const signature = JSON.stringify(rows.map(e => [e.key, e.name, e.rank, e.icon, equippedEntry(e)]));
+    const slot = gearSlot(gearPickerSlot), owned = inventoryEntries(), rows = slot ? slot.compatible_instances.map(c => ({ c, entry: owned.find(e => e.instanceId === c.id) })).filter((r) => !!r.entry) : [];
+    setText($("gearPickerTitle"), slot ? `Chọn · ${slot.label}` : "Trang bị sở hữu");
+    const signature = JSON.stringify([slot?.id, slot?.instance_id, rows.map(r => [r.entry.key, r.entry.rank, r.c.can_equip, r.c.reason, equippedGearSlot(r.entry)?.id])]);
     if (signature === gearWeaponPickerSignature)
         return;
     gearWeaponPickerSignature = signature;
-    picker.replaceChildren();
+    rowsRoot.replaceChildren();
     if (!rows.length) {
         const p = document.createElement("p");
-        p.textContent = "Chưa sở hữu vũ khí.";
-        picker.append(p);
+        p.textContent = "Chưa sở hữu trang bị phù hợp.";
+        rowsRoot.append(p);
         return;
     }
-    for (const entry of rows) {
+    for (const { entry, c } of rows) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "gear-owned-weapon";
         button.dataset.gearKey = entry.key;
-        const icon = makeIcon(entry.icon);
-        const text = document.createElement("span");
-        text.textContent = `${entry.name} · P${entry.rank ?? 1}${equippedEntry(entry) ? " · Đang dùng" : ""}`;
+        const icon = makeIcon(entry.icon), text = document.createElement("span"), equipped = equippedGearSlot(entry);
+        text.textContent = `${entry.name} · P${entry.rank ?? 1}${equipped ? ` · ${equipped.label}` : ""}`;
+        button.disabled = !c.can_equip && slot?.instance_id !== entry.instanceId;
+        button.title = c.reason || entry.name;
         button.append(icon, text);
-        button.onclick = () => openInventoryDetail(entry.key, button, true, "gear");
-        picker.append(button);
+        button.onclick = () => openInventoryDetail(entry.key, button, true, "gear", gearPickerSlot);
+        rowsRoot.append(button);
         if (entry.icon)
             drawIcon(icon.getContext("2d"), entry.icon);
+    }
+}
+function setGearShop(open) {
+    gearShopOpen = open;
+    if (open) {
+        gearWeaponPickerOpen = false;
+        refreshGearWeaponPicker();
+        storageManageOpen = false;
+        storageDropArmed = null;
+        $("bagMountManager").open = false;
+        refreshStorageUi();
+    }
+    refreshGearShop();
+    if (open)
+        $("gearShop")?.scrollIntoView({ block: "nearest" });
+}
+function refreshGearShop() {
+    const shop = $("gearShop"), toggle = $("gearShopToggle"), root = $("gearShopOffers");
+    if (!shop || !toggle || !root)
+        return;
+    shop.hidden = !gearShopOpen;
+    toggle.hidden = !state.equipment?.offers?.length;
+    setAttr(toggle, "aria-expanded", String(gearShopOpen));
+    setText(toggle, gearShopOpen ? "Ẩn thương nhân" : "Mua trang bị");
+    if (!gearShopOpen)
+        return;
+    const gear = state.equipment;
+    setText($("gearShopLocation"), gear?.near_trader ? "Đang ở gần thương nhân." : "Đến gần thương nhân (Trà Quán).");
+    const signature = JSON.stringify([gear?.offers, inventoryBusy, mountPending]);
+    if (signature === gearShopSignature)
+        return;
+    gearShopSignature = signature;
+    root.replaceChildren();
+    for (const offer of gear?.offers ?? []) {
+        const item = catalogInfo(offer.item_id), row = document.createElement("div");
+        row.className = "gear-shop-offer";
+        const icon = makeIcon(item.icon), label = document.createElement("span"), price = document.createElement("small");
+        label.textContent = item.name;
+        price.textContent = `${offer.price} linh thạch`;
+        label.append(price);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Mua";
+        button.dataset.buyGear = offer.item_id;
+        button.disabled = inventoryBusy || mountPending || !offer.can_buy;
+        button.title = offer.reason || "Mua trang bị";
+        button.onclick = () => { const current = state.equipment?.offers.find(o => o.item_id === offer.item_id); if (gearDrawerVisible() && current?.can_buy && !inventoryBusy && !mountPending)
+            void performInventoryAction({ type: "buy_gear", item_id: offer.item_id }, $("gearShopStatus")); };
+        row.append(icon, label, button);
+        root.append(row);
+        if (item.icon)
+            drawIcon(icon.getContext("2d"), item.icon);
     }
 }
 function setGearDrawerOpen(open, focus = true) {
@@ -4284,17 +4556,31 @@ function initSharedGear() {
     <aside id="characterGearDrawer" class="bag-equipped gear-drawer" aria-labelledby="gearDrawerTitle" hidden>
       <header class="gear-drawer-head"><h3 id="gearDrawerTitle">Nhân vật · Trang bị</h3><button id="gearDrawerClose" type="button" aria-label="Ẩn nhân vật và trang bị" title="Ẩn nhân vật và trang bị">×</button></header>
       <div id="bagCharacterDetails" class="bag-character-details">
-        <div class="gear-doll" aria-label="Nhân vật đang trang bị">
-          <div class="gear-doll-name"><b id="bagCharacterName"></b><small id="bagCharacterAppearance"></small></div>
-          <div class="bag-character-figure gear-portrait"><canvas id="bagCharacterSprite" width="96" height="120" role="img" aria-label="Diện mạo hiện tại" hidden></canvas><small id="bagCharacterSpriteStatus" hidden>Đang tải diện mạo</small></div>
-          <div class="gear-outfit"><small>Y phục · ngoại hình</small><span id="bagCharacterOutfit"></span></div>
-        </div>
-        <div class="gear-slot-grid" aria-label="Trang bị thực tế">
-          <div class="gear-weapon-cell">
-            <button type="button" id="equippedSlot" class="equipped-slot gear-slot" aria-pressed="false" hidden><canvas id="equippedIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas><span class="gear-slot-caption">Vũ khí</span><span id="bagWeaponBadge" class="gear-rank"></span><span class="sr-only"><b id="equippedName"></b><small id="equippedRank"></small></span></button>
-            <button id="noEquipped" type="button" class="gear-slot gear-unarmed" title="Chọn vũ khí sở hữu" aria-expanded="false" aria-controls="gearWeaponPicker"><canvas width="40" height="40" data-icon="punch" aria-hidden="true"></canvas><span class="gear-slot-caption">Tay không</span></button>
+        <div class="gear-doll-name"><b id="bagCharacterName"></b><small id="bagCharacterAppearance"></small></div>
+        <div class="gear-paper-doll" aria-label="Nhân vật đang trang bị">
+          <section id="gearLeftSlots" class="gear-side-slots" aria-label="Bên trái nhân vật"><h5>Trái</h5></section>
+          <div class="gear-center">
+            <div id="gearNeckSlot" class="gear-neck-slot" aria-label="Ô cổ"></div>
+            <div class="bag-character-figure gear-portrait"><canvas id="bagCharacterSprite" width="96" height="120" role="img" aria-label="Diện mạo hiện tại" hidden></canvas><small id="bagCharacterSpriteStatus" hidden>Đang tải diện mạo</small></div>
+          </div>
+          <section id="gearRightSlots" class="gear-side-slots" aria-label="Bên phải nhân vật"><h5>Phải</h5>
+          <div class="gear-weapon-cell" id="gearRightHandCell">
+            <button type="button" id="equippedSlot" class="equipped-slot gear-slot equipment-slot" data-equipment-slot="right_hand" aria-pressed="false" hidden><canvas id="equippedIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas><span class="gear-slot-caption">Tay phải</span><span id="bagWeaponBadge" class="gear-rank"></span><span class="sr-only"><b id="equippedName"></b><small id="equippedRank"></small></span></button>
+            <button id="noEquipped" type="button" class="gear-slot gear-unarmed equipment-slot" data-equipment-slot="right_hand" title="Chọn vũ khí sở hữu" aria-expanded="false" aria-controls="gearWeaponPicker"><span class="equipment-empty-symbol" aria-hidden="true">—</span><span class="gear-slot-caption">Tay phải</span><small class="equipment-slot-state">Trống</small></button>
             <span id="bagCharacterWeapon" class="sr-only"></span>
           </div>
+          </section>
+        </div>
+        <div class="gear-outfit"><small>Y phục hiển thị · Ngoại hình</small><span id="bagCharacterOutfit"></span></div>
+        <section class="gear-layer-section" aria-label="Quần áo">
+          <h4>Y phục</h4><div id="gearClothesSlots" class="gear-four-slots"></div>
+        </section>
+        <section class="gear-layer-section" aria-label="Đai lưng và đồ đeo">
+          <h4>Đai lưng · đồ đeo</h4><div id="gearBeltSlots" class="gear-four-slots"></div>
+        </section>
+        <section class="gear-layer-section" aria-label="Linh thú và vật trữ"><h4>Linh thú · Ngự hành · Vật trữ</h4>
+        <div class="gear-slot-grid" aria-label="Linh thú, phương tiện, pháp bảo trữ vật">
+          <div id="gearPetSlot"></div>
           <details id="bagMountManager" class="bag-mount-manager gear-mount-cell">
             <summary id="bagMountSummary" class="gear-slot"><canvas id="bagMountIcon" width="40" height="40" data-icon="mount" aria-hidden="true"></canvas><span id="bagMountLabel" class="gear-slot-caption">Ngự hành</span></summary>
             <div class="gear-manager-body">
@@ -4317,25 +4603,33 @@ function initSharedGear() {
         </div>
           </section>
         </div>
+        <p id="gearPetState" class="gear-pet-state" role="status"></p></section>
         <button id="gearWeaponPickerToggle" type="button" aria-expanded="false" aria-controls="gearWeaponPicker">Đổi vũ khí</button>
-        <div id="gearWeaponPicker" aria-label="Vũ khí sở hữu" hidden></div>
+        <section id="gearWeaponPicker" aria-label="Trang bị tương thích" hidden><h4 id="gearPickerTitle"></h4><div id="gearPickerRows"></div></section>
+        <button id="gearShopToggle" type="button" aria-expanded="false" aria-controls="gearShop">Mua trang bị</button>
+        <section id="gearShop" class="gear-manager-body" aria-label="Trang bị được bán" hidden><h4>Thương nhân</h4><p id="gearShopLocation"></p><div id="gearShopOffers"></div><p id="gearShopStatus" role="status"></p></section>
       </div>
     </aside>`);
     $("view").insertAdjacentHTML("beforeend", `
     <section id="bagDetail" class="bag-detail bag-floating-detail" role="dialog" aria-labelledby="bagDetailName" hidden>
       <div class="bag-detail-head"><canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
       <div><h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small></div><button id="bagDetailClose" type="button" aria-label="Đóng chi tiết">×</button></div>
-      <p id="bagDetailDescription"></p><small id="bagDetailWeight"></small><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button></div>
+      <p id="bagDetailDescription"></p><small id="bagDetailWeight"></small><label id="bagEquipSlotRow" hidden>Ô trang bị <select id="bagEquipSlot" aria-label="Ô trang bị tương thích"></select></label><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button><button type="button" id="bagChooseOtherGear" hidden>Chọn món khác</button></div>
       <small id="bagActionHint"></small>
     <p id="bagStatus" role="status" aria-live="polite"></p></section>
 
   `);
     $("bagGearToggle").onclick = () => setGearDrawerOpen(!inventoryGearOpen);
     $("gearDrawerClose").onclick = () => setGearDrawerOpen(false);
-    $("gearWeaponPickerToggle").onclick = () => setGearWeaponPicker(!gearWeaponPickerOpen);
-    $("noEquipped").onclick = () => setGearWeaponPicker(!gearWeaponPickerOpen);
-    $("equippedSlot").onclick = () => { const key = selectedEquippedEntry()?.key; if (key)
-        openInventoryDetail(key, $("equippedSlot"), true, "gear"); };
+    $("gearWeaponPickerToggle").onclick = () => setGearWeaponPicker(!gearWeaponPickerOpen, "right_hand");
+    $("noEquipped").onclick = () => openGearSlot("right_hand", $("noEquipped"));
+    $("equippedSlot").onclick = () => openGearSlot("right_hand", $("equippedSlot"));
+    $("gearShopToggle").onclick = () => setGearShop(!gearShopOpen);
+    $("bagEquipSlot").onchange = () => { inventoryDetailSlot = $("bagEquipSlot").value; refreshInventoryDetails(); };
+    $("bagChooseOtherGear").onclick = () => { const slot = inventoryDetailSlot; if (slot && gearDrawerVisible()) {
+        closeInventoryDetail(false);
+        setGearWeaponPicker(true, slot);
+    } };
     $("equippedMount").onclick = () => {
         const mount = state.traversal?.options.find(o => o.kind === state.traversal?.selected && o.owned);
         if (mount) {
@@ -4349,6 +4643,7 @@ function initSharedGear() {
         const mountManager = $("bagMountManager");
         if (mountManager.open) {
             setGearWeaponPicker(false);
+            setGearShop(false);
             if (storageManageOpen) {
                 storageManageOpen = false;
                 storageDropArmed = null;
@@ -4360,6 +4655,7 @@ function initSharedGear() {
         storageManageOpen = !storageManageOpen;
         if (storageManageOpen) {
             setGearWeaponPicker(false);
+            setGearShop(false);
             $("bagMountManager").open = false;
         }
         if (!storageManageOpen)
@@ -4375,7 +4671,22 @@ function initSharedGear() {
         if (!entry || entry.kind === "currency" || action.disabled)
             return;
         let cmd;
-        if (entry.kind === "weapon")
+        if (equipmentEntry(entry) && state.equipment) {
+            const slot = inventoryDetailSlot ? gearSlot(inventoryDetailSlot) : undefined;
+            if (!slot || !entry.instanceId)
+                return;
+            if (slot.instance_id === entry.instanceId) {
+                if (!slot.can_unequip)
+                    return;
+                cmd = { type: "unequip_gear", slot: slot.id };
+            }
+            else {
+                if (!slot.unlocked || !slot.compatible_instances.some(c => c.id === entry.instanceId && c.can_equip))
+                    return;
+                cmd = { type: "equip_gear", slot: slot.id, instance_id: entry.instanceId };
+            }
+        }
+        else if (entry.kind === "weapon")
             cmd = { type: "equip_weapon", weapon: equippedEntry(entry) ? "unarmed" : entry.id };
         else if (entry.category === "mount") {
             const o = state.traversal?.options.find(o => o.item_id === entry.id);
@@ -4419,7 +4730,7 @@ function initSharedGear() {
         if (!entry)
             return;
         let cmd;
-        if (entry.kind === "weapon") {
+        if (equipmentEntry(entry)) {
             if (!entry.instanceId || entry.instanceId === "equipment:starter-sword" || equippedEntry(entry))
                 return;
             cmd = { type: "drop_equipment", instance_id: entry.instanceId };

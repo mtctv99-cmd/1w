@@ -111,5 +111,117 @@
   "icon_key": "item-flying_sword",
   "weight_grams": 1500,
   "stack_limit": 1
+ },
+ {
+  "id": "wood_shield",
+  "name": "Mộc Thuẫn",
+  "kind": "equipment",
+  "icon_key": "item-wood_shield",
+  "weight_grams": 350,
+  "stack_limit": 1
+ },
+ {
+  "id": "cloth_shoe_left",
+  "name": "Bố Hài Trái",
+  "kind": "equipment",
+  "icon_key": "item-cloth_shoe_left",
+  "weight_grams": 120,
+  "stack_limit": 1
+ },
+ {
+  "id": "cloth_shoe_right",
+  "name": "Bố Hài Phải",
+  "kind": "equipment",
+  "icon_key": "item-cloth_shoe_right",
+  "weight_grams": 120,
+  "stack_limit": 1
+ },
+ {
+  "id": "cloth_robe",
+  "name": "Bố Y",
+  "kind": "equipment",
+  "icon_key": "item-cloth_robe",
+  "weight_grams": 300,
+  "stack_limit": 1
+ },
+ {
+  "id": "cloth_trousers",
+  "name": "Bố Khố",
+  "kind": "equipment",
+  "icon_key": "item-cloth_trousers",
+  "weight_grams": 220,
+  "stack_limit": 1
+ },
+ {
+  "id": "linen_inner_top",
+  "name": "Ma Lý Y",
+  "kind": "equipment",
+  "icon_key": "item-linen_inner_top",
+  "weight_grams": 110,
+  "stack_limit": 1
+ },
+ {
+  "id": "linen_inner_bottom",
+  "name": "Ma Lý Khố",
+  "kind": "equipment",
+  "icon_key": "item-linen_inner_bottom",
+  "weight_grams": 100,
+  "stack_limit": 1
+ },
+ {
+  "id": "cloth_belt",
+  "name": "Bố Đai",
+  "kind": "equipment",
+  "icon_key": "item-cloth_belt",
+  "weight_grams": 90,
+  "stack_limit": 1
+ },
+ {
+  "id": "copper_necklace",
+  "name": "Đồng Hạng Liên",
+  "kind": "equipment",
+  "icon_key": "item-copper_necklace",
+  "weight_grams": 45,
+  "stack_limit": 1
+ },
+ {
+  "id": "copper_ring",
+  "name": "Đồng Giới Chỉ",
+  "kind": "equipment",
+  "icon_key": "item-copper_ring",
+  "weight_grams": 20,
+  "stack_limit": 1
+ },
+ {
+  "id": "belt_jade",
+  "name": "Thanh Ngọc Bội",
+  "kind": "equipment",
+  "icon_key": "item-belt_jade",
+  "weight_grams": 65,
+  "stack_limit": 1
+ },
+ {
+  "id": "belt_gourd",
+  "name": "Tiểu Hồ Lô",
+  "kind": "equipment",
+  "icon_key": "item-belt_gourd",
+  "weight_grams": 95,
+  "stack_limit": 1
+ },
+ {
+  "id": "belt_talisman",
+  "name": "Hộ Thân Phù",
+  "kind": "equipment",
+  "icon_key": "item-belt_talisman",
+  "weight_grams": 15,
+  "stack_limit": 1
+ },
+ {
+  "id": "pet_rabbit",
+  "name": "Linh Thỏ · khế ước",
+  "kind": "equipment",
+  "icon_key": "item-pet_rabbit",
+  "weight_grams": 60,
+  "stack_limit": 1
  }
 ]

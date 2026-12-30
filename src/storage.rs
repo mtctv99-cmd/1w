@@ -1,7 +1,7 @@
 //! Storage artifacts, exact transfer, and authoritative carry-capacity DTO.
 //! Active artifact has an empty envelope. Flat inventory/unique gear remain
 //! the one ownership authority; a dropped artifact seals the moved payload.
-use super::{Game,Player,carry};
+use super::{Game,Player,carry,equipment_layout};
 use super::loot::{EquipmentInstance,LootPayload,StorageArtifact,StorageKind};
 use serde::{Deserialize,Serialize};
 use std::collections::BTreeMap;
@@ -38,7 +38,7 @@ pub struct StorageView {
     pub bonus_slots:u64,pub bonus_weight_grams:u64,
     pub slot_capacity:u64,pub weight_capacity_grams:u64,
     pub used_slots:u64,pub used_weight_grams:u64,pub overflow_slots:u64,pub overflow_weight_grams:u64,
-    pub active_equipment_id:Option<String>,pub slot_runs:Vec<carry::SlotRun>,
+    pub active_equipment_id:Option<String>,pub equipped_instance_ids:Vec<String>,pub slot_runs:Vec<carry::SlotRun>,
     pub action_checks:BTreeMap<String,String>,
     pub can_buy:bool,
     pub can_drop:bool,
@@ -47,7 +47,7 @@ pub struct StorageView {
     pub last_drop:Option<StorageLoss>,
 }
 pub(super) fn protected_gear(p:&Player,e:&EquipmentInstance)->bool{
-    e.id=="equipment:starter-sword" || carry::active_equipment_id(p)==Some(e.id.as_str())
+    e.id=="equipment:starter-sword" || equipment_layout::equipped(p,&e.id)
 }
 // Ordinary quest ingredients remain tradable; explicitly protected/unknown
 // legacy stacks are retained but not introduced by gameplay.
@@ -145,7 +145,7 @@ impl Game {
             capacity_revision:carry::CURRENT_INVENTORY_REVISION,base_slots:cap.base_slots,base_weight_grams:cap.base_weight_grams,cultivation_bonus_grams:cap.cultivation_bonus_grams,
             bonus_slots:cap.bonus_slots,bonus_weight_grams:cap.bonus_weight_grams,slot_capacity:cap.slots,weight_capacity_grams:cap.weight_grams,
             used_slots:used.slots,used_weight_grams:used.weight_grams,overflow_slots:used.slots.saturating_sub(cap.slots),overflow_weight_grams:used.weight_grams.saturating_sub(cap.weight_grams),
-            active_equipment_id:carry::active_equipment_id(&self.player).map(str::to_owned),slot_runs:carry::slot_runs(&self.player.inventory),
+            active_equipment_id:carry::active_equipment_id(&self.player).map(str::to_owned),equipped_instance_ids:self.player.gear_slots.values().cloned().collect(),slot_runs:carry::slot_runs(&self.player.inventory),
             action_checks:self.inventory_action_checks(),
             can_buy:self.near_storage_trader(),can_drop:self.player.alive&&self.player.active_mount().is_none()&&a.is_some_and(|a|!a.bound),
             offers:[StorageKind::Pouch,StorageKind::Ring,StorageKind::Space].into_iter().map(|k|{
