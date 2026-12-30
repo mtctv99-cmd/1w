@@ -153,3 +153,8 @@ All five actual avatar content panels reorganized into clear, flat Thủy Mặc 
 
 ### Alpha 0.22.3 — Approved avatar reference
 Live avatar tabs follow the selected ink-and-ivory reference, with original decorative pixel illustrations, real stat/skill/profession details, a four-column inventory and compact navigation. [Reference design & QA](docs/AVATAR_REFERENCE_0223.md).
+
+### Alpha 0.22.4 — Compact character equipment disclosure
+The inventory retains real equipped weapon shortcut and a 44px arrow to open/close current character and gear, without changing the grid, selected item, storage or shared gameplay panel. [Design and QA](docs/INVENTORY_EQUIPMENT_0224.md).
+
+The final 0.22.4 annotation revision also shrinks the inventory disclosure, places the real wallet in the item grid, opens a separate item detail popover and puts the real minimap title/clock/coordinates inside its full raster card. See [Inventory annotation revision](docs/INVENTORY_ANNOTATED_0224.md) and [Minimap full-bleed](docs/MINIMAP_OVERLAY_0224.md). The next capacity mechanic (10 real slots/5kg plus cultivation/treasure bonuses) is not faked in this UI-only release.

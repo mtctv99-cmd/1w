@@ -1,0 +1,237 @@
+{
+  "release": "Alpha 0.22.4 revised inventory and minimap",
+  "baseline_git": "5404391",
+  "status": "PASS",
+  "signed_by": "northwest_qa independent",
+  "P0": [],
+  "P1": [],
+  "candidate_hashes": {
+    "engine.wasm": "293b60b0326d5ba2913c78fb64c86fec7415cc39d2823a24637485c120ab5c56",
+    "game.js": "01d1e7a3c7534efc680158dfaf1c31158c5cace9f18f1f0ce901df66a5f1165a",
+    "style.css": "fe2bc4c89c718ee08fc98a798145ede713ea39006b55ec63e52daaec80bb3b8a",
+    "local-engine.js": "bb4f2e4e4e383da4b4390001da8712c8ae1a0093adccbbf1f530e706684fe5cd",
+    "index.html": "6cde477a44b01b5ce427eb24d5957e6056161aec634be983d1844893ec7112d0",
+    "combat-loot-ui.js": "36570b0cbceb7a2a869e3736a30b5e8f4b225db7e252d44658dceff9bbb2d918",
+    "minimap.js": "962fdaf1cb4dd9a42f94ac2fd44bb6a8acb3a323a7cc1341d032339f3897b54a"
+  },
+  "assets": {
+    "count": 293,
+    "all_bytes_unchanged_vs_0223": true
+  },
+  "previous_interim_report": {
+    "path": "1w-inventory0224-independent-qa/inventory0224-release-evidence.json",
+    "sha256": "fec601538468aaf1caf18270968596240994fac0ceba6df686ebead5c5464ccb",
+    "status": "superseded, not release approval"
+  },
+  "method": "Actual managed Chromium on root-mapped candidate. Separate QA wrapper pass-through fetch, Canvas draw, storage setItem, MutationObserver. Exact runtime except three verified isolated localStorage key literals. Genuine previous engine saves via actual compiled WASM, no mock. Touch-preview viewport, no physical smartphone. No official save edited or publish.",
+  "fixtures": {
+    "forge-progression.json": "87617afb6227c59db1ebfea0540c4228e132bc7eb844ca5669dd329bce7a8bea",
+    "ring-herbs.json": "194155f45150fcbd22a67249fb504582835a7a677c7d468a254e93ebc0681af4",
+    "nw-terrace.json": "89fd2c31dbf7d728c8aa1e354fd4f843d8ffe59b0773181094f5ea835c059bb5",
+    "horse-learned.json": "66b19745a5aef387eaf59a0fc57bb44bf13e3e22fff3d5bccefe7c7fa68b1592"
+  },
+  "final_layouts": [
+    {
+      "viewport": [
+        1597,
+        1222
+      ],
+      "card": [
+        1427,
+        14,
+        156,
+        104
+      ],
+      "panel": [
+        1183.75,
+        118,
+        399.25,
+        814.65625
+      ],
+      "row_h": 30,
+      "slots": 6,
+      "tile_wh": [
+        56.03125,
+        56.03125
+      ],
+      "popover": [
+        906.75,
+        169,
+        270,
+        117.59375
+      ],
+      "dock": "left",
+      "clock_gap_px": 2.65625,
+      "wallet": 10,
+      "body_client_scroll": [
+        381,
+        381
+      ]
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "card": [
+        1196,
+        14,
+        156,
+        104
+      ],
+      "panel": [
+        1010.5,
+        118,
+        341.5,
+        511.984375
+      ],
+      "row_h": 30,
+      "slots": 6,
+      "tile_wh": [
+        46.40625,
+        46.40625
+      ],
+      "popover": [
+        733.5,
+        169,
+        270,
+        117.59375
+      ],
+      "dock": "left",
+      "clock_gap_px": 2.65625,
+      "wallet": 10,
+      "body_client_scroll": [
+        324,
+        324
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        780
+      ],
+      "card": [
+        283,
+        7,
+        100,
+        66.65625
+      ],
+      "panel": [
+        7,
+        7,
+        376,
+        766
+      ],
+      "row_h": 44,
+      "slots": 5,
+      "tile_wh": [
+        65.59375,
+        65.59375
+      ],
+      "popover": [
+        60,
+        70,
+        270,
+        117.59375
+      ],
+      "dock": "overlay",
+      "clock_gap_px": 1.8125,
+      "wallet": 12,
+      "body_client_scroll": [
+        368,
+        368
+      ],
+      "appearance": "female_young_traveler"
+    },
+    {
+      "viewport": [
+        780,
+        390
+      ],
+      "card": [
+        665,
+        7,
+        108,
+        72
+      ],
+      "panel": [
+        233,
+        7,
+        540,
+        376
+      ],
+      "row_h": 44,
+      "slots": 7,
+      "tile_wh": [
+        64,
+        64
+      ],
+      "popover": [
+        368,
+        70,
+        270,
+        117.59375
+      ],
+      "dock": "overlay",
+      "clock_gap_px": 0.65625,
+      "wallet": 2,
+      "body_client_scroll": [
+        522,
+        522
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "card": [
+        213,
+        7,
+        100,
+        66.65625
+      ],
+      "panel": [
+        7,
+        7,
+        306,
+        554
+      ],
+      "row_h": 44,
+      "slots": 5,
+      "tile_wh": [
+        52.390625,
+        52.390625
+      ],
+      "popover": [
+        25,
+        70,
+        270,
+        117.59375
+      ],
+      "dock": "overlay",
+      "clock_gap_px": 1.8125,
+      "wallet": 4,
+      "body_client_scroll": [
+        298,
+        298
+      ]
+    }
+  ],
+  "findings_resolved": [
+    "Initial revised stylesheet 8776b159 had landscape tiles98.4px and coordinate overlay bottom overlapped clock top1.344px. Exact final CSSfe2bc4c8 lowered landscape to seven 64px square columns and positive measured clock gap on every viewport. All final 5 geometry and real actions re-run.",
+    "Initial earlier arrow-only revision report archived (superseded by user request)."
+  ],
+  "actual_checks": {
+    "minimap": "All 5 actual game viewports: card=canvas=frame rect, 100% fill, actual 192×128 backing, ratio1.5, title/clock/north inside, pointer-events none, default coords hidden. Desktop panel y118 = card.bottom. Coordinates actual opt-in/off leaves card/canvas/panel rect exact. Actual map opened all 5 via tap/click; final 320×568 actual visible title click opens overlay, previous identical JS desktop Enter opened. Real opt-in X500 Y234 persists reload then opt-out hides. NW title full text Thanh Khê Tây Bắc Lộ, scene marker [96,64] bounds [-2139.40,54.33,-1459.40,507.67] correct genuine x−1799.40 y281; town [96,56.47] at x908 y200. Actual source minimap.js unchanged; exact final manifest projection regression PASS64,432 checks, max seam step2.109px, all planes/8 facing/fixed680 span.",
+    "inventory_layout": "No standalone wallet/equipped/storage cards or bottom inspector/fake slots. Actual 6 entries fixture currency10, sword+blade+fan P1, ore5, pill1; official 8/24 capacity unchanged by wallet. Direct item tile opens sibling detail outside panel. 270px small PC left with7px gap, mobile safe overlay even320×568, no outer/camera/canvas/minimap geometry shifts or horizontal overflow. PC compact30px row; touch44px row, Close44×44, tiles52..65.61px portrait/64px landscape, actual actions46px. Wallet detail describes true wallet not capacity; hidden use/drop. Focus on close, escape closes and focus returns tile; mobile inert body while popover active, cleared on close or Skills switch. Gear session expansion retained across tab switch. 3/4/6 actual owned entries only, no filler.",
+    "live_currency": "Wallet title Linh thạch, quantities10/12/2/4 from real fixture; no engine command on view; filter currency exactly1 tile, nonexistent query empty meaningful text and reset; no pretend 10 slots/5kg future mechanics, uses true current storage units. Legacy true ring4/96.",
+    "gear": "Male actual swordsman.png idle src[32,0,32,40] to96×120 opaque4086, female young-walk.png idle src[0,0,32,40] opaque3195, no smoothing. Actual preset and cosmetic names Bạch y, Áo du hành nâu son, real weapon/mount/storage details; no fake independent boots/armor. Gear open/close with equipment/search kiem preserves selected Thanh Phong Kiếm and open left detail, filter/search, DOM mutation delta0, storage write delta0, actual commands delta0. Gear row remains compact and capacity button opens gear/storage. Current body scroll no reset by rebuilding; toggling only layout height may clamp existing scroll. Both male/female visuals inspected.",
+    "equip": "Actual final realm2 forge fixture x908 y200, direct sword popover unequip engine equip_weapon true→unarmed; equip true→sword. Previous identical JS full DTO confirmed inventory ore5/pill1, all three P1 weapons and stones10 unchanged. Actual Esc returns focus to selected tile.",
+    "mount": "Actual final landscape horse-learned prior purchased horse1/stones2, direct tile opens Khế Ước Ngựa, real equip_mount horse true, action becomes Đã chọn ngự hành, gear row actual Ngựa selected and 44px hit. Direct row detail opens; Skills switch disposes detail and clears inert. Prior identical JS DTO location500,234 unchanged.",
+    "storage_and_consumption": "At actual legacy ring fixture, capacity button4/96 opens Nhẫn trữ vật; arm drop confirm, collapse/reopen preserved guard/no commands, cancel. Currency category1 true tile, nonexistent filter empty/reset. Actual final mobile320 popover action and drop46px, use_item pill1→0, drop_item herb3→2; engine returns ok, wallet4 unchanged, ring retained, capacity2/96. Reload true saved state + coords retained, actual game pickup prompt herb on ground. No fake empty slots/no auto drop.",
+    "fonts_art": "293 assets exactly byte-identical to 0.22.3, engine unchanged, original 1W Viet and approved art retained. Actual visible accented names and map title. Existing 0.22.3 NFC/NFD font QA retained because bytes exact."
+  },
+  "projection_log_sha": "7960f1f7be719df1afb0c5afc8e58acee8b201e6a541f55ecb86dab379ea5988",
+  "limitations": "No physical touch device, no future 0.23 inventory weight/slots/profession mechanics claimed. Labels can ellipsize on narrow; full zone name accessible. No production deployment by QA."
+}

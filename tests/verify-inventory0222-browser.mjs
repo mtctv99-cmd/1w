@@ -22,28 +22,53 @@ try {
     const panel=await rect("#panel");
     assert.deepEqual(await rect("#game"),canvas);
     assert.equal(await p.locator("#bagDetail").isVisible(),false,"no automatic selection");
-    assert(await p.locator(".bag-wallet").isVisible(),"wallet visibly at top");
-    assert.match(await p.locator("#pStones").innerText(),/^\d+$/);
-    const wallet=await rect(".bag-wallet"),equipment=await rect(".bag-equipped"),grid=await rect("#inventoryGrid");
-    assert(wallet[1]<equipment[1]&&equipment[1]<grid[1],"wallet > equipped > bag");
+    assert.equal(await p.locator(".bag-wallet,#bagInspect").count(),0,"redundant standalone cards removed");
+    const wallet=p.locator('[data-inv-key="wallet:spirit_stone"]');
+    assert(await wallet.isVisible(),"actual wallet tile");
+    const live=await p.evaluate(async()=>await (await fetch("/api/state")).json());
+    assert.equal(await wallet.locator("em").innerText(),String(live.player.spirit_stones));
+    const equipment=await rect(".bag-equipped"),grid=await rect("#inventoryGrid");
+    assert(equipment[1]<grid[1],"compact disclosure before grid");
+    assert.equal(await p.locator("#equippedSlot").isVisible(),false,"standalone weapon card removed");
+    assert.equal(await p.locator("#storageManage").isVisible(),false,"standalone storage title removed");
     const list=p.locator("#inventoryGrid .bag-slot");
     const count=await list.count();assert(count>=1,"real starter inventory");
     assert.equal(await p.locator("#bagSlotCount").innerText(),`${count} mục`);
     assert.equal(await p.locator("#inventoryGrid .bag-slot .bag-item-name").count(),count);
     const columns=await p.locator("#inventoryGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
-    assert.equal(columns,4,"four inventory display columns");
-    assert.equal(await p.locator("#inventoryGrid .bag-display-cell").count(),Math.max(20,Math.ceil(count/4)*4)-count);
-    assert.equal(await p.locator("#inventoryGrid .bag-display-cell:not([aria-hidden=true])").count(),0);
+    if(touch && width>height) {
+      assert.ok(columns>=6,"compact landscape inventory columns");
+      const tile=await rect("#inventoryGrid .bag-slot:first-child");assert(tile[2]>=44&&tile[2]<=64.01,"landscape tiles stay 44–64px");
+    } else assert.equal(columns,touch?(width<=380?4:5):6,"compact actual inventory columns");
+    assert.equal(await p.locator("#inventoryGrid .bag-display-cell").count(),0,"no fake capacity slots");
     const overflow=await p.locator("#panelBody").evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
     assert(overflow.scroll<=overflow.client+1,"no horizontal overflow");
     if(touch){
-      for(const selector of ["#bagSearch","#bagFilters",".bag-slot","#storageManage","#bagInspectOpen"]){
+      for(const selector of ["#bagSearch","#bagFilters",".bag-slot","#bagGearToggle","#bagCapacityMini"]){
         const target=selector === ".bag-slot" ? "#inventoryGrid .bag-slot:first-child" : selector;
         if(!(await p.locator(target).isVisible()))continue;
         const r=await rect(target);
         assert(r[2]>=44&&r[3]>=44,selector+" touch target");
       }
     }
+    await wallet.click();
+    assert.equal(await p.locator("#bagDetailName").innerText(),"Linh thạch");
+    assert((await p.locator("#bagDetailQuantity").innerText()).includes(String(live.player.spirit_stones)));
+    assert.equal(await p.locator("#bagAction").isVisible(),false,"wallet has no use/equip");
+    assert.equal(await p.locator("#bagDrop").isVisible(),false,"wallet has no drop action");
+    assert.equal(await p.locator("#view > #bagDetail").count(),1,"detail outside scroll body");
+    const detail=await rect("#bagDetail"),dock=await p.locator("#bagDetail").getAttribute("data-dock");
+    assert(detail[0]>=0&&detail[1]>=0&&detail[0]+detail[2]<=width+1&&detail[1]+detail[3]<=height+1,"detail within viewport");
+    if(!touch)assert.equal(dock,"left");
+    if(dock==="left")assert(detail[0]+detail[2]<=panel[0],"left detail no panel overlap");
+    if(dock==="overlay")assert(await p.locator("#panelBody").evaluate(el=>el.inert),"safe overlay disables covered body");
+    assert.deepEqual(await rect("#panel"),panel);
+    assert.deepEqual(await rect("#game"),canvas);
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("#bagDetail").isVisible(),false,"Escape closes detail only");
+    assert(await p.locator("#panel").isVisible());
+    assert.equal(await p.locator("#panelBody").evaluate(el=>el.inert),false);
+    await p.locator("#bagGearToggle").click();
     const equipped=p.locator("#equippedSlot");
     if(await equipped.isVisible()){
       const name=await p.locator("#equippedName").innerText();
@@ -70,11 +95,9 @@ try {
       await p.locator("#storageCancel").click();
       assert.equal(await p.locator("#storageWarning").isVisible(),false,"cancel does not drop storage");
     }
+    await p.locator("#bagGearToggle").click();
     await list.first().click();
-    assert.equal(await p.locator("#bagDetail").isVisible(),false,"summary-only selection");
-    assert(await p.locator("#bagInspectOpen").isEnabled());
-    await p.locator("#bagInspectOpen").click();
-    assert(await p.locator("#bagDetail").isVisible());
+    assert(await p.locator("#bagDetail").isVisible(),"item detail opens immediately");
     assert((await p.locator("#bagDetailName").innerText()).trim());
     await p.locator("#bagDetailClose").click();
     await p.locator("#bagSearch").fill("zz-no-match-0222");
@@ -83,6 +106,10 @@ try {
     assert(await p.locator(".bag-empty").isVisible());
     await p.locator("#bagReset").click();
     assert.equal(await list.count(),count);
+    await wallet.click();
+    await p.locator("#skillBtn").click();
+    assert.equal(await p.locator("#bagDetail").count(),0,"tab switch disposes detail");
+    await p.locator("#inventoryBtn").click();
     await p.locator("#bagFilters").selectOption("material");
     await p.locator("#skillBtn").click();await p.locator("#inventoryBtn").click();
     assert.equal(await p.locator("#bagFilters").inputValue(),"all");

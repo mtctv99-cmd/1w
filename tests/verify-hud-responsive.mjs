@@ -84,6 +84,7 @@ try {
     assert.deepEqual(await geometry(),shared,'shared panel geometry across tabs');
     if(sel==='#inventoryBtn'){
       assert.equal(await p.locator('#bagDetail').isVisible(),false,'nothing auto-selected');
+      const gear=p.locator('#bagGearToggle');if(await gear.getAttribute('aria-expanded')==='false')await gear.click();
       const equipped=p.locator('#equippedSlot');
       if(await equipped.isVisible()){
         const name=await p.locator('#equippedName').innerText();
@@ -95,7 +96,7 @@ try {
         await p.locator('#bagDetailClose').click();
       }
       const first=p.locator('#inventoryGrid .bag-slot').first();assert(await first.isVisible());
-      await first.click();assert.equal(await p.locator('#bagDetail').isVisible(),false,'selection is summary only');assert(await p.locator('#bagInspectOpen').isEnabled());await p.locator('#bagInspectOpen').click();assert(await p.locator('#bagDetail').isVisible());assert((await p.locator('#bagDetailName').innerText()).trim());
+      await first.click();assert(await p.locator('#bagDetail').isVisible(),'selection opens separate detail immediately');assert((await p.locator('#bagDetailName').innerText()).trim());
       await p.locator('#bagDetailClose').click();assert.equal(await p.locator('#bagDetail').isVisible(),false);
       await p.locator('#bagSearch').fill('zz-no-match-zz');assert.equal(await p.locator('#inventoryGrid .bag-slot').count(),0);
       assert(await p.locator('#bagReset').isVisible());await p.locator('#bagReset').click();assert(await first.isVisible());
@@ -106,8 +107,11 @@ try {
   }
   if(desktop){
     const toggle=p.locator('[data-ui-setting="showMinimapCoordinates"]');
+    const originalMap=await bbox(p.locator('.map-sidebar .mini'));
     await toggle.click();await p.waitForTimeout(150);const mini=await bbox(p.locator('.map-sidebar .mini'));const changed=await bbox(p.locator('#panel'));
-    assert(Math.abs(changed.y-mini.y-mini.height)<1,'coordinate setting updates measured minimap alignment');
+    assert(Math.abs(changed.y-mini.y-mini.height)<1,'coordinate overlay preserves measured minimap alignment');
+    assert.deepEqual(mini,originalMap,'coordinate overlay must not resize card');
+    assert.deepEqual(await geometry(),shared,'coordinate overlay must not resize panel or canvas');
     await toggle.click();await p.waitForTimeout(150);assert.deepEqual(await geometry(),shared);
   }
   await shot(p,`${w}x${h}-settings`);

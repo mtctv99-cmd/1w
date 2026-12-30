@@ -44,3 +44,5 @@ Alpha 0.22.1 is an avatar-window UI-only revision; original 0.22 engine and prod
 Alpha 0.22.2 is a presentation-only content revision for all five avatar tabs. The exact previous engine, save key, assets and map are retained; the cache token advances. See docs/AVATAR_CONTENT_0222.md.
 
 Alpha 0.22.3 refines the approved five-tab reference with new original decorative UI art and live controls. The exact prior engine, save key, and world remain unchanged; cache tokens advance.
+
+Alpha 0.22.4 adds an inventory-only character/equipment disclosure. Original engine, save key, generated art, local Vietnamese fonts, map and gameplay remain unchanged; hosted cache token advances.

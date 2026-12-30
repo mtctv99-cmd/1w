@@ -28,7 +28,8 @@ try {
   assert(faces.length===6&&faces.every(f=>f.loaded&&f.nfc>0&&Math.abs(f.nfc-f.nfd)<1.5),JSON.stringify(faces));
   assert.match(await p.locator('body').evaluate(e=>getComputedStyle(e).fontFamily),/^["']?1W Viet Sans/);
   assert.match(await p.locator('#zoneMini').evaluate(e=>getComputedStyle(e).fontFamily),/^["']?1W Viet Sans/);
-  const mini=await p.locator('#zoneMini').evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,title:e.textContent,font:getComputedStyle(e).fontFamily}));
+  const mini=await p.locator('#zoneMini').evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,title:e.textContent,font:getComputedStyle(e).fontFamily,mapLabel:document.querySelector('#mini').getAttribute('aria-label'),mapTitle:document.querySelector('#mini').title}));
+  assert(mini.mapLabel.includes(mini.title)&&mini.mapTitle.includes(mini.title),'full Vietnamese zone name remains accessible');
   if(mini.title==='Thanh Khê Tây Bắc Lộ')assert(mini.scroll<=mini.client+1,'full minimap title fits');
   const geom=()=>p.locator('#panel').evaluate(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]});
   await p.locator('#avatarBtn').click();const base=await geom();
