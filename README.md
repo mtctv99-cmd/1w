@@ -1,4 +1,4 @@
-# 1W — Tu Tiên Sandbox | Alpha 0.3
+# 1W — Tu Tiên Sandbox | Alpha 0.4
 
 **Bản chơi thử cục bộ với hai khu vực liên thông.** Rust + Axum chịu trách nhiệm trạng thái nhân vật, di chuyển, va chạm, chiến đấu, kỹ năng, tu luyện, chế tạo và lưu dữ liệu. TypeScript + Canvas hiển thị game 2D pixel cổ điển. Chưa phải máy chủ MMO hoặc bản game hoàn chỉnh.
 
@@ -89,9 +89,15 @@ node tests/zone_e2e.mjs wasm
 
 Kiểm thử chạy binary Rust thật trên cổng riêng và lõi WASM thật. Không giả lập API hay dùng save người chơi. Bản web host hiện chạy đơn người chơi, không phải server MMO.
 
-## Alpha 0.3 — Thủy Mặc
+## Alpha 0.4 — Thủy Mặc
 
 - Làng an toàn được mở rộng thành 10 công trình, giữ nguyên tọa độ thế giới và cổng. NPC có lịch, thể lực và tự tìm đường thực tế (simulation Rust, không phải chatbot LLM).
 - Hành trang chọn vật phẩm, xem thông tin, dùng đan và trang bị vũ khí thật. Bốn loại vũ khí có cách tấn công riêng, hai kỹ năng mới, năm nghề có tiến trình luyện tập.
 - Giao diện Thủy Mặc dùng atlas ImageGen do chủ dự án chọn; xem docs/UI_STYLE_GUIDE.md v2.0. Desktop WASD; điện thoại joystick. Không có header/footer cố định.
 - Web online chạy cùng Rust qua WASM; tiến độ vẫn lưu cục bộ trong trình duyệt. Chưa có máy chủ multiplayer, kinh tế liên người chơi hoặc chat NPC bằng LLM.
+
+## Alpha 0.4 — làng, giao diện và nhiệm vụ NPC
+- Cảnh thật dùng texture cỏ/đá/nước và sprite bờ suối/thác nước ImageGen; không phải ảnh landing page. Va chạm, tọa độ cổng và tiến độ giữ nguyên.
+- HUD co gọn theo phản hồi, portrait mới, hành trang dock trên máy tính và bảng chồng trên mobile; có tìm kiếm và nhóm vật phẩm thật. Nhật ký dưới minimap, bật/tắt; Hướng dẫn & Nhiệm vụ mở khi cần. Đại bản đồ mở trong game, không mở tab khác.
+- Đòn kiếm thường có sprite vung kiếm 4 frame mới, theo hướng và thời gian đòn đánh thực của Rust. Các kỹ năng khác không đổi.
+- Hai việc NPC tùy chọn: Mộc Nhi nhờ 2 linh thảo, Châu Sơn nhờ 2 linh thiết. Nhận và trả gần NPC, trừ vật liệu và nhận thưởng đúng một lần, lưu tiến độ. Không cốt truyện bắt buộc.

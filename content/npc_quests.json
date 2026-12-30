@@ -1,0 +1,20 @@
+[
+  {
+    "id": "moc_nhi_thanh_linh_thao",
+    "npc_id": "town_moc_nhi",
+    "title": "Dược thảo cho Mộc Nhi",
+    "description": "Mộc Nhi cần hai nhánh Thanh Linh Thảo để phơi thuốc. Hái đủ rồi mang về cho cô.",
+    "required_item": "herb",
+    "required_count": 2,
+    "reward_stones": 8
+  },
+  {
+    "id": "chau_son_linh_thiet",
+    "npc_id": "town_chau_son",
+    "title": "Linh thiết cho Châu Sơn",
+    "description": "Châu Sơn đang sửa chốt cổng làng. Mang cho ông hai mẩu Linh Thiết.",
+    "required_item": "ore",
+    "required_count": 2,
+    "reward_stones": 10
+  }
+]

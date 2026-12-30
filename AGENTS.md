@@ -11,3 +11,5 @@ Do not use mocked APIs, fabricated state, placeholder gameplay, or mocked test r
 
 ## Latest UI decision (owner feedback)
 No full-width title header, no footer and no persistent controls-help line inside the playfield. Keep map/save controls compact next to the minimap; preserve WASD desktop and joystick mobile. Owner selected Thủy Mặc (C): graphite ink gray, thin neutral borders, subdued ivory and antique bronze accents; avoid thick ornate gold borders and disconnected cards. Follow approved concept in art/reference and UI_STYLE_GUIDE v2.0. New art must be generated/image-based.
+
+- Owner approved full demo reference in art/reference/approved-demo-20261230.png. Prefer map full-bleed and docked inventory; character HUD desktop max 280px by default. Map overlay in-game, journal toggle below minimap, help and voluntary NPC errands only; no storyline. Only sword basic swing VFX revised; do not add other skill effects without agreement.

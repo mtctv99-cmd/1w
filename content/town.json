@@ -134,10 +134,10 @@
       "kind": "stone"
     },
     {
-      "x": 355,
+      "x": 331,
       "y": 295,
-      "w": 318,
-      "h": 95,
+      "w": 341,
+      "h": 109,
       "kind": "plaza"
     },
     {
@@ -264,6 +264,97 @@
       "y": 508,
       "w": 24,
       "h": 82,
+      "kind": "dirt"
+    },
+    {
+      "x": 337,
+      "y": 283,
+      "w": 61,
+      "h": 45,
+      "kind": "plaza"
+    },
+    {
+      "x": 447,
+      "y": 279,
+      "w": 155,
+      "h": 54,
+      "kind": "plaza"
+    },
+    {
+      "x": 613,
+      "y": 282,
+      "w": 54,
+      "h": 46,
+      "kind": "plaza"
+    },
+    {
+      "x": 351,
+      "y": 390,
+      "w": 69,
+      "h": 35,
+      "kind": "plaza"
+    },
+    {
+      "x": 536,
+      "y": 390,
+      "w": 70,
+      "h": 26,
+      "kind": "plaza"
+    },
+    {
+      "x": 699,
+      "y": 305,
+      "w": 84,
+      "h": 58,
+      "kind": "plaza"
+    },
+    {
+      "x": 493,
+      "y": 467,
+      "w": 54,
+      "h": 35,
+      "kind": "plaza"
+    },
+    {
+      "x": 195,
+      "y": 187,
+      "w": 23,
+      "h": 86,
+      "kind": "dirt"
+    },
+    {
+      "x": 195,
+      "y": 293,
+      "w": 22,
+      "h": 55,
+      "kind": "dirt"
+    },
+    {
+      "x": 188,
+      "y": 342,
+      "w": 24,
+      "h": 57,
+      "kind": "dirt"
+    },
+    {
+      "x": 194,
+      "y": 392,
+      "w": 25,
+      "h": 63,
+      "kind": "dirt"
+    },
+    {
+      "x": 197,
+      "y": 442,
+      "w": 29,
+      "h": 79,
+      "kind": "dirt"
+    },
+    {
+      "x": 190,
+      "y": 514,
+      "w": 24,
+      "h": 32,
       "kind": "dirt"
     }
   ],
@@ -495,6 +586,114 @@
     [
       945,
       678
+    ],
+    [
+      51,
+      58
+    ],
+    [
+      69,
+      34
+    ],
+    [
+      36,
+      121
+    ],
+    [
+      73,
+      169
+    ],
+    [
+      67,
+      320
+    ],
+    [
+      71,
+      386
+    ],
+    [
+      57,
+      565
+    ],
+    [
+      74,
+      625
+    ],
+    [
+      194,
+      54
+    ],
+    [
+      195,
+      132
+    ],
+    [
+      207,
+      194
+    ],
+    [
+      214,
+      215
+    ],
+    [
+      211,
+      377
+    ],
+    [
+      209,
+      433
+    ],
+    [
+      315,
+      114
+    ],
+    [
+      365,
+      125
+    ],
+    [
+      408,
+      111
+    ],
+    [
+      541,
+      85
+    ],
+    [
+      565,
+      61
+    ],
+    [
+      637,
+      81
+    ],
+    [
+      654,
+      128
+    ],
+    [
+      798,
+      127
+    ],
+    [
+      925,
+      108
+    ],
+    [
+      955,
+      145
+    ],
+    [
+      993,
+      188
+    ],
+    [
+      981,
+      365
+    ],
+    [
+      974,
+      424
     ]
   ],
   "pois": [
@@ -598,8 +797,8 @@
     {
       "id": "well",
       "kind": "well",
-      "x": 583,
-      "y": 324,
+      "x": 573,
+      "y": 390,
       "radius": 12
     },
     {
@@ -717,7 +916,7 @@
   ],
   "design": {
     "status": "candidate_not_deployed",
-    "layout_revision": "vNext.1",
+    "layout_revision": "vNext.2",
     "predecessor": "alpha0.2",
     "macro_cluster": {
       "region_id": "trung_chau",
@@ -731,7 +930,8 @@
       "west_river": {
         "interpretation": "Nhánh suối địa phương thuộc lưu vực Thanh Khê, không phải điểm cắt tỷ lệ tuyệt đối của sông vĩ mô.",
         "flow": "north_to_south_towards_thien_ha",
-        "width": 84
+        "width": 84,
+        "fall_landmark": "Thác và đá nghệ thuật dựa trên dải đất đã bị chặn bởi suối; không đổi va chạm hay hai cầu."
       },
       "west_bank": "Vạt cây, thảo dược, đường bộ; đất trũng không dựng nhà.",
       "east_ridge": "Rìa đồi thấp, linh khoáng, đường sang Ngoại Vực."
@@ -752,10 +952,10 @@
         "id": "market",
         "name": "Chợ Thanh Khê",
         "bounds": [
-          355,
-          295,
-          673,
-          390
+          331,
+          282,
+          672,
+          416
         ],
         "role": "Quảng trường, giếng, giao thương; các ô quầy là dự trữ nội dung."
       },

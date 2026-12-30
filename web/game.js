@@ -5,6 +5,8 @@ const mini = $("mini"), mc = mini.getContext("2d");
 const portrait = $("portrait"), pc = portrait.getContext("2d");
 const bg = document.createElement("canvas"), bc = bg.getContext("2d");
 const miniBase = document.createElement("canvas"), mbc = miniBase.getContext("2d");
+const portraitArt = new Image();
+portraitArt.src = "assets/ui/thuy-mac/demo/portrait-van-du.png";
 const sprite = new Image();
 sprite.src = "assets/swordsman.png";
 const artAssets = {};
@@ -30,6 +32,7 @@ for (const n of [
     "mob-boar",
     "fx-linh-chan",
     "fx-phong-nhan",
+    "fx-sword-swing",
     "npc-sprites",
 ]) {
     const im = new Image();
@@ -108,8 +111,161 @@ function stonePath(c, b) {
         }
     }
 }
+// The village uses live terrain layers, not an assembled screenshot.
+// Alpha scenery is clipped to authored ground/river geometry; Rust still
+// owns all collision and the actual bridge openings.
+const townTerrainFiles = {
+    grass: "grass",
+    earth: "dirt",
+    stone: "cobble",
+    water: "water",
+    rock: "rock",
+    bank: "riverbank",
+    falls: "waterfall",
+};
+const townTerrain = {};
+const townTerrainLoaded = Promise.all(Object.entries(townTerrainFiles).map(([key, name]) => new Promise((resolve) => {
+    const art = new Image();
+    townTerrain[key] = art;
+    art.addEventListener("load", () => resolve(), { once: true });
+    art.addEventListener("error", () => resolve(), { once: true });
+    art.src = `assets/terrain/${name}.png`;
+})));
+const townTexturesReady = () => Object.values(townTerrain).every((im) => im.complete && im.naturalWidth > 0);
+townTerrainLoaded.then(() => {
+    if (world?.id === "thanh_khe_thon" && ready && !zoneLoading && townTexturesReady()) {
+        drawGround();
+        rebuildMiniBase();
+    }
+});
+function terrainPattern(c, key, size = 64) {
+    const im = townTerrain[key];
+    const pattern = c.createPattern(im, "repeat");
+    if (pattern)
+        pattern.setTransform(new DOMMatrix().scale(size / im.naturalWidth, size / im.naturalHeight));
+    return pattern;
+}
+function terrainFoot(c, key, x, y, w, mirror = false) {
+    const im = townTerrain[key];
+    const h = Math.round(w * im.naturalHeight / im.naturalWidth);
+    c.save();
+    c.translate(Math.round(x), Math.round(y));
+    if (mirror)
+        c.scale(-1, 1);
+    c.drawImage(im, -Math.round(w / 2), -h, w, h);
+    c.restore();
+}
+function groundMask(c, r, salt, pad = 0) {
+    // Combine many soft stepped outline segments into one Canvas clip mask; the
+    // actual stone/soil color and detail are generated repeating PNG textures.
+    const left = Math.round(r.x - pad), top = Math.round(r.y - pad);
+    const w = Math.round(r.w + pad * 2), h = Math.round(r.h + pad * 2);
+    const clipRadius = Math.min(9, Math.floor(Math.min(w, h) / 4));
+    for (let row = 0; row < h; row += 4) {
+        const taper = Math.max(0, clipRadius - Math.min(row, h - row - 1));
+        const step = Math.floor((top + row) / 4) + salt;
+        const sl = ((step * 7) & 3) - 1;
+        const sr = ((step * 11 + 3) & 3) - 1;
+        const l = left + taper + sl, r = left + w - taper - sr;
+        if (r > l)
+            c.rect(l, top + row, r - l, Math.min(4, h - row));
+    }
+}
+function texturedGround(c, texture, areas, pad = 0) {
+    if (!texture || !areas.length)
+        return;
+    c.save();
+    c.beginPath();
+    areas.forEach((area, i) => groundMask(c, area, i * 11, pad));
+    c.clip();
+    c.fillStyle = texture;
+    c.fillRect(0, 0, world.width, world.height);
+    c.restore();
+}
+function drawTexturedTown() {
+    const grass = terrainPattern(bc, "grass");
+    const earth = terrainPattern(bc, "earth", 48);
+    const stone = terrainPattern(bc, "stone");
+    const water = terrainPattern(bc, "water");
+    if (!grass || !earth || !stone || !water)
+        return;
+    bc.fillStyle = grass;
+    bc.fillRect(0, 0, world.width, world.height);
+    const paved = world.paths.filter((p) => p.kind !== "dirt");
+    const dirt = world.paths.filter((p) => p.kind === "dirt");
+    texturedGround(bc, earth, paved, 4);
+    texturedGround(bc, earth, dirt);
+    texturedGround(bc, stone, paved);
+    const { x, width, bridges } = world.river;
+    // Shore overlays stay close to the true river footprint. Draw over
+    // land/paths first, then restore the exact open surface at both bridges.
+    if (width > 0) {
+        bc.fillStyle = water;
+        bc.fillRect(x, 0, width, world.height);
+        bc.save();
+        bc.beginPath();
+        bc.rect(x - 5, 0, width + 10, world.height);
+        bc.clip();
+        const step = 34;
+        for (let y = -8; y <= world.height + step; y += step) {
+            if (bridges.some(([lo, hi]) => y > lo - 8 && y - 52 < hi + 9))
+                continue;
+            const offset = Math.floor(y / step) % 3;
+            terrainFoot(bc, "bank", x + offset, y, 26, true);
+            terrainFoot(bc, "bank", x + width - offset, y + 8, 26);
+        }
+        // The waterfall and its rock ledges are placed inside the collision
+        // river at the north head, away from both crossing lanes.
+        const middle = x + width / 2;
+        for (const [dx, y, w, mirror] of [
+            [-37, 111, 42, 0], [31, 125, 48, 1], [-32, 154, 46, 0],
+            [35, 172, 46, 1], [-33, 190, 37, 1], [28, 219, 33, 0],
+        ])
+            terrainFoot(bc, "rock", middle + dx, y, w, mirror === 1);
+        terrainFoot(bc, "falls", middle, 169, Math.min(width - 6, 79));
+        bc.restore();
+    }
+    for (const [start, end] of bridges) {
+        // The tile surface marks precisely the authoritative bridge lane.
+        const bridge = { x: x - 9, y: start, w: width + 18, h: end - start, kind: "stone" };
+        texturedGround(bc, earth, [bridge], 3);
+        texturedGround(bc, stone, [bridge]);
+        // Generated stone abutments on each outer corner, not inside the route.
+        for (const cx of [x - 4, x + width + 4]) {
+            terrainFoot(bc, "rock", cx, start + 3, 19, cx > x);
+            terrainFoot(bc, "rock", cx, end + 7, 19, cx < x);
+        }
+    }
+}
+function drawTownWaterMotion(c, t) {
+    const { x, width, bridges } = world.river;
+    if (width < 26 || !visibleBounds(x, 0, width, world.height, 0))
+        return;
+    const im = townTerrain.water;
+    const left = x + 12, flowWidth = Math.max(6, width - 24);
+    c.save();
+    c.globalAlpha = 0.32;
+    for (let row = Math.max(0, Math.floor(camY / 22)); row * 22 < camY + viewH; row++) {
+        const y = row * 22 + (Math.floor(t / 140 + row * 5) % 18);
+        if (y < 169 || y > world.height - 6 || bridges.some(([lo, hi]) => y >= lo - 6 && y <= hi + 6))
+            continue;
+        const xx = left + ((row * 7 + Math.floor(t / 490)) % (flowWidth - 8));
+        // Replay small true ripples sampled from the generated stream tile.
+        const tx = (row * 9) % Math.max(1, im.naturalWidth - 14);
+        const ty = (row * 13 + Math.floor(t / 210)) % Math.max(1, im.naturalHeight - 5);
+        c.drawImage(im, tx, ty, 14, 5, xx, y, 12, 4);
+    }
+    c.restore();
+}
 function drawGround() {
     const town = world.id === "thanh_khe_thon";
+    if (town && townTexturesReady()) {
+        bg.width = world.width;
+        bg.height = world.height;
+        bc.imageSmoothingEnabled = false;
+        drawTexturedTown();
+        return;
+    }
     // The same world always keeps the same terrain detail when revisited.
     rr = rng(town
         ? 1003
@@ -501,6 +657,9 @@ function drawFxFrame(c, id, frame, x, y, angle, size) {
     c.drawImage(art, clamp(Math.floor(frame), 0, 3) * tile, 0, tile, tile, -size / 2, -size / 2, size, size);
     c.restore();
 }
+// A Rust snapshot supplies the remaining lifetime. Advance the sword cel
+// locally between snapshots so the blade does not hold until the next poll.
+const swingSampleStart = new WeakMap();
 function effect(c, e) {
     const dx = e.tx - e.x, dy = e.ty - e.y, range = Math.hypot(dx, dy), angle = Math.atan2(dy, dx);
     c.save();
@@ -521,10 +680,27 @@ function effect(c, e) {
         const progress = 1 - clamp(e.ttl / 2, 0, 1), frame = Math.min(3, Math.floor(progress * 4));
         drawFxFrame(c, "fx-linh-chan", frame, e.x, e.y - 10, 0, 96);
     }
+    else if (e.kind === "strike") {
+        let sampleStart = swingSampleStart.get(e);
+        if (sampleStart === undefined) {
+            sampleStart = now;
+            swingSampleStart.set(e, sampleStart);
+        }
+        const ttl = e.ttl - (now - sampleStart) / 1000;
+        if (ttl > 0) {
+            const phase = 1 - clamp(ttl / 0.22, 0, 1);
+            const frame = phase < 0.2 ? 0 : phase < 0.42 ? 1 : phase < 0.73 ? 2 : 3;
+            const size = range * 1.26;
+            // Each cel shares a wrist pivot at (8,32) in a 64px cell. This offset
+            // keeps that pivot at the attack origin while the atlas rotates.
+            const offset = size * 0.375;
+            c.globalAlpha = clamp(ttl / 0.048, 0, 1);
+            drawFxFrame(c, "fx-sword-swing", frame, e.x + Math.cos(angle) * offset, e.y - 10 + Math.sin(angle) * offset, angle, size);
+        }
+    }
     else if ([
         "wind",
         "slash",
-        "strike",
         "blade_slash",
         "fan_wave",
         "seal_strike",
@@ -539,14 +715,13 @@ function effect(c, e) {
                 ? 0.35
                 : e.kind === "gather"
                     ? 0.55
-                    : e.kind === "strike" ||
-                        (e.kind === "blade_slash" && range < 60) ||
+                    : (e.kind === "blade_slash" && range < 60) ||
                         (e.kind === "fan_wave" && range < 100) ||
                         (e.kind === "seal_strike" && range < 120)
                         ? 0.22
                         : 0.32;
         const progress = 1 - clamp(e.ttl / total, 0, 1), frame = Math.min(3, Math.floor(progress * 4));
-        const travel = e.kind === "strike" || (e.kind === "blade_slash" && range < 60)
+        const travel = e.kind === "blade_slash" && range < 60
             ? Math.min(0.85, 0.25 + progress * 0.65)
             : progress;
         const size = e.kind === "blade_slash"
@@ -557,9 +732,7 @@ function effect(c, e) {
                     ? 46
                     : e.kind === "gather" || e.kind === "dodge"
                         ? 32
-                        : e.kind === "strike"
-                            ? 56
-                            : 80;
+                        : 80;
         if (e.kind === "dodge" || e.kind === "gather")
             c.globalAlpha = 0.68;
         drawFxFrame(c, "fx-phong-nhan", frame, e.x + dx * travel, e.y + dy * travel - 9, angle, size);
@@ -568,12 +741,23 @@ function effect(c, e) {
 }
 function resize() {
     let r = cv.getBoundingClientRect();
-    pxScale = r.width >= 1100 ? 2.3 : r.width >= 700 ? 2 : 1.5;
+    const town = world?.id === "thanh_khe_thon";
+    pxScale = r.width >= 1100 ? (town ? 1.8 : 2.3) : r.width >= 700 ? (town ? 1.7 : 2) : 1.5;
+    if (world)
+        pxScale = Math.max(pxScale, r.width / world.width, r.height / world.height);
     viewW = Math.max(240, Math.floor(r.width / pxScale));
     viewH = Math.max(170, Math.floor(r.height / pxScale));
     cv.width = viewW;
     cv.height = viewH;
     ctx.imageSmoothingEnabled = false;
+}
+function centerWorldCamera() {
+    // Wide town composition keeps the western shore in sight from the well;
+    // narrow touch viewports and the exterior retain centered tracking.
+    const panorama = world.id === "thanh_khe_thon" && viewW >= 510;
+    const xFocus = panorama ? clamp(450, viewW * .565, viewW * .77) : viewW * .5;
+    camX = clamp(shownX - xFocus, 0, Math.max(0, world.width - viewW));
+    camY = clamp(shownY - viewH * (panorama ? .60 : .5), 0, Math.max(0, world.height - viewH));
 }
 function visiblePoint(x, y, pad = 100) {
     return (x >= camX - pad &&
@@ -623,8 +807,7 @@ function render(t) {
             shownY += dy * blend;
         }
         const moving = Math.hypot(shownX - prevX, shownY - prevY) > 0.12;
-        camX = clamp(shownX - viewW / 2, 0, Math.max(0, world.width - viewW));
-        camY = clamp(shownY - viewH / 2, 0, Math.max(0, world.height - viewH));
+        centerWorldCamera();
         ctx.fillStyle = "#496b44";
         ctx.fillRect(0, 0, viewW, viewH);
         ctx.save();
@@ -634,17 +817,20 @@ function render(t) {
         if (sw && sh)
             ctx.drawImage(bg, sx, sy, sw, sh, sx, sy, sw, sh);
         const rx = world.river.x;
-        for (let yy = Math.floor(camY / 19) * 19; world.river.width > 24 &&
-            rx + world.river.width >= camX &&
-            rx <= camX + viewW &&
-            yy < camY + viewH; yy += 19) {
-            if (world.river.bridges.some((b) => yy >= b[0] - 4 && yy <= b[1] + 4))
-                continue;
-            const xx = rx +
-                12 +
-                ((yy * 7 + Math.floor(t / 220)) % Math.floor(world.river.width - 22));
-            fill(ctx, xx, yy + (Math.floor(t / 330) % 5), 9, 1, "#84c3c2");
-        }
+        if (world.id === "thanh_khe_thon" && townTexturesReady())
+            drawTownWaterMotion(ctx, t);
+        else
+            for (let yy = Math.floor(camY / 19) * 19; world.river.width > 24 &&
+                rx + world.river.width >= camX &&
+                rx <= camX + viewW &&
+                yy < camY + viewH; yy += 19) {
+                if (world.river.bridges.some((b) => yy >= b[0] - 4 && yy <= b[1] + 4))
+                    continue;
+                const xx = rx +
+                    12 +
+                    ((yy * 7 + Math.floor(t / 220)) % Math.floor(world.river.width - 22));
+                fill(ctx, xx, yy + (Math.floor(t / 330) % 5), 9, 1, "#84c3c2");
+            }
         // Render actors and world sprites in feet-Y order.
         let layers = [];
         world.buildings.forEach((b) => {
@@ -723,8 +909,13 @@ function render(t) {
         function clearLabel(x, y, text, color, size) {
             ctx.font = `bold ${size}px sans-serif`;
             const half = ctx.measureText(text).width / 2 + 3;
-            const box = { l: x - half, r: x + half, t: y - size * .65, b: y + size * .65 };
-            if (labelRects.some(o => box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t))
+            const box = {
+                l: x - half,
+                r: x + half,
+                t: y - size * 0.65,
+                b: y + size * 0.65,
+            };
+            if (labelRects.some((o) => box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t))
                 return;
             labelRects.push(box);
             label(ctx, x, y, text, color, size);
@@ -866,16 +1057,19 @@ const weaponCatalog = {
 };
 const itemCatalog = {
     herb: {
+        category: "material",
         name: "Thanh Linh Thảo",
         icon: "herb",
         description: "Linh dược tự nhiên, dùng để luyện Hồi Xuân Đan hoặc bán tại Trà Quán.",
     },
     ore: {
+        category: "material",
         name: "Linh Thiết Khoáng",
         icon: "ore",
         description: "Quặng linh thiết dùng chế tạo hoặc nâng phẩm vũ khí tại Luyện Khí Phường.",
     },
     pill: {
+        category: "consumable",
         name: "Hồi Xuân Đan",
         icon: "pill",
         description: "Hồi tối đa 40 sinh lực và 25 linh lực. Mỗi lần dùng tiêu hao một viên.",
@@ -1117,7 +1311,7 @@ function hud() {
         logId = last;
         const logs = $("logs");
         logs.replaceChildren();
-        for (const l of state.logs.slice(-4)) {
+        for (const l of state.logs.slice(-12)) {
             const li = document.createElement("li");
             li.className = l.kind === "item" ? "log-item" : l.kind;
             li.textContent = l.text;
@@ -1139,6 +1333,8 @@ function hud() {
         refreshInventory();
     if (panel === "craft")
         refreshCraft();
+    if (panel === "guide")
+        refreshGuideTasks();
 }
 function showToast(text) {
     const t = $("toast");
@@ -1151,10 +1347,11 @@ function updateWorldLabels() {
     const crumb = $("zoneCrumb");
     if (crumb)
         setText(crumb, world.name);
+    setText($("zoneBadge"), world.name);
     $("zoneMini").textContent = world.name;
     $("zoneMini").title = world.name;
-    mini.setAttribute("aria-label", `Bản đồ nhỏ · ${world.name}`);
-    document.title = `1W · ${world.name}`;
+    mini.setAttribute("aria-label", `Mở đại bản đồ · ${world.name}`);
+    document.title = `1W Alpha 0.4 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -1244,8 +1441,8 @@ async function setState(s) {
         latestTime = s.time;
         shownX = s.player.x;
         shownY = s.player.y;
-        camX = clamp(shownX - viewW / 2, 0, Math.max(0, world.width - viewW));
-        camY = clamp(shownY - viewH / 2, 0, Math.max(0, world.height - viewH));
+        resize();
+        centerWorldCamera();
         npcShown.clear();
         drawGround();
         rebuildMiniBase();
@@ -1274,6 +1471,10 @@ function send(cmd, silent = false) {
     const epoch = zoneEpoch;
     const next = commandTail.then(async () => {
         if (epoch !== zoneEpoch || zoneLoading)
+            return false;
+        // A map view only allows zero movement commands (also used to poll state).
+        if (worldMapDialog.open &&
+            (cmd.type !== "input" || cmd.dx !== 0 || cmd.dy !== 0))
             return false;
         try {
             const r = await fetch("/api/command", {
@@ -1320,10 +1521,12 @@ function setTouchAim(dx, dy) {
         touchAim.dy = dy / length;
     }
 }
-const inputVector = () => ({
-    dx: (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0) + joystick.dx,
-    dy: (keys.has("s") ? 1 : 0) - (keys.has("w") ? 1 : 0) + joystick.dy,
-});
+const inputVector = () => worldMapDialog.open
+    ? { dx: 0, dy: 0 }
+    : {
+        dx: (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0) + joystick.dx,
+        dy: (keys.has("s") ? 1 : 0) - (keys.has("w") ? 1 : 0) + joystick.dy,
+    };
 async function sendInput() {
     if (!ready || zoneLoading)
         return;
@@ -1388,8 +1591,16 @@ async function interact() {
         return;
     }
     if (nearby.kind === "npc") {
-        if (await send({ type: "talk_npc", npc_id: nearby.object.id }))
+        const npcId = nearby.object.id;
+        if (await send({ type: "talk_npc", npc_id: npcId })) {
             showToast(state.last_message);
+            if ((state.npc_quests ?? []).some(quest => quest.npc_id === npcId && quest.status !== "completed")) {
+                guideNpc = npcId;
+                if (panel !== "guide")
+                    openPanel("guide");
+                showGuideTasks(true);
+            }
+        }
         return;
     }
     const p = nearby.object;
@@ -1398,10 +1609,99 @@ async function interact() {
         openPanel("craft");
     await send({ type: "interact" });
 }
-function openMap() {
-    window.open("/world-map.html", "_blank", "noopener");
+const worldMapDialog = $("worldMapDialog");
+const worldMapFrame = $("worldMapFrame");
+let worldMapReturnFocus = null;
+function setMapExpanded(open) {
+    $("mapBtn").setAttribute("aria-expanded", String(open));
+    mini.setAttribute("aria-expanded", String(open));
 }
-let inventorySelected = "", inventorySignature = "", inventoryBusy = false;
+function openMap(trigger) {
+    if (worldMapDialog.open) {
+        worldMapDialog.close();
+        return;
+    }
+    if (!ready || zoneLoading)
+        return;
+    worldMapReturnFocus = trigger ?? document.activeElement;
+    keys.clear();
+    resetJoystick(undefined, false);
+    inputQueued = false;
+    worldMapDialog.showModal();
+    // Queue a stop after any movement already sent to the real game engine.
+    void send({ type: "input", dx: 0, dy: 0 }, true);
+    setMapExpanded(true);
+    $("worldMapClose").focus();
+    // Reuse the same frame so zoom and selection survive closing/reopening.
+    if (!worldMapFrame.hasAttribute("src"))
+        worldMapFrame.src = "./world-map.html";
+}
+function mapCloseKey(e) {
+    const k = e.key.toLowerCase();
+    const target = e.target;
+    const editing = typeof target?.closest === "function" &&
+        target.closest("input,textarea,select,[contenteditable]");
+    if (k !== "escape" &&
+        (k !== "m" || editing || e.repeat || e.ctrlKey || e.altKey || e.metaKey))
+        return;
+    e.preventDefault();
+    if (worldMapDialog.open)
+        worldMapDialog.close();
+}
+$("worldMapClose").onclick = () => worldMapDialog.close();
+worldMapDialog.addEventListener("close", () => {
+    if (worldMapDialog.open)
+        return;
+    setMapExpanded(false);
+    const target = worldMapReturnFocus;
+    worldMapReturnFocus = null;
+    (target?.isConnected && target !== document.body ? target : cv).focus();
+});
+// Events inside an iframe do not bubble to its parent; this is our own
+// same-origin atlas, so listen in the frame without changing its runtime data.
+worldMapFrame.addEventListener("load", () => {
+    const atlas = worldMapFrame.contentDocument;
+    if (!atlas?.getElementById("map"))
+        return;
+    atlas.addEventListener("keydown", mapCloseKey, true);
+    const nav = atlas.querySelector("header");
+    if (nav)
+        nav.style.display = "none";
+    // Remove the standalone title's height reservation, keeping responsive layout.
+    const atlasLayout = atlas.querySelector(".layout");
+    if (atlasLayout) {
+        const sizing = atlas.createElement("style");
+        sizing.textContent =
+            "@media (min-width:781px){.layout{height:100dvh;min-height:0}}";
+        atlas.head.append(sizing);
+    }
+});
+const bagFilters = [
+    ["all", "Tất cả"],
+    ["equipment", "Trang bị"],
+    ["material", "Nguyên liệu"],
+    ["consumable", "Tiêu hao"],
+];
+let inventorySelected = "", inventorySignature = "", inventoryBusy = false, inventoryFilter = "all", inventoryQuery = "";
+function bagSearchKey(value) {
+    return value
+        .toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .replace(/đ/g, "d")
+        .trim();
+}
+function visibleInventoryEntries(entries) {
+    const terms = bagSearchKey(inventoryQuery).split(/\s+/u).filter(Boolean);
+    return entries.filter((entry) => {
+        if (inventoryFilter !== "all" && entry.category !== inventoryFilter)
+            return false;
+        if (!terms.length)
+            return true;
+        const key = bagSearchKey(entry.name);
+        return terms.every((term) => key.includes(term));
+    });
+}
 let panelReturnFocus = null;
 function inventoryEntries() {
     const p = state.player;
@@ -1411,6 +1711,7 @@ function inventoryEntries() {
         key: `weapon:${id}`,
         id,
         kind: "weapon",
+        category: "equipment",
         name: weaponName(id),
         description: weaponCatalog[id]?.description || "Vũ khí sở hữu.",
         icon: weaponCatalog[id]?.icon,
@@ -1423,6 +1724,7 @@ function inventoryEntries() {
         key: `item:${id}`,
         id,
         kind: "item",
+        category: itemCatalog[id]?.category ?? "other",
         name: itemCatalog[id]?.name || id,
         description: itemCatalog[id]?.description || "Vật phẩm chưa có mô tả.",
         icon: itemCatalog[id]?.icon,
@@ -1432,8 +1734,8 @@ function inventoryEntries() {
 }
 function makeIcon(icon) {
     const c = document.createElement("canvas");
-    c.width = 38;
-    c.height = 38;
+    c.width = 56;
+    c.height = 56;
     c.dataset.icon = icon || "";
     c.hidden = !icon;
     c.setAttribute("aria-hidden", "true");
@@ -1444,6 +1746,7 @@ function inventoryButton(entry) {
     btn.type = "button";
     btn.className = "item bag-slot";
     btn.dataset.invKey = entry.key;
+    btn.title = entry.name;
     const badge = document.createElement("em");
     badge.textContent =
         entry.kind === "weapon" ? `P${entry.rank}` : `×${entry.quantity}`;
@@ -1458,9 +1761,11 @@ function inventoryButton(entry) {
     }
     btn.setAttribute("aria-label", `${entry.name}, ${entry.kind === "weapon" ? `phẩm ${entry.rank}` : `${entry.quantity} vật phẩm`}`);
     btn.addEventListener("click", (ev) => {
+        if (inventorySelected !== entry.key)
+            setText($("bagStatus"), "");
         inventorySelected = entry.key;
         refreshInventoryDetails();
-        if (ev.detail > 0 && matchMedia("(max-width: 420px)").matches)
+        if (ev.detail > 0 && matchMedia("(max-width: 600px)").matches)
             $("bagDetail").scrollIntoView({ block: "nearest" });
     });
     return btn;
@@ -1468,7 +1773,7 @@ function inventoryButton(entry) {
 function refreshInventoryDetails() {
     if (panel !== "inventory")
         return;
-    const entries = inventoryEntries(), entry = entries.find((e) => e.key === inventorySelected);
+    const entries = inventoryEntries(), entry = visibleInventoryEntries(entries).find((e) => e.key === inventorySelected);
     for (const b of $("inventoryGrid").querySelectorAll("button[data-inv-key]"))
         b.setAttribute("aria-pressed", String(b.dataset.invKey === inventorySelected));
     $("equippedSlot").setAttribute("aria-pressed", String(inventorySelected === `weapon:${state.player.equipped_weapon}`));
@@ -1479,7 +1784,9 @@ function refreshInventoryDetails() {
     if (!entry) {
         setText($("bagDetailName"), "Chưa chọn vật phẩm");
         setText($("bagDetailQuantity"), "");
-        setText($("bagDetailDescription"), "Chọn một ô trong túi để xem chi tiết.");
+        setText($("bagDetailDescription"), entries.length
+            ? "Thử đổi nhóm hoặc từ khóa tìm kiếm."
+            : "Chưa có vật phẩm trong túi.");
         icon.hidden = true;
         return;
     }
@@ -1507,13 +1814,15 @@ function refreshInventoryDetails() {
 function refreshInventory(force = false) {
     if (panel !== "inventory")
         return;
-    const p = state.player, entries = inventoryEntries();
+    const p = state.player, owned = inventoryEntries(), entries = visibleInventoryEntries(owned);
     const signature = JSON.stringify([
         p.equipped_weapon,
         p.inventory,
         p.weapons,
         p.weapon_xp,
         p.spirit_stones,
+        inventoryFilter,
+        inventoryQuery,
     ]);
     if (!force && signature === inventorySignature)
         return;
@@ -1539,38 +1848,58 @@ function refreshInventory(force = false) {
     if (!eqIcon.hidden)
         drawIcon(eqIcon.getContext("2d"), eqIcon.dataset.icon);
     $("equippedSlot").disabled = !ownedRank(p.equipped_weapon);
+    for (const b of $("bagFilters").querySelectorAll("[data-bag-filter]")) {
+        b.setAttribute("aria-pressed", String(b.dataset.bagFilter === inventoryFilter));
+    }
+    $("bagClearSearch").hidden = !inventoryQuery;
     grid.replaceChildren();
     for (const entry of entries)
         grid.append(inventoryButton(entry));
     if (!entries.length) {
         const empty = document.createElement("p");
-        empty.textContent = "Túi đồ đang trống.";
+        empty.className = "bag-empty";
+        empty.textContent = owned.length
+            ? "Không tìm thấy vật phẩm phù hợp."
+            : "Túi đồ đang trống.";
         grid.append(empty);
     }
-    setText($("bagSlotCount"), `${entries.length} loại vật phẩm`);
+    setText($("bagSlotCount"), inventoryFilter === "all" && !inventoryQuery.trim()
+        ? `${owned.length} loại vật phẩm`
+        : `Hiện ${entries.length} / ${owned.length} loại vật phẩm`);
     icons(grid);
     refreshInventoryDetails();
     if (previousKey) {
         const buttons = Array.from(grid.querySelectorAll("button[data-inv-key]"));
         (buttons.find((b) => b.dataset.invKey === previousKey) ||
             buttons[0] ||
-            $("equippedSlot")).focus();
+            $("bagSearch")).focus();
     }
 }
 function initInventory() {
     const body = $("panelBody");
     body.innerHTML = `<div class="inventory-content">
-    <section class="bag-equipped" aria-labelledby="bagEquippedHeading">
-      <h3 id="bagEquippedHeading">Vũ khí đang dùng</h3>
-      <button type="button" id="equippedSlot" class="equipped-slot" aria-pressed="false"><canvas id="equippedIcon" width="38" height="38" data-icon="" aria-hidden="true"></canvas><span><b id="equippedName"></b><small id="equippedRank"></small></span></button>
-    </section>
+    <div class="bag-browse">
+      <div id="bagFilters" class="bag-filters" role="group" aria-label="Nhóm vật phẩm">
+        ${bagFilters.map(([id, label]) => `<button type="button" data-bag-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("")}
+      </div>
+      <div class="bag-search-row">
+        <small id="bagSlotCount" role="status"></small>
+        <label class="sr-only" for="bagSearch">Tìm vật phẩm trong túi</label>
+        <input id="bagSearch" type="search" placeholder="Tìm vật phẩm…" autocomplete="off" maxlength="80" enterkeyhint="search">
+        <button type="button" id="bagClearSearch" aria-label="Xóa từ khóa" hidden>×</button>
+      </div>
+    </div>
     <div class="inventory-layout">
       <section class="bag-items" aria-labelledby="bagItemsHeading">
-        <div class="row"><h3 id="bagItemsHeading">Túi đồ</h3><small id="bagSlotCount"></small></div>
+        <h3 id="bagItemsHeading" class="sr-only">Túi đồ</h3>
         <div id="inventoryGrid" class="inventory-grid" role="group" aria-label="Vật phẩm sở hữu"></div>
+    <section class="bag-equipped" aria-labelledby="bagEquippedHeading">
+      <h3 id="bagEquippedHeading">Đang dùng</h3>
+      <button type="button" id="equippedSlot" class="equipped-slot" aria-pressed="false"><canvas id="equippedIcon" width="38" height="38" data-icon="" aria-hidden="true"></canvas><span><b id="equippedName"></b><small id="equippedRank"></small></span></button>
+    </section>
       </section>
       <section id="bagDetail" class="bag-detail" aria-labelledby="bagDetailName">
-        <canvas id="bagDetailIcon" width="38" height="38" aria-hidden="true"></canvas>
+        <canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
         <h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small>
         <p id="bagDetailDescription"></p><button type="button" id="bagAction" hidden></button>
         <p id="bagStatus" role="status" aria-live="polite"></p>
@@ -1579,14 +1908,50 @@ function initInventory() {
     <div class="bag-wallet"><img src="assets/ui/icon-stone.png" alt=""><span>Linh thạch</span><strong id="pStones"></strong></div>
   </div>`;
     inventorySignature = "";
+    inventoryFilter = "all";
+    inventoryQuery = "";
+    const search = $("bagSearch");
+    const setSearch = (query) => {
+        inventoryQuery = query;
+        setText($("bagStatus"), "");
+        refreshInventory();
+    };
+    search.addEventListener("input", () => setSearch(search.value));
+    search.addEventListener("keydown", (event) => {
+        // Empty Escape falls through to close the panel. Filled Escape clears search.
+        if (event.key === "Escape" && search.value) {
+            event.preventDefault();
+            event.stopPropagation();
+            search.value = "";
+            setSearch("");
+        }
+    });
+    $("bagClearSearch").addEventListener("click", () => {
+        search.value = "";
+        setSearch("");
+        search.focus();
+    });
+    for (const [id] of bagFilters) {
+        $("bagFilters")
+            .querySelector(`[data-bag-filter="${id}"]`)
+            .addEventListener("click", () => {
+            inventoryFilter = id;
+            setText($("bagStatus"), "");
+            refreshInventory();
+        });
+    }
     $("equippedSlot").addEventListener("click", () => {
+        inventoryFilter = "equipment";
+        search.value = "";
         inventorySelected = `weapon:${state.player.equipped_weapon}`;
-        refreshInventoryDetails();
+        setSearch("");
     });
     $("bagAction").addEventListener("click", async () => {
         if (inventoryBusy || panel !== "inventory")
             return;
-        const entry = inventoryEntries().find((x) => x.key === inventorySelected);
+        const action = $("bagAction");
+        const restoreFocus = document.activeElement === action;
+        const entry = visibleInventoryEntries(inventoryEntries()).find((x) => x.key === inventorySelected);
         if (!entry)
             return;
         let cmd;
@@ -1608,6 +1973,13 @@ function initInventory() {
             setText($("bagStatus"), ok
                 ? state.last_message || "Đã thực hiện."
                 : "Không thực hiện được. Xem thông báo game.");
+            // A consumed last item removes its action. Keep keyboard focus in the bag.
+            if (restoreFocus &&
+                (action.hidden || action.disabled) &&
+                (document.activeElement === document.body ||
+                    document.activeElement === action)) {
+                ($("inventoryGrid").querySelector('[aria-pressed="true"]') || $("bagSearch")).focus();
+            }
         }
     });
     $("inventoryGrid").addEventListener("keydown", (e) => {
@@ -1742,6 +2114,152 @@ function initCraft() {
     $("buyPill").onclick = () => void craftAction({ type: "trade", action: "buy_pill" });
     refreshCraft();
 }
+let guideNpc = "";
+let questStructure = "";
+let pendingQuest = "";
+function showGuideTasks(tasks) {
+    const controls = $("guideControls");
+    if (!controls)
+        return;
+    controls.hidden = tasks;
+    $("guideTasks").hidden = !tasks;
+    setAttr($("guideControlsBtn"), "aria-pressed", String(!tasks));
+    setAttr($("guideTasksBtn"), "aria-pressed", String(tasks));
+    if (tasks)
+        refreshGuideTasks();
+}
+function refreshGuideTasks() {
+    const list = $("guideQuestList");
+    if (!list || $("guideTasks").hidden)
+        return;
+    const quests = [...(state.npc_quests ?? [])];
+    const statusOrder = { accepted: 0, available: 1, completed: 2 };
+    quests.sort((a, b) => Number(b.npc_id === guideNpc) - Number(a.npc_id === guideNpc) ||
+        statusOrder[a.status] - statusOrder[b.status]);
+    const structure = JSON.stringify(quests.map(q => [q.id, q.status]));
+    if (questStructure !== structure) {
+        questStructure = structure;
+        list.replaceChildren();
+        for (const quest of quests) {
+            const card = document.createElement("li");
+            card.className = "guide-quest";
+            card.dataset.quest = quest.id;
+            const head = document.createElement("div");
+            head.className = "guide-quest-head";
+            const heading = document.createElement("h4");
+            heading.textContent = quest.title;
+            const status = document.createElement("b");
+            status.className = "guide-quest-status";
+            status.textContent = {
+                available: "Có thể nhận",
+                accepted: "Đang làm",
+                completed: "Hoàn thành",
+            }[quest.status];
+            head.append(heading, status);
+            const giver = document.createElement("p");
+            giver.className = "guide-quest-giver";
+            giver.textContent = `NPC: ${quest.npc_name}`;
+            const description = document.createElement("p");
+            description.textContent = quest.description;
+            const terms = document.createElement("p");
+            terms.className = "guide-quest-terms";
+            const progress = document.createElement("span");
+            progress.dataset.questProgress = "";
+            const reward = document.createElement("span");
+            reward.textContent = `${quest.status === "completed" ? "Đã nhận" : "Thưởng"}: ${quest.reward_stones} linh thạch`;
+            terms.append(progress, reward);
+            card.append(head, giver, description, terms);
+            if (quest.status !== "completed") {
+                const hint = document.createElement("p");
+                hint.dataset.questHint = "";
+                const action = document.createElement("button");
+                action.type = "button";
+                const accepting = quest.status === "available";
+                action.textContent = accepting ? "Nhận nhiệm vụ" : "Giao vật phẩm";
+                action.setAttribute("aria-label", `${action.textContent}: ${quest.title}`);
+                action.onclick = async () => {
+                    if (pendingQuest || action.disabled)
+                        return;
+                    pendingQuest = quest.id;
+                    refreshGuideTasks();
+                    try {
+                        if (await send({
+                            type: accepting ? "accept_quest" : "turn_in_quest",
+                            quest_id: quest.id,
+                        })) {
+                            showToast(state.last_message);
+                            const notice = $("guideQuestAnnouncement");
+                            if (notice)
+                                setText(notice, state.last_message);
+                        }
+                    }
+                    finally {
+                        pendingQuest = "";
+                        refreshGuideTasks();
+                    }
+                };
+                card.append(hint, action);
+            }
+            list.append(card);
+        }
+        $("guideQuestEmpty").hidden = quests.length > 0;
+    }
+    const cards = Array.from(list.querySelectorAll("[data-quest]"));
+    for (let i = 0; i < quests.length; i++) {
+        const q = quests[i], card = cards[i];
+        if (!card)
+            continue;
+        const item = q.required_item === "herb" ? "Thanh Linh Thảo" : "Linh Thiết";
+        setText(card.querySelector("[data-quest-progress]"), q.status === "completed"
+            ? `Đã giao ${q.required_count} ${item}`
+            : `${item}: ${Math.min(q.inventory_count, q.required_count)}/${q.required_count}`);
+        const action = card.querySelector("button");
+        const hint = card.querySelector("[data-quest-hint]");
+        if (!action || !hint)
+            continue;
+        action.disabled = !!pendingQuest ||
+            !(q.status === "available" ? q.can_accept : q.can_turn_in);
+        setText(hint, !state.player.alive
+            ? "Cần hồi sinh để tiếp tục."
+            : q.status === "accepted" && q.inventory_count < q.required_count
+                ? "Chưa đủ vật phẩm để giao."
+                : (q.status === "available" ? q.can_accept : q.can_turn_in)
+                    ? ""
+                    : `Đến gần ${q.npc_name} để ${q.status === "available" ? "nhận" : "trả"} nhiệm vụ.`);
+        hint.hidden = !hint.textContent;
+    }
+}
+function initGuide() {
+    $("panelBody").innerHTML = `
+    <div class="guide-tabs" role="group" aria-label="Nội dung trợ giúp">
+      <button id="guideControlsBtn" type="button" aria-controls="guideControls" aria-pressed="true">Hướng dẫn</button>
+      <button id="guideTasksBtn" type="button" aria-controls="guideTasks" aria-pressed="false">Nhiệm vụ</button>
+    </div>
+    <div id="guideControls">
+      <div class="section">
+        <h3>Điều khiển</h3>
+        <p><b>Máy tính:</b> WASD di chuyển, chuột trái đánh thường, F tương tác, Space né. Q, E, R, X dùng kỹ năng; T vận công, M mở bản đồ.</p>
+        <p><b>Điện thoại:</b> kéo cần di chuyển, nhấn nút tương tác hoặc kỹ năng. Mở Tu luyện để vận công; chạm minimap hoặc nút Bản đồ để xem Nhân Giới.</p>
+      </div>
+      <div class="section">
+        <h3>Chơi theo cách của bạn</h3>
+        <p><b>Tu luyện:</b> vận công để hấp thu linh khí; đánh quái không tăng tu vi. Linh Khê Đài và Tĩnh Mộc Đài giúp hấp thu nhanh hơn.</p>
+        <p><b>Thu thập và chế tạo:</b> đến gần dược liệu hoặc quặng rồi tương tác. Luyện đan tại Bách Thảo Đường, luyện khí tại Luyện Khí Phường, mua bán ở Trà Quán.</p>
+        <p><b>Vũ khí và kỹ năng:</b> đổi vũ khí trong Hành trang; đòn thường và Q thay đổi theo vũ khí. Mở Kỹ năng để học thêm chiêu bằng linh thạch.</p>
+        <p><b>Khám phá:</b> tương tác với cổng để đi khu khác. Dùng đại bản đồ để xem địa danh và vùng đã mở.</p>
+      </div>
+    </div>
+    <div id="guideTasks" class="section" hidden>
+      <h3>Nhiệm vụ từ NPC</h3>
+      <p>Nhận việc khi ở gần NPC. Hoàn thành tùy ý, không mở khóa cốt truyện.</p>
+      <p id="guideQuestEmpty">Hiện chưa có nhiệm vụ NPC.</p>
+      <ul id="guideQuestList" class="guide-task-list"></ul>
+      <p id="guideQuestAnnouncement" class="sr-only" role="status"></p>
+    </div>`;
+    questStructure = "";
+    $("guideControlsBtn").onclick = () => showGuideTasks(false);
+    $("guideTasksBtn").onclick = () => showGuideTasks(true);
+}
 function openPanel(which) {
     if (!ready || zoneLoading)
         return;
@@ -1753,6 +2271,7 @@ function openPanel(which) {
         panelReturnFocus = document.activeElement;
     panel = which;
     $("panel").dataset.panel = which;
+    $("view").dataset.openPanel = which;
     $("panel").hidden = false;
     $("panel").scrollTop = 0;
     for (const [id, kind] of Object.entries({
@@ -1760,6 +2279,7 @@ function openPanel(which) {
         cultBtn: "cult",
         skillBtn: "skill",
         craftBtn: "craft",
+        guideBtn: "guide",
     }))
         setAttr($(id), "aria-expanded", String(kind === which));
     let p = state.player, b = $("panelBody");
@@ -1786,6 +2306,10 @@ function openPanel(which) {
         $("panelTitle").textContent = "Nghề nghiệp & thương mại";
         initCraft();
     }
+    else if (which === "guide") {
+        $("panelTitle").textContent = "Hướng dẫn & Nhiệm vụ";
+        initGuide();
+    }
     icons(b);
     hud();
 }
@@ -1794,7 +2318,8 @@ function closePanel() {
     panel = "";
     $("panel").hidden = true;
     delete $("panel").dataset.panel;
-    for (const id of ["inventoryBtn", "cultBtn", "skillBtn", "craftBtn"])
+    delete $("view").dataset.openPanel;
+    for (const id of ["inventoryBtn", "cultBtn", "skillBtn", "craftBtn", "guideBtn"])
         setAttr($(id), "aria-expanded", "false");
     if (wasOpen && !zoneLoading) {
         (panelReturnFocus?.isConnected ? panelReturnFocus : cv).focus();
@@ -1802,6 +2327,10 @@ function closePanel() {
     panelReturnFocus = null;
 }
 window.addEventListener("keydown", (e) => {
+    if (worldMapDialog.open) {
+        mapCloseKey(e);
+        return;
+    }
     if (!ready || zoneLoading)
         return;
     const target = e.target;
@@ -1812,6 +2341,8 @@ window.addEventListener("keydown", (e) => {
         return;
     }
     if (target?.matches("input,textarea,select,[contenteditable=true]"))
+        return;
+    if (k === "m" && (e.ctrlKey || e.altKey || e.metaKey))
         return;
     if ((k === " " || k === "enter") && target?.closest("button"))
         return;
@@ -1902,14 +2433,14 @@ document.addEventListener("visibilitychange", () => {
     }
 });
 cv.addEventListener("pointermove", (e) => {
-    if (!ready || zoneLoading)
+    if (!ready || zoneLoading || worldMapDialog.open)
         return;
     let r = cv.getBoundingClientRect();
     mouse.x = ((e.clientX - r.left) * viewW) / r.width;
     mouse.y = ((e.clientY - r.top) * viewH) / r.height;
 });
 cv.addEventListener("pointerdown", (e) => {
-    if (!ready || zoneLoading)
+    if (!ready || zoneLoading || worldMapDialog.open)
         return;
     cv.focus();
     const r = cv.getBoundingClientRect();
@@ -1962,6 +2493,7 @@ function resetJoystick(pointer, notify = true) {
 joyBase.addEventListener("pointerdown", (e) => {
     if (!ready ||
         zoneLoading ||
+        worldMapDialog.open ||
         joystick.pointer !== null ||
         (e.pointerType === "mouse" && e.button !== 0))
         return;
@@ -1980,12 +2512,31 @@ joyBase.addEventListener("pointermove", (e) => {
 for (const ev of ["pointerup", "pointercancel", "lostpointercapture"])
     joyBase.addEventListener(ev, (e) => resetJoystick(e.pointerId));
 $("mobileInteract").onclick = () => interact();
-$("mapBtn").onclick = openMap;
-mini.onclick = openMap;
+$("mapBtn").onclick = () => openMap($("mapBtn"));
+mini.onclick = () => openMap(mini);
+mini.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!e.repeat)
+            openMap(mini);
+    }
+});
 $("inventoryBtn").onclick = () => openPanel("inventory");
 $("cultBtn").onclick = () => openPanel("cult");
 $("skillBtn").onclick = () => openPanel("skill");
 $("craftBtn").onclick = () => openPanel("craft");
+$("guideBtn").onclick = () => {
+    guideNpc = "";
+    openPanel("guide");
+};
+$("journalBtn").onclick = () => {
+    const journal = $("journal");
+    journal.hidden = !journal.hidden;
+    setAttr($("journalBtn"), "aria-expanded", String(!journal.hidden));
+    if (!journal.hidden)
+        $("logs").scrollTop = $("logs").scrollHeight;
+};
 $("closePanel").onclick = closePanel;
 $("saveBtn").onclick = async () => {
     if (await send({ type: "save" }))
@@ -2003,11 +2554,16 @@ async function boot() {
         new ResizeObserver(resize).observe(cv);
         pc.imageSmoothingEnabled = false;
         function face() {
-            pc.clearRect(0, 0, 48, 48);
-            if (sprite.naturalWidth)
-                pc.drawImage(sprite, 32, 0, 32, 40, 7, 0, 34, 42);
+            pc.clearRect(0, 0, portrait.width, portrait.height);
+            if (portraitArt.naturalWidth) {
+                pc.drawImage(portraitArt, 0, 0, portrait.width, portrait.height);
+            }
+            else if (sprite.naturalWidth) {
+                pc.drawImage(sprite, 32, 0, 32, 40, 8, 12, 80, 100);
+            }
         }
-        sprite.onload = face;
+        sprite.addEventListener("load", face);
+        portraitArt.addEventListener("load", face);
         face();
         cv.focus();
         requestAnimationFrame(render);

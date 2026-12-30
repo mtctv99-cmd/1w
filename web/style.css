@@ -987,3 +987,710 @@ button:not(.skill):not(.bag-slot):not(.menus button)[aria-pressed="true"] {
 .equipped-slot[aria-pressed="true"] small {
   color: #19191b;
 }
+
+/* Thủy Mặc inventory browsing: generated frame, button and slot surfaces;
+   no visual placeholders for slots that do not exist in the save. */
+.panel[data-panel="inventory"] {
+  width: clamp(390px, 34vw, 556px);
+}
+.panel[data-panel="inventory"] .panel-title {
+  padding-inline: 12px;
+}
+.bag-browse {
+  display: grid;
+  gap: 6px;
+}
+.bag-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+.bag-filters button {
+  min-width: 0;
+  min-height: 36px;
+  padding: 3px 1px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.bag-search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+#bagSearch {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  border: 4px solid transparent;
+  border-image: var(--button-art) 4 fill / 4px stretch;
+  background: var(--mid-ink);
+  background-clip: padding-box;
+  padding: 4px 8px;
+  color: var(--text);
+  font: inherit;
+}
+#bagSearch::-webkit-search-cancel-button {
+  display: none;
+}
+#bagSearch::placeholder {
+  color: var(--muted);
+}
+#bagSearch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#bagClearSearch {
+  width: 39px;
+  padding: 0;
+  font-size: 18px;
+}
+#bagSlotCount {
+  display: block;
+  font-size: 12px;
+  padding-inline: 2px;
+}
+.inventory-layout {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  min-height: 132px;
+  gap: 11px;
+}
+.bag-detail {
+  border: 4px solid transparent;
+  border-image: var(--panel-art) 4 fill / 4px stretch;
+  padding: 8px;
+}
+.bag-detail h3 {
+  font-size: 16px;
+}
+.bag-detail canvas {
+  width: 56px;
+  height: 56px;
+  margin-inline: auto;
+}
+.bag-slot small {
+  font-size: 11px;
+  line-height: 1.18;
+}
+.bag-slot .equipped-tag {
+  font-size: 9px;
+}
+.bag-empty {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 9px 3px;
+}
+.bag-wallet {
+  padding-top: 8px;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .panel[data-panel="inventory"] {
+    width: min(490px, calc(100% - var(--hud-left) - var(--hud-right)));
+  }
+  .bag-filters button,
+  #bagSearch,
+  #bagClearSearch {
+    min-height: 44px;
+  }
+  #bagSearch {
+    font-size: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .inventory-layout {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .bag-detail canvas {
+    width: 40px;
+    height: 40px;
+    margin: 0 8px 4px 0;
+  }
+}
+.panel[data-panel="inventory"],
+.panel[data-panel="inventory"] #panelBody,
+.panel[data-panel="inventory"] .inventory-content {
+  display: flex;
+  flex-direction: column;
+}
+.panel[data-panel="inventory"] .panel-title {
+  flex: 0 0 auto;
+}
+.panel[data-panel="inventory"] #panelBody {
+  flex: 1 0 auto;
+}
+.panel[data-panel="inventory"] .inventory-content {
+  flex: 1;
+}
+.bag-wallet {
+  margin-top: auto;
+}
+
+/* Approved Thủy Mặc demo: the world remains the main surface. Generated
+   graphite textures supply the frames; these rules only place and size them. */
+#view {
+  --inventory-w: clamp(390px, 35vw, 550px);
+  --play-cut: 0px;
+  --play-center: calc(50% - var(--play-cut) / 2);
+}
+#game {
+  width: calc(100% - var(--play-cut));
+}
+.vignette {
+  right: var(--play-cut);
+}
+.char {
+  width: 367px;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 5px;
+}
+.portrait {
+  width: 82px;
+  height: 94px;
+  place-items: end center;
+}
+.portrait canvas {
+  width: 79px;
+  height: 92px;
+}
+.charstats {
+  display: grid;
+  grid-template-columns: minmax(81px, 0.75fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 7px;
+}
+.character-name {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  margin: 0;
+}
+.character-name b {
+  font-size: 20px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.realm {
+  color: var(--accent);
+}
+#cultState {
+  margin-top: 2px;
+  line-height: 1.2;
+}
+.vital + .vital {
+  margin-top: 5px;
+}
+.vital {
+  grid-template-columns: 42px minmax(10px, 1fr) 44px;
+  gap: 3px;
+}
+.zone-badge {
+  position: absolute;
+  left: var(--play-center);
+  top: var(--hud-top);
+  transform: translateX(-50%);
+  padding: 4px 11px;
+  max-width: 175px;
+  text-align: center;
+  font:
+    14px/1.15 Georgia,
+    serif;
+  pointer-events: none;
+}
+#toast {
+  top: calc(var(--hud-top) + 45px);
+  max-width: min(490px, calc(100% - var(--play-cut) - 40px));
+}
+.action-belt,
+.context,
+.zone-loading,
+#toast {
+  left: var(--play-center);
+}
+.mini {
+  right: calc(var(--hud-right) + var(--play-cut));
+  width: 156px;
+}
+.mini-map::after {
+  border-width: 2px;
+  border-image-width: 2px;
+}
+.mini-north {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  right: 4px;
+  color: var(--text);
+  font:
+    9px/1 ui-monospace,
+    monospace;
+  text-shadow: 1px 1px #171918;
+  pointer-events: none;
+}
+.mini canvas {
+  filter: brightness(0.78) saturate(0.62);
+}
+.action-belt {
+  gap: 7px;
+}
+.skill canvas,
+.menus img {
+  width: 27px;
+  height: 27px;
+}
+.log {
+  display: none;
+}
+
+.panel[data-panel="inventory"] {
+  width: min(
+    var(--inventory-w),
+    calc(100% - var(--hud-left) - var(--hud-right))
+  );
+}
+.panel[data-panel="inventory"] .panel-title {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  justify-items: center;
+  padding: 4px 7px;
+}
+.panel[data-panel="inventory"] .panel-title h2 {
+  grid-column: 2;
+  font-size: 25px;
+  color: var(--accent);
+}
+.panel[data-panel="inventory"] .panel-title button {
+  grid-column: 3;
+}
+.inventory-content {
+  gap: 8px;
+}
+.bag-browse {
+  gap: 6px;
+}
+.bag-search-row {
+  align-items: center;
+}
+#bagSlotCount {
+  flex: 1 1 auto;
+  min-width: 95px;
+  line-height: 1.15;
+}
+#bagSearch {
+  flex: 0 1 51%;
+}
+.inventory-layout {
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.bag-items {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.inventory-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: 4px;
+}
+.bag-slot {
+  min-height: 60px;
+  padding: 4px 2px 12px;
+}
+.bag-slot[aria-pressed="true"] {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+.bag-slot em {
+  top: auto;
+  bottom: 4px;
+}
+.bag-slot small:not(.equipped-tag) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bag-slot .equipped-tag {
+  position: absolute;
+  bottom: 3px;
+  left: 4px;
+  font-size: 0;
+}
+.bag-slot .equipped-tag::before {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background-color: var(--qi);
+  content: "";
+}
+.bag-slot canvas {
+  width: clamp(29px, 3.3vw, 55px);
+  height: clamp(29px, 3.3vw, 55px);
+  object-fit: contain;
+}
+.bag-equipped {
+  margin-top: 2px;
+}
+.bag-equipped h3 {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font:
+    11px/1.2 system-ui,
+    sans-serif;
+}
+.bag-detail {
+  text-align: center;
+  padding: 10px 7px;
+  line-height: 1.25;
+}
+.bag-detail canvas {
+  width: min(92px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto 8px;
+  padding: 7px;
+}
+.bag-detail p {
+  text-align: left;
+}
+#bagAction:not(:disabled) {
+  border-image-source: var(--button-active-art);
+  color: #121313;
+}
+.bag-wallet {
+  padding: 4px 8px;
+  border: 4px solid transparent;
+  border-image: var(--panel-art) 4 fill / 4px stretch;
+}
+
+@media (min-width: 1120px) and (min-height: 600px) {
+  html:not([data-control="touch"]) #view[data-open-panel="inventory"] {
+    --play-cut: calc(var(--inventory-w) + var(--hud-right) + 8px);
+  }
+  html:not([data-control="touch"]) .panel[data-panel="inventory"] {
+    top: var(--hud-top);
+    bottom: var(--hud-bottom);
+  }
+}
+@media (max-width: 1500px) {
+  #view[data-open-panel="inventory"] .zone-badge {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .zone-badge {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .char {
+    width: min(242px, calc(100% - 121px));
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 4px;
+  }
+  .charstats {
+    display: block;
+  }
+  .portrait {
+    width: 45px;
+    height: 54px;
+  }
+  .portrait canvas {
+    width: 44px;
+    height: 52px;
+  }
+  .character-name {
+    display: flex;
+    margin-bottom: 4px;
+    align-items: baseline;
+  }
+  .character-name b {
+    font-size: 13px;
+  }
+  #cultState {
+    display: none;
+  }
+  .vital {
+    grid-template-columns: 34px minmax(5px, 1fr) 39px;
+    gap: 2px;
+  }
+  .vital + .vital {
+    margin-top: 3px;
+  }
+  .mini {
+    width: 104px;
+  }
+  .skill canvas,
+  .menus img {
+    width: 23px;
+    height: 23px;
+  }
+  #toast {
+    top: calc(var(--hud-top) + 147px);
+  }
+}
+@media (max-width: 600px) {
+  .inventory-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bag-slot canvas {
+    width: 41px;
+    height: 41px;
+  }
+  .bag-detail {
+    text-align: left;
+    scroll-margin-top: 65px;
+  }
+  .bag-detail canvas {
+    float: left;
+    width: 57px;
+    height: 57px;
+    margin: 0 8px 4px 0;
+    padding: 3px;
+  }
+  #bagAction {
+    display: block;
+    clear: both;
+  }
+}
+html[data-control="touch"] .panel[data-panel="inventory"] .panel-title {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+@media (orientation: landscape) and (max-height: 525px) {
+  #toast {
+    top: var(--hud-top);
+    max-width: 40%;
+  }
+}
+
+/* In-game atlas only: reuse Thủy Mặc surfaces and a native modal top layer. */
+.world-map-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1220px, calc(100vw - 32px));
+  height: calc(100dvh - 32px);
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  border: 4px solid transparent;
+  border-image: var(--panel-art) 4 fill / 4px stretch;
+  background: var(--ink);
+  color: var(--text);
+  overflow: hidden;
+}
+.world-map-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.world-map-dialog::backdrop {
+  background: rgb(13 14 14 / 72%);
+}
+.world-map-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px;
+}
+.world-map-dialog-top h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+#worldMapClose {
+  min-height: 44px;
+  white-space: nowrap;
+}
+#worldMapFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--ink);
+}
+#mini:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (max-width: 740px), (max-height: 480px) {
+  .world-map-dialog {
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}
+
+/* Journey controls follow the minimap, including while inventory is docked. */
+.map-sidebar {
+  position: absolute;
+  top: var(--hud-top);
+  right: calc(var(--hud-right) + var(--play-cut));
+  width: 156px;
+}
+.map-sidebar .mini {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 100%;
+}
+.map-sidebar-actions,
+.guide-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+.map-sidebar-actions button,
+.guide-tabs button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.map-sidebar-actions button {
+  padding: 2px 1px;
+  min-height: 29px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.map-sidebar .log:not([hidden]) {
+  display: block;
+  position: relative;
+  inset: auto;
+  width: min(226px, 62vw);
+  margin: 5px 0 0 auto;
+  margin-left: min(0px, calc(156px - min(226px, 62vw)));
+  pointer-events: auto;
+}
+.map-sidebar .log h2 {
+  font: bold 13px Georgia, serif;
+  margin: 0;
+}
+.map-sidebar .log ul {
+  max-height: clamp(40px, 17vh, 112px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.guide-tabs {
+  margin: 0 0 8px;
+}
+.guide-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide-task-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+}
+.guide-task-list li + li {
+  border-top: 1px solid var(--line);
+}
+.guide-task-list li p {
+  margin: 2px 0 0;
+}
+.guide-task-list li span {
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+.guide-task-list li .guide-task-done {
+  color: #bbd0bb;
+}
+html[data-control="touch"] .map-sidebar-actions button,
+html[data-control="touch"] .guide-tabs button {
+  min-height: 44px;
+}
+@media (max-width: 740px) {
+  .map-sidebar {
+    width: 104px;
+  }
+  .map-sidebar-actions button {
+    font-size: 10px;
+  }
+  .map-sidebar .log:not([hidden]) {
+    margin-left: min(0px, calc(104px - min(226px, 62vw)));
+  }
+}
+
+.map-sidebar {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--hud-top) - var(--hud-bottom) - var(--belt-height) - 9px);
+}
+.map-sidebar .mini,
+.map-sidebar-actions {
+  flex: none;
+}
+.map-sidebar .log:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+  min-height: 0;
+  overflow: hidden;
+}
+.map-sidebar .log h2 { flex: none; }
+.map-sidebar .log ul { min-height: 0; }
+.guide-task-list .guide-quest {
+  display: block;
+}
+.guide-quest h4 {
+  margin: 0;
+  color: var(--text);
+}
+.guide-quest-head,
+.guide-quest-terms {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.guide-quest-status,
+.guide-quest-giver,
+[data-quest-hint] {
+  color: var(--muted);
+  font-size: 11px;
+}
+.guide-quest button {
+  margin-top: 5px;
+}
+@media (orientation: landscape) and (max-height: 410px) {
+  html[data-control="touch"] .map-sidebar .mini canvas {
+    max-height: 51px;
+    width: auto;
+    margin: 0 auto;
+  }
+  html[data-control="touch"] .map-sidebar .mini-map::after {
+    display: none;
+  }
+}
+
+/* Owner requested the character card smaller: keep readable numbers,
+   generated portrait and four live stats in a compact 280px desktop group. */
+@media (min-width: 741px) {
+  .char { width: 280px; grid-template-columns: 57px minmax(0, 1fr); padding: 4px; gap: 6px; }
+  .portrait { width: 57px; height: 69px; }
+  .portrait canvas { width: 55px; height: 67px; }
+  .charstats { grid-template-columns: minmax(54px, .77fr) minmax(0, 1.65fr); gap: 5px; }
+  .character-name { gap: 2px; }
+  .character-name b { font-size: 15px; line-height: 1.15; }
+  .character-name .realm, #cultState { font-size: 10px; }
+  .vital { grid-template-columns: 36px minmax(8px, 1fr) 39px; gap: 2px; }
+  .vital + .vital { margin-top: 3px; }
+  .vital-label, .vital-amount { font-size: 10px; line-height: 1.2; }
+}

@@ -56,3 +56,16 @@ Backend hiện một phiên người chơi local, game simulation 20Hz; client g
 - Mobile mô phỏng 390×780 dùng joystick Thủy Mặc mới: giữ phải 1000ms (731,359)→(823,359), nhả position giữ nguyên khi mở hành trang. Nút Đóng thấy và chạy, item/chi tiết đúng dữ liệu, joystick và cụm 7 kỹ năng/menu không chồng lên nhau. Desktop ẩn joystick.
 - Đại bản đồ dùng cùng skin, giữ dữ liệu chuẩn và họa tiết ImageGen; 11760 phép đổi tọa độ xác thực, trình duyệt chọn Ngoại Vực định vị 1200% tại X6360/Y4100. 
 - Chưa test trên Android/iOS vật lý hoặc multiplayer. Giới hạn NPC: mô phỏng tự hành theo lịch, năng lượng và pathfinding, không phải LLM.
+
+
+## Alpha 0.4 — theo ảnh duyệt của chủ dự án
+- Cảnh làng thật: 4 texture generated (cỏ, đất, đá, nước) và 3 sprite địa hình (đá, bờ, thác). Tinh chỉnh hình dáng đường/làng, 10 công trình cũ, tọa độ POI/cổng/spawn/đại bản đồ không đổi. Lõi Rust kiểm tra va chạm; không dùng ảnh nền toàn màn hình thay thế gameplay.
+- UI: ảnh portrait riêng, biểu tượng menu mới, HUD nhân vật giảm desktop 367→280px theo phản hồi; túi đồ dock khi desktop, thu gọn mobile; 4 nhóm lọc và tìm không dấu, chỉ hiện item/số lượng thật. Nhật ký dưới minimap có nút ẩn/hiện; Trợ giúp gồm điều khiển và nhiệm vụ NPC. Không có cốt truyện bắt buộc.
+- Map: lazy iframe mở trong dialog trò chơi, M/minimap/nút Bản đồ; đóng và giữ vị trí. Nhà nước bản đồ canonical 12000×8000 không đổi. 
+- VFX: đòn kiếm thường dùng PNG ImageGen 4 cel, xoay theo hướng đánh, thời gian sống Rust 0.22s và tầm 48, tốn 4 linh lực; kỹ năng khác giữ nguyên.
+- Hai optional NPC quests do Mộc Nhi/Châu Sơn thực hiện; điều kiện đứng gần NPC thật, trừ đúng 2 vật liệu thật và +8/+10 linh thạch một lần, persistence save cũ.
+### Kiểm thử thực tế
+- Native Rust 19/19 cho phiên bản có nhiệm vụ; kiểm thử Axum thật đầy đủ giao/nhận Mộc Nhi, từ chối khi xa/thiếu item, thu vật liệu, thưởng một lần và process restart. Compiled WASM E2E cả 2 nhiệm vụ, save từ WASM cũ, trạng thái qua zone/reload và từ chối duplicate. Các suite zone, combat, village, NPC và legacy trên terrain build cũng đạt.
+- Browser thực WASM: mở và đóng nhật ký dưới minimap; bảng Trợ giúp hiển thị 2 nhiệm vụ thật và nút nhận vô hiệu khi xa. Map mở trong cùng tab, zoom 100→140%, định vị Ngoại Vực 1200% (X6360,Y4100), đóng giữ (519,359). Đòn kiếm thường thực tế tiêu 4 linh lực; asset riêng 4 frame kiểm tra alpha, test Rust xác nhận sát thương 15/tu vi không đổi. Desktop HUD thu 280px quan sát được.
+- Mobile mô phỏng 390×780: joystick, menu không chồng vùng; nhật ký bật/tắt; map phủ tràn màn hình, nút đóng rõ, đóng giữ (519,359), di chuyển joystick 650ms → (579,359). Không dùng mock API; file QA riêng và key lưu riêng, không đóng gói vào bản live.
+- Chưa kiểm thử Android/iOS vật lý, multiplayer/LLM NPC, chưa có hệ thống nhiệm vụ đa bước, chưa tạo animation thân nhân vật vung kiếm riêng. 

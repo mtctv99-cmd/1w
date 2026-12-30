@@ -9,3 +9,6 @@
 !.env.example
 *.pem
 *.key
+
+*.orig
+*.rej

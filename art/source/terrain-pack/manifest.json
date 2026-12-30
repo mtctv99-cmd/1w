@@ -1,0 +1,170 @@
+{
+  "source_method": "OpenAI built-in ImageGen, direct original RGBA source for props; resolution and seams normalized for engine use",
+  "atlases": [
+    {
+      "file": "source/terrain-texture-atlas.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "role": "four ground texture swatches"
+    },
+    {
+      "file": "source/terrain-prop-atlas.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "role": "three isolated transparent terrain props"
+    }
+  ],
+  "runtime_root": "assets/",
+  "assets": [
+    {
+      "id": "grass",
+      "file": "grass.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        46,
+        46,
+        581,
+        581
+      ],
+      "sha256": "b2cae8fc9c78e77243631c08fee7d0b821131748ac085aebccd1676a8c2e6ec7",
+      "rendering": "nearest-neighbor",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64
+    },
+    {
+      "id": "dirt",
+      "file": "dirt.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        673,
+        46,
+        1208,
+        581
+      ],
+      "sha256": "6e61fcaee4b6b2e112548a2682218fb3123d534e7884c683e3eb5814168d665f",
+      "rendering": "nearest-neighbor",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64
+    },
+    {
+      "id": "cobble",
+      "file": "cobble.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        46,
+        673,
+        581,
+        1208
+      ],
+      "sha256": "e16f6c44930cd3e2c1ee0469a21eef15270b8262e24c6d93abdfa5b7448440af",
+      "rendering": "nearest-neighbor",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64
+    },
+    {
+      "id": "water",
+      "file": "water.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGB",
+      "source": "source/terrain-texture-atlas.png",
+      "source_rect_xyxy": [
+        673,
+        673,
+        1208,
+        1208
+      ],
+      "sha256": "481ef066dd74c223e73d818be2aa82828874ae3788fb5c13e47095e738db9273",
+      "rendering": "nearest-neighbor",
+      "type": "repeating-ground",
+      "tileable_x": true,
+      "tileable_y": true,
+      "world_repeat_px": 64
+    },
+    {
+      "id": "rock",
+      "file": "rock.png",
+      "width": 48,
+      "height": 36,
+      "mode": "RGBA",
+      "source": "source/terrain-prop-atlas.png",
+      "source_rect_xyxy": [
+        129,
+        238,
+        598,
+        550
+      ],
+      "sha256": "6a16395c3fb567d561b0a1937dc0f794a81dc9de7a31c470f8e109224386496d",
+      "rendering": "nearest-neighbor",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        24,
+        35
+      ],
+      "opaque_coverage": 0.567
+    },
+    {
+      "id": "riverbank",
+      "file": "riverbank.png",
+      "width": 40,
+      "height": 64,
+      "mode": "RGBA",
+      "source": "source/terrain-prop-atlas.png",
+      "source_rect_xyxy": [
+        894,
+        49,
+        1252,
+        651
+      ],
+      "sha256": "5d57a14a293abd53aadea8a2b78ae7d72e0fa3d09af27e87f34ecd48f4804af8",
+      "rendering": "nearest-neighbor",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        20,
+        63
+      ],
+      "opaque_coverage": 0.589
+    },
+    {
+      "id": "waterfall",
+      "file": "waterfall.png",
+      "width": 72,
+      "height": 96,
+      "mode": "RGBA",
+      "source": "source/terrain-prop-atlas.png",
+      "source_rect_xyxy": [
+        1560,
+        44,
+        2064,
+        676
+      ],
+      "sha256": "35e5eedc579d57e8ccd3a900f20b47ef64cbcb4cd4879434c2b6f82a175593f8",
+      "rendering": "nearest-neighbor",
+      "type": "transparent-prop",
+      "anchor_xy": [
+        36,
+        95
+      ],
+      "opaque_coverage": 0.64
+    }
+  ]
+}

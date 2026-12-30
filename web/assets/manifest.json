@@ -249,6 +249,20 @@
       "frames": 4,
       "direction": "right",
       "purpose": "directional projected art, actual effect direction/range/TTL"
+    },
+    {
+      "file": "fx-sword-swing.png",
+      "width": 256,
+      "height": 64,
+      "alpha": true,
+      "source": "ImageGen; art/source/sword-swing-source.png, normalized by art/make_sword_swing.py",
+      "frames": 4,
+      "frame_size": [
+        64,
+        64
+      ],
+      "anchor": "wrist pivot 8,32 per cel; +X is attack direction",
+      "collision": "none; uses existing authoritative Rust strike event"
     }
   ]
 }

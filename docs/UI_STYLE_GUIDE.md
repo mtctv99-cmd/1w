@@ -1,6 +1,6 @@
 # 1W — UI Style Guide · Thủy Mặc
 
-**Version:** 2.0 · 30/12/2026  
+**Version:** 2.1 · 30/12/2026  
 **Trạng thái:** chủ dự án chọn phương án C (Thủy Mặc, xám mực, ít màu); thay thế Jade Lacquer v1.x.  
 **Tham chiếu duyệt:** `art/reference/thuy-mac-approved.png` (concept AI, không phải screenshot runtime). Ưu tiên phản hồi mới nhất: bỏ viền vàng dày, họa tiết rườm rà, chữ và thanh trang trí chiếm không gian.
 
@@ -41,3 +41,8 @@
 Mọi thay đổi phong cách lớn phải được chủ dự án duyệt trước khi trở thành chuẩn.
 
 **Asset dimensions:** panel 144×128 (4 px slice); slots 64×64; map frame 96×96 (4 px slice); buttons 96×30 (4 px slice); meter 128×14 (4 px slice); ink-paper 160×76. Joystick generated 112/56 px. Asset manifest includes SHA-256, source crop and format.
+
+## Điều chỉnh đã duyệt (Alpha 0.4)
+- Tham chiếu toàn cảnh mới: `art/reference/approved-demo-20261230.png`. Ưu tiên địa hình thật, portrait riêng, panel hành trang dạng dock có lưới/lọc/tìm kiếm và chi tiết. Khung nhân vật desktop 280px thay vì 367px; dùng portrait 55×67 hiển thị từ PNG 96×112. Không khôi phục header/footer.
+- Bản đồ mở trong game bằng dialog cùng origin, giữ vị trí nhân vật. Nhật ký bên dưới minimap, ẩn/hiện; mục Trợ giúp có Hướng dẫn và Nhiệm vụ của NPC thật.
+- Giao diện chỉ hiển thị số liệu thực; không dùng ảnh minh họa 12/40 hay item mẫu làm dữ liệu. Không có chuyện bắt buộc.

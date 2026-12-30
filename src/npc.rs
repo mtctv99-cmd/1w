@@ -521,7 +521,17 @@ impl NpcSimulation {
                 .collect(),
         }
     }
-    pub fn talk(&self, world_id: &str, player: Point, id: &str) -> Result<String, String> {
+    pub(super) fn identity(&self, id: &str) -> Option<(&str, &str)> {
+        self.residents
+            .get(id)
+            .map(|n| (n.def.name.as_str(), n.def.world_id.as_str()))
+    }
+    pub(super) fn require_near(
+        &self,
+        world_id: &str,
+        player: Point,
+        id: &str,
+    ) -> Result<(), String> {
         let npc = self
             .residents
             .get(id)
@@ -530,6 +540,11 @@ impl NpcSimulation {
         if distance(player, npc.pos) > TALK_RANGE {
             return Err("Hãy đến gần NPC để tương tác.".into());
         }
+        Ok(())
+    }
+    pub fn talk(&self, world_id: &str, player: Point, id: &str) -> Result<String, String> {
+        self.require_near(world_id, player, id)?;
+        let npc = &self.residents[id];
         let activity = match npc.activity.as_str() {
             "returning_home" => "đang về nhà",
             "sleeping" => "đang nghỉ tại nhà",

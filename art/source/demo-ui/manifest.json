@@ -1,0 +1,108 @@
+{
+  "source": "source/van-du-ui-atlas.png",
+  "generator": "ImageGen (built-in)",
+  "source_size": [
+    1774,
+    887
+  ],
+  "assets": [
+    {
+      "file": "assets/portrait-van-du.png",
+      "width": 96,
+      "height": 112,
+      "format": "RGBA",
+      "source_crop": [
+        42,
+        146,
+        476,
+        778
+      ],
+      "anchor": "bottom-center",
+      "sha256": "57c4cf0d18eb88878afe9eaa775a57e0b25e6036bc3c2c9c0cdb66a4076efff6"
+    },
+    {
+      "file": "assets/menu-bag.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "source_crop": [
+        550,
+        125,
+        834,
+        416
+      ],
+      "anchor": "center",
+      "sha256": "b21da5071479492b7502f289013f5f0473f96442beba46d20a3770f5f88c7cd3"
+    },
+    {
+      "file": "assets/menu-cultivation.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "source_crop": [
+        977,
+        77,
+        1240,
+        427
+      ],
+      "anchor": "center",
+      "sha256": "13e8732aba1b544b359aa3a138d03cbbbeec97db28608c41039931a6d1365a0d"
+    },
+    {
+      "file": "assets/menu-skills.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "source_crop": [
+        1375,
+        139,
+        1729,
+        413
+      ],
+      "anchor": "center",
+      "sha256": "87467c19d4494d9761076f1eb62e17ca0e8c47c6f3fae126ad869db7c4ae3505"
+    },
+    {
+      "file": "assets/menu-craft.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "source_crop": [
+        544,
+        533,
+        854,
+        812
+      ],
+      "anchor": "center",
+      "sha256": "ff6c78d3d78afe842bc15e033a37c69cdf1335601f7f4ca736b0267595f1f060"
+    },
+    {
+      "file": "assets/menu-map.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "source_crop": [
+        923,
+        547,
+        1285,
+        803
+      ],
+      "anchor": "center",
+      "sha256": "e6376af06a5305063403084e1c22f5bed348b7839834f328bd53a4e5c6d303a3"
+    },
+    {
+      "file": "assets/menu-settings.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "source_crop": [
+        1413,
+        533,
+        1691,
+        805
+      ],
+      "anchor": "center",
+      "sha256": "715b9e8780e8650c89f35750695ccdfe692c5626ec1a631dfd1444c01f20f0a6"
+    }
+  ]
+}

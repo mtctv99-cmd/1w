@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1"
     />
-    <title>1W · Nhân Giới</title>
+    <title>1W Alpha 0.4 · Nhân Giới</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -22,8 +22,8 @@
           <div class="portrait">
             <canvas
               id="portrait"
-              width="48"
-              height="48"
+              width="96"
+              height="112"
               aria-hidden="true"
             ></canvas>
           </div>
@@ -31,42 +31,52 @@
             <div class="character-name">
               <b id="playerName">Vân Du</b>
               <span id="realm" class="realm">Phàm nhân</span>
+              <small id="cultState">Chưa vận công</small>
             </div>
-            <div class="vital">
-              <span class="vital-label">Sinh lực</span>
-              <div class="meter hp" aria-hidden="true"><i id="hp"></i></div>
-              <span id="hpText" class="vital-amount">100/100</span>
-            </div>
-            <div class="vital">
-              <span class="vital-label">Linh lực</span>
-              <div class="meter qi" aria-hidden="true"><i id="qi"></i></div>
-              <span id="qiText" class="vital-amount">100/100</span>
-            </div>
-            <div class="vital">
-              <span class="vital-label">Thể lực</span>
-              <div class="meter stamina" aria-hidden="true">
-                <i id="stamina"></i>
+            <div class="vital-stack">
+              <div class="vital">
+                <span class="vital-label">Sinh lực</span>
+                <div class="meter hp" aria-hidden="true"><i id="hp"></i></div>
+                <span id="hpText" class="vital-amount">100/100</span>
               </div>
-              <span id="staminaText" class="vital-amount">100/100</span>
-            </div>
-            <div class="vital cultivation">
-              <span class="vital-label">Tu vi</span>
-              <div class="meter cultmeter" aria-hidden="true">
-                <i id="cult"></i>
+              <div class="vital">
+                <span class="vital-label">Linh lực</span>
+                <div class="meter qi" aria-hidden="true"><i id="qi"></i></div>
+                <span id="qiText" class="vital-amount">100/100</span>
               </div>
-              <span id="cultText" class="vital-amount">0/40</span>
+              <div class="vital">
+                <span class="vital-label">Thể lực</span>
+                <div class="meter stamina" aria-hidden="true">
+                  <i id="stamina"></i>
+                </div>
+                <span id="staminaText" class="vital-amount">100/100</span>
+              </div>
+              <div class="vital cultivation">
+                <span class="vital-label">Tu vi</span>
+                <div class="meter cultmeter" aria-hidden="true">
+                  <i id="cult"></i>
+                </div>
+                <span id="cultText" class="vital-amount">0/40</span>
+              </div>
             </div>
-            <small id="cultState">Chưa vận công</small>
           </div>
         </section>
+        <div class="zone-badge hud"><b id="zoneBadge">Nhân Giới</b></div>
+        <aside class="map-sidebar" aria-label="Bản đồ và hành trình">
         <div class="mini hud">
           <b id="zoneMini">Đang tải...</b>
           <div class="mini-map">
+            <span class="mini-north" aria-hidden="true">N</span>
             <canvas
               id="mini"
+              role="button"
+              tabindex="0"
+              aria-haspopup="dialog"
+              aria-controls="worldMapDialog"
+              aria-expanded="false"
               width="144"
               height="99"
-              aria-label="Bản đồ nhỏ"
+              aria-label="Mở đại bản đồ"
             ></canvas>
           </div>
           <div id="pos" class="mini-pos">X 519 · Y 359</div>
@@ -74,6 +84,9 @@
             <button
               id="mapBtn"
               class="quiet"
+              aria-haspopup="dialog"
+              aria-controls="worldMapDialog"
+              aria-expanded="false"
               title="Mở đại bản đồ (M)"
               aria-label="Mở đại bản đồ"
             >
@@ -92,18 +105,21 @@
             >Kết nối...</span
           >
         </div>
+          <div class="map-sidebar-actions">
+            <button id="journalBtn" type="button" aria-controls="journal" aria-expanded="false">Nhật ký</button>
+            <button id="guideBtn" type="button" aria-controls="panel" aria-expanded="false" aria-label="Hướng dẫn và nhiệm vụ">Trợ giúp</button>
+          </div>
+          <section id="journal" class="log hud" aria-labelledby="journalTitle" hidden>
+            <h2 id="journalTitle">Bản ghi hành trình</h2>
+            <ul id="logs" tabindex="0" aria-label="Hoạt động gần đây">
+              <li>Đang tải thế giới...</li>
+            </ul>
+          </section>
+        </aside>
         <div id="context" class="context" hidden>
           <kbd>F</kbd>
           <div><b id="contextName"></b><small id="contextDesc"></small></div>
         </div>
-        <section class="log hud">
-          <div class="row">
-            <b>Bản ghi hành trình</b><small>THẾ GIỚI</small>
-          </div>
-          <ul id="logs">
-            <li>Đang tải thế giới...</li>
-          </ul>
-        </section>
         <div id="toast" role="status" aria-live="polite"></div>
         <div
           id="zoneLoading"
@@ -150,21 +166,22 @@
               aria-expanded="false"
               aria-controls="panel"
             >
-              <img src="assets/ui/icon-bag.png" alt="" /><kbd aria-hidden="true"
+              <img src="assets/ui/thuy-mac/demo/menu-bag.png" alt="" /><kbd
+                aria-hidden="true"
                 >B</kbd
               ><span>Hành trang</span></button
             ><button id="cultBtn" aria-expanded="false" aria-controls="panel">
-              <img src="assets/ui/icon-scroll.png" alt="" /><kbd
-                aria-hidden="true"
-                >C</kbd
-              ><span>Tu luyện</span></button
+              <img
+                src="assets/ui/thuy-mac/demo/menu-cultivation.png"
+                alt=""
+              /><kbd aria-hidden="true">C</kbd><span>Tu luyện</span></button
             ><button id="skillBtn" aria-expanded="false" aria-controls="panel">
-              <img src="assets/ui/icon-book.png" alt="" /><kbd
+              <img src="assets/ui/thuy-mac/demo/menu-skills.png" alt="" /><kbd
                 aria-hidden="true"
                 >K</kbd
               ><span>Kỹ năng</span></button
             ><button id="craftBtn" aria-expanded="false" aria-controls="panel">
-              <img src="assets/ui/icon-cauldron.png" alt="" /><kbd
+              <img src="assets/ui/thuy-mac/demo/menu-craft.png" alt="" /><kbd
                 aria-hidden="true"
                 >J</kbd
               ><span>Nghề nghiệp</span>
@@ -218,6 +235,24 @@
         </div>
       </main>
     </div>
+    <dialog
+      id="worldMapDialog"
+      class="world-map-dialog"
+      aria-labelledby="worldMapTitle"
+    >
+      <div class="world-map-dialog-top">
+        <h2 id="worldMapTitle">Đại bản đồ Nhân Giới</h2>
+        <button
+          id="worldMapClose"
+          type="button"
+          aria-label="Đóng đại bản đồ"
+          autofocus
+        >
+          Đóng ×
+        </button>
+      </div>
+      <iframe id="worldMapFrame" title="Bản đồ Nhân Giới tương tác"></iframe>
+    </dialog>
     <script src="game.js" type="module"></script>
   </body>
 </html>

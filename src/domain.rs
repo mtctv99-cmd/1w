@@ -2,6 +2,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 #[path = "npc.rs"]
 mod npc;
+#[path = "npc_quests.rs"]
+mod npc_quests;
+use npc_quests::{NpcQuestView, QuestBook, QuestProgress, QuestStatus};
 
 pub const MAX_HP: f32 = 100.0;
 pub const MAX_QI: f32 = 100.0;
@@ -464,6 +467,8 @@ pub struct SaveData {
     pub cooldowns: BTreeMap<String, f32>,
     #[serde(default)]
     pub npc_save: npc::NpcSave,
+    #[serde(default)]
+    pub quest_progress: QuestProgress,
 }
 
 // Save timers as remaining active simulation seconds (no offline resource gain).
@@ -538,6 +543,7 @@ impl ZoneState {
 pub struct State {
     pub world_id: String,
     pub npcs: Vec<npc::NpcView>,
+    pub npc_quests: Vec<NpcQuestView>,
     pub world_hour: f32,
     pub world_day: u32,
     pub player: Player,
@@ -575,6 +581,12 @@ pub enum Command {
     Interact,
     TalkNpc {
         npc_id: String,
+    },
+    AcceptQuest {
+        quest_id: String,
+    },
+    TurnInQuest {
+        quest_id: String,
     },
     #[serde(rename = "meditate")]
     Meditate {
@@ -618,6 +630,7 @@ pub struct Game {
     worlds: BTreeMap<String, World>,
     inactive_zones: BTreeMap<String, ZoneState>,
     npc_sim: npc::NpcSimulation,
+    quests: QuestBook,
 }
 impl Game {
     pub fn new(world: World, save: Option<SaveData>) -> Self {
@@ -643,6 +656,12 @@ impl Game {
                 .map(|s| s.npc_save.clone())
                 .unwrap_or_default(),
         );
+        let quests = QuestBook::load(
+            &npc_sim,
+            save.as_ref()
+                .map(|s| s.quest_progress.clone())
+                .unwrap_or_default(),
+        );
         let mut g = Self {
             player: Player::new(world.spawn),
             mobs: world.mobs.iter().map(Mob::new).collect(),
@@ -661,6 +680,7 @@ impl Game {
             worlds,
             inactive_zones: BTreeMap::new(),
             npc_sim,
+            quests,
         };
         if let Some(mut s) = save {
             g.player = s.player;
@@ -709,6 +729,9 @@ impl Game {
         State {
             world_id: self.world.id.clone(),
             npcs: self.npc_sim.snapshot(&self.world.id),
+            npc_quests: self
+                .quests
+                .snapshot(&self.npc_sim, &self.world.id, &self.player),
             world_hour: self.npc_sim.hour(),
             world_day: self.npc_sim.day(),
             player: self.player.clone(),
@@ -740,6 +763,7 @@ impl Game {
             world_id: self.world.id.clone(),
             zone_states,
             npc_save: self.npc_sim.save(),
+            quest_progress: self.quests.save(),
             cooldowns: self.cooldowns.clone(),
         }
     }
@@ -1029,6 +1053,8 @@ impl Game {
                 self.note(&status, "world");
                 Ok(())
             }
+            Command::AcceptQuest { quest_id } => self.accept_quest(&quest_id),
+            Command::TurnInQuest { quest_id } => self.turn_in_quest(&quest_id),
             Command::Craft { recipe } => self.craft(&recipe),
             Command::EquipWeapon { weapon } => self.equip_weapon(&weapon),
             Command::LearnSkill { skill } => self.learn_skill(&skill),
@@ -1085,6 +1111,55 @@ impl Game {
             }
             Command::Save => Ok(()),
         }
+    }
+    fn accept_quest(&mut self, id: &str) -> Result<(), String> {
+        let quest = self.quests.definition(id).ok_or("Không có việc này.")?;
+        match self.quests.status(id) {
+            QuestStatus::Accepted => return Err("Bạn đã nhận việc này.".into()),
+            QuestStatus::Completed => return Err("Việc này đã hoàn thành.".into()),
+            QuestStatus::Available => {}
+        }
+        self.npc_sim.require_near(
+            &self.world.id,
+            [self.player.x, self.player.y],
+            &quest.npc_id,
+        )?;
+        let message = format!("Đã nhận việc: {}.", quest.title);
+        self.quests.mark(id, QuestStatus::Accepted);
+        self.note(&message, "quest");
+        Ok(())
+    }
+    fn turn_in_quest(&mut self, id: &str) -> Result<(), String> {
+        let quest = self.quests.definition(id).ok_or("Không có việc này.")?;
+        match self.quests.status(id) {
+            QuestStatus::Available => return Err("Bạn chưa nhận việc này.".into()),
+            QuestStatus::Completed => return Err("Việc này đã hoàn thành.".into()),
+            QuestStatus::Accepted => {}
+        }
+        self.npc_sim.require_near(
+            &self.world.id,
+            [self.player.x, self.player.y],
+            &quest.npc_id,
+        )?;
+        let item = quest.required_item.key();
+        let count = quest.required_count;
+        if self.player.inventory.get(item).copied().unwrap_or(0) < count {
+            return Err("Chưa đủ vật phẩm để giao việc.".into());
+        }
+        let balance = self
+            .player
+            .spirit_stones
+            .checked_add(quest.reward_stones)
+            .ok_or("Không thể chứa thêm linh thạch.")?;
+        let message = format!(
+            "Hoàn thành: {}. Nhận {} linh thạch.",
+            quest.title, quest.reward_stones
+        );
+        self.spend(item, count)?;
+        self.player.spirit_stones = balance;
+        self.quests.mark(id, QuestStatus::Completed);
+        self.note(&message, "quest");
+        Ok(())
     }
     fn give(&mut self, id: &str, n: u32) {
         let q = self.player.inventory.entry(id.into()).or_default();
