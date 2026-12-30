@@ -38,8 +38,11 @@ try{
  const m=await mobile.newPage();const mobileErrors=[];m.on('pageerror',e=>mobileErrors.push(e.message));
  const initial=await ready(m);const cdp=await mobile.newCDPSession(m);
  const j=await center(m.locator('#joystick')),d=await center(m.locator('[data-skill="dodge"]'));
- const first={x:j.x+22,y:j.y,id:1},second={x:d.x,y:d.y,id:2};
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[first]});
+ const blank=await m.evaluate(()=>{const c=document.querySelector('#game'),r=c.getBoundingClientRect();const p={x:Math.round(r.left+r.width*.22),y:Math.round(r.top+r.height*.66)};return document.elementFromPoint(p.x,p.y)===c?p:null;});assert(blank,'blank lower-left canvas for floating contact');assert(Math.hypot(blank.x-j.x,blank.y-j.y)>50,'test starts outside old fixed joystick');
+ const origin={...blank,id:1},first={x:blank.x+26,y:blank.y,id:1},second={x:d.x,y:d.y,id:2};
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[origin]});
+ await m.waitForFunction(()=>document.querySelector('#joystick')?.classList.contains('engaged'));
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[first]});
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[first,second]});
  await waitCharge(m);
  const atFull=await state(m);assert(atFull.player.x>initial.player.x+5,'joystick continues moving while second contact held Lướt');assert(!atFull.cooldowns.dodge);

@@ -32,3 +32,6 @@ Nhân Giới ngoại cảnh là không gian đi bộ liên tục, terrain chia c
 
 ## Production-oriented acceptance (owner feedback 30/12/2026)
 Read and enforce docs/PRODUCTION_QUALITY_GATE.md. A usable private Alpha is not production MMO readiness. Validate gameplay authority, real saves, failure/replay cases, geometry and visual quality, measured desktop/mobile behavior, and tests/docs/asset provenance before push or release. Do not ship a feature merely because a UI shows it.
+
+## Joystick nổi (quyết định chủ dự án — 30/12/2026 13:27)
+Touch: vùng dưới-trái 1/4 là vùng di chuyển linh hoạt, không chiếm thao tác thật của nút hoặc mục tiêu. Chạm/kéo với tâm động giới hạn trong vùng an toàn, giữ một pointer độc lập với Lướt/kỹ năng, thả/hủy/reset dừng ngay. PC giữ WASD. Xem docs/FLOATING_JOYSTICK.md.

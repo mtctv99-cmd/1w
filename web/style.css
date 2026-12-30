@@ -2471,3 +2471,13 @@ html[data-control="touch"] .skill[data-skill="dodge"] .dash-charge-meter {
   left:7px;right:7px;bottom:5px;height:6px;
 }
 .skill[data-skill="dodge"].dash-held{outline:1px solid #9aa88b;outline-offset:-2px}
+
+/* Touch movement contact floats only within the safe lower-left quarter.
+   Keep the genuine generated art; the transparent hit layer is the canvas,
+   not an overlay intercepting skills or actual context controls. */
+html[data-control="touch"] .joystick {
+  transform: translate(var(--joy-x, 0px), var(--joy-y, 0px));
+}
+html[data-control="touch"] .joystick.engaged {
+  pointer-events: none; /* captured contact still moves; other fingers hit real controls */
+}

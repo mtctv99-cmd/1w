@@ -1,3 +1,4 @@
+import { FloatingJoystick, inMovementQuarter, type StickRect } from "./floating-joystick.js";
 import { PlayerPostureArt } from "./player-posture.js";
 import { BoarAnimationArt, type MobVisualSnapshot, type BoarPose } from "./boar-animation.js";
 import { poiActionAvailable } from "./interaction-hud.js";
@@ -2484,7 +2485,7 @@ function updateWorldLabels() {
   $("zoneMini").title = world.name;
   mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
   mini.title="Địa đồ quanh nhân vật · Bấm/M để mở bản đồ; ngoài vùng tải màu tối";
-  document.title = `1W Alpha 0.17.0 · ${world.name}`;
+  document.title = `1W Alpha 0.17.1 · ${world.name}`;
   detectTouchControls();
 }
 function markConnected() {
@@ -2601,7 +2602,7 @@ async function setState(s: State) {
       updateWorldLabels();miniDirty=true;
     }
   }
-  if(!state.player.alive){cancelCombatAim(true);cancelDashCharge();}
+  if(!state.player.alive){cancelCombatAim(true);cancelDashCharge();if(joystick.pointer!==null)resetJoystick(undefined,false);}
   else if(state.traversal?.mode&&state.traversal.mode!=="ground")cancelDashCharge();
   else if(dashGesture.active?.accepted&&state.dodge_charge&&!state.dodge_charge.charging)cancelDashCharge(false);
   validateTargetLock();
@@ -2662,6 +2663,7 @@ function detectTouchControls() {
     touchMedia.matches ||
     /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   document.documentElement.dataset.control = touch ? "touch" : "keyboard";
+  if(!touch&&ready)resetJoystick();
   cv.setAttribute(
     "aria-label",
     `Game ${world?.name || "Nhân Giới"}, dùng ${touch ? "joystick" : "WASD"} để di chuyển`,
@@ -2669,7 +2671,7 @@ function detectTouchControls() {
 }
 detectTouchControls();
 touchMedia.addEventListener("change", detectTouchControls);
-const joystick = { dx: 0, dy: 0, pointer: null as number | null };
+const joystick = new FloatingJoystick();
 const touchAim = { dx: 0, dy: 1 };
 function setTouchAim(dx: number, dy: number) {
   const length = Math.hypot(dx, dy);
@@ -2842,9 +2844,12 @@ function validateTargetLock(){
    lockedTarget=null;
  cv.dataset.targetLock=lockedTarget??"";
 }
-function selectTargetLock(p:{x:number;y:number}){
+function targetAtPointer(p:{x:number;y:number}){
  const [ox,oy]=activeOrigin();
- const target=nearestSelectable(p,state.mobs.filter(m=>chunkReady(m.x+ox,m.y+oy)),state.cast_targets);
+ return nearestSelectable(p,state.mobs.filter(m=>chunkReady(m.x+ox,m.y+oy)),state.cast_targets);
+}
+function selectTargetLock(p:{x:number;y:number}){
+ const target=targetAtPointer(p);
  lockedTarget=target&&target.id!==lockedTarget?target.id:null;
  cv.dataset.targetLock=lockedTarget??"";
 }
@@ -3950,7 +3955,7 @@ function initGuide() {
       </div>
       <div class="section">
         <h3>Điện thoại</h3>
-        <p>Joystick di chuyển. Chạm gợi ý khi đến gần mục tiêu để thao tác. Chạm chiêu để tự chọn địch, giữ kéo để ngắm, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa. Chạm Lướt để né ngắn, giữ tối đa 0,75 giây rồi nhả để lướt xa hơn (tốn thêm thể lực). Ngự là nút riêng; chọn kỹ năng/phương tiện tại Chân dung → Kỹ năng.</p>
+        <p>Chạm và kéo joystick trong góc trái dưới để di chuyển. Chạm gợi ý khi đến gần mục tiêu để thao tác. Chạm chiêu để tự chọn địch, giữ kéo để ngắm, kéo vào Hủy để bỏ. Chạm địch hợp lệ để khóa. Chạm Lướt để né ngắn, giữ tối đa 0,75 giây rồi nhả để lướt xa hơn (tốn thêm thể lực). Ngự là nút riêng; chọn kỹ năng/phương tiện tại Chân dung → Kỹ năng.</p>
         <p>Hạ ngự trước khi chiến đấu, thao tác hoặc vận công. Dùng vật phẩm nhanh ở thanh bên phải. Vào Chân dung → Cài đặt để lưu, hoặc nút cạnh bản đồ nhỏ để bật/thoát toàn màn hình.</p>
       </div>
       <div class="section">
@@ -4313,18 +4318,26 @@ function readMouse(e:PointerEvent){
  mouseKnown=true;
 }
 cv.addEventListener("pointermove", e=>{
-  if(!ready||zoneLoading||worldMapDialog.open||e.pointerType==="touch")return;
+  if(!ready||zoneLoading||worldMapDialog.open||e.pointerType==="touch"||joystick.pointer===e.pointerId)return;
   readMouse(e);
 });
 cv.addEventListener("pointerdown", e=>{
-  if(!ready||zoneLoading||worldMapDialog.open||aimActive()||dashGesture.active)return;
-  cv.focus();readMouse(e);
-  const local=aimTarget();
+  if(!ready||zoneLoading||worldMapDialog.open)return;
+  if(touchMode()&&(e.pointerType!=="mouse"||e.button===0)){
+    // Preserve the existing (possibly elevation-aware) target transform, but
+    // never change aim/lock just because a blank movement contact starts.
+    const before={...mouse},known=mouseKnown;
+    readMouse(e);const local=aimTarget(),target=targetAtPointer(local),quarter=inMovementQuarter({x:e.clientX,y:e.clientY},cv.getBoundingClientRect());
+    if(!target&&quarter){
+      if(beginJoystick(e,cv)||joystick.pointer!==null){mouse=before;mouseKnown=known;return;}
+    }
+    if(aimActive()||dashGesture.active||panel||!state.player.alive){mouse=before;mouseKnown=known;return;}
+    cv.focus();e.preventDefault();setTouchAim(camX+mouse.x-shownX,camY+mouse.y-shownY);selectTargetLock(local);return;
+  }
+  if(aimActive()||dashGesture.active)return;
+  cv.focus();readMouse(e);const local=aimTarget();
   if(e.pointerType==="touch"||touchMode()){
-    e.preventDefault();
-    setTouchAim(camX+mouse.x-shownX,camY+mouse.y-shownY);
-    selectTargetLock(local);
-    return; // mobile field tap selects; normal attack is a separate belt button
+    e.preventDefault();setTouchAim(camX+mouse.x-shownX,camY+mouse.y-shownY);selectTargetLock(local);return;
   }
   if(e.button===0&&e.shiftKey){e.preventDefault();selectTargetLock(local);return}
   if(e.button===0)useSkill("strike");
@@ -4415,37 +4428,47 @@ for(const el of skillButtons){
 }
 const joyBase = $("joystick");
 const joyKnob = $("joystickKnob");
-function updateJoystick(e: PointerEvent) {
-  const r = joyBase.getBoundingClientRect();
-  const x = e.clientX - (r.left + r.width / 2),
-    y = e.clientY - (r.top + r.height / 2);
-  const max = r.width * 0.29,
-    distance = Math.hypot(x, y);
-  const clipped = distance > max ? max / distance : 1;
-  joyKnob.style.setProperty("--jx", `${x * clipped}px`);
-  joyKnob.style.setProperty("--jy", `${y * clipped}px`);
-  if (distance < r.width * 0.08) {
-    joystick.dx = 0;
-    joystick.dy = 0;
-  } else {
-    joystick.dx = x / distance;
-    joystick.dy = y / distance;
-    setTouchAim(joystick.dx, joystick.dy);
-  }
+const mobileControls=$("mobileControls");
+let joystickCapture:HTMLElement|null=null;
+function joystickObstacles():StickRect[]{
+  // Only actual visible interactive/overlay elements, not the transparent
+  // wheel container or an artificial full-screen hit layer.
+  return Array.from(document.querySelectorAll<HTMLElement>(".skill,#context,#quickItems,#aimCancel,.map-sidebar,.char,#hudFullscreenBtn"))
+    .filter(el=>!el.closest("[hidden]")&&getComputedStyle(el).visibility!=="hidden"&&getComputedStyle(el).display!=="none")
+    .map(el=>el.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+}
+function beginJoystick(e:PointerEvent,capture:HTMLElement):boolean{
+  if(!ready||zoneLoading||!touchMode()||worldMapDialog.open||panel||!state.player.alive||joystick.pointer!==null||(e.pointerType==="mouse"&&e.button!==0))return false;
+  const dash=dashGesture.active;if(dash?.source.kind==="pointer"&&dash.source.id===e.pointerId||castGesture.active?.pointer===e.pointerId)return false;
+  const base=joyBase.getBoundingClientRect(),style=getComputedStyle(mobileControls);
+  const center=joystick.begin(e.pointerId,{x:e.clientX,y:e.clientY},cv.getBoundingClientRect(),Math.min(base.width,base.height),{left:parseFloat(style.left)||0,bottom:parseFloat(style.bottom)||0},joystickObstacles());
+  if(!center)return false;
+  try{capture.setPointerCapture(e.pointerId);}catch{joystick.reset(e.pointerId);return false;}
+  joystickCapture=capture;
+  joyBase.style.setProperty("--joy-x",`${center.x-(base.left+base.width/2)}px`);
+  joyBase.style.setProperty("--joy-y",`${center.y-(base.top+base.height/2)}px`);
+  joyBase.classList.add("engaged");
+  joyBase.dataset.pointer=String(e.pointerId);
+  e.preventDefault();e.stopPropagation();
+  // Neutral at first contact even if visual centre had to be clamped.
+  void sendInput();return true;
+}
+function updateJoystick(e:PointerEvent){
+  const v=joystick.move(e.pointerId,{x:e.clientX,y:e.clientY});if(!v)return;
+  e.preventDefault();
+  joyKnob.style.setProperty("--jx",`${v.knobX}px`);joyKnob.style.setProperty("--jy",`${v.knobY}px`);
+  if(v.dx||v.dy)setTouchAim(v.dx,v.dy);
   void sendInput();
 }
-function resetJoystick(pointer?: number, notify = true) {
-  if (pointer !== undefined && joystick.pointer !== pointer) return;
-  const capture = joystick.pointer;
-  joystick.pointer = null;
-  joystick.dx = 0;
-  joystick.dy = 0;
-  joyKnob.style.setProperty("--jx", "0px");
-  joyKnob.style.setProperty("--jy", "0px");
-  joyBase.classList.remove("engaged");
-  if (capture !== null && joyBase.hasPointerCapture(capture))
-    joyBase.releasePointerCapture(capture);
-  if (notify) void sendInput();
+function resetJoystick(pointer?:number,notify=true){
+  const id=joystick.pointer,capture=joystickCapture;
+  if(!joystick.reset(pointer))return;
+  joystickCapture=null;
+  joyKnob.style.setProperty("--jx","0px");joyKnob.style.setProperty("--jy","0px");
+  joyBase.style.removeProperty("--joy-x");joyBase.style.removeProperty("--joy-y");
+  joyBase.classList.remove("engaged");delete joyBase.dataset.pointer;
+  if(id!==null&&capture?.hasPointerCapture(id))capture.releasePointerCapture(id);
+  if(notify)void sendInput();
 }
 let viewportInputEpoch=0;
 function cancelViewportInput(){
@@ -4463,29 +4486,12 @@ window.addEventListener("resize",viewportChanged,{passive:true});
 window.addEventListener("orientationchange",viewportChanged,{passive:true});
 screen.orientation?.addEventListener("change",viewportChanged);
 window.visualViewport?.addEventListener("resize",viewportChanged,{passive:true});
-joyBase.addEventListener("pointerdown", (e) => {
-  if (
-    !ready ||
-    zoneLoading ||
-    worldMapDialog.open ||
-    joystick.pointer !== null ||
-    (e.pointerType === "mouse" && e.button !== 0)
-  )
-    return;
-  e.preventDefault();
-  joystick.pointer = e.pointerId;
-  joyBase.setPointerCapture(e.pointerId);
-  joyBase.classList.add("engaged");
-  updateJoystick(e);
-});
-joyBase.addEventListener("pointermove", (e) => {
-  if (joystick.pointer === e.pointerId) {
-    e.preventDefault();
-    updateJoystick(e);
-  }
-});
-for (const ev of ["pointerup", "pointercancel", "lostpointercapture"] as const)
-  joyBase.addEventListener(ev, (e) => resetJoystick(e.pointerId));
+joyBase.addEventListener("pointerdown",e=>{beginJoystick(e,joyBase);});
+for(const owner of [cv,joyBase]){
+  owner.addEventListener("pointermove",updateJoystick);
+  for(const ev of ["pointerup","pointercancel","lostpointercapture"] as const)
+    owner.addEventListener(ev,e=>resetJoystick(e.pointerId));
+}
 $("context").onclick = () => {
   // A live target can move/expire between HUD render and a tap. Never execute
   // a different action merely because its target became nearest meanwhile.
