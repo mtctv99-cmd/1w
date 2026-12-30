@@ -2,6 +2,8 @@
 
 Định hướng xây từng vertical slice có thể chơi, không xây toàn bộ MMO ngay. Mốc dưới đây là tiêu chí nghiệm thu, chưa phải ước lượng ngày công.
 
+**Chuyển hướng đã thống nhất sau Alpha 0.26.1 (30/12/2026):** Cultivation Simulation Sandbox, 16 module với nhân vật/NPC chung facts và mô phỏng thế giới không phụ thuộc người chơi. Lộ trình mới và dependency gates tại [CULTIVATION_SIMULATION_MASTER.md](CULTIVATION_SIMULATION_MASTER.md); UI Đạo đồ B đã chọn tại [DAO_DO_HUB_CONTRACT.md](DAO_DO_HUB_CONTRACT.md). Nhóm World/Map tiếp tục độc lập theo [MAP_DEVELOPMENT_ROADMAP.md](MAP_DEVELOPMENT_ROADMAP.md), QA/QC thật mỗi hệ thống. Các mốc P0–P6 bên dưới là lịch sử kế hoạch Alpha; không xóa hay đánh dấu hoàn tất khi chưa kiểm chứng. Áp dụng phân kỳ mới cho công việc tiếp theo.
+
 ## P0 — Khóa thiết kế nền
 
 - [ ] Chốt hướng hình ảnh RPG pixel cổ, duyệt mẫu thị trấn và kiếm tu.

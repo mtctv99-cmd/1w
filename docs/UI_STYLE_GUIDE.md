@@ -4,6 +4,9 @@
 **Trạng thái:** chủ dự án chọn phương án C (Thủy Mặc, xám mực, ít màu); thay thế Jade Lacquer v1.x.  
 **Tham chiếu duyệt:** `art/reference/thuy-mac-approved.png` (concept AI, không phải screenshot runtime). Ưu tiên phản hồi mới nhất: bỏ viền vàng dày, họa tiết rườm rà, chữ và thanh trang trí chiếm không gian.
 
+## Bổ sung hướng UI Đạo đồ (đã chọn B, 30/12/2026)
+Hợp đồng mới: [DAO_DO_HUB_CONTRACT.md](DAO_DO_HUB_CONTRACT.md), ảnh thiết kế gốc [B-Dao-Do.png](../art/source/dao-do/B-Dao-Do.png), đặc tả 16 hệ thống [CULTIVATION_SIMULATION_MASTER.md](CULTIVATION_SIMULATION_MASTER.md). Đây là concept được chọn cho overlay avatar tiếp theo, chưa phát hành runtime. Sáu nút vòng quanh nhân vật và panel chi tiết liên kết, paper-doll 22 slot và lưới hành trang 10 ô/5kg; giữ HUD graphite Thủy Mặc và gameplay controls, dùng giấy mực ngà dịu cho overlay B. Không lấy số liệu/nhân vật/map/chữ trong ảnh minh họa làm dữ liệu hoặc panel runtime. Các quy tắc và mô tả lịch sử bên dưới tiếp tục chuẩn cho bản Alpha hiện tại; những bố cục mâu thuẫn với B chỉ được thay thế khi bản B thật qua QA.
+
 ## Quy tắc cứng
 - Art khung, icon, hoa văn, nút/slot, joystick và texture được tạo bằng ImageGen, lưu atlas gốc và PNG đã cắt. HTML/CSS/Canvas chỉ bố trí, hiển thị, chia slice và xử lý tương tác/trạng thái thật. Không dùng ảnh concept chứa chữ/số giả làm một panel runtime.
 - Nền đồ họa cổ trang tu tiên 2D pixel, màu đồ vật/hiệu ứng được giữ nhận diện; UI trung tính không cạnh tranh với môi trường. Không mô phỏng giống một game thương mại cụ thể.
