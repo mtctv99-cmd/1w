@@ -195,6 +195,7 @@ export class ChunkStream {
         return !!this.get({ cx, cy });
     }
     get pending() { return this.inFlight.size; }
+    get wantedEntries() { return this.desired.slice(); }
 }
 export const originOf = (zone) => zone.exterior_origin_px ?? [0, 0];
 export const translateBounds = (b, [x, y]) => [b[0] + x, b[1] + y, b[2] + x, b[3] + y];
@@ -329,6 +330,16 @@ export class PlaneStream {
     get(e) { return this.children.get(e.zone_id)?.get(e); }
     hasPoint(x, y) { const z = this.zones.find(z => { const b = zoneBounds(z); return x >= b[0] && x < b[2] && y >= b[1] && y < b[3]; }); if (!z)
         return false; const [ox, oy] = originOf(z); return this.children.get(z.zone_id)?.hasPoint(x - ox, y - oy) ?? false; }
+    get wantedEntries() {
+        const entries = [];
+        for (const [id, c] of this.children) {
+            const z = this.zones.find(z => z.zone_id === id);
+            const o = originOf(z);
+            for (const e of c.wantedEntries)
+                entries.push({ ...e, zone_id: id, origin_px: o, global_bounds: translateBounds(e.bounds_px, o) });
+        }
+        return entries;
+    }
     get resident() { const out = new Map(); for (const [id, c] of this.children)
         for (const [k, r] of c.resident)
             out.set(id + ':' + k, r); return out; }

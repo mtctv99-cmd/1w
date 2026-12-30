@@ -103,3 +103,7 @@ Kiểm thử chạy binary Rust thật trên cổng riêng và lõi WASM thật.
 - Hai việc NPC tùy chọn: Mộc Nhi nhờ 2 linh thảo, Châu Sơn nhờ 2 linh thiết. Nhận và trả gần NPC, trừ vật liệu và nhận thưởng đúng một lần, lưu tiến độ. Không cốt truyện bắt buộc.
 
 Alpha 0.4.1: nhấn avatar để mở bảng nhân vật 5 tab. Thanh dưới chỉ chứa kỹ năng chiến đấu. Cài đặt hiển thị riêng theo trình duyệt.
+
+
+### Optional static terrain optimization (candidate)
+Generated lossless outdoor ground rasters are a presentation-only cache. See `docs/TERRAIN_PREBAKE.md` for pinned offline build tools, exact hash/revision verification and fallback; normal Rust + `npm run build:web` needs no new runtime dependency.

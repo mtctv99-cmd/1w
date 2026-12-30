@@ -122,6 +122,7 @@ export class ChunkStream {
    return !!this.get({cx,cy});
  }
  get pending(){return this.inFlight.size}
+ get wantedEntries():Entry[]{return this.desired.slice()}
 }
 
 export type PlacedEntry=Entry&{zone_id:string;origin_px:[number,number];global_bounds:Bounds};
@@ -199,6 +200,13 @@ export class PlaneStream {
  visible(view:Bounds){return planeVisible(this.zones,view)}
  get(e:PlacedEntry){return this.children.get(e.zone_id)?.get(e)}
  hasPoint(x:number,y:number){const z=this.zones.find(z=>{const b=zoneBounds(z);return x>=b[0]&&x<b[2]&&y>=b[1]&&y<b[3]});if(!z)return false;const [ox,oy]=originOf(z);return this.children.get(z.zone_id)?.hasPoint(x-ox,y-oy)??false}
+ get wantedEntries():PlacedEntry[]{
+  const entries:PlacedEntry[]=[];
+  for(const [id,c] of this.children){const z=this.zones.find(z=>z.zone_id===id)!;const o=originOf(z);
+   for(const e of c.wantedEntries)entries.push({...e,zone_id:id,origin_px:o,global_bounds:translateBounds(e.bounds_px,o)});
+  }
+  return entries;
+ }
  get resident(){const out=new Map<string,{data:Chunk;last:number}>();for(const [id,c] of this.children)for(const [k,r] of c.resident)out.set(id+':'+k,r);return out}
  get requests(){return this.requestsTotal+[...this.children.values()].reduce((n,c)=>n+c.requests,0)}
  get bytes(){return this.bytesTotal+[...this.children.values()].reduce((n,c)=>n+c.bytes,0)}

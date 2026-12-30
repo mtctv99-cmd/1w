@@ -1,0 +1,45 @@
+"""Compact static cartography from authoritative owner chunk records."""
+from pathlib import Path
+import argparse,hashlib,json
+ROOT=Path(__file__).resolve().parents[2]
+def read(path):return json.loads(path.read_text())
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def build():
+    index=ROOT/'web/chunks/index.json';manifest=read(index);zones=[]
+    for z in manifest['zones']:
+        if z.get('space_id')!='thanh_khe_exterior':continue
+        # Interior floors have separate spaces, never included in exterior atlas.
+        entries={};seen=set();chunks=[]
+        for c in z['chunks']:
+            p=ROOT/'web/chunks'/c['path']
+            assert sha(p)==c['sha256'] and p.stat().st_size==c['bytes']
+            data=read(p);assert data['source_revision']==z['source_revision']
+            assert data['zone_id']==z['zone_id'] and data['bounds_px']==c['bounds_px']
+            owned=set(data['owned_ids'])
+            for r in data['records']:
+                if r['id'] not in owned:continue
+                assert r['owner']==[c['cx'],c['cy']] and r['id'] not in seen
+                seen.add(r['id'])
+                cat=r['category'];d=r['data']
+                # Retain exact source rectangle/outline/points, resource/door
+                # locations but not runtime state, descriptions or interactions.
+                if cat not in ('buildings','paths','trees','props','pois','field_habitats','ground_patches','river_source'):continue
+                if cat=='props' and d['kind'] not in ('pine','tree','bamboo','cherry','forest-pine','forest-broadleaf','forest-pine-cluster','forest-tree-cluster','rock','forest-boulder','forest-rock-cluster'):continue
+                keys=('id','kind','name','x','y','w','h','radius','art_width','bounds','surface','surface_outline','flow')
+                out={'key':r['id'],'source_ordinal':r['source_ordinal'],**{k:d[k] for k in keys if k in d}}
+                entries.setdefault(cat,[]).append(out)
+            chunks.append({k:c[k] for k in ('cx','cy','bounds_px','path','sha256')})
+        for k in entries:entries[k].sort(key=lambda r:r['source_ordinal'])
+        zones.append({'id':z['zone_id'],'name':z['name'],'origin_px':z['exterior_origin_px'],'size_px':[z['width_px'],z['height_px']],'tile_px':z['tile_px'],'spawn_px':z['spawn_px'],'river':z['river'],'source_revision':z['source_revision'],'chunks':chunks,'records':entries})
+    assert [z['id'] for z in zones]==['thanh_khe_thon','thanh_khe_ngoai_vuc']
+    bounds=[min(z['origin_px'][0] for z in zones),min(z['origin_px'][1] for z in zones),max(z['origin_px'][0]+z['size_px'][0] for z in zones),max(z['origin_px'][1]+z['size_px'][1] for z in zones)]
+    links=[l for l in manifest['links'] if l['travel_mode']=='walk_seam' and all(e['zone_id'] in {z['id'] for z in zones} for e in l['ends'])]
+    assert len(links)==1
+    return {'schema_version':1,'status':'actual_authored_exterior_geometry_static','space_id':'thanh_khe_exterior','units':'local_gameplay_px','origin_orientation':'x_east_y_south','macro_scale':None,'bounds_px':bounds,'chunk_manifest_sha256':sha(index),'zones':zones,'links':links,'texture_sources':{f'./assets/terrain/{name}.png':sha(ROOT/f'web/assets/terrain/{name}.png') for name in ('natural-grass','natural-forest','natural-earth','water')}}
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
+    path=ROOT/'web/local-atlas.json';blob=json.dumps(build(),ensure_ascii=False,separators=(',',':'))+'\n'
+    if a.check:assert path.read_text()==blob,'local atlas stale'
+    else:path.write_text(blob)
+    print(f'PASS local atlas: {len(blob.encode())} bytes, two exterior zones; source verified')
+if __name__=='__main__':main()
