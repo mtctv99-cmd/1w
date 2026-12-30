@@ -21,7 +21,8 @@ for(const row of index){
  assert.equal(now.world_id,old.world_id,row.file);
  const moved=now.player.x!==old.player.x||now.player.y!==old.player.y;
  assert.equal(moved,row.candidateBlocked,row.file+' movement exactly as authored'); moved?relocated++:untouched++;
- for(const k of ['name','hp','qi','stamina','cultivation','realm','spirit_stones','inventory','storage','equipment_instances','weapons','weapon_xp','learned_skills','skill_mastery','potential','technique_mastery','profession_xp','alive','roots','aptitude'])assert.deepEqual(now.player[k],old.player[k],row.file+' '+k);
+ for(const k of ['name','hp','qi','stamina','cultivation','realm','spirit_stones','inventory','storage','equipment_instances','weapons','weapon_xp','skill_mastery','potential','technique_mastery','profession_xp','alive','roots','aptitude'])assert.deepEqual(now.player[k],old.player[k],row.file+' '+k);
+ assert.equal(now.player.skill_learning_version,1);assert.deepEqual(now.player.learned_skills,[...new Set([...(old.player.learned_skills??['q','e']),'kick'])].sort(),row.file+' historic kick retained');
  assert.deepEqual(now.quest_progress,old.quest_progress,row.file+' quest');
  assert(Math.abs(now.npc_save.elapsed-old.npc_save.elapsed)<1e-8,row.file+' NPC clock');
  assert.deepEqual(now.npc_save.life,old.npc_save.life,row.file+' economy');

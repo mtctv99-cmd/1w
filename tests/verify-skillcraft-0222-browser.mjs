@@ -1,4 +1,5 @@
-// Alpha 0.22.3 reference UI; genuine hosted game/browser regression. Fresh isolated browser context per
+// Alpha 0.24 skill/craft reference UI; actual contextual skill study and auto slots
+// also covered by skill_panel024_browser.py with engine-earned fixtures. genuine hosted game/browser regression. Fresh isolated browser context per
 // size. No mocked API, position teleport, inventory seed or fabricated save.
 // Usage CHROMIUM_PATH=... node tests/verify-skillcraft-0222-browser.mjs http://127.0.0.1:4173
 import assert from 'node:assert/strict';
@@ -50,8 +51,9 @@ try {
   const canvasRect=await rect(p,'#game');await openPanel(p,'#skillBtn');const panelRect=await rect(p,'#panel');
   const start=await state(p);
   await sections(p,touch,panelRect,canvasRect);
-  assert.equal(await p.locator('#skillList article').count(),7);
-  assert.equal(await p.locator('#skillModeTechniques').getAttribute('aria-selected'),'true');
+  assert.equal(await p.locator('#skillList article').count(),2);
+  assert.deepEqual(await p.locator('#skillList [data-skill-choice]').evaluateAll(els=>els.map(e=>e.dataset.skillChoice)),['strike','dodge']);
+  assert.equal(await p.locator('#skillModes,#skillModeMount,#skillModeLoadout,#mobileLoadout').count(),0);
   assert.equal(await p.locator('.sc-ref-skill-detail:visible').count(),1);
   assert(await p.locator('#skill-detail-strike').isVisible());
   const strike=start.techniques.find(t=>t.slot==='strike'&&t.weapon_id===start.player.equipped_weapon);
@@ -60,7 +62,7 @@ try {
   assert.equal(await text(p,'#skill-stat-cooldown-strike'),strike.cooldown_seconds+'s');
   assert.match(await text(p,'#skill-stat-cost-strike'),new RegExp('^'+strike.cost+' '));
   assert.equal(await num(p,'#skill-xp-strike'),strike.mastery_xp);
-  assert.equal(await p.locator('#skill-progress-strike').getAttribute('aria-valuenow'),String(strike.mastery_rank>=31?20:strike.mastery_xp%20));
+  assert.equal(await p.locator('#skill-progress-strike').getAttribute('aria-valuenow'),String(strike.mastery_progress_xp));
   // Dodge is selectable with actual traversal DTO but no fabricated rank XP.
   await p.locator('#skill-select-dodge').click();
   assert.equal(await p.locator('.sc-ref-skill-detail:visible').count(),1);
@@ -68,36 +70,12 @@ try {
   assert.equal(await p.locator('#skill-xp-dodge').isVisible(),false);
   assert.equal(await p.locator('#skill-progress-dodge').isVisible(),false);
   assert.match(await text(p,'#skill-stat-range-dodge'),new RegExp('^'+start.dodge_charge.base_distance_px+' '));
-  assert(await p.locator('#skill-entry-r').getAttribute('data-learned')==='false');
-  await p.locator('#skill-select-r').click();
-  assert.equal(await p.locator('.sc-ref-skill-detail:visible').count(),1);
-  assert.match(await text(p,'#skill-state-r'),/Chưa học/);assert.match(await text(p,'#learn-r'),/2 linh thạch/);
+  assert.equal(await p.locator('#skill-entry-r,#learn-r,#skill-entry-q,#skill-entry-kick').count(),0);
   await p.waitForFunction(()=>[...document.querySelectorAll('#skillList canvas')].every(c=>{const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<pixels.length;i+=4)if(pixels[i])return true;return false;}));
-  // Learn actual R and validate the selected detail, authoritative currency and quick-slot option.
-  await p.locator('#learn-r').click();
-  await p.waitForFunction(async old=>{const s=await(await fetch('/api/state',{cache:'no-store'})).json();return s.player.spirit_stones===old-2&&s.techniques.some(t=>t.slot==='r'&&t.learned);},start.player.spirit_stones);
-  assert.equal(await p.locator('#learn-r').isVisible(),false);
-  const learnedR=(await state(p)).techniques.find(t=>t.slot==='r');
-  assert.equal(await text(p,'#skill-state-r'),'Bậc '+learnedR.mastery_rank);
-  assert.equal(await num(p,'#skill-xp-r'),learnedR.mastery_xp);
-  // Nested accessible tabs react to arrows and keep a single visible pane.
-  await p.locator('#skillModeTechniques').focus();
-  await p.keyboard.press('ArrowRight');
-  assert.equal(await p.locator('#skillModeLoadout').getAttribute('aria-selected'),'true');
-  assert(await p.locator('#skillViewLoadout').isVisible());
-  assert.equal(await p.locator('#skillViewTechniques').isVisible(),false);
-  assert.equal(await p.locator('#mobileLoadout select').count(),4);
-  const select=p.getByRole('combobox',{name:'Kỹ năng ô 1'});
-  assert(await select.locator('option[value=r]').count());
-  await select.selectOption('r');
-  assert.equal(await p.getByRole('combobox',{name:'Kỹ năng ô 1'}).inputValue(),'r');
-  assert.equal(await num(p,'#pSkillStones'),start.player.spirit_stones-2);
-  await p.locator('#skillModeMount').click();
-  assert.equal(await p.locator('#skillViewLoadout').isVisible(),false);
+  await p.locator('#inventoryBtn').click();await p.locator('#bagGearToggle').click();await p.locator('#bagMountManager summary').click();
   assert.equal(await p.locator('#traversalOptions .mount-option').count(),start.traversal.options.length);
-  assert(await p.locator('#skillViewMount').isVisible());
-  if(touch)for(const el of await p.locator('.sc-nested-tabs button:visible,.sc-traversal .mount-option button:visible').all()){
-   const r=await el.boundingBox();assert(r&&r.width>=44&&r.height>=44,'mount tab/target');
+  if(touch)for(const el of await p.locator('.sc-traversal .mount-option button:visible').all()){
+   const r=await el.boundingBox();assert(r&&r.width>=44&&r.height>=44,'mount target');
   }
   await p.locator('#craftBtn').click();
   assert.equal(await p.locator('#professionList button').count(),0);
@@ -136,7 +114,7 @@ try {
   }
   await p.locator('#closePanel').click();
   assert.deepEqual(await rect(p,'#game'),canvasRect);assert.deepEqual(errs,[]);
-  console.log('PASS',w+'x'+h,'actual skill unlock, loadout, craft gates, geometry and icons');
+  console.log('PASS',w+'x'+h,'fresh skill visibility, real progression, mount inventory, craft gates, geometry and icons');
   await ctx.close();
  }
 }finally{await browser.close();}

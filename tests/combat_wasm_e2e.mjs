@@ -1,3 +1,4 @@
+import {legacySkillSave,awaitElder} from './legacy_skill_fixture.mjs';
 /** Real WASM commands + prior binary migration; no mocked API or seeded inventory.
  * node tests/combat_wasm_e2e.mjs /path/to/alpha02/engine.wasm [new engine]
  */
@@ -18,7 +19,8 @@ async function openEngine(file,prior=''){
     try{if(bytes.length)new Uint8Array(e.memory.buffer,p,bytes.length).set(bytes);return read(fn(p,bytes.length));}
     finally{if(bytes.length)e.web_release(p,bytes.length);}
   }
-  call(e.web_init,prior);
+  if(!prior&&file===newPath)prior=await legacySkillSave();
+ call(e.web_init,prior);
   return {
     state:()=>read(e.web_state()),
     world:()=>read(e.web_world()),
@@ -65,9 +67,9 @@ console.log('PASS real previous Alpha 0.2 WASM save migrates equipment and sword
 game=await openEngine(newPath);
 game.cmd({type:'equip_weapon',weapon:'blade'},false);
 game.cmd({type:'skill',slot:'r',x:519,y:359},false);
-game.cmd({type:'learn_skill',skill:'r'});
-game.cmd({type:'learn_skill',skill:'r'},false);
-game.cmd({type:'learn_skill',skill:'x'});
+game.walk(519,440);game.walk(537,450);awaitElder(game);game.cmd({type:'learn_skill',skill:'r',source_id:'town_han_du'});
+game.cmd({type:'learn_skill',skill:'r',source_id:'town_han_du'},false);
+game.cmd({type:'learn_skill',skill:'x',source_id:'town_han_du'});game.walk(519,440);
 assert.equal(game.state().player.spirit_stones,8);
 game.walk(519,281);game.walk(900,281);game.walk(900,267);game.walk(908,247);game.walk(908,200);
 game.cmd({type:"learn_profession",profession_id:"smithing",source_kind:"poi",source_id:"forge_npc"});game.cmd({type:"learn_profession",profession_id:"mining",source_kind:"poi",source_id:"forge_npc"});

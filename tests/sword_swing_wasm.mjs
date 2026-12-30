@@ -1,3 +1,4 @@
+import {initLegacySkills} from './legacy_skill_fixture.mjs';
 // Real production Rust/WebAssembly, no injected character state.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -15,7 +16,7 @@ function cmd(command) {
     return result.state;
   } finally { e.web_release(ptr, buf.length); }
 }
-e.web_init(0, 0);
+await initLegacySkills(e);
 const state = () => read(e.web_state());
 let s = state();
 assert.equal(s.player.equipped_weapon, "sword");

@@ -1,3 +1,4 @@
+import {initLegacySkills} from './legacy_skill_fixture.mjs';
 // Real compiled Rust WASM, actual commands and returned effect snapshots.
 // The renderer clock is evaluated at explicit RAF timestamps for deterministic cel verification.
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ const cmd=command=>{
  try{new Uint8Array(e.memory.buffer,ptr,buf.length).set(buf);return read(e.web_command(ptr,buf.length));}
  finally{e.web_release(ptr,buf.length);}
 };
-e.web_init(0,0);
+await initLegacySkills(e);
 let s=state();
 assert.equal(s.player.equipped_weapon,'sword');
 const originalCultivation=s.player.cultivation;

@@ -1,3 +1,4 @@
+import {legacySkillSave} from './legacy_skill_fixture.mjs';
 // Real WASM movement/combat and actual generated PNGs; clock unit adversarial samples
 // are separate from the real-state renderer acceptance. Canvas2D native, not browser.
 import fs from 'node:fs';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
@@ -6,7 +7,7 @@ const {createCanvas,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas')
 const file=process.argv[2];assert(file);const {instance}=await WebAssembly.instantiate(fs.readFileSync(file),{}),e=instance.exports,enc=new TextEncoder(),dec=new TextDecoder();
 const read=n=>JSON.parse(dec.decode(new Uint8Array(e.memory.buffer,e.web_result_ptr(),n)));
 function call(fn,s=''){const b=enc.encode(s),p=b.length?e.web_alloc(b.length):0;try{if(b.length)new Uint8Array(e.memory.buffer,p,b.length).set(b);return read(fn(p,b.length));}finally{if(b.length)e.web_release(p,b.length)}}
-call(e.web_init);const id='field_boar_river',state=()=>read(e.web_state()),mob=()=>state().mobs.find(m=>m.id===id);let now=0;
+call(e.web_init,await legacySkillSave());const id='field_boar_river',state=()=>read(e.web_state()),mob=()=>state().mobs.find(m=>m.id===id);let now=0;
 const cmd=c=>{const r=call(e.web_command,JSON.stringify(c));assert(r.ok,r.error);return r.state};
 const clock=new BoarAnimationClock(),sheets={move:await loadImage('web/assets/monster-animations/boar-move.png'),combat:await loadImage('web/assets/monster-animations/boar-combat.png')};
 let poses=new Set(),draws=0,walkFrames=new Set(),hitFrames=new Set(),whiffFrames=new Set(),hurtFrames=new Set();

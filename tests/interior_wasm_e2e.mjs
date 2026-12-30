@@ -1,3 +1,4 @@
+import {legacySkillSave} from './legacy_skill_fixture.mjs';
 // Real Rust WASM command path; no injected state.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -13,6 +14,7 @@ async function open(save=""){
   try {if(b.length)new Uint8Array(e.memory.buffer,p,b.length).set(b);return read(fn(p,b.length));}
   finally{if(b.length)e.web_release(p,b.length);}
  };
+ if(!save)save=await legacySkillSave();
  call(e.web_init,save);
  return {state:()=>read(e.web_state()),world:()=>read(e.web_world()),save:()=>read(e.web_save()),tick:t=>e.web_tick(t),
   cmd(c,ok=true){const r=call(e.web_command,JSON.stringify(c));assert.equal(r.ok,ok,r.error);return r.state;},

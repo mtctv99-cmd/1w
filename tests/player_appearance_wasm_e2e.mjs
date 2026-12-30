@@ -1,3 +1,4 @@
+import {legacySkillSave} from './legacy_skill_fixture.mjs';
 // Actual old/current Rust WASM commands and real generated atlas Canvas2D cels.
 // No mock engine, authored fake save, or guessed identity fallback.
 import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
@@ -11,7 +12,7 @@ async function open(path=file,save=''){
  const {instance}=await WebAssembly.instantiate(fs.readFileSync(path),{}),e=instance.exports,enc=new TextEncoder(),dec=new TextDecoder();
  const read=n=>JSON.parse(dec.decode(new Uint8Array(e.memory.buffer,e.web_result_ptr(),n)));
  function call(fn,s=''){const b=enc.encode(s),p=b.length?e.web_alloc(b.length):0;try{if(p)new Uint8Array(e.memory.buffer,p,b.length).set(b);return read(fn(p,b.length))}finally{if(p)e.web_release(p,b.length)}}
- const initialized=call(e.web_init,save);assert.notEqual(initialized?.ok,false,initialized?.error);
+ if(!save&&path===file)save=await legacySkillSave();const initialized=call(e.web_init,save);assert.notEqual(initialized?.ok,false,initialized?.error);
  return {state:()=>read(e.web_state()),world:()=>read(e.web_world()),save:()=>read(e.web_save()),cmd:(c,ok=true)=>{const r=call(e.web_command,JSON.stringify(c));assert.equal(r.ok,ok,r.error);return r.state;},rejectSave:s=>call(e.web_init,JSON.stringify(s)),tick:t=>e.web_tick(t)};
 }
 const cmd=(g,type,args={},ok=true)=>g.cmd({type,...args},ok);
@@ -52,7 +53,7 @@ const id=g=>g.state().player.appearance.preset_id;
 const set=(g,p,ok=true)=>cmd(g,'set_appearance',{preset_id:p,expected_preset_id:id(g)},ok);
 const without=p=>{const q=structuredClone(p);delete q.appearance;return q;};
 let old=await open(prior);walk(old,519,281);cmd(old,'learn_skill',{skill:'r'});old=await open(prior,JSON.stringify(old.save()));const oldSave=old.save();assert(!oldSave.player.appearance);
-let g=await open(file,JSON.stringify(oldSave));assert.equal(id(g),'male_adult_van_du');const migratedPlayer=without(g.state().player);assert.equal(migratedPlayer.storage.payload_revision,1);assert.equal(g.save().inventory_revision,1);delete migratedPlayer.storage.payload_revision;assert.equal(migratedPlayer.profession_learning_version,1);delete migratedPlayer.profession_learning_version;assert.deepEqual(migratedPlayer,oldSave.player);assert.deepEqual(g.save().quest_progress,oldSave.quest_progress);
+let g=await open(file,JSON.stringify(oldSave));assert.equal(id(g),'male_adult_van_du');const migratedPlayer=without(g.state().player);assert.equal(migratedPlayer.storage.payload_revision,1);assert.equal(g.save().inventory_revision,1);delete migratedPlayer.storage.payload_revision;assert.equal(migratedPlayer.profession_learning_version,1);delete migratedPlayer.profession_learning_version;assert.equal(migratedPlayer.skill_learning_version,1);delete migratedPlayer.skill_learning_version;assert.deepEqual(migratedPlayer.learned_skills,[...new Set([...oldSave.player.learned_skills,"kick"])].sort());migratedPlayer.learned_skills=oldSave.player.learned_skills;assert.deepEqual(migratedPlayer,oldSave.player);assert.deepEqual(g.save().quest_progress,oldSave.quest_progress);
 console.log('PASS actual previous save default identity, all existing player fields and quest state preserved');
 const catalog=g.state().appearance_catalog;assert(catalog.length>=2&&new Set(catalog.map(p=>p.id)).size===catalog.length);
 const imgs=new Map;let samples=0;

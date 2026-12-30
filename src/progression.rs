@@ -83,12 +83,15 @@ impl Potential {
 pub fn technique_id(weapon:Option<&str>,slot:&str)->String{
     match weapon{Some(w)=>format!("weapon:{w}:{slot}"),None=>format!("skill:{slot}")}
 }
-pub fn technique_rank(xp:u32)->u32{1+(xp/20).min(30)}
+pub const TECHNIQUE_STEP:u32=20;
+pub fn technique_rank(xp:u32)->u32{1+(xp/TECHNIQUE_STEP).min(30)}
+pub fn technique_maxed(xp:u32)->bool{xp>=TECHNIQUE_STEP*30}
+pub fn technique_progress_xp(xp:u32)->u32{if technique_maxed(xp){TECHNIQUE_STEP}else{xp%TECHNIQUE_STEP}}
 pub fn weapon_technique_bonus(xp:u32)->f32{(xp/20).min(5) as f32}
 #[derive(Debug,Clone,Serialize)]
 pub struct TechniqueView {
     pub id:String,pub label:String,pub slot:String,pub weapon_id:Option<String>,
-    pub available:bool,pub learned:bool,pub mastery_xp:u32,pub mastery_rank:u32,pub mastery_damage_bonus:f32,
+    pub available:bool,pub learned:bool,pub mastery_xp:u32,pub mastery_rank:u32,pub mastery_progress_xp:u32,pub mastery_progress_need:u32,pub mastery_maxed:bool,pub mastery_damage_bonus:f32,
     pub cost:f32,pub resource:&'static str,pub cooldown_seconds:f32,pub range:f32,pub base_damage:f32,pub learn_cost_stones:u32,
     pub cast_shape:&'static str,pub arc_cos:Option<f32>,pub hit_padding:f32,pub omni_radius:f32,
     pub cast_style:&'static str,pub allows_movement:bool,

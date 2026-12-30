@@ -4508,3 +4508,44 @@ html:not([data-control="touch"]) #panel[data-panel="inventory"] #panelBody {over
 html:not([data-control="touch"]) #panel[data-panel="inventory"] .inventory-content-v5 {
   min-height:0;box-sizing:border-box;flex:none;
 }
+/* 0.24: only known techniques, true proficiency and contextual teacher. */
+#panel[data-panel="skill"] .sc-skill-group {
+  margin:9px 0 4px;color:#c7bda5;font:600 11px/1.25 var(--font-ui);
+  padding-bottom:4px;border-bottom:1px solid #555854;
+}
+#panel[data-panel="skill"] .sc-skill-group:first-child {margin-top:0;}
+#panel[data-panel="skill"] #skillBasicRows,
+#panel[data-panel="skill"] #skillArtRows,
+#panel[data-panel="skill"] #skillMoveRows {display:grid;gap:3px;}
+#panel[data-panel="skill"] .sc-ref-row-name progress{
+  appearance:none;width:100%;height:4px;border:0;background:#181b1c;border-radius:0;
+  margin-top:3px;
+}
+#panel[data-panel="skill"] .sc-ref-row-name progress::-webkit-progress-bar {background:#181b1c;}
+#panel[data-panel="skill"] .sc-ref-row-name progress::-webkit-progress-value {background:#a99b72;}
+#panel[data-panel="skill"] .sc-ref-row-name progress::-moz-progress-bar {background:#a99b72;}
+#panel[data-panel="skill"] .sc-mastery-label {display:flex;justify-content:space-between;align-items:center;gap:5px;color:#c9c5b9;font-size:11px;}
+#panel[data-panel="skill"] .sc-mastery-label b{color:#e8dfc8;font-variant-numeric:tabular-nums;}
+#panel[data-panel="skill"] .sc-teacher {background:#262c29;padding:8px 9px;border:1px solid #687164;margin:0 0 8px;}
+#panel[data-panel="skill"] .sc-teacher-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+#panel[data-panel="skill"] .sc-teacher-heading h4{font:bold 15px/1.25 var(--font-heading);margin:0;color:#e8dfc8;}
+#panel[data-panel="skill"] #skillTeacherClose{font-size:16px;padding:0;min-width:30px;min-height:30px;background:transparent;border:0;}
+#panel[data-panel="skill"] .skill-lesson{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 8px;padding:6px 0;border-bottom:1px solid #545e54;}
+#panel[data-panel="skill"] .skill-lesson b{font:600 13px/1.25 var(--font-ui);color:#e8dfc8;}
+#panel[data-panel="skill"] .skill-lesson small{grid-row:2;min-width:0;font-size:11px;line-height:1.25;overflow-wrap:anywhere;color:#c4c2b4;}
+#panel[data-panel="skill"] .skill-lesson button{grid-column:2;grid-row:1/3;min-width:56px;min-height:36px;}
+#panel[data-panel="skill"] .sc-arc-inline{display:grid;gap:4px;font-size:11px;margin-top:8px;color:#c5c0b3;}
+#panel[data-panel="skill"] .sc-arc-inline select{min-height:36px;width:100%;}
+html[data-control="touch"] #panel[data-panel="skill"] :is(#skillTeacherClose,.skill-lesson button,.sc-arc-inline select,#skillTeacherQuest){min-height:44px;}
+/* 0.24: ngự hành belongs to the inventory character equipment rail. */
+#panel[data-panel="inventory"] .bag-mount-manager {min-width:0;border-top:1px solid #726f66;padding-top:4px;}
+#panel[data-panel="inventory"] .bag-mount-manager summary {font-size:11px;color:#e8dfc8;line-height:1.35;cursor:pointer;padding:6px 1px;overflow-wrap:anywhere;}
+#panel[data-panel="inventory"] .bag-mount-manager .sc-traversal {display:grid;gap:4px;min-width:0;}
+#panel[data-panel="inventory"] .bag-mount-manager .sc-traversal>p {font-size:10px;color:#c5c0b3;line-height:1.35;margin:0;overflow-wrap:anywhere;}
+#panel[data-panel="inventory"] .bag-mount-manager .mount-option {display:grid;grid-template-columns:minmax(0,1fr);place-items:center;gap:3px;padding:4px 2px;border:1px solid #565b56;min-width:0;text-align:center;}
+#panel[data-panel="inventory"] .bag-mount-manager .mount-option canvas {width:32px;height:32px;}
+#panel[data-panel="inventory"] .bag-mount-manager .mount-option div {min-width:0;max-width:100%;}
+#panel[data-panel="inventory"] .bag-mount-manager .mount-option b,
+#panel[data-panel="inventory"] .bag-mount-manager .mount-option p {font-size:10px;line-height:1.35;overflow-wrap:anywhere;white-space:normal;margin:0;}
+#panel[data-panel="inventory"] .bag-mount-manager .mount-option button {width:100%;min-width:0;min-height:30px;padding:3px 1px;white-space:normal;font-size:11px;}
+html[data-control="touch"] #panel[data-panel="inventory"] .bag-mount-manager :is(summary,.mount-option button) {min-height:44px;display:grid;align-content:center;}

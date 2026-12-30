@@ -1,0 +1,728 @@
+{
+  "release": "Alpha 0.24 engine/historical broad gate",
+  "baseline_git": "e884ab94d2f0ce64a880d025d4035dadd1cb06ef",
+  "status": "PASS",
+  "engine_sha256": "82f972feaccf570b4aa4ebf76017717aa26f129472f2c05e18ccdb5865fac254",
+  "prior_engine_sha256": "b4b25b924091706d46612149a2ac1b4503c994b50812ce93379e9bd2180b075b",
+  "engine_source_manifest_sha256": "7e4257c4b5ea6c1ca3b753b10fcd2de8d36b4ca1905dd80fdd865253c5018c9b",
+  "test_only_source_manifest_sha256": "c6b6c927cdfb4c439d65856a4084a9f87d20c91e99ae9995bf25a4e7aa338680",
+  "method": "Actual unchanged engine, authentic earlier engine-produced save preconditions where historical combat assumed formerly free Q/E/kick; live navigation to actual elder for R/X learning, actual version and XP metadata verification, no edited player save/XP/inventory, mocks or runtime alterations.",
+  "native": {
+    "passed": 66,
+    "failed": 0,
+    "ignored_historical_fixture": 1
+  },
+  "effective_broad_commands": 101,
+  "initial_broad_passed": 75,
+  "initial_broad_failed": 26,
+  "actual_latest_predecessor_full_parity": 747,
+  "commands": [
+    {
+      "name": "aim_gesture_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS actual client aiming gesture IDs, tap/direction/target lock, precise authority geometry, canceled and duplicate release no cast/resources, real moving cast"
+    },
+    {
+      "name": "appearance_blink_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 16 actual generated same-identity blink samples"
+    },
+    {
+      "name": "asset_placement_validation.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS new measured facade door anchor tolerances, both original/new source crop pixel identities and alpha, fixed town bridge/gates/resources and ten original raster entries, plus exact current exterior raster coverage."
+    },
+    {
+      "name": "basic_combat_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS live native Axum actual punch/kick/Space commands, damage/mastery/stamina, denials, and disposable save/restart."
+    },
+    {
+      "name": "basic_combat_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS old actual engine save migrates without changing equipment/tuvi."
+    },
+    {
+      "name": "boar_animation_wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry2.log",
+      "verification": "PASS actual boar WASM movement/whiff/hit/nonlethal hurt, real Canvas2D draw and fixed pivot: 106 frame samples, walk 3 hit 2 whiff 3 hurt 1 ; stale generation clock unit PASS"
+    },
+    {
+      "name": "chunk_http_smoke.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS native real HTTP: requested manifest and only authoritative current chunk thanh_khe_thon/1_0.json 81387 bytes"
+    },
+    {
+      "name": "chunk_interest_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual WASM AOI: horizontal/vertical seams, continuous exterior crossing, partial interest subset, 5 real visited chunk keys, 10 manifest payload hashes checked, save/reload"
+    },
+    {
+      "name": "chunk_manifest_validation.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "OK"
+    },
+    {
+      "name": "combat_aim_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS live Axum cast commands, no-target and cooldown denials, moving auto hit, directional miss, save/restart."
+    },
+    {
+      "name": "combat_aim_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS previous actual saves retain HP/mastery/cooldown; new cast available after cooldown"
+    },
+    {
+      "name": "combat_loot_ui_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS actual storage UI target/drop/reclaim once and validated trader upgrade/capacity"
+    },
+    {
+      "name": "combat_loot_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS actual boar ground pickup, carried inventory save/death drop exactly once, remote rejection, corpse harvest once, no demon core/tu vi"
+    },
+    {
+      "name": "combat_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry2.log",
+      "verification": "PASS real Rust WASM commands: 4 weapons, acquisition, equip validation, 2 learned skills, costs/cooldowns, mastery and save/reload"
+    },
+    {
+      "name": "dash_charge_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS real native Axum tick charge while walking, max132 and cooldown, held input resumes, cancel/rejection no cost, disposable save restart clears pending charge."
+    },
+    {
+      "name": "dash_charge_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual mounted restrictions, idempotent cancel, real prior-save migration."
+    },
+    {
+      "name": "day_night_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "{\"actualWasm\":true,\"wraps\":2,\"phases\":[\"dawn\",\"day\",\"dusk\",\"night\"],\"tasks\":[\"traveling\",\"dependent\",\"resting\",\"sleeping\",\"harvesting\",\"guarding\",\"transporting_crop\",\"cooking_meal\",\"waiting_food\",\"learning\",\"tending_herbs\",\"harvesting_herbs\",\"delivering_herbs\",\"cultivating\",\"tending_crop\",\"preparing_remedy\",\"visiting_market\",\"playing\",\"eating\",\"delivering_meals\"],\"saveClockPreserved\":true,\"nightInterior\":{\"hour\":22.161112,\"outside\":0.4500185253487871,\"inside\":0.10600333456278169}}"
+    },
+    {
+      "name": "double_dodge_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual HTTP pending cancel no displacement"
+    },
+    {
+      "name": "double_dodge_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS all selected variant identities actual single/hold/double; cosmetic gate protects pending and live blink, save preserves selected identity and recovery"
+    },
+    {
+      "name": "elevation_projection_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual 6 lossless preprojected terrain rasters, matching verified descriptor, no gaps or duplicate seam texels, exact inverse pointer, flat seam. No live warp on healthy derivative."
+    },
+    {
+      "name": "exterior_camera_aperture.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 97336 actual manifest aperture evaluations; max 1-world-px horizontal step changes cameraY 1.250 world px. No browser claims."
+    },
+    {
+      "name": "exterior_seam_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS real WASM continuous exterior both ways, no F/teleport/reset, seam-local save, off-lane blocked"
+    },
+    {
+      "name": "field_landscape_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS real authored field WASM seam both ways, all six real habitat resource harvests+cooldown, shrine cultivation, save/reload, second bridge, quest unchanged"
+    },
+    {
+      "name": "floating_joystick_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual zero-stop after cancelling contact, stale contact ignored"
+    },
+    {
+      "name": "ground_raster_stream_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual HTTP missing/stale manifest, missing/corrupt/wrong-size decoded file, no retry storm, stale metadata rejection, bounded eviction/abort, pending waits without CPU fallback, broken derivative selects live fallback and decoder cleanup 16 closed 16"
+    },
+    {
+      "name": "hosted_appearance_mobility_persistence.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS exact production-adapter + actual release WASM: injected storage exception rolls cosmetic CAS back; durable successful selection, pending not saved, actual immediate event saved and existing generic action save retained, delayed single and blink saved once each"
+    },
+    {
+      "name": "household_life_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual 20Hz two-day household indoor routing, paired doors, ledger conservation, caregiver and durable save/reload {\"crop_ready\":0,\"market_grain\":6,\"market_meals\":10,\"pantries\":{\"chau_household\":0,\"field_pavilion\":0,\"han_household\":0,\"lam_household\":0,\"ly_household\":0,\"tay_bac_watch_household\":0},\"crop_produced\":12,\"grain_harvested\":14,\"grain_delivered\":12,\"grain_cooked\":8,\"meals_eaten\":16,\"meals_delivered\":4,\"herb_ready\":0,\"remedies\":2,\"herbs_grown\":4,\"herbs_harvested\":6,\"herbs_processed\":"
+    },
+    {
+      "name": "hud_action_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual mounted UI readiness for inventory, loot, commerce and normal ground commands"
+    },
+    {
+      "name": "hud_context_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual capacity rejection visible only near ready resource, no unauthorized action"
+    },
+    {
+      "name": "interior_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS real native HTTP: entered actual exterior door, climbed stairs, persisted/restarted same floor with actual inventory and position."
+    },
+    {
+      "name": "interior_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS actual WASM: physical door -> tea ground/trade -> upstairs/rest without tu vi -> attic -> saved floor reload -> paired down/exit -> house rest/exit; actual furniture collision, chunk IDs, inventory and quest state retained."
+    },
+    {
+      "name": "inventory_migration_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual native migration: exact prior backup, collision suffix, durable data, future/backup exhaustion fail closed"
+    },
+    {
+      "name": "keyboard_dash0212_http_e2e",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "{\"result\": \"PASS_REAL_NATIVE_HTTP_OLD_VS_DIRECT\", \"before_old_gesture\": {\"elapsed_ms\": 251.71, \"post_release_ms\": 180.05, \"distance\": 60.0, \"stamina\": 80.0, \"cooldown\": 0.8}, \"after_direct_command\": {\"elapsed_ms\": 6.48, \"post_release_ms\": 6.48, \"distance\": 60.0, \"stamina\": 80.0, \"cooldown\": 0.8}, \"note\": \"local native HTTP observed state; not browser/device latency\"}"
+    },
+    {
+      "name": "keyboard_dash0212_wasm_e2e",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS direct ordinary dash actual seam coordinate/effect, river collision and closed off-seam boundary"
+    },
+    {
+      "name": "legacy_save_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS real prior-WASM migration: Luyện Khí, sword XP 3, coordinates (721.4,359.0) retained, town assigned"
+    },
+    {
+      "name": "local_atlas_validation.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "OK"
+    },
+    {
+      "name": "local_ground_stream_http.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual HTTP/WebP decoder: fit0, rapid pan/release/reopen, peak2/2 real concurrent decoders, 5 closed5, hash and timeout fallback, no retries, 20 bounded diagnostics"
+    },
+    {
+      "name": "local_static_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual static HTTP 31 paths 6040566 bytes SHA exact"
+    },
+    {
+      "name": "macro_geography_validation.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "OK"
+    },
+    {
+      "name": "master_geography_validation.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "OK"
+    },
+    {
+      "name": "minimap_projection.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 64432 actual manifest minimap projection tests, max seam step 2.109 px, all interior planes, fixed 680 span, no browser mocks"
+    },
+    {
+      "name": "mob_visual_prior020_full_parity",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry3.log",
+      "verification": "PASS actual movement, evaded and hit attempt sequences, nonlethal hurt, denied cast, save/reload reset, corpse authority and inactive reset; baseline gameplay parity checks: 747"
+    },
+    {
+      "name": "mob_visual_prior0213_full_parity",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry3.log",
+      "verification": "PASS actual movement, evaded and hit attempt sequences, nonlethal hurt, denied cast, save/reload reset, corpse authority and inactive reset; baseline gameplay parity checks: 747"
+    },
+    {
+      "name": "mob_visual_prior0224_full_parity",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry3.log",
+      "verification": "PASS actual movement, evaded and hit attempt sequences, nonlethal hurt, denied cast, save/reload reset, corpse authority and inactive reset; baseline gameplay parity checks: 747"
+    },
+    {
+      "name": "mob_visual_prior023_full_parity",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry3.log",
+      "verification": "PASS actual movement, evaded and hit attempt sequences, nonlethal hurt, denied cast, save/reload reset, corpse authority and inactive reset; baseline gameplay parity checks: 747"
+    },
+    {
+      "name": "mob_visual_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry4.log",
+      "verification": "PASS actual movement, evaded and hit attempt sequences, nonlethal hurt, denied cast, save/reload reset, corpse authority and inactive reset; baseline gameplay parity checks: 747"
+    },
+    {
+      "name": "mount_visual_wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual traversal WASM purchase/craft/mounted four-direction movement/dismount/reload; rendered all 32 genuine cels with real Canvas2D, actual ground/platform anchor and generated shadow; mounted cast/dash denied."
+    },
+    {
+      "name": "natural_alpha080_save_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual released Alpha0.8 -> merged Alpha0.9 field save: valid exact global position, storage ring, potential, technique/weapon XP, quest/cultivation, actual boar corpse and drop identity/contents preserved, remote denied, unique gear and corpse materials reclaimed exactly once then persisted."
+    },
+    {
+      "name": "npc_animation_wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual active-scene NPC action selector {\"walks\":5071,\"stationary\":2840,\"infants\":1341,\"roles\":[\"villager\",\"guard\",\"wanderer\",\"herbalist\"],\"actions\":[\"walk\",\"carry_walk\",\"work_harvest\",\"work_guard\",\"work_cook\",\"idle\",\"learn\",\"carry_idle\",\"cultivate\",\"work_farm\",\"play\"]}"
+    },
+    {
+      "name": "npc_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "REAL WASM NPC: save/reload preserved active scene residents and energy; PASS"
+    },
+    {
+      "name": "npc_family_animation_wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "{\"actualWasm\":true,\"exactTown\":8,\"samples\":17500,\"infantSamples\":2500,\"carryingWalks\":1186,\"carryingIdle\":1314,\"seenAge\":[\"infant\",\"adult\",\"elder\",\"child\",\"youth\"],\"seenSex\":[\"male\",\"female\"],\"seenActions\":[\"idle\",\"carry_idle\",\"walk\",\"carry_walk\",\"rest\",\"work_harvest\",\"work_guard\",\"work_cook\",\"learn\",\"work_farm\",\"play\",\"feeding\",\"eating\",\"work_transport\",\"deliver\"],\"seenTasks\":[\"dependent\",\"traveling\",\"resting\",\"sleeping\",\"harvesting\",\"transporting_crop\",\"guarding\",\"cooking_meal\",\"waiting_food\","
+    },
+    {
+      "name": "npc_quests_http_smoke.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS real HTTP gather, one-time turn-in/reward, native process restart"
+    },
+    {
+      "name": "npc_quests_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS real NPC quests: live range checks, actual cross-zone gathering, two one-time turn-ins/rewards, history and save/reload"
+    },
+    {
+      "name": "npc_scene_client_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "{\"actualWasm\":true,\"exteriorFrames\":2500,\"interiorFrames\":2501,\"actualActorSamples\":19445,\"indoorInfants\":938,\"seenIndoor\":[\"town_chau_nam\",\"town_moc_nhi\",\"town_chau_son\"],\"seenOutdoor\":[\"town_chau_nam\",\"town_chau_son\",\"town_han_du\",\"town_lam_tam\",\"town_lam_vy\",\"town_lam_yen\",\"town_moc_nhi\",\"field_ly_ve\",\"field_tieu_kieu\",\"tay_bac_watchman\",\"town_ly_minh\"],\"seenTasks\":[\"dependent\",\"traveling\",\"harvesting\",\"guarding\",\"transporting_crop\",\"cooking_meal\",\"waiting_food\",\"learning\",\"tending_herbs\",\"ha"
+    },
+    {
+      "name": "plane_stream_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual WASM + PlaneStream HTTP exterior continuous route both directions; 94 global chunk placements; neighboring field fetched before seam and simultaneously visible; 4 owner changes retained plane cache; peak 10 chunks, 12 requests/630979 bytes, save/reload exact. Browser camera/render untested."
+    },
+    {
+      "name": "player-posture-wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "player_appearance_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS four actual native HTTP appearances persist before response, invalid/atomic-write rollback unchanged, same identity restart, unknown saved ID rejected without overwrite"
+    },
+    {
+      "name": "player_appearance_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry2.log",
+      "verification": "PASS actual PvE death/rebirth retains selected appearance, 508 actual generated body/pose canvas draws"
+    },
+    {
+      "name": "player_progression_http_smoke.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual native HTTP cultivation breakthrough, allocate CAS, negative rejection, dynamic capacity and durable save"
+    },
+    {
+      "name": "player_progression_universal_kick_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS actual final universal kick progression: equipped sword and unarmed use same independent kick XP, true stamina costs, strength/insight, save, no weapon XP/tu vi/potential"
+    },
+    {
+      "name": "player_progression_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry2.log",
+      "verification": "PASS actual WASM potential CAS/invalid inputs/caps/save, dynamic HP/Qi/stamina, real damage/Qi cost, independent sword and crafted blade Q mastery, missed hit no XP, learn cost, real boar kill awards no tu vi/points, death/respawn no duplicate grants"
+    },
+    {
+      "name": "player_strike_wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS real Rust WASM: all eight directions, 4 chronological body frames, no rewind, cooldown denial no new attack, game data unchanged, Q isolated; last actually drawn ID/facing/unique cel count persist without changing duration."
+    },
+    {
+      "name": "profession_migration_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS native actual fixture new-weight-cap.json independent backups, exact items and positive XP, future/backup exhaustion safe"
+    },
+    {
+      "name": "profession_wasm_e2e",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS dual real prior engine migration and exact overweight/XP, default zero professions, legitimate unlearned mining/trade, actual same-scene lessons, duplicate/failed gates, real rank 2 and craft XP, independent learned zero save and reload, no cultivation gain"
+    },
+    {
+      "name": "save_migration_fail_closed.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual WASM fails closed on unsupported/malformed/modern invalid coordinate save; prior initialized game unchanged, real save preserved."
+    },
+    {
+      "name": "save_migration_fail_closed_http.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual native rejects malformed/future revision before server/autosave; exact original bytes retained."
+    },
+    {
+      "name": "skill_cooldown_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry2.log",
+      "verification": "PASS real tap .8/charged 1.3s cooldown fractions, actual charge separation and real mid-cooldown save/reload"
+    },
+    {
+      "name": "skill_learning024_http_e2e",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS native genuine prior skill migration exact backup/collision, durable unlock/mastery and future/backup-exhaustion fail-closed"
+    },
+    {
+      "name": "skill_learning024_wasm_e2e",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS genuine old engine migration all unlocked and historical kick retained, exact old mastery, inventory and wallet"
+    },
+    {
+      "name": "storage_death_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS genuine prior engine held and sealed overfull migration, bounded exact recovery, no duplicate"
+    },
+    {
+      "name": "stream_visibility.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 87536 actual world visual-layer/halo equivalence checks, no duplicate static objects or changed tree ordinals. Browser rendering untested."
+    },
+    {
+      "name": "sword_swing_wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS real Rust WASM: strike 15 damage, 4 qi, 48px, 0.22s, mastery unchanged routing, Q remains slash."
+    },
+    {
+      "name": "tay_bac_layout_validation",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS exact authored terrain/door/road/habitat and guard points, connected 43187 world grid cells 451 room cells road 45668 samples"
+    },
+    {
+      "name": "tay_bac_lo_geography_validation",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS bound actual new content+registry, 11877 full-width road samples collision clear, input support max 0.054487; future edges closed, no active Thanh Hà macro marker"
+    },
+    {
+      "name": "tay_lo_scene_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual complete exterior round-trip and preservation of added inventory"
+    },
+    {
+      "name": "traversal-quick-tap-wasm.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual WASM catalog/traversal and real pill use through quick-tap gate; swipe/cancel/scene/rotation/foreign pointer and duplicate never consume; browser physical input not claimed"
+    },
+    {
+      "name": "traversal_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual native HTTP purchase/duplicate/remote denial, equip separate from mounting, mounted movement/energy, cast gate and real save restart."
+    },
+    {
+      "name": "traversal_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS old actual save migrates with no free mount or item"
+    },
+    {
+      "name": "validate_rooms.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 12 exact authored room floors, all fixtures/actual source art bounds, stable services/residents/returns, paired physically aligned stairs and 1px real-body reachable anchors"
+    },
+    {
+      "name": "verify-actor-art-provenance.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "}"
+    },
+    {
+      "name": "verify-avatar-appearance-art.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS: 120 genuine source-exact cels, 1 identity portrait, 8 source hashes. Asset coverage only; no runtime activation."
+    },
+    {
+      "name": "verify-blink-ripple.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual original ImageGen source hash, exact four distinct native transparent crop/nearest cels, common center pivot"
+    },
+    {
+      "name": "verify-elder-appearance-art.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS: 120 genuine source-exact cels, 1 identity portrait, 7 source hashes. Asset coverage only; no runtime activation."
+    },
+    {
+      "name": "verify-northwest-roadside-art",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 2 original generated and exact cropped roadside candidate sprites; runtime placement remains independent QA"
+    },
+    {
+      "name": "verify-player-postures.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 8 distinct actual generated static cels; exact crop + nearest pixel copy; pivot16,38 fixed, body height20..27px"
+    },
+    {
+      "name": "verify-village-proportional-art.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 6 actual generated native sprites/10 buildings/12 real floors; source exact pixels, doorway centered, floor sizes, scene bounds, reciprocal targets. Actual Rust/NPC/save/browser required separately."
+    },
+    {
+      "name": "verify-young-appearance-art.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS: 120 genuine source-exact cels, 1 identity portrait, 7 source hashes. Asset coverage only; no runtime activation."
+    },
+    {
+      "name": "verify_action_wheel_geometry.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS authored wheel 844 390 cluster 200×164 attack 64 utility 44 hit"
+    },
+    {
+      "name": "verify_appearance_catalog.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS complete actual active preset catalog 4"
+    },
+    {
+      "name": "verify_legacy_alpha02_geometry.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS exact historical engine SHA and actual world payload, optional genuine early fixture"
+    },
+    {
+      "name": "verify_mount_art.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS 10 true RGBA runtime assets, 32 distinct visible mounted cels, all no clipping and stable actual ground/platform anchors, all SHA/source provenance exact"
+    },
+    {
+      "name": "verify_skill_round_art.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS four distinct transparent ImageGen skill state surfaces, exact source crops and SHA in both manifests."
+    },
+    {
+      "name": "village019_geometry_validation.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "grid reached 25426 of 25434 dry safe cells; anchors 73"
+    },
+    {
+      "name": "village_complete_interiors_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS all 10 outdoor buildings enterable via actual paired doors, real indoor crafting from gathered ingredients, floor/quest/household persistence"
+    },
+    {
+      "name": "village_migration_http_e2e.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS actual native 0.18 save backup exact bytes, authoritative migration revision1, reload unchanged, backup not overwritten"
+    },
+    {
+      "name": "village_migration_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry2.log",
+      "verification": "PASS actual previous-save migration 34 fixtures 15 relocated 19 exact-position 34 actual one-time container+currency recoveries"
+    },
+    {
+      "name": "village_v2_npc_routes.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS two days of real WASM simulation (20Hz) plus live save/reload; blockage durations bounded to transient (<2s)."
+    },
+    {
+      "name": "village_wasm_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "PASS village north bridge, safe west-bank harvesting and cooldown at 65,464"
+    },
+    {
+      "name": "world_catalog_validation.py",
+      "status": "PASS",
+      "initial_exit": 0,
+      "final_check": "initial",
+      "verification": "OK"
+    },
+    {
+      "name": "zone_e2e.mjs",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS ALL WASM REAL ZONE E2E"
+    },
+    {
+      "name": "zone_native_e2e",
+      "status": "PASS",
+      "initial_exit": 1,
+      "final_check": "retry.log",
+      "verification": "PASS ALL NATIVE REAL ZONE E2E"
+    }
+  ]
+}

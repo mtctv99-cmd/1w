@@ -274,6 +274,7 @@ mod tests {
     #[test]
     fn actual_pve_death_moves_bag_once_respawn_and_recovery(){
         let mut g=Game::new(World::load(),None);
+        crate::domain::skill_learning::train_fixture(&mut g,"q");
         // Real harvest and forge commands produce an unequipped weapon.
         crate::domain::tests::walk_poi(&mut g,"ore_a");
         g.command(Command::Interact).unwrap();wait(&mut g,19.);g.command(Command::Interact).unwrap();

@@ -1,3 +1,4 @@
+import {legacySkillSave} from './legacy_skill_fixture.mjs';
 // Actual native-compiled-domain WASM exports, real zone data and commands.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -10,6 +11,7 @@ async function open(wasm,save=''){
  function call(fn,s=''){const b=enc.encode(s),p=b.length?e.web_alloc(b.length):0;
   try{if(b.length)new Uint8Array(e.memory.buffer,p,b.length).set(b);return read(fn(p,b.length))}
   finally{if(b.length)e.web_release(p,b.length)}}
+ if(!save&&wasm===file)save=await legacySkillSave();
  call(e.web_init,save);
  return {state:()=>read(e.web_state()),save:()=>read(e.web_save()),cmd:c=>call(e.web_command,JSON.stringify(c)),tick:d=>e.web_tick(d)};
 }

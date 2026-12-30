@@ -37,7 +37,7 @@ def walk(x,y):
         time.sleep(.05)
     raise AssertionError('actual route failed')
 with tempfile.TemporaryDirectory(prefix='1w-combat-aim-http-') as temp:
-    save=Path(temp)/'save.json';proc=boot(save)
+    save=Path(temp)/'save.json';save.write_bytes(Path(os.environ['SKILL_LEGACY_SAVE']).read_bytes());proc=boot(save)
     try:
         s=get('/api/state')
         assert s['cast_targets']['strike']==[]

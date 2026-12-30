@@ -1,3 +1,4 @@
+import {legacySkillSave} from './legacy_skill_fixture.mjs';
 // Real compiled Rust WASM, actual player movement/commands, no seeded state.
 // Client projections against actual Rust WASM responses; browser controls/visual QA still required.
 import assert from "node:assert/strict";
@@ -10,6 +11,7 @@ async function open(file=enginePath,save=""){
  const e=instance.exports,enc=new TextEncoder(),dec=new TextDecoder();
  const read=n=>JSON.parse(dec.decode(new Uint8Array(e.memory.buffer,e.web_result_ptr(),n)));
  const invoke=(fn,text="")=>{const b=enc.encode(text),p=b.length?e.web_alloc(b.length):0;try{if(p)new Uint8Array(e.memory.buffer,p,b.length).set(b);return read(fn(p,b.length))}finally{if(p)e.web_release(p,b.length)}};
+ if(!save&&file===enginePath)save=await legacySkillSave();
  invoke(e.web_init,save);
  return {state:()=>read(e.web_state()),world:()=>read(e.web_world()),save:()=>read(e.web_save()),
    cmd(c,ok=true){const r=invoke(e.web_command,JSON.stringify(c));assert.equal(r.ok,ok,r.error);return r.state;},

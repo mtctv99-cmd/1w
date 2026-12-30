@@ -1,0 +1,47 @@
+{
+  "status": "PASS frozen engine and independent native/WASM regression audit; browser UI gate separate",
+  "candidate": {
+    "wasm_sha256": "82f972feaccf570b4aa4ebf76017717aa26f129472f2c05e18ccdb5865fac254",
+    "native_sha256": "02b805b3168faaed33c5bc54a406dd789330fa3eccd00eb0b9ec62f6b0171c09",
+    "native_test_binary_sha256": "2837351ebe77eece284dbdad740d48c449975b673aa47bd4374f1c079ccaf447",
+    "engine_source_manifest_sha256": "7e4257c4b5ea6c1ca3b753b10fcd2de8d36b4ca1905dd80fdd865253c5018c9b",
+    "prior_0232_wasm_sha256": "b4b25b924091706d46612149a2ac1b4503c994b50812ce93379e9bd2180b075b"
+  },
+  "method": "actual compiled Rust/WASM/API, live movement and authored NPC schedules; isolated actual prior-engine saves; no mock state or gameplay fixture injection",
+  "checks": {
+    "native_rust": "66 pass, 0 fail, 1 previous fixture-only ignore",
+    "fresh": "strike equipped/unarmed + dodge only; locked direct+legacy casts no cooldown/resources/mastery changes",
+    "mentors": "actual moving guard free Q/E/kick and elder paid R/X exactly 2 each; invalid/remote/cross-scene/duplicate/sleeping/mounted/insufficient denied",
+    "mastery": "302 real dummy hits; rank/progress valid at threshold and cap 18,20,22,598,600,602,604",
+    "migration": "actual Alpha0.23.2 prior Q/kick XP and R learned; Q/E/kick/R preserved, no X, exact inventory/profession state and counters; pre-list actual Alpha0.2 historical Q/E/kick only; skill-only independent raw backup and fail-closed future/exhaustion",
+    "unaffected_regression": "hud_action, traversal, village_complete_interiors, npc_quests, professions dual legacy+capacity PASS",
+    "historical_regression": "All ten adapted real prior-engine/real lesson regressions PASS: basic combat, storage death, combat aim, player progression, independent universal kick, combat loot, loot UI, aim gesture, interior, skill cooldown. Initial stale tests rejected due intentionally new skill prerequisites; actual prior-engine migration and mentor actions supplied, not fabricated learned state. Cooldown: 343 authoritative display samples; real variable dodge cooldown/reload."
+  },
+  "files": {
+    "verify-skills-engine.mjs": "87edbb188d6d3dd4074656d1944a1cbfbad538bb8b973cba60ca73337d8e3bb6",
+    "verify-skills-native.py": "4486cea8dc48b198a915f74536a22738d1eaadf61dd46282690f23acf82746d4",
+    "skills-engine-qc.log": "bfedb4081cc93cbfc30dc9c76c694b16793d48d9ab62c2eba1c2dea605bedaf1",
+    "skills-native-qc.log": "545cb55a0e64f6f683a9801e1d4180d2a17259634d2c0d3b972a011e680e8b2a",
+    "native-regression.log": "47b9198b8ff726f4f5ce28be4b3579ae06b596597943f4d4584c1bc74871ea71",
+    "learned-real.json": "4b2dc34528cc7b38ae5fe045d18b3add24e62ab2bc4d59c932b74489c8766057",
+    "legacy-real.json": "560be2dbcdf14103e51ada18e60dc83934fd07dcfc325f7726adcff5065ecfaa",
+    "legacy-alpha02-real.json": "645e2b2bcd3e892bfa64e0dd7a495897abcd8ac3c8d8d9e0e7d50145ba5f7119",
+    "hud_action_wasm_e2e.log": "754b3bb62bd8b806b0e9d2ef7caf19b1997f199637f9b088ca895a08a14e8389",
+    "traversal_wasm_e2e.log": "52b29777ae6d2a3481813cee8381f8dd60b5ff8fb0983f0473f2bab716f312c3",
+    "village_complete_interiors_wasm_e2e.log": "dce780453aa4212b5a9fa79b35a99fd35dcdcd4862da81f8e03ac0a4be357c87",
+    "npc_quests_wasm_e2e.log": "3b4252e82d1443aa7ec2ff20d3c7d18f7a736a3a4b4206a4812117c73b4640e9",
+    "professions_wasm_e2e.log": "8b6037e6f299b9fd94b8be4d3aca9bb87aadad499a891c4d013f70ee901fe0a6",
+    "basic_combat_wasm_e2e.log": "966609050e02e71ce651cf06d84e93b6e1ec4129d905a8f0130a8d1ac08c2a99",
+    "storage_death_wasm_e2e.log": "3de53e8c744054caa4346909b8f285fe4121ffb4af497ada5b2ec76bc39eeda8",
+    "combat_aim_wasm_e2e.log": "3dd652f4b92c71dd339227e5fbfe048351cba8826b58b7e2206839f3af901818",
+    "player_progression_wasm_e2e.log": "a9da101b86859fcb04012012dcfca97ddfe79fb77558e01eaa9c19258c9161ae",
+    "player_progression_universal_kick_wasm_e2e.log": "5d39235b7f0644b9fd27ce479eebe791b829f4a44c2e127fc89f1b9c51a22582",
+    "combat_loot_wasm_e2e.log": "b6a6f51fa8562367db2551e2015a3806b560ac157eab95326f64d66b2ae2c90c",
+    "combat_loot_ui_wasm_e2e.log": "ab276cde0e47b9f42842aa93c98b6aceb2d02ba9b478df679662ae6898a519d2",
+    "aim_gesture_wasm_e2e.log": "f7f865858650fb2d53ab3411aa0e094acd3b7966026ecb6784ca898d9fa3f703",
+    "interior_wasm_e2e.log": "b397ba9c72eb8aeea35284cd165faa69be13c60d8e646deaf6fa50251fb3c99f",
+    "skill_cooldown_wasm_e2e.log": "c36e28df92bab81235068ead6915b92a83a7624e0b95a28c544269894ca43cd8"
+  },
+  "previous_evidence_sha256": "05c80128b4e65b2a0fbbb7f93bc9643ee6910319790e7bc7bff79734ca153298",
+  "runtime_frozen_at_end": "82f972feaccf570b4aa4ebf76017717aa26f129472f2c05e18ccdb5865fac254"
+}

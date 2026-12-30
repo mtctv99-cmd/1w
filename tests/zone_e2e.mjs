@@ -1,3 +1,4 @@
+import {legacySkillSave} from './legacy_skill_fixture.mjs';
 /**
  * End-to-end integration on the shipped engines, not mock APIs or injected player state.
  * Usage:
@@ -29,6 +30,7 @@ class NativeEngine {
   async init() {
     this.temp = fs.mkdtempSync(path.join(os.tmpdir(), '1w-zone-e2e-'));
     this.savePath = path.join(this.temp, 'save.json');
+    fs.writeFileSync(this.savePath,await legacySkillSave());
     const listener = net.createServer();
     await new Promise((resolve,reject) => {listener.once('error',reject);listener.listen(0,'127.0.0.1',resolve);});
     this.port = listener.address().port;
@@ -78,6 +80,7 @@ class WasmEngine {
   async init(saved='') {
     const {instance}=await WebAssembly.instantiate(fs.readFileSync(enginePath),{});
     this.e=instance.exports;
+    if(!saved)saved=await legacySkillSave();
     this.call(this.e.web_init,saved);
   }
   read(n){return JSON.parse(new TextDecoder().decode(new Uint8Array(this.e.memory.buffer,this.e.web_result_ptr(),n)));}

@@ -16,6 +16,8 @@ mod elevation;
 mod progression;
 #[path="professions.rs"]
 mod professions;
+#[path="skill_learning.rs"]
+mod skill_learning;
 #[path="landscape.rs"]
 mod landscape;
 #[path="loot.rs"]
@@ -481,13 +483,10 @@ pub struct DodgeChargeView{
  pub pending_tap:bool,pub pending_seconds:f32,pub double_window_seconds:f32,
  pub tap_max_seconds:f32,pub blink_distance_px:f32,pub blink_stamina_cost:f32,pub blink_cooldown_seconds:f32,
 }
-const LEARNABLE_SKILLS: &[&str] = &["q", "e", "r", "x"];
+const LEARNABLE_SKILLS: &[&str] = &["q", "e", "r", "x", "kick"];
 
 fn default_weapon() -> String {
     "sword".into()
-}
-fn default_learned_skills() -> Vec<String> {
-    vec!["q".into(), "e".into()]
 }
 fn weapon_name(id: &str) -> &'static str {
     match id {
@@ -631,8 +630,10 @@ pub struct Player {
     pub equipment_instances:Vec<loot::EquipmentInstance>,
     #[serde(default)]
     pub weapon_xp: BTreeMap<String, u32>,
-    #[serde(default = "default_learned_skills")]
+    #[serde(default = "skill_learning::missing_list")]
     pub learned_skills: Vec<String>,
+    #[serde(default)]
+    pub skill_learning_version:u8,
     #[serde(default)]
     pub skill_mastery: BTreeMap<String, u32>,
     #[serde(default)]
@@ -676,7 +677,8 @@ impl Player {
             weapons: BTreeMap::from([("sword".into(), 1)]),
             equipment_instances:vec![loot::EquipmentInstance{id:"equipment:starter-sword".into(),item_id:"sword".into(),rank:1}],
             weapon_xp: BTreeMap::from([("sword".into(), 0)]),
-            learned_skills: default_learned_skills(),
+            learned_skills: Vec::new(),
+            skill_learning_version:skill_learning::VERSION,
             skill_mastery: BTreeMap::new(),
             potential:progression::Potential::default(),
             technique_mastery:BTreeMap::new(),
@@ -714,11 +716,6 @@ impl Player {
         }
         self.learned_skills
             .retain(|id| LEARNABLE_SKILLS.contains(&id.as_str()));
-        for base in default_learned_skills() {
-            if !self.learned_skills.contains(&base) {
-                self.learned_skills.push(base);
-            }
-        }
         self.learned_skills.sort();
         self.learned_skills.dedup();
         self.skill_mastery
@@ -820,7 +817,7 @@ impl Player {
                 let label=match (*weapon,q){("sword",false)=>"Kiếm pháp",("sword",true)=>"Kiếm khí",("blade",false)=>"Đao pháp",("blade",true)=>"Đao khí",("fan",false)=>"Phiến pháp",("fan",true)=>"Linh phong",("seal",false)=>"Ấn pháp",("seal",true)=>"Pháp ấn",_=>"Vũ kỹ"};
                 let learned=!q||self.learned_skills.iter().any(|s|s==slot);
                 out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:Some((*weapon).into()),available:learned&&self.weapons.contains_key(*weapon),learned,
-                    mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:progression::weapon_technique_bonus(xp),cost:spec.cost,resource:"qi",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,cast_shape:"cone",arc_cos:Some(spec.cone),hit_padding:7.,omni_radius:12.,cast_style:"instant",allows_movement:true,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
+                    mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_progress_xp:progression::technique_progress_xp(xp),mastery_progress_need:progression::TECHNIQUE_STEP,mastery_maxed:progression::technique_maxed(xp),mastery_damage_bonus:progression::weapon_technique_bonus(xp),cost:spec.cost,resource:"qi",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,cast_shape:"cone",arc_cos:Some(spec.cone),hit_padding:7.,omni_radius:12.,cast_style:"instant",allows_movement:true,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
             }
         }
         // Unarmed is innate, not a crafted weapon or class. Specs are from the
@@ -829,14 +826,14 @@ impl Player {
             let spec=AttackSpec::unarmed_attack(kick);
             let slot=spec.skill_id;let id=progression::technique_id(None,slot);let xp=self.technique_xp(&id);
             let bonus=(self.skill_mastery.get(slot).copied().unwrap_or(0)/20).min(30) as f32*2.;
-            out.push(progression::TechniqueView{id,label:if kick{"Cước pháp".into()}else{"Quyền pháp".into()},slot:slot.into(),weapon_id:if kick{None}else{Some("unarmed".into())},available:true,learned:true,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost:spec.cost,resource:"stamina",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,cast_shape:"cone",arc_cos:Some(spec.cone),hit_padding:7.,omni_radius:12.,cast_style:"instant",allows_movement:true,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
+            out.push(progression::TechniqueView{id,label:if kick{"Cước pháp".into()}else{"Quyền pháp".into()},slot:slot.into(),weapon_id:if kick{None}else{Some("unarmed".into())},available:!kick||self.learned_skills.iter().any(|s|s=="kick"),learned:!kick||self.learned_skills.iter().any(|s|s=="kick"),mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_progress_xp:progression::technique_progress_xp(xp),mastery_progress_need:progression::TECHNIQUE_STEP,mastery_maxed:progression::technique_maxed(xp),mastery_damage_bonus:bonus,cost:spec.cost,resource:"stamina",cooldown_seconds:spec.recovery,range:spec.range,base_damage:spec.damage,cast_shape:"cone",arc_cos:Some(spec.cone),hit_padding:7.,omni_radius:12.,cast_style:"instant",allows_movement:true,learn_cost_stones:0,element:None,affinity:progression::affinity(&self.roots,None)});
         }
         for (slot,label) in [("e","Hộ thể"),("r","Linh Chấn"),("x","Phong Nhận")] {
             let id=progression::technique_id(None,slot);let xp=self.technique_xp(&id);
             let learned=self.learned_skills.iter().any(|s|s==slot);
             let (cost,cooldown_seconds,range,base_damage)=if let Some(spec)=AttackSpec::universal(slot){(spec.cost,spec.recovery,spec.range,spec.damage)}else{(9.,5.,0.,0.)};
             let bonus=if slot=="e"{0.}else{(self.skill_mastery.get(slot).copied().unwrap_or(0)/20).min(30) as f32*2.};
-            out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:None,available:learned,learned,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_damage_bonus:bonus,cost,resource:"qi",cooldown_seconds,range,base_damage,cast_shape:if slot=="e"{"self"}else if slot=="r"{"circle"}else{"cone"},arc_cos:AttackSpec::universal(slot).filter(|s|!s.radial).map(|s|s.cone),hit_padding:if slot=="e"{0.}else{7.},omni_radius:if slot=="x"{12.}else{0.},cast_style:"instant",allows_movement:true,learn_cost_stones:if slot=="e"{0}else{2},element:None,affinity:progression::affinity(&self.roots,None)});
+            out.push(progression::TechniqueView{id,label:label.into(),slot:slot.into(),weapon_id:None,available:learned,learned,mastery_xp:xp,mastery_rank:progression::technique_rank(xp),mastery_progress_xp:progression::technique_progress_xp(xp),mastery_progress_need:progression::TECHNIQUE_STEP,mastery_maxed:progression::technique_maxed(xp),mastery_damage_bonus:bonus,cost,resource:"qi",cooldown_seconds,range,base_damage,cast_shape:if slot=="e"{"self"}else if slot=="r"{"circle"}else{"cone"},arc_cos:AttackSpec::universal(slot).filter(|s|!s.radial).map(|s|s.cone),hit_padding:if slot=="e"{0.}else{7.},omni_radius:if slot=="x"{12.}else{0.},cast_style:"instant",allows_movement:true,learn_cost_stones:skill_learning::cost(slot),element:None,affinity:progression::affinity(&self.roots,None)});
         }
         out
     }
@@ -1118,6 +1115,7 @@ pub struct State {
     pub skill_rank: u32,
     pub progression:progression::ProgressionView,
     pub techniques:Vec<progression::TechniqueView>,
+    pub skill_lessons:Vec<skill_learning::LessonView>,
     pub professions:Vec<professions::ProfessionView>,
     pub profession_catalog:Vec<professions::ProfessionCatalogEntry>,
     pub profession_lessons:Vec<professions::LessonView>,
@@ -1194,6 +1192,7 @@ pub enum Command {
     },
     LearnSkill {
         skill: String,
+        #[serde(default)] source_id:String,
     },
     LearnProfession { profession_id:String, source_kind:professions::SourceKind, source_id:String },
     UseItem {
@@ -1257,9 +1256,11 @@ impl Game {
             }
         }
         professions::validate_sources(&worlds);
+        skill_learning::validate_sources();
         let mut migration=village_migration::MigrationReport::default();
         if let Some(s)=save.as_mut(){
             professions::migrate(&mut s.player)?;
+            skill_learning::migrate(&mut s.player)?;
             if s.inventory_revision>carry::CURRENT_INVENTORY_REVISION{return Err(format!("Bản lưu hành trang thuộc phiên bản mới hơn ({}).",s.inventory_revision));}
             if s.village_layout_revision>village_migration::CURRENT_LAYOUT_REVISION{return Err(format!("Bản lưu thuộc bố cục mới hơn ({}).",s.village_layout_revision));}
             if village_migration::CURRENT_LAYOUT_REVISION==village_migration::TARGET_REV&&s.village_layout_revision!=village_migration::TARGET_REV{
@@ -1426,6 +1427,7 @@ impl Game {
             skill_rank: self.player.skill_rank(),
             progression:self.player.potential.view(self.player.realm,MAX_HP,MAX_QI,MAX_STAMINA),
             techniques:self.player.technique_views(),
+            skill_lessons:self.skill_lessons(),
             professions:professions::views(&self.player),
             profession_catalog:professions::catalog_views(),
             profession_lessons:self.profession_lessons(),
@@ -1942,7 +1944,7 @@ impl Game {
             }
             // Cước pháp is physically independent of equipment; shared weapon_bound=false
             // attack spec keeps stamina cost and XP on skill:kick, not current gear.
-            Command::Kick { x, y } => self.attack(AttackSpec::unarmed_attack(true), x, y),
+            Command::Kick { x, y } => {if !self.player.learned_skills.iter().any(|s|s=="kick"){return Err("Chưa học Cước pháp.".into())} self.attack(AttackSpec::unarmed_attack(true), x, y)},
             Command::Skill { slot, x, y } => {
                 self.player.resting = false;
                 if !self.player.learned_skills.contains(&slot) {
@@ -2053,7 +2055,7 @@ impl Game {
             Command::TurnInQuest { quest_id } => self.turn_in_quest(&quest_id),
             Command::Craft { recipe } => self.craft(&recipe),
             Command::EquipWeapon { weapon } => self.equip_weapon(&weapon),
-            Command::LearnSkill { skill } => self.learn_skill(&skill),
+            Command::LearnSkill { skill,source_id } => self.learn_skill(&skill,&source_id),
             Command::LearnProfession { profession_id, source_kind, source_id }=>self.learn_profession(&profession_id,source_kind,&source_id),
             Command::UseItem { item } => {
                 if item != "pill" {
@@ -2354,35 +2356,10 @@ impl Game {
         }
         checks
     }
-    fn learn_skill(&mut self, skill: &str) -> Result<(), String> {
-        if !LEARNABLE_SKILLS.contains(&skill) {
-            return Err("Kỹ năng không hợp lệ.".into());
-        }
-        if self.player.learned_skills.iter().any(|id| id == skill) {
-            return Err("Đã học kỹ năng này.".into());
-        }
-        if self.player.spirit_stones < 2 {
-            return Err("Cần 2 linh thạch để học kỹ năng.".into());
-        }
-        self.player.spirit_stones -= 2;
-        self.player.learned_skills.push(skill.into());
-        self.player.skill_mastery.entry(skill.into()).or_default();
-        if skill!="q"{self.player.technique_mastery.entry(progression::technique_id(None,skill)).or_default();}
-        let name = if skill == "r" {
-            "Linh Chấn"
-        } else {
-            "Phong Nhận"
-        };
-        self.note(
-            &format!("Lĩnh ngộ {name}; không giới hạn vũ khí."),
-            "profession",
-        );
-        Ok(())
-    }
     fn directed_spec(&self, slot:&str)->Option<AttackSpec>{
         match slot {
             "strike"=>if self.player.equipped_weapon==UNARMED {Some(AttackSpec::unarmed_attack(false))} else {AttackSpec::weapon_attack(&self.player.equipped_weapon,false)},
-            "kick"=>Some(AttackSpec::unarmed_attack(true)),
+            "kick" if self.player.learned_skills.iter().any(|s|s=="kick")=>Some(AttackSpec::unarmed_attack(true)),
             "q" if self.player.learned_skills.contains(&slot.into())=>AttackSpec::weapon_attack(&self.player.equipped_weapon,true),
             "x" if self.player.learned_skills.contains(&slot.into())=>AttackSpec::universal(slot),
             _=>None,
@@ -2626,6 +2603,8 @@ mod tests {
     #[test]
     fn actual_cast_aim_is_finite_scene_scoped_and_preserves_motion(){
         let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"e");
+        skill_learning::train_fixture(&mut g,"q");
         let cast=|slot:&str,aim|Command::Cast{slot:slot.into(),aim};
         let auto=|id:&str|Some(CastAim::Auto{target_id:Some(id.into())});
         let start_qi=g.player.qi;
@@ -2663,7 +2642,8 @@ mod tests {
     }
     #[test]
     fn real_attack_uses_stat_bonus_and_independent_technique_mastery(){
-        let mut g=Game::new(World::load(),None);cultivate_breakthrough(&mut g);
+        let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"q");cultivate_breakthrough(&mut g);
         allocate(&mut g,"strength",2);allocate(&mut g,"insight",2);
         walk_to(&mut g,519.,281.);walk_to(&mut g,775.,281.);walk_to(&mut g,775.,360.);
         let before=g.player.cultivation;let qi=g.player.qi;let hp=g.mobs.iter().find(|m|m.id=="dummy").unwrap().hp;
@@ -2726,6 +2706,7 @@ mod tests {
     #[test]
     fn interior_door_stairs_bed_trade_and_save_roundtrip() {
         let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"e");
         let inventory=g.player.inventory.clone();
         assert!(g.command(Command::Interact).is_err());
         walk_poi(&mut g,"tea_entrance");
@@ -3245,6 +3226,7 @@ mod tests {
     #[test]
     fn real_loot_pickup_corpse_harvest_expiry_and_monster_carry() {
         let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"q");
         let wallet=g.player.spirit_stones;
         g.command(Command::DropItem{item_id:"spirit_stone".into(),quantity:1}).unwrap();
         let id=g.ground_loot[0].id;
@@ -3322,6 +3304,7 @@ mod tests {
     #[test]
     fn inactive_zone_mob_respawn_and_save() {
         let mut g = Game::new(World::load(), None);
+        skill_learning::train_fixture(&mut g,"q");
         reach_town_gate(&mut g);
         enter_field_by_walk(&mut g);
         // Combat in the field uses the same commands as the web and native clients.
@@ -3396,6 +3379,7 @@ mod tests {
     #[test]
     fn all_weapon_types_are_craftable_equippable_and_independently_practiced() {
         let mut g = Game::new(World::load(), None);
+        skill_learning::train_fixture(&mut g,"q");
         assert_eq!(g.player.equipped_weapon, "sword");
         assert!(
             g.command(Command::EquipWeapon {
@@ -3504,18 +3488,16 @@ mod tests {
         assert_eq!(g.player.qi, qi);
         assert!(
             g.command(Command::LearnSkill {
-                skill: "unknown".into()
+                skill: "unknown".into(),source_id:"town_han_du".into()
             })
             .is_err()
         );
         for skill in ["r", "x"] {
-            g.command(Command::LearnSkill {
-                skill: skill.into(),
-            })
-            .unwrap();
+            assert!(g.command(Command::LearnSkill {skill:skill.into(),source_id:"town_han_du".into()}).is_err(),"remote lesson rejected");
+            skill_learning::train_fixture(&mut g,skill);
             assert!(
                 g.command(Command::LearnSkill {
-                    skill: skill.into()
+                    skill: skill.into(),source_id:"town_han_du".into()
                 })
                 .is_err()
             );
@@ -3656,13 +3638,15 @@ mod tests {
     #[test]
     fn unarmed_punch_kick_cost_mastery_and_save_are_independent() {
         let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"kick");
+        skill_learning::train_fixture(&mut g,"q");
         let (x,y)=(g.player.x,g.player.y);
-        // An armed kick is innate and consumes stamina; missing grants no XP.
+        // A learned armed kick consumes stamina; missing grants no XP.
         g.command(Command::Kick{x:x+36.,y}).unwrap();
         assert_eq!(g.player.stamina,91.);
         assert_eq!(g.player.qi,100.);
         assert_eq!(g.player.weapon_xp["sword"],0);
-        assert!(!g.player.skill_mastery.contains_key("kick"));
+        assert_eq!(g.player.skill_mastery.get("kick").copied().unwrap_or(0),0);
         step_seconds(&mut g,1.);
         assert_eq!(g.player.stamina,100.);
         let weapons=g.player.weapons.clone();
@@ -3715,6 +3699,7 @@ mod tests {
     #[test]
     fn universal_kick_does_not_train_or_change_equipped_weapon() {
         let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"kick");
         let target=g.mobs.iter().find(|m|m.id=="dummy").unwrap().clone();
         walk_to(&mut g,target.x-22.,target.y);
         let weapon_xp=g.player.weapon_xp.clone();
@@ -3930,6 +3915,7 @@ mod tests {
     #[test]
     fn mob_visual_events_from_real_combat_only_and_never_saved() {
         let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"q");
         reach_town_gate(&mut g);enter_field_by_walk(&mut g);
         walk_to(&mut g,660.,416.);
         let id="field_boar_river";
@@ -3943,6 +3929,7 @@ mod tests {
         if moved {assert_eq!(current.visual.facing,dir(current.x-before_x,current.y-before_y));}
         // Fresh independent run reproduces real evasion action, no fabricated damage.
         let mut g=Game::new(World::load(),None);
+        skill_learning::train_fixture(&mut g,"q");
         reach_town_gate(&mut g);enter_field_by_walk(&mut g);walk_to(&mut g,660.,416.);
         let m=g.mobs.iter().find(|m|m.id==id).unwrap();let (dx,dy)=(m.x-g.player.x,m.y-g.player.y);
         let hp=g.player.hp;let prior=m.visual.attack_seq;
@@ -3999,6 +3986,7 @@ mod tests {
     #[test]
     fn guard_mastery_requires_absorbing_real_mob_attack() {
         let mut g = Game::new(World::load(), None);
+        skill_learning::train_fixture(&mut g,"e");
         g.command(Command::Skill {
             slot: "e".into(),
             x: 520.,
@@ -4006,7 +3994,7 @@ mod tests {
         })
         .unwrap();
         step_seconds(&mut g, 6.);
-        assert_eq!(g.player.skill_mastery.get("e"), None);
+        assert_eq!(g.player.skill_mastery.get("e").copied().unwrap_or(0),0);
         reach_town_gate(&mut g);
         enter_field_by_walk(&mut g);
         walk_to(&mut g, 660., 416.);
@@ -4043,6 +4031,7 @@ mod tests {
             "potential",
             "technique_mastery",
             "technique_mastery_version",
+            "skill_learning_version",
         ] {
             player.remove(field);
         }
@@ -4052,9 +4041,7 @@ mod tests {
         assert_eq!(restored.player.sword_rank, 3);
         assert_eq!(restored.player.weapon_xp["sword"], 43);
         assert_eq!(restored.player.sword_xp, 43);
-        restored
-            .command(Command::LearnSkill { skill: "r".into() })
-            .unwrap();
+        skill_learning::train_fixture(&mut restored,"r");
         assert!(restored.player.learned_skills.contains(&"r".into()));
     }
 

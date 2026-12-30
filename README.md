@@ -169,3 +169,6 @@ A new character begins with no learned professions. Learn any of the five existi
 
 ### Alpha 0.23.2 — Inventory layout annotations
 Inventory character/gear effectively moves into a collapsible left rail, duplicate capacity control removed, compact search, and true slot/kg capacity pinned at the bottom. See [inventory layout contract](docs/INVENTORY_LAYOUT_0232.md). Engine, save and carrying rules remain identical to 0.23.1.
+
+### Alpha 0.24 — Actual learnable skills + mastery
+Fresh characters start with only normal attack and dash. Cước pháp, weapon art, Hộ thể, Linh Chấn and Phong Nhận require real nearby mentors; old characters retain actual learned skills. Real rank/progress, automatic mobile bindings, contextual lesson controls, and Ngự management in inventory. See [skill rules](docs/SKILL_LEARNING_024.md) and [UI contract](docs/SKILL_PANEL_024_UI.md).

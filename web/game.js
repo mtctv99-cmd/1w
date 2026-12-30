@@ -47,7 +47,7 @@ function loadUiSettings() {
 const uiSettings = loadUiSettings();
 const loadoutKey = "1w-mobile-loadout-v1";
 const loadoutSlots = ["kick", "q", "e", "r", "x"];
-const defaultLoadout = ["kick", "q", "e", "r"];
+const defaultLoadout = ["", "", "", ""];
 function loadLoadout() {
     try {
         const saved = JSON.parse(localStorage.getItem(loadoutKey) || "null");
@@ -65,22 +65,50 @@ function usableLoadout(id) {
     return !!row?.learned && row.available && !(id === "q" && isUnarmed());
 }
 function effectiveLoadout() {
-    return mobileLoadout.map(id => usableLoadout(id) ? id : "");
+    // Keep valid existing assignments. A learned weapon art can be temporarily
+    // unavailable while unarmed; retain its saved preference while using a free
+    // visible cell for another learned technique.
+    const known = (id) => !!id && (state.player.learned_skills ?? []).includes(id);
+    const previous = JSON.stringify(mobileLoadout);
+    mobileLoadout = mobileLoadout.map(id => known(id) ? id : "");
+    for (const id of loadoutSlots.filter(usableLoadout)) {
+        if (mobileLoadout.includes(id))
+            continue;
+        const free = mobileLoadout.indexOf("");
+        if (free >= 0)
+            mobileLoadout[free] = id;
+    }
+    if (previous !== JSON.stringify(mobileLoadout))
+        try {
+            localStorage.setItem(loadoutKey, JSON.stringify(mobileLoadout));
+        }
+        catch { }
+    const actual = mobileLoadout.map(id => usableLoadout(id) ? id : "");
+    for (const id of loadoutSlots.filter(usableLoadout)) {
+        const free = actual.indexOf("");
+        if (free >= 0 && !actual.includes(id))
+            actual[free] = id;
+    }
+    return actual;
 }
 function setLoadout(index, id) {
     if (id && !usableLoadout(id))
         return;
     cancelCombatAim();
-    const duplicate = id ? mobileLoadout.indexOf(id) : -1;
+    // Inline replacement offered only when all four usable slots are full.
+    const actual = effectiveLoadout();
+    if (index < 0 || index >= actual.length)
+        return;
+    const duplicate = id ? actual.indexOf(id) : -1;
     if (duplicate >= 0 && duplicate !== index)
-        mobileLoadout[duplicate] = mobileLoadout[index];
-    mobileLoadout[index] = id;
+        actual[duplicate] = actual[index];
+    actual[index] = id;
+    mobileLoadout = actual;
     try {
         localStorage.setItem(loadoutKey, JSON.stringify(mobileLoadout));
     }
     catch { }
     hotbarLegend = "";
-    loadoutSignature = "";
     updateHotbar();
     refreshSkills();
 }
@@ -2060,13 +2088,11 @@ function currentTechnique(slot) {
         ?? rows.find(t => t.slot === slot && t.weapon_id === null);
 }
 const learned = (id) => {
-    if (id === "kick")
-        return true;
     if (id === "q" && isUnarmed())
         return false;
     const entry = currentTechnique(id);
     if (entry)
-        return entry.learned;
+        return entry.learned && entry.available;
     return ["strike", "dodge", "pill"].includes(id) || (state.player.learned_skills || []).includes(id);
 };
 const skillInfo = () => {
@@ -2129,7 +2155,7 @@ const skillInfo = () => {
             name: state.traversal?.mode && state.traversal.mode !== "ground" ? "Xuống" : "Ngự",
             key: "V", icon: state.traversal?.mode && state.traversal.mode !== "ground" ? "dismount" : "mount",
             cd: "none", duration: 1,
-            description: state.traversal?.reason || "Ngự cưỡi thú hoặc ngự kiếm đã chọn. Chọn trong bảng Kỹ năng.",
+            description: state.traversal?.reason || "Cưỡi thú hoặc ngự kiếm đã chọn. Quản lý ngự hành trong Hành trang → Nhân vật · Trang bị.",
         },
         pill: {
             name: "Hồi Xuân",
@@ -2273,7 +2299,7 @@ function updateHotbar() {
         for (const el of skillButtons) {
             const id = el.dataset.skill || "strike", def = defs[id], active = id === "mount" ? !!state.traversal?.can_toggle : learned(id);
             const arcIndex = arc.indexOf(id);
-            el.hidden = id === "pill" || (touch && loadoutSlots.includes(id) && arcIndex < 0) || (!touch && id === "q" && isUnarmed());
+            el.hidden = id === "pill" || (loadoutSlots.includes(id) && !active) || (touch && loadoutSlots.includes(id) && arcIndex < 0);
             if (touch && arcIndex >= 0)
                 el.dataset.arc = String(arcIndex);
             else
@@ -2284,8 +2310,8 @@ function updateHotbar() {
             el.classList.toggle("locked", !active);
             setAttr(el, "aria-label", active
                 ? `${def.name} · ${def.key}`
-                : `${def.name} · Chưa học, mở bảng kỹ năng`);
-            el.title = id === "mount" ? def.description : mounted ? "Xuống ngựa/kiếm trước khi chiến đấu." : active ? def.description : "Chưa học. Mở bảng kỹ năng để học.";
+                : `${def.name} · Chưa học · tìm người truyền dạy`);
+            el.title = id === "mount" ? def.description : mounted ? "Xuống ngựa/kiếm trước khi chiến đấu." : active ? def.description : "Chưa học. Hãy tìm người truyền dạy.";
             if (id === "mount")
                 setAttr(el, "aria-label", def.name + " (V) · " + def.description);
             const canvas = el.querySelector("canvas[data-icon]");
@@ -2308,7 +2334,7 @@ function updateHotbar() {
     }
     for (const el of document.querySelectorAll("[data-empty-arc]")) {
         el.hidden = !touch || !!arc[Number(el.dataset.emptyArc)];
-        el.disabled = !!mounted;
+        el.disabled = true;
     }
     syncDashUi();
     for (const el of skillButtons) {
@@ -2537,10 +2563,10 @@ function hud() {
     }
     if (panel === "cult")
         refreshPotential();
-    if (panel === "skill") {
+    if (panel === "skill")
         refreshSkills();
+    if (panel === "inventory")
         refreshTraversal();
-    }
     if (panel === "inventory")
         refreshInventory();
     if (panel === "craft")
@@ -2563,7 +2589,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = `${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-    document.title = `1W Alpha 0.23.2 · ${world.name}`;
+    document.title = `1W Alpha 0.24 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2748,7 +2774,7 @@ function send(cmd, silent = false, before) {
                 return false;
             }
         }
-        if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse", "use_item", "mount", "equip_mount", "drop_item", "drop_equipment", "drop_storage", "buy_storage"].includes(cmd.type))
+        if (owner !== state.world_id && ["cast", "strike", "kick", "skill", "interact", "talk_npc", "learn_skill", "accept_quest", "turn_in_quest", "craft", "trade", "pickup_loot", "harvest_corpse", "use_item", "mount", "equip_mount", "drop_item", "drop_equipment", "drop_storage", "buy_storage"].includes(cmd.type))
             return false;
         // A map view only allows zero movement commands (also used to poll state).
         if (worldMapDialog.open && cmd.type !== "dodge_cancel" &&
@@ -3081,15 +3107,8 @@ function validCastSlot(slot, notify = true) {
         return false;
     }
     if (!learned(slot)) {
-        if (notify) {
-            if (panel !== "skill")
-                openPanel("skill");
-            selectSkillMode("techniques");
-            selectSkill(slot);
-            const btn = $(`learn-${slot}`);
-            if (btn && !btn.hidden)
-                btn.focus();
-        }
+        if (notify)
+            showToast("Chưa học chiêu này. Hãy tìm người truyền dạy.");
         return false;
     }
     return true;
@@ -3325,7 +3344,11 @@ async function interact() {
             if (world.id === talkZone)
                 npcTalkUntil.set(npcId, performance.now() + 1400);
             showToast(state.last_message);
-            if ((state.profession_lessons ?? []).some(lesson => lesson.kind === "npc" && lesson.source_id === npcId && lesson.can_learn)) {
+            if ((state.skill_lessons ?? []).some(lesson => lesson.source_id === npcId)) {
+                openPanel("skill", { refresh: true });
+                showSkillTeacher(npcId);
+            }
+            else if ((state.profession_lessons ?? []).some(lesson => lesson.kind === "npc" && lesson.source_id === npcId && lesson.can_learn)) {
                 openPanel("craft", { refresh: true });
                 showProfessionDiscovery(npcId);
             }
@@ -3990,6 +4013,9 @@ function initInventory() {
             <button id="equippedMount" type="button" class="equipped-slot" aria-pressed="false" hidden><canvas width="40" height="40" data-icon="mount" aria-hidden="true"></canvas><span><b id="equippedMountName"></b><small>Ngự hành đã chọn</small></span></button>
           </div>
         </div>
+      <details id="bagMountManager" class="bag-mount-manager">
+        <summary>Quản lý ngự hành</summary><div id="traversalOptions" class="sc-traversal"></div>
+      </details>
       <section id="storagePanel" class="storage-panel" hidden aria-labelledby="storageTitle">
         <button id="storageManage" class="storage-title-row" type="button" aria-expanded="false" aria-controls="storageManageBody" title="Quản lý vật trữ">
           <canvas id="storageIcon" width="40" height="40" data-icon="" aria-hidden="true"></canvas>
@@ -4316,179 +4342,221 @@ function setSkillCraftIcon(canvas, icon) {
     }
 }
 let learningSkill = "";
-let techniqueSignature = "";
+let skillTeacher = null;
+let skillTeacherSignature = "";
+let skillTeacherName = "";
+let skillStructure = "";
+let traversalSignature = "";
+let traversalRoot = null;
 const panelSkillIds = ["strike", "kick", "q", "e", "r", "x", "dodge"];
-const skillModes = [["techniques", "Chiêu thức"], ["loadout", "Bố trí"], ["mount", "Ngự"]];
-let selectedSkillMode = "techniques";
+const learnedArtIds = ["kick", "q", "e", "r", "x"];
+const lessonLabels = { kick: "Cước pháp", q: "Vũ kỹ", e: "Hộ thể", r: "Linh Chấn", x: "Phong Nhận" };
 let selectedPanelSkill = "strike";
-function selectSkillMode(mode) {
-    if (panel !== "skill" || !$("skillModeTechniques"))
-        return;
-    selectedSkillMode = mode;
-    for (const [id] of skillModes) {
-        const label = id.charAt(0).toUpperCase() + id.slice(1);
-        const selected = id === mode, tab = $("skillMode" + label);
-        setAttr(tab, "aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        $("skillView" + label).hidden = !selected;
-    }
-}
+const visibleArts = () => learnedArtIds.filter(id => { const row = currentTechnique(id); return !!row?.learned || (state.player.learned_skills ?? []).includes(id); });
+const visiblePanelSkills = () => ["strike", ...visibleArts(), "dodge"];
 function selectSkill(id) {
-    if (panel !== "skill" || !panelSkillIds.includes(id) || !$("skillList"))
+    if (panel !== "skill" || !visiblePanelSkills().includes(id) || !$("skillList"))
         return;
     selectedPanelSkill = id;
-    for (const slot of panelSkillIds) {
-        const chosen = slot === selectedPanelSkill;
-        $(`skill-entry-${slot}`).dataset.selected = String(chosen);
+    for (const slot of visiblePanelSkills()) {
+        const chosen = slot === selectedPanelSkill, entry = $(`skill-entry-${slot}`);
+        if (!entry)
+            continue;
+        entry.dataset.selected = String(chosen);
         setAttr($(`skill-select-${slot}`), "aria-pressed", String(chosen));
         $(`skill-detail-${slot}`).hidden = !chosen;
     }
+}
+const skillStats = [["damage", "Sát thương gốc"], ["bonus", "Thưởng thuần thục"], ["cost", "Tiêu hao"], ["cooldown", "Hồi chiêu"], ["range", "Tầm"], ["charge", "Giữ lướt"], ["blink", "Dịch chuyển đôi"]];
+function skillListRow(id) {
+    return `<article class="skill-entry sc-skill" id="skill-entry-${id}">
+    <button type="button" id="skill-select-${id}" data-skill-choice="${id}" aria-pressed="false" class="sc-select-row">
+      <span class="sc-ref-icon-frame"><canvas class="sc-icon sc-icon-md" width="32" height="32" id="skill-icon-${id}" aria-hidden="true"></canvas></span>
+      <span class="sc-ref-row-name"><b id="skill-name-${id}"></b><small id="skill-rank-${id}"></small><progress id="skill-row-progress-${id}" aria-label="Tiến độ thuần thục" hidden></progress></span>
+      <kbd id="skill-key-${id}"></kbd>
+    </button></article>`;
+}
+function skillDetailMarkup(id) {
+    return `<section class="sc-ref-skill-detail" id="skill-detail-${id}" aria-labelledby="skill-detail-name-${id}" hidden>
+    <div class="sc-detail-grid">
+      <span class="sc-ref-detail-icon"><canvas class="sc-icon" width="56" height="56" id="skill-detail-icon-${id}" aria-hidden="true"></canvas></span>
+      <div class="sc-detail-main">
+        <div class="sc-detail-title"><h4 id="skill-detail-name-${id}"></h4><b id="skill-state-${id}" class="sc-detail-state"></b></div>
+        <dl class="sc-stat-list">
+          ${skillStats.map(([key, label]) => `<div><dt>${label}</dt><dd id="skill-stat-${key}-${id}"></dd></div>`).join("")}
+          <div><dt>Thuần thục (XP)</dt><dd id="skill-xp-${id}"></dd></div>
+        </dl>
+        <div class="sc-mastery-label" id="skill-progress-label-${id}" hidden><span>Tiến độ bậc</span><b id="skill-progress-text-${id}"></b></div>
+        <div class="sc-mastery-meter" id="skill-progress-${id}" role="progressbar" aria-label="Thuần thục trong bậc" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" hidden><i id="skill-progress-fill-${id}"></i></div>
+        <p id="skill-desc-${id}" class="sc-guide"></p>
+      </div>
+    </div>
+    <label id="skill-arc-inline-${id}" class="sc-arc-inline" hidden>Ô chiêu nhanh <select id="skill-arc-select-${id}" aria-label="Chọn ô chiêu nhanh"></select></label>
+  </section>`;
+}
+function rebuildSkillList() {
+    const arts = visibleArts(), ids = visiblePanelSkills(), signature = JSON.stringify([state.player.equipped_weapon, ids]);
+    if (signature === skillStructure)
+        return;
+    skillStructure = signature;
+    if (!ids.includes(selectedPanelSkill))
+        selectedPanelSkill = "strike";
+    $("skillBasicRows").innerHTML = skillListRow("strike");
+    $("skillArtRows").innerHTML = arts.map(skillListRow).join("");
+    $("skillArtEmpty").hidden = arts.length > 0;
+    $("skillMoveRows").innerHTML = skillListRow("dodge");
+    $("skillDetails").innerHTML = ids.map(skillDetailMarkup).join("");
+    for (const button of $("skillList").querySelectorAll("[data-skill-choice]"))
+        button.onclick = () => selectSkill(button.dataset.skillChoice);
 }
 function skillDetailStat(id, key, value) {
     const field = $(`skill-stat-${key}-${id}`);
     field.closest("div").hidden = value === undefined;
     setText(field, value === undefined ? "" : String(value));
 }
-function refreshSkills() {
-    if (panel !== "skill")
+function skillMastery(id, row) {
+    const value = row?.mastery_progress_xp, need = row?.mastery_progress_need, maxed = row?.mastery_maxed;
+    const valid = typeof value === "number" && typeof need === "number" && need > 0;
+    const rowMeter = $(`skill-row-progress-${id}`), detail = $(`skill-progress-${id}`), label = $(`skill-progress-label-${id}`);
+    rowMeter.hidden = detail.hidden = label.hidden = !valid;
+    if (!valid)
         return;
-    refreshLoadout();
-    const p = state.player, defs = skillInfo();
-    setText($("pWeapon"), weaponName(p.equipped_weapon));
-    setSkillCraftIcon($("pWeaponIcon"), isUnarmed() ? "punch" : weaponCatalog[p.equipped_weapon]?.icon);
-    setText($("pWeaponXp"), String(p.weapon_xp?.[p.equipped_weapon] || 0));
-    setText($("pSkillStones"), String(p.spirit_stones));
+    const actual = Math.min(need, Math.max(0, value));
+    const copy = maxed ? "Tối đa" : `${actual}/${need} XP`;
+    rowMeter.max = need;
+    rowMeter.value = actual;
+    setAttr(rowMeter, "aria-label", `Tiến độ bậc · ${copy}`);
+    setWidth($(`skill-progress-fill-${id}`), actual / need * 100);
+    setAttr(detail, "aria-valuemax", String(need));
+    setAttr(detail, "aria-valuenow", String(actual));
+    setAttr(detail, "aria-valuetext", copy);
+    setText($(`skill-progress-text-${id}`), copy);
+}
+function showSkillTeacher(source) {
+    skillTeacher = source;
+    skillTeacherName = (state.skill_lessons ?? []).find(l => l.source_id === source)?.source_name ?? "Người truyền dạy";
+    skillTeacherSignature = "";
+    refreshSkills();
+}
+function refreshSkillTeacher() {
+    const block = $("skillTeacher"), list = $("skillTeacherLessons"), lessons = (state.skill_lessons ?? []).filter(l => l.source_id === skillTeacher);
+    const quest = !!skillTeacher && (state.npc_quests ?? []).some(q => q.npc_id === skillTeacher && q.status !== "completed");
+    block.hidden = !skillTeacher;
+    if (!skillTeacher)
+        return;
+    const signature = JSON.stringify([skillTeacher, lessons, quest, learningSkill]);
+    if (signature === skillTeacherSignature)
+        return;
+    skillTeacherSignature = signature;
+    setText($("skillTeacherName"), lessons[0]?.source_name ?? skillTeacherName);
+    list.replaceChildren();
+    for (const lesson of lessons) {
+        const card = document.createElement("section");
+        card.className = "skill-lesson";
+        const title = document.createElement("b");
+        title.textContent = lesson.label || lessonLabels[lesson.skill];
+        const hint = document.createElement("small");
+        hint.textContent = lesson.reason || (!lesson.cost_stones ? "Miễn phí" : `${lesson.cost_stones} linh thạch`);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.id = `learn-${lesson.skill}`;
+        button.dataset.learn = lesson.skill;
+        button.textContent = learningSkill === lesson.skill ? "Đang học…" : "Học";
+        button.disabled = !!learningSkill || !lesson.can_learn;
+        button.title = lesson.reason;
+        button.onclick = async () => {
+            if (learningSkill || button.disabled || skillTeacher !== lesson.source_id)
+                return;
+            learningSkill = lesson.skill;
+            refreshSkills();
+            const ok = await send({ type: "learn_skill", skill: lesson.skill, source_id: lesson.source_id });
+            learningSkill = "";
+            if (panel === "skill") {
+                refreshSkills();
+                setText($("learnStatus"), ok ? state.last_message || "Đã học kỹ năng." : "Không thể học. Kiểm tra điều kiện từ người dạy.");
+                if (ok) {
+                    effectiveLoadout();
+                    updateHotbar();
+                    if (visiblePanelSkills().includes(lesson.skill))
+                        selectSkill(lesson.skill);
+                    showToast(state.last_message || "Đã học kỹ năng.");
+                }
+            }
+        };
+        card.append(title, hint, button);
+        list.append(card);
+    }
+    $("skillTeacherEmpty").hidden = lessons.length > 0;
+    const questButton = $("skillTeacherQuest");
+    questButton.hidden = !quest;
+    questButton.onclick = () => { guideNpc = skillTeacher ?? ""; openPanel("guide"); showGuideTasks(true); };
+}
+function refreshSkills() {
+    if (panel !== "skill" || !$("skillList"))
+        return;
+    rebuildSkillList();
+    const defs = skillInfo(), arts = visibleArts(), p = state.player;
+    setText($("skillLearnedCount"), `${arts.length} chiêu đã học`);
     const why = groundActionBlock(state);
     setText($("skillActionReason"), why);
     $("skillActionReason").hidden = !why;
-    setText($("skillLearnedCount"), panelSkillIds.filter(learned).length + " / " + panelSkillIds.length + " đã mở");
-    for (const id of panelSkillIds) {
-        const active = learned(id), row = currentTechnique(id), def = defs[id], dodge = id === "dodge" ? state.dodge_charge : undefined;
-        const entry = $(`skill-entry-${id}`);
-        entry.dataset.learned = String(active);
-        setSkillCraftIcon($(`skill-icon-${id}`), def.icon);
-        setSkillCraftIcon($(`skill-detail-icon-${id}`), def.icon);
-        setText($(`skill-name-${id}`), def.name);
-        setText($(`skill-detail-name-${id}`), def.name);
+    const actual = effectiveLoadout(), available = loadoutSlots.filter(usableLoadout);
+    for (const id of visiblePanelSkills()) {
+        const row = currentTechnique(id), def = defs[id], dodge = id === "dodge" ? state.dodge_charge : undefined;
+        // A known weapon art remains in the ledger when the weapon is removed.
+        // There is no current weapon-specific mastery/stat row, so do not borrow
+        // another weapon's data or construct fictional numbers.
+        const needsWeapon = id === "q" && isUnarmed(), icon = needsWeapon ? "slash" : def.icon;
+        setSkillCraftIcon($(`skill-icon-${id}`), icon);
+        setSkillCraftIcon($(`skill-detail-icon-${id}`), icon);
+        const label = id === "strike" ? "Đánh thường" : id === "dodge" ? "Lướt" : needsWeapon ? "Vũ kỹ" : def.name;
+        setText($(`skill-name-${id}`), label);
+        setText($(`skill-detail-name-${id}`), id === "strike" ? `${label} · ${def.name}` : label);
         const shortKey = def.key === "Chuột trái" ? "LMB" : def.key === "Chuột phải" ? "RMB" : def.key;
         setText($(`skill-key-${id}`), shortKey);
-        setAttr($(`skill-select-${id}`), "aria-label", def.name + " · " + def.key + (active ? "" : id === "q" && isUnarmed() ? " · Cần vũ khí" : " · Chưa học"));
-        const lock = $(`skill-lock-${id}`);
-        lock.hidden = active;
-        setText(lock, id === "q" && isUnarmed() ? "Cần vũ khí" : "Chưa học");
-        setText($(`skill-state-${id}`), active ? (row ? `Bậc ${row.mastery_rank}` : "Đã mở") : id === "q" && isUnarmed() ? "Cần vũ khí" : "Chưa học");
-        const xp = row && active ? row.mastery_xp : active && id !== "dodge" ? (p.skill_mastery?.[id] || 0) : undefined;
-        setText($(`skill-xp-${id}`), xp === undefined ? "" : String(xp));
-        $(`skill-xp-${id}`).closest("div").hidden = xp === undefined;
-        // The Rust contract uses 20 XP/rank, capped at rank 31.
-        const progress = $(`skill-progress-${id}`), inRank = row && active ? (row.mastery_rank >= 31 ? 20 : row.mastery_xp % 20) : undefined;
-        progress.hidden = inRank === undefined;
-        if (inRank !== undefined) {
-            setWidth($(`skill-progress-fill-${id}`), inRank / 20 * 100);
-            setAttr(progress, "aria-valuenow", String(inRank));
-            setAttr(progress, "aria-valuetext", row.mastery_rank >= 31 ? "Bậc tối đa" : `${inRank} / 20 XP trong bậc`);
-        }
-        skillDetailStat(id, "damage", row ? row.base_damage : undefined);
-        skillDetailStat(id, "bonus", row && active && row.base_damage > 0 ? `+${row.mastery_damage_bonus}` : undefined);
+        setAttr($(`skill-select-${id}`), "aria-label", label + " · " + def.key);
+        const rank = needsWeapon ? "Cần vũ khí" : row ? `Bậc ${row.mastery_rank}` : id === "dodge" ? "Di chuyển" : "Cơ bản";
+        setText($(`skill-rank-${id}`), row ? `${id === "strike" ? def.name + " · " : ""}${rank} · ${row.mastery_maxed ? "Tối đa" : `${row.mastery_progress_xp}/${row.mastery_progress_need} XP`}` : rank);
+        setText($(`skill-state-${id}`), rank);
+        setText($(`skill-xp-${id}`), row ? String(row.mastery_xp) : "");
+        $(`skill-xp-${id}`).closest("div").hidden = !row;
+        skillMastery(id, row);
+        skillDetailStat(id, "damage", row?.base_damage);
+        skillDetailStat(id, "bonus", row && row.base_damage > 0 ? `+${row.mastery_damage_bonus}` : undefined);
         skillDetailStat(id, "cost", row ? `${row.cost} ${row.resource === "qi" ? "linh lực" : "thể lực"}` : dodge ? `${dodge.stamina_cost} thể lực` : undefined);
         skillDetailStat(id, "cooldown", row ? `${row.cooldown_seconds}s` : dodge ? `${dodge.cooldown_seconds}s` : undefined);
         skillDetailStat(id, "range", row && row.range > 0 ? `${row.range} px` : dodge ? `${dodge.base_distance_px} px` : undefined);
         skillDetailStat(id, "charge", dodge ? `${dodge.max_distance_px} px · tối đa ${dodge.max_charge_seconds}s` : undefined);
         skillDetailStat(id, "blink", dodge && dodge.blink_distance_px !== undefined ? `${dodge.blink_distance_px} px · ${dodge.blink_stamina_cost} thể lực` : undefined);
-        const description = $(`skill-desc-${id}`), copy = id === "q" && isUnarmed() ? "Trang bị vũ khí để thi triển." : id === "e" ? "Tạo hộ thể giảm sát thương nhận vào." : row ? "" : def.description;
+        const copy = needsWeapon ? "Đã học Vũ kỹ. Trang bị vũ khí để xem thuần thục và dùng chiêu." : id === "strike" ? (isUnarmed() ? "Đòn thường tay không." : "Đòn thường · " + weaponName(p.equipped_weapon)) : id === "kick" ? "Cước pháp dùng cả khi cầm vũ khí." : id === "e" ? "Tạo hộ thể giảm sát thương nhận vào." : id === "dodge" ? def.description : "";
+        const description = $(`skill-desc-${id}`);
         setText(description, copy);
         description.hidden = !copy;
-        const button = $(`learn-${id}`);
-        if (button) {
-            const cost = row?.learn_cost_stones ?? 2;
-            button.hidden = active;
-            const reason = groundActionBlock(state) || (p.spirit_stones < cost ? `Thiếu ${cost - p.spirit_stones} linh thạch.` : "");
-            button.disabled = !!learningSkill || !!reason;
-            button.title = reason;
-            setText(button, learningSkill === id ? "Đang học…" : `Học · ${cost} linh thạch`);
-            const warning = $(`skill-learn-reason-${id}`);
-            setText(warning, reason);
-            warning.hidden = active || !reason;
-            $(`skill-learn-group-${id}`).hidden = active;
-        }
-    }
-    // Actual owned techniques are independently tracked, even when another
-    // weapon is equipped. No class selection or fictitious spendable XP.
-    const rows = (state.techniques ?? []).filter(t => t.weapon_id !== null && t.weapon_id !== p.equipped_weapon && t.slot !== "kick" && t.learned && t.available);
-    const sig = JSON.stringify(rows);
-    if (sig !== techniqueSignature) {
-        techniqueSignature = sig;
-        const ledger = $("otherTechniques");
-        ledger.replaceChildren();
-        ledger.hidden = !rows.length;
-        if (rows.length) {
-            const heading = document.createElement("h3");
-            heading.textContent = "Kỹ thuật vũ khí khác";
-            ledger.append(heading);
-            for (const row of rows) {
-                const line = document.createElement("div");
-                line.className = "sc-technique-summary";
-                const name = document.createElement("span");
-                name.textContent = `${weaponName(row.weapon_id ?? "")} · ${row.label}`;
-                const xp = document.createElement("b");
-                xp.textContent = `Bậc ${row.mastery_rank} · ${row.mastery_xp} XP`;
-                line.append(name, xp);
-                ledger.append(line);
+        const inline = $(`skill-arc-inline-${id}`), select = $(`skill-arc-select-${id}`);
+        inline.hidden = available.length <= 4 || !usableLoadout(id) || actual.includes(id);
+        if (!inline.hidden) {
+            const sig = JSON.stringify(actual);
+            if (select.dataset.signature !== sig) {
+                select.dataset.signature = sig;
+                select.replaceChildren(new Option("Chọn ô để thay", ""));
+                actual.forEach((bound, i) => select.append(new Option(`Ô ${i + 1} · ${bound ? defs[bound].name : "Trống"}`, String(i))));
             }
+            select.onchange = () => { if (select.value !== "")
+                setLoadout(Number(select.value), id); };
         }
     }
-}
-let loadoutSignature = "", traversalSignature = "";
-function refreshLoadout() {
-    const controls = $("mobileLoadout");
-    if (!controls)
-        return;
-    const choices = loadoutSlots.filter(usableLoadout), defs = skillInfo(), actual = effectiveLoadout();
-    const signature = JSON.stringify([mobileLoadout, actual, choices.map(v => [v, defs[v].name])]);
-    if (signature === loadoutSignature)
-        return;
-    loadoutSignature = signature;
-    const previousFocus = document.activeElement instanceof HTMLSelectElement && controls.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null;
-    controls.replaceChildren();
-    for (let i = 0; i < 4; i++) {
-        const label = document.createElement("label");
-        label.className = "loadout-row sc-loadout-slot";
-        const legend = document.createElement("span");
-        legend.className = "sc-loadout-number";
-        legend.textContent = "Ô " + (i + 1);
-        const select = document.createElement("select");
-        select.setAttribute("aria-label", "Kỹ năng ô " + (i + 1));
-        select.append(new Option("Để trống", ""));
-        for (const value of choices)
-            select.append(new Option(defs[value].name, value));
-        const configured = mobileLoadout[i];
-        if (configured && !usableLoadout(configured)) {
-            const unavailable = new Option(defs[configured].name + " (chưa dùng được)", configured);
-            unavailable.disabled = true;
-            select.append(unavailable);
-        }
-        select.value = configured;
-        select.onchange = () => setLoadout(i, select.value);
-        const icon = document.createElement("canvas");
-        icon.className = "sc-icon";
-        icon.width = 28;
-        icon.height = 28;
-        icon.setAttribute("aria-hidden", "true");
-        setSkillCraftIcon(icon, configured ? defs[configured].icon : undefined);
-        const head = document.createElement("span");
-        head.className = "sc-loadout-slot-head";
-        head.append(icon, legend);
-        label.append(head, select);
-        controls.append(label);
-        if (previousFocus === select.getAttribute("aria-label"))
-            select.focus({ preventScroll: true });
-    }
+    selectSkill(selectedPanelSkill);
+    refreshSkillTeacher();
 }
 let mountPending = false;
 function refreshTraversal() {
     const root = $("traversalOptions");
     if (!root)
         return;
+    if (traversalRoot !== root) {
+        traversalRoot = root;
+        traversalSignature = "";
+    }
     const t = state.traversal;
     const signature = JSON.stringify([t?.mode, t?.selected, t?.reason, t?.options, mountPending]);
     if (signature === traversalSignature)
@@ -4516,7 +4584,7 @@ function refreshTraversal() {
         button.type = "button";
         button.textContent = t?.selected === o.kind ? "Đã chọn" : o.owned ? "Chọn" : o.kind === "horse" ? "Mua" : "Luyện";
         button.disabled = mountPending || (o.owned ? (!o.can_select || t?.selected === o.kind) : !o.can_acquire);
-        button.title = groundActionBlock(state) || (!o.unlocked ? "Cần Trúc Cơ." : !o.owned && o.kind === "flying_sword" && !ownProfession("smithing") ? "Cần học nghề Luyện khí." : !o.owned && !o.can_acquire ? "Đến đúng nơi và đủ vật liệu, linh thạch, vật trữ." : "");
+        button.title = groundActionBlock(state) || (!o.unlocked ? "Cần Trúc Cơ." : !o.owned && o.kind === "flying_sword" && !ownProfession("smithing") ? "Cần học nghề Luyện khí." : !o.owned && !o.can_acquire ? "Đến đúng nơi, đủ vật liệu, linh thạch và sức chứa." : "");
         button.onclick = async () => {
             if (button.disabled || mountPending)
                 return;
@@ -4533,103 +4601,27 @@ function refreshTraversal() {
     }
 }
 function initSkills() {
-    selectedSkillMode = "techniques";
     selectedPanelSkill = "strike";
-    const stats = [["damage", "Sát thương gốc"], ["bonus", "Thưởng thuần thục"], ["cost", "Tiêu hao"], ["cooldown", "Hồi chiêu"], ["range", "Tầm"], ["charge", "Giữ lướt"], ["blink", "Dịch chuyển đôi"]];
-    $("panelBody").innerHTML =
-        `<div class="sc-stack sc-ref-skills">
-      <div class="sc-ref-heading"><h3>Kỹ năng</h3><small id="skillLearnedCount"></small></div>
-      <div class="sc-nested-tabs" id="skillModes" role="tablist" aria-label="Nhóm kỹ năng">
-        ${skillModes.map(([id, label]) => { const key = id.charAt(0).toUpperCase() + id.slice(1); return `<button type="button" role="tab" id="skillMode${key}" data-skill-mode="${id}" aria-controls="skillView${key}" aria-selected="false" tabindex="-1">${label}</button>`; }).join("")}
-      </div>
-      <section id="skillViewTechniques" class="sc-ref-view" role="tabpanel" aria-labelledby="skillModeTechniques">
-        <div id="skillList" class="sc-skill-list sc-ref-list" role="group" aria-label="Chiêu thức">
-          ${panelSkillIds.map(id => `<article class="skill-entry sc-skill" id="skill-entry-${id}">
-            <button type="button" id="skill-select-${id}" data-skill-choice="${id}" aria-pressed="false" class="sc-select-row">
-              <span class="sc-ref-icon-frame"><canvas class="sc-icon sc-icon-md" width="32" height="32" id="skill-icon-${id}" aria-hidden="true"></canvas></span>
-              <span class="sc-ref-row-name"><b id="skill-name-${id}"></b><small id="skill-lock-${id}" hidden></small></span>
-              <kbd id="skill-key-${id}"></kbd>
-            </button>
-          </article>`).join("")}
-        </div>
-        <div id="skillDetails" class="sc-ref-details">
-          ${panelSkillIds.map(id => `<section class="sc-ref-skill-detail" id="skill-detail-${id}" aria-labelledby="skill-detail-name-${id}" hidden>
-            <div class="sc-detail-grid">
-              <span class="sc-ref-detail-icon"><canvas class="sc-icon" width="56" height="56" id="skill-detail-icon-${id}" aria-hidden="true"></canvas></span>
-              <div class="sc-detail-main">
-                <div class="sc-detail-title"><h4 id="skill-detail-name-${id}"></h4><b id="skill-state-${id}" class="sc-detail-state"></b></div>
-                <dl class="sc-stat-list">
-                  ${stats.map(([key, label]) => `<div><dt>${label}</dt><dd id="skill-stat-${key}-${id}"></dd></div>`).join("")}
-                  <div><dt>Thuần thục (XP)</dt><dd id="skill-xp-${id}"></dd></div>
-                </dl>
-                <div class="sc-mastery-meter" id="skill-progress-${id}" role="progressbar" aria-label="Thuần thục trong bậc" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" hidden><i id="skill-progress-fill-${id}"></i></div>
-                <p id="skill-desc-${id}" class="sc-guide"></p>
-              </div>
-            </div>
-            ${["r", "x"].includes(id) ? `<div class="sc-learn" id="skill-learn-group-${id}"><button type="button" id="learn-${id}" data-learn="${id}" class="sc-button sc-action-wide">Học</button><small id="skill-learn-reason-${id}" class="sc-warning" hidden></small></div>` : ""}
-          </section>`).join("")}
-        </div>
-        <p id="learnStatus" class="sc-notice" role="status" aria-live="polite"></p>
-        <section class="sc-section" id="otherTechniques" hidden></section>
-      </section>
-      <section id="skillViewLoadout" class="sc-ref-view" role="tabpanel" aria-labelledby="skillModeLoadout" hidden>
-        <div class="sc-ref-subtitle"><h4>Ô chiêu nhanh</h4><small>Điện thoại · 4 ô</small></div>
-        <div id="mobileLoadout" class="sc-loadout-grid"></div>
-        <p class="sc-guide">Chọn chiêu đã học hoặc để trống. Không đổi phím PC.</p>
-        <div class="sc-summary sc-loadout-summary">
-          <canvas class="sc-icon sc-icon-xl" id="pWeaponIcon" width="40" height="40" aria-hidden="true"></canvas>
-          <div class="sc-summary-title"><small>Vũ khí đang dùng</small><b id="pWeapon"></b><span class="sc-meta">Thuần thục vũ khí <b id="pWeaponXp"></b></span></div>
-          <div class="sc-wallet"><canvas class="sc-icon" width="18" height="18" data-icon="stone" aria-hidden="true"></canvas><b id="pSkillStones"></b><small>Linh thạch</small></div>
-        </div>
-      </section>
-      <section id="skillViewMount" class="sc-ref-view" role="tabpanel" aria-labelledby="skillModeMount" hidden>
-        <div class="sc-ref-subtitle"><h4>Phương tiện</h4><kbd>V</kbd></div>
-        <div id="traversalOptions" class="sc-traversal"></div>
-      </section>
-      <p id="skillActionReason" class="sc-notice" hidden></p>
-    </div>`;
-    icons($("panelBody"));
-    techniqueSignature = "";
-    loadoutSignature = "";
-    traversalSignature = "";
-    refreshTraversal();
-    for (const button of $("skillModes").querySelectorAll("button[data-skill-mode]"))
-        button.onclick = () => selectSkillMode(button.dataset.skillMode);
-    $("skillModes").addEventListener("keydown", e => {
-        const modes = skillModes.map(([mode]) => mode);
-        const at = modes.indexOf(selectedSkillMode);
-        const pos = e.key === "ArrowRight" ? (at + 1) % modes.length : e.key === "ArrowLeft" ? (at + modes.length - 1) % modes.length : e.key === "Home" ? 0 : e.key === "End" ? modes.length - 1 : -1;
-        if (pos < 0)
-            return;
-        e.preventDefault();
-        e.stopPropagation();
-        selectSkillMode(modes[pos]);
-        $("skillModes").querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
-    });
-    for (const button of $("skillList").querySelectorAll("[data-skill-choice]"))
-        button.onclick = () => selectSkill(button.dataset.skillChoice);
-    for (const btn of $("skillDetails").querySelectorAll("button[data-learn]"))
-        btn.onclick = async () => {
-            const skill = btn.dataset.learn;
-            if (learningSkill || learned(skill) || btn.disabled || groundActionBlock(state))
-                return;
-            learningSkill = skill;
-            refreshSkills();
-            setText($("learnStatus"), "Đang học...");
-            const ok = await send({ type: "learn_skill", skill });
-            learningSkill = "";
-            if (panel === "skill") {
-                refreshSkills();
-                setText($("learnStatus"), ok ? state.last_message || "Đã học kỹ năng." : "Không thể học. Xem thông báo game.");
-                if (ok) {
-                    showToast(state.last_message || "Đã học kỹ năng.");
-                    if (selectedSkillMode === "techniques" && selectedPanelSkill === skill)
-                        $(`skill-select-${skill}`).focus({ preventScroll: true });
-                }
-            }
-        };
-    selectSkillMode("techniques");
-    selectSkill("strike");
+    skillTeacher = null;
+    skillTeacherSignature = "";
+    skillStructure = "";
+    $("panelBody").innerHTML = `<div class="sc-stack sc-ref-skills">
+    <div class="sc-ref-heading"><h3>Chiêu thức</h3><small id="skillLearnedCount"></small></div>
+    <section id="skillTeacher" class="sc-teacher" hidden>
+      <div class="sc-teacher-heading"><h4 id="skillTeacherName"></h4><button id="skillTeacherClose" type="button" aria-label="Đóng mục truyền dạy">×</button></div>
+      <div id="skillTeacherLessons"></div><p class="sc-guide" id="skillTeacherEmpty" hidden>Đã học hết chiêu từ người này.</p>
+      <button type="button" id="skillTeacherQuest" class="sc-button" hidden>Nhiệm vụ</button>
+      <p id="learnStatus" class="sc-notice" role="status" aria-live="polite"></p>
+    </section>
+    <div id="skillList" class="sc-skill-list sc-ref-list" role="group" aria-label="Kỹ năng đang dùng">
+      <h4 class="sc-skill-group">Cơ bản</h4><div id="skillBasicRows"></div>
+      <h4 class="sc-skill-group">Đã học</h4><div id="skillArtRows"></div><p id="skillArtEmpty" class="sc-guide">Chưa học chiêu thức. Hãy tìm người truyền dạy.</p>
+      <h4 class="sc-skill-group">Di chuyển</h4><div id="skillMoveRows"></div>
+    </div>
+    <div id="skillDetails" class="sc-ref-details"></div>
+    <p id="skillActionReason" class="sc-notice" hidden></p>
+  </div>`;
+    $("skillTeacherClose").onclick = () => { skillTeacher = null; refreshSkillTeacher(); };
     refreshSkills();
 }
 const panelProfessionIds = ["herbalism", "mining", "alchemy", "smithing", "commerce"];
@@ -5110,12 +5102,12 @@ function initGuide() {
     <div id="guideControls" hidden>
       <div class="section">
         <h3>Máy tính</h3>
-        <p>WASD: di chuyển · Chuột trái/phải: đánh thường/đá · Q/E/R/X: kỹ năng · Space: lướt ngay · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
+        <p>WASD: di chuyển · Chuột trái: đánh thường · Chuột phải/Q/E/R/X: chiêu đã học · Space: lướt ngay · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
         <p>Space bấm xuống lướt ngay một lần theo WASD hoặc hướng đang nhìn; không cần nhả phím, giữ không tự lướt lại. Nút Lướt cảm ứng vẫn dùng chạm/giữ/chạm hai lần. B: Hành trang · C: Tu luyện · K: Kỹ năng · J: Nghề nghiệp · M: Đại bản đồ · H: Điều khiển · L: Nhật ký.</p>
       </div>
       <div class="section">
         <h3>Điện thoại</h3>
-        <p>Chạm và kéo joystick trong góc trái dưới để di chuyển. Chạm gợi ý khi đến gần mục tiêu để thao tác. Chạm chiêu để tự chọn địch, giữ kéo để ngắm, kéo vào dấu × để hủy. Chạm địch hợp lệ để khóa. Chạm Lướt để né ngắn (chờ nhận lần chạm thứ hai tối đa khoảng 0,18 giây); giữ tối đa 0,75 giây rồi nhả để đi xa hơn; chạm nhanh hai lần để dịch chuyển một lần. Ngự là nút riêng; chọn kỹ năng/phương tiện tại Chân dung → Kỹ năng.</p>
+        <p>Chạm và kéo joystick trong góc trái dưới để di chuyển. Chạm gợi ý khi đến gần mục tiêu để thao tác. Chạm chiêu để tự chọn địch, giữ kéo để ngắm, kéo vào dấu × để hủy. Chạm địch hợp lệ để khóa. Chạm Lướt để né ngắn (chờ nhận lần chạm thứ hai tối đa khoảng 0,18 giây); giữ tối đa 0,75 giây rồi nhả để đi xa hơn; chạm nhanh hai lần để dịch chuyển một lần. Chiêu đã học tự vào các ô trống. Ngự là nút riêng; chọn phương tiện tại Hành trang → Nhân vật · Trang bị → Quản lý ngự hành.</p>
         <p>Hạ ngự trước khi chiến đấu, thao tác hoặc vận công. Dùng vật phẩm nhanh ở thanh bên phải. Vào Chân dung → Cài đặt để lưu, hoặc nút cạnh bản đồ nhỏ để bật/thoát toàn màn hình.</p>
       </div>
       <div class="section">
@@ -5478,6 +5470,7 @@ function openPanel(which, options = {}) {
     if (which === "inventory") {
         $("panelTitle").textContent = "Hành trang";
         initInventory();
+        refreshTraversal();
     }
     else if (which === "cult") {
         $("panelTitle").textContent = "Tu luyện";
@@ -5773,8 +5766,6 @@ cv.addEventListener("pointerdown", e => {
     }
 });
 cv.addEventListener("contextmenu", e => e.preventDefault());
-for (const el of document.querySelectorAll("[data-empty-arc]"))
-    el.onclick = () => { openPanel("skill"); selectSkillMode("loadout"); };
 for (const el of skillButtons) {
     const slot = el.dataset.skill ?? "strike";
     if (slot === "dodge") {

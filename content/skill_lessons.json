@@ -1,0 +1,94 @@
+{
+  "skills": [
+    {
+      "slot": "q",
+      "label": "Vũ kỹ",
+      "cost_stones": 0,
+      "mentors": [
+        {
+          "id": "town_chau_son",
+          "name": "Châu Sơn",
+          "job": "guard"
+        },
+        {
+          "id": "field_ly_ve",
+          "name": "Lý Vệ",
+          "job": "guard"
+        },
+        {
+          "id": "tay_bac_watchman",
+          "name": "Tần Vệ",
+          "job": "guard"
+        }
+      ]
+    },
+    {
+      "slot": "e",
+      "label": "Hộ thể",
+      "cost_stones": 0,
+      "mentors": [
+        {
+          "id": "town_chau_son",
+          "name": "Châu Sơn",
+          "job": "guard"
+        },
+        {
+          "id": "field_ly_ve",
+          "name": "Lý Vệ",
+          "job": "guard"
+        },
+        {
+          "id": "tay_bac_watchman",
+          "name": "Tần Vệ",
+          "job": "guard"
+        }
+      ]
+    },
+    {
+      "slot": "r",
+      "label": "Linh Chấn",
+      "cost_stones": 2,
+      "mentors": [
+        {
+          "id": "town_han_du",
+          "name": "Hàn Du",
+          "job": "elder"
+        }
+      ]
+    },
+    {
+      "slot": "x",
+      "label": "Phong Nhận",
+      "cost_stones": 2,
+      "mentors": [
+        {
+          "id": "town_han_du",
+          "name": "Hàn Du",
+          "job": "elder"
+        }
+      ]
+    },
+    {
+      "slot": "kick",
+      "label": "Cước pháp",
+      "cost_stones": 0,
+      "mentors": [
+        {
+          "id": "town_chau_son",
+          "name": "Châu Sơn",
+          "job": "guard"
+        },
+        {
+          "id": "field_ly_ve",
+          "name": "Lý Vệ",
+          "job": "guard"
+        },
+        {
+          "id": "tay_bac_watchman",
+          "name": "Tần Vệ",
+          "job": "guard"
+        }
+      ]
+    }
+  ]
+}

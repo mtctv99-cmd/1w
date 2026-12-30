@@ -1,3 +1,4 @@
+import {legacySkillSave,awaitElder} from './legacy_skill_fixture.mjs';
 // Actual compiled Rust engines, real movement, cultivation, actions and save.
 // No mock APIs, no injected player position or inventory.
 import assert from 'node:assert/strict';
@@ -8,6 +9,7 @@ async function engine(file,save=''){
  const {instance}=await WebAssembly.instantiate(fs.readFileSync(file),{}),e=instance.exports;
  const read=n=>JSON.parse(new TextDecoder().decode(new Uint8Array(e.memory.buffer,e.web_result_ptr(),n)));
  function call(fn,text=''){const b=new TextEncoder().encode(text),p=b.length?e.web_alloc(b.length):0;try{if(b.length)new Uint8Array(e.memory.buffer,p,b.length).set(b);return read(fn(p,b.length))}finally{if(b.length)e.web_release(p,b.length)}}
+ if(!save&&file===current)save=await legacySkillSave();
  call(e.web_init,save);
  return{state:()=>read(e.web_state()),save:()=>read(e.web_save()),tick:dt=>e.web_tick(dt),cmd(c,ok=true){const r=call(e.web_command,JSON.stringify(c));assert.equal(r.ok,ok,r.error??JSON.stringify(c));return r.state}};
 }
@@ -37,7 +39,7 @@ if(previous){
  old.cmd({type:'skill',slot:'q',x:796,y:360});old.cmd({type:'learn_skill',skill:'r'});old.cmd({type:'skill',slot:'r',x:796,y:360});
  const pre=old.save();let migrated=await engine(current,JSON.stringify(pre));
  for(const f of ['realm','cultivation','weapon_xp','skill_mastery','inventory','spirit_stones'])assert.deepEqual(migrated.state().player[f],pre.player[f],f);
- assert.deepEqual([...migrated.state().player.learned_skills].sort(),[...pre.player.learned_skills].sort());
+ assert.deepEqual([...migrated.state().player.learned_skills].sort(),[...new Set([...pre.player.learned_skills,"kick"])].sort());
  assert.equal(migrated.state().progression.unspent_points,5);
  assert.equal(row(migrated,'skill:r').mastery_xp,pre.player.skill_mastery.r);
  assert.equal(row(migrated,'weapon:sword:q').mastery_xp,0,'ambiguous q history not invented');
@@ -79,10 +81,10 @@ walk(g,908,247);walk(g,900,267);walk(g,900,281);walk(g,775,281);walk(g,775,360);
 assert.equal(row(g,'weapon:sword:q').mastery_xp,swordQ);
 assert.equal(row(g,'weapon:blade:q').mastery_xp,4);
 // Learn a universal skill via actual spirit stones, not points or class.
-const stones=g.state().player.spirit_stones;g.cmd({type:'learn_skill',skill:'r'});assert.equal(g.state().player.spirit_stones,stones-2);g.cmd({type:'learn_skill',skill:'r'},false);assert.equal(row(g,'skill:r').learned,true);
+walk(g,775,281);walk(g,519,281);walk(g,519,440);walk(g,537,450);awaitElder(g);const stones=g.state().player.spirit_stones;g.cmd({type:'learn_skill',skill:'r',source_id:'town_han_du'});assert.equal(g.state().player.spirit_stones,stones-2);g.cmd({type:'learn_skill',skill:'r',source_id:'town_han_du'},false);assert.equal(row(g,'skill:r').learned,true);
 const all=g.state().techniques;g=await engine(current,JSON.stringify(g.save()));assert.deepEqual(g.state().techniques,all);
 // Real boar kill: combat loot/XP must never grant potential or tu vi.
-walk(g,775,281);walk(g,990,281);walkGlobal(g,1024+650,281);assert.equal(g.state().world_id,'thanh_khe_ngoai_vuc');
+walk(g,519,440);walk(g,519,281);walk(g,775,281);walk(g,990,281);walkGlobal(g,1024+650,281);assert.equal(g.state().world_id,'thanh_khe_ngoai_vuc');
 const beforeKill=g.state().player.cultivation,beforePoints=g.state().progression.unspent_points,beforeBlade=row(g,'weapon:blade:q').mastery_xp;
 for(let i=0;i<5;i++){
  let mob=g.state().mobs.find(m=>m.id==='field_boar_river');

@@ -29,6 +29,7 @@ def stop(proc):
     proc.terminate();proc.wait(timeout=5)
 with tempfile.TemporaryDirectory(prefix='1w-basic-combat-http-') as temp:
     save=Path(temp)/'save.json'
+    save.write_bytes(Path(os.environ['SKILL_LEGACY_SAVE']).read_bytes())
     proc=boot(save)
     try:
         s=get('/api/state');p=s['player']
