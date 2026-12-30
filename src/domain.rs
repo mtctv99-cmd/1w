@@ -34,6 +34,8 @@ mod carry;
 mod equipment_layout;
 #[path="traversal.rs"]
 mod traversal;
+#[path="sprint.rs"]
+mod sprint;
 #[path="village_migration.rs"]
 mod village_migration;
 
@@ -1111,6 +1113,7 @@ pub struct State {
     pub storage: storage::StorageView,
     pub equipment:equipment_layout::EquipmentView,
     pub traversal:traversal::TraversalView,
+    pub sprint:sprint::SprintView,
     pub elevation:elevation::ElevationView,
     pub dodge_charge:DodgeChargeView,
     pub mobs: Vec<loot::MobView>,
@@ -1149,6 +1152,7 @@ pub enum Command {
     Input {
         dx: f32,
         dy: f32,
+        #[serde(default)] sprint:bool,
     },
     Strike {
         x: f32,
@@ -1236,6 +1240,7 @@ pub struct Game {
     pub last_message: String,
     movement: (f32, f32),
     input_age: f32,
+    sprint:sprint::Sprint,
     guard: f32,
     evade: f32,
     dodge_charge:Option<DodgeCharge>,
@@ -1317,6 +1322,7 @@ impl Game {
             last_message: String::new(),
             movement: (0., 0.),
             input_age: 1.,
+            sprint:sprint::Sprint::default(),
             guard: 0.,
             evade: 0.,
             dodge_charge:None,
@@ -1331,11 +1337,11 @@ impl Game {
         if let Some(mut s) = save {
             g.player = s.player;
             g.player.restore_equipment()?;
-            g.player.restore_storage()?;
+            g.player.restore_storage(s.inventory_revision)?;
             // Old sealed packages may be carried by a monster or lie in an
             // inactive region; capture the owner recovery ceiling exactly once
             // before any new gameplay can acquire physical mass.
-            if s.inventory_revision==0 {
+            if s.inventory_revision<carry::CURRENT_INVENTORY_REVISION {
                 let lost=g.player.last_storage_drop.as_ref().map(|d|d.artifact_id.clone());
                 if let Some(id)=lost {
                     let package=s.zone_states.values().flat_map(|z|z.ground_loot.iter().map(|d|&d.payload).chain(z.mobs.iter().filter_map(|m|m.carried_loot.as_ref())))
@@ -1404,7 +1410,7 @@ impl Game {
     }
     pub fn snapshot(&self) -> State {
         let speed = if self.player.alive && self.input_age < 0.35 {
-            self.movement_speed()
+            self.movement_speed()*if self.sprint_eligible(){sprint::MULTIPLIER}else{1.}
         } else {
             0.
         };
@@ -1429,6 +1435,7 @@ impl Game {
             storage:self.storage_view(),
             equipment:self.equipment_view(),
             traversal:self.traversal_view(),
+            sprint:self.sprint_view(),
             elevation:self.elevation_view(),
             dodge_charge:self.dodge_charge_view(),
             mobs: self.mobs.iter().map(loot::MobView::from_mob).collect(),
@@ -1509,6 +1516,7 @@ impl Game {
         self.player.resting = false;
         self.movement = (0., 0.);
         self.input_age = 1.;
+        self.sprint.clear();
         self.effects.clear();
         self.guard = 0.;
         self.evade = 0.;
@@ -1757,6 +1765,7 @@ impl Game {
         loot::tick_ground(&mut self.ground_loot,&mut self.corpses,dt);
         self.npc_sim.tick(&self.worlds, dt);
         self.input_age += dt;
+        self.clear_sprint_if_lease_expired();
         for (id, zone) in &mut self.inactive_zones {
             if let Some(world) = self.worlds.get(id) {
                 zone.tick_inactive(world, dt);
@@ -1782,12 +1791,14 @@ impl Game {
         if self.player.alive {
             let moving=self.input_age < 0.35 && self.movement!=(0.,0.);
             let (movement_dt,no_stamina_regen,no_qi_regen,exhausted)=self.mount_tick(dt,moving);
+            let mut sprint_consumed=false;
             if moving {
+                let allow_sprint=!self.player.resting&&!self.player.meditating&&self.player.active_mount().is_none();
                 self.player.meditating = false;
                 self.player.resting = false;
                 self.player.facing = player_dir(self.movement.0, self.movement.1);
                 let sp = self.movement_speed();
-                self.move_player(self.movement.0 * movement_dt * sp, self.movement.1 * movement_dt * sp)
+                sprint_consumed=self.move_with_sprint(movement_dt,sp,allow_sprint);
             }
             if self.player.resting && self.world.nearby(self.player.x,self.player.y,Some("rest"),34.).is_none() {
                 self.player.resting = false;
@@ -1812,7 +1823,7 @@ impl Game {
             } else if !no_qi_regen {
                 self.player.qi = (self.player.qi + 2.5 * dt).min(self.player.max_qi())
             }
-            if !no_stamina_regen{self.player.stamina = (self.player.stamina + 16. * dt).min(self.player.max_stamina());}
+            if !no_stamina_regen&&!sprint_consumed{self.player.stamina = (self.player.stamina + 16. * dt).min(self.player.max_stamina());}
             if exhausted{self.dismount("Cạn thể lực/linh lực, tự hạ ngự tại nền an toàn.");}
         }
         self.tick_dodge_gesture(dt);
@@ -1894,6 +1905,7 @@ impl Game {
             self.effect("hurt", [x, y, px, py], hurt, 0.65);
             if self.player.hp <= 0. {
                 self.player.alive = false;
+                self.sprint.clear();
                 self.note(
                     "Trọng thương. Bản thử nghiệm cho phép hồi sinh tại thôn.",
                     "danger",
@@ -1945,11 +1957,13 @@ impl Game {
         match cmd {
             Command::SetAppearance(_)=>unreachable!("handled above"),
             Command::DodgeCancel=>Ok(()),
-            Command::Mount=>self.mount_toggle(),
+            Command::Mount=>{let result=self.mount_toggle();if result.is_ok(){self.sprint.clear();}result},
             Command::EquipMount{mount}=>self.equip_mount(mount),
-            Command::Input { dx, dy } => {
+            Command::Input { dx, dy, sprint } => {
                 self.movement = norm(dx, dy);
                 self.input_age = 0.;
+                let sprint=sprint&&!self.player.meditating&&!self.player.resting&&self.player.active_mount().is_none();
+                self.sprint.input(sprint,self.movement!=(0.,0.));
                 if self.movement != (0., 0.) {
                     if let Some(c)=self.dodge_charge.as_mut(){c.direction=self.movement;}
                     self.player.meditating = false;
@@ -2029,6 +2043,7 @@ impl Game {
                 self.player.meditating = active;
                 if active {
                     self.movement = (0., 0.);
+                    self.sprint.clear();
                     self.note("Bắt đầu vận công hấp thu linh khí.", "cultivation")
                 } else {
                     self.note("Kết thúc vận công.", "cultivation")
@@ -2152,17 +2167,12 @@ impl Game {
         if self.player.inventory.get(item).copied().unwrap_or(0) < count {
             return Err("Chưa đủ vật phẩm để giao việc.".into());
         }
-        let balance = self
-            .player
-            .spirit_stones
-            .checked_add(quest.reward_stones)
-            .ok_or("Không thể chứa thêm linh thạch.")?;
+        let next=npc_quests::turn_in_candidate(&self.player,item,count,quest.reward_stones)?;
         let message = format!(
             "Hoàn thành: {}. Nhận {} linh thạch.",
             quest.title, quest.reward_stones
         );
-        self.spend(item, count)?;
-        self.player.spirit_stones = balance;
+        self.player=next;
         self.quests.mark(id, QuestStatus::Completed);
         self.note(&message, "quest");
         Ok(())
@@ -2258,6 +2268,7 @@ impl Game {
                 self.player.meditating = false;
                 self.movement = (0.,0.);
                 self.input_age = 1.;
+                self.sprint.clear();
                 self.note(if self.player.resting {"Bắt đầu nghỉ ngơi; phục hồi sinh lực và linh lực, không tăng tu vi."} else {"Kết thúc nghỉ ngơi."},"world");
                 Ok(())
             }
@@ -2605,7 +2616,7 @@ mod tests {
         g.command(Command::Mount).unwrap();
         assert_eq!(g.snapshot().traversal.mode,"horse");
         let x=g.player.x;let stamina=g.player.stamina;
-        g.command(Command::Input{dx:1.,dy:0.}).unwrap();g.tick(0.1);
+        g.command(Command::Input{dx:1.,dy:0.,sprint:false}).unwrap();g.tick(0.1);
         assert!((g.player.x-x-92.*1.65*0.1).abs()<0.1);
         assert!((g.player.stamina-stamina+1.2).abs()<0.001);
         assert!(g.command(Command::Dodge{dx:1.,dy:0.}).is_err());
@@ -2635,13 +2646,13 @@ mod tests {
         walk_to(&mut g,519.,281.);walk_to(&mut g,775.,281.);walk_to(&mut g,775.,360.);
         assert_eq!(g.snapshot().cast_targets["strike"],["dummy"]);
         let px=g.player.x;let cult=g.player.cultivation;let qi=g.player.qi;
-        g.command(Command::Input{dx:-1.,dy:0.}).unwrap();
+        g.command(Command::Input{dx:-1.,dy:0.,sprint:false}).unwrap();
         g.command(cast("strike",auto("invalid_npc_id"))).unwrap();
         assert_eq!(g.mobs[0].hp,85.);assert_eq!(g.player.qi,qi-4.);
         assert_eq!(g.player.cultivation,cult);
         g.tick(0.1);assert!(g.player.x<px-8.);
         assert!(g.command(cast("strike",auto("dummy"))).is_err());
-        g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+        g.command(Command::Input{dx:0.,dy:0.,sprint:false}).unwrap();
         for _ in 0..4{g.tick(0.1);}
         g.command(cast("strike",Some(CastAim::Direction{dx:-f32::MAX,dy:0.}))).unwrap();
         assert_eq!(g.mobs[0].hp,85.);
@@ -2901,7 +2912,7 @@ mod tests {
     fn input_is_normalized_and_expires() {
         let mut g = Game::new(World::load(), None);
         let x = g.player.x;
-        g.command(Command::Input { dx: 99999., dy: 0. }).unwrap();
+        g.command(Command::Input { dx: 99999., dy: 0. ,sprint:false}).unwrap();
         g.tick(0.1);
         assert!((g.player.x - x - 9.2).abs() < 0.1);
         g.tick(0.2);
@@ -2917,8 +2928,8 @@ mod tests {
         for (dx,dy,face) in dirs {
             let mut g=Game::new(World::load(),None);
             let (x,y)=(g.player.x,g.player.y);
-            g.command(Command::Input{dx,dy}).unwrap();g.tick(0.05);
-            g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+            g.command(Command::Input{dx,dy,sprint:false}).unwrap();g.tick(0.05);
+            g.command(Command::Input{dx:0.,dy:0.,sprint:false}).unwrap();
             assert_eq!(g.player.facing,face);
             assert!(((g.player.x-x).hypot(g.player.y-y)-4.6).abs()<0.03,"normalized movement {face}");
             let restored=Game::new(World::load(),Some(g.save_data()));
@@ -2934,8 +2945,8 @@ mod tests {
         assert_eq!(dir(1.,1.),"down","legacy NPC/mob cardinal convention unchanged");
         assert_eq!(player_dir(1.,0.1),"right");assert_eq!(player_dir(0.1,-1.),"up");
         let mut g=Game::new(World::load(),None);
-        g.command(Command::Input{dx:1.,dy:-1.}).unwrap();g.tick(0.05);
-        g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+        g.command(Command::Input{dx:1.,dy:-1.,sprint:false}).unwrap();g.tick(0.05);
+        g.command(Command::Input{dx:0.,dy:0.,sprint:false}).unwrap();
         let (x,y)=(g.player.x,g.player.y);
         g.command(Command::Dodge{dx:0.,dy:0.}).unwrap();
         let e=g.effects.iter().find(|e|e.kind=="dodge").unwrap();
@@ -2961,10 +2972,10 @@ mod tests {
             let dy = y - g.player.y;
             let d = dx.hypot(dy);
             if d < 0.2 {
-                g.command(Command::Input { dx: 0., dy: 0. }).unwrap();
+                g.command(Command::Input { dx: 0., dy: 0. ,sprint:false}).unwrap();
                 return;
             }
-            g.command(Command::Input { dx, dy }).unwrap();
+            g.command(Command::Input { dx, dy ,sprint:false}).unwrap();
             let speed = 92. + g.player.realm as f32 * 7.;
             g.tick((d / speed).min(0.1));
         }
@@ -3027,8 +3038,8 @@ mod tests {
         for _ in 0..1500 {
             let p=g.snapshot().exterior.unwrap().player_global;
             let (dx,dy)=(x-p[0],y-p[1]);let d=dx.hypot(dy);
-            if d<0.2 {g.command(Command::Input{dx:0.,dy:0.}).unwrap();return;}
-            g.command(Command::Input{dx,dy}).unwrap();
+            if d<0.2 {g.command(Command::Input{dx:0.,dy:0.,sprint:false}).unwrap();return;}
+            g.command(Command::Input{dx,dy,sprint:false}).unwrap();
             let speed=92.+g.player.realm as f32*7.;
             g.tick((d/speed).min(0.1));
         }
@@ -3044,8 +3055,8 @@ mod tests {
             let p=exterior::to_global(&g.world.id,[g.player.x,g.player.y]).unwrap();
             let d=[global[0]-p[0],global[1]-p[1]];
             let len=d[0].hypot(d[1]);
-            if len<0.20{g.command(Command::Input{dx:0.,dy:0.}).unwrap();return;}
-            g.command(Command::Input{dx:d[0],dy:d[1]}).unwrap();
+            if len<0.20{g.command(Command::Input{dx:0.,dy:0.,sprint:false}).unwrap();return;}
+            g.command(Command::Input{dx:d[0],dy:d[1],sprint:false}).unwrap();
             g.tick((len/g.movement_speed()).min(0.075));
         }
         panic!("stuck at actual terrain walking to {:?}; at {:?} {}",global,[g.player.x,g.player.y],g.world.id)
@@ -3113,7 +3124,7 @@ mod tests {
         g.tick(0.2);
         let before=g.player.cultivation;let items=g.player.inventory.clone();let stones=g.player.spirit_stones;
         walk_global(&mut g,1018.,281.);
-        g.command(Command::Input{dx:1.,dy:0.}).unwrap();
+        g.command(Command::Input{dx:1.,dy:0.,sprint:false}).unwrap();
         g.tick(8./92.);
         let crossed=g.snapshot();
         assert_eq!(crossed.world_id,FIELD_ID);
@@ -3133,7 +3144,7 @@ mod tests {
         assert_eq!(g.player.inventory,items);assert_eq!(g.player.spirit_stones,stones);
         assert!(!g.player.meditating);
         walk_to(&mut g,990.,320.);
-        for _ in 0..10 {g.command(Command::Input{dx:1.,dy:0.}).unwrap();g.tick(0.1);}
+        for _ in 0..10 {g.command(Command::Input{dx:1.,dy:0.,sprint:false}).unwrap();g.tick(0.1);}
         assert_eq!(g.world.id,TOWN_ID,"off-road seam must not cross");
         assert!(g.player.x<=1019.01);
     }
@@ -3429,6 +3440,7 @@ mod tests {
         }
         assert_eq!(g.player.inventory["ore"], 6);
         assert_eq!(g.player.profession_xp["mining"], 6);
+        g.command(Command::DropItem { item_id:"spirit_stone".into(), quantity:g.player.spirit_stones }).unwrap();
         walk_poi(&mut g,"forge_npc");
         for weapon in ["blade", "fan", "seal"] {
             g.command(Command::Craft {
@@ -3838,9 +3850,9 @@ mod tests {
         // Holding while normal movement advances; release doesn't zero input
         // or manufacture distance from client time.
         let start=g.player.x;
-        g.command(Command::Input{dx:1.,dy:0.}).unwrap();
+        g.command(Command::Input{dx:1.,dy:0.,sprint:false}).unwrap();
         g.command(Command::DodgeBegin{dx:1.,dy:0.}).unwrap();
-        for _ in 0..4{g.command(Command::Input{dx:1.,dy:0.}).unwrap();g.tick(0.2);}
+        for _ in 0..4{g.command(Command::Input{dx:1.,dy:0.,sprint:false}).unwrap();g.tick(0.2);}
         assert!(g.player.x>start+60.);
         let view=g.snapshot().dodge_charge;
         assert_eq!(view.fraction,1.);
@@ -3854,7 +3866,7 @@ mod tests {
         assert!((g.evade-DODGE_MAX_IFRAMES).abs()<0.001);
         assert_eq!(g.movement,(1.,0.));
         let pos=g.player.x;g.tick(0.05);assert!(g.player.x>pos);
-        g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+        g.command(Command::Input{dx:0.,dy:0.,sprint:false}).unwrap();
         let restored=Game::new(World::load(),Some(g.save_data()));
         assert!(!restored.snapshot().dodge_charge.charging);
         assert!(restored.cooldowns["dodge"]>1.);

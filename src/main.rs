@@ -107,7 +107,7 @@ async fn main() {
     }
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_inventory){
         let current=game.save_data().inventory_revision;
-        if current>old{if let Err(e)=backup_prior_inventory(&save,bytes,current){eprintln!("Không thể sao lưu hành trang trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
+        if current>old{if let Err(e)=(||{if old==0&&current>=2{backup_prior_inventory(&save,bytes,1)?;}backup_prior_inventory(&save,bytes,current)})(){eprintln!("Không thể sao lưu hành trang trước khi nâng cấp; tệp được giữ nguyên: {e}");std::process::exit(1)}}
     }
     if let (Some(bytes),Some(old))=(raw.as_ref(),old_profession){
         let current=game.save_data().player.profession_learning_version;

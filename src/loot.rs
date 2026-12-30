@@ -24,7 +24,7 @@ pub fn catalog()->&'static [ItemDefinition]{
     ITEMS.get_or_init(||{
         let items:Vec<ItemDefinition>=serde_json::from_str(include_str!("../content/items.json")).expect("valid item definitions");
         let mut ids=BTreeSet::new();
-        for i in &items {assert!(!i.id.is_empty()&&ids.insert(&i.id)&&matches!(i.kind.as_str(),"material"|"consumable"|"currency"|"equipment"|"mount"));assert!(i.quick_action.as_deref().is_none()||(i.id=="pill"&&i.quick_action.as_deref()==Some("use_item")));assert!(if i.kind=="currency"{i.id=="spirit_stone"&&i.weight_grams==0&&i.stack_limit==0}else{i.weight_grams>0&&i.stack_limit>0&&((i.kind!="equipment"&&i.kind!="mount")||i.stack_limit==1)});}
+        for i in &items {assert!(!i.id.is_empty()&&ids.insert(&i.id)&&matches!(i.kind.as_str(),"material"|"consumable"|"currency"|"equipment"|"mount"));assert!(i.quick_action.as_deref().is_none()||(i.id=="pill"&&i.quick_action.as_deref()==Some("use_item")));assert!(if i.kind=="currency"{i.id=="spirit_stone"&&i.weight_grams==5&&i.stack_limit==100}else{i.weight_grams>0&&i.stack_limit>0&&((i.kind!="equipment"&&i.kind!="mount")||i.stack_limit==1)});}
         items
     })
 }
@@ -84,7 +84,7 @@ impl LootPayload {
             for e in &c.equipment{if !e.valid()||!ids.insert(&e.id){return Err("Trang bị trong túi trùng ID.".into())}}
             match c.payload_revision {
                 0=>{if units>c.capacity as u64||c.sealed_slots!=0||c.sealed_weight_grams!=0{return Err("Túi cũ vượt sức chứa hoặc không hợp lệ.".into())}},
-                1=>{let sealed=super::carry::payload_usage(&c.contents,&c.equipment,None)?;
+                1|2=>{let sealed=if c.payload_revision==1{super::carry::payload_usage_legacy(&c.contents,&c.equipment,None)?}else{super::carry::payload_usage(&c.contents,&c.equipment,None)?};
                     if sealed.slots!=c.sealed_slots||sealed.weight_grams!=c.sealed_weight_grams{return Err("Dữ liệu chứa trong trữ vật không khớp.".into())}}
                 _=>return Err("Phiên bản trữ vật chưa hỗ trợ.".into()),
             }

@@ -1,0 +1,1668 @@
+{
+  "base": {
+    "base_manifest_sha256": "8142a8d7c3856be143e49a783d9273ce9325fec5ea727a38032b722273ed4dd0",
+    "base_runtime_sha256": {
+      "engine.wasm": "98a841e8940c547b7e49f3bc5fc55dd9dde0e215fd27f82d1b9c195b9dbe2a62",
+      "game.js": "949419577ac802d784610e79d3f40761a51a460577e223b39af2e45c40ec2834",
+      "index.html": "25f8b284c36266ab7cc02dea476884aea9fa80f1fb6ef7e440f3c11ca4099367",
+      "local-engine.js": "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+      "style.css": "6ddcee560a02434a5fd18866484d6261a153d22a2e078f25a74f473489d8385a"
+    },
+    "hosted_base": "8d314e9bbf1781da9d56a507e43e69a4352012ee",
+    "source_base": "b19bf8b5e595d8541cb446b99f2d37ddabc2bfbf"
+  },
+  "checks": {
+    "app_errors": [],
+    "coin_drop": {
+      "actual_confirmed_drop": {
+        "item_id": "spirit_stone",
+        "ok": true,
+        "quantity": 2,
+        "type": "drop_item"
+      },
+      "cancel_no_mutation": true,
+      "description": "Ô này: 2/100 · Tổng: 102",
+      "first_click_no_mutation": true,
+      "grams_after": 1750,
+      "ground_payload": {
+        "spirit_stone": 2
+      },
+      "invalid_quantity_3_disabled": true,
+      "physical_single_cell_after": true,
+      "remaining": 100,
+      "selected_2_cell_max": 2,
+      "slots_after": 2,
+      "weight_label": "5 g / món · Tối đa 100/ô"
+    },
+    "desktop_shared_tabs": {
+      "HUD_selector_fullscreen_joystick_hidden": true,
+      "PC_auto_mode_keyboard": true,
+      "all_5": [
+        "cult",
+        "inventory",
+        "skill",
+        "craft",
+        "settings"
+      ],
+      "drawer_22_icons_nonzero": true,
+      "physical_coin_11_single_tile": true,
+      "unchanged_canvas_map_panel_body_bag": true,
+      "viewport_matrix": [
+        {
+          "drawer": [
+            643,
+            129,
+            362,
+            573
+          ],
+          "panel": [
+            1004.5,
+            128.7,
+            339.5,
+            573.3
+          ],
+          "viewport": [
+            1358,
+            860
+          ]
+        },
+        {
+          "drawer": [
+            649,
+            129,
+            362,
+            512
+          ],
+          "panel": [
+            1010.5,
+            128.7,
+            341.5,
+            512
+          ],
+          "viewport": [
+            1366,
+            768
+          ]
+        },
+        {
+          "drawer": [
+            1064,
+            129,
+            362,
+            720
+          ],
+          "panel": [
+            1426,
+            128.7,
+            480,
+            720
+          ],
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "drawer": [
+            144,
+            129,
+            362,
+            400
+          ],
+          "panel": [
+            506,
+            128.7,
+            280,
+            400
+          ],
+          "viewport": [
+            800,
+            600
+          ]
+        }
+      ]
+    },
+    "full_transaction": {
+      "actual_command": {
+        "item_id": "cloth_belt",
+        "ok": true,
+        "type": "buy_gear"
+      },
+      "after_grams": 1890,
+      "after_slots": 10,
+      "after_stones": 0,
+      "coin_cell_removed": true,
+      "initial_grams": 1810,
+      "initial_slots": 10,
+      "initial_stones": 2,
+      "no_command_sent_by_disabled_UI": true,
+      "one_stone_ring_buy_disabled_reason": "Hết ô hành trang.",
+      "real_WASM_rejection_in_fixture": true,
+      "two_stone_belt_buy_enabled": true
+    },
+    "migration": {
+      "old_inventory_rev1_gear1": {
+        "gear_count": 18,
+        "grams": 3095,
+        "original_backup_bytes": 7108,
+        "pre_inventory_v2_exact_original": true,
+        "slots": 2,
+        "stones": 15
+      },
+      "old_inventory_revision_absent": {
+        "durable_inventory_revision_after_manual_save": 2,
+        "grams": 1310,
+        "original_backup_bytes": 4335,
+        "pre_inventory_v1_exact_original": true,
+        "pre_inventory_v2_exact_original": true,
+        "right_hand_only_preserved": true,
+        "slots": 2,
+        "stone_count": 12
+      },
+      "prior_0_25_1_gear2": {
+        "durable_inventory_revision": 2,
+        "gear_count": 22,
+        "grams": 3275,
+        "manual_save_reload_exact_all_22_gear_ids": true,
+        "original_backup_bytes": 7297,
+        "pre_inventory_v2_exact_original": true,
+        "slots": 2,
+        "stones": 11
+      }
+    },
+    "physical_currency_grid": {
+      "actual_buy_pill": {
+        "action": "buy_pill",
+        "cell": [
+          97
+        ],
+        "footer": "2 / 10 ô | 1,785 kg / 5 kg",
+        "grams": 1785,
+        "ok": true,
+        "slots": 2,
+        "stones_after": 97,
+        "type": "trade"
+      },
+      "actual_sell_herb": {
+        "action": "sell_herb",
+        "cells": [
+          100,
+          2
+        ],
+        "footer": "3 / 10 ô | 1,76 kg / 5 kg",
+        "grams": 1760,
+        "ok": true,
+        "slots": 3,
+        "stones_after": 102,
+        "type": "trade"
+      },
+      "currency_run": {
+        "stack_limit": 100,
+        "unit_grams": 5
+      },
+      "initial_99": {
+        "aux_wallet_row_absent": true,
+        "footer": "3 / 10 ô | 1,845 kg / 5 kg",
+        "grams": 1845,
+        "one_physical_cell": true,
+        "slots": 3,
+        "stones": 99
+      }
+    },
+    "quest_payout": {
+      "actual_command": {
+        "ok": true,
+        "quest_id": "chau_son_linh_thiet",
+        "type": "turn_in_quest"
+      },
+      "grams_after": 1360,
+      "grams_before": 2310,
+      "ore_after": 0,
+      "ore_before": 2,
+      "slots_after": 2,
+      "slots_before": 3,
+      "stones_after": 22,
+      "stones_before": 12
+    },
+    "sprint_real_browser": {
+      "actual_dodge_command_ok": true,
+      "blur_while_key_held": {
+        "after_sprint_active": false,
+        "focus_change_false_input_at_ms": 3909,
+        "force_key_release_before_full_duration": true,
+        "held_duration_requested_ms": 1500,
+        "initial_xy": [
+          650,
+          281
+        ],
+        "running_true_at_ms": 3316,
+        "stable_xy": [
+          730.0398,
+          281
+        ],
+        "stopped_xy": [
+          730.0398,
+          281
+        ]
+      },
+      "character_panel_open_mid_held": {
+        "after_sprint_active": false,
+        "held_duration_requested_ms": 1500,
+        "initial_xy": [
+          650,
+          281
+        ],
+        "panel": "cult",
+        "panel_open_false_input_at_ms": 3932,
+        "running_true_at_ms": 3375,
+        "stable_xy": [
+          720.4754,
+          281
+        ],
+        "stopped_xy": [
+          720.4754,
+          281
+        ]
+      },
+      "engine_contract": {
+        "speed_multiplier": 1.45,
+        "stamina_per_second": 8
+      },
+      "exhaustion": {
+        "active_samples": 7,
+        "actual_10_5s_held_shift_a": true,
+        "actual_release_input": {
+          "dx": 0,
+          "dy": 0,
+          "sprint": false
+        },
+        "after_release_can_sprint": true,
+        "continuous_world_seam_crossed": true,
+        "first_active": {
+          "stamina": 45.203926,
+          "xy": [
+            589.9835,
+            281
+          ]
+        },
+        "last_active": {
+          "stamina": 2.403232,
+          "xy": [
+            1158.3752,
+            416
+          ]
+        },
+        "latched_walking": [
+          {
+            "active": false,
+            "can": false,
+            "stamina": 9.2144,
+            "t": 10072,
+            "xy": [
+              1065.9342,
+              416
+            ]
+          },
+          {
+            "active": false,
+            "can": false,
+            "stamina": 22.971197,
+            "t": 10931,
+            "xy": [
+              988.53467,
+              416
+            ]
+          },
+          {
+            "active": false,
+            "can": false,
+            "stamina": 38.790398,
+            "t": 11918,
+            "xy": [
+              908.5232,
+              416
+            ]
+          },
+          {
+            "active": false,
+            "can": false,
+            "stamina": 51.588795,
+            "t": 12731,
+            "xy": [
+              840.2494,
+              416
+            ]
+          },
+          {
+            "active": false,
+            "can": false,
+            "stamina": 66.790405,
+            "t": 13674,
+            "xy": [
+              752.8406,
+              416
+            ]
+          }
+        ],
+        "real_low_stamina_fixture_from_WASM": true,
+        "reason": "Cạn thể lực; nhả Shift để chạy lại."
+      },
+      "horse_sprint_disabled_and_no_stamina_drain": {
+        "after": [
+          632.85034,
+          281
+        ],
+        "before": [
+          518.99994,
+          281
+        ],
+        "can_sprint": false,
+        "mode": "horse",
+        "reason": "Hạ ngự để chạy nhanh.",
+        "stamina": 100
+      },
+      "map_open_close_no_sticky": true,
+      "one_second_shift_d": {
+        "actual_input": {
+          "dx": 1,
+          "dy": 0,
+          "sprint": true
+        },
+        "after": [
+          781.2388,
+          281
+        ],
+        "before": [
+          650,
+          281
+        ],
+        "distance_px": 131.2388,
+        "observed_ratio": 1.441646928607066,
+        "release_actual_input": {
+          "dx": 0,
+          "dy": 0,
+          "sprint": false
+        },
+        "stamina_after_release": 94.547195
+      },
+      "one_second_wasd": {
+        "actual_input": {
+          "dx": 1,
+          "dy": 0,
+          "sprint": false
+        },
+        "after": [
+          741.03394,
+          281
+        ],
+        "before": [
+          650,
+          281
+        ],
+        "distance_px": 91.03394,
+        "stamina_after": 100
+      },
+      "real_diagonal_shift_ds": {
+        "after": [
+          700.3428,
+          331.34283
+        ],
+        "before": [
+          650,
+          281
+        ],
+        "input": {
+          "dx": 1,
+          "dy": 1,
+          "sprint": true
+        },
+        "normalized_diagonal_observed": true,
+        "release_false": true
+      },
+      "search_typing_no_motion_or_drain": true,
+      "space_dash_after": [
+        519,
+        221
+      ],
+      "space_dash_before": [
+        519,
+        281
+      ],
+      "stationary_shift_no_drain": {
+        "position": [
+          650,
+          281
+        ],
+        "sprint_active": false,
+        "stamina": 100
+      }
+    },
+    "touch_actual": {
+      "actual_320_drop_one": {
+        "item_id": "spirit_stone",
+        "ok": true,
+        "quantity": 1,
+        "type": "drop_item"
+      },
+      "actual_joystick_move_before": [
+        503.99997,
+        218.00002
+      ],
+      "after": [
+        503.99997,
+        227.20003
+      ],
+      "currency_physical_grid_no_aux": true,
+      "drawer_main_body_inert": true,
+      "fullscreen_visible_44px": [
+        269,
+        75.7,
+        44,
+        44
+      ],
+      "grams_after": 3270,
+      "no_H_overflow": true,
+      "no_mobile_sprint_button": true,
+      "no_true_sprint_input_mobile": true,
+      "released_stable": [
+        503.99997,
+        227.20003
+      ],
+      "stones_after": 10,
+      "unchanged_seven_arc_buttons": [
+        {
+          "id": "strike",
+          "size": 64
+        },
+        {
+          "id": "dodge",
+          "size": 44
+        },
+        {
+          "id": "mount",
+          "size": 44
+        },
+        {
+          "id": "empty0",
+          "size": 44
+        },
+        {
+          "id": "empty1",
+          "size": 44
+        },
+        {
+          "id": "empty2",
+          "size": 44
+        },
+        {
+          "id": "empty3",
+          "size": 44
+        }
+      ]
+    },
+    "touch_sizes": [
+      {
+        "arrow": [
+          7,
+          62,
+          44,
+          44
+        ],
+        "coin_detail": [
+          25,
+          70,
+          270,
+          236.4
+        ],
+        "coin_tile": [
+          17,
+          115,
+          44.3,
+          44.3
+        ],
+        "drawer": [
+          7,
+          62,
+          306,
+          571
+        ],
+        "min_slot_size": 54,
+        "viewport": [
+          320,
+          640
+        ]
+      },
+      {
+        "arrow": [
+          7,
+          62,
+          44,
+          44
+        ],
+        "coin_detail": [
+          60,
+          70,
+          270,
+          236.4
+        ],
+        "coin_tile": [
+          17,
+          115,
+          47.4,
+          47.4
+        ],
+        "drawer": [
+          7,
+          62,
+          376,
+          711
+        ],
+        "min_slot_size": 54,
+        "viewport": [
+          390,
+          780
+        ]
+      },
+      {
+        "arrow": [
+          233,
+          62,
+          44,
+          44
+        ],
+        "coin_detail": [
+          368,
+          70,
+          270,
+          236.4
+        ],
+        "coin_tile": [
+          243,
+          115,
+          64,
+          64
+        ],
+        "drawer": [
+          233,
+          62,
+          540,
+          321
+        ],
+        "min_slot_size": 54,
+        "viewport": [
+          780,
+          390
+        ]
+      }
+    ]
+  },
+  "gate": "Independent real browser QA, no P0/P1 and no app errors observed",
+  "limitations": [
+    "No physical touchscreen/hybrid/multitouch nor iframe fullscreen promotion tested, only actual responsive UI and real trusted mouse drag.",
+    "Native and independent engine QA separately exercise death, pickup/monster transfers, sealed payloads, rejection/recovery and future fail-closed; do not infer those from browser-only observations.",
+    "No production multiplayer claims. QA wrapper/fixtures are isolated and not deployed."
+  ],
+  "method": {
+    "actual_browser": "Cloud Chrome 156, fine mouse and actual keyboard; 7 viewport matrix using isolated iframe and real touch settings with trusted mouse drag. No physical touchscreen/hybrid/multitouch claim.",
+    "currency_fixture_summary": [
+      {
+        "capacity": 10,
+        "gear": {
+          "right_hand": "equipment:starter-sword"
+        },
+        "invRev": 2,
+        "inventory": {
+          "herb": 1,
+          "ore": 0,
+          "pill": 1
+        },
+        "name": "currency-99",
+        "pet": null,
+        "slots": 3,
+        "stamina": 100,
+        "stones": 99,
+        "weight": 1845,
+        "weightCapacity": 5000,
+        "xy": [
+          503.99997,
+          218.00002
+        ]
+      },
+      {
+        "capacity": 10,
+        "gear": {
+          "right_hand": "equipment:starter-sword"
+        },
+        "invRev": 2,
+        "inventory": {
+          "herb": 0,
+          "ore": 0,
+          "pill": 1
+        },
+        "name": "currency-102",
+        "pet": null,
+        "slots": 3,
+        "stamina": 100,
+        "stones": 102,
+        "weight": 1760,
+        "weightCapacity": 5000,
+        "xy": [
+          503.99997,
+          218.00002
+        ]
+      },
+      {
+        "capacity": 10,
+        "gear": {
+          "left_hand": "gear:3",
+          "left_wrist_wrap": "gear:6",
+          "right_hand": "equipment:starter-sword"
+        },
+        "invRev": 2,
+        "inventory": {
+          "herb": 0,
+          "ore": 0,
+          "pill": 1
+        },
+        "name": "currency-full2",
+        "pet": null,
+        "slots": 10,
+        "stamina": 100,
+        "stones": 2,
+        "weight": 1810,
+        "weightCapacity": 5000,
+        "xy": [
+          500,
+          234
+        ]
+      },
+      {
+        "capacity": 10,
+        "gear": {
+          "left_hand": "gear:3",
+          "left_wrist_wrap": "gear:6",
+          "right_hand": "equipment:starter-sword"
+        },
+        "invRev": 2,
+        "inventory": {
+          "herb": 0,
+          "ore": 0,
+          "pill": 1
+        },
+        "name": "currency-full0",
+        "pet": null,
+        "slots": 10,
+        "stamina": 100,
+        "stones": 0,
+        "weight": 1890,
+        "weightCapacity": 5000,
+        "xy": [
+          500,
+          234
+        ]
+      },
+      {
+        "capacity": 10,
+        "gear": {
+          "right_hand": "equipment:starter-sword"
+        },
+        "invRev": 2,
+        "inventory": {
+          "herb": 0,
+          "ore": 0,
+          "pill": 1
+        },
+        "name": "sprint-road",
+        "pet": null,
+        "slots": 2,
+        "stamina": 100,
+        "stones": 12,
+        "weight": 1310,
+        "weightCapacity": 5000,
+        "xy": [
+          650,
+          281
+        ]
+      },
+      {
+        "capacity": 10,
+        "gear": {
+          "right_hand": "equipment:starter-sword"
+        },
+        "invRev": 2,
+        "inventory": {
+          "herb": 0,
+          "ore": 0,
+          "pill": 1
+        },
+        "name": "sprint-low",
+        "pet": null,
+        "slots": 2,
+        "stamina": 0.7999088,
+        "stones": 12,
+        "weight": 1310,
+        "weightCapacity": 5000,
+        "xy": [
+          650,
+          281
+        ]
+      },
+      {
+        "capacity": 10,
+        "gear": {
+          "right_hand": "equipment:starter-sword"
+        },
+        "invRev": 2,
+        "inventory": {
+          "herb": 0,
+          "ore": 2,
+          "pill": 1
+        },
+        "name": "quest-ready",
+        "pet": null,
+        "slots": 3,
+        "stamina": 100,
+        "stones": 12,
+        "weight": 2310,
+        "weightCapacity": 5000,
+        "xy": [
+          936,
+          281
+        ]
+      }
+    ],
+    "fixture_sha256": {
+      "all-five.json": "16b3264bd69ef4cd642457cfbbfabb3736fae899de33e1bcf5c4afd3927e41cb",
+      "cult-ready.json": "9aaac48f332f460fd4b58b45b07a0eb1d7095d88e46f7caeba1cde9a1e826001",
+      "currency-102.json": "bc8320675b27acc07060a4c29c4f63ba6655898d2bd58d9af8cf0d7fb103494b",
+      "currency-99.json": "711b2b56825cd21969bdef7b8a3acba4117f852a1972632c223867ebd14cd3a8",
+      "currency-full0.json": "a6c92377dd51e6c735318abd1122b0ca2a9eb6925b1bbb2f63970ae6833cc914",
+      "currency-full2.json": "13b14dd6e2722a7b68d8d618ff635e8f7e93c4a5414ba68644632cb1fa241922",
+      "currency-index.json": "b7149df2c0cdcd1e41768153bad5c91d464fafd91d6394ec52b3666c768cd093",
+      "fresh.json": "b20f44367a462303ba41b55362dee1b87985d53c005a7d7aa30cbf509e0029e9",
+      "guard-trained.json": "e3102b28a641b02166ce60de4f0b76ab16f5fd4b095026103a03c98cbf7a204e",
+      "guard.json": "e2177919adcb5862f4051f4ea78b0a8a9a23d2dca53c81e2390bccb5237d571e",
+      "horse.json": "534337af0a68bed177dd6acae4de4bd2049e1643caefd7628248443a2f6a127d",
+      "index.json": "c76da8052c776189263fcf6809837c524679f033d979927f1594753ed7baa0e6",
+      "legacy-equipment.json": "b6066fdbb15ad33163a7f0bf4cd94162cccb0fc9b7676046fd2e6e48b20771aa",
+      "legacy-old0.json": "79a8c4fdf09d6848e5a084c84bacf7544489a8b8d560603000935f145a591e6b",
+      "legacy-trader.json": "702be34db3f3a25a5736cf3b50f96d854f2736240da70598d4a27e9b17ec6749",
+      "legacy-wrist.json": "4bbcc4a425d3f3d64f29385e752703c822737c1cf63120db87c813486eecc26c",
+      "quest-ready.json": "9075686e06a80c4696f6e66a7ef4c12b5e7c0e65a6d08967fe470bf8dac8db65",
+      "ring.json": "f8234ea70c288c0669cda80fbbf8c1d4a2bcae058a19f467eb1c0ab39735dca8",
+      "road-fresh.json": "46f9b9b2d87a75c602b52a1145a78fe925a40cd65f75d87570568c83ccb84f7f",
+      "road-trained.json": "c1c90039c00916178d21c897435882edce7e423af3e394b16ca1570adc3a2372",
+      "sprint-low.json": "8eb654018ad0e8802ebde6290c4f973243ac31a116fd12c8d26b195ccfbc021b",
+      "sprint-road.json": "14377c459525be4f80ba6847c414bb7007968153df571fdef3c16ab0bc7f380d",
+      "trader.json": "e4995d2216ef3468c49de9f7f219a0eafc536924567ce61f0e14e539848e8495"
+    },
+    "fixtures": "Exact final WASM real exports used for base, route, sprint, 99/102 stones, full-slot, quest-ready fixtures; old historical genuine saves from previous 0.24.3/0.25/0.25.1. No generated fake game state.",
+    "runtime": "Exact final clean candidate 525 paths, 520 unchanged from prior hosted. QA wrapper namespaces localStorage only; actual runtime and engine bytes copied exact, passive observer reads actual response clones and state, inputs, rects, no gameplay command or response mutation."
+  },
+  "provenance": {
+    "runtime": {
+      "delta": {
+        "engine.wasm": [
+          "98a841e8940c547b7e49f3bc5fc55dd9dde0e215fd27f82d1b9c195b9dbe2a62",
+          "4c1a13d15b97b62919aea72a3818f10047fbd437681fe668551196cef6a6188d"
+        ],
+        "game.js": [
+          "949419577ac802d784610e79d3f40761a51a460577e223b39af2e45c40ec2834",
+          "0ad8a33076df6dc13e990c24640af7c4e9c0a5d297810a85414eacc136ff9792"
+        ],
+        "index.html": [
+          "25f8b284c36266ab7cc02dea476884aea9fa80f1fb6ef7e440f3c11ca4099367",
+          "bfe7f82cbda69f3166a3686b9672e5f34cbd404cfab0fbb005fc0b85095a3f1e"
+        ],
+        "local-engine.js": [
+          "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+          "0c77bb0eb604a63a4e8f9a87b5003414a90a35f2985192e6d25e3f93ca3a1e9a"
+        ],
+        "style.css": [
+          "6ddcee560a02434a5fd18866484d6261a153d22a2e078f25a74f473489d8385a",
+          "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a"
+        ]
+      },
+      "files": 525,
+      "sha256": {
+        "appearance.js": "58a057ba1d8229df60658cb060ab1e6826dac63e5a347b39254f557dd30d378d",
+        "assets/biome/forest-edge.png": "6384e48ad622d637ec8c64675631df17308c86cc74818dfe134f9a1e00e3e573",
+        "assets/biome/forest-floor.png": "da09af3bc11039bc7d1f0a1dc56699f65f7f3b22259e49d1dd13a69a88493427",
+        "assets/biome/manifest.json": "ff9b0ac877907e803834bd4a896c4e277a8b62b489674e76aa74c954c0c1668c",
+        "assets/biome/meadow.png": "9ff4b57cd7bb6a34ed4cbe73ccd3f76b19e694beb1520efb6c3cb37bb221f7f9",
+        "assets/biome/scree.png": "c1b44b3bd18845a3fd023b7c48dfab2cd2453b4f545b3579520778dd03c6c8e0",
+        "assets/blink-ripple-manifest.json": "e114be4071f9448756b24381c5a7f846022d2c0eac37fac1297650800a0a9e28",
+        "assets/building-forge.png": "a2aeb1388e85a880248a0d82556c38d2d665e5f96012c24686a57e000418eadb",
+        "assets/building-guest-house-west-proportional.png": "28ddfad51ed0c5dec50784126c79c28852ffe630b256bd8c6ac6de1dd68c408f",
+        "assets/building-guest-nw-proportional.png": "2dd43c0ba4f5b2a79b83f3ae7ded97bdfe3be5b1c3eadf5fc702c4e4c0348a12",
+        "assets/building-herb.png": "9be55cb9adc2b2c986784952ed1503763864cc007d3fa1b174fc6f12f3b5a733",
+        "assets/building-home_a.png": "1b20aafdd75c1d092ab0fa868ff0ed77665f3502606ebae358afb162915b19ce",
+        "assets/building-home_b.png": "3aace4ee36c937cf97d70557400bd78117c6570dba269338d34f6cef6c362c61",
+        "assets/building-shrine.png": "d31db2c365110eb534e0401ec26ef86126ef2ca61fef6657288e6617f2d261cc",
+        "assets/building-tea.png": "e316db03c094d143256ee4cc2482e0201042efcd754e9ec1434ab3a16ecd860f",
+        "assets/building-village-forge-proportional.png": "e930a2feacb85ac9af2587e865aa5a3f825fc7edeee71b1d938be2ea9b737df8",
+        "assets/building-village-herb-proportional.png": "8f679d0f64f8953a71708f6715b969b21b02f6f11f7b659f29c3c79a612077d8",
+        "assets/building-village-home-family-proportional.png": "5a4a16110ca5f7bca6511456971d7003119606c511e6bfa2874061d1349b570b",
+        "assets/building-village-home-modest-proportional.png": "b9fcc463a8926de39ac16f4b52b310fc0529edae236033380a26a42551c7f94c",
+        "assets/building-village-shrine-proportional.png": "5b66bf4ab6ea8219f1a08ab9272819d8a14d345d3e8f93bd672e0cfc9b3fedad",
+        "assets/building-village-tea-proportional.png": "54cc0cf26ba6fa52aa2a150b40661dacb882517c0b05593be5f6a22e858fa45e",
+        "assets/building-watchtower.png": "96912c82b459dc52a2e050a967c6f9094c5a3bc1701987b785351280b3b35909",
+        "assets/building-waystation-proportional.png": "d6a7e5e38f38d33b8d1f199b6f94177951393349fe59b159956c381591ecb9cb",
+        "assets/building-waystation.png": "8f72c99a8032dd406b25541ec8f0f611bbb28b4d229b0c270153f7100414b664",
+        "assets/combat-loot-manifest.json": "1d10841fb2636627fa4698d904ae55753794f983031dbdb16c59e87dd976f843",
+        "assets/corpse-boar.png": "ce2425043b3813b0430be55d7e703dd6f151847b3db4c86cb7f568e0c440305e",
+        "assets/fonts/1w-viet-mono-bold.woff2": "5b40af471d3c48257e62bd1dc951c419c726a5f053c699fd1bee1972e93c3fb2",
+        "assets/fonts/1w-viet-mono-regular.woff2": "453ca1714d27e90390db4703f2e2707f96ea5f28f1ef8fab532a74dec70c3d2d",
+        "assets/fonts/1w-viet-sans-bold.woff2": "9a99904df5808fc2ae0312402f0bc972c6341d25cb521c1b27d163e9f234e638",
+        "assets/fonts/1w-viet-sans-regular.woff2": "3561210d5ef1f772917494abdf560758178b3289e0c7fda8b1bb3c1ed2c5ab34",
+        "assets/fonts/1w-viet-serif-bold.woff2": "3696e8aa6dfc3c1f1c0924b9966800f89ce1f7056dbe44475bd30da238e5dfc4",
+        "assets/fonts/1w-viet-serif-regular.woff2": "9d8ec4f8c01f48e9ed2cef3d9d4b0318d1b406a991fde6fb7152d0ef482abba3",
+        "assets/fonts/OFL-1.1.txt": "7b216a089dd368a9ee7126265d7dc577a17ca7ced41bdd5a09b6baa6cabbbced",
+        "assets/fonts/font-manifest.json": "a6b04298736617f5b27ee0b71fa2d3192453002a1ec164d631462b3684bdf4a5",
+        "assets/fonts/fonts.css": "e1a822b51fad004713fb5022ceee808c1dabd1bd64542686481e9ee50660bdf8",
+        "assets/fx-blink-ripple.png": "a696090b79ef3ea9a066904c5abf56cfa37d704ac0d09fcc49ac9be0c7fc6d5b",
+        "assets/fx-linh-chan.png": "b1048ea01af032d7134102c2ac780ff90ef45d9ed5c4bc2c17bf900d2798ecef",
+        "assets/fx-phong-nhan.png": "4aed42a40ab52f56d91f1bc49830e23f119e796cab1173e21879f5efcd6c31d4",
+        "assets/fx-sword-swing.png": "262d36a6dad108369798630270d28db9cddcc9e8465f290cca79909c1438316a",
+        "assets/fx-unarmed-impact.png": "487e4d5d945db5f1e25e545a83c146bfd4494b52e8bbff154cfc49395015b67d",
+        "assets/ground-equipment.png": "a63b73332fabfd0f13ece971c2e218d439508c4f7b9d8fe1e2d446da8ab1b3ca",
+        "assets/ground-loot.png": "7f0c433e40f8f0e7ca6013e358c65b404fc2e6089e695d9781e8f6451103ac77",
+        "assets/ground-spirit-stone.png": "02b300cf460691d91b812186949b3fa3f3d6c14177a4f768c5285431a7e84af4",
+        "assets/interiors/interior-anvil.png": "06db835c6aef1b1ef52ce4c6cdbb7c94ab6301e4fa0ff7d32b6e88d19cc96af2",
+        "assets/interiors/interior-bed.png": "ea137c0e23805680bc7e3ff33e58ea04820e3636a53ca5c23f1bf163b42f2b2e",
+        "assets/interiors/interior-candle.png": "76c8a292b0f56e5f9266e46f382af73cd9cc58dc7910633c09f85c6f00399dba",
+        "assets/interiors/interior-chair.png": "75faa9dc21573808ac8d319ea8057b30ed168cbfcf893497526c1ded3837a7e2",
+        "assets/interiors/interior-chest.png": "465349dc5d1c5fe1a3e19fddc11f4f5d8aed7b91de54b2f7c4efb1cf9e805f6a",
+        "assets/interiors/interior-corner.png": "f5a55091cf754f6aeccf6419849b1c3adf858edaafceff6ee3519a5f8c3c211d",
+        "assets/interiors/interior-cradle.png": "30b4a4fe49341a17fb8878e360b9fde7ad2454f84eb6ebf83603fbd118bca304",
+        "assets/interiors/interior-dish-storage.png": "cb3ace8b3ab8b9accdf40a118118a30d50fd9f6164237f181e0f9f4035897daa",
+        "assets/interiors/interior-door-closed.png": "f6479c5873e0b5162a7936738037c828f2f1cacfcfe23f74936ea2e7b5ec9871",
+        "assets/interiors/interior-door-open.png": "eb1537a3d4f771a435d453a039b446705fdc78215dcca95b64a15c11c9bbb1c3",
+        "assets/interiors/interior-floor.png": "eba497c34efccdec664278c8ff3b2efd7a1448bff374700249cda0986ec4feb4",
+        "assets/interiors/interior-forge-hearth.png": "67eac2c728fc8a8e68688b30b8d9e8e1482fbfc58f34e88646bf3770cbc8f92c",
+        "assets/interiors/interior-hearth.png": "6a6e83f863d6ef4e1319772e780ce1339670c7c91d914c89d36ed723fbd69a8e",
+        "assets/interiors/interior-herb-rack.png": "4d27284bdd5dd82ceb1d3c6f17182a4eb5730d2c30fcba77a5d284fde293f401",
+        "assets/interiors/interior-medicine-cabinet.png": "623c86f6eefa4225c341ef253bfd068e744cdb5abb286bdf503238b908478dce",
+        "assets/interiors/interior-mortar-table.png": "3c8973a300b8e02f9d7032bade3501021ee159c2a3494405686a7f06fe11581e",
+        "assets/interiors/interior-ore-ingot-rack.png": "1f937fb7a95e033e5ff7c0ffb2de4944577797ba0e60fea8ef2ee016d3fb8094",
+        "assets/interiors/interior-rug.png": "79f7eef3aac006e066f5cd8d7e70731f4ff20d91e0057be81e2dedaadb045d6d",
+        "assets/interiors/interior-sacks.png": "a68da63d212a4bc9e3e6fa6a33304336dec1bbe52da5da0496b21928d1d18184",
+        "assets/interiors/interior-shelf.png": "32a74960db2c827ad2566ceb2b4fd1e6d7318f0ee8981f31fd682a258bc4727c",
+        "assets/interiors/interior-stairs-down.png": "525b203b6dfdd010f556eba93aedfb84d47e02d7bc180fdf119b26dc2c0e7a12",
+        "assets/interiors/interior-stairs-up.png": "aabbb964ac9c100612c32680b461652ba5d8315c336b6257c1c1d67ca4115510",
+        "assets/interiors/interior-table.png": "9256e7dde78e2ae9fe3cf1fbf692539580edd94f902610f043ebdd967cda22a7",
+        "assets/interiors/interior-tool-rack.png": "e3a5a382534357f1e8806cef9a49d8518813f992e1c65b0310c802e5a0ed3926",
+        "assets/interiors/interior-utensils.png": "c6d09585ff7f28ff6fece49db43ec8fd2ae7c136552fb4262cc5017874346286",
+        "assets/interiors/interior-wall-lantern.png": "b98a88452c20568c0c7e1f97b99e56556dca88ca36405f41ecc6bad5ca9a9f00",
+        "assets/interiors/interior-wall.png": "1d344a43d38cd4cc79b7b7b517daaaf6fba32529a9dce2de53c4c7c1b52229c0",
+        "assets/interiors/interior-workbench.png": "1b5397686f2a97dbac9fd18aa4a760ab332981abd164b9991d46ef2d33a42b44",
+        "assets/interiors/manifest.json": "ba0085a61727078728e47b5c0f94253468878951ab81106f485704f422d86fcd",
+        "assets/interiors/workshop-manifest.json": "429afb7816350962d9fd0034499d38e673716aeb2c4fd63a41feab5a2f1f190c",
+        "assets/low-checkpoint-gate-manifest.json": "ee51c1589e73c249049b5e2a2eb6492c1af4fcf3399a76b550cfb801daa5d5cf",
+        "assets/manifest.json": "f9cf735200d0c0c249a2bc18663f61717fe2223318e8aa2a9d29c26684d02b80",
+        "assets/mob-boar.png": "b286f65e21798c320ca2e850db0427b10f4eec874bb0810a8511f5457c5659c8",
+        "assets/monster-animations/boar-combat.png": "8f759f8677f9eff0ba354d57780e58b28e0f620bfd0188979f105f08150d5d7a",
+        "assets/monster-animations/boar-move.png": "abdb4456f94ed8234e5c5aed77fe5f7566041dce9c1bd9452539126c7141e36c",
+        "assets/monster-animations/manifest.json": "ce012dfb384da6f5994cd5dbfeb984504e3e4dfe4b35914336a6c90656efe20f",
+        "assets/mount-flying-sword-shadow.png": "a8a376adebb725cad8cad4572f12e6bd6b926f240448ee6b7e6014bba5166c75",
+        "assets/mount-flying-sword.png": "f77a514943c7827cff498eed7a4416f71c55506aadb4fe2555b511105a473117",
+        "assets/mount-horse-shadow.png": "a7c0c47b72ae11c94c8de50caa36fa587fdcc5814e8459aa6ae711cea19a3866",
+        "assets/mount-horse.png": "2747dbc8905c71986b9eac8682a5e7d72d3624e6e19f995905b10b0c2518f3a9",
+        "assets/northwest-roadside-art-manifest.json": "36d9bfe94bb5978235ed446af3f9d0290e3cfdcf0a8b91a77fbbb18c2d0e100d",
+        "assets/npc-animations/manifest.json": "5d5a53ad36559268e8094943f8735d1f1a198f68e243b68eba9fe12688db2b78",
+        "assets/npc-animations/npc-adult-female-cook.png": "d60a489f3702f4a0b16851381dd3ffd5b25bd9e7ad49257f5b862604a352c79d",
+        "assets/npc-animations/npc-child-female.png": "bd1df8cad2ea91dba6fd5941ef334b8d55ba5a6b7f69a00cf73f4cdbcee7657d",
+        "assets/npc-animations/npc-elder-male.png": "d73e3f63c2b7d56a34acd891dff71c2ef88176c3bc06dff5abbb6ead06310dd5",
+        "assets/npc-animations/npc-guard.png": "f7b3b7a2bde2cbafbbaa5703225f1b68491870b23e0722361c0633e9a5e68795",
+        "assets/npc-animations/npc-herbalist.png": "61c3ecf88e8a7ed354997532af8c542260e3460665857577a2a62f67dbd0b3c6",
+        "assets/npc-animations/npc-infant-male.png": "bf62d0970e383ac0a183e4480f608aae66db788238c4ba642a49a1526c09f5ec",
+        "assets/npc-animations/npc-villager.png": "572f57acb5225c6fd6ac27e4ff8369fec3f00a45e90bd01eb98d7fead64ef72a",
+        "assets/npc-animations/npc-wanderer.png": "735bc1362296a6bbe0b77b7e9c0a147b6d9f391864e6941199d0524adbad538b",
+        "assets/npc-animations/npc-youth-male-apprentice.png": "cb3bbc0ec60d4dfc3f25916747a84cc3dc7a127a22a905f75c5f39ab2457465e",
+        "assets/npc-sprites.png": "ef36b759a7be5cedab27995aad74365c2d8cb57b93f1d5d07530a0116ae8ed85",
+        "assets/pet-rabbit-walk.png": "305ec997f2811c3ee7b4d9bfb163d1f050fe562e683a8ec0caba4433c551d8ed",
+        "assets/player-customization/appearance-manifest.json": "d05c35918ff9c5a876c90576d6f8ac7b5cdb3b629881f88331c5fc77e2889c26",
+        "assets/player-customization/elder-appearance-manifest.json": "a0fdc1a5a47cc6b4ff925982900759681bb771aefe430ba937f1b1b0c9634171",
+        "assets/player-customization/elder-diag-dodge.png": "038463b6d57d388f71afe86bde738369f9f41797f885321ae8c421f0728cf4f8",
+        "assets/player-customization/elder-diag-kick.png": "2a7ecdc353b4c504bd6b77a98f22d118c65cfba925fd927c11e34d8e58d96e43",
+        "assets/player-customization/elder-diag-punch.png": "2e93a3e047be6a55de04e42db206b901a25ea982a4254c65c086ab9e652ff3c6",
+        "assets/player-customization/elder-diag-strike.png": "cd3f630204aa0b0b87e44e5a0dd59dd20839c6a82037dfd4ac00dbb971a0b157",
+        "assets/player-customization/elder-diag-walk.png": "64c2d8f83f24d48107d15c38dede22848b6179dc0603d84d7190233918029f31",
+        "assets/player-customization/elder-diagonal-manifest.json": "32f4a6b74f5d964715e4fd584d8c05411151fce10cc159365f5d4d5115fab586",
+        "assets/player-customization/elder-dodge.png": "c1bc6ae8574567039a3a113cdb469ef823879fef87a4355bb3f1126302ffc7ea",
+        "assets/player-customization/elder-flying-sword.png": "f78252d12ae8ed2afcd9b44d53109d26a17a908ef224586735010678751bb4a5",
+        "assets/player-customization/elder-horse.png": "f669a114b5c0bdc342cdfc1ea6d821eee6eb7a556721add43d398085b97efa5e",
+        "assets/player-customization/elder-kick.png": "4b154d52b1fda97233a7c520068b08186d7893519528373518f39779ea437ee8",
+        "assets/player-customization/elder-portrait.png": "a7285845223fc62473d3c9e680d1b4f8402f824faf2012708fce4213a2998bbb",
+        "assets/player-customization/elder-posture.png": "487fcc687ac78ee69d2bb8d4c24e2171724615ec142dc9953f02c3bce7dfe563",
+        "assets/player-customization/elder-punch.png": "5db4190851ec8d08fda7ff30199600cec2ec0c140d0bfcdbac720aa1939b79da",
+        "assets/player-customization/elder-strike.png": "8e4886e1647e1e58c7281dd6846e04370944cf596eeef4ca8ed14c85c6b71118",
+        "assets/player-customization/elder-walk.png": "1e8b25c6fd62fd3133eb327ca346ad911d9fa2cb707719bee90f6ffbe6b669ca",
+        "assets/player-customization/female-sage-diag-dodge.png": "e9caf022b6b15f91a4c07f71b1726a05495aa15520f1a389b00fa31de50fa7c1",
+        "assets/player-customization/female-sage-diag-kick.png": "a0ba75b316a35fb232b9f58c1b726bf0a95c77429832ab1e546129bb23343d69",
+        "assets/player-customization/female-sage-diag-manifest.json": "cac68d9063b8662d4be31e68e6d04b30fc28cbfd77cbe220673f70638cb78be1",
+        "assets/player-customization/female-sage-diag-punch.png": "14119db1f3eb0da16b04993c16d749f0fb6e0cdcdf13fef0f39e96b2dff75064",
+        "assets/player-customization/female-sage-diag-strike.png": "565786ab5d59560e0828675b4ce6a5d1d3a896144fc1ec77ef4da6bc037a9014",
+        "assets/player-customization/female-sage-diag-walk.png": "e52f12bb86a28ec4231b44ba9fc9b1532997c37c28e991d2cdf23aeb10e83538",
+        "assets/player-customization/female-sage-dodge.png": "ae920100a47a86674dbf086713dddfc5aed44db05a3919fa4362abc124ffa311",
+        "assets/player-customization/female-sage-flying-sword.png": "c2c8b0b980f31e439b3433405a414439eba79bc11cfd506193062265ee5688c8",
+        "assets/player-customization/female-sage-horse.png": "04b8a5d5a8a3be57f27ae08e909f7ca2b13cf11e6449ba102d06361731557c6c",
+        "assets/player-customization/female-sage-kick.png": "68945309bfe9f842aeea8ae261ee209bee3a2eb6a5720ab43f1eb2136e811c1d",
+        "assets/player-customization/female-sage-portrait.png": "de14c1843ab260fc4453aecec0313ddb7418ef6a8d3285b5c15cc78f52a7bef3",
+        "assets/player-customization/female-sage-posture.png": "bcb28a9270815b5b7e66509510e1f24e94627d1ae381b2bbe7c5ff9b9673c973",
+        "assets/player-customization/female-sage-punch.png": "d70d355c3a4e0f21947a3f39f51aac3ddc9e127bb37c35c523659334b75a3c33",
+        "assets/player-customization/female-sage-strike.png": "4604e92e01cc3ea8ec453e9c4e582ed17320f6692d9e3ea14f61fda96d41eb2c",
+        "assets/player-customization/female-sage-walk.png": "e9ede6ae5f93a00f0a6fa702f26d677376e28726dbcc0dc0ea38d337e1d6029b",
+        "assets/player-customization/van-du-diag-dodge.png": "cf23cd3e89467b311334a2a81edbb190c14072b6bacace40e024072f7640f3d2",
+        "assets/player-customization/van-du-diag-kick.png": "2acc6bb87b4c063a3e78cd53c9dc8ce123998d2b83f510895e5079b404f777e0",
+        "assets/player-customization/van-du-diag-manifest.json": "6f7f264e95b87ca58ecae3889887a81d186a4be7acf3422ac788e04a90cfea7a",
+        "assets/player-customization/van-du-diag-punch.png": "8993fe5e1c62138452e5b4cfaed74e4ba63c650243cf176871122a27280e9245",
+        "assets/player-customization/van-du-diag-strike.png": "23724e37eedc18098d9d900e859a63c0771ae01cc8cf73723036cd438bad4ed9",
+        "assets/player-customization/van-du-diag-walk.png": "7c324d73b8848520bad07215e63758ae059177ed2c6b0d6cb7b7194dd4aedf92",
+        "assets/player-customization/young-appearance-manifest.json": "44f55bdf615d72a49f6f359e35057002981b1f732f7838feea5829ac0c57367c",
+        "assets/player-customization/young-diag-dodge.png": "e80e2d856ad9e4fdd1cbd79edf9f6c229882d6cd8225a23d0ed1c1b3702cb45b",
+        "assets/player-customization/young-diag-kick.png": "ed3045dd30d98c34995c169a2e66476f403ebfdb0f9cdfd79f8a64587bdb6f6d",
+        "assets/player-customization/young-diag-punch.png": "fc30a12267877b2875ac014094407600f058da710046dcff493b22d8ace1b5ac",
+        "assets/player-customization/young-diag-strike.png": "a7418f315f0f34313fa29efaa24e330a19d1922547e69a6760f30d8bba9fbc33",
+        "assets/player-customization/young-diag-walk.png": "00afca29b553484c18ecc32f896a928f51f5153195cd9a2eacfdb3505e17c33b",
+        "assets/player-customization/young-diagonal-manifest.json": "8ddecaa46153d0154b3fb1456b4196f74c9ed6e1816fafdb3ca018c141ffb627",
+        "assets/player-customization/young-dodge.png": "fdbef03162385d853350923f4daf5f120a2bbcb0c76b5304d20dbe6fd620715f",
+        "assets/player-customization/young-flying-sword.png": "3fc047db42b81877b22824e2e5ae5fa1aac1b04bd0753db6d7d3cb9adbb7d040",
+        "assets/player-customization/young-horse.png": "2c570883aadedddbc62b01b49d421d7f5804dcde8838e9ba5179c506d108c604",
+        "assets/player-customization/young-kick.png": "aa8837246038252afd03c1ebaaf291495c3b70c1eccba97a019b4764082f72af",
+        "assets/player-customization/young-portrait.png": "314b9aac805942cd95d95ef078c2e00e93e6e2d5aa0b28458d264af511541b3f",
+        "assets/player-customization/young-posture.png": "9e50bc932472df6a496aaadd9562b59801000f9ed6ffb1cdd0f5d075a26d398a",
+        "assets/player-customization/young-punch.png": "df365510bd29ec934e7991e10b5a01f9609299192648900598337dc2d001dd7e",
+        "assets/player-customization/young-strike.png": "160ce6a43c3effe362d7efb7b803e88c86db3de09f02b1432eff704cf73fcaa1",
+        "assets/player-customization/young-walk.png": "3667017dec92bc7aaea92a6ebd435239a09384fe9e6bed7e884c06a14e10c1c2",
+        "assets/player-postures-manifest.json": "ea13d2b00bf6ecde870bcc4cabda7ef602364f6a14695f0960d2cbf647c5161b",
+        "assets/prop-altar.png": "06880f88cc07338b983c7adf4bf9dfaf026451ab0d6dddbf2b19651e980a4bba",
+        "assets/prop-bamboo.png": "9b005124839c75d6675bdd3820b74bab1318633fb34d40fb3c22632c5b20aeed",
+        "assets/prop-checkpoint-gate-low.png": "1ebc711b2442b4b736f5663d1185ff246cfcfe4372a2dc25bf00f0bffabbd543",
+        "assets/prop-checkpoint-gate.png": "1c0bae6298052a6dd774f8ac97d731396498ea90843cf7787699de7d6930a0e3",
+        "assets/prop-cherry.png": "70808f8990d073163965c26949467cb51e52feb61a178854123d2e857df75372",
+        "assets/prop-dummy.png": "f74b52eb6fd6c2ca9a84944bb764e87378decce8e8e923a3b15c9ceb59e44c4f",
+        "assets/prop-foothill-rock-outcrop.png": "9a5e8e0b8d2a3141869adc571ecaa04541787851fef46ba08c321cb009d3c105",
+        "assets/prop-forest-boulder.png": "5d460c7268935d52664ce25d9bcb856f7e752e3b57164d6541770548251bcac6",
+        "assets/prop-forest-broadleaf.png": "14b878edb7777e8cd51d4e49ec1f8c804be3abcac08ce88004e8f6363b9ce195",
+        "assets/prop-forest-leaf-cover.png": "84ba7f34474215031902558937f11515fcfcaa9632cbb1cee96df3a949d729aa",
+        "assets/prop-forest-mushrooms.png": "2e3d08c8acd7845da30bfd0f2ea0dcb74e8831c0518482c5245adae33173500e",
+        "assets/prop-forest-pine-cluster.png": "b4a7c922da79adbdc820ec73bdae46ff2e72430f4f0dbff70f5246b2edafe4b5",
+        "assets/prop-forest-pine.png": "328e15c808bb654d1240101943e4396b89eee8c6d370a1aa2ec6332082f30475",
+        "assets/prop-forest-riverbank.png": "7cbc75975230bd5132892fc07800688e95260d6672241602627968fcb41f415f",
+        "assets/prop-forest-rock-cluster.png": "ede0a60068e72d2df935dedc3b37581d53c6a13f739438fe8f3f491f105d48f6",
+        "assets/prop-forest-root-edge.png": "c7ae65682b44ab6946b521ac582c5b8d7e74f431ba3a559fa7fb0a0d45eb684a",
+        "assets/prop-forest-scree-patch.png": "39e6907e20590170cff4eb6d539b081809ab6c5465de3d674d1c73669da5e4b0",
+        "assets/prop-forest-tree-cluster.png": "083bf80c8e11e082c2b79ba3cb55af46b271e66bab7a4bc238b8463b199e31d9",
+        "assets/prop-gate.png": "b824c25e9b467e019160ae51f56b2250dd2d60163369dd49ac190007bef8540a",
+        "assets/prop-herb.png": "ae1a33838184f00c9ab3d74ad31ba86399428d4e741ab4badb866fb03b046ebd",
+        "assets/prop-lantern.png": "147ac32b49f83554f242e069ac0474251ba03af0ff6c225025a7547f9c728f59",
+        "assets/prop-meadow-clump.png": "2db58f7703ff4b0243b73e264c03f834487cd3ecfe82343f947ed5691bbb7da5",
+        "assets/prop-meadow-flower-patch.png": "0b207959f9a704c2db52ab91dc70a606bfcd9503f83c405468cf06d2dfd40fbf",
+        "assets/prop-ore.png": "7e46fcf84bcc2c4ce5d39054d8a9c9a11b9f18fdc7025e750930b79fb7d4e838",
+        "assets/prop-pine.png": "a1fcf52e69062312dddcc0fe33bf82df06093b68a0e7966ae1120a9f726653ed",
+        "assets/prop-retaining-ledge-h.png": "9a612301bdc5fb7742fb3e91623eabf583d250882eaaa515adb0960df2f7f003",
+        "assets/prop-retaining-wall-h-short.png": "4dd5d9cfd50c87dbcdf91b8ec41ead5d509f7bf9f52d3e82f14a440f62507480",
+        "assets/prop-retaining-wall-h.png": "84b3b58cbb359d2648bd71350e2451f7f0b0c152c5dc8b8516b99d87bea232d7",
+        "assets/prop-retaining-wall-v-short.png": "b0286972bdff0e3970708dda8fea0879f2a3a9d804133cdc3f26793594cecd04",
+        "assets/prop-retaining-wall-v.png": "8740ebd4c2582ea69e5460406852bcee016ff066789f0bb00f59940006dbbe8e",
+        "assets/prop-rock.png": "dc57a16be5c74b5a1c9e95e9fb7dff3660fd27a8dcb3c3b16fc74fbaf196b13a",
+        "assets/prop-seam-gate.png": "84b9d50b5808564b1f7d40c39fd6154880213f481e368a5146600486bdba9281",
+        "assets/prop-stone-stairs.png": "ece14ebece1bdd02d8ed8ac02eab123df852461f2c6eda1fe8e734229379c9ce",
+        "assets/prop-tree.png": "f39018d04501444c2a45c0ee78fbdb24a27b377390d868072317451bee55fd85",
+        "assets/prop-well.png": "8d21bb212f40973cc458eb6da92361f21004ba4b4e21e4189e1be989b3481ead",
+        "assets/swordsman-dash.png": "c29b110bfa83d3b8b10f599244523f9b94e470a8af812c4a44ef14b0cb0ab8b3",
+        "assets/swordsman-kick.png": "5d137e4bcfb033cc977359ed164fba0433f0a83ebe7212a16cdd87a1fb4a9bc5",
+        "assets/swordsman-preview.png": "28455a6bbed5c5aaa49f115eddbc2c7a6ca1d194bcddfd1d115ee5b38095ba53",
+        "assets/swordsman-punch.png": "f96bc9f106d00e2eee84f5bc880087c4ce465e486806ff9d28e544221fcd08be",
+        "assets/swordsman-seated.png": "53f6f9c2712ed9b12da1ba4f1124b74a993841c3c87a52c594e588164863f288",
+        "assets/swordsman-strike.png": "b118c978a77ed0106ab5d929caf38ace1b07884bd8431528f20ac146045a6d65",
+        "assets/swordsman.png": "51f04c8b98dae3b2986bb20d96fd802d715df426dfe0d061ee6accb0c818f843",
+        "assets/terrain/cobble.png": "e16f6c44930cd3e2c1ee0469a21eef15270b8262e24c6d93abdfa5b7448440af",
+        "assets/terrain/dirt.png": "6e61fcaee4b6b2e112548a2682218fb3123d534e7884c683e3eb5814168d665f",
+        "assets/terrain/grass.png": "b2cae8fc9c78e77243631c08fee7d0b821131748ac085aebccd1676a8c2e6ec7",
+        "assets/terrain/natural-earth.png": "1a442a5441ee5c626d6be9ca7f1cb8b83b39925195afa675332006f25a33a33d",
+        "assets/terrain/natural-forest.png": "ae6bbe6ec824d6cbc253e0f98009c511cf29bae823f10bd1c4cca149674c795a",
+        "assets/terrain/natural-grass.png": "0430875c7b69e4fba2775e7fe6dcb59d4bd63cfd247ddc8214d0fa2d80151bb4",
+        "assets/terrain/natural-meadow.png": "72cbb3a464678f51ef1be7abdddf79d5e29d64b82fc0fa6b8919481c8b133d6e",
+        "assets/terrain/riverbank.png": "5d57a14a293abd53aadea8a2b78ae7d72e0fa3d09af27e87f34ecd48f4804af8",
+        "assets/terrain/rock.png": "6a16395c3fb567d561b0a1937dc0f794a81dc9de7a31c470f8e109224386496d",
+        "assets/terrain/water.png": "481ef066dd74c223e73d818be2aa82828874ae3788fb5c13e47095e738db9273",
+        "assets/terrain/waterfall.png": "35e5eedc579d57e8ccd3a900f20b47ef64cbcb4cd4879434c2b6f82a175593f8",
+        "assets/ui/button-active.png": "a949053b003eb5ffe42ed2f89271a822c91e833f122ef6d8d0991a659e77960d",
+        "assets/ui/button.png": "0f8a4e171ede4124fb99577c68cad79fd2688ac36cd19254c34da48128201a13",
+        "assets/ui/frame-main.png": "7b4fc5ba035d7e25a78363092a25c68dae39588944a6567a35885c08677b605e",
+        "assets/ui/frame-map.png": "b1ddbfbd5ec3c5b572bef895ccc64471662bb6c461c09510bc900f8ecc2b40aa",
+        "assets/ui/frame-panel.png": "f9c8e5cce510e4c8223bd6f9ba6cc4ffc75d6b993f64fe968bbf0feb59aa6808",
+        "assets/ui/frame-portrait.png": "5175e364c2371acd6aec814d9bc17c69ef5bdfa44619973f252c513c2d2baf62",
+        "assets/ui/frame-slot.png": "74fb46c9bf24ee3f7c825199d49ab69c3e730f35af12687046797aed4b2abd5a",
+        "assets/ui/gear-portrait-alcove.png": "928c2eb433e8a4026a142ffa7ae8afbb6ea35b3070899804d61d582f15ef5922",
+        "assets/ui/icon-bag.png": "3f11c112d007e4c20930c720081d912c2c1271bf97e044db97b31e77eb1455e9",
+        "assets/ui/icon-blade.png": "7b397af7203c9957ede721cee98dde4aef92128fa6de16793ff7ffed184db133",
+        "assets/ui/icon-book.png": "e1fb805f8f47b0fce3f7aa1e85ba6bb90f1a13077805c6afd070f7218ba47b3d",
+        "assets/ui/icon-cauldron.png": "cce19c7594eda888a797ee6b5515aa8139fbaeed3ac83050c6ca5194691a4fc2",
+        "assets/ui/icon-dismount.png": "584d50470c94b82327b6ae4cf736283df8e8676a1342a156ef67811f15cb2260",
+        "assets/ui/icon-dodge.png": "5f22b57c9145733250e3d9753b15001fb621462cff0bb1bcd5d065ef14248dd8",
+        "assets/ui/icon-fan.png": "3ac1cb9cc6cb10126c477c38ca39fcfe038ff8fff9b1376cf9a809999e0efee2",
+        "assets/ui/icon-herb.png": "7ec9ca1219841aa2c7018438f2afb3c6a29a16b9463ebc773657ae2de0c3f045",
+        "assets/ui/icon-kick.png": "df7f73b9ea9df84303090339074b2414fd658c707fd5a864eeeb57a9fc55fa62",
+        "assets/ui/icon-mount-flying-sword.png": "361893914092dda493ae00864050f917c18d07637dccc82921430ca51d6a34cb",
+        "assets/ui/icon-mount-horse.png": "d08676a417b0128fb016aecaca212ceb14f096c9650ba5a139e44848d1a486e1",
+        "assets/ui/icon-mount.png": "b7a1be278862c4c1f7155a77c2658f73f6370511b7f3eddcb4ed711f15181f29",
+        "assets/ui/icon-ore.png": "d6c797dfd5d7b3578c6bee5bdea65d4794fdd96ba09bb96ab6f1c1aa55c9ddbb",
+        "assets/ui/icon-pill.png": "275350c3f30e0834d634df972376224b490e3aed71d81f665e72096af9b69dc6",
+        "assets/ui/icon-punch.png": "2084ffd9ee49a1ef3b00c86d2fd4d47b3882b785b8fe81b48d483a6f3be2f489",
+        "assets/ui/icon-scroll.png": "f2a0652f09c5f539354d766b38e864c6f1a8e728b57a3bd22b3161c6af624063",
+        "assets/ui/icon-seal.png": "17be7012ec1655c704a529c82d400496d71db883e4ebda8fe6218624f190cba8",
+        "assets/ui/icon-shield.png": "61d9447653442efd8e24c363150b12fc34f85111986688b64aff7eba0c6ee408",
+        "assets/ui/icon-slash.png": "f25a0c611699bfa62a593ccdadb5955d3630c05455adc5cffc97eac7daf93d5e",
+        "assets/ui/icon-stone.png": "e84a705e00c911664d3bfb5f5b4cbe7cb3f871b33b220640dbead91433f5a6de",
+        "assets/ui/icon-storage-pouch.png": "2ba751360f30326ad660c85490a01886f79495ba2f6ed01a263b4f341c993963",
+        "assets/ui/icon-storage-ring.png": "c9177bd6193d7c0e21025e29272c02d35b5df6dfd353cc835a0bf3577ccaafd7",
+        "assets/ui/icon-storage-space.png": "a15a29c15078d7e8238d8ec2d65375a785a5a71faf84118023f599255e853c2e",
+        "assets/ui/icon-sword.png": "87a92aab641e3b56871fd045ccbc7e3cc8dbb50dc7342e21a5f0eac384548b87",
+        "assets/ui/icon-weapon-sword.png": "e7ec7e6623ea342d49713413668a7c2f6976f7ec10143d062de385817eea8695",
+        "assets/ui/item-belt_gourd.png": "34e8b13d8c74159387d2ba3c85e783d323e2aef1cf929c37d1887f0f07aa87a7",
+        "assets/ui/item-belt_jade.png": "96cb6181e1cefddef8d9c7d850c7bcb8b666cb87763d59499b59f5b67c5f505e",
+        "assets/ui/item-belt_talisman.png": "75419b3b3901427bb0bae56085e5c9025f2fe0ede7c8529169ce37a38c790a4a",
+        "assets/ui/item-boar_bone.png": "4187228e650794cc090e40efd574deb7a211344d481d9d339ca321f01dbd93b8",
+        "assets/ui/item-boar_meat.png": "7e513e212ae17c279be63337a2d39bcb81eb619569056c5ecdfa13eddd921af3",
+        "assets/ui/item-boar_tusk.png": "11196d0ca0a9111b23841e64b1f0911c9a1a5fce84d11888af1ca85f7256a437",
+        "assets/ui/item-cloth_belt.png": "9c432280ae4c82dbfebc894bd13b2df076f668bb6097cc2e04005206ae1a46fb",
+        "assets/ui/item-cloth_robe.png": "ab38819ba36db62a2ff27b3b79e96615da3e0cc232515f120a5e3c1c4eb8de73",
+        "assets/ui/item-cloth_shoe_left.png": "a453cb3e5f44a5409bbfa0cdf92d306e805bb9a929e5c0649f1da2d2821c4bdb",
+        "assets/ui/item-cloth_shoe_right.png": "928866f488a4fca8c6a157482dc793fc145803378f31ceafc6423936027f3147",
+        "assets/ui/item-cloth_trousers.png": "e3843e73e0fb8a422788eb9b3736f5212c96f91d18ad8383cceba4d838e8810a",
+        "assets/ui/item-cloth_wrist_wrap.png": "a1c8f039aceca94022c88c3a45f8367c4aca1593b34e006814b04f81fb1fdd62",
+        "assets/ui/item-copper_bracelet.png": "eb9548ce65235549cd74c3a490d6b2d3539b1489e3cfbdaa15bb97ff44becb53",
+        "assets/ui/item-copper_necklace.png": "38795baca1c6a55c963816833651b4376a6c760ee8508d677b8fee742b707578",
+        "assets/ui/item-copper_ring.png": "330474118cb8d71858e5935fe1675c8c973086c840eda57fa880cdc8e45c07fd",
+        "assets/ui/item-demon_core.png": "1492fac3288a49cc9aa83e95886dbff2e28bf3b2118d4d4c58c5cd9b3f5a6f1f",
+        "assets/ui/item-flying_sword.png": "27ccddb51b6a1b214d43b1d58a13774f1f80fccb723fa1458c1bd82b0f0d67cb",
+        "assets/ui/item-linen_inner_bottom.png": "fa21a620c0123fd6a7c70b3cba5eb80f6180e9c8855e2e21bc4b920796788c96",
+        "assets/ui/item-linen_inner_top.png": "38d4074d50faa02b9759798c255be1e685fade68ae442b0e89851f785ece4b44",
+        "assets/ui/item-mount_horse.png": "3fbbdadb18709ad24810927c2111c69053fdc1965fad24267dc4dbe83f881425",
+        "assets/ui/item-pet_rabbit.png": "40937fc85c7019555e6e17b505d231b79cdeaa999cccfca7a7fe84f58ed85ed0",
+        "assets/ui/item-spirit_stone.png": "af6dca5c663b04d1dc8bd3de7b4a6c72952a679259089ca34c0ce66c49a0982a",
+        "assets/ui/item-wood_shield.png": "69e9fbb266d08e47cf68f5476c5ab4e105ede8cf8c44421be95f3cd0c0cf0f8c",
+        "assets/ui/joystick-base.png": "1722207b5268070bfc62eb516d7aa0a37786fe1fbc60388d2accbec0cdd262a5",
+        "assets/ui/joystick-knob.png": "579652a4c3ea2f0bbd5593fc963c33fd5211c65e6b3000194322b0f478cba122",
+        "assets/ui/manifest.json": "b02df1289ab67432ccd16d08b35817e45dba074c71783320b9f29308d597e031",
+        "assets/ui/meter.png": "0f90e385b1066c70d3e1bf86324e9a2b50d7e6b6ff0b2305b2874442d47972c9",
+        "assets/ui/panel-cultivation-hero.png": "73197c527f2eae7cbe52cdf56e982488e28ceff9c462afdb106a77760a6cdb43",
+        "assets/ui/panel-profession-alchemy.png": "8c94f35ef5623c4a07b5c4e4ca79c5176ae3efef09f070871e4084ded7f40a40",
+        "assets/ui/panel-profession-commerce.png": "8fa66d40dc75e6516c0c741dcc911805d6a566cb041c17f5b2301810be1c1fad",
+        "assets/ui/panel-profession-herbalism.png": "5ec54322ee1c3ebd0842af917397c409e37ac169015c3f7232bb8f7f08c221c9",
+        "assets/ui/panel-profession-mining.png": "471a895b6260fa9260c7543b7adeac8b530ae9bb9791ba1ebf7374b527aef025",
+        "assets/ui/panel-profession-smithing.png": "487963b7df0240565cf975ae907772d8b3de1efb716b2756ffa869664848a5b5",
+        "assets/ui/panel-reference-0223-manifest.json": "a5b352aa034591014bf41d8db1e649aa6ce1f04bdff41eb1751d6a157a7f2daf",
+        "assets/ui/thuy-mac/button-active.png": "0dbaee3a20c266af9118e7cf331e0b3208598f5715768369f629b00f9e069f1b",
+        "assets/ui/thuy-mac/button.png": "5aa8a3230ecca869f4aea5f777ca15b5e464e7c219ea8bafc35412f8eb8129ca",
+        "assets/ui/thuy-mac/demo/menu-bag.png": "b21da5071479492b7502f289013f5f0473f96442beba46d20a3770f5f88c7cd3",
+        "assets/ui/thuy-mac/demo/menu-craft.png": "ff6c78d3d78afe842bc15e033a37c69cdf1335601f7f4ca736b0267595f1f060",
+        "assets/ui/thuy-mac/demo/menu-cultivation.png": "13e8732aba1b544b359aa3a138d03cbbbeec97db28608c41039931a6d1365a0d",
+        "assets/ui/thuy-mac/demo/menu-settings.png": "715b9e8780e8650c89f35750695ccdfe692c5626ec1a631dfd1444c01f20f0a6",
+        "assets/ui/thuy-mac/demo/menu-skills.png": "87467c19d4494d9761076f1eb62e17ca0e8c47c6f3fae126ad869db7c4ae3505",
+        "assets/ui/thuy-mac/demo/portrait-van-du.png": "57c4cf0d18eb88878afe9eaa775a57e0b25e6036bc3c2c9c0cdb66a4076efff6",
+        "assets/ui/thuy-mac/ink-paper.png": "aded97b770033cf7aac4809449f80e485d0d65b9ef0c3c395eb9430767bf2b38",
+        "assets/ui/thuy-mac/joystick-base.png": "6090d87b9a5ce296e5efda7323bf27f0608786318d619a49f7c8a5560a5038c7",
+        "assets/ui/thuy-mac/joystick-knob.png": "0951e4404ed0acde86aba6e26acceee2366efd1e54c6dad068ef0fb5d5cb4a2d",
+        "assets/ui/thuy-mac/manifest.json": "ae44ff59ced0f2410bc041dc06ed5ee39b812cb915370a6d2ee312cc315ae12d",
+        "assets/ui/thuy-mac/map-frame.png": "e500553d23fa03fa2d6afc4bc1ae10ec585de9facd2c28fefd4dbd48d0a36d04",
+        "assets/ui/thuy-mac/meter.png": "809207a5e07ed4b5c7f4d79bbb19dd91d706def25632a371948f9e730ddc0683",
+        "assets/ui/thuy-mac/panel.png": "0a68485f7b74994b228d7686ccc6045cf626f282aa2ffab461e64e1478d2b228",
+        "assets/ui/thuy-mac/skill-round-active.png": "34d8bb52c8493e9b7ccfa812e22ba8414c0e693e9c431f9de7d046ebed4dd745",
+        "assets/ui/thuy-mac/skill-round-disabled.png": "fbb4f98202d21f77db2d76252bc4abfa1860f5d413922c8072570817b01d9b00",
+        "assets/ui/thuy-mac/skill-round-empty.png": "c6b5ead7a6dabf06d01257bf9f9716ad2d975b056f99bb2c67ec605e84cd27ed",
+        "assets/ui/thuy-mac/skill-round-manifest.json": "75799ffba42ee059a30e10826d1ec3bebd784d0ca24a169b19f056bb50a96b82",
+        "assets/ui/thuy-mac/skill-round-normal.png": "181c5cc1ae3b10c02849a9f0084935d92949a074a0244bbb47e71d2be728d16b",
+        "assets/ui/thuy-mac/slot-active.png": "99c3e6b564f4ad8acdea401e86833bcfe9672931dcac3de11fdbed7793fed766",
+        "assets/ui/thuy-mac/slot.png": "14d7386984e76e60451abddc931628064934ee9bd34f656f46239d71ab90387b",
+        "assets/ui/title.png": "96cc5aab532ae60eee2b574d9d579409f933b27af5869a21375672af66b050f1",
+        "assets/village-proportional-architecture-manifest.json": "9a0a62d45f105074b754a183338839a608e4ac89cae48c6218ce8d3d05ef6c9f",
+        "assets/village/manifest.json": "273fba623d9e8b8a29710e1c4793a76496920070a542441a8b8b1b8d1c49ecf5",
+        "assets/village/village-baskets.png": "ad0623cbca734548a1575c51a30a16b640e25b9d12132298d293e431c48e0d22",
+        "assets/village/village-bridge.png": "5ca971b44ace4c4f547ef209e5df8c138ebe4a30192da521829b0502122dda62",
+        "assets/village/village-fence-h.png": "f2c4aafb1c32763461bb5fbd46cb4e5e8bdc9ff90e360d78c041eda0ea756604",
+        "assets/village/village-fence-short.png": "2350bd3f5541cee7347e08806452f98979218664191c33a5ef156d7c7411aa34",
+        "assets/village/village-fence-v.png": "4237e7c333054289288b8c473757d11f3c8b463b802aeaf22abe04f222d97a93",
+        "assets/village/village-gate.png": "831bf489b37a27bffcda3fed22704abca67340a75f63b5655df3c15a71d046f1",
+        "assets/village/village-herbs.png": "9e18a606c0614b04a3bd8632246329b447dc9e2a0d3175328db2d984bc5482e4",
+        "assets/village/village-logs.png": "a85a45e05ca188149a5bb2e8ef3feedb5a391511097ae23dcd17c832644031b1",
+        "assets/village/village-nw-market-stall.png": "8d3be58271e9f72953ccec624adc7711a4cfbba9539da4c59810f4d4cfb2dce7",
+        "assets/village/village-orchard-soil.png": "c8cfec51f4430add01969110962eb97e2404bee7e1584c940bd35e2dd99daea1",
+        "assets/village/village-rice.png": "77e4c635b77b78a264d899b5acb48bd55a1e05ba4ae76d73b37cbc523f40c175",
+        "assets/village/village-stall.png": "39072145ebb14ce2f5e2c5fc415ba6175ba291f5d3498f48300a4bdc2deb3b39",
+        "assets/village/village-stones.png": "962497c43fb74437f09514119bb15497755d398f27d522084fbf8957f9169961",
+        "assets/village/village-vegetables.png": "a42d056b8661645e84e1c92c6485ffa7785497f09a2ede723c09a4c364639a5b",
+        "assets/west-proportional-architecture-manifest.json": "da24a7a83ecd6d424e42479ab8a5c34898cf9030bad8fb0ddfb850de5254c06e",
+        "assets/world-architecture-manifest.json": "ef4d70c5a4450fa5133eb10933661dde67aede7ac0c941cbe6eaa5226b9e60d6",
+        "atlas-tiles/manifest.json": "2ed7d6f50361d150cdce8a409dedd4988b8b8aab51eb60da1f548c559acddfab",
+        "atlas-tiles/tiles/0/0/0.png": "aeb8a5ff52c150837c0f7acf4e152d1ed5aaa8bd9637d433f10ba525622d29e1",
+        "atlas-tiles/tiles/0/0/1.png": "26a70b067fafb77946869b5f0e55dca705ae199ed574c24b9699bedb77e902be",
+        "atlas-tiles/tiles/0/1/0.png": "96b4946b71df6b4270ec280423391cf43591614acea8f5998a0ac56c18d94bad",
+        "atlas-tiles/tiles/0/1/1.png": "46b816219dcbca189ebfd9e1c9d87717b384e9f5445b6f25b882f881302bd05a",
+        "atlas-tiles/tiles/0/2/0.png": "290c0ddc4042c9ed9b7570358e07ad05c2127aa41e86fa329a73cd25254a0198",
+        "atlas-tiles/tiles/0/2/1.png": "8dd84205b590930beb15c0bcb05054bd060e53543bff994136b6df49305aab2f",
+        "atlas-tiles/tiles/1/0/0.png": "009c99f9ae977ae9352b95929268f93ee4e3b0220801359067063357a07852e9",
+        "atlas-tiles/tiles/1/0/1.png": "0976279fec0030bc757fbd7b9d8574d5081a56db6d816f6623c4771003572891",
+        "atlas-tiles/tiles/1/0/2.png": "3b79af82e296b365fa9324fd5efe035dc325bf50c700ed126d4a5f02c9b7ff0a",
+        "atlas-tiles/tiles/1/0/3.png": "5ed5cd50653567bd06e69785339658e8b7a8a87fe0c22b40b6036bcf0d457378",
+        "atlas-tiles/tiles/1/1/0.png": "60d028961dd8447cd27a25cf21465b893b16b2cf31053127dc986ee22d759d0b",
+        "atlas-tiles/tiles/1/1/1.png": "8df4dc56d6f51dbc7e0b726903f47b665dfa3ffdc27ae4439dc16d7fb067e2b5",
+        "atlas-tiles/tiles/1/1/2.png": "6c3805c9acd125b1e5e5b9395d08fb9adf693eb4914fc11e25f27ed0d8029689",
+        "atlas-tiles/tiles/1/1/3.png": "cc46330888e4f015af31ad3864e3492d6901930369bcebf4ecfdef1c92236d6e",
+        "atlas-tiles/tiles/1/2/0.png": "15b241bcf7df038b63e5e3ebe9f2e1bbe49f293fed92e7ddc9fd61edad2d3632",
+        "atlas-tiles/tiles/1/2/1.png": "a5e9e5d507901ac55f78aedac9efd24b6e9443101cdb386c9456e5616300672a",
+        "atlas-tiles/tiles/1/2/2.png": "0f17f96e2b0b27f1005b7d43d094ffbb7687585cb48e99eba90b8f5fe87655cd",
+        "atlas-tiles/tiles/1/2/3.png": "41ed2b174b5156f0f1c2971cd831763574761e616ad7592f9b7c9bb9ca033fd4",
+        "atlas-tiles/tiles/1/3/0.png": "8d9cbd8cd5c9777fb0ada568ae2d992f68fa48aedc233f900628f803b1ecd4b5",
+        "atlas-tiles/tiles/1/3/1.png": "8565fc62ee0d7130a01aabc3911c43a09e7668d968cfebff46d22c7da156358d",
+        "atlas-tiles/tiles/1/3/2.png": "5b1dfff198439b8d2ca3e7eeaa4d87d53dfcacb1a575188c44c8bb32246ec296",
+        "atlas-tiles/tiles/1/3/3.png": "bce4530e8b3c1e8a151f06fc8c6d7b9eee6cb42c821e2ac7ce2246e219b1462f",
+        "atlas-tiles/tiles/1/4/0.png": "e35244aea4d967f298f4fccc53361efcef968bd484592c11b527ca1c364f4120",
+        "atlas-tiles/tiles/1/4/1.png": "59579c446b86edbc59c29ba6221e710686b72e5b87bb1175b70f497544fc495b",
+        "atlas-tiles/tiles/1/4/2.png": "0f53b3748a8b894b7cd30687b216a9c1bc189d908498be0d58353b0a2003a1ed",
+        "atlas-tiles/tiles/1/4/3.png": "134c31017f93f4aa095d40796635c161d6ec90be4f657ff4f4801851ca8d6fe9",
+        "atlas-tiles/tiles/1/5/0.png": "dae56613e4715fce8f9f00a64c4da103de7dfb7967aeef871c7b8247aaabde75",
+        "atlas-tiles/tiles/1/5/1.png": "a57dd47b98b6e1b99c39dc22604ccb61be746cfd94f40f998c640547699a05bf",
+        "atlas-tiles/tiles/1/5/2.png": "c6dd53554067b2134445a23773f69e8732a17ddbcf7af4eeee411d4414d93656",
+        "atlas-tiles/tiles/1/5/3.png": "e060a4fc04c17e82d7a37a9033534e34570ca3dadc76c9c8b8c74c98646c3b72",
+        "atlas-tiles/tiles/2/0/0.png": "2f44442b5a1e90336242d857eedb8992cb036734bb2d8b756a9c5e2854769d55",
+        "atlas-tiles/tiles/2/0/1.png": "5ca2552a4757c842e5c7a587e877825511d4a1a9eb908e8f3bac447e01206c06",
+        "atlas-tiles/tiles/2/0/2.png": "5521f60972d19ce896846932ea96aa36c0e6018806779661f5355ae654f28e90",
+        "atlas-tiles/tiles/2/0/3.png": "e24311c123e19011b0ba0fa0a14ce10c2db1006513be48e85c3cd60fbdad2572",
+        "atlas-tiles/tiles/2/0/4.png": "e67e1bc281332735585f55dc9aed4cfb1c93866c1472f509b021875c4adab6a7",
+        "atlas-tiles/tiles/2/0/5.png": "31950febd12317b382802e1a40efcc6a09e7d6e64e2974117549143c0cf45378",
+        "atlas-tiles/tiles/2/0/6.png": "0220b20cb28bce5a66fcf674bb39fcd5421d077495fb692a4a79a08762887cfe",
+        "atlas-tiles/tiles/2/0/7.png": "70f0518bb0e9231fc828757cd0083650ead8e6c71689e0e3951bb22787bf2416",
+        "atlas-tiles/tiles/2/1/0.png": "e6f47102efb0aa851ef896441afc820daa0d2cc14271d70911f843847ce74134",
+        "atlas-tiles/tiles/2/1/1.png": "617da76606b6f436b05bf7ce893d46d8e8c9b3bfaa3d8e09586c3b1e38abf753",
+        "atlas-tiles/tiles/2/1/2.png": "40f7800c16abb4c995b8ee86227794bc0487cb33413aa723d44cc4f9cdd20aec",
+        "atlas-tiles/tiles/2/1/3.png": "6d399f5e3da0a894e3104419d5d5bae941984b191ebfc0055556b2bfa5744a1f",
+        "atlas-tiles/tiles/2/1/4.png": "4dd03cb71724f9dd63dbcc890bb6348b1e1b4ae96143bfc4a48c9cc52beafad7",
+        "atlas-tiles/tiles/2/1/5.png": "154c6a6515542dc84e32bdce0bfe32bb050759c05e4f3d1097c5943afeff5b64",
+        "atlas-tiles/tiles/2/1/6.png": "e29d988908ebb56ff284aeef8a034d5abffda3b000da4de1bddbc1211bab5686",
+        "atlas-tiles/tiles/2/1/7.png": "ac5d1716e83054291da5e1454aa723ed2bdf0444b1bb2c02a65194bb10d56e68",
+        "atlas-tiles/tiles/2/10/0.png": "9d838f6044f0b96ab3c25df8023d6f44e8357cccb0b471280251712e0e7dcbbf",
+        "atlas-tiles/tiles/2/10/1.png": "db420b6c93e54f8fc681fde2e6f938081a256d96d4e2f25af9687df93a2587af",
+        "atlas-tiles/tiles/2/10/2.png": "e30b51d7a3a6d077f10edc3d397a4ad92b801ca5193b4f97e34590dbffde5f21",
+        "atlas-tiles/tiles/2/10/3.png": "1030c40457afbee3c46a26d03ac314189cca1e712f2c991d021ede3d50b58c84",
+        "atlas-tiles/tiles/2/10/4.png": "452b6bb0a8d01732fee4ecc7330a2524528fe425688d7bb558b416cf63e516a9",
+        "atlas-tiles/tiles/2/10/5.png": "e2aaa908a937d4db59225b246a6246712e894c5e746723fda9e853dca8c73d10",
+        "atlas-tiles/tiles/2/10/6.png": "09c5b9d09f79417cd9afb3eb62a9c2c91b0c64d8c3bef82232d6f830074afe05",
+        "atlas-tiles/tiles/2/10/7.png": "902e4b68e5d58b137eb0c0c326f0ff2583d688d1a734140e3738ff525fb494e5",
+        "atlas-tiles/tiles/2/11/0.png": "24e26bfbf6e819380cac287314568ff814c6eb602cf5ee4a387ef383e453572e",
+        "atlas-tiles/tiles/2/11/1.png": "a6a90703d3b6db5ba63bcefd9df94123b65062f97d5422a5861e76177f929bfd",
+        "atlas-tiles/tiles/2/11/2.png": "74d6acd0b11947b57889968e63e39a6aa2c0ad81183ccc2e40ea5fd87885b1af",
+        "atlas-tiles/tiles/2/11/3.png": "8bc0a58ce058c45f22572a1d47d0e56e201816641059173bd7d12697c05192c0",
+        "atlas-tiles/tiles/2/11/4.png": "393796910605b3374ae8096723fd06800a42bedbe0cb5305533c610bb48db861",
+        "atlas-tiles/tiles/2/11/5.png": "02ec3a6f066fc35dcaba7713dd6fd5146d737d14e920f8bc84c3e9b54481ad74",
+        "atlas-tiles/tiles/2/11/6.png": "be971fdb629ee1207f02cce19246a2001bdb606eb16b35ddac99cc1b861e692a",
+        "atlas-tiles/tiles/2/11/7.png": "f382877f90dddef5c92eeafc01fbb8edbb688aa6730de26f3f04d58c33fa772e",
+        "atlas-tiles/tiles/2/2/0.png": "09eb2360b285d40d8863a05548af78697baa853d13296b75a427d82a89c48a17",
+        "atlas-tiles/tiles/2/2/1.png": "de988a87779a80ef02925bb00d5f916666ad212db3dd5a67b978b2374494b8dd",
+        "atlas-tiles/tiles/2/2/2.png": "167186c86704a66f8c7e408c7578d6da1a1f6c9d9506df3c9ab16ad4f0dec397",
+        "atlas-tiles/tiles/2/2/3.png": "dd2d8cddf01ab752c01e013b4cdfc0432b05c00ffb79d14c716296d5a6d49c0f",
+        "atlas-tiles/tiles/2/2/4.png": "b989e73305c1a57a49f9373353c33499a11bd2b518149c66fa51cf7b9e939dad",
+        "atlas-tiles/tiles/2/2/5.png": "4daefc0c6ea043277e7c6fb1996a66d2e36f0e88af436b6e30e8e97d6622506f",
+        "atlas-tiles/tiles/2/2/6.png": "c7ff0454ddeed225a6bcc2710d711e80b5250c9305de0e2b6d737e6174992bd3",
+        "atlas-tiles/tiles/2/2/7.png": "a3d1d0a885b6f0dc286cabac8951bddb1312dbfbef8a1a51aba84c814124a452",
+        "atlas-tiles/tiles/2/3/0.png": "1b886bc846233b08ab40fdf09acf647baad9315f5a3ad5d710a42f2004be8fdf",
+        "atlas-tiles/tiles/2/3/1.png": "009123fd4d7295ccb22ec1b182e3efa8b7044c0b59a7ec2984a36af66570d30f",
+        "atlas-tiles/tiles/2/3/2.png": "c8c442dc9a3b9885b7930264cc0fc896446e3d33ec260a014fbc2b99facaac84",
+        "atlas-tiles/tiles/2/3/3.png": "c4a63e48bd13063063871e7336ed19ff73f42afe0bf0abdbca5d0ad029b477df",
+        "atlas-tiles/tiles/2/3/4.png": "c84051b22b2f9d09b02699c3965562d6a7cfc802b67258011f0ac23f7dca944d",
+        "atlas-tiles/tiles/2/3/5.png": "ffe772b86b277ce1d66233ebd6146bb7212ae1e94dc568c507dc56984eb87f03",
+        "atlas-tiles/tiles/2/3/6.png": "b1e731f08451a833e36b524642e438e7e754d9f4f9e7fb57bada411e70884425",
+        "atlas-tiles/tiles/2/3/7.png": "7d27acb5220e9e9ec049919176413d53ec43ad3d0d8d4e4f4e7df0f3d4fae84d",
+        "atlas-tiles/tiles/2/4/0.png": "53a3098cabdcd0e218e3c38e37096e04a745b10b69e0df1e6b03f8068018c728",
+        "atlas-tiles/tiles/2/4/1.png": "13189c29e36330ec5dbfbe7e056f0efb037e6732838b2308cbae85da43be0fd5",
+        "atlas-tiles/tiles/2/4/2.png": "a538800de15bf27aae6b529727987eaf96257161b654a7f1b67396f2dd14b978",
+        "atlas-tiles/tiles/2/4/3.png": "cda86005ae2d477b13aa4c0e4a81de76d242bddcae525f67993c85a0939df77b",
+        "atlas-tiles/tiles/2/4/4.png": "ffe233cf1fb1abcde1f782ae81b9bae2d3e3a90c2b01bfc6711b0a35b82e40f8",
+        "atlas-tiles/tiles/2/4/5.png": "1214be7c6079ce6f8e3f9c76606c08d0711d636bfaf32e9f74bf29c2222c7450",
+        "atlas-tiles/tiles/2/4/6.png": "0c2e83029dc1b2a89c28323ff5fdda0ce7ee87cae45b0e0289751caa325d875a",
+        "atlas-tiles/tiles/2/4/7.png": "542580a2e356cb9e90a34af43d41168bb1ba963a106b57618b8252f9624d1f97",
+        "atlas-tiles/tiles/2/5/0.png": "4d50d8635a7985e4e3c75d8682edce970285f633704e0318daaa926faacc36da",
+        "atlas-tiles/tiles/2/5/1.png": "361820624ab5725eb31b3ea1d7a98e55fd21d236433d8e5acde5b9a3cba5799c",
+        "atlas-tiles/tiles/2/5/2.png": "bb7b002a955b301e5a3dc8c374c57ff178c37e954babb0ce396a7dc64b9af601",
+        "atlas-tiles/tiles/2/5/3.png": "8093b88002ade6749f4ffc4929d398df5b5c3cc7319da6e97991a40fe59f3fb4",
+        "atlas-tiles/tiles/2/5/4.png": "4b1aa79e2cb5fe3cda19918a4be2b5f3613e39054d0d9cb4eb78a85ac3eab450",
+        "atlas-tiles/tiles/2/5/5.png": "79389feab70d156695a1c47d175afa79931e716f705748f7103e587a249cd5cb",
+        "atlas-tiles/tiles/2/5/6.png": "e3a8cb858a4dd668ff8bee0140231c22cfb6bae7224a2d78e015fda722348295",
+        "atlas-tiles/tiles/2/5/7.png": "85423668d959dd32f3a27947b2fbbbd4b8a165202c3611660bf76df197f7cef7",
+        "atlas-tiles/tiles/2/6/0.png": "4cfcd17aa1d1d5287e01e7a3dab43e8f977ba546af75367b98583d4c9130da84",
+        "atlas-tiles/tiles/2/6/1.png": "e0efd6b9d76b9487dc7b805d82b47b75a47e8eef5377c723eb5fcb24ecbc3cfa",
+        "atlas-tiles/tiles/2/6/2.png": "979a0c4515984fc69126276e88be3c6b887cd479b963572c65ff47dc7e0cb638",
+        "atlas-tiles/tiles/2/6/3.png": "4f1406eeb90144702028075840c7afbe3194b9933c9e5685d3d9ca8d7ca4622c",
+        "atlas-tiles/tiles/2/6/4.png": "b95ae48a3a9b4092f611cfa732303dfd61d163c9e7069cb44dcd43f02f4d2dc7",
+        "atlas-tiles/tiles/2/6/5.png": "9ada58c4c2f5b7570235c2d22f32ad60d1ad30ea88d0a401d2d62131f5266cea",
+        "atlas-tiles/tiles/2/6/6.png": "49c14f6aa619f7f156e5c598ef04a9c644aa98073f3baead427fba7001550aeb",
+        "atlas-tiles/tiles/2/6/7.png": "a7344b77a0530cc6804a8fb50d9702bb5e7241f73c4f09755f96e0fb8667e177",
+        "atlas-tiles/tiles/2/7/0.png": "3b038f01dcbd375e9c839300e90ce3e47518b06ca95b67574adee99ebce05872",
+        "atlas-tiles/tiles/2/7/1.png": "afd2725f066f8a5ac1048383b7cfd662a359ff93a63f32b18e8aae575eb81283",
+        "atlas-tiles/tiles/2/7/2.png": "6e1c54b9296c183dbd667540c5d1785dde3c8cfd330595981aef6267195a6f58",
+        "atlas-tiles/tiles/2/7/3.png": "fbac81892c900065dd029d093bbf1009136cac227cf5eba3a29b3317fbf8e31f",
+        "atlas-tiles/tiles/2/7/4.png": "463ca6a7bb83c83b386d4d885857d17bbf2a184bdadd054e106e771b232507a8",
+        "atlas-tiles/tiles/2/7/5.png": "3f3da44b4ede9b941afe3eb2a29016e438dbcd9f05bd418dabb53fa26e1194dd",
+        "atlas-tiles/tiles/2/7/6.png": "9ce71bd243c2a6d33c213f45e0806a52de5f03e9268828e2d276c4a969a1c9bc",
+        "atlas-tiles/tiles/2/7/7.png": "caf603597717e5646bd8c9678e2ce06890dcefb55ea15f98471b43d967eee3bd",
+        "atlas-tiles/tiles/2/8/0.png": "daca30b98b35626c8a6deb2d8f252d0903a9cf083e73da64e5960eaf4da57ee1",
+        "atlas-tiles/tiles/2/8/1.png": "acc495df260f62bd9779f7f8913929cbf8eade2397043d50c5e6bce894cee4e8",
+        "atlas-tiles/tiles/2/8/2.png": "9973a610ec743b62ae72c5adeed569bfb9ba057abed3bf86210c8b96abbfaf21",
+        "atlas-tiles/tiles/2/8/3.png": "d1d3b773ac8a0a27d8aa9db71d52305e275698a30bd7664c6e8c9ca8191751f3",
+        "atlas-tiles/tiles/2/8/4.png": "71ac1ca47466069ad66a22c69e546e9f81caacf3e903940645298bf6bc7b30d2",
+        "atlas-tiles/tiles/2/8/5.png": "e140ab76e954d7104120ca0bd70f74307fe3bb9b97da69114d5856e330e0d730",
+        "atlas-tiles/tiles/2/8/6.png": "f5e410ab6828da71978cdb80ed5e4ed322a32c99df3df83c544e990e385963fe",
+        "atlas-tiles/tiles/2/8/7.png": "55a7d9766e0400e33ead128992a6df418397b1ddd8c3cad3c2fbe7008c2c1455",
+        "atlas-tiles/tiles/2/9/0.png": "29410746a50b0fb645503c2d9b01bb877de201096ca44de42807c4002191e1e4",
+        "atlas-tiles/tiles/2/9/1.png": "bffb8d074bdf028388bb895f4a5efa831597a4ab1d9119de2e789d7deef69fcd",
+        "atlas-tiles/tiles/2/9/2.png": "536cd988d22cfdcce6566fe533f0e2d24960f214b6d3b70db12021571fbea53f",
+        "atlas-tiles/tiles/2/9/3.png": "69661ea08514171d40e9831ade3298913dd18db5f5f586fbed3c660fbb27f9bd",
+        "atlas-tiles/tiles/2/9/4.png": "1ccdbefd6e12f554289177571daf47eaeb2408b2ce6a9dc39a6dfddde3c4bc1f",
+        "atlas-tiles/tiles/2/9/5.png": "08d2dfdeab8ae282211509eab2f09b2e0c1ee18ddefd2ac17489ebaa1f3293cf",
+        "atlas-tiles/tiles/2/9/6.png": "fac3cebefb1eb1940f24d103b4a9bbf8af8bbaa8a3b0c30950831a7e324493ad",
+        "atlas-tiles/tiles/2/9/7.png": "dad7edd9ae36d455c50b2b0a2e147ab7fe9b6b043bfa62ba95b8c4563cb265d4",
+        "boar-animation.js": "fe868938ca0ab6c0deee1eda2a852cb8219197e4c7ed1cef1a2223cb53161a23",
+        "chunk-stream.js": "4c3b440762e80792d7f99d429f2896112588186be338f929d216ec55445e5969",
+        "chunks/index.json": "f9e80a97211c1755194dedba33568fa1c833dceba3b61f58858ceb9152836481",
+        "chunks/thanh_khe_apothecary_ground/0_0.json": "523c7f8bc7f83eddbd54cc5021491e35c69887a2a0ba47e13b53e5d5cabb108b",
+        "chunks/thanh_khe_forge_ground/0_0.json": "b4a9b995ea832a9a22df417efccb662241a2e404d80f0d8b706543f839679f45",
+        "chunks/thanh_khe_home_a_ground/0_0.json": "ad06415c0f36583a4f047a8d76ca65a108ce4734e8af6b44fa346eaed0a95ad7",
+        "chunks/thanh_khe_home_b_ground/0_0.json": "cce3f48efccf429a55529e77c6f72693b082522bf441666d32da3a5a43aa75e8",
+        "chunks/thanh_khe_home_c_ground/0_0.json": "66cea66c039ac8e7262fcc083fd6074cb489bd0868cd69b3671fec1df518d509",
+        "chunks/thanh_khe_home_d_ground/0_0.json": "06654df6d0e65ec32d07857cee7edd01facf60a44aaf5bc31379e8b8dcdc5b1d",
+        "chunks/thanh_khe_home_e_ground/0_0.json": "19ce2037a72a04035303b11810cee4c89c053aeb9b2e9f3bf49f6cb2fb942bb3",
+        "chunks/thanh_khe_home_f_ground/0_0.json": "5b0f588eaa6335de85f96151fac2e66289c67b3fbee4b0a42fc5df71d77f8c50",
+        "chunks/thanh_khe_ngoai_vuc/0_0.json": "7d9977d2ccd0e082252cb15878413161ba25f467722d2a64f6dde6c5636e905c",
+        "chunks/thanh_khe_ngoai_vuc/0_1.json": "439573678d27d6655e0b4c2dccee706674b68b2f45a84f5c4df87ce5754d3c84",
+        "chunks/thanh_khe_ngoai_vuc/1_0.json": "b392269bb8476136d3945e46c55ea8f991142bd33e7753dcf1f47d47ddbd8d5e",
+        "chunks/thanh_khe_ngoai_vuc/1_1.json": "13e87caa45891e2d87f449d820e4dd3b45496d63d0ba83587be1124b0e331227",
+        "chunks/thanh_khe_ngoai_vuc/2_0.json": "48f086cc66de75451f0c7ff61437ce10c5002b51f954516fb6ddffaf251b6a3c",
+        "chunks/thanh_khe_ngoai_vuc/2_1.json": "7b94b4946bc54ba6095cf0fb6ed0015116cc6aec83e5d27e112c976cc28b33dd",
+        "chunks/thanh_khe_sect_shrine_ground/0_0.json": "85a2f3b61007fd076942007a2105cbbb710fd554a72a3a1d803347127a53473c",
+        "chunks/thanh_khe_tay_bac_lo/0_0.json": "e2c3cd42812f54f3bacf98f38574b3ad850785c625da337421a4fd6ac7bd95aa",
+        "chunks/thanh_khe_tay_bac_lo/0_1.json": "ca888e334f9a82e544b4cda58b516fa35c696132b62f40cf937cdeda77d9e15f",
+        "chunks/thanh_khe_tay_bac_lo/1_0.json": "ebea4fbc8d113829e4ecd3dfc17aeccef3013150ba44de0790acc556fea0b6bf",
+        "chunks/thanh_khe_tay_bac_lo/1_1.json": "fc416c7a67c766097241c5542fab657a150bab49729e764463f0a990ee2044f8",
+        "chunks/thanh_khe_tay_bac_lo_guest_ground/0_0.json": "1f9f22ba53a42b810e80de4a41b67357d051a405cbdb1d9dc8f22d54bf76a184",
+        "chunks/thanh_khe_tay_lo/0_0.json": "f3a0dc1ee845e0edb50af4299197633f29e483e0b6f1a48004d95573ada58b75",
+        "chunks/thanh_khe_tay_lo/0_1.json": "80d8674e57020b22197e5a8d5266e9e7c99cbee1e0842e088fc34b1c0c67e34a",
+        "chunks/thanh_khe_tay_lo/1_0.json": "df9ade81c90c872fa984dfc37c56141df3071a1eb4a024b7e96123141d2fb150",
+        "chunks/thanh_khe_tay_lo/1_1.json": "d87ebd0ca652e59ef8b66a2e78720f9ad2d90e62f571d1c3bc2cbe8d68780f6c",
+        "chunks/thanh_khe_tay_lo/2_0.json": "b7cccd53ac483ed68d3751b6d7033933928b1cc702d02a844da4973ad9e11a27",
+        "chunks/thanh_khe_tay_lo/2_1.json": "d384165460fc9a4b456de2026bde9d4d53cdfc2af66753c5fa953f230cabb76b",
+        "chunks/thanh_khe_tay_lo_guest_ground/0_0.json": "2039e9f1eb5a1553a1456521ebf820ed78b562e28e0f28f4e7dd0eb17f65818f",
+        "chunks/thanh_khe_tay_lo_tinh_quan_ground/0_0.json": "848ebd41a67abe186f80bdb57288022995c6749998b7a1300bceb5374d6fefcb",
+        "chunks/thanh_khe_tea_attic/0_0.json": "b8a565391f6bb06ef56ab034e943bf3f2cc0e1a3eee395611c3ee039f2ebd006",
+        "chunks/thanh_khe_tea_ground/0_0.json": "c57cd6cc27b973dcd6c496608e30a266d0595aee3d7ef7543b9ddd3eaa957536",
+        "chunks/thanh_khe_tea_second/0_0.json": "e95b3729ff7afa46c929248022ad3b1ef7d6f016bc7f62318da22044ec2a9110",
+        "chunks/thanh_khe_thon/0_0.json": "6d06ca3b0f79afe9de6ff7a641abdb4dd4d9da591be04ca3b89c485346e8648d",
+        "chunks/thanh_khe_thon/0_1.json": "2b7783cac56d4435235c276550978931dfa58ac35af1a4e4711f3d097b27345e",
+        "chunks/thanh_khe_thon/1_0.json": "f8fe26a90adcd74fb640d7dbaaf7e90e0015d3631ff5d74f2e6d92e027a0960b",
+        "chunks/thanh_khe_thon/1_1.json": "1febeae37c685e1394292b85aeb943f66275f8aa1dbfc7723a975d493669598f",
+        "combat-aim.js": "dabafc49f1a9d2ec4e2f725fab70530d17bde053f95fe6cf83779d98cae20a58",
+        "combat-loot-ui.js": "3544fcd08491f87106b8f39fa5de988fcff304fdb757c3c89d45f0231b69f96c",
+        "dash-gesture.js": "dff21ae14c555f6025679bf64e3b54784381f68fbdbbc3d3e6490191935b3109",
+        "day-night.js": "a2234b27b362fcc49c63f31798f9ff653eea69f202da7d36ef6d77e34771cd89",
+        "elevation.js": "1ff08eb7765b04edd9f5e65cc50b3041fb885dcf532f2a6c1bf0e97f072e77bd",
+        "engine.wasm": "4c1a13d15b97b62919aea72a3818f10047fbd437681fe668551196cef6a6188d",
+        "floating-joystick.js": "07db9e4fabbc05c267f4c6c4e9fc4787a6448ffe6f7c43d0dc5badc0474a798e",
+        "game.js": "0ad8a33076df6dc13e990c24640af7c4e9c0a5d297810a85414eacc136ff9792",
+        "ground-raster-stream.js": "1176d9796df5795fd7a0477d4e642181fa8199ae6a44b62622f0bfa26b515462",
+        "ground-render-revision.js": "1bfd24b12d0886e7b7a073f685b76a06af4630520fe0b712ccadcb60c7a3719b",
+        "ground/index.json": "19d5b4e6fb81a8e41710110fc03daa98df884c85078175c868e8811b8fc79df1",
+        "ground/thanh_khe_ngoai_vuc/0_0.webp": "95b41651b65c57814f6f8c5311487016256d3b2eaabbf82e84850accb9e6b83c",
+        "ground/thanh_khe_ngoai_vuc/0_1.webp": "a02fd783d617e17f8a4cea3794fbd04e0f2228aca01c4b09a67525cd7616d634",
+        "ground/thanh_khe_ngoai_vuc/1_0.webp": "b55a8e28fc7dc40792a95011e986655363a7ef1448d3d8cf01b87414ab242005",
+        "ground/thanh_khe_ngoai_vuc/1_1.webp": "371ecb6885aa3d2a238d8a023791d89aa09902edc58194704d41d1a270ba517e",
+        "ground/thanh_khe_ngoai_vuc/2_0.webp": "6db4bff40bb7ee382ce3244da19cbc786cd22b99bba25204f5ed1c1154ad6cc4",
+        "ground/thanh_khe_ngoai_vuc/2_1.webp": "a102371af48b9417cfe97930fca67ab24f666e5df94e0f32a707b3581054d5bb",
+        "ground/thanh_khe_tay_bac_lo/0_0.webp": "2c62f2d99e4e0121e6a8cab48b40fc1541db5fbd7b285a05d8380aa1f25d9061",
+        "ground/thanh_khe_tay_bac_lo/0_1.webp": "81bed735ca53abdeb73d2f271c1a45854720d4898a599fcd24f7bf30b99f4be7",
+        "ground/thanh_khe_tay_bac_lo/1_0.webp": "64199460fb26e839978ab27d6480b18ee1d5dce547233678dcc1e1c004093406",
+        "ground/thanh_khe_tay_bac_lo/1_1.webp": "fdc51275263af752ae73c863c80f525d3eac23b57d8cf68e53f417add4bae00d",
+        "ground/thanh_khe_tay_lo/0_0.webp": "b5cfd95dc3cd8ac6da3f579e16f7ff99eb305a0b7528b1bba7d293a285aa5645",
+        "ground/thanh_khe_tay_lo/0_1.webp": "35007400f07cca6b24be75829b1f107774fc831e06ac2e33ae804b9c1461f459",
+        "ground/thanh_khe_tay_lo/1_0.webp": "b4cab29961cef9576759f65159fd39cac442308fa859e4db02a5acd49d19835e",
+        "ground/thanh_khe_tay_lo/1_1.webp": "66137e1615650b297b0f7608ddea2fa8ffdbb1dadc40b2420656b1d9d9e57321",
+        "ground/thanh_khe_tay_lo/2_0.webp": "be8c3af9565501cdb7b26c83b4077d1054db5f0d2b7502acce3d51b240af6ed9",
+        "ground/thanh_khe_tay_lo/2_1.webp": "cce7f2b45196da1f67874e48223c7910ad735906b1cb4b2b2184fd0671a99e8b",
+        "ground/thanh_khe_thon/0_0.webp": "0e89e5033b777ab098d48af18882847d785ad03cf368b7db984967f0c53b98fa",
+        "ground/thanh_khe_thon/0_1.webp": "25be4d6370882dc6ed3622637b3680517bd4f7be79ea8b7531f4aa7436680bcd",
+        "ground/thanh_khe_thon/1_0.webp": "d4238ee96ad5659e4911d96cee4a67764502479d52b2fd83bd5463a0a3e7e180",
+        "ground/thanh_khe_thon/1_1.webp": "c9d419a151d129952f3e71eca2f2f8c0d85657d74695c9cd94ce13e7d9321fa8",
+        "index.html": "bfe7f82cbda69f3166a3686b9672e5f34cbd404cfab0fbb005fc0b85095a3f1e",
+        "interaction-hud.js": "11901488ae1c9f3163ba597f3483be04304956193fcf91f09db2715ca3ec3576",
+        "local-atlas.json": "005b180b43e573e0c24ac6f9766cce09c53e327dd3d25db23e1940ccd0e0cf41",
+        "local-engine.js": "0c77bb0eb604a63a4e8f9a87b5003414a90a35f2985192e6d25e3f93ca3a1e9a",
+        "minimap.js": "962fdaf1cb4dd9a42f94ac2fd44bb6a8acb3a323a7cc1341d032339f3897b54a",
+        "mount-animation.js": "6c1878b8a88aef3a695fdb4d830bd2f88934a87eff866de7af682619bd036a05",
+        "natural-terrain.js": "110e7961cd1a91c97798c51905c3f7216763cbcd078a57ea3f3ce4cf96cbb444",
+        "npc-animation.js": "6ac60c1684e20ef35e103abe8bf65de4e858669de6c139b57e62223e9def4a3d",
+        "npc-scenes.js": "285322a5230dc4879e21f5595a7998dbeec006a1c8930c2c06eba6ea67b27ddc",
+        "outdoor-ground.js": "4f526e39e72a3e044a1968ab5aa9fb6d405d63162faf497a08153ab97efa0130",
+        "player-direction.js": "a31872b585ee798444e86ccb167b7c22cbbf054904d973713eda8706b2ce4a6d",
+        "player-posture.js": "614257e8e162084c8f088790d558e92d7be19bde0107fcc21b01014576507c53",
+        "player-strike-animation.js": "ea9ba82ccfe67995710b96548b22fa5243b84b164bfa329d0ef0f9eeb9959cde",
+        "quick-tap.js": "5a527fe5217a712f08fef0324fb0f816f86d6b63c81ba8ccc8d44bc3721cd5f0",
+        "skill-cooldown.js": "00001e94d98bcd3b526abdeb217655a45bb0aaecb76563db054596a7ffd2859d",
+        "style.css": "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a",
+        "world-map.html": "d7ec5b7ac620dd89b8ff0e9d9b7d2d5ec9eabdbab22ba7b2559b0a5050c1843f"
+      },
+      "unchanged": 520
+    },
+    "source_changed_existing": {
+      "README.md": [
+        "0ce166ec8155237e55ddb21109c03e7bb1038fdb587d5a97443068c7dced8c77",
+        "384509d2a46d4a304bb24627fe2d6a022ec9d5579946d26c2e22664790d9b5ec"
+      ],
+      "client/game.ts": [
+        "ddb87908c48ebef6236ad03b07f0d00c9635abd227c8b19d871da724f21dc9ea",
+        "6fb6fcfc61a2b0649995962071dbaa61a401deb8fb6e9c3b7db0b809ac2456d1"
+      ],
+      "content/inventory_capacity.json": [
+        "7a132e3d18cb00580ae56d74836ee60af5893e306f9e81e89608c64225c7aa56",
+        "efcecbbe274644180d8eb6a347a8ecc88be13a17c0fb94fba109133262b85de7"
+      ],
+      "content/items.json": [
+        "cabccde76e38807afb7ebc7f54c2ce794997691428c7d6c188230bdc7a5d841c",
+        "2e5ff3e8befd419aab51a6d33ec6b41e6ee54ef42bdbb866e196e4b0a93d78b1"
+      ],
+      "docs/IMPLEMENTATION_STATUS.md": [
+        "4a418bd71cf824737d7aa0fba734065c70345208230efd3502c5560f7e03e8db",
+        "9771dc7fc6faf5f99b217d507ceff0207d3faae6fe6fe0eedd730af49e613f31"
+      ],
+      "src/carry.rs": [
+        "55b8bb22d94d7bec69f35bdfe35527dc107433f0ac95005f99abef78c4d574e8",
+        "9450132b148b97aec0e1454b4dd596ac4b389f1093e685813615aa97ea2d11aa"
+      ],
+      "src/domain.rs": [
+        "a41ba754bd4fc37d48fe319da982d0ecb0749267a20ebd436e842fddb5380129",
+        "eaba6cafa9cf1c52a96fc6f8d51fc477575655b9ce726f7d96c6d93fe7524285"
+      ],
+      "src/equipment_layout.rs": [
+        "29981c63821f1bfa65167b7f743d5d62013d4bc5f5a746a63a99f249d8ec7f60",
+        "8051353e8607b829e961b336aebe281815103ea7e347e7658f44fa43dd4d36b9"
+      ],
+      "src/loot.rs": [
+        "cb3a88637b8759d055a38b700e27037b7e7fd21abc647a5229f575745e2fe4d2",
+        "47668df0a6e56d52d00d300dcaf9d210a1ac40a63f8fbc60b9a438e13ace1f4c"
+      ],
+      "src/main.rs": [
+        "394599c662756fffee03f4e0609c7dbfaf66c13348b5f5d3a7e1aac11f38454e",
+        "a1b9756d4d0c25da5ba6ff793dad7bde902383a1cb32ca8274c20fab35b50c63"
+      ],
+      "src/npc.rs": [
+        "ff3b589aee222cf9786cb690c2d2136fb0014c960e3a0791e9511c4812f74909",
+        "358800d5aa8bd02c2b27b7c90564efdcb8acdbdcb347c4a955d4c742d4d4bf46"
+      ],
+      "src/npc_quests.rs": [
+        "9ba81bad8aa226c744a9f1e1406e23facd3bf679c3dade93236fa9151b9d1d6c",
+        "400078d54dd256de05e0b7cb1ac26f6fbc2e9b3eb1c82c91b3434c32436fde38"
+      ],
+      "src/storage.rs": [
+        "536fdae1e1e01e2368c94cb174b2e1d529ffb63fbf6f52683617ed55844c776e",
+        "4285a669421809d7c73bc3ffb261991990d935c32323c33d5f35f34a94998a36"
+      ],
+      "src/village_migration.rs": [
+        "58af6d569a055e7fb310ef319262ba3a094e245c7db81d318c38f928d908fabd",
+        "f238e7d9590e8e93acd0eab05b8f4443fa2439478cde39950e907c73ca3b2c35"
+      ],
+      "tests/verify-inventory0222-browser.mjs": [
+        "b79bf7564196c8df9cea9bfe03965209335ec4cbd8e2bcc6c8e7c6e86f3186e0",
+        "7aaaab5f66c6c8aa1d3fdcff9cd1cdd0f16063e65f28f53be682ce32aa36342f"
+      ],
+      "web-hosted/README.md": [
+        "1384bf589e4e0847416fa3fe3cf165d87b90db3ad0601be4152e4047faff57cd",
+        "b2d6414bac7ed88a43a601bb626d43606483adc192a82ff8cf0442ddb9ff94ce"
+      ],
+      "web-hosted/local-engine.js": [
+        "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+        "0c77bb0eb604a63a4e8f9a87b5003414a90a35f2985192e6d25e3f93ca3a1e9a"
+      ],
+      "web/game.js": [
+        "949419577ac802d784610e79d3f40761a51a460577e223b39af2e45c40ec2834",
+        "0ad8a33076df6dc13e990c24640af7c4e9c0a5d297810a85414eacc136ff9792"
+      ],
+      "web/index.html": [
+        "ccc66b9d338715fdd5e8a805c917e91ecce8cf164075d62c77c7b0081386fb1b",
+        "2ccca953a497e10d38463d79f71fda036f445c057d181160fec032ed4b95ed8e"
+      ],
+      "web/style.css": [
+        "6ddcee560a02434a5fd18866484d6261a153d22a2e078f25a74f473489d8385a",
+        "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a"
+      ]
+    },
+    "source_new": {
+      "docs/CURRENCY_PHYSICAL_0252.md": "328013671ce6d506bb668d2cbd8c5668ce2009c584038068b5ad03bf5a38c5e7",
+      "docs/CURRENCY_SPRINT_UI_0252.md": "d0bc6bd62706528ea1cc2125ec7e85c02c6c15f87d07e66dc1d7f582f05e6a06",
+      "docs/SPRINT_0252.md": "4b3f4703ec80385cabc5207f5cc474285899c18d63e622acb301f8dedb3cb4ba",
+      "src/sprint.rs": "1bd98dad0da5ccca80d2e7286a30e573058e210e2f70e5602faa5437ad54b9f9",
+      "tests/currency0252_wasm_e2e.mjs": "19e8f3d1c027d21d8e967fd837158a6e684d276dcee70d524675ff56fe5c289a",
+      "tests/sprint0252_wasm_e2e.mjs": "e49d8dd4b1cc7897845f1c9e77bc1285e51b9262bc5983082a10972d8bfe5316",
+      "tests/verify-currency-sprint0252-browser.mjs": "65ee00050a7defd6788aa8111eb9af4c5c6408f04db81b28aea0808f1087e1fe"
+    },
+    "world_unchanged": {
+      "count": 207,
+      "sha256": {
+        "world/README.md": "ec950ed81924e1ce5e1bb1c8cf638ea73b275f5baecf142d70c13ed32f2570de",
+        "world/atlas/README.md": "c7db8d2a6db16dfe9643e43b97ffc948a9ee4f92cc21c17ee8725f13c5a4c683",
+        "world/atlas/atlas-geometry.js": "9ce969467d586e99a5989bb971aac0705a6fa228150026b79cd184f5c590c7f1",
+        "world/atlas/atlas-interaction.js": "a17c531330a4b924ad514c915e14fa06cbe805cf770c4f96671e56145cd410b1",
+        "world/atlas/atlas-render.js": "81787da36a3a6e18dad28341eab86d8c89666e79e6984f8c7479f5ecdc7e746a",
+        "world/atlas/atlas-tiles/manifest.json": "2ed7d6f50361d150cdce8a409dedd4988b8b8aab51eb60da1f548c559acddfab",
+        "world/atlas/atlas-tiles/tiles/0/0/0.png": "aeb8a5ff52c150837c0f7acf4e152d1ed5aaa8bd9637d433f10ba525622d29e1",
+        "world/atlas/atlas-tiles/tiles/0/0/1.png": "26a70b067fafb77946869b5f0e55dca705ae199ed574c24b9699bedb77e902be",
+        "world/atlas/atlas-tiles/tiles/0/1/0.png": "96b4946b71df6b4270ec280423391cf43591614acea8f5998a0ac56c18d94bad",
+        "world/atlas/atlas-tiles/tiles/0/1/1.png": "46b816219dcbca189ebfd9e1c9d87717b384e9f5445b6f25b882f881302bd05a",
+        "world/atlas/atlas-tiles/tiles/0/2/0.png": "290c0ddc4042c9ed9b7570358e07ad05c2127aa41e86fa329a73cd25254a0198",
+        "world/atlas/atlas-tiles/tiles/0/2/1.png": "8dd84205b590930beb15c0bcb05054bd060e53543bff994136b6df49305aab2f",
+        "world/atlas/atlas-tiles/tiles/1/0/0.png": "009c99f9ae977ae9352b95929268f93ee4e3b0220801359067063357a07852e9",
+        "world/atlas/atlas-tiles/tiles/1/0/1.png": "0976279fec0030bc757fbd7b9d8574d5081a56db6d816f6623c4771003572891",
+        "world/atlas/atlas-tiles/tiles/1/0/2.png": "3b79af82e296b365fa9324fd5efe035dc325bf50c700ed126d4a5f02c9b7ff0a",
+        "world/atlas/atlas-tiles/tiles/1/0/3.png": "5ed5cd50653567bd06e69785339658e8b7a8a87fe0c22b40b6036bcf0d457378",
+        "world/atlas/atlas-tiles/tiles/1/1/0.png": "60d028961dd8447cd27a25cf21465b893b16b2cf31053127dc986ee22d759d0b",
+        "world/atlas/atlas-tiles/tiles/1/1/1.png": "8df4dc56d6f51dbc7e0b726903f47b665dfa3ffdc27ae4439dc16d7fb067e2b5",
+        "world/atlas/atlas-tiles/tiles/1/1/2.png": "6c3805c9acd125b1e5e5b9395d08fb9adf693eb4914fc11e25f27ed0d8029689",
+        "world/atlas/atlas-tiles/tiles/1/1/3.png": "cc46330888e4f015af31ad3864e3492d6901930369bcebf4ecfdef1c92236d6e",
+        "world/atlas/atlas-tiles/tiles/1/2/0.png": "15b241bcf7df038b63e5e3ebe9f2e1bbe49f293fed92e7ddc9fd61edad2d3632",
+        "world/atlas/atlas-tiles/tiles/1/2/1.png": "a5e9e5d507901ac55f78aedac9efd24b6e9443101cdb386c9456e5616300672a",
+        "world/atlas/atlas-tiles/tiles/1/2/2.png": "0f17f96e2b0b27f1005b7d43d094ffbb7687585cb48e99eba90b8f5fe87655cd",
+        "world/atlas/atlas-tiles/tiles/1/2/3.png": "41ed2b174b5156f0f1c2971cd831763574761e616ad7592f9b7c9bb9ca033fd4",
+        "world/atlas/atlas-tiles/tiles/1/3/0.png": "8d9cbd8cd5c9777fb0ada568ae2d992f68fa48aedc233f900628f803b1ecd4b5",
+        "world/atlas/atlas-tiles/tiles/1/3/1.png": "8565fc62ee0d7130a01aabc3911c43a09e7668d968cfebff46d22c7da156358d",
+        "world/atlas/atlas-tiles/tiles/1/3/2.png": "5b1dfff198439b8d2ca3e7eeaa4d87d53dfcacb1a575188c44c8bb32246ec296",
+        "world/atlas/atlas-tiles/tiles/1/3/3.png": "bce4530e8b3c1e8a151f06fc8c6d7b9eee6cb42c821e2ac7ce2246e219b1462f",
+        "world/atlas/atlas-tiles/tiles/1/4/0.png": "e35244aea4d967f298f4fccc53361efcef968bd484592c11b527ca1c364f4120",
+        "world/atlas/atlas-tiles/tiles/1/4/1.png": "59579c446b86edbc59c29ba6221e710686b72e5b87bb1175b70f497544fc495b",
+        "world/atlas/atlas-tiles/tiles/1/4/2.png": "0f53b3748a8b894b7cd30687b216a9c1bc189d908498be0d58353b0a2003a1ed",
+        "world/atlas/atlas-tiles/tiles/1/4/3.png": "134c31017f93f4aa095d40796635c161d6ec90be4f657ff4f4801851ca8d6fe9",
+        "world/atlas/atlas-tiles/tiles/1/5/0.png": "dae56613e4715fce8f9f00a64c4da103de7dfb7967aeef871c7b8247aaabde75",
+        "world/atlas/atlas-tiles/tiles/1/5/1.png": "a57dd47b98b6e1b99c39dc22604ccb61be746cfd94f40f998c640547699a05bf",
+        "world/atlas/atlas-tiles/tiles/1/5/2.png": "c6dd53554067b2134445a23773f69e8732a17ddbcf7af4eeee411d4414d93656",
+        "world/atlas/atlas-tiles/tiles/1/5/3.png": "e060a4fc04c17e82d7a37a9033534e34570ca3dadc76c9c8b8c74c98646c3b72",
+        "world/atlas/atlas-tiles/tiles/2/0/0.png": "2f44442b5a1e90336242d857eedb8992cb036734bb2d8b756a9c5e2854769d55",
+        "world/atlas/atlas-tiles/tiles/2/0/1.png": "5ca2552a4757c842e5c7a587e877825511d4a1a9eb908e8f3bac447e01206c06",
+        "world/atlas/atlas-tiles/tiles/2/0/2.png": "5521f60972d19ce896846932ea96aa36c0e6018806779661f5355ae654f28e90",
+        "world/atlas/atlas-tiles/tiles/2/0/3.png": "e24311c123e19011b0ba0fa0a14ce10c2db1006513be48e85c3cd60fbdad2572",
+        "world/atlas/atlas-tiles/tiles/2/0/4.png": "e67e1bc281332735585f55dc9aed4cfb1c93866c1472f509b021875c4adab6a7",
+        "world/atlas/atlas-tiles/tiles/2/0/5.png": "31950febd12317b382802e1a40efcc6a09e7d6e64e2974117549143c0cf45378",
+        "world/atlas/atlas-tiles/tiles/2/0/6.png": "0220b20cb28bce5a66fcf674bb39fcd5421d077495fb692a4a79a08762887cfe",
+        "world/atlas/atlas-tiles/tiles/2/0/7.png": "70f0518bb0e9231fc828757cd0083650ead8e6c71689e0e3951bb22787bf2416",
+        "world/atlas/atlas-tiles/tiles/2/1/0.png": "e6f47102efb0aa851ef896441afc820daa0d2cc14271d70911f843847ce74134",
+        "world/atlas/atlas-tiles/tiles/2/1/1.png": "617da76606b6f436b05bf7ce893d46d8e8c9b3bfaa3d8e09586c3b1e38abf753",
+        "world/atlas/atlas-tiles/tiles/2/1/2.png": "40f7800c16abb4c995b8ee86227794bc0487cb33413aa723d44cc4f9cdd20aec",
+        "world/atlas/atlas-tiles/tiles/2/1/3.png": "6d399f5e3da0a894e3104419d5d5bae941984b191ebfc0055556b2bfa5744a1f",
+        "world/atlas/atlas-tiles/tiles/2/1/4.png": "4dd03cb71724f9dd63dbcc890bb6348b1e1b4ae96143bfc4a48c9cc52beafad7",
+        "world/atlas/atlas-tiles/tiles/2/1/5.png": "154c6a6515542dc84e32bdce0bfe32bb050759c05e4f3d1097c5943afeff5b64",
+        "world/atlas/atlas-tiles/tiles/2/1/6.png": "e29d988908ebb56ff284aeef8a034d5abffda3b000da4de1bddbc1211bab5686",
+        "world/atlas/atlas-tiles/tiles/2/1/7.png": "ac5d1716e83054291da5e1454aa723ed2bdf0444b1bb2c02a65194bb10d56e68",
+        "world/atlas/atlas-tiles/tiles/2/10/0.png": "9d838f6044f0b96ab3c25df8023d6f44e8357cccb0b471280251712e0e7dcbbf",
+        "world/atlas/atlas-tiles/tiles/2/10/1.png": "db420b6c93e54f8fc681fde2e6f938081a256d96d4e2f25af9687df93a2587af",
+        "world/atlas/atlas-tiles/tiles/2/10/2.png": "e30b51d7a3a6d077f10edc3d397a4ad92b801ca5193b4f97e34590dbffde5f21",
+        "world/atlas/atlas-tiles/tiles/2/10/3.png": "1030c40457afbee3c46a26d03ac314189cca1e712f2c991d021ede3d50b58c84",
+        "world/atlas/atlas-tiles/tiles/2/10/4.png": "452b6bb0a8d01732fee4ecc7330a2524528fe425688d7bb558b416cf63e516a9",
+        "world/atlas/atlas-tiles/tiles/2/10/5.png": "e2aaa908a937d4db59225b246a6246712e894c5e746723fda9e853dca8c73d10",
+        "world/atlas/atlas-tiles/tiles/2/10/6.png": "09c5b9d09f79417cd9afb3eb62a9c2c91b0c64d8c3bef82232d6f830074afe05",
+        "world/atlas/atlas-tiles/tiles/2/10/7.png": "902e4b68e5d58b137eb0c0c326f0ff2583d688d1a734140e3738ff525fb494e5",
+        "world/atlas/atlas-tiles/tiles/2/11/0.png": "24e26bfbf6e819380cac287314568ff814c6eb602cf5ee4a387ef383e453572e",
+        "world/atlas/atlas-tiles/tiles/2/11/1.png": "a6a90703d3b6db5ba63bcefd9df94123b65062f97d5422a5861e76177f929bfd",
+        "world/atlas/atlas-tiles/tiles/2/11/2.png": "74d6acd0b11947b57889968e63e39a6aa2c0ad81183ccc2e40ea5fd87885b1af",
+        "world/atlas/atlas-tiles/tiles/2/11/3.png": "8bc0a58ce058c45f22572a1d47d0e56e201816641059173bd7d12697c05192c0",
+        "world/atlas/atlas-tiles/tiles/2/11/4.png": "393796910605b3374ae8096723fd06800a42bedbe0cb5305533c610bb48db861",
+        "world/atlas/atlas-tiles/tiles/2/11/5.png": "02ec3a6f066fc35dcaba7713dd6fd5146d737d14e920f8bc84c3e9b54481ad74",
+        "world/atlas/atlas-tiles/tiles/2/11/6.png": "be971fdb629ee1207f02cce19246a2001bdb606eb16b35ddac99cc1b861e692a",
+        "world/atlas/atlas-tiles/tiles/2/11/7.png": "f382877f90dddef5c92eeafc01fbb8edbb688aa6730de26f3f04d58c33fa772e",
+        "world/atlas/atlas-tiles/tiles/2/2/0.png": "09eb2360b285d40d8863a05548af78697baa853d13296b75a427d82a89c48a17",
+        "world/atlas/atlas-tiles/tiles/2/2/1.png": "de988a87779a80ef02925bb00d5f916666ad212db3dd5a67b978b2374494b8dd",
+        "world/atlas/atlas-tiles/tiles/2/2/2.png": "167186c86704a66f8c7e408c7578d6da1a1f6c9d9506df3c9ab16ad4f0dec397",
+        "world/atlas/atlas-tiles/tiles/2/2/3.png": "dd2d8cddf01ab752c01e013b4cdfc0432b05c00ffb79d14c716296d5a6d49c0f",
+        "world/atlas/atlas-tiles/tiles/2/2/4.png": "b989e73305c1a57a49f9373353c33499a11bd2b518149c66fa51cf7b9e939dad",
+        "world/atlas/atlas-tiles/tiles/2/2/5.png": "4daefc0c6ea043277e7c6fb1996a66d2e36f0e88af436b6e30e8e97d6622506f",
+        "world/atlas/atlas-tiles/tiles/2/2/6.png": "c7ff0454ddeed225a6bcc2710d711e80b5250c9305de0e2b6d737e6174992bd3",
+        "world/atlas/atlas-tiles/tiles/2/2/7.png": "a3d1d0a885b6f0dc286cabac8951bddb1312dbfbef8a1a51aba84c814124a452",
+        "world/atlas/atlas-tiles/tiles/2/3/0.png": "1b886bc846233b08ab40fdf09acf647baad9315f5a3ad5d710a42f2004be8fdf",
+        "world/atlas/atlas-tiles/tiles/2/3/1.png": "009123fd4d7295ccb22ec1b182e3efa8b7044c0b59a7ec2984a36af66570d30f",
+        "world/atlas/atlas-tiles/tiles/2/3/2.png": "c8c442dc9a3b9885b7930264cc0fc896446e3d33ec260a014fbc2b99facaac84",
+        "world/atlas/atlas-tiles/tiles/2/3/3.png": "c4a63e48bd13063063871e7336ed19ff73f42afe0bf0abdbca5d0ad029b477df",
+        "world/atlas/atlas-tiles/tiles/2/3/4.png": "c84051b22b2f9d09b02699c3965562d6a7cfc802b67258011f0ac23f7dca944d",
+        "world/atlas/atlas-tiles/tiles/2/3/5.png": "ffe772b86b277ce1d66233ebd6146bb7212ae1e94dc568c507dc56984eb87f03",
+        "world/atlas/atlas-tiles/tiles/2/3/6.png": "b1e731f08451a833e36b524642e438e7e754d9f4f9e7fb57bada411e70884425",
+        "world/atlas/atlas-tiles/tiles/2/3/7.png": "7d27acb5220e9e9ec049919176413d53ec43ad3d0d8d4e4f4e7df0f3d4fae84d",
+        "world/atlas/atlas-tiles/tiles/2/4/0.png": "53a3098cabdcd0e218e3c38e37096e04a745b10b69e0df1e6b03f8068018c728",
+        "world/atlas/atlas-tiles/tiles/2/4/1.png": "13189c29e36330ec5dbfbe7e056f0efb037e6732838b2308cbae85da43be0fd5",
+        "world/atlas/atlas-tiles/tiles/2/4/2.png": "a538800de15bf27aae6b529727987eaf96257161b654a7f1b67396f2dd14b978",
+        "world/atlas/atlas-tiles/tiles/2/4/3.png": "cda86005ae2d477b13aa4c0e4a81de76d242bddcae525f67993c85a0939df77b",
+        "world/atlas/atlas-tiles/tiles/2/4/4.png": "ffe233cf1fb1abcde1f782ae81b9bae2d3e3a90c2b01bfc6711b0a35b82e40f8",
+        "world/atlas/atlas-tiles/tiles/2/4/5.png": "1214be7c6079ce6f8e3f9c76606c08d0711d636bfaf32e9f74bf29c2222c7450",
+        "world/atlas/atlas-tiles/tiles/2/4/6.png": "0c2e83029dc1b2a89c28323ff5fdda0ce7ee87cae45b0e0289751caa325d875a",
+        "world/atlas/atlas-tiles/tiles/2/4/7.png": "542580a2e356cb9e90a34af43d41168bb1ba963a106b57618b8252f9624d1f97",
+        "world/atlas/atlas-tiles/tiles/2/5/0.png": "4d50d8635a7985e4e3c75d8682edce970285f633704e0318daaa926faacc36da",
+        "world/atlas/atlas-tiles/tiles/2/5/1.png": "361820624ab5725eb31b3ea1d7a98e55fd21d236433d8e5acde5b9a3cba5799c",
+        "world/atlas/atlas-tiles/tiles/2/5/2.png": "bb7b002a955b301e5a3dc8c374c57ff178c37e954babb0ce396a7dc64b9af601",
+        "world/atlas/atlas-tiles/tiles/2/5/3.png": "8093b88002ade6749f4ffc4929d398df5b5c3cc7319da6e97991a40fe59f3fb4",
+        "world/atlas/atlas-tiles/tiles/2/5/4.png": "4b1aa79e2cb5fe3cda19918a4be2b5f3613e39054d0d9cb4eb78a85ac3eab450",
+        "world/atlas/atlas-tiles/tiles/2/5/5.png": "79389feab70d156695a1c47d175afa79931e716f705748f7103e587a249cd5cb",
+        "world/atlas/atlas-tiles/tiles/2/5/6.png": "e3a8cb858a4dd668ff8bee0140231c22cfb6bae7224a2d78e015fda722348295",
+        "world/atlas/atlas-tiles/tiles/2/5/7.png": "85423668d959dd32f3a27947b2fbbbd4b8a165202c3611660bf76df197f7cef7",
+        "world/atlas/atlas-tiles/tiles/2/6/0.png": "4cfcd17aa1d1d5287e01e7a3dab43e8f977ba546af75367b98583d4c9130da84",
+        "world/atlas/atlas-tiles/tiles/2/6/1.png": "e0efd6b9d76b9487dc7b805d82b47b75a47e8eef5377c723eb5fcb24ecbc3cfa",
+        "world/atlas/atlas-tiles/tiles/2/6/2.png": "979a0c4515984fc69126276e88be3c6b887cd479b963572c65ff47dc7e0cb638",
+        "world/atlas/atlas-tiles/tiles/2/6/3.png": "4f1406eeb90144702028075840c7afbe3194b9933c9e5685d3d9ca8d7ca4622c",
+        "world/atlas/atlas-tiles/tiles/2/6/4.png": "b95ae48a3a9b4092f611cfa732303dfd61d163c9e7069cb44dcd43f02f4d2dc7",
+        "world/atlas/atlas-tiles/tiles/2/6/5.png": "9ada58c4c2f5b7570235c2d22f32ad60d1ad30ea88d0a401d2d62131f5266cea",
+        "world/atlas/atlas-tiles/tiles/2/6/6.png": "49c14f6aa619f7f156e5c598ef04a9c644aa98073f3baead427fba7001550aeb",
+        "world/atlas/atlas-tiles/tiles/2/6/7.png": "a7344b77a0530cc6804a8fb50d9702bb5e7241f73c4f09755f96e0fb8667e177",
+        "world/atlas/atlas-tiles/tiles/2/7/0.png": "3b038f01dcbd375e9c839300e90ce3e47518b06ca95b67574adee99ebce05872",
+        "world/atlas/atlas-tiles/tiles/2/7/1.png": "afd2725f066f8a5ac1048383b7cfd662a359ff93a63f32b18e8aae575eb81283",
+        "world/atlas/atlas-tiles/tiles/2/7/2.png": "6e1c54b9296c183dbd667540c5d1785dde3c8cfd330595981aef6267195a6f58",
+        "world/atlas/atlas-tiles/tiles/2/7/3.png": "fbac81892c900065dd029d093bbf1009136cac227cf5eba3a29b3317fbf8e31f",
+        "world/atlas/atlas-tiles/tiles/2/7/4.png": "463ca6a7bb83c83b386d4d885857d17bbf2a184bdadd054e106e771b232507a8",
+        "world/atlas/atlas-tiles/tiles/2/7/5.png": "3f3da44b4ede9b941afe3eb2a29016e438dbcd9f05bd418dabb53fa26e1194dd",
+        "world/atlas/atlas-tiles/tiles/2/7/6.png": "9ce71bd243c2a6d33c213f45e0806a52de5f03e9268828e2d276c4a969a1c9bc",
+        "world/atlas/atlas-tiles/tiles/2/7/7.png": "caf603597717e5646bd8c9678e2ce06890dcefb55ea15f98471b43d967eee3bd",
+        "world/atlas/atlas-tiles/tiles/2/8/0.png": "daca30b98b35626c8a6deb2d8f252d0903a9cf083e73da64e5960eaf4da57ee1",
+        "world/atlas/atlas-tiles/tiles/2/8/1.png": "acc495df260f62bd9779f7f8913929cbf8eade2397043d50c5e6bce894cee4e8",
+        "world/atlas/atlas-tiles/tiles/2/8/2.png": "9973a610ec743b62ae72c5adeed569bfb9ba057abed3bf86210c8b96abbfaf21",
+        "world/atlas/atlas-tiles/tiles/2/8/3.png": "d1d3b773ac8a0a27d8aa9db71d52305e275698a30bd7664c6e8c9ca8191751f3",
+        "world/atlas/atlas-tiles/tiles/2/8/4.png": "71ac1ca47466069ad66a22c69e546e9f81caacf3e903940645298bf6bc7b30d2",
+        "world/atlas/atlas-tiles/tiles/2/8/5.png": "e140ab76e954d7104120ca0bd70f74307fe3bb9b97da69114d5856e330e0d730",
+        "world/atlas/atlas-tiles/tiles/2/8/6.png": "f5e410ab6828da71978cdb80ed5e4ed322a32c99df3df83c544e990e385963fe",
+        "world/atlas/atlas-tiles/tiles/2/8/7.png": "55a7d9766e0400e33ead128992a6df418397b1ddd8c3cad3c2fbe7008c2c1455",
+        "world/atlas/atlas-tiles/tiles/2/9/0.png": "29410746a50b0fb645503c2d9b01bb877de201096ca44de42807c4002191e1e4",
+        "world/atlas/atlas-tiles/tiles/2/9/1.png": "bffb8d074bdf028388bb895f4a5efa831597a4ab1d9119de2e789d7deef69fcd",
+        "world/atlas/atlas-tiles/tiles/2/9/2.png": "536cd988d22cfdcce6566fe533f0e2d24960f214b6d3b70db12021571fbea53f",
+        "world/atlas/atlas-tiles/tiles/2/9/3.png": "69661ea08514171d40e9831ade3298913dd18db5f5f586fbed3c660fbb27f9bd",
+        "world/atlas/atlas-tiles/tiles/2/9/4.png": "1ccdbefd6e12f554289177571daf47eaeb2408b2ce6a9dc39a6dfddde3c4bc1f",
+        "world/atlas/atlas-tiles/tiles/2/9/5.png": "08d2dfdeab8ae282211509eab2f09b2e0c1ee18ddefd2ac17489ebaa1f3293cf",
+        "world/atlas/atlas-tiles/tiles/2/9/6.png": "fac3cebefb1eb1940f24d103b4a9bbf8af8bbaa8a3b0c30950831a7e324493ad",
+        "world/atlas/atlas-tiles/tiles/2/9/7.png": "dad7edd9ae36d455c50b2b0a2e147ab7fe9b6b043bfa62ba95b8c4563cb265d4",
+        "world/atlas/build_atlas.py": "c2b3694454636696b85f771118242e9788e006e4c37817aea5fe02c610c77443",
+        "world/atlas/build_local_atlas.py": "464baa84e6ab8480bb61bd9dfefd02b2a6d9b13b1e30fe0bd39e04de3456ad4e",
+        "world/atlas/build_tiles.py": "a7f341db086ccabf59a9c099a073e0979dda5765249ca2318954bb0b641765e8",
+        "world/atlas/field.json": "07bec580e08eefb63991bafd4b61c58354ed309be7b745eb8cef72ec1220b6df",
+        "world/atlas/local-atlas.js": "178dd70da17611f4c45bf568beaf8eff22fc8d6efc2a58fe481e938df61972aa",
+        "world/atlas/local-camera.js": "81cb8b53be23f55f64685c4c89a0724c33ec80e13cccc3ae22214ab01385a53e",
+        "world/atlas/local-ground.js": "e0f7bf52e81a91aadf0cde726474ed5768e688bfa4aea58bc6480d03edfa32d9",
+        "world/atlas/template-prefix.html": "5654a3b2732536ee066bd6fbd4acb12a0e3ed3d2f8e42e3ecd31619c1937da0f",
+        "world/atlas/terrain-textures-source.png": "657ba6207bc00d90a4fbd54b6bf2bf5ce5bdfc0b574e1a14da3d40cc42d9eacc",
+        "world/atlas/terrain-textures.png": "0d93bf0a072c4f7f3f7f7c34ff6bebe4af3997ba7e3eeb34bda2c316aff34a11",
+        "world/atlas/tile-layer.mjs": "7add577c8494937422f377508ad1cccb63f6ad50d5358a39173b2a80b79302cd",
+        "world/atlas/ui/button-active.png": "a949053b003eb5ffe42ed2f89271a822c91e833f122ef6d8d0991a659e77960d",
+        "world/atlas/ui/button.png": "0f8a4e171ede4124fb99577c68cad79fd2688ac36cd19254c34da48128201a13",
+        "world/atlas/ui/frame-panel.png": "f9c8e5cce510e4c8223bd6f9ba6cc4ffc75d6b993f64fe968bbf0feb59aa6808",
+        "world/atlas/ui/thuy-mac/button-active.png": "0dbaee3a20c266af9118e7cf331e0b3208598f5715768369f629b00f9e069f1b",
+        "world/atlas/ui/thuy-mac/button.png": "5aa8a3230ecca869f4aea5f777ca15b5e464e7c219ea8bafc35412f8eb8129ca",
+        "world/atlas/ui/thuy-mac/map-frame.png": "e500553d23fa03fa2d6afc4bc1ae10ec585de9facd2c28fefd4dbd48d0a36d04",
+        "world/atlas/ui/thuy-mac/panel.png": "0a68485f7b74994b228d7686ccc6045cf626f282aa2ffab461e64e1478d2b228",
+        "world/atlas/ui/title.png": "96cc5aab532ae60eee2b574d9d579409f933b27af5869a21375672af66b050f1",
+        "world/atlas/verify-atlas.mjs": "049381fcce424adea4d111a4a302033d1681e226c4971bc26a987f15c3d95556",
+        "world/atlas/verify-camera.mjs": "014a140a49a4a1baf44d9498e0d5438ff8c2d5b4465c673e3d6af571ce63574d",
+        "world/atlas/verify-local-atlas.mjs": "b0d4c01fc9880ff85078282bd94a5f3bb6dfd520e8cf3a5ab88d93a1037b624c",
+        "world/atlas/verify-local-relief.mjs": "cfba31ffd90161e362fd9d1b914c68ced90fee5f0ce2c6c5b012ce759ee33d6c",
+        "world/atlas/verify-map-hud.mjs": "2ef3f0c1ce61c6c0656805ec60ab04c6928096570cf7f6c958ecbc23394a39d3",
+        "world/atlas/verify-master.mjs": "8784b3bc163dbbc98881d174d13a3a3998843bee9eaf11281f884538934f61d3",
+        "world/atlas/verify-render-lod.mjs": "90fcc360730ffa4e2d34ccbc58f9e51811fe2246dc0cd4fd4cacc92abc37a229",
+        "world/atlas/verify_tiles.py": "65018b3e5f73903dd70c802f558c38db3af2930cee0051a7a0e74e206f600a4a",
+        "world/atlas/world-catalog.json": "a22885e787e976ed0b2aeca74ba829e611c10520b5a1fea1f675ccce11397bbe",
+        "world/atlas/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+        "world/atlas/world-map.html": "d7ec5b7ac620dd89b8ff0e9d9b7d2d5ec9eabdbab22ba7b2559b0a5050c1843f",
+        "world/author_rooms.py": "3cb673688c25431cd36817055471dd1c94a9b86a2938c230d7556836dbfd4d28",
+        "world/author_tay_bac_lo.py": "3ba0d2a48f0356116cc5e31b8d5222feb6053e562109d7cab9782f0d6d294221",
+        "world/build_catalog.py": "e844299db25d42ae66194a50a2da8c2dedcbe73f75ec1d10ee03b3caabfdda80",
+        "world/build_chunks.py": "e3eb33edb6c630c3051456c79527fdc27cd1f3549b1163759c300ae61c033e10",
+        "world/build_ground.mjs": "09da13dd866c2a14a809986101d42c638573638e0efb5f625b9641eb8d2a1a65",
+        "world/capture_legacy_village_geometry.py": "0b1267545ef7bc7ade4beef71a932496e79aa342ea3735f55100673ee9ce6f82",
+        "world/catalog.json": "243a2c162f22ae6fa771f5a2301c4570d8ab06ad87264c17a36b0492054b7957",
+        "world/create_interiors.py": "31f9a54ee5c899d3d1542d095a88013579df9ca243fdb38cfecae7e804f7cd3f",
+        "world/design_field_natural.py": "ff32b439fd8030888ec9528ed9f032dbce4a724acd316d0e970c85c1df3f1f38",
+        "world/design_field_v1.py": "db5cac99a9a879473c6465a4bb72c77f67d00bb4c428148ab4df327355b7d80c",
+        "world/design_village_natural.py": "49d42feef4337d83e4712bf9b282175866a32d7eb239d8042c3c238b7594e009",
+        "world/design_village_proportional.py": "4265ecc9fd2406258357b32f32e120c7ced7a5a5b09a2fd4b5079e148b1b4eb0",
+        "world/design_village_v2.py": "3855c093d1e3b5c8865fc6a44405a2cb4bddb07390d924ba3f90829663469fdd",
+        "world/field_layout_lock.json": "0d4bc765e2995290bf29ce7ff799ca3dd36d916deeb8de8246b82ed90021b856",
+        "world/field_natural_runtime_lock.json": "d32aa9745e21de5f0de489183155caeaababe105d3e5f1ec6ccfe0d293751edb",
+        "world/generate_world.py": "f405a45dafd1aafbabc2c200a0322302e7b5d4e97c6e334f5a0b89a33f17104f",
+        "world/geography/build_expansion_plan.py": "64863a00091969f8ad14cc39cf6793c274cb31f6e8e1aa91f68f09ce9628b2e2",
+        "world/geography/build_geography.py": "344519eb173f8b30fb597ef5d4d292313d13024af60a7fa4a88ced6b356a850c",
+        "world/geography/build_master.py": "17242f80b8ab9b0fd39e593d43753a6356b5d3a70712e3c0a4be626f0162f726",
+        "world/geography/build_tay_bac_lo_elevation.py": "68783826d78608f3acbaaff86a704b00738eb75ec1fdea690dff132cccb44067",
+        "world/geography/build_tay_lo_elevation.py": "fc6fb11e5247c847c5f41babb318d46c4b5230c9f5933e072bd0c884d82913fc",
+        "world/geography/expansion-plan.json": "87b0b58f7d18666164c7e292122753ab466e6b46e476f302018ce370c3fc9dc9",
+        "world/geography/extend_tay_lo_west.py": "9337a78d24f8187bf331522bb604424e84c59aeb74cd586560fb4dadae835e4e",
+        "world/geography/geometry.py": "36ea8226af6adca6cbee7e6e5c262b2816b4d349609c213bd8045e38b11b76ed",
+        "world/geography/layers.json": "8deb31f65da52ac844ef25a20ef1ad81197bd57b272a244875cbcc25de0f3370",
+        "world/geography/master-schema.json": "a23e949a843f8de429c86c77b9c64f6ddb7730e0fab3275fafa5878522c91c7a",
+        "world/geography/master.json": "43162c96aa144d9b9917d1fb16f91e440a257a8cc54032a5c6c194068d4e02e6",
+        "world/geography/master_design.json": "ca9efb3afbd76c57b7dfc3e0bff88147230ee2b69c114d879609710a838a785a",
+        "world/geography/schema.json": "c8061cf3ad834aa4a57871573911d68744c1166038d8e4b257827b59cf9a43e0",
+        "world/geography/tay_bac_lo-elevation-design.json": "1ab18c949c5d27ab373f6f301ce99478719d469060761c3f6cdaf3916cc4d77a",
+        "world/geography/tay_bac_lo-elevation.json": "ee708eb0962dc8f23cc9ba6529190069f6c8bde876b811a2436671fa6e30b4ab",
+        "world/geography/tay_lo-elevation-design.json": "099341a51484061cb1f810632722cf61777a8a9b1b22acd470fb7213cbec27b5",
+        "world/geography/tay_lo-elevation.json": "7447043fc951482b7f5906ca1e19559841db59ffd240f5c0fac12a316dbb13b6",
+        "world/geography/validate_geography.py": "999c585d003838d899b5217f908f6107d3b0cdb651a8220147da14569b91786b",
+        "world/geography/village-scale-layout-candidate.json": "d61ed83a337438ad687c1cb2f8db288ece197353233ae9b5cc8dcdaec5fc579b",
+        "world/geography/village019-relocation-audit.json": "93433201afccbe760be56904f4298256f0346e6a67ec3e9f58b8c58e2b3f0406",
+        "world/layout_sources/npcs-v08-source.json": "8b5314905cd8bcf5c91d38ccc5cf13e7ca2e1c5c9515277fe8f7fac08352c0ab",
+        "world/layout_sources/town-v08-source.json": "8ccfc6abc7e4fc53dbf5bad74723f7fa7e40fc2f3ca1b48ba8ee218626f9460a",
+        "world/nhan-gioi-v0.png": "890bc6a6a3a97378bba1347e0153c874fe467f9aa039c44ba1b7a4ef384377d4",
+        "world/room-migration-contract.json": "80eb1becb8e013f93e3d9ec7e2c8714988956cf6b1fc5e44c904b18fdb903446",
+        "world/validate_field_landscape.py": "3e07d69948fced05155eedf9bac5871c3cd101ccbe6ae25290e266afc37cb54c",
+        "world/validate_town_ground.py": "3dc1cccc2037d9e7702515315197bc7d16fe22ebbfd3e76e1eb2717b16b18c09",
+        "world/validate_village_habitats.py": "d3dcb40c4b39ba0bfc5a770a257d98a0e3917f9d579a0b95ca77e960a49c334d",
+        "world/verify_legacy_village_capture.py": "123967e94ef8a3feded9f7c19c41723dbaf180b7dd28b301aa32659d427e2c88",
+        "world/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169"
+      }
+    }
+  },
+  "result": "PASS",
+  "source_manifest": {
+    "hosted_paths_verified": 5,
+    "path": "1w-currency-sprint0252-final-manifest.json",
+    "sha256": "99247317a8becaf583856000f9f248f776f0c7d82e68c0fccfa382089fd11a78",
+    "source_paths_verified": 27
+  },
+  "version": "Alpha 0.25.2"
+}

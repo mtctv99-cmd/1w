@@ -181,11 +181,14 @@ impl<'a> Projection<'a>{
         let attachments=if id==BELT{ATTACHMENTS.iter().filter(|s|self.p.gear_slots.contains_key(**s)).count()}else{0};
         self.counts(self.p.gear_slots.len()-1-attachments)
     }
-    fn buy(&self,item_id:&str)->Result<(),String>{
+    fn buy(&self,item_id:&str,price:u32)->Result<(),String>{
         let d=loot::item(item_id).filter(|d|d.kind=="equipment").ok_or("Trang bị không hợp lệ.")?;
+        let remaining=self.p.spirit_stones.checked_sub(price).ok_or("Không đủ linh thạch.")?;
+        let before_stones=carry::currency_usage(self.p.spirit_stones);
+        let after_stones=carry::currency_usage(remaining);
         let next=carry::Usage{
-            slots:self.before.slots.checked_add(1).ok_or("Vượt số ô chứa.")?,
-            weight_grams:self.before.weight_grams.checked_add(u64::from(d.weight_grams)).ok_or("Vượt khối lượng chứa.")?
+            slots:self.before.slots.checked_sub(before_stones.slots-after_stones.slots).and_then(|n|n.checked_add(1)).ok_or("Vượt số ô chứa.")?,
+            weight_grams:self.before.weight_grams.checked_sub(before_stones.weight_grams-after_stones.weight_grams).and_then(|n|n.checked_add(u64::from(d.weight_grams))).ok_or("Vượt khối lượng chứa.")?
         };
         carry::validate_usage(self.before,self.cap,next,self.cap,carry::Admission::Acquire)
     }
@@ -315,7 +318,7 @@ impl Game {
                 if !near_trader{return Err("Cần đứng gần thương nhân.".into());}
                 if player.spirit_stones<price{return Err("Không đủ linh thạch.".into());}
                 identity.as_ref().expect("affordable trader offer").clone()?;
-                projection.buy(&i.item_id)
+                projection.buy(&i.item_id,price)
             });
             Some(Offer{item_id:i.item_id.clone(),price,can_buy:result.is_ok(),reason:result.err()})
         }).collect();
@@ -401,8 +404,8 @@ mod tests {
         let mut g=Game::new(World::load(),None);
         assert_eq!(g.equipment_view().slots.len(),22);verify_projected_flags(&g);
         assert_eq!(g.player.gear_slots.len(),1);
-        assert_eq!(g.storage_view().used_slots,1);
-        assert_eq!(g.storage_view().used_weight_grams,1250);
+        assert_eq!(g.storage_view().used_slots,2);
+        assert_eq!(g.storage_view().used_weight_grams,1310);
         assert!(g.command(Command::BuyGear{item_id:"cloth_belt".into()}).is_err());
         earn(&mut g,11);
         let charm=buy(&mut g,"belt_jade");verify_projected_flags(&g);
@@ -428,7 +431,7 @@ mod tests {
         assert_eq!(all.len(),18);
         assert_eq!(all.values().collect::<BTreeSet<_>>().len(),18);
         assert_eq!(g.player.weapons.len(),1);
-        assert_eq!(g.storage_view().used_slots,1);
+        assert_eq!(g.storage_view().used_slots,2);
         // One identical-item instance may move, never be shown on two fingers.
         equip(&mut g,"right_ring_1",&all["left_ring_1"]);
         assert!(!g.player.gear_slots.contains_key("left_ring_1"));
@@ -439,8 +442,8 @@ mod tests {
         // Replacement valid belt leaves all three attachments equipped.
         let replacement=buy(&mut g,"cloth_belt");equip(&mut g,BELT,&replacement);
         for s in ATTACHMENTS{assert_eq!(g.player.gear_slots[s],all[s]);}
-        assert_eq!(g.storage_view().used_slots,2);
-        let mut spare=vec![belt];for _ in 0..8{spare.push(buy(&mut g,"copper_ring"));}
+        assert_eq!(g.storage_view().used_slots,3);
+        let mut spare=vec![belt];for _ in 0..7{spare.push(buy(&mut g,"copper_ring"));}
         assert_eq!(g.storage_view().used_slots,10);verify_projected_flags(&g);
         let old=serde_json::to_value(g.save_data()).unwrap();
         assert!(g.command(Command::UnequipGear{slot:BELT.into()}).is_err());
@@ -485,7 +488,7 @@ mod tests {
         for (slot,item,mass) in [("left_wrist_wrap","cloth_wrist_wrap",40),("right_wrist_wrap","cloth_wrist_wrap",40),
             ("left_bracelet","copper_bracelet",60),("right_bracelet","copper_bracelet",60)]{
             let before=g.storage_view();let id=buy(&mut g,item);let loose=g.storage_view();
-            assert_eq!(loose.used_weight_grams,before.used_weight_grams+mass);
+            assert_eq!(loose.used_weight_grams,before.used_weight_grams+mass-carry::currency_usage(item_rule(item).unwrap().price.unwrap()).weight_grams);
             assert_eq!(loose.used_slots,before.used_slots+1);
             let wrong=serde_json::to_value(g.save_data()).unwrap();
             assert!(g.command(Command::EquipGear{slot:"left_ring_1".into(),instance_id:id.clone()}).is_err());
@@ -503,7 +506,7 @@ mod tests {
         equip(&mut g,"left_bracelet",&all["left_bracelet"]);
         equip(&mut g,"right_bracelet",&all["right_bracelet"]);
         assert_eq!(g.player.gear_slots,all);verify_projected_flags(&g);
-        let mut owned_spares=Vec::new();for _ in 0..9{owned_spares.push(buy(&mut g,"copper_ring"));}
+        let mut owned_spares=Vec::new();for _ in 0..8{owned_spares.push(buy(&mut g,"copper_ring"));}
         assert_eq!(g.storage_view().used_slots,10);
         let unchanged=serde_json::to_value(g.save_data()).unwrap();
         assert!(g.command(Command::UnequipGear{slot:"left_wrist_wrap".into()}).is_err());

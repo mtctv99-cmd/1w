@@ -53,8 +53,8 @@
   "name": "Linh Thạch",
   "kind": "currency",
   "icon_key": "item-spirit_stone",
-  "weight_grams": 0,
-  "stack_limit": 0
+  "weight_grams": 5,
+  "stack_limit": 100
  },
  {
   "id": "demon_core",

@@ -272,3 +272,7 @@ Implemented contiguous approach-only terrain, one actual reciprocal 160×112 flo
 ## Alpha 0.25.1 candidate
 
 22 slots, adding real bilateral wrist wraps and bracelets with generated item art. Shared character drawer order, rings, arrow, title and compact real cultivation profile follow the latest user annotations; auto input HUD and touch-only fullscreen simplify play. Exact source: [engine](EQUIPMENT_LAYOUT_0251.md), [UI](EQUIPMENT_UI_0251.md). Independent actual engine/browser regression is the release gate.
+
+## Alpha 0.25.2 candidate
+
+Linh thạch uses physical slot runs (100/5g), no auxiliary wallet. Real selected stack quantity confirmation and drop. PC held Shift sprint intent and actual server stamina/movement; visual cadence follows engine. See [UI](CURRENCY_SPRINT_UI_0252.md). Release gated by exact merged Rust/WASM and independent actual browser QC.

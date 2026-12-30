@@ -1,5 +1,5 @@
 //! Standalone NPC errands; never gate maps, cultivation or other player choices.
-use super::{Player, npc::NpcSimulation};
+use super::{Player, carry, npc::NpcSimulation};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -63,6 +63,13 @@ pub(super) struct QuestBook {
     progress: QuestProgress,
 }
 
+pub(super) fn turn_in_candidate(player:&Player,item:&str,count:u32,reward:u32)->Result<Player,String>{
+    let mut next=player.clone();
+    next.remove_stack(item,count)?;
+    if reward>0{next.add_stack("spirit_stone",reward)?;}
+    carry::validate(player,&next,carry::Admission::Transform)?;
+    Ok(next)
+}
 impl QuestBook {
     pub(super) fn load(npcs: &NpcSimulation, mut progress: QuestProgress) -> Self {
         let definitions: Vec<QuestDefinition> =
@@ -145,10 +152,7 @@ impl QuestBook {
                     can_turn_in: near
                         && status == QuestStatus::Accepted
                         && inventory_count >= quest.required_count
-                        && player
-                            .spirit_stones
-                            .checked_add(quest.reward_stones)
-                            .is_some(),
+                        && turn_in_candidate(player,required_item,quest.required_count,quest.reward_stones).is_ok(),
                 }
             })
             .collect()
@@ -195,6 +199,19 @@ mod tests {
             "overflow must not consume resources"
         );
         assert_eq!(game.player.inventory["herb"], 2);
+        // Physical-cell boundary: the reward would open a second money cell
+        // while one herb remains. Full bag rejects the actual command and DTO.
+        game.player.spirit_stones=98;
+        game.player.inventory.insert("herb".into(),3);
+        game.player.add_stack("mount_horse",7).unwrap();
+        assert_eq!(game.storage_view().used_slots,10);
+        let before=serde_json::to_value(&game.player).unwrap();
+        assert!(!game.snapshot().npc_quests[0].can_turn_in);
+        assert!(game.command(turn_in()).unwrap_err().contains("Hết ô"));
+        assert_eq!(serde_json::to_value(&game.player).unwrap(),before);
+        assert_eq!(game.snapshot().npc_quests[0].status,QuestStatus::Accepted);
+        game.player.inventory.remove("mount_horse");
+        game.player.inventory.insert("herb".into(),2);
         game.player.spirit_stones = initial_stones;
         game.player.alive = false;
         assert!(game.command(turn_in()).is_err());

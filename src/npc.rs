@@ -1345,7 +1345,7 @@ mod tests {
             let next = grid.route(&g.world, p, goal).expect("resident reachable")[0];
             let dx = next[0] - p[0];
             let dy = next[1] - p[1];
-            g.command(Command::Input { dx, dy }).unwrap();
+            g.command(Command::Input { dx, dy ,sprint:false}).unwrap();
             g.tick(0.1_f32.min(distance(p, next) / 92.));
         }
         panic!("player must be able to catch an NPC")

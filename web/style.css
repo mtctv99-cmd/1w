@@ -5154,3 +5154,15 @@ html[data-control="keyboard"] .map-sidebar .map-sidebar-actions,
 html[data-control="keyboard"] #hudFullscreenBtn,
 html[data-control="keyboard"] #panel[data-panel="settings"] .settings-screen {display:none!important;}
 html[data-control="touch"] .map-sidebar .map-sidebar-actions {width:44px;min-height:44px;}
+
+/* 0.25.2 physical coin stack: regular bag cell, no separate wallet area.
+   Drop requires a quantity limited to the actual selected run cell and confirm. */
+#bagDetail #bagCoinDropRow {
+  display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px;align-items:center;
+  padding:5px 0;font:11px/1.2 var(--font-ui);color:#c7c1af;
+}
+#bagDetail #bagCoinDropQuantity {
+  min-width:0;width:100%;min-height:36px;padding:4px;box-sizing:border-box;
+  border:1px solid #726f66;color:#e8dfc8;background:#272d29;font:12px/1.2 var(--font-ui);
+}
+html[data-control="touch"] #bagDetail #bagCoinDropQuantity {min-height:44px;font-size:16px;}

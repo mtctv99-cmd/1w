@@ -3,7 +3,7 @@
 use super::{Player,equipment_layout,loot::{self,EquipmentInstance,StorageKind}};
 use serde::{Deserialize,Serialize};
 use std::{collections::BTreeMap,sync::OnceLock};
-pub(super) const CURRENT_INVENTORY_REVISION:u32=1;
+pub(super) const CURRENT_INVENTORY_REVISION:u32=2;
 #[derive(Debug,Clone,Copy,Default,Deserialize)]
 pub(super) struct Bonus {pub slots:u64,pub weight_grams:u64}
 #[derive(Debug,Deserialize)]
@@ -56,20 +56,34 @@ pub(super) fn active_equipment_id(player:&Player)->Option<&str>{
 pub struct SlotRun {
     pub item_id:String,pub quantity:u32,pub stack_limit:u32,pub occupied_slots:u64,pub unit_weight_grams:u32,
 }
-/// Currency is real wallet, not a carried stack. Unknown legacy/protected
-/// stacks remain present but are not admitted as normal gameplay items.
+/// The currency scalar is the single ownership authority. The bag projects
+/// that same scalar as a physical stack, never a second inventory-map entry.
 fn normal_stack(id:&str)->Option<&'static loot::ItemDefinition>{
     loot::item(id).filter(|i|i.kind!="currency"&&i.kind!="equipment"&&!i.quest_exclusive)
 }
-pub(super) fn slot_runs(inventory:&BTreeMap<String,u32>)->Vec<SlotRun>{
-    inventory.iter().filter_map(|(id,q)| {
-        let d=normal_stack(id)?;
-        (*q>0).then(||SlotRun{item_id:id.clone(),quantity:*q,stack_limit:d.stack_limit,
-            occupied_slots:u64::from(*q).div_ceil(u64::from(d.stack_limit)),unit_weight_grams:d.weight_grams})
-    }).collect()
+fn stack_run(id:&str,q:u32,d:&loot::ItemDefinition)->Option<SlotRun>{
+    (q>0).then(||SlotRun{item_id:id.to_owned(),quantity:q,stack_limit:d.stack_limit,
+        occupied_slots:u64::from(q).div_ceil(u64::from(d.stack_limit)),unit_weight_grams:d.weight_grams})
+}
+pub(super) fn slot_runs(player:&Player)->Vec<SlotRun>{
+    let mut runs=player.inventory.iter().filter_map(|(id,q)|stack_run(id,*q,normal_stack(id)?)).collect::<Vec<_>>();
+    if let Some(run)=stack_run("spirit_stone",player.spirit_stones,loot::item("spirit_stone").expect("currency catalog")){runs.push(run);}
+    runs.sort_by(|a,b|a.item_id.cmp(&b.item_id));
+    runs
+}
+pub(super) fn currency_usage(quantity:u32)->Usage {
+    let d=loot::item("spirit_stone").expect("currency catalog");
+    Usage{slots:u64::from(quantity).div_ceil(u64::from(d.stack_limit)),weight_grams:u64::from(quantity)*u64::from(d.weight_grams)}
+}
+/// Legacy sealed revision 1 did not count the currency payload; the original
+/// metadata is verified using its original rule, never silently reinterpreted.
+pub(super) fn payload_usage_legacy(inventory:&BTreeMap<String,u32>,equipment:&[EquipmentInstance],active:Option<&str>)->Result<Usage,String>{
+    payload_usage_with(inventory,equipment,|id|active==Some(id))
 }
 pub(super) fn payload_usage(inventory:&BTreeMap<String,u32>,equipment:&[EquipmentInstance],active:Option<&str>)->Result<Usage,String>{
-    payload_usage_with(inventory,equipment,|id|active==Some(id))
+    let mut u=payload_usage_legacy(inventory,equipment,active)?;
+    let currency=currency_usage(inventory.get("spirit_stone").copied().unwrap_or(0));
+    u.add(currency.slots,currency.weight_grams)?;Ok(u)
 }
 fn payload_usage_with(inventory:&BTreeMap<String,u32>,equipment:&[EquipmentInstance],equipped:impl Fn(&str)->bool)->Result<Usage,String>{
     let mut use_=Usage::default();
@@ -82,7 +96,11 @@ fn payload_usage_with(inventory:&BTreeMap<String,u32>,equipment:&[EquipmentInsta
     }
     Ok(use_)
 }
-pub(super) fn usage(p:&Player)->Result<Usage,String>{payload_usage_with(&p.inventory,&p.equipment_instances,|id|equipment_layout::equipped(p,id))}
+pub(super) fn usage(p:&Player)->Result<Usage,String>{
+    let mut u=payload_usage_with(&p.inventory,&p.equipment_instances,|id|equipment_layout::equipped(p,id))?;
+    let currency=currency_usage(p.spirit_stones);
+    u.add(currency.slots,currency.weight_grams)?;Ok(u)
+}
 #[derive(Clone,Copy)]
 pub(super) enum Admission {Acquire,Transform,RecoverOwn(Usage)}
 fn overflow(use_:Usage,cap:Capacity)->Usage{
@@ -100,7 +118,7 @@ pub(super) fn validate_usage(old:Usage,old_cap:Capacity,next:Usage,cap:Capacity,
     if let Admission::RecoverOwn(max)=mode {
         if next.slots<=cap.slots.max(max.slots)&&next.weight_grams<=cap.weight_grams.max(max.weight_grams){return Ok(())}
     }
-    if matches!(mode,Admission::Acquire)&&old==next{return Ok(())} // wallet-only; no added mass/slots
+    if matches!(mode,Admission::Acquire)&&old==next{return Ok(())} // no increase in physical usage under legacy debt
     let old_excess=overflow(old,old_cap);
     if matches!(mode,Admission::Transform)&&excess.slots<=old_excess.slots&&excess.weight_grams<=old_excess.weight_grams{return Ok(())}
     match (excess.slots>0,excess.weight_grams>0){

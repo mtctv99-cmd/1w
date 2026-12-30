@@ -1,0 +1,167 @@
+{
+  "schema": "currency-sprint0252-independent-release-gate-v1",
+  "verdict": "PASS combined currency+sprint+equipment scope; inherited unrelated modern position test FAIL both prior and candidate, excluded",
+  "candidate": {
+    "wasm_sha256": "4c1a13d15b97b62919aea72a3818f10047fbd437681fe668551196cef6a6188d",
+    "native_sha256": "5b343bf93f50c399e962fb10b083d9408f94afde73d4a2c009387231e50b64a5",
+    "bridge_sha256": "0c77bb0eb604a63a4e8f9a87b5003414a90a35f2985192e6d25e3f93ca3a1e9a",
+    "combined_engine_source_manifest_sha256": "60c1262c992abc0473e523fb3cb0a879816fff397ba58848ab7c0a3eee6e5d8e",
+    "prior0251_wasm_sha256": "98a841e8940c547b7e49f3bc5fc55dd9dde0e215fd27f82d1b9c195b9dbe2a62"
+  },
+  "new_acceptance": {
+    "actual_sprint_milestones": 9,
+    "actual_currency_milestones": 13,
+    "actual_equipment_milestones": 13,
+    "actual_quest_full10_atomic_payout": "PASS",
+    "actual_projection_command_branches": 970,
+    "starter": {
+      "slots": 2,
+      "used_weight_grams": 1310,
+      "capacity_slots": 10,
+      "capacity_grams": 5000
+    },
+    "stone_stack_limit": 100,
+    "stone_unit_grams": 5,
+    "native_migration_raw_backups": "PASS old0 original raw inventory/equipment v1+v2, old1 original raw inventory v2, suffix, save rev2, future3 and exhaustion failclosed",
+    "native_HTTP_combined": "PASS full10 paid last-stone purchase+denied pickup+equip/free/persist; actual sprint displacement/drain/release/no serialized flag",
+    "hosted_bridge_backup": "PASS original raw revision backups, suffix, intentional quota/exhausted slots failclosed; revision2 durable",
+    "benchmark_concurrent": {
+      "baseline": {
+        "median_ms": 0.9285660000000178,
+        "p95_ms": 1.4397749999999974,
+        "max_ms": 2.81875100000002,
+        "mean_ms": 0.9621270599999991
+      },
+      "full": {
+        "median_ms": 1.3350920000002588,
+        "p95_ms": 3.4317009999999755,
+        "max_ms": 63.540277999999944,
+        "mean_ms": 2.425577589999998
+      },
+      "slots": 80,
+      "capacity": 80,
+      "instances": 79,
+      "bytes": 78576,
+      "coins": 4
+    },
+    "benchmark_rerun": {
+      "baseline": {
+        "median_ms": 0.780001000000027,
+        "p95_ms": 3.163612999999998,
+        "max_ms": 23.362134000000026,
+        "mean_ms": 1.3749652399999979
+      },
+      "full": {
+        "median_ms": 1.3971699999997327,
+        "p95_ms": 2.4661520000004202,
+        "max_ms": 4.9460619999999835,
+        "mean_ms": 1.493819210000006
+      },
+      "slots": 80,
+      "capacity": 80,
+      "instances": 79,
+      "bytes": 78576,
+      "coins": 4
+    }
+  },
+  "broad_regression": {
+    "passed_scripts": 58,
+    "native_HTTP_scripts": 14,
+    "exact_combat_parity_checks": 747,
+    "actual_generated_pose_draws": 508,
+    "logs": {
+      "logs/aim_gesture_wasm_e2e.log": "f7f865858650fb2d53ab3411aa0e094acd3b7966026ecb6784ca898d9fa3f703",
+      "logs/appearance_blink_wasm_e2e.log": "3d200c13b88976ef132a3ac30c57d10821cd88c9f5981bf43d0f69d8560a6e80",
+      "logs/basic_combat_http_e2e.log": "946f60d7edc728a250b1bb6188997c142a953d3efa3133d79fa4adb471f54405",
+      "logs/basic_combat_wasm_e2e.log": "0bbc3d4a464e411f9dbe7aae85499c6d29b3003c7abcbd56387b7a358436ba2d",
+      "logs/boar_animation_wasm.log": "6409f30420a812bea65a2d4464bee673a022cfc86be2fea4a83e001b06c0fdc7",
+      "logs/chunk_http_smoke.log": "57f2600236a848f218f686f3f3e8e6af00a027e3286c8110e6f48cac7397a179",
+      "logs/chunk_interest_wasm_e2e.log": "65cb1ac7187b4ca2be2a266da6bb8a1ed92ff6d595f6546e284ca88a6601acb5",
+      "logs/combat_aim_http_e2e.log": "86fc10d7abfaefb528ea9b0e6f9e0b9d095b80b50fab2b468b26500580a4d012",
+      "logs/combat_aim_wasm_e2e.log": "1b006d9cc48977572e4d5523a2645532a828bcfecf962898923c24ba2af6fe48",
+      "logs/combat_loot_ui_wasm_e2e.log": "ab276cde0e47b9f42842aa93c98b6aceb2d02ba9b478df679662ae6898a519d2",
+      "logs/combat_loot_wasm_e2e.log": "b6a6f51fa8562367db2551e2015a3806b560ac157eab95326f64d66b2ae2c90c",
+      "logs/combat_wasm_e2e.log": "17eb2ddd518830f062940057c80b9579193abfa68724d2110881f1180a831bf9",
+      "logs/dash_charge_http_e2e.log": "481d97fd5dc548b4ffa71d2ca598ac87465c2cf0918a27db3055a9ba46b11e6b",
+      "logs/dash_charge_wasm_e2e.log": "23b7be0b9da85ce88c7180cf6f879671e6898a869a0305ffcac06566043b5e05",
+      "logs/day_night_wasm_e2e.log": "7d4a9f5b367c0693d8b53eef03734537d9db386e913fd6b5222d864b29469f32",
+      "logs/double_dodge_http_e2e.log": "7213bd72103f62ae65122428888df4540e1a5628aa4137fe5c01d3913bc35b5e",
+      "logs/double_dodge_wasm_e2e.log": "017d51c1a868b78afd2d5479ba15dbf6cf2f6dd1262da448f30fdce3ac229eb2",
+      "logs/exterior_seam_wasm_e2e.log": "1b8bd1df20a0b5aa688c8535f2d03e42d69745074659cb9ed5d7c3c0007afaf5",
+      "logs/field_landscape_wasm_e2e.log": "a66e01b8cd3dafae7ab4c21f32f2e16dd1f63d62c281a8cd72daa861ce4cb3e2",
+      "logs/floating_joystick_wasm_e2e.log": "78bff72671eede83f0f888bf053c166657ebb947da283e63dbbfc14e35684391",
+      "logs/hosted_appearance_mobility_persistence.log": "67a1b37e5c209208889619905108d6642de50bde2c235e0b147b8d0e048786fc",
+      "logs/household_life_wasm_e2e.log": "ca2b53a21bb316b6e5f8291adefc7f59aed8822b56a69ea0ffe7148e30108569",
+      "logs/hud_action_wasm_e2e.log": "754b3bb62bd8b806b0e9d2ef7caf19b1997f199637f9b088ca895a08a14e8389",
+      "logs/hud_context_wasm_e2e.log": "d325c0581a79dcb5f6ec7a82247d5be273a68a4d6b6eb77f242eef3016a90ffb",
+      "logs/interior_http_e2e.log": "954b564b135c58560432c350ccbdf7d3f7ccd0ec8f5b70001bb708f0cc92c1c8",
+      "logs/interior_wasm_e2e.log": "b397ba9c72eb8aeea35284cd165faa69be13c60d8e646deaf6fa50251fb3c99f",
+      "logs/inventory_migration_http_e2e.log": "cd59bc59dec53aa36dc9c0c092f734355d71296acf5efef4611d20c22b068a8d",
+      "logs/keyboard_dash0212_http_e2e.log": "af29297e8418b5ec49aa88cb1a60f65f0ea01f92ce74dd1ca89320f214f52b02",
+      "logs/keyboard_dash0212_wasm_e2e.log": "db678a74ac946ccc7c6a32e95de53045f0ca41ff9b2e63485ef3ab9682845f74",
+      "logs/mob_visual_wasm_e2e.log": "213e58d183124a8cb98e4259f5e67f38ce52316487d5aafefe20fe1373bf7149",
+      "logs/mount_visual_wasm.log": "adbc2c8687015dbc465e5405903d1902fc4fdd41baf793e07975eca92d980cbb",
+      "logs/natural_alpha080_save_wasm_e2e.log": "05a375ff473a30a76ddb070ea8a76421969cd80df283332a9d52e21d81108ca3",
+      "logs/npc_animation_wasm.log": "9bc085384f284635c76e0b69b271cd1f46700526b072cab37fa1fd4c9c212b37",
+      "logs/npc_family_animation_wasm.log": "cf4e6ebbd23b765cab329a767241edc6c88f76d79d87cd5ffce5dbfdbae1efca",
+      "logs/npc_quests_http_smoke.log": "549adcb056a6f07d8ebecf3d6495f735d4c1663c60ec99f958b7cc735821c709",
+      "logs/npc_quests_wasm_e2e.log": "3b4252e82d1443aa7ec2ff20d3c7d18f7a736a3a4b4206a4812117c73b4640e9",
+      "logs/npc_scene_client_wasm_e2e.log": "55013033a35a89c1bc2052cdec95b79ec00d264c5375785a74dc186525ceb306",
+      "logs/plane_stream_wasm_e2e.log": "ea291148a2d8e799932035081dc952cb949de5719bb44ecf62775a474c1e3de7",
+      "logs/player-posture-wasm.log": "bd0e0ef71d31c37f1e33d6192719f827ffb6f23d5300d83cc4843716e35ada74",
+      "logs/player_appearance_http_e2e.log": "8e982dcbaef1ae396c055a1f6ef80499fb441196f842e9ea1676aa19f516fc22",
+      "logs/player_appearance_wasm_e2e.log": "97e6ae2b5fa3ea54394ccbda713b0bf4498cd8805b294d0b3154cbe0b0018e65",
+      "logs/player_progression_http_smoke.log": "15cf510aacc316e4264d2a36b6dd4afd3ec3bf7217ac7407ae6d5f51ac860aea",
+      "logs/player_progression_universal_kick_wasm_e2e.log": "5d39235b7f0644b9fd27ce479eebe791b829f4a44c2e127fc89f1b9c51a22582",
+      "logs/player_progression_wasm_e2e.log": "a9da101b86859fcb04012012dcfca97ddfe79fb77558e01eaa9c19258c9161ae",
+      "logs/player_strike_wasm.log": "06f4fc4e524f8ec89ddb9e654b93ae8d5529148e40953fa47bb9058219a4c3ef",
+      "logs/professions_wasm_e2e.log": "8b6037e6f299b9fd94b8be4d3aca9bb87aadad499a891c4d013f70ee901fe0a6",
+      "logs/save_migration_fail_closed_http.log": "6737612f8d4cc065a46a535bb895b86389c81c1fd2fff981c9f61740c378cd0a",
+      "logs/skill_cooldown_wasm_e2e.log": "413334b4689235e27eb1f32dd95266980bd8d5948d5a053a10c2af39f35de1b9",
+      "logs/skill_learning024_http_e2e.log": "bc0dde918aeb87d37bf828623d4d208943d547aafc9593bb3aaf4eb0b8fc1f73",
+      "logs/skill_learning024_wasm_e2e.log": "8b2b4ae9dbdb7beb3c086269de023ee69092d6ed035986b1d75c17ebdb2edad0",
+      "logs/storage_death_wasm_e2e.log": "d32e92c6e86a4248b893c1a44218e5b4bb9372854ea71fc36f7c799a5c5d7817",
+      "logs/sword_swing_wasm.log": "919194d61d7895aef8de8240cb9a3a1ec2bfef376e03f043dc04a7d4780f56ab",
+      "logs/tay_lo_scene_wasm_e2e.log": "0c6085dce7c6f3eb381ebfce7b56a3f5b3fac9130ca3cc07f83485f9efc2bba8",
+      "logs/traversal-quick-tap-wasm.log": "465e49248d15032f7cae278552e6a5ca5760c241a435da557e4f98608b50c42b",
+      "logs/traversal_http_e2e.log": "fa61b48266ae906c418df5a0781539ea3fb6ccd64275381a65ba37a3845f7f5f",
+      "logs/traversal_wasm_e2e.log": "7cb1cfb0e1dadc1ded635bdbe5e7ba71c544ae5e74db4ef78b7500cfd5c1e7ac",
+      "logs/village_complete_interiors_wasm_e2e.log": "dce780453aa4212b5a9fa79b35a99fd35dcdcd4862da81f8e03ac0a4be357c87",
+      "logs/zone_e2e.log": "894e48e3188f7d6e06a8424bf817f59eba65f41ad3f08f6ed573d1e67fe5c409"
+    },
+    "intentional_test_only_adjustments": [
+      "Currency physical slots and weight: starter 2/1310, old ore debt +60g, 36 herbs limit, final paid horse -20g, appearance exact-weight craft drops coins first.",
+      "Rev2 inventory+payload migration old exact backups retained. Ordinary storage death now seals coins; bound space retained.",
+      "Exact prior/current combat parity asserts only additive inactive sprint and currency DTO changes before normalization.",
+      "Hosted version URL 0.25.2."
+    ]
+  },
+  "inherited_findings": {
+    "modern_position_historical_fail_closed": {
+      "status": "FAIL in exact prior0.25.1 and candidate0.25.2; excluded; historical invalid town coordinate 264,83 accepted identically; no unrelated runtime edits. Other malformed/future checks PASS.",
+      "logs": {
+        "inherited-position-prior.log": "0ba0cc992331f5f92212d6de0c9ee83600d97f4d92cf118981128e90dbb35769",
+        "inherited-position-candidate.log": "eb920616810a1b7238447d49167dacf63264bf3bae09631a64028364f084eac7"
+      }
+    }
+  },
+  "limits": [
+    "No physical device/browser visual claim; hosted harness uses actual JS and WASM with only simulated platform Storage/fetch/clock fault behavior. Separate UI QA covers browser.",
+    "Positive historical fixtures came from actual engines, only negative inputs modified.",
+    "No runtime modifications, no canonical push by independent QC."
+  ],
+  "test_logs": {
+    "sprint-combined.log": "1c295edde068a80ef9e3b8759e7550ed0d687fd2fa7d0ef065c69d6812a621c2",
+    "currency-combined.log": "dcba2d1c20f95262c267f747c7d69485a2826de14d0d25c6ac1f127f081dd871",
+    "quest-combined.log": "6aea1c6dfd3adf6152f8ba6d7e0b7af74b193bf0b9a0db148cd0aa9fdfc9eca6",
+    "equipment-combined.log": "7bfa76f0203ec23ab2b9905020e900b6fabd0f4ad5b2ff6543379c12a4c0d19a",
+    "hosted-backup.log": "194ea37386f65d1e0c34943560e916c985f78840aa3dc2b8c1d428a3ee087a56",
+    "native-migration.log": "12e425b090758c185e6979fe8a9dddadf2942f1cf9a24e83415837c840136ccb",
+    "native-transactions.log": "ad2c9275bfa1b8177add3acd832830d5b88306367726a095ac5fa458400e5886",
+    "projection.log": "f403a942e6aa89c06bc0b2e6045537c9660e9587a5d4ec02d51d39e3b3ccebf4",
+    "benchmark.json": "a03926bdb8b0d9b67357cfa566e2fad7ce500d1225bcf8e594728abaa65a2368",
+    "benchmark-rerun.json": "d8cbea96395427ed2de67d656f89da06cca810bb03245a9a9fb11c6ece4c78e1",
+    "prior-fixtures.log": "6fa54a12e7ab774031e69d156dad77dbe93fbe7ad49462da8d9c80347c2498cd"
+  },
+  "portable_test_manifest_sha256": "db9331d3f27e87a6f4af948118256088917b8edb279bd3892fa962ab9c5b06cb"
+}

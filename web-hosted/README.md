@@ -69,3 +69,8 @@ Alpha 0.25.1 adds four real wrist/bracelet positions; use its exact WASM and
 bridge cache version together. The same save key and engine migration preserve
 0.25 owners. No extra HUD mode selector; Settings may explicitly override
 automatic detection. Fullscreen remains a browser-backed touch affordance.
+
+Alpha 0.25.2 uses revision-2 physical coin capacity and the optional sprint
+flag in input commands. Pair the bridge with the exact new WASM while
+preserving owner save keys and migration backup. No additional currency ledger
+is maintained by the client.

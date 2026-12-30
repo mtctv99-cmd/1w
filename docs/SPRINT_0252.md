@@ -1,0 +1,7 @@
+# Alpha 0.25.2 — Chạy nhanh
+
+- PC giữ Shift + WASD; nhả Shift đi bộ ngay. Trên input cũ `sprint` không có thì mặc định false. Joystick/mobile không bị đổi hành vi. Không nhân tốc độ tại client.
+- `{type:"input",dx,dy,sprint:true|false}`: server chuẩn hóa hướng, cấp lease 0,35 giây như di chuyển trước đây. Mất focus/nhả phím/đứng yên nên gửi input false. Giữ thể lực xuống 0 thì đi bộ; phải nhả Shift hoặc dừng di chuyển để tái kích hoạt. Không ghi sprint vào bản lưu.
+- Chỉ chân chạy 1,45× tốc độ đi bộ sau độ dốc địa hình, hao 8 thể lực/giây thực chạy. Không trừ khi không đi được, đường vướng một phần chỉ trừ theo phần thực dịch chuyển; thời gian không đủ thể lực còn lại đi bộ. Không cho hồi thể lực cùng tick đã tiêu hao do sprint. Tọa kỵ, ngự, lướt/dịch chuyển giữ cơ chế cũ; lúc chuẩn bị lướt hoặc khung né sprint không kích hoạt. Nghỉ/vận công đứng yên, input di chuyển như cũ hủy trạng thái đó nhưng input đầu không bắt đầu sprint.
+- Server state `sprint:{active,can_sprint,reason,speed_multiplier:1.45,stamina_per_second:8}`. active phản ánh bước sprint thực gần nhất, ngừng ngay khi nhả, hết thể lực, ngừng di chuyển, hết lease, hoặc điều kiện cấm. Chuyển cảnh cửa/cầu thang/hồi sinh đặt lại; đoạn nối địa hình liên tục không reset vận động, tiêu hao đúng tọa độ toàn cục.
+- Cần QA native/WASM thực về đi/chạy, vector lớn/xéo, đứng yên/vướng, hết thể lực, lướt/ngự, qua seam, save/load. Không thay schema save do sprint transient.

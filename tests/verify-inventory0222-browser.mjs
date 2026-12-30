@@ -23,10 +23,11 @@ try {
     assert.deepEqual(await rect("#game"),canvas);
     assert.equal(await p.locator("#bagDetail").isVisible(),false,"no automatic selection");
     assert.equal(await p.locator(".bag-wallet,#bagInspect").count(),0,"redundant standalone cards removed");
-    const wallet=p.locator('[data-inv-key="wallet:spirit_stone"]');
-    assert(await wallet.isVisible(),"actual wallet tile");
+    const coins=p.locator('#inventoryGrid [data-inv-key="item:spirit_stone"]');
     const live=await p.evaluate(async()=>await (await fetch("/api/state")).json());
-    assert.equal(await wallet.locator("em").innerText(),String(live.player.spirit_stones));
+    assert(await coins.isVisible(),"actual physical currency cell");
+    assert.equal(await coins.locator("em").innerText(),String(Math.min(100,live.player.spirit_stones)));
+    assert.equal(await p.locator('[data-inv-key="wallet:spirit_stone"]').count(),0);
     const grid=await rect("#inventoryGrid"),items=await rect(".bag-items");
     assert(await p.locator("#bagGearToggle").isVisible());assert.equal(await p.locator("#panelBody #characterGearDrawer").count(),0,"separate gear never takes grid space");
     assert.equal(await p.locator("#bagCapacityMini").count(),0,"duplicate capacity mini removed");
@@ -46,7 +47,7 @@ try {
     assert.equal(await p.locator("#inventoryGrid [data-physical-slot]").count(),live.storage.slot_capacity);
     assert.equal(count,live.storage.used_slots);
     assert.equal(await p.locator("#inventoryGrid .bag-empty-cell").count(),live.storage.slot_capacity-count);
-    assert.equal(await wallet.evaluate(el=>!!el.closest("#inventoryAuxiliary")),true);
+    assert.equal(await coins.evaluate(el=>!!el.closest("#inventoryGrid")),true);
     assert.equal(await p.locator("#bagWeightCount").innerText(),`${(live.storage.used_weight_grams/1000).toLocaleString("vi",{maximumFractionDigits:3})} kg / 5 kg`);
     assert.equal(await p.locator("#inventoryGrid .bag-slot .bag-item-name").count(),count);
     const columns=await p.locator("#inventoryGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
@@ -67,11 +68,15 @@ try {
     }
     const searchBounds=await rect("#bagSearch");
     assert(searchBounds[3]<=(touch?44:24.1),"compact search");
-    await wallet.click();
+    await coins.click();
     assert.equal(await p.locator("#bagDetailName").innerText(),"Linh thạch");
     assert((await p.locator("#bagDetailQuantity").innerText()).includes(String(live.player.spirit_stones)));
-    assert.equal(await p.locator("#bagAction").isVisible(),false,"wallet has no use/equip");
-    assert.equal(await p.locator("#bagDrop").isVisible(),false,"wallet has no drop action");
+    assert.equal(await p.locator("#bagAction").isVisible(),false,"currency has no use/equip");
+    assert(await p.locator("#bagDrop").isVisible(),"actual currency drop");
+    if(await p.locator("#bagDrop").isEnabled()){
+      await p.locator("#bagDrop").click();assert(await p.locator("#bagCoinDropCancel").isVisible());
+      await p.locator("#bagCoinDropCancel").click();assert.equal(await p.locator("#bagCoinDropCancel").isVisible(),false);
+    }
     assert.equal(await p.locator("#view > #bagDetail").count(),1,"detail outside scroll body");
     const detail=await rect("#bagDetail"),dock=await p.locator("#bagDetail").getAttribute("data-dock");
     assert(detail[0]>=0&&detail[1]>=0&&detail[0]+detail[2]<=width+1&&detail[1]+detail[3]<=height+1,"detail within viewport");
@@ -130,7 +135,7 @@ try {
     assert(await p.locator(".bag-empty").isVisible());
     await p.locator("#bagReset").click();
     assert.equal(await list.count(),count);
-    await wallet.click();
+    await coins.click();
     await p.locator("#skillBtn").click();
     assert.equal(await p.locator("#bagDetail").count(),1,"one reusable detail");assert.equal(await p.locator("#bagDetail").isVisible(),false,"tab switch hides bag-owned detail");
     await p.locator("#inventoryBtn").click();

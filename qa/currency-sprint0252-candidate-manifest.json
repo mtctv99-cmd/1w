@@ -1,0 +1,67 @@
+{
+  "source_base": "b19bf8b5e595d8541cb446b99f2d37ddabc2bfbf",
+  "base_manifest_sha256": "8142a8d7c3856be143e49a783d9273ce9325fec5ea727a38032b722273ed4dd0",
+  "base_runtime_sha256": {
+    "engine.wasm": "98a841e8940c547b7e49f3bc5fc55dd9dde0e215fd27f82d1b9c195b9dbe2a62",
+    "local-engine.js": "ee9149f3435265a2c90cade44266c83bcf3587ea71734bea250e20ed9ca36b70",
+    "game.js": "949419577ac802d784610e79d3f40761a51a460577e223b39af2e45c40ec2834",
+    "style.css": "6ddcee560a02434a5fd18866484d6261a153d22a2e078f25a74f473489d8385a",
+    "index.html": "25f8b284c36266ab7cc02dea476884aea9fa80f1fb6ef7e440f3c11ca4099367"
+  },
+  "engine_source_manifest_sha256": "60c1262c992abc0473e523fb3cb0a879816fff397ba58848ab7c0a3eee6e5d8e",
+  "source": {
+    "modified": {
+      "README.md": "384509d2a46d4a304bb24627fe2d6a022ec9d5579946d26c2e22664790d9b5ec",
+      "client/game.ts": "6fb6fcfc61a2b0649995962071dbaa61a401deb8fb6e9c3b7db0b809ac2456d1",
+      "content/inventory_capacity.json": "efcecbbe274644180d8eb6a347a8ecc88be13a17c0fb94fba109133262b85de7",
+      "content/items.json": "2e5ff3e8befd419aab51a6d33ec6b41e6ee54ef42bdbb866e196e4b0a93d78b1",
+      "docs/IMPLEMENTATION_STATUS.md": "9771dc7fc6faf5f99b217d507ceff0207d3faae6fe6fe0eedd730af49e613f31",
+      "src/carry.rs": "9450132b148b97aec0e1454b4dd596ac4b389f1093e685813615aa97ea2d11aa",
+      "src/domain.rs": "eaba6cafa9cf1c52a96fc6f8d51fc477575655b9ce726f7d96c6d93fe7524285",
+      "src/equipment_layout.rs": "8051353e8607b829e961b336aebe281815103ea7e347e7658f44fa43dd4d36b9",
+      "src/loot.rs": "47668df0a6e56d52d00d300dcaf9d210a1ac40a63f8fbc60b9a438e13ace1f4c",
+      "src/main.rs": "a1b9756d4d0c25da5ba6ff793dad7bde902383a1cb32ca8274c20fab35b50c63",
+      "src/npc.rs": "358800d5aa8bd02c2b27b7c90564efdcb8acdbdcb347c4a955d4c742d4d4bf46",
+      "src/npc_quests.rs": "400078d54dd256de05e0b7cb1ac26f6fbc2e9b3eb1c82c91b3434c32436fde38",
+      "src/storage.rs": "4285a669421809d7c73bc3ffb261991990d935c32323c33d5f35f34a94998a36",
+      "src/village_migration.rs": "f238e7d9590e8e93acd0eab05b8f4443fa2439478cde39950e907c73ca3b2c35",
+      "tests/verify-inventory0222-browser.mjs": "7aaaab5f66c6c8aa1d3fdcff9cd1cdd0f16063e65f28f53be682ce32aa36342f",
+      "web-hosted/README.md": "b2d6414bac7ed88a43a601bb626d43606483adc192a82ff8cf0442ddb9ff94ce",
+      "web-hosted/local-engine.js": "0c77bb0eb604a63a4e8f9a87b5003414a90a35f2985192e6d25e3f93ca3a1e9a",
+      "web/game.js": "0ad8a33076df6dc13e990c24640af7c4e9c0a5d297810a85414eacc136ff9792",
+      "web/index.html": "2ccca953a497e10d38463d79f71fda036f445c057d181160fec032ed4b95ed8e",
+      "web/style.css": "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a"
+    },
+    "added": {
+      "docs/CURRENCY_PHYSICAL_0252.md": "328013671ce6d506bb668d2cbd8c5668ce2009c584038068b5ad03bf5a38c5e7",
+      "docs/CURRENCY_SPRINT_UI_0252.md": "d0bc6bd62706528ea1cc2125ec7e85c02c6c15f87d07e66dc1d7f582f05e6a06",
+      "docs/SPRINT_0252.md": "4b3f4703ec80385cabc5207f5cc474285899c18d63e622acb301f8dedb3cb4ba",
+      "src/sprint.rs": "1bd98dad0da5ccca80d2e7286a30e573058e210e2f70e5602faa5437ad54b9f9",
+      "tests/currency0252_wasm_e2e.mjs": "19e8f3d1c027d21d8e967fd837158a6e684d276dcee70d524675ff56fe5c289a",
+      "tests/sprint0252_wasm_e2e.mjs": "e49d8dd4b1cc7897845f1c9e77bc1285e51b9262bc5983082a10972d8bfe5316",
+      "tests/verify-currency-sprint0252-browser.mjs": "65ee00050a7defd6788aa8111eb9af4c5c6408f04db81b28aea0808f1087e1fe"
+    },
+    "removed": []
+  },
+  "hosted": {
+    "modified": {
+      "engine.wasm": "4c1a13d15b97b62919aea72a3818f10047fbd437681fe668551196cef6a6188d",
+      "game.js": "0ad8a33076df6dc13e990c24640af7c4e9c0a5d297810a85414eacc136ff9792",
+      "index.html": "bfe7f82cbda69f3166a3686b9672e5f34cbd404cfab0fbb005fc0b85095a3f1e",
+      "local-engine.js": "0c77bb0eb604a63a4e8f9a87b5003414a90a35f2985192e6d25e3f93ca3a1e9a",
+      "style.css": "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a"
+    },
+    "added": {},
+    "removed": []
+  },
+  "hosted_file_count": 525,
+  "hosted_unchanged_count": 520,
+  "runtime_sha256": {
+    "engine.wasm": "4c1a13d15b97b62919aea72a3818f10047fbd437681fe668551196cef6a6188d",
+    "local-engine.js": "0c77bb0eb604a63a4e8f9a87b5003414a90a35f2985192e6d25e3f93ca3a1e9a",
+    "game.js": "0ad8a33076df6dc13e990c24640af7c4e9c0a5d297810a85414eacc136ff9792",
+    "style.css": "8fbff9a7f0b4def401004216e8e386dd320f70df930e29544c6a5777980d108a",
+    "index.html": "bfe7f82cbda69f3166a3686b9672e5f34cbd404cfab0fbb005fc0b85095a3f1e"
+  },
+  "hosted_base": "8d314e9bbf1781da9d56a507e43e69a4352012ee"
+}

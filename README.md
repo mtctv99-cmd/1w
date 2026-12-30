@@ -189,3 +189,7 @@ The shared drawer now exposes 18 engine-backed equipment slots, including equipm
 ### Alpha 0.25.1 · Cổ tay và giao diện tinh gọn
 
 Four actual wrist/bracelet slots expand equipment to 22. Revised order is clothing, avatar with both hands/wrists/feet, pet/mount/storage, belt and independent ring pairs. A single arrow controls the shared Tu vi nhân vật window. Cultivation uses a compact live profile and default method, while HUD layout is automatically detected, with fullscreen shown only in touch mode. See [UI](docs/EQUIPMENT_UI_0251.md) and [engine rules](docs/EQUIPMENT_LAYOUT_0251.md).
+
+### Alpha 0.25.2 · Linh thạch và chạy
+
+Linh thạch is a real inventory stack, 100 per cell and 5 g per stone, using the same balance as trading. Drop count is selected and confirmed against the actual stack. PC hold Shift with WASD to sprint on foot; Rust controls movement/collision/stamina and the client uses published sprint state for visual cadence. See [UI contract](docs/CURRENCY_SPRINT_UI_0252.md).

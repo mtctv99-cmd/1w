@@ -960,6 +960,7 @@ function drawMob(c, m, pose) {
         fill(c, x - 12, y - 32, (24 * m.hp) / m.max_hp, 1, "#d07a66");
     }
 }
+let playerWalkClock = 0;
 function drawChar(c, x, y, p, moving, strike, traversal) {
     delete cv.dataset.playerPostureAction;
     delete cv.dataset.playerPostureRow;
@@ -1040,7 +1041,7 @@ function drawChar(c, x, y, p, moving, strike, traversal) {
         else {
             const diagonal = isDiagonalFacing(p.facing) && !!images.diagonal && !!preset.art.diagonal;
             const face = diagonal ? p.facing : cardinalFacing(p.facing);
-            const row = playerRow(face), frame = appearanceWalk(preset, moving && !strike, now, diagonal);
+            const row = playerRow(face), frame = appearanceWalk(preset, moving && !strike, playerWalkClock, diagonal);
             const walkArt = diagonal ? images.diagonal.walk : images.walk;
             c.drawImage(walkArt, frame * 32, row * 40, 32, 40, xx - 16, yy - 38, 32, 40);
             cv.dataset.playerBodyAsset = diagonal ? preset.art.diagonal.walk : preset.art.walk;
@@ -1375,6 +1376,12 @@ function render(t) {
             shownY += dy * blend;
         }
         const moving = Math.hypot(shownX - prevX, shownY - prevY) > 0.12;
+        // Only the authoritative sprint state changes visual footfall cadence.
+        // Positions remain engine-published and interpolated at the original rate.
+        const sprinting = !!state.sprint?.active;
+        cv.dataset.sprintActive = String(sprinting);
+        if (moving)
+            playerWalkClock += Math.min(60, Math.max(0, frameMs)) * (sprinting ? state.sprint.speed_multiplier : 1);
         const facing = isPlayerFacing(state.player.facing) ? state.player.facing : "down";
         renderedStrike = swordStrikeClock.sample(state.effects, t, facing);
         renderedSwordArc = swordArcClock.sample(state.effects.filter(e => e.kind === "strike"), t, facing);
@@ -2625,7 +2632,7 @@ function updateWorldLabels() {
     $("zoneMini").title = world.name;
     mini.setAttribute("aria-label", `Địa đồ quanh nhân vật · ${world.name} · Mở đại bản đồ`);
     mini.title = `${world.name} · Bấm/M để mở đại bản đồ; ngoài vùng tải màu tối`;
-    document.title = `1W Alpha 0.25.1 · ${world.name}`;
+    document.title = `1W Alpha 0.25.2 · ${world.name}`;
     detectTouchControls();
 }
 function markConnected() {
@@ -2893,7 +2900,7 @@ function detectTouchControls() {
     if (changed && ready)
         cancelViewportInput();
     document.documentElement.dataset.control = mode;
-    cv.setAttribute("aria-label", `Game ${world?.name || "Nhân Giới"}, dùng ${mode === "touch" ? "joystick" : "WASD"} để di chuyển`);
+    cv.setAttribute("aria-label", `Game ${world?.name || "Nhân Giới"}, dùng ${mode === "touch" ? "joystick để di chuyển" : "WASD để di chuyển, giữ Shift để chạy"}`);
     syncControlPreferenceUi();
     if (changed && ready) {
         updateHotbar();
@@ -2969,22 +2976,23 @@ function setTouchAim(dx, dy) {
     }
 }
 const inputVector = () => {
+    const stopped = { dx: 0, dy: 0, sprint: false };
     if (worldMapDialog.open)
-        return { dx: 0, dy: 0 };
+        return stopped;
     const dx = (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0) + joystick.dx;
     const dy = (keys.has("s") ? 1 : 0) - (keys.has("w") ? 1 : 0) + joystick.dy;
     if (!state)
-        return { dx: 0, dy: 0 };
+        return stopped;
     const [x, y] = playerGlobal();
     if (!chunkReady(x, y))
-        return { dx: 0, dy: 0 };
+        return stopped;
     const n = Math.hypot(dx, dy);
     if (n > 0) {
         const tx = x + dx / n * 24, ty = y + dy / n * 24;
         if (stream.visible([tx, ty, tx + .01, ty + .01]).length && !chunkReady(tx, ty))
-            return { dx: 0, dy: 0 };
+            return stopped;
     }
-    return { dx, dy };
+    return { dx, dy, sprint: !!state.sprint && n > 0 && !panel && !touchMode() && keys.has("shift") && ["w", "a", "s", "d"].some(k => keys.has(k)) };
 };
 const dashGesture = new DashGesture();
 let dashInputEpoch = 0;
@@ -3202,8 +3210,8 @@ setInterval(() => {
     if (!ready || zoneLoading)
         return;
     const v = inputVector();
-    const k = `${v.dx},${v.dy}`;
-    if (k !== "0,0" || k !== prevVec || !inputBusy) {
+    const k = `${v.dx},${v.dy},${v.sprint}`;
+    if (k !== "0,0,false" || k !== prevVec || !inputBusy) {
         if (!inputBusy)
             void sendInput();
     }
@@ -3549,7 +3557,7 @@ function openMap(trigger) {
     inputQueued = false;
     worldMapDialog.showModal();
     // Queue a stop after any movement already sent to the real game engine.
-    void send({ type: "input", dx: 0, dy: 0 }, true);
+    void send({ type: "input", dx: 0, dy: 0, sprint: false }, true);
     setMapExpanded(true);
     $("worldMapClose").focus();
     // Reuse the same frame so zoom and selection survive closing/reopening.
@@ -3621,6 +3629,7 @@ let inventorySelected = "", inventorySignature = "", inventoryBusy = false, inve
 let inventoryDetailReturn = null;
 let inventoryDetailOwner = "bag", inventoryBagSelected = "";
 let gearSignature = "", gearWeaponPickerOpen = false, gearWeaponPickerSignature = "", gearShopOpen = false, gearShopSignature = "";
+let currencyDropKey = "", currencyDropArmed = "";
 let gearPickerSlot = "right_hand", inventoryDetailSlot = null;
 let inventoryPage = 0;
 const inventoryPageSize = 60;
@@ -3661,10 +3670,12 @@ function inventoryEntries() {
         return { key: `item:${id}`, id, kind: "item", category: info.category, name: info.name,
             description: info.description, icon: info.icon, quantity };
     });
-    // Wallet is authoritative currency, not a storage stack or physical unit.
-    const wallet = { key: "wallet:spirit_stone", id: "spirit_stone", kind: "currency", category: "currency", name: "Linh thạch",
-        description: "Linh thạch trong ví để giao dịch; không tính vào dung lượng vật trữ.", icon: "item-spirit_stone", quantity: p.spirit_stones };
-    return [wallet, ...weapons, ...items];
+    // One authoritative balance, projected into physical bag stacks by Rust.
+    // Never mint a parallel inventory entry or an auxiliary wallet tile.
+    const coins = state.storage?.slot_runs.find(r => r.item_id === "spirit_stone");
+    const currency = p.spirit_stones > 0 && coins ? [{ key: "item:spirit_stone", id: "spirit_stone", kind: "currency", category: "currency", name: "Linh thạch",
+            description: "Linh thạch dùng để giao dịch, tính ô và cân nặng hành trang.", icon: "item-spirit_stone", quantity: coins.quantity }] : [];
+    return [...currency, ...weapons, ...items];
 }
 function gearSlot(id) { return state.equipment?.slots.find(slot => slot.id === id); }
 function equippedGearSlot(entry) { return entry.instanceId ? state.equipment?.slots.find(slot => slot.instance_id === entry.instanceId) : undefined; }
@@ -3691,13 +3702,13 @@ function carryProjection() {
     for (const entry of entries) {
         if (equipmentEntry(entry) && !equippedEntry(entry))
             groups.push({ entry, count: 1 });
-        if (entry.kind === "item") {
+        if (entry.kind === "item" || entry.kind === "currency") {
             const run = runs.find(row => row.item_id === entry.id);
             if (run && run.occupied_slots > 0)
                 groups.push({ entry, count: run.occupied_slots, run });
         }
     }
-    const auxiliary = entries.filter(entry => entry.kind === "currency" || (entry.kind === "item" && !countedIds.has(entry.id)));
+    const auxiliary = entries.filter(entry => entry.kind === "item" && !countedIds.has(entry.id));
     const filtered = inventoryFilter !== "all" || !!inventoryQuery.trim();
     const occupied = groups.reduce((total, row) => total + row.count, 0);
     const total = filtered ? occupied : Math.max(st?.slot_capacity ?? 0, st?.used_slots ?? 0);
@@ -3743,7 +3754,7 @@ function inventoryButton(entry) {
     btn.type = "button";
     btn.className = "item bag-slot";
     btn.dataset.invKey = entry.key;
-    btn.title = entry.kind === "currency" ? "Linh thạch trong ví" : entry.name;
+    btn.title = entry.name;
     if (equipmentEntry(entry) && entry.rank !== undefined)
         btn.dataset.rank = String(entry.rank);
     const badge = document.createElement("em");
@@ -3761,7 +3772,7 @@ function inventoryButton(entry) {
         equipped.title = "Trang bị đang sử dụng";
         btn.append(equipped);
     }
-    btn.setAttribute("aria-label", `${entry.name}, ${equipmentEntry(entry) ? `phẩm ${entry.rank}` : entry.kind === "currency" ? `${entry.quantity} trong ví` : `${entry.quantity} vật phẩm`}`);
+    btn.setAttribute("aria-label", `${entry.name}, ${equipmentEntry(entry) ? `phẩm ${entry.rank}` : entry.kind === "currency" ? `${entry.quantity} linh thạch trong ô` : `${entry.quantity} vật phẩm`}`);
     btn.addEventListener("click", () => {
         openInventoryDetail(entry.key, btn);
     });
@@ -3889,8 +3900,11 @@ function openInventoryDetail(key, trigger = null, focusDetail = true, owner = "b
         inventoryDetailOwner = previousOwner;
         return;
     }
-    if (inventorySelected !== key || previousOwner !== owner || slot !== inventoryDetailSlot)
+    if (inventorySelected !== key || previousOwner !== owner || slot !== inventoryDetailSlot) {
         setText($("bagStatus"), "");
+        currencyDropKey = "";
+        currencyDropArmed = "";
+    }
     inventoryDetailSlot = slot;
     inventorySelected = key;
     if (owner === "bag")
@@ -3907,6 +3921,8 @@ function closeInventoryDetail(restore = true) {
     const key = inventorySelected, prior = inventoryDetailReturn;
     inventoryDetailOpen = false;
     inventoryDetailReturn = null;
+    currencyDropKey = "";
+    currencyDropArmed = "";
     if (detail)
         detail.hidden = true;
     syncGearInert();
@@ -3933,6 +3949,8 @@ function refreshInventoryDetails() {
     drop.hidden = true;
     drop.disabled = true;
     drop.title = "";
+    $("bagCoinDropRow").hidden = true;
+    $("bagCoinDropCancel").hidden = true;
     const why = groundActionBlock(state);
     const icon = $("bagDetailIcon");
     $("bagDetail").hidden = !entry || !inventoryDetailOpen;
@@ -3962,13 +3980,12 @@ function refreshInventoryDetails() {
     setText($("bagDetailQuantity"), entry.kind === "weapon"
         ? `Phẩm ${entry.rank} / 3 · Thuần thục ${state.player.weapon_xp?.[entry.id] || 0}`
         : entry.kind === "gear" ? `Phẩm ${entry.rank ?? 1}${equippedGearSlot(entry) ? ` · ${equippedGearSlot(entry)?.label}` : " · Chưa trang bị"}`
-            : entry.kind === "currency" ? `Trong ví: ${entry.quantity} linh thạch` : entry.stackLimit ? `Ô này: ${entry.quantity}/${entry.stackLimit} · Tổng: ${entry.totalQuantity}` : `Số lượng: ${entry.quantity}`);
+            : entry.stackLimit ? `Ô này: ${entry.quantity}/${entry.stackLimit} · Tổng: ${entry.totalQuantity}` : `Số lượng: ${entry.quantity}`);
     setText($("bagDetailDescription"), entry.description);
     const definition = state.item_catalog?.find(d => d.id === entry.id);
     const grams = entry.unitWeightGrams ?? definition?.weight_grams;
-    setText($("bagDetailWeight"), entry.kind === "currency" ? "Ngoài hành trang · không tính ô hoặc cân nặng" :
-        grams !== undefined ? `${grams} g / món${entry.stackLimit ? ` · Tối đa ${entry.stackLimit}/ô` : ""}${equippedEntry(entry) ? " · Đang trang bị, chỉ tính cân nặng" : ""}` :
-            "Vật phẩm riêng · không thuộc ô chứa thông thường");
+    setText($("bagDetailWeight"), grams !== undefined ? `${grams} g / món${entry.stackLimit ? ` · Tối đa ${entry.stackLimit}/ô` : ""}${equippedEntry(entry) ? " · Đang trang bị, chỉ tính cân nặng" : ""}` :
+        "Vật phẩm riêng · không thuộc ô chứa thông thường");
     if (equipmentEntry(entry) && state.equipment) {
         const slots = compatibleGearSlots(entry), current = equippedGearSlot(entry);
         let chosen = slots.find(slot => slot.id === inventoryDetailSlot);
@@ -4041,7 +4058,30 @@ function refreshInventoryDetails() {
         drop.title = why;
         setText(drop, "Bỏ 1 xuống đất");
     }
-    setText($("bagActionHint"), entry.kind === "currency" ? "" : why || (!action.hidden && action.disabled ? action.title : ""));
+    if (entry.kind === "currency" && entry.stackLimit && catalogInfo(entry.id).canDrop && entry.quantity > 0) {
+        const input = $("bagCoinDropQuantity");
+        if (currencyDropKey !== entry.key) {
+            currencyDropKey = entry.key;
+            currencyDropArmed = "";
+            input.value = "1";
+        }
+        input.max = String(entry.quantity);
+        input.disabled = inventoryBusy || !!why;
+        const quantity = Number(input.value), valid = Number.isSafeInteger(quantity) && quantity >= 1 && quantity <= entry.quantity;
+        const token = entry.key + ":" + quantity + ":" + entry.quantity + ":" + entry.totalQuantity;
+        if (currencyDropArmed !== token || why || !valid)
+            currencyDropArmed = "";
+        const armed = !!currencyDropArmed;
+        $("bagCoinDropRow").hidden = false;
+        $("bagCoinDropCancel").hidden = !armed;
+        drop.hidden = false;
+        drop.disabled = inventoryBusy || !!why || !valid;
+        drop.title = why || (!valid ? "Chọn số lượng hợp lệ trong ô." : "");
+        setText(drop, armed ? `Xác nhận bỏ ${quantity}` : "Bỏ linh thạch");
+        setText($("bagActionHint"), armed ? `Bỏ ${quantity} linh thạch xuống đất?` : why || (!valid ? "Số lượng phải nằm trong ô hiện tại." : ""));
+    }
+    else
+        setText($("bagActionHint"), why || (!action.hidden && action.disabled ? action.title : ""));
     positionInventoryDetail();
 }
 function refreshInventory(force = false) {
@@ -4620,7 +4660,7 @@ function initSharedGear() {
     <section id="bagDetail" class="bag-detail bag-floating-detail" role="dialog" aria-labelledby="bagDetailName" hidden>
       <div class="bag-detail-head"><canvas id="bagDetailIcon" width="96" height="96" aria-hidden="true"></canvas>
       <div><h3 id="bagDetailName"></h3><small id="bagDetailQuantity"></small></div><button id="bagDetailClose" type="button" aria-label="Đóng chi tiết">×</button></div>
-      <p id="bagDetailDescription"></p><small id="bagDetailWeight"></small><label id="bagEquipSlotRow" hidden>Ô trang bị <select id="bagEquipSlot" aria-label="Ô trang bị tương thích"></select></label><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button><button type="button" id="bagChooseOtherGear" hidden>Chọn món khác</button></div>
+      <p id="bagDetailDescription"></p><small id="bagDetailWeight"></small><label id="bagEquipSlotRow" hidden>Ô trang bị <select id="bagEquipSlot" aria-label="Ô trang bị tương thích"></select></label><label id="bagCoinDropRow" hidden>Số lượng bỏ <input id="bagCoinDropQuantity" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="Số linh thạch bỏ xuống đất"></label><div class="bag-actions"><button type="button" id="bagAction" hidden></button><button type="button" id="bagDrop" hidden></button><button type="button" id="bagCoinDropCancel" hidden>Giữ lại</button><button type="button" id="bagChooseOtherGear" hidden>Chọn món khác</button></div>
       <small id="bagActionHint"></small>
     <p id="bagStatus" role="status" aria-live="polite"></p></section>
 
@@ -4728,6 +4768,8 @@ function initSharedGear() {
             }
         }
     });
+    $("bagCoinDropQuantity").oninput = () => { currencyDropArmed = ""; refreshInventoryDetails(); };
+    $("bagCoinDropCancel").onclick = () => { currencyDropArmed = ""; refreshInventoryDetails(); $("bagDrop").focus({ preventScroll: true }); };
     $("bagDrop").onclick = async () => {
         if (inventoryBusy || groundActionBlock(state) || !detailAllowed() || !inventoryDetailOpen)
             return;
@@ -4739,6 +4781,19 @@ function initSharedGear() {
             if (!entry.instanceId || entry.instanceId === "equipment:starter-sword" || equippedEntry(entry))
                 return;
             cmd = { type: "drop_equipment", instance_id: entry.instanceId };
+        }
+        else if (entry.kind === "currency") {
+            const quantity = Number($("bagCoinDropQuantity").value);
+            if (!catalogInfo(entry.id).canDrop || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > entry.quantity)
+                return;
+            const token = entry.key + ":" + quantity + ":" + entry.quantity + ":" + entry.totalQuantity;
+            if (currencyDropArmed !== token) {
+                currencyDropArmed = token;
+                refreshInventoryDetails();
+                return;
+            }
+            currencyDropArmed = "";
+            cmd = { type: "drop_item", item_id: entry.id, quantity };
         }
         else if (entry.kind === "item") {
             if (!catalogInfo(entry.id).canDrop || entry.quantity < 1)
@@ -4781,7 +4836,7 @@ function initInventory() {
         </div>
         <button id="bagReset" type="button" hidden>Xóa lọc · Xem tất cả</button>
       </div>
-      <div id="inventoryAuxiliaryWrap" hidden><small>Ví / vật phẩm riêng · ngoài ô</small><div id="inventoryAuxiliary" class="inventory-grid" role="group" aria-label="Ví và vật phẩm riêng ngoài ô"></div></div>
+      <div id="inventoryAuxiliaryWrap" hidden><small>Vật phẩm riêng · ngoài ô</small><div id="inventoryAuxiliary" class="inventory-grid" role="group" aria-label="Vật phẩm riêng ngoài ô"></div></div>
       <div id="inventoryGrid" class="inventory-grid" role="group" aria-label="Ô hành trang vật lý"></div>
       <div id="bagPagination" class="bag-pagination" hidden><button id="bagPrevPage" type="button" aria-label="Trang trước">‹</button><small id="bagPageLabel"></small><button id="bagNextPage" type="button" aria-label="Trang sau">›</button></div>
     </section>
@@ -5737,7 +5792,7 @@ function initGuide() {
     <div id="guideControls" hidden>
       <div class="section">
         <h3>Máy tính</h3>
-        <p>WASD: di chuyển · Chuột trái: đánh thường · Chuột phải/Q/E/R/X: chiêu đã học · Space: lướt ngay · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
+        <p>WASD: di chuyển · Giữ Shift + WASD: chạy (tốn thể lực) · Chuột trái: đánh thường · Chuột phải/Q/E/R/X: chiêu đã học · Space: lướt ngay · V: ngự/xuống · F: thao tác gần · T: vận công · 1: dùng Hồi Xuân Đan.</p>
         <p>Space bấm xuống lướt ngay một lần theo WASD hoặc hướng đang nhìn; không cần nhả phím, giữ không tự lướt lại. Nút Lướt cảm ứng vẫn dùng chạm/giữ/chạm hai lần. B: Hành trang · C: Tu luyện · K: Kỹ năng · J: Nghề nghiệp · M: Đại bản đồ · H: Điều khiển · L: Nhật ký.</p>
       </div>
       <div class="section">
@@ -6068,7 +6123,7 @@ function openPanel(which, options = {}) {
         keys.clear();
         resetJoystick(undefined, false);
         inputQueued = false;
-        void send({ type: "input", dx: 0, dy: 0 }, true);
+        void send({ type: "input", dx: 0, dy: 0, sprint: false }, true);
     }
     if (options.trigger) {
         panelReturnFocus = options.trigger;
@@ -6266,6 +6321,13 @@ window.addEventListener("keydown", (e) => {
         "escape",
     ].includes(k))
         e.preventDefault();
+    if (k === "shift") {
+        if (!panel && !touchMode() && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat && !keys.has("shift")) {
+            keys.add("shift");
+            void sendInput();
+        }
+        return;
+    }
     if (["w", "a", "s", "d"].includes(k)) {
         const had = keys.has(k);
         if (e.repeat && !had)
@@ -6346,6 +6408,8 @@ window.addEventListener("keyup", (e) => {
         if (chosen.owner === state.world_id && !worldMapDialog.open && !zoneLoading)
             useSkill(chosen.slot, aimedPointer());
     }
+    if (k === "shift" && e.shiftKey)
+        return; // the other physical Shift is still down
     if (keys.delete(k))
         void sendInput();
 });
@@ -6599,7 +6663,7 @@ function cancelViewportInput() {
     for (const contact of quickContacts)
         contact.cancel();
     mouseKnown = false;
-    const moving = keys.size > 0 || joystick.pointer !== null || !!joystick.dx || !!joystick.dy;
+    const moving = keys.size > 0 || joystick.pointer !== null || !!joystick.dx || !!joystick.dy || !!state?.sprint?.active;
     keys.clear();
     resetJoystick(undefined, moving);
 }

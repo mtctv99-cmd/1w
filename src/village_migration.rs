@@ -190,7 +190,7 @@ mod tests {
  fn deliberate_blocker_unit_test_transaction_and_drop_marker(){
    // Unit-only perturbed copy of real old geometry; this is not a claim about
    // production 0.19 art/layout. Actual candidate fixtures run separately.
-   let mut g=Game::new(World::load(),None);g.command(Command::Input{dx:1.,dy:0.}).unwrap();for _ in 0..4{g.tick(0.1);}g.command(Command::Input{dx:0.,dy:0.}).unwrap();
+   let mut g=Game::new(World::load(),None);g.command(Command::Input{dx:1.,dy:0.,sprint:false}).unwrap();for _ in 0..4{g.tick(0.1);}g.command(Command::Input{dx:0.,dy:0.,sprint:false}).unwrap();
    g.command(Command::DropItem{item_id:"spirit_stone".into(),quantity:1}).unwrap();g.command(Command::DropStorage).unwrap();let mut before=g.save_data();before.village_layout_revision=0;before.npc_save=Default::default();let old=[before.player.x,before.player.y];assert!(dist2(old,[519.,359.])>200.);
    let legacy=LegacyLayout::load();let mut worlds=g.worlds.clone();for(id,scene)in &legacy.scenes{worlds.insert(id.clone(),scene.world.clone());}let w=worlds.get_mut(TOWN_ID).unwrap();w.props.push(crate::domain::Decor{id:"unit-only-added-boundary".into(),kind:"rock".into(),x:old[0],y:old[1],radius:12.,art_width:None,art_offset_y:None,block_size:None});assert!(w.blocked(old[0],old[1]));
    let legacy=LegacyLayout::load();let mut save=before.clone();let report=migrate(&mut save,&worlds,&legacy).unwrap();assert!(report.moved.iter().any(|m|m.kind=="player"));assert_eq!(report.moved.iter().filter(|m|m.kind=="ground").count(),2);same_nonspatial(&before,&save);assert_eq!(save.world_id,TOWN_ID);
