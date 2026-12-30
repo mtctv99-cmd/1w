@@ -20,18 +20,25 @@ try{
   await p.locator("#avatarBtn").click();await p.locator("#inventoryBtn").click();
   const panel=await box("#panel"),toggle=p.locator("#bagGearToggle"),details=p.locator("#bagCharacterDetails");
   assert.equal(await toggle.getAttribute("aria-expanded"),"false","default collapsed");
-  assert.equal(await toggle.getAttribute("aria-controls"),"bagCharacterDetails");
+  assert.equal(await toggle.getAttribute("aria-controls"),"characterGearDrawer");
   assert.equal(await details.isVisible(),false);
   const [,,w,h]=await box("#bagGearToggle");
-  assert(w>=(touch?44:26)&&h>=90,"slim vertical desktop rail and 44px touch target");
-  const row=await box(".bag-equipped-row");
-  assert(row[3]>=90&&row[2]<=(touch?44:32),"collapsed vertical rail remains compact");
+  assert(w>=(touch?44:26)&&h>=44,"slim global handle with touch target");
+  const overlap=(a,b)=>a[0]<b[0]+b[2]-.5&&a[0]+a[2]>b[0]+.5&&a[1]<b[1]+b[3]-.5&&a[1]+a[3]>b[1]+.5;
+  const handle=await box("#bagGearToggle"),tabRail=await box("#characterTabs");
+  assert(!overlap(handle,await box("#panelBody")),"handle never covers body controls");
+  assert(!overlap(handle,tabRail)&&!overlap(handle,await box("#closePanel")),"handle does not cover tabs or close");
+  if(touch)for(const el of await p.locator("#characterTabs button").all()){
+    const r=await el.boundingBox();assert(r&&r.width>=43.5&&r.height>=44,"all five tab touch targets retained");
+  }
+  assert.equal(await p.locator("#panelBody #bagCharacterDetails").count(),0,"gear never occupies bag body");
   await p.locator("#bagFilters").selectOption("consumable");
   const slots=p.locator("#inventoryGrid .bag-slot");
   const count=await slots.count();assert(count>=1,"real owned starter pill");
   await slots.first().click();
   const selection=await p.locator("#bagDetailName").textContent();
   await p.locator("#bagDetailClose").click();
+  const gridBefore=await box("#inventoryGrid");
   const storage=await p.locator("#storageManage").getAttribute("aria-expanded");
   await toggle.click();
   assert.equal(await toggle.getAttribute("aria-expanded"),"true");
@@ -54,7 +61,8 @@ try{
   assert((await p.locator("#bagCharacterOutfit").textContent()).trim(),"actual cosmetic outfit displayed");
   assert.equal(await p.locator("#storageManage").getAttribute("aria-expanded"),storage,"toggle leaves storage alone");
   assert.equal(await p.locator("#bagDetail").isVisible(),false,"toggle does not open item actions");
-  assert.equal(await toggle.evaluate(el=>el===document.activeElement),true,"toggle focus retained");
+  assert.equal(await p.locator("#gearDrawerClose").evaluate(el=>el===document.activeElement),true,"drawer close receives focus");
+  assert.deepEqual(await box("#inventoryGrid"),gridBefore,"gear never narrows grid");
   assert.deepEqual(await box("#game"),canvas);
   assert.deepEqual(await box("#panel"),panel);
   assert(await details.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"expanded character has no horizontal overflow");
@@ -91,15 +99,16 @@ try{
    }
    await p.locator("#bagDetailClose").click();
   }
-  await p.locator("#skillBtn").click();await p.locator("#inventoryBtn").click();
+  const drawer=await box("#characterGearDrawer");
+  for(const tab of ["#skillBtn","#cultBtn","#craftBtn","#settingsBtn","#inventoryBtn"]){await p.locator(tab).click();assert(await details.isVisible());assert.deepEqual(await box("#characterGearDrawer"),drawer);assert.deepEqual(await box("#panel"),panel);}
   assert.equal(await toggle.getAttribute("aria-expanded"),"true","retained across tabs this session");
-  await toggle.click();
+  await p.locator("#gearDrawerClose").click();
   assert.equal(await toggle.getAttribute("aria-expanded"),"false");
   assert.equal(await details.isVisible(),false);
   assert.equal(await toggle.evaluate(el=>el===document.activeElement),true);
   assert.deepEqual(await box("#game"),canvas);
   assert.deepEqual(await box("#panel"),panel);
-  assert((await box(".bag-equipped-row"))[2]<=(touch?44:32),"collapsed restores compact rail");
+  assert((await box("#bagGearToggle"))[2]<=(touch?44:34),"collapsed restores global compact handle");
   assert.deepEqual(errors,[]);
   await ctx.close();console.log("PASS actual inventory equipment disclosure",width,height,touch?"touch":"keyboard");
  }

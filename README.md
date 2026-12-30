@@ -178,3 +178,6 @@ The inventory gear rail now shows the real character sprite and three implemente
 
 ### Alpha 0.24.2 — Distinct PC and touch HUD
 PC uses a compact key-labelled dock and desktop vitals/minimap; touch keeps joystick and four arc slots. Actual capabilities and real input select Auto; Cài đặt offers a persistent explicit PC/Cảm ứng override. See [desktop layout contract](docs/DESKTOP_LAYOUT_0242.md).
+
+### Alpha 0.24.3 — Shared character and equipment drawer
+The independent character/equipment window opens beside the same avatar panel from all five tabs. On narrow screens it overlays the body without resizing the chosen tab. Actual gear management stays available on every tab, and inventory retains its full width. See [shared drawer contract](docs/SHARED_GEAR_0243.md).

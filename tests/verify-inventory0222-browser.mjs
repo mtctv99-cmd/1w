@@ -27,11 +27,11 @@ try {
     assert(await wallet.isVisible(),"actual wallet tile");
     const live=await p.evaluate(async()=>await (await fetch("/api/state")).json());
     assert.equal(await wallet.locator("em").innerText(),String(live.player.spirit_stones));
-    const equipment=await rect(".bag-equipped"),grid=await rect("#inventoryGrid");
-    assert(equipment[0]+equipment[2]<=grid[0],"gear disclosure is vertically left of grid");
+    const grid=await rect("#inventoryGrid"),items=await rect(".bag-items");
+    assert(await p.locator("#bagGearToggle").isVisible());assert.equal(await p.locator("#panelBody #characterGearDrawer").count(),0,"separate gear never takes grid space");
     assert.equal(await p.locator("#bagCapacityMini").count(),0,"duplicate capacity mini removed");
     const footer=await rect("#bagCapacityFooter"),workspace=await rect("#bagWorkspace");
-    assert(footer[1]>=workspace[1]+workspace[3]-1,"capacity below both scroll columns");
+    assert(footer[1]>=workspace[1]+workspace[3]-1,"capacity below the independent item scroller");
     const bodyRect=await rect("#panelBody");
     assert(footer[1]+footer[3]<=bodyRect[1]+bodyRect[3]+1,"footer entirely inside panel body");
     assert(await p.locator("#panelBody").evaluate(el=>el.scrollHeight<=el.clientHeight+1),"body remains bounded");
@@ -87,8 +87,11 @@ try {
     await p.locator("#bagGearToggle").click();
     assert.deepEqual(await rect("#bagCapacityFooter"),footer,"footer stays fixed on gear expand");
     assert(await p.locator("#panelBody").evaluate(el=>el.scrollHeight<=el.clientHeight+1),"expanded body remains bounded");
-    const expandedGear=await rect(".bag-equipped"),expandedItems=await rect(".bag-items");
-    assert(expandedGear[2]>equipment[2]&&expandedGear[0]+expandedGear[2]<=expandedItems[0],"expanded gear left of item column");
+    const expandedGear=await rect("#characterGearDrawer"),expandedItems=await rect(".bag-items");
+    assert.deepEqual(expandedItems,items,"expanded gear does not squeeze the item column");
+    assert.deepEqual(await rect("#inventoryGrid"),grid,"drawer does not change grid geometry");
+    if(await p.locator("#characterGearDrawer").getAttribute("data-dock")==="left")assert(Math.abs(expandedGear[0]+expandedGear[2]-panel[0])<=1,"side drawer flush to left");
+    else assert(await p.locator("#panelBody").evaluate(el=>el.inert),"narrow overlay preserves inactive underlying body");
     const equipped=p.locator("#equippedSlot");
     if(await equipped.isVisible()){
       const name=await p.locator("#equippedName").innerText();
@@ -115,7 +118,7 @@ try {
       await p.locator("#storageCancel").click();
       assert.equal(await p.locator("#storageWarning").isVisible(),false,"cancel does not drop storage");
     }
-    await p.locator("#bagGearToggle").click();
+    await p.locator("#gearDrawerClose").click();
     await list.first().click();
     assert(await p.locator("#bagDetail").isVisible(),"item detail opens immediately");
     assert((await p.locator("#bagDetailName").innerText()).trim());
@@ -129,7 +132,7 @@ try {
     assert.equal(await list.count(),count);
     await wallet.click();
     await p.locator("#skillBtn").click();
-    assert.equal(await p.locator("#bagDetail").count(),0,"tab switch disposes detail");
+    assert.equal(await p.locator("#bagDetail").count(),1,"one reusable detail");assert.equal(await p.locator("#bagDetail").isVisible(),false,"tab switch hides bag-owned detail");
     await p.locator("#inventoryBtn").click();
     await p.locator("#bagFilters").selectOption("material");
     await p.locator("#skillBtn").click();await p.locator("#inventoryBtn").click();

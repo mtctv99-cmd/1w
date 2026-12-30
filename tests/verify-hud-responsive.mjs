@@ -95,6 +95,7 @@ try {
         await equipped.click();assert(await p.locator('#bagDetail').isVisible(),'equipped detail opens again after explicit close');
         await p.locator('#bagDetailClose').click();
       }
+      await p.locator('#gearDrawerClose').click();
       const first=p.locator('#inventoryGrid .bag-slot').first();assert(await first.isVisible());
       await first.click();assert(await p.locator('#bagDetail').isVisible(),'selection opens separate detail immediately');assert((await p.locator('#bagDetailName').innerText()).trim());
       await p.locator('#bagDetailClose').click();assert.equal(await p.locator('#bagDetail').isVisible(),false);

@@ -44,7 +44,7 @@ with sync_playwright() as pw:
             for e in p.locator("[data-empty-arc]:visible").all(): assert e.is_disabled()
         game=rect(p,"#game");open_skill(p);outer=rect(p,"#panel")
         assert row_ids(p)==["strike","dodge"],row_ids(p)
-        assert p.locator("#skillModeLoadout,#skillModeMount,#mobileLoadout,#traversalOptions,[data-learn]").count()==0
+        assert p.locator("#skillModeLoadout,#skillModeMount,#mobileLoadout,#panelBody #traversalOptions,[data-learn]").count()==0
         assert p.locator("#skill-name-strike").inner_text()=="Đánh thường"
         assert p.locator("#skill-name-dodge").inner_text()=="Lướt"
         assert p.locator("#skill-row-progress-strike").evaluate("e=>[e.value,e.max]")==[0,20]
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
         for e in p.locator("#traversalOptions .mount-option button:visible").all():
             if touch: assert e.bounding_box()["height"]>=44
         assert not errors,errors;c.close()
-        print("PASS fresh two actions, no tabs, real mount inventory, fixed geometry",w,h,touch,flush=True)
+        print("PASS fresh two actions, no tabs, real global mount drawer, fixed geometry",w,h,touch,flush=True)
     c,p,errors=initial(b,1358,860,False,"trained")
     open_skill(p);tech=next(t for t in state(p)["techniques"] if t["id"]=="weapon:sword:strike")
     assert tech["mastery_rank"]==2

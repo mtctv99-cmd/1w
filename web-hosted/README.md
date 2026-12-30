@@ -56,3 +56,5 @@ Alpha 0.24 introduces real skill mentorship, skill learning revision 1 and exact
 Alpha 0.24.1 changes only gear presentation. Use the exact signed Alpha 0.24 engine WASM and local-engine bridge (including skill migration backup); do not copy an older preview bridge or QA fixture directories. The hosted game/style/title may use the 0.24.1 cache token.
 
 Alpha 0.24.2 changes only desktop/touch layout and UI preference. Reuse exact signed Alpha 0.24.1 engine/bridge (all save migrations unchanged), replacing only game.js/style.css/index.html with cache tag 0.24.2. See docs/DESKTOP_LAYOUT_0242.md.
+
+Alpha 0.24.3 moves the actual character/equipment interface into a single global side drawer shared across avatar tabs. Reuse the exact signed Alpha 0.24.2 engine/bridge and 508-file base, replacing only game.js/style.css/index.html with client cache tag 0.24.3. See docs/SHARED_GEAR_0243.md.
