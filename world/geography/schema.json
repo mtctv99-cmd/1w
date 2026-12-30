@@ -1,0 +1,738 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:1w:macro-geography:1",
+  "title": "1W canonical macro geography layer bundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "layer_revision",
+    "realm_id",
+    "authority_scope",
+    "source_sha256",
+    "coordinate_system",
+    "macro_to_gameplay_scale",
+    "vertical_datum",
+    "status_definitions",
+    "geography",
+    "topography",
+    "hydrology",
+    "transport",
+    "vegetation",
+    "habitat_resources",
+    "hierarchy",
+    "local_detail",
+    "lod_contract"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "layer_revision": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "realm_id": {
+      "const": "nhan_gioi"
+    },
+    "authority_scope": {
+      "const": "canonical_references_and_topology_only_not_a_survey_or_playable_map"
+    },
+    "source_sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": [
+        "origin",
+        "x_east",
+        "y_south",
+        "bounds",
+        "overview_unit"
+      ],
+      "properties": {
+        "origin": {
+          "const": "northwest"
+        },
+        "x_east": {
+          "const": true
+        },
+        "y_south": {
+          "const": true
+        },
+        "bounds": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "macro_to_gameplay_scale": {
+      "type": "null"
+    },
+    "vertical_datum": {
+      "type": "null"
+    },
+    "status_definitions": {
+      "type": "object"
+    },
+    "geography": {
+      "type": "object",
+      "required": [
+        "continent",
+        "islands",
+        "regions",
+        "locations",
+        "spawn"
+      ]
+    },
+    "topography": {
+      "type": "object",
+      "required": [
+        "status",
+        "ridges",
+        "vertical_unit",
+        "elevation_raster",
+        "contours",
+        "slope_raster",
+        "survey_cells"
+      ],
+      "properties": {
+        "status": {
+          "const": "canonical_geometry"
+        },
+        "ridges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ridge"
+          }
+        },
+        "vertical_unit": {
+          "type": "null"
+        },
+        "elevation_raster": {
+          "type": "null"
+        },
+        "contours": {
+          "$ref": "#/$defs/empty"
+        },
+        "slope_raster": {
+          "type": "null"
+        },
+        "survey_cells": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    "hydrology": {
+      "type": "object",
+      "required": [
+        "status",
+        "rivers",
+        "confluences",
+        "basins",
+        "lakes",
+        "floodplains",
+        "flow_grade_status"
+      ],
+      "properties": {
+        "status": {
+          "const": "derived_topology"
+        },
+        "rivers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/river"
+          }
+        },
+        "confluences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "upstream",
+              "downstream",
+              "position",
+              "downstream_vertex"
+            ],
+            "properties": {
+              "position": {
+                "$ref": "#/$defs/point"
+              }
+            }
+          }
+        },
+        "basins": {
+          "$ref": "#/$defs/empty"
+        },
+        "lakes": {
+          "$ref": "#/$defs/empty"
+        },
+        "floodplains": {
+          "$ref": "#/$defs/empty"
+        },
+        "flow_grade_status": {
+          "const": "unknown_without_elevation"
+        }
+      }
+    },
+    "transport": {
+      "type": "object",
+      "required": [
+        "status",
+        "routes",
+        "graph",
+        "connected_route_nodes",
+        "landmarks_without_route",
+        "surveyed_roads",
+        "macro_bridges",
+        "macro_passes",
+        "macro_ferries",
+        "survey_queue"
+      ],
+      "properties": {
+        "status": {
+          "const": "planned_corridor"
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/route"
+          }
+        },
+        "graph": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "connected_route_nodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "landmarks_without_route": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "surveyed_roads": {
+          "$ref": "#/$defs/empty"
+        },
+        "macro_bridges": {
+          "$ref": "#/$defs/empty"
+        },
+        "macro_passes": {
+          "$ref": "#/$defs/empty"
+        },
+        "macro_ferries": {
+          "$ref": "#/$defs/empty"
+        },
+        "survey_queue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "ordered_landmark_ids",
+              "direction",
+              "source_leg_ids",
+              "review_crossings",
+              "requirements",
+              "surveyed_centerline",
+              "macro_footprint",
+              "playable"
+            ],
+            "properties": {
+              "status": {
+                "const": "planned_unsurveyed"
+              },
+              "surveyed_centerline": {
+                "type": "null"
+              },
+              "macro_footprint": {
+                "type": "null"
+              },
+              "playable": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "vegetation": {
+      "type": "object",
+      "required": [
+        "status",
+        "regions",
+        "unassigned_islands",
+        "surveyed_cover_patches",
+        "species_map"
+      ],
+      "properties": {
+        "status": {
+          "const": "concept_theme"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "region_id",
+              "source_description",
+              "surface_domain",
+              "biome_theme_tags",
+              "coverage_polygon",
+              "canopy_density",
+              "clip_terrestrial_layers_to_canonical_land"
+            ],
+            "properties": {
+              "surface_domain": {
+                "enum": [
+                  "terrestrial",
+                  "mixed_marine"
+                ]
+              },
+              "coverage_polygon": {
+                "type": "null"
+              },
+              "canopy_density": {
+                "type": "null"
+              },
+              "clip_terrestrial_layers_to_canonical_land": {
+                "const": true
+              }
+            }
+          }
+        },
+        "surveyed_cover_patches": {
+          "$ref": "#/$defs/empty"
+        },
+        "species_map": {
+          "type": "null"
+        }
+      }
+    },
+    "habitat_resources": {
+      "type": "object",
+      "required": [
+        "status",
+        "region_theme_tags",
+        "surveyed_habitats",
+        "surveyed_deposits"
+      ],
+      "properties": {
+        "status": {
+          "const": "concept_theme"
+        },
+        "region_theme_tags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "region_id",
+              "source_description",
+              "theme_tags",
+              "resource_deposit_geometry",
+              "habitat_geometry",
+              "spawn_distribution"
+            ],
+            "properties": {
+              "resource_deposit_geometry": {
+                "type": "null"
+              },
+              "habitat_geometry": {
+                "type": "null"
+              },
+              "spawn_distribution": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        "surveyed_habitats": {
+          "$ref": "#/$defs/empty"
+        },
+        "surveyed_deposits": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    "hierarchy": {
+      "type": "object",
+      "required": [
+        "canonical_spawn_path",
+        "provisional_countries",
+        "catalog_locations",
+        "outdoor_zone_ids",
+        "interior_zone_ids",
+        "private_spaces_are_macro_markers"
+      ],
+      "properties": {
+        "private_spaces_are_macro_markers": {
+          "const": false
+        }
+      }
+    },
+    "local_detail": {
+      "type": "object",
+      "required": [
+        "status",
+        "zones",
+        "exterior_walk_links",
+        "unmapped_local_footprints_remain_null",
+        "seam_audit"
+      ],
+      "properties": {
+        "status": {
+          "const": "actual_local_geometry"
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "zone_id",
+              "status",
+              "source",
+              "macro_anchor",
+              "macro_footprint",
+              "macro_units_per_local_px",
+              "local_bounds_px",
+              "tile_px",
+              "topography",
+              "hydrology",
+              "transport",
+              "vegetation",
+              "habitats_resources"
+            ],
+            "properties": {
+              "status": {
+                "const": "actual_local_geometry"
+              },
+              "macro_anchor": {
+                "$ref": "#/$defs/point"
+              },
+              "macro_footprint": {
+                "type": "null"
+              },
+              "macro_units_per_local_px": {
+                "type": "null"
+              },
+              "local_bounds_px": {
+                "$ref": "#/$defs/rect"
+              },
+              "tile_px": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "unmapped_local_footprints_remain_null": {
+          "const": true
+        },
+        "seam_audit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "link_id",
+              "global_seam_x",
+              "global_corridor_y",
+              "sides",
+              "grade_profile",
+              "status"
+            ],
+            "properties": {
+              "grade_profile": {
+                "type": "null"
+              },
+              "status": {
+                "const": "actual_local_geometry"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lod_contract": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "scope",
+          "features",
+          "render_policy"
+        ],
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "render_policy": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "rect": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "line": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 2
+    },
+    "empty": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "surface": {
+      "enum": [
+        "land",
+        "shore",
+        "sea"
+      ]
+    },
+    "ridge": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "points",
+        "relative_profile_index",
+        "height_semantics",
+        "elevation_samples",
+        "passes"
+      ],
+      "properties": {
+        "points": {
+          "$ref": "#/$defs/line"
+        },
+        "relative_profile_index": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height_semantics": {
+          "const": "dimensionless_visual_index_not_meters"
+        },
+        "elevation_samples": {
+          "$ref": "#/$defs/empty"
+        },
+        "passes": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    "river": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "status",
+        "points",
+        "order_basis",
+        "head_class",
+        "end_class",
+        "ordered_surface_spans",
+        "receiver",
+        "nearby_ridge_evidence",
+        "basin_polygon",
+        "source_elevation",
+        "mouth_elevation",
+        "discharge",
+        "width_macro",
+        "flow_grade_verified"
+      ],
+      "properties": {
+        "status": {
+          "const": "canonical_centerline"
+        },
+        "points": {
+          "$ref": "#/$defs/line"
+        },
+        "head_class": {
+          "$ref": "#/$defs/surface"
+        },
+        "end_class": {
+          "$ref": "#/$defs/surface"
+        },
+        "ordered_surface_spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/surface"
+          }
+        },
+        "receiver": {
+          "type": "object",
+          "required": [
+            "kind",
+            "river_id",
+            "point"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "river",
+                "marine_unassigned",
+                "unresolved"
+              ]
+            },
+            "river_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "point": {
+              "$ref": "#/$defs/point"
+            }
+          }
+        },
+        "basin_polygon": {
+          "type": "null"
+        },
+        "source_elevation": {
+          "type": "null"
+        },
+        "mouth_elevation": {
+          "type": "null"
+        },
+        "discharge": {
+          "type": "null"
+        },
+        "width_macro": {
+          "type": "null"
+        },
+        "flow_grade_verified": {
+          "const": false
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "waypoint_ids",
+        "surveyed_centerline",
+        "playable",
+        "legs"
+      ],
+      "properties": {
+        "status": {
+          "const": "planned_corridor"
+        },
+        "waypoint_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "surveyed_centerline": {
+          "type": "null"
+        },
+        "playable": {
+          "const": false
+        },
+        "legs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from_location",
+              "to_location",
+              "chord_only",
+              "surface_spans",
+              "travel_mode_hint",
+              "river_intersections",
+              "ridge_intersections",
+              "shore_intersections",
+              "bridge_ids",
+              "pass_ids",
+              "survey_status",
+              "playable"
+            ],
+            "properties": {
+              "chord_only": {
+                "$ref": "#/$defs/line",
+                "maxItems": 2
+              },
+              "surface_spans": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/surface"
+                }
+              },
+              "travel_mode_hint": {
+                "enum": [
+                  "marine_or_mixed_unresolved",
+                  "overland_unresolved"
+                ]
+              },
+              "bridge_ids": {
+                "$ref": "#/$defs/empty"
+              },
+              "pass_ids": {
+                "$ref": "#/$defs/empty"
+              },
+              "survey_status": {
+                "const": "unsurveyed"
+              },
+              "playable": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

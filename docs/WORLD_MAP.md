@@ -32,3 +32,7 @@ Trung Châu → Đại Chu Quốc → Vân Lạc Thành → Thanh Hà Trấn →
 - `thanh_khe_thon` (6300,4100), 1024×704: khu bắt đầu như trước.
 - `thanh_khe_ngoai_vuc` (6360,4100), 1280×832: ngoại vi cùng địa lý Thanh Khê, phía đông làng; không dịch chuyển mốc cũ hay thêm quốc gia mới.
 - Cổng Đông (1004,281) tại thôn đến (72,416) ở ngoại vực; cổng tây (25,416) trả về (955,281) tại thôn. Tương tác gần cổng bằng F hoặc nút mobile; M vẫn mở bản đồ vĩ mô. World ID và local position được lưu cùng nhân vật.
+
+## Cập nhật 30-12-2026: macro layer bundle v1
+
+Xem [Macro Geography Layers](MACRO_GEOGRAPHY_LAYERS.md): candidate source-derived canonical geography, elevation/river topology, planned transport graph, concept biome/habitat và local detail tách rõ theo LOD. Height index gốc không phải mét, survey raster/contours/bridge/pass/canopy chưa có; không biến planned thành playable. Thanh Khê→Thanh Hà→Vân Lạc hướng tây bắc còn planned, tách east walk seam hiện hữu. Dựng/validate deterministic trước review, không đổi macro anchors và không suy tỷ lệ macro-local. Cập nhật cùng source/docs khi schema thay đổi.

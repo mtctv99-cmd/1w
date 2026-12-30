@@ -1,0 +1,5239 @@
+{
+  "authority_scope": "canonical_references_and_topology_only_not_a_survey_or_playable_map",
+  "coordinate_system": {
+    "allow_future_expansion": true,
+    "bounds": [
+      0,
+      0,
+      12000,
+      8000
+    ],
+    "coordinates_are_stable_after_approval": true,
+    "origin": "northwest",
+    "overview_unit": "macro world unit; gameplay tile scale not yet locked",
+    "x_east": true,
+    "y_south": true
+  },
+  "geography": {
+    "continent": {
+      "coastline": [
+        [
+          1500,
+          2800
+        ],
+        [
+          1080,
+          2360
+        ],
+        [
+          1220,
+          2060
+        ],
+        [
+          1840,
+          1900
+        ],
+        [
+          1700,
+          1520
+        ],
+        [
+          2200,
+          1320
+        ],
+        [
+          2700,
+          1440
+        ],
+        [
+          3080,
+          1080
+        ],
+        [
+          3340,
+          700
+        ],
+        [
+          3800,
+          760
+        ],
+        [
+          4060,
+          500
+        ],
+        [
+          4620,
+          640
+        ],
+        [
+          4960,
+          460
+        ],
+        [
+          5540,
+          740
+        ],
+        [
+          5980,
+          560
+        ],
+        [
+          6340,
+          920
+        ],
+        [
+          6920,
+          860
+        ],
+        [
+          7400,
+          1140
+        ],
+        [
+          7700,
+          1000
+        ],
+        [
+          8000,
+          1440
+        ],
+        [
+          8420,
+          1400
+        ],
+        [
+          8780,
+          1780
+        ],
+        [
+          8960,
+          2160
+        ],
+        [
+          9360,
+          2220
+        ],
+        [
+          9580,
+          2640
+        ],
+        [
+          9280,
+          2920
+        ],
+        [
+          9560,
+          3260
+        ],
+        [
+          9360,
+          3620
+        ],
+        [
+          9680,
+          3800
+        ],
+        [
+          9440,
+          4160
+        ],
+        [
+          9040,
+          4240
+        ],
+        [
+          9080,
+          4580
+        ],
+        [
+          8620,
+          4860
+        ],
+        [
+          8780,
+          5240
+        ],
+        [
+          8380,
+          5460
+        ],
+        [
+          8180,
+          5940
+        ],
+        [
+          7800,
+          6020
+        ],
+        [
+          7560,
+          6400
+        ],
+        [
+          7140,
+          6260
+        ],
+        [
+          6780,
+          6680
+        ],
+        [
+          6420,
+          6560
+        ],
+        [
+          6160,
+          7000
+        ],
+        [
+          5660,
+          7240
+        ],
+        [
+          5300,
+          6880
+        ],
+        [
+          4880,
+          7060
+        ],
+        [
+          4480,
+          6560
+        ],
+        [
+          4160,
+          6600
+        ],
+        [
+          3760,
+          6220
+        ],
+        [
+          3440,
+          6400
+        ],
+        [
+          3020,
+          6040
+        ],
+        [
+          2920,
+          5700
+        ],
+        [
+          2460,
+          5500
+        ],
+        [
+          2400,
+          5060
+        ],
+        [
+          1940,
+          4880
+        ],
+        [
+          1980,
+          4520
+        ],
+        [
+          1580,
+          4180
+        ],
+        [
+          1680,
+          3700
+        ],
+        [
+          1320,
+          3400
+        ],
+        [
+          1520,
+          3100
+        ]
+      ],
+      "id": "thien_nguyen_dai_luc",
+      "name": "Thiên Nguyên Đại Lục"
+    },
+    "islands": [
+      {
+        "content_status": "reserved",
+        "id": "island_01",
+        "polygon": [
+          [
+            10040,
+            2660
+          ],
+          [
+            10360,
+            2460
+          ],
+          [
+            10620,
+            2700
+          ],
+          [
+            10580,
+            3020
+          ],
+          [
+            10320,
+            3260
+          ],
+          [
+            10020,
+            3100
+          ]
+        ],
+        "region_id": "dong_hai"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_02",
+        "polygon": [
+          [
+            10840,
+            3460
+          ],
+          [
+            11200,
+            3300
+          ],
+          [
+            11540,
+            3600
+          ],
+          [
+            11440,
+            4040
+          ],
+          [
+            11080,
+            4180
+          ],
+          [
+            10780,
+            3880
+          ]
+        ],
+        "region_id": "dong_hai"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_03",
+        "polygon": [
+          [
+            10020,
+            4460
+          ],
+          [
+            10420,
+            4240
+          ],
+          [
+            10640,
+            4600
+          ],
+          [
+            10300,
+            4940
+          ],
+          [
+            9940,
+            4840
+          ]
+        ],
+        "region_id": "dong_hai"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_04",
+        "polygon": [
+          [
+            11080,
+            5040
+          ],
+          [
+            11480,
+            4840
+          ],
+          [
+            11700,
+            5140
+          ],
+          [
+            11480,
+            5500
+          ],
+          [
+            11140,
+            5560
+          ],
+          [
+            10900,
+            5280
+          ]
+        ],
+        "region_id": "dong_hai"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_05",
+        "polygon": [
+          [
+            9440,
+            5580
+          ],
+          [
+            9780,
+            5500
+          ],
+          [
+            10000,
+            5780
+          ],
+          [
+            9860,
+            6100
+          ],
+          [
+            9540,
+            6240
+          ],
+          [
+            9360,
+            5980
+          ]
+        ],
+        "region_id": "dong_hai"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_06",
+        "polygon": [
+          [
+            10360,
+            6200
+          ],
+          [
+            10740,
+            6060
+          ],
+          [
+            11060,
+            6300
+          ],
+          [
+            10880,
+            6640
+          ],
+          [
+            10480,
+            6760
+          ],
+          [
+            10180,
+            6520
+          ]
+        ],
+        "region_id": "dong_hai"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_07",
+        "polygon": [
+          [
+            880,
+            5020
+          ],
+          [
+            1200,
+            4880
+          ],
+          [
+            1460,
+            5160
+          ],
+          [
+            1260,
+            5420
+          ],
+          [
+            960,
+            5380
+          ]
+        ],
+        "region_id": "reserved"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_08",
+        "polygon": [
+          [
+            2040,
+            6860
+          ],
+          [
+            2340,
+            6680
+          ],
+          [
+            2580,
+            6900
+          ],
+          [
+            2420,
+            7160
+          ],
+          [
+            2120,
+            7140
+          ]
+        ],
+        "region_id": "reserved"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_09",
+        "polygon": [
+          [
+            7760,
+            7040
+          ],
+          [
+            8160,
+            6880
+          ],
+          [
+            8400,
+            7180
+          ],
+          [
+            8200,
+            7440
+          ],
+          [
+            7800,
+            7400
+          ]
+        ],
+        "region_id": "reserved"
+      },
+      {
+        "content_status": "reserved",
+        "id": "island_10",
+        "polygon": [
+          [
+            11200,
+            1800
+          ],
+          [
+            11500,
+            1740
+          ],
+          [
+            11700,
+            1980
+          ],
+          [
+            11600,
+            2240
+          ],
+          [
+            11320,
+            2220
+          ]
+        ],
+        "region_id": "dong_hai"
+      }
+    ],
+    "locations": [
+      {
+        "content_status": "planned",
+        "id": "han_nguyet",
+        "name": "Hàn Nguyệt Thành",
+        "region_id": "bac_han",
+        "starting_faction": "Hàn Nguyệt Quốc",
+        "type": "city",
+        "world_position": [
+          5200,
+          1280
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "bac_ly",
+        "name": "Bắc Ly Thành",
+        "region_id": "bac_han",
+        "starting_faction": "Bắc Ly Quốc",
+        "type": "city",
+        "world_position": [
+          7240,
+          1700
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "tay_luong",
+        "name": "Tây Lương Thành",
+        "region_id": "tay_hoang",
+        "starting_faction": "Tây Lương Quốc",
+        "type": "city",
+        "world_position": [
+          2380,
+          3140
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "hoa_mac",
+        "name": "Hỏa Mạc Thành",
+        "region_id": "tay_hoang",
+        "starting_faction": "Hỏa Mạc Quốc",
+        "type": "city",
+        "world_position": [
+          2860,
+          4700
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "co_khu",
+        "name": "Cổ Sa Khư",
+        "region_id": "tay_hoang",
+        "starting_faction": null,
+        "type": "forbidden",
+        "world_position": [
+          1960,
+          4020
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "thien_do",
+        "name": "Thiên Đô",
+        "region_id": "trung_chau",
+        "starting_faction": "Đại Chu Quốc",
+        "type": "capital",
+        "world_position": [
+          5180,
+          3060
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "van_lac",
+        "name": "Vân Lạc Thành",
+        "region_id": "trung_chau",
+        "starting_faction": "Đại Chu Quốc",
+        "type": "city",
+        "world_position": [
+          5720,
+          3740
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "thanh_ha",
+        "name": "Thanh Hà Trấn",
+        "parent_id": "van_lac",
+        "region_id": "trung_chau",
+        "starting_faction": "Đại Chu Quốc",
+        "type": "town",
+        "world_position": [
+          6100,
+          3940
+        ]
+      },
+      {
+        "content_status": "mvp",
+        "id": "thanh_khe_thon",
+        "name": "Thanh Khê Thôn",
+        "parent_id": "thanh_ha",
+        "region_id": "trung_chau",
+        "starting_faction": "Đại Chu Quốc",
+        "type": "village",
+        "world_position": [
+          6300,
+          4100
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "thien_kiem",
+        "name": "Thiên Kiếm Sơn",
+        "region_id": "trung_chau",
+        "starting_faction": null,
+        "type": "sect",
+        "world_position": [
+          4560,
+          2800
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "dong_lang",
+        "name": "Đông Lăng Thành",
+        "region_id": "dong_vuc",
+        "starting_faction": "Đông Lăng Quốc",
+        "type": "city",
+        "world_position": [
+          8440,
+          2860
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "hai_mon",
+        "name": "Hải Môn Cảng",
+        "region_id": "dong_vuc",
+        "starting_faction": "Đông Lăng Quốc",
+        "type": "port",
+        "world_position": [
+          8980,
+          4320
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "van_yeu",
+        "name": "Vạn Yêu Lâm",
+        "region_id": "nam_moc",
+        "starting_faction": null,
+        "type": "forbidden",
+        "world_position": [
+          4800,
+          5860
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "nam_chieu",
+        "name": "Nam Chiếu Thành",
+        "region_id": "nam_moc",
+        "starting_faction": "Nam Chiếu Quốc",
+        "type": "city",
+        "world_position": [
+          6220,
+          6320
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "linh_duoc",
+        "name": "Linh Dược Cốc",
+        "region_id": "nam_moc",
+        "starting_faction": null,
+        "type": "sect",
+        "world_position": [
+          6960,
+          5880
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "hai_lam",
+        "name": "Hải Lam Thành",
+        "region_id": "dong_hai",
+        "starting_faction": "Hải Lam Quốc",
+        "type": "city",
+        "world_position": [
+          11060,
+          3700
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "tinh_dao",
+        "name": "Tinh Lạc Đảo",
+        "region_id": "dong_hai",
+        "starting_faction": null,
+        "type": "forbidden",
+        "world_position": [
+          10380,
+          4600
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "vo_tan",
+        "name": "Vô Tận Hải Nhãn",
+        "region_id": "dong_hai",
+        "starting_faction": null,
+        "type": "forbidden",
+        "world_position": [
+          11360,
+          5280
+        ]
+      },
+      {
+        "content_status": "planned",
+        "id": "phong_tuyet",
+        "name": "Phong Tuyết Cấm Địa",
+        "region_id": "bac_han",
+        "starting_faction": null,
+        "type": "forbidden",
+        "world_position": [
+          4120,
+          1640
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "center": [
+          5700,
+          1640
+        ],
+        "color": "#b8c9c7",
+        "desc": "Băng nguyên · tuyết sơn · cổ mộ",
+        "id": "bac_han",
+        "name": "BẮC HÀN VỰC",
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            2000
+          ],
+          [
+            8200,
+            2440
+          ],
+          [
+            6920,
+            2740
+          ],
+          [
+            5700,
+            2440
+          ],
+          [
+            4400,
+            2800
+          ],
+          [
+            3100,
+            2320
+          ],
+          [
+            0,
+            2460
+          ]
+        ],
+        "status": "planned"
+      },
+      {
+        "center": [
+          2500,
+          3660
+        ],
+        "color": "#c3a36c",
+        "desc": "Sa mạc · cổ di tích · linh khoáng",
+        "id": "tay_hoang",
+        "name": "TÂY HOANG",
+        "polygon": [
+          [
+            0,
+            2460
+          ],
+          [
+            3100,
+            2320
+          ],
+          [
+            4400,
+            2800
+          ],
+          [
+            3980,
+            3680
+          ],
+          [
+            4180,
+            4540
+          ],
+          [
+            3660,
+            5260
+          ],
+          [
+            3300,
+            8000
+          ],
+          [
+            0,
+            8000
+          ]
+        ],
+        "status": "planned"
+      },
+      {
+        "center": [
+          5520,
+          3480
+        ],
+        "color": "#93ad78",
+        "desc": "Đồng bằng · đô thành · tông môn",
+        "id": "trung_chau",
+        "name": "TRUNG CHÂU",
+        "polygon": [
+          [
+            4400,
+            2800
+          ],
+          [
+            5700,
+            2440
+          ],
+          [
+            6920,
+            2740
+          ],
+          [
+            7100,
+            3540
+          ],
+          [
+            6820,
+            4520
+          ],
+          [
+            6140,
+            5140
+          ],
+          [
+            5120,
+            4880
+          ],
+          [
+            4180,
+            4540
+          ],
+          [
+            3980,
+            3680
+          ]
+        ],
+        "status": "starter_slice"
+      },
+      {
+        "center": [
+          8460,
+          3560
+        ],
+        "color": "#638e78",
+        "desc": "Rừng núi · bến cảng · linh mạch",
+        "id": "dong_vuc",
+        "name": "ĐÔNG VỰC",
+        "polygon": [
+          [
+            6920,
+            2740
+          ],
+          [
+            8200,
+            2440
+          ],
+          [
+            12000,
+            2000
+          ],
+          [
+            12000,
+            8000
+          ],
+          [
+            8000,
+            8000
+          ],
+          [
+            7400,
+            5500
+          ],
+          [
+            6820,
+            4520
+          ],
+          [
+            7100,
+            3540
+          ]
+        ],
+        "status": "planned"
+      },
+      {
+        "center": [
+          5500,
+          5760
+        ],
+        "color": "#56926e",
+        "desc": "Dược lâm · yêu thú · đầm lầy",
+        "id": "nam_moc",
+        "name": "NAM MỘC VỰC",
+        "polygon": [
+          [
+            4180,
+            4540
+          ],
+          [
+            5120,
+            4880
+          ],
+          [
+            6140,
+            5140
+          ],
+          [
+            6820,
+            4520
+          ],
+          [
+            7400,
+            5500
+          ],
+          [
+            8000,
+            8000
+          ],
+          [
+            3300,
+            8000
+          ],
+          [
+            3660,
+            5260
+          ]
+        ],
+        "status": "planned"
+      },
+      {
+        "center": [
+          10920,
+          4780
+        ],
+        "color": "#376878",
+        "desc": "Hải đảo · linh mạch biển · bí cảnh",
+        "id": "dong_hai",
+        "name": "ĐÔNG HẢI",
+        "polygon": [
+          [
+            9700,
+            0
+          ],
+          [
+            12000,
+            0
+          ],
+          [
+            12000,
+            8000
+          ],
+          [
+            9700,
+            8000
+          ]
+        ],
+        "status": "planned"
+      }
+    ],
+    "spawn": {
+      "hierarchy": [
+        "nhan_gioi",
+        "thien_nguyen_dai_luc",
+        "trung_chau",
+        "Đại Chu Quốc",
+        "van_lac",
+        "thanh_ha",
+        "thanh_khe_thon"
+      ],
+      "location_id": "thanh_khe_thon",
+      "world_position": [
+        6300,
+        4100
+      ]
+    }
+  },
+  "habitat_resources": {
+    "region_theme_tags": [
+      {
+        "habitat_geometry": null,
+        "region_id": "bac_han",
+        "resource_deposit_geometry": null,
+        "source_description": "Băng nguyên · tuyết sơn · cổ mộ",
+        "spawn_distribution": null,
+        "theme_tags": [
+          "ancient_tomb"
+        ]
+      },
+      {
+        "habitat_geometry": null,
+        "region_id": "tay_hoang",
+        "resource_deposit_geometry": null,
+        "source_description": "Sa mạc · cổ di tích · linh khoáng",
+        "spawn_distribution": null,
+        "theme_tags": [
+          "ruin",
+          "spirit_ore"
+        ]
+      },
+      {
+        "habitat_geometry": null,
+        "region_id": "trung_chau",
+        "resource_deposit_geometry": null,
+        "source_description": "Đồng bằng · đô thành · tông môn",
+        "spawn_distribution": null,
+        "theme_tags": [
+          "settlements",
+          "sects"
+        ]
+      },
+      {
+        "habitat_geometry": null,
+        "region_id": "dong_vuc",
+        "resource_deposit_geometry": null,
+        "source_description": "Rừng núi · bến cảng · linh mạch",
+        "spawn_distribution": null,
+        "theme_tags": [
+          "port",
+          "spirit_vein"
+        ]
+      },
+      {
+        "habitat_geometry": null,
+        "region_id": "nam_moc",
+        "resource_deposit_geometry": null,
+        "source_description": "Dược lâm · yêu thú · đầm lầy",
+        "spawn_distribution": null,
+        "theme_tags": [
+          "herbs",
+          "spirit_beasts"
+        ]
+      },
+      {
+        "habitat_geometry": null,
+        "region_id": "dong_hai",
+        "resource_deposit_geometry": null,
+        "source_description": "Hải đảo · linh mạch biển · bí cảnh",
+        "spawn_distribution": null,
+        "theme_tags": [
+          "marine_spirit_vein",
+          "secret_realm"
+        ]
+      }
+    ],
+    "status": "concept_theme",
+    "surveyed_deposits": [],
+    "surveyed_habitats": []
+  },
+  "hierarchy": {
+    "canonical_spawn_path": [
+      "nhan_gioi",
+      "thien_nguyen_dai_luc",
+      "trung_chau",
+      "Đại Chu Quốc",
+      "van_lac",
+      "thanh_ha",
+      "thanh_khe_thon"
+    ],
+    "catalog_locations": [
+      {
+        "id": "han_nguyet",
+        "name": "Hàn Nguyệt Thành",
+        "parent_location_id": null,
+        "region_id": "bac_han",
+        "starting_country_id": "han_nguyet_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          5200,
+          1280
+        ]
+      },
+      {
+        "id": "bac_ly",
+        "name": "Bắc Ly Thành",
+        "parent_location_id": null,
+        "region_id": "bac_han",
+        "starting_country_id": "bac_ly_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          7240,
+          1700
+        ]
+      },
+      {
+        "id": "tay_luong",
+        "name": "Tây Lương Thành",
+        "parent_location_id": null,
+        "region_id": "tay_hoang",
+        "starting_country_id": "tay_luong_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          2380,
+          3140
+        ]
+      },
+      {
+        "id": "hoa_mac",
+        "name": "Hỏa Mạc Thành",
+        "parent_location_id": null,
+        "region_id": "tay_hoang",
+        "starting_country_id": "hoa_mac_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          2860,
+          4700
+        ]
+      },
+      {
+        "id": "co_khu",
+        "name": "Cổ Sa Khư",
+        "parent_location_id": null,
+        "region_id": "tay_hoang",
+        "starting_country_id": null,
+        "status": "planned",
+        "type": "forbidden",
+        "world_position": [
+          1960,
+          4020
+        ]
+      },
+      {
+        "id": "thien_do",
+        "name": "Thiên Đô",
+        "parent_location_id": null,
+        "region_id": "trung_chau",
+        "starting_country_id": "dai_chu_quoc",
+        "status": "planned",
+        "type": "capital",
+        "world_position": [
+          5180,
+          3060
+        ]
+      },
+      {
+        "id": "van_lac",
+        "name": "Vân Lạc Thành",
+        "parent_location_id": null,
+        "region_id": "trung_chau",
+        "starting_country_id": "dai_chu_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          5720,
+          3740
+        ]
+      },
+      {
+        "id": "thanh_ha",
+        "name": "Thanh Hà Trấn",
+        "parent_location_id": "van_lac",
+        "region_id": "trung_chau",
+        "starting_country_id": "dai_chu_quoc",
+        "status": "planned",
+        "type": "town",
+        "world_position": [
+          6100,
+          3940
+        ]
+      },
+      {
+        "id": "thanh_khe_thon",
+        "name": "Thanh Khê Thôn",
+        "parent_location_id": "thanh_ha",
+        "region_id": "trung_chau",
+        "starting_country_id": "dai_chu_quoc",
+        "status": "active",
+        "type": "village",
+        "world_position": [
+          6300,
+          4100
+        ]
+      },
+      {
+        "id": "thien_kiem",
+        "name": "Thiên Kiếm Sơn",
+        "parent_location_id": null,
+        "region_id": "trung_chau",
+        "starting_country_id": null,
+        "status": "planned",
+        "type": "sect",
+        "world_position": [
+          4560,
+          2800
+        ]
+      },
+      {
+        "id": "dong_lang",
+        "name": "Đông Lăng Thành",
+        "parent_location_id": null,
+        "region_id": "dong_vuc",
+        "starting_country_id": "dong_lang_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          8440,
+          2860
+        ]
+      },
+      {
+        "id": "hai_mon",
+        "name": "Hải Môn Cảng",
+        "parent_location_id": null,
+        "region_id": "dong_vuc",
+        "starting_country_id": "dong_lang_quoc",
+        "status": "planned",
+        "type": "port",
+        "world_position": [
+          8980,
+          4320
+        ]
+      },
+      {
+        "id": "van_yeu",
+        "name": "Vạn Yêu Lâm",
+        "parent_location_id": null,
+        "region_id": "nam_moc",
+        "starting_country_id": null,
+        "status": "planned",
+        "type": "forbidden",
+        "world_position": [
+          4800,
+          5860
+        ]
+      },
+      {
+        "id": "nam_chieu",
+        "name": "Nam Chiếu Thành",
+        "parent_location_id": null,
+        "region_id": "nam_moc",
+        "starting_country_id": "nam_chieu_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          6220,
+          6320
+        ]
+      },
+      {
+        "id": "linh_duoc",
+        "name": "Linh Dược Cốc",
+        "parent_location_id": null,
+        "region_id": "nam_moc",
+        "starting_country_id": null,
+        "status": "planned",
+        "type": "sect",
+        "world_position": [
+          6960,
+          5880
+        ]
+      },
+      {
+        "id": "hai_lam",
+        "name": "Hải Lam Thành",
+        "parent_location_id": null,
+        "region_id": "dong_hai",
+        "starting_country_id": "hai_lam_quoc",
+        "status": "planned",
+        "type": "city",
+        "world_position": [
+          11060,
+          3700
+        ]
+      },
+      {
+        "id": "tinh_dao",
+        "name": "Tinh Lạc Đảo",
+        "parent_location_id": null,
+        "region_id": "dong_hai",
+        "starting_country_id": null,
+        "status": "planned",
+        "type": "forbidden",
+        "world_position": [
+          10380,
+          4600
+        ]
+      },
+      {
+        "id": "vo_tan",
+        "name": "Vô Tận Hải Nhãn",
+        "parent_location_id": null,
+        "region_id": "dong_hai",
+        "starting_country_id": null,
+        "status": "planned",
+        "type": "forbidden",
+        "world_position": [
+          11360,
+          5280
+        ]
+      },
+      {
+        "id": "phong_tuyet",
+        "name": "Phong Tuyết Cấm Địa",
+        "parent_location_id": null,
+        "region_id": "bac_han",
+        "starting_country_id": null,
+        "status": "planned",
+        "type": "forbidden",
+        "world_position": [
+          4120,
+          1640
+        ]
+      }
+    ],
+    "interior_zone_ids": [
+      "thanh_khe_tea_ground",
+      "thanh_khe_tea_second",
+      "thanh_khe_tea_attic",
+      "thanh_khe_home_d_ground"
+    ],
+    "outdoor_zone_ids": [
+      "thanh_khe_thon",
+      "thanh_khe_ngoai_vuc"
+    ],
+    "private_spaces_are_macro_markers": false,
+    "provisional_countries": [
+      {
+        "id": "han_nguyet_quoc",
+        "name": "Hàn Nguyệt Quốc",
+        "ownership": "starting_only"
+      },
+      {
+        "id": "bac_ly_quoc",
+        "name": "Bắc Ly Quốc",
+        "ownership": "starting_only"
+      },
+      {
+        "id": "tay_luong_quoc",
+        "name": "Tây Lương Quốc",
+        "ownership": "starting_only"
+      },
+      {
+        "id": "hoa_mac_quoc",
+        "name": "Hỏa Mạc Quốc",
+        "ownership": "starting_only"
+      },
+      {
+        "id": "dai_chu_quoc",
+        "name": "Đại Chu Quốc",
+        "ownership": "starting_only"
+      },
+      {
+        "id": "dong_lang_quoc",
+        "name": "Đông Lăng Quốc",
+        "ownership": "starting_only"
+      },
+      {
+        "id": "nam_chieu_quoc",
+        "name": "Nam Chiếu Quốc",
+        "ownership": "starting_only"
+      },
+      {
+        "id": "hai_lam_quoc",
+        "name": "Hải Lam Quốc",
+        "ownership": "starting_only"
+      }
+    ]
+  },
+  "hydrology": {
+    "basins": [],
+    "confluences": [
+      {
+        "downstream": "thien_ha",
+        "downstream_vertex": 6,
+        "id": "thanh_khe_to_thien_ha",
+        "position": [
+          5320,
+          4140
+        ],
+        "upstream": "thanh_khe"
+      }
+    ],
+    "floodplains": [],
+    "flow_grade_status": "unknown_without_elevation",
+    "lakes": [],
+    "rivers": [
+      {
+        "basin_polygon": null,
+        "discharge": null,
+        "end_class": "sea",
+        "flow_grade_verified": false,
+        "head_class": "land",
+        "id": "thien_ha",
+        "mouth_elevation": null,
+        "name": "Thiên Hà",
+        "nearby_ridge_evidence": {
+          "distance_macro_units": 132.477597,
+          "is_confirmed_source": false,
+          "ridge_id": "thien_son"
+        },
+        "order_basis": "canonical_vertex_order_topology_consistent_not_elevation_verified",
+        "ordered_surface_spans": [
+          "land",
+          "sea"
+        ],
+        "points": [
+          [
+            5160,
+            2260
+          ],
+          [
+            5040,
+            2560
+          ],
+          [
+            5220,
+            2800
+          ],
+          [
+            4940,
+            3160
+          ],
+          [
+            5200,
+            3460
+          ],
+          [
+            5000,
+            3760
+          ],
+          [
+            5320,
+            4140
+          ],
+          [
+            5820,
+            4280
+          ],
+          [
+            6300,
+            4420
+          ],
+          [
+            6760,
+            4640
+          ],
+          [
+            7240,
+            4780
+          ],
+          [
+            7700,
+            4700
+          ],
+          [
+            8220,
+            4880
+          ],
+          [
+            8740,
+            4980
+          ]
+        ],
+        "receiver": {
+          "kind": "marine_unassigned",
+          "point": [
+            8740,
+            4980
+          ],
+          "river_id": null,
+          "shore_intersections_exact": [
+            [
+              "1966820/227",
+              "1127160/227"
+            ]
+          ]
+        },
+        "source_elevation": null,
+        "status": "canonical_centerline",
+        "width_macro": null
+      },
+      {
+        "basin_polygon": null,
+        "discharge": null,
+        "end_class": "land",
+        "flow_grade_verified": false,
+        "head_class": "land",
+        "id": "thanh_khe",
+        "mouth_elevation": null,
+        "name": "Thanh Khê",
+        "nearby_ridge_evidence": {
+          "distance_macro_units": 92.762482,
+          "is_confirmed_source": false,
+          "ridge_id": "thanh_van"
+        },
+        "order_basis": "canonical_vertex_order_topology_consistent_not_elevation_verified",
+        "ordered_surface_spans": [
+          "land"
+        ],
+        "points": [
+          [
+            6880,
+            3300
+          ],
+          [
+            6600,
+            3520
+          ],
+          [
+            6380,
+            3660
+          ],
+          [
+            6180,
+            3820
+          ],
+          [
+            5840,
+            4060
+          ],
+          [
+            5600,
+            4200
+          ],
+          [
+            5320,
+            4140
+          ]
+        ],
+        "receiver": {
+          "kind": "river",
+          "point": [
+            5320,
+            4140
+          ],
+          "river_id": "thien_ha",
+          "vertex_index": 6
+        },
+        "source_elevation": null,
+        "status": "canonical_centerline",
+        "width_macro": null
+      },
+      {
+        "basin_polygon": null,
+        "discharge": null,
+        "end_class": "shore",
+        "flow_grade_verified": false,
+        "head_class": "land",
+        "id": "nam_giang",
+        "mouth_elevation": null,
+        "name": "Nam Giang",
+        "nearby_ridge_evidence": {
+          "distance_macro_units": 49.196865,
+          "is_confirmed_source": false,
+          "ridge_id": "nam_linh"
+        },
+        "order_basis": "canonical_vertex_order_topology_consistent_not_elevation_verified",
+        "ordered_surface_spans": [
+          "land"
+        ],
+        "points": [
+          [
+            5840,
+            5660
+          ],
+          [
+            5620,
+            5960
+          ],
+          [
+            5780,
+            6200
+          ],
+          [
+            5500,
+            6540
+          ],
+          [
+            5740,
+            7000
+          ],
+          [
+            5660,
+            7240
+          ]
+        ],
+        "receiver": {
+          "kind": "marine_unassigned",
+          "point": [
+            5660,
+            7240
+          ],
+          "river_id": null,
+          "shore_intersections_exact": [
+            [
+              5660,
+              7240
+            ]
+          ]
+        },
+        "source_elevation": null,
+        "status": "canonical_centerline",
+        "width_macro": null
+      },
+      {
+        "basin_polygon": null,
+        "discharge": null,
+        "end_class": "shore",
+        "flow_grade_verified": false,
+        "head_class": "land",
+        "id": "bac_giang",
+        "mouth_elevation": null,
+        "name": "Hàn Giang",
+        "nearby_ridge_evidence": {
+          "distance_macro_units": 7.219882,
+          "is_confirmed_source": false,
+          "ridge_id": "thien_son"
+        },
+        "order_basis": "canonical_vertex_order_topology_consistent_not_elevation_verified",
+        "ordered_surface_spans": [
+          "land"
+        ],
+        "points": [
+          [
+            6120,
+            2080
+          ],
+          [
+            6400,
+            1740
+          ],
+          [
+            6240,
+            1440
+          ],
+          [
+            6460,
+            1040
+          ],
+          [
+            6340,
+            920
+          ]
+        ],
+        "receiver": {
+          "kind": "marine_unassigned",
+          "point": [
+            6340,
+            920
+          ],
+          "river_id": null,
+          "shore_intersections_exact": [
+            [
+              6340,
+              920
+            ]
+          ]
+        },
+        "source_elevation": null,
+        "status": "canonical_centerline",
+        "width_macro": null
+      }
+    ],
+    "shoreline_source": "geography.continent/geography.islands",
+    "status": "derived_topology"
+  },
+  "layer_revision": "0.1.0",
+  "local_detail": {
+    "exterior_walk_links": [
+      {
+        "corridor_y": [
+          266,
+          296
+        ],
+        "ends": [
+          {
+            "poi_id": "world_gate",
+            "position_px": [
+              1004,
+              281
+            ],
+            "target_spawn_px": [
+              72,
+              416
+            ],
+            "target_zone_id": "thanh_khe_ngoai_vuc",
+            "zone_id": "thanh_khe_thon"
+          },
+          {
+            "poi_id": "field_west_gate",
+            "position_px": [
+              25,
+              416
+            ],
+            "target_spawn_px": [
+              955,
+              281
+            ],
+            "target_zone_id": "thanh_khe_thon",
+            "zone_id": "thanh_khe_ngoai_vuc"
+          }
+        ],
+        "global_seam_x": 1024,
+        "id": "thanh_khe_east",
+        "status": "active",
+        "travel_mode": "walk_seam"
+      }
+    ],
+    "seam_audit": [
+      {
+        "global_corridor_y": [
+          266,
+          296
+        ],
+        "global_seam_x": 1024,
+        "grade_profile": null,
+        "link_id": "thanh_khe_east",
+        "sides": [
+          {
+            "approach_path_source_ordinal": 32,
+            "collision_inferred_from_paint": false,
+            "local_corridor_y": [
+              266,
+              296
+            ],
+            "local_seam_x": 1024,
+            "surface_gap_to_seam_px": 5.0,
+            "zone_id": "thanh_khe_thon"
+          },
+          {
+            "approach_path_source_ordinal": 0,
+            "collision_inferred_from_paint": false,
+            "local_corridor_y": [
+              401,
+              431
+            ],
+            "local_seam_x": 0,
+            "surface_gap_to_seam_px": 0,
+            "zone_id": "thanh_khe_ngoai_vuc"
+          }
+        ],
+        "status": "actual_local_geometry"
+      }
+    ],
+    "status": "actual_local_geometry",
+    "unmapped_local_footprints_remain_null": true,
+    "zones": [
+      {
+        "exterior_origin_px": [
+          0,
+          0
+        ],
+        "exterior_space_id": "thanh_khe_exterior",
+        "habitats_resources": {
+          "resource_nodes_local": [
+            {
+              "id": "herb_a",
+              "kind": "herb",
+              "position_local_px": [
+                400,
+                520
+              ]
+            },
+            {
+              "id": "herb_b",
+              "kind": "herb",
+              "position_local_px": [
+                952,
+                384
+              ]
+            },
+            {
+              "id": "ore_a",
+              "kind": "ore",
+              "position_local_px": [
+                959,
+                180
+              ]
+            },
+            {
+              "id": "ore_b",
+              "kind": "ore",
+              "position_local_px": [
+                970,
+                626
+              ]
+            },
+            {
+              "id": "herb_west_bank",
+              "kind": "herb",
+              "position_local_px": [
+                65,
+                464
+              ]
+            }
+          ],
+          "spawn_points_local": [
+            {
+              "habitat_extent": null,
+              "id": "dummy",
+              "kind": "dummy",
+              "position_local_px": [
+                796,
+                360
+              ]
+            }
+          ],
+          "territory_polygons": []
+        },
+        "hydrology": {
+          "authored_terrain": {
+            "river_source": {
+              "bounds": [
+                103,
+                64,
+                70,
+                112
+              ],
+              "flow": "south",
+              "id": "north_falls"
+            },
+            "west_river": {
+              "macro_basin": "thanh_khe",
+              "outflow": "south_to_thien_ha",
+              "width": 84
+            }
+          },
+          "basin_polygon": null,
+          "macro_basin_reference": "thanh_khe",
+          "river_local": {
+            "bridges": [
+              [
+                256,
+                304
+              ],
+              [
+                520,
+                568
+              ]
+            ],
+            "width": 84,
+            "x": 96
+          }
+        },
+        "local_bounds_px": [
+          0,
+          0,
+          1024,
+          704
+        ],
+        "macro_anchor": [
+          6300,
+          4100
+        ],
+        "macro_footprint": null,
+        "macro_units_per_local_px": null,
+        "source": "content/town.json",
+        "status": "actual_local_geometry",
+        "tile_px": 16,
+        "topography": {
+          "elevation_samples_local": [],
+          "survey_status": "unknown",
+          "vertical_datum": null
+        },
+        "transport": {
+          "bridges": [
+            {
+              "crosses_river_bounds_local_x": [
+                96,
+                180
+              ],
+              "id": "thanh_khe_thon:bridge:0",
+              "interval_local_y": [
+                256,
+                304
+              ],
+              "path_source_ordinals": [
+                0
+              ],
+              "status": "actual_local_geometry"
+            },
+            {
+              "crosses_river_bounds_local_x": [
+                96,
+                180
+              ],
+              "id": "thanh_khe_thon:bridge:1",
+              "interval_local_y": [
+                520,
+                568
+              ],
+              "path_source_ordinals": [
+                60
+              ],
+              "status": "actual_local_geometry"
+            }
+          ],
+          "paths_local": [
+            {
+              "h": 30.0,
+              "kind": "dirt",
+              "w": 235.0,
+              "x": 0,
+              "y": 266.0
+            },
+            {
+              "h": 32.2,
+              "kind": "dirt",
+              "w": 43.2,
+              "x": 205.0,
+              "y": 263.8
+            },
+            {
+              "h": 32.2,
+              "kind": "dirt",
+              "w": 43.2,
+              "x": 218.2,
+              "y": 261.6
+            },
+            {
+              "h": 32.2,
+              "kind": "dirt",
+              "w": 43.2,
+              "x": 231.4,
+              "y": 259.4
+            },
+            {
+              "h": 32.2,
+              "kind": "dirt",
+              "w": 43.2,
+              "x": 244.6,
+              "y": 257.2
+            },
+            {
+              "h": 32.2,
+              "kind": "dirt",
+              "w": 43.2,
+              "x": 257.8,
+              "y": 255.0
+            },
+            {
+              "h": 30.0,
+              "kind": "dirt",
+              "w": 102.0,
+              "x": 271.0,
+              "y": 255.0
+            },
+            {
+              "h": 33.2,
+              "kind": "dirt",
+              "w": 41.2,
+              "x": 343.0,
+              "y": 255.0
+            },
+            {
+              "h": 33.2,
+              "kind": "dirt",
+              "w": 41.2,
+              "x": 354.2,
+              "y": 258.2
+            },
+            {
+              "h": 33.2,
+              "kind": "dirt",
+              "w": 41.2,
+              "x": 365.4,
+              "y": 261.4
+            },
+            {
+              "h": 33.2,
+              "kind": "dirt",
+              "w": 41.2,
+              "x": 376.6,
+              "y": 264.6
+            },
+            {
+              "h": 33.2,
+              "kind": "dirt",
+              "w": 41.2,
+              "x": 387.8,
+              "y": 267.8
+            },
+            {
+              "h": 30.0,
+              "kind": "dirt",
+              "w": 276.0,
+              "x": 399.0,
+              "y": 271.0
+            },
+            {
+              "h": 31.0,
+              "kind": "dirt",
+              "w": 42.33,
+              "x": 645.0,
+              "y": 270.0
+            },
+            {
+              "h": 31.0,
+              "kind": "dirt",
+              "w": 42.33,
+              "x": 657.33,
+              "y": 269.0
+            },
+            {
+              "h": 31.0,
+              "kind": "dirt",
+              "w": 42.33,
+              "x": 669.67,
+              "y": 268.0
+            },
+            {
+              "h": 31.0,
+              "kind": "dirt",
+              "w": 42.33,
+              "x": 682.0,
+              "y": 267.0
+            },
+            {
+              "h": 31.0,
+              "kind": "dirt",
+              "w": 42.33,
+              "x": 694.33,
+              "y": 266.0
+            },
+            {
+              "h": 31.0,
+              "kind": "dirt",
+              "w": 42.33,
+              "x": 706.67,
+              "y": 265.0
+            },
+            {
+              "h": 31.86,
+              "kind": "dirt",
+              "w": 42.29,
+              "x": 719.0,
+              "y": 263.14
+            },
+            {
+              "h": 31.86,
+              "kind": "dirt",
+              "w": 42.29,
+              "x": 731.29,
+              "y": 261.29
+            },
+            {
+              "h": 31.86,
+              "kind": "dirt",
+              "w": 42.29,
+              "x": 743.57,
+              "y": 259.43
+            },
+            {
+              "h": 31.86,
+              "kind": "dirt",
+              "w": 42.29,
+              "x": 755.86,
+              "y": 257.57
+            },
+            {
+              "h": 31.86,
+              "kind": "dirt",
+              "w": 42.29,
+              "x": 768.14,
+              "y": 255.71
+            },
+            {
+              "h": 31.86,
+              "kind": "dirt",
+              "w": 42.29,
+              "x": 780.43,
+              "y": 253.86
+            },
+            {
+              "h": 31.86,
+              "kind": "dirt",
+              "w": 42.29,
+              "x": 792.71,
+              "y": 252.0
+            },
+            {
+              "h": 30.0,
+              "kind": "dirt",
+              "w": 110.0,
+              "x": 805.0,
+              "y": 252.0
+            },
+            {
+              "h": 32.8,
+              "kind": "dirt",
+              "w": 41.6,
+              "x": 885.0,
+              "y": 252.0
+            },
+            {
+              "h": 32.8,
+              "kind": "dirt",
+              "w": 41.6,
+              "x": 896.6,
+              "y": 254.8
+            },
+            {
+              "h": 32.8,
+              "kind": "dirt",
+              "w": 41.6,
+              "x": 908.2,
+              "y": 257.6
+            },
+            {
+              "h": 32.8,
+              "kind": "dirt",
+              "w": 41.6,
+              "x": 919.8,
+              "y": 260.4
+            },
+            {
+              "h": 32.8,
+              "kind": "dirt",
+              "w": 41.6,
+              "x": 931.4,
+              "y": 263.2
+            },
+            {
+              "h": 30.0,
+              "kind": "dirt",
+              "w": 76.0,
+              "x": 943.0,
+              "y": 266.0
+            },
+            {
+              "h": 187.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 194.0,
+              "y": 104.0
+            },
+            {
+              "h": 20.0,
+              "kind": "dirt",
+              "w": 258.0,
+              "x": 194.0,
+              "y": 104.0
+            },
+            {
+              "h": 22.0,
+              "kind": "dirt",
+              "w": 248.0,
+              "x": 193.0,
+              "y": 233.0
+            },
+            {
+              "h": 38.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 374.0,
+              "y": 216.0
+            },
+            {
+              "h": 146.0,
+              "kind": "dirt",
+              "w": 16.0,
+              "x": 320.0,
+              "y": 106.0
+            },
+            {
+              "h": 76.0,
+              "kind": "stone",
+              "w": 24.0,
+              "x": 492.0,
+              "y": 186.0
+            },
+            {
+              "h": 60.0,
+              "kind": "stone",
+              "w": 24.0,
+              "x": 492.0,
+              "y": 238.0
+            },
+            {
+              "h": 47.0,
+              "kind": "stone",
+              "w": 24.0,
+              "x": 628.0,
+              "y": 215.0
+            },
+            {
+              "h": 60.0,
+              "kind": "stone",
+              "w": 24.0,
+              "x": 628.0,
+              "y": 238.0
+            },
+            {
+              "h": 24.0,
+              "kind": "stone",
+              "w": 266.0,
+              "x": 406.0,
+              "y": 338.0
+            },
+            {
+              "h": 148.0,
+              "kind": "dirt",
+              "w": 24.0,
+              "x": 507.0,
+              "y": 274.0
+            },
+            {
+              "h": 87.0,
+              "kind": "dirt",
+              "w": 24.0,
+              "x": 843.0,
+              "y": 206.0
+            },
+            {
+              "h": 120.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 926.0,
+              "y": 170.0
+            },
+            {
+              "h": 20.0,
+              "kind": "dirt",
+              "w": 43.0,
+              "x": 926.0,
+              "y": 170.0
+            },
+            {
+              "h": 103.0,
+              "kind": "dirt",
+              "w": 24.0,
+              "x": 784.0,
+              "y": 269.0
+            },
+            {
+              "h": 123.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 942.0,
+              "y": 271.0
+            },
+            {
+              "h": 32.17,
+              "kind": "dirt",
+              "w": 21.67,
+              "x": 228.0,
+              "y": 271.0
+            },
+            {
+              "h": 32.17,
+              "kind": "dirt",
+              "w": 21.67,
+              "x": 229.67,
+              "y": 283.17
+            },
+            {
+              "h": 32.17,
+              "kind": "dirt",
+              "w": 21.67,
+              "x": 231.33,
+              "y": 295.33
+            },
+            {
+              "h": 32.17,
+              "kind": "dirt",
+              "w": 21.67,
+              "x": 233.0,
+              "y": 307.5
+            },
+            {
+              "h": 32.17,
+              "kind": "dirt",
+              "w": 21.67,
+              "x": 234.67,
+              "y": 319.67
+            },
+            {
+              "h": 32.17,
+              "kind": "dirt",
+              "w": 21.67,
+              "x": 236.33,
+              "y": 331.83
+            },
+            {
+              "h": 32.0,
+              "kind": "dirt",
+              "w": 25.67,
+              "x": 238.0,
+              "y": 344.0
+            },
+            {
+              "h": 32.0,
+              "kind": "dirt",
+              "w": 25.67,
+              "x": 243.67,
+              "y": 356.0
+            },
+            {
+              "h": 32.0,
+              "kind": "dirt",
+              "w": 25.67,
+              "x": 249.33,
+              "y": 368.0
+            },
+            {
+              "h": 20.0,
+              "kind": "dirt",
+              "w": 98.0,
+              "x": 255.0,
+              "y": 380.0
+            },
+            {
+              "h": 162.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 333.0,
+              "y": 380.0
+            },
+            {
+              "h": 26.0,
+              "kind": "dirt",
+              "w": 217.0,
+              "x": 0,
+              "y": 531.0
+            },
+            {
+              "h": 28.0,
+              "kind": "dirt",
+              "w": 38.0,
+              "x": 191.0,
+              "y": 529.0
+            },
+            {
+              "h": 28.0,
+              "kind": "dirt",
+              "w": 38.0,
+              "x": 203.0,
+              "y": 527.0
+            },
+            {
+              "h": 28.0,
+              "kind": "dirt",
+              "w": 38.0,
+              "x": 215.0,
+              "y": 525.0
+            },
+            {
+              "h": 28.0,
+              "kind": "dirt",
+              "w": 38.0,
+              "x": 227.0,
+              "y": 523.0
+            },
+            {
+              "h": 28.0,
+              "kind": "dirt",
+              "w": 38.0,
+              "x": 239.0,
+              "y": 521.0
+            },
+            {
+              "h": 28.0,
+              "kind": "dirt",
+              "w": 38.0,
+              "x": 251.0,
+              "y": 519.0
+            },
+            {
+              "h": 26.0,
+              "kind": "dirt",
+              "w": 198.0,
+              "x": 263.0,
+              "y": 519.0
+            },
+            {
+              "h": 39.2,
+              "kind": "dirt",
+              "w": 30.4,
+              "x": 435.0,
+              "y": 505.8
+            },
+            {
+              "h": 39.2,
+              "kind": "dirt",
+              "w": 30.4,
+              "x": 439.4,
+              "y": 492.6
+            },
+            {
+              "h": 39.2,
+              "kind": "dirt",
+              "w": 30.4,
+              "x": 443.8,
+              "y": 479.4
+            },
+            {
+              "h": 39.2,
+              "kind": "dirt",
+              "w": 30.4,
+              "x": 448.2,
+              "y": 466.2
+            },
+            {
+              "h": 39.2,
+              "kind": "dirt",
+              "w": 30.4,
+              "x": 452.6,
+              "y": 453.0
+            },
+            {
+              "h": 35.33,
+              "kind": "dirt",
+              "w": 34.17,
+              "x": 457.0,
+              "y": 443.67
+            },
+            {
+              "h": 35.33,
+              "kind": "dirt",
+              "w": 34.17,
+              "x": 465.17,
+              "y": 434.33
+            },
+            {
+              "h": 35.33,
+              "kind": "dirt",
+              "w": 34.17,
+              "x": 473.33,
+              "y": 425.0
+            },
+            {
+              "h": 35.33,
+              "kind": "dirt",
+              "w": 34.17,
+              "x": 481.5,
+              "y": 415.67
+            },
+            {
+              "h": 35.33,
+              "kind": "dirt",
+              "w": 34.17,
+              "x": 489.67,
+              "y": 406.33
+            },
+            {
+              "h": 35.33,
+              "kind": "dirt",
+              "w": 34.17,
+              "x": 497.83,
+              "y": 397.0
+            },
+            {
+              "h": 56.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 274.0,
+              "y": 486.0
+            },
+            {
+              "h": 60.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 392.0,
+              "y": 482.0
+            },
+            {
+              "h": 104.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 333.0,
+              "y": 522.0
+            },
+            {
+              "h": 20.0,
+              "kind": "dirt",
+              "w": 43.0,
+              "x": 310.0,
+              "y": 606.0
+            },
+            {
+              "h": 34.29,
+              "kind": "dirt",
+              "w": 28.0,
+              "x": 508.0,
+              "y": 399.0
+            },
+            {
+              "h": 34.29,
+              "kind": "dirt",
+              "w": 28.0,
+              "x": 514.0,
+              "y": 411.29
+            },
+            {
+              "h": 34.29,
+              "kind": "dirt",
+              "w": 28.0,
+              "x": 520.0,
+              "y": 423.57
+            },
+            {
+              "h": 34.29,
+              "kind": "dirt",
+              "w": 28.0,
+              "x": 526.0,
+              "y": 435.86
+            },
+            {
+              "h": 34.29,
+              "kind": "dirt",
+              "w": 28.0,
+              "x": 532.0,
+              "y": 448.14
+            },
+            {
+              "h": 34.29,
+              "kind": "dirt",
+              "w": 28.0,
+              "x": 538.0,
+              "y": 460.43
+            },
+            {
+              "h": 34.29,
+              "kind": "dirt",
+              "w": 28.0,
+              "x": 544.0,
+              "y": 472.71
+            },
+            {
+              "h": 22.0,
+              "kind": "dirt",
+              "w": 87.0,
+              "x": 485.0,
+              "y": 485.0
+            },
+            {
+              "h": 150.0,
+              "kind": "dirt",
+              "w": 22.0,
+              "x": 485.0,
+              "y": 485.0
+            },
+            {
+              "h": 22.0,
+              "kind": "dirt",
+              "w": 87.0,
+              "x": 485.0,
+              "y": 613.0
+            },
+            {
+              "h": 285.0,
+              "kind": "dirt",
+              "w": 22.0,
+              "x": 25.0,
+              "y": 270.0
+            },
+            {
+              "h": 16.0,
+              "kind": "dirt",
+              "w": 45.0,
+              "x": 28.0,
+              "y": 456.0
+            },
+            {
+              "h": 165.0,
+              "kind": "dirt",
+              "w": 22.0,
+              "x": 885.0,
+              "y": 270.0
+            },
+            {
+              "h": 22.0,
+              "kind": "dirt",
+              "w": 46.0,
+              "x": 885.0,
+              "y": 413.0
+            },
+            {
+              "h": 224.0,
+              "kind": "dirt",
+              "w": 22.0,
+              "x": 909.0,
+              "y": 413.0
+            },
+            {
+              "h": 22.0,
+              "kind": "dirt",
+              "w": 72.0,
+              "x": 909.0,
+              "y": 615.0
+            },
+            {
+              "h": 108.0,
+              "kind": "dirt",
+              "w": 20.0,
+              "x": 438.0,
+              "y": 522.0
+            },
+            {
+              "h": 26,
+              "kind": "dirt",
+              "w": 220,
+              "x": 218,
+              "y": 106
+            },
+            {
+              "h": 31,
+              "kind": "dirt",
+              "w": 205,
+              "x": 224,
+              "y": 229
+            },
+            {
+              "h": 36,
+              "kind": "stone",
+              "w": 114,
+              "x": 446,
+              "y": 225
+            },
+            {
+              "h": 35,
+              "kind": "stone",
+              "w": 111,
+              "x": 582,
+              "y": 230
+            },
+            {
+              "h": 54,
+              "kind": "dirt",
+              "w": 86,
+              "x": 448,
+              "y": 300
+            },
+            {
+              "h": 54,
+              "kind": "dirt",
+              "w": 102,
+              "x": 559,
+              "y": 300
+            },
+            {
+              "h": 34,
+              "kind": "dirt",
+              "w": 54,
+              "x": 530,
+              "y": 364
+            },
+            {
+              "h": 47,
+              "kind": "dirt",
+              "w": 136,
+              "x": 782,
+              "y": 206
+            },
+            {
+              "h": 76,
+              "kind": "dirt",
+              "w": 105,
+              "x": 748,
+              "y": 323
+            },
+            {
+              "h": 42,
+              "kind": "dirt",
+              "w": 209,
+              "x": 233,
+              "y": 487
+            },
+            {
+              "h": 64,
+              "kind": "plaza",
+              "w": 64,
+              "x": 528,
+              "y": 464
+            }
+          ],
+          "road_graph_local": [
+            {
+              "id": "main",
+              "kind": "dirt",
+              "points": [
+                [
+                  8,
+                  281
+                ],
+                [
+                  220,
+                  281
+                ],
+                [
+                  286,
+                  270
+                ],
+                [
+                  358,
+                  270
+                ],
+                [
+                  414,
+                  286
+                ],
+                [
+                  660,
+                  286
+                ],
+                [
+                  734,
+                  280
+                ],
+                [
+                  820,
+                  267
+                ],
+                [
+                  900,
+                  267
+                ],
+                [
+                  958,
+                  281
+                ],
+                [
+                  1004,
+                  281
+                ]
+              ],
+              "width": 30
+            },
+            {
+              "id": "north_river_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  204,
+                  281
+                ],
+                [
+                  204,
+                  114
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "north_rear_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  204,
+                  114
+                ],
+                [
+                  442,
+                  114
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "north_front_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  204,
+                  244
+                ],
+                [
+                  430,
+                  244
+                ]
+              ],
+              "width": 22
+            },
+            {
+              "id": "north_front_home_a",
+              "kind": "dirt",
+              "points": [
+                [
+                  384,
+                  226
+                ],
+                [
+                  384,
+                  244
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "north_alley",
+              "kind": "dirt",
+              "points": [
+                [
+                  328,
+                  114
+                ],
+                [
+                  328,
+                  244
+                ]
+              ],
+              "width": 16
+            },
+            {
+              "id": "tea_front",
+              "kind": "stone",
+              "points": [
+                [
+                  504,
+                  198
+                ],
+                [
+                  504,
+                  250
+                ],
+                [
+                  504,
+                  286
+                ]
+              ],
+              "width": 24
+            },
+            {
+              "id": "herb_front",
+              "kind": "stone",
+              "points": [
+                [
+                  640,
+                  227
+                ],
+                [
+                  640,
+                  250
+                ],
+                [
+                  640,
+                  286
+                ]
+              ],
+              "width": 24
+            },
+            {
+              "id": "market_lane",
+              "kind": "stone",
+              "points": [
+                [
+                  418,
+                  350
+                ],
+                [
+                  660,
+                  350
+                ]
+              ],
+              "width": 24
+            },
+            {
+              "id": "market_spine",
+              "kind": "dirt",
+              "points": [
+                [
+                  519,
+                  286
+                ],
+                [
+                  519,
+                  410
+                ]
+              ],
+              "width": 24
+            },
+            {
+              "id": "forge_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  855,
+                  218
+                ],
+                [
+                  855,
+                  281
+                ]
+              ],
+              "width": 24
+            },
+            {
+              "id": "ore_a_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  936,
+                  280
+                ],
+                [
+                  936,
+                  180
+                ],
+                [
+                  959,
+                  180
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "training_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  796,
+                  281
+                ],
+                [
+                  796,
+                  360
+                ]
+              ],
+              "width": 24
+            },
+            {
+              "id": "east_herb_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  952,
+                  281
+                ],
+                [
+                  952,
+                  384
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "south_back_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  238,
+                  281
+                ],
+                [
+                  248,
+                  354
+                ],
+                [
+                  265,
+                  390
+                ],
+                [
+                  343,
+                  390
+                ],
+                [
+                  343,
+                  532
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "south_shared_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  8,
+                  544
+                ],
+                [
+                  204,
+                  544
+                ],
+                [
+                  276,
+                  532
+                ],
+                [
+                  448,
+                  532
+                ],
+                [
+                  470,
+                  466
+                ],
+                [
+                  519,
+                  410
+                ]
+              ],
+              "width": 26
+            },
+            {
+              "id": "south_home_e",
+              "kind": "dirt",
+              "points": [
+                [
+                  284,
+                  496
+                ],
+                [
+                  284,
+                  532
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "south_home_b",
+              "kind": "dirt",
+              "points": [
+                [
+                  402,
+                  492
+                ],
+                [
+                  402,
+                  532
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "farm_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  343,
+                  532
+                ],
+                [
+                  343,
+                  616
+                ],
+                [
+                  320,
+                  616
+                ]
+              ],
+              "width": 20
+            },
+            {
+              "id": "shrine_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  519,
+                  410
+                ],
+                [
+                  561,
+                  496
+                ],
+                [
+                  496,
+                  496
+                ],
+                [
+                  496,
+                  624
+                ],
+                [
+                  561,
+                  624
+                ]
+              ],
+              "width": 22
+            },
+            {
+              "id": "west_bank_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  36,
+                  281
+                ],
+                [
+                  36,
+                  544
+                ]
+              ],
+              "width": 22
+            },
+            {
+              "id": "west_herb_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  36,
+                  464
+                ],
+                [
+                  65,
+                  464
+                ]
+              ],
+              "width": 16
+            },
+            {
+              "id": "east_fringe_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  896,
+                  281
+                ],
+                [
+                  896,
+                  424
+                ],
+                [
+                  920,
+                  424
+                ],
+                [
+                  920,
+                  626
+                ],
+                [
+                  970,
+                  626
+                ]
+              ],
+              "width": 22
+            },
+            {
+              "id": "orchard_lane",
+              "kind": "dirt",
+              "points": [
+                [
+                  448,
+                  532
+                ],
+                [
+                  448,
+                  620
+                ]
+              ],
+              "width": 20
+            }
+          ]
+        },
+        "vegetation": {
+          "canopy_coverage": null,
+          "tree_points_local": [],
+          "typed_plants_local": [
+            {
+              "id": "river_source_pine_01",
+              "kind": "pine",
+              "position_local_px": [
+                26,
+                48
+              ]
+            },
+            {
+              "id": "river_source_pine_02",
+              "kind": "pine",
+              "position_local_px": [
+                61,
+                34
+              ]
+            },
+            {
+              "id": "river_source_pine_03",
+              "kind": "pine",
+              "position_local_px": [
+                77,
+                66
+              ]
+            },
+            {
+              "id": "river_source_pine_04",
+              "kind": "pine",
+              "position_local_px": [
+                46,
+                105
+              ]
+            },
+            {
+              "id": "river_source_pine_05",
+              "kind": "pine",
+              "position_local_px": [
+                75,
+                145
+              ]
+            },
+            {
+              "id": "river_upper_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                52,
+                186
+              ]
+            },
+            {
+              "id": "river_upper_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                75,
+                213
+              ]
+            },
+            {
+              "id": "river_upper_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                188,
+                42
+              ]
+            },
+            {
+              "id": "river_upper_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                191,
+                81
+              ]
+            },
+            {
+              "id": "river_middle_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                64,
+                344
+              ]
+            },
+            {
+              "id": "river_middle_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                71,
+                383
+              ]
+            },
+            {
+              "id": "river_middle_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                187,
+                340
+              ]
+            },
+            {
+              "id": "river_middle_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                188,
+                382
+              ]
+            },
+            {
+              "id": "river_middle_tree_05",
+              "kind": "tree",
+              "position_local_px": [
+                188,
+                418
+              ]
+            },
+            {
+              "id": "river_lower_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                70,
+                586
+              ]
+            },
+            {
+              "id": "river_lower_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                53,
+                613
+              ]
+            },
+            {
+              "id": "river_lower_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                75,
+                649
+              ]
+            },
+            {
+              "id": "river_lower_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                187,
+                602
+              ]
+            },
+            {
+              "id": "river_lower_tree_05",
+              "kind": "tree",
+              "position_local_px": [
+                190,
+                639
+              ]
+            },
+            {
+              "id": "river_lower_tree_06",
+              "kind": "tree",
+              "position_local_px": [
+                193,
+                670
+              ]
+            },
+            {
+              "id": "north_edge_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                455,
+                27
+              ]
+            },
+            {
+              "id": "north_edge_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                492,
+                37
+              ]
+            },
+            {
+              "id": "north_edge_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                520,
+                59
+              ]
+            },
+            {
+              "id": "north_edge_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                477,
+                82
+              ]
+            },
+            {
+              "id": "north_edge_tree_05",
+              "kind": "tree",
+              "position_local_px": [
+                539,
+                25
+              ]
+            },
+            {
+              "id": "ridge_grove_pine_01",
+              "kind": "pine",
+              "position_local_px": [
+                716,
+                38
+              ]
+            },
+            {
+              "id": "ridge_grove_pine_02",
+              "kind": "pine",
+              "position_local_px": [
+                744,
+                60
+              ]
+            },
+            {
+              "id": "ridge_grove_pine_03",
+              "kind": "pine",
+              "position_local_px": [
+                775,
+                40
+              ]
+            },
+            {
+              "id": "ridge_grove_pine_04",
+              "kind": "pine",
+              "position_local_px": [
+                730,
+                99
+              ]
+            },
+            {
+              "id": "ridge_grove_pine_05",
+              "kind": "pine",
+              "position_local_px": [
+                760,
+                95
+              ]
+            },
+            {
+              "id": "ridge_edge_pine_01",
+              "kind": "pine",
+              "position_local_px": [
+                940,
+                54
+              ]
+            },
+            {
+              "id": "ridge_edge_pine_02",
+              "kind": "pine",
+              "position_local_px": [
+                984,
+                85
+              ]
+            },
+            {
+              "id": "ridge_edge_pine_03",
+              "kind": "pine",
+              "position_local_px": [
+                985,
+                222
+              ]
+            },
+            {
+              "id": "orchard_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                376,
+                610
+              ]
+            },
+            {
+              "id": "orchard_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                426,
+                610
+              ]
+            },
+            {
+              "id": "orchard_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                376,
+                650
+              ]
+            },
+            {
+              "id": "orchard_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                426,
+                650
+              ]
+            },
+            {
+              "id": "shrine_screen_bamboo_01",
+              "kind": "bamboo",
+              "position_local_px": [
+                480,
+                484
+              ]
+            },
+            {
+              "id": "shrine_screen_bamboo_02",
+              "kind": "bamboo",
+              "position_local_px": [
+                471,
+                438
+              ]
+            },
+            {
+              "id": "shrine_screen_bamboo_03",
+              "kind": "bamboo",
+              "position_local_px": [
+                637,
+                455
+              ]
+            },
+            {
+              "id": "shrine_screen_bamboo_04",
+              "kind": "bamboo",
+              "position_local_px": [
+                647,
+                506
+              ]
+            },
+            {
+              "id": "shrine_screen_bamboo_05",
+              "kind": "bamboo",
+              "position_local_px": [
+                641,
+                548
+              ]
+            },
+            {
+              "id": "shrine_screen_bamboo_06",
+              "kind": "bamboo",
+              "position_local_px": [
+                478,
+                657
+              ]
+            },
+            {
+              "id": "shrine_entry_cherry_01",
+              "kind": "cherry",
+              "position_local_px": [
+                506,
+                646
+              ]
+            },
+            {
+              "id": "shrine_entry_cherry_02",
+              "kind": "cherry",
+              "position_local_px": [
+                616,
+                646
+              ]
+            },
+            {
+              "id": "east_meadow_tree_01",
+              "kind": "tree",
+              "position_local_px": [
+                740,
+                478
+              ]
+            },
+            {
+              "id": "east_meadow_tree_02",
+              "kind": "tree",
+              "position_local_px": [
+                768,
+                492
+              ]
+            },
+            {
+              "id": "east_meadow_tree_03",
+              "kind": "tree",
+              "position_local_px": [
+                738,
+                528
+              ]
+            },
+            {
+              "id": "east_meadow_tree_04",
+              "kind": "tree",
+              "position_local_px": [
+                785,
+                540
+              ]
+            },
+            {
+              "id": "east_meadow_tree_05",
+              "kind": "tree",
+              "position_local_px": [
+                848,
+                590
+              ]
+            },
+            {
+              "id": "east_meadow_tree_06",
+              "kind": "tree",
+              "position_local_px": [
+                870,
+                620
+              ]
+            },
+            {
+              "id": "east_meadow_tree_07",
+              "kind": "tree",
+              "position_local_px": [
+                814,
+                649
+              ]
+            },
+            {
+              "id": "east_meadow_tree_08",
+              "kind": "tree",
+              "position_local_px": [
+                851,
+                665
+              ]
+            },
+            {
+              "id": "east_edge_pine_01",
+              "kind": "pine",
+              "position_local_px": [
+                985,
+                342
+              ]
+            },
+            {
+              "id": "east_edge_pine_02",
+              "kind": "pine",
+              "position_local_px": [
+                983,
+                375
+              ]
+            },
+            {
+              "id": "east_edge_pine_03",
+              "kind": "pine",
+              "position_local_px": [
+                975,
+                402
+              ]
+            },
+            {
+              "id": "east_edge_pine_04",
+              "kind": "pine",
+              "position_local_px": [
+                995,
+                438
+              ]
+            },
+            {
+              "id": "east_edge_pine_05",
+              "kind": "pine",
+              "position_local_px": [
+                989,
+                594
+              ]
+            },
+            {
+              "id": "east_edge_pine_06",
+              "kind": "pine",
+              "position_local_px": [
+                995,
+                668
+              ]
+            }
+          ]
+        },
+        "zone_id": "thanh_khe_thon"
+      },
+      {
+        "exterior_origin_px": [
+          1024,
+          -135
+        ],
+        "exterior_space_id": "thanh_khe_exterior",
+        "habitats_resources": {
+          "resource_nodes_local": [
+            {
+              "id": "field_herb_west",
+              "kind": "herb",
+              "position_local_px": [
+                160,
+                500
+              ]
+            },
+            {
+              "id": "field_herb_grove",
+              "kind": "herb",
+              "position_local_px": [
+                350,
+                232
+              ]
+            },
+            {
+              "id": "field_herb_river",
+              "kind": "herb",
+              "position_local_px": [
+                656,
+                560
+              ]
+            },
+            {
+              "id": "field_herb_north_east",
+              "kind": "herb",
+              "position_local_px": [
+                816,
+                184
+              ]
+            },
+            {
+              "id": "field_ore_south",
+              "kind": "ore",
+              "position_local_px": [
+                650,
+                654
+              ]
+            },
+            {
+              "id": "field_ore_east",
+              "kind": "ore",
+              "position_local_px": [
+                1070,
+                280
+              ]
+            }
+          ],
+          "spawn_points_local": [
+            {
+              "habitat_extent": null,
+              "id": "field_boar_river",
+              "kind": "boar",
+              "position_local_px": [
+                720,
+                440
+              ]
+            },
+            {
+              "habitat_extent": null,
+              "id": "field_boar_east",
+              "kind": "boar",
+              "position_local_px": [
+                1050,
+                568
+              ]
+            }
+          ],
+          "territory_polygons": []
+        },
+        "hydrology": {
+          "authored_terrain": null,
+          "basin_polygon": null,
+          "macro_basin_reference": null,
+          "river_local": {
+            "bridges": [
+              [
+                384,
+                448
+              ],
+              [
+                656,
+                720
+              ]
+            ],
+            "width": 80,
+            "x": 448
+          }
+        },
+        "local_bounds_px": [
+          0,
+          0,
+          1280,
+          832
+        ],
+        "macro_anchor": [
+          6360,
+          4100
+        ],
+        "macro_footprint": null,
+        "macro_units_per_local_px": null,
+        "source": "content/field.json",
+        "status": "actual_local_geometry",
+        "tile_px": 16,
+        "topography": {
+          "elevation_samples_local": [],
+          "survey_status": "unknown",
+          "vertical_datum": null
+        },
+        "transport": {
+          "bridges": [
+            {
+              "crosses_river_bounds_local_x": [
+                448,
+                528
+              ],
+              "id": "thanh_khe_ngoai_vuc:bridge:0",
+              "interval_local_y": [
+                384,
+                448
+              ],
+              "path_source_ordinals": [
+                0
+              ],
+              "status": "actual_local_geometry"
+            },
+            {
+              "crosses_river_bounds_local_x": [
+                448,
+                528
+              ],
+              "id": "thanh_khe_ngoai_vuc:bridge:1",
+              "interval_local_y": [
+                656,
+                720
+              ],
+              "path_source_ordinals": [
+                6
+              ],
+              "status": "actual_local_geometry"
+            }
+          ],
+          "paths_local": [
+            {
+              "h": 30,
+              "kind": "dirt",
+              "w": 1110,
+              "x": 0,
+              "y": 401
+            },
+            {
+              "h": 128,
+              "kind": "stone",
+              "w": 34,
+              "x": 207,
+              "y": 286
+            },
+            {
+              "h": 65,
+              "kind": "plaza",
+              "w": 110,
+              "x": 169,
+              "y": 291
+            },
+            {
+              "h": 197,
+              "kind": "dirt",
+              "w": 28,
+              "x": 335,
+              "y": 218
+            },
+            {
+              "h": 104,
+              "kind": "dirt",
+              "w": 26,
+              "x": 147,
+              "y": 417
+            },
+            {
+              "h": 286,
+              "kind": "dirt",
+              "w": 26,
+              "x": 337,
+              "y": 417
+            },
+            {
+              "h": 26,
+              "kind": "dirt",
+              "w": 423,
+              "x": 350,
+              "y": 675
+            },
+            {
+              "h": 283,
+              "kind": "dirt",
+              "w": 28,
+              "x": 745,
+              "y": 419
+            },
+            {
+              "h": 234,
+              "kind": "dirt",
+              "w": 26,
+              "x": 803,
+              "y": 179
+            },
+            {
+              "h": 143,
+              "kind": "dirt",
+              "w": 24,
+              "x": 1058,
+              "y": 271
+            }
+          ],
+          "road_graph_local": []
+        },
+        "vegetation": {
+          "canopy_coverage": null,
+          "tree_points_local": [
+            [
+              32,
+              55
+            ],
+            [
+              81,
+              93
+            ],
+            [
+              121,
+              43
+            ],
+            [
+              187,
+              80
+            ],
+            [
+              221,
+              57
+            ],
+            [
+              276,
+              108
+            ],
+            [
+              326,
+              56
+            ],
+            [
+              378,
+              93
+            ],
+            [
+              419,
+              136
+            ],
+            [
+              42,
+              190
+            ],
+            [
+              95,
+              229
+            ],
+            [
+              57,
+              308
+            ],
+            [
+              122,
+              333
+            ],
+            [
+              298,
+              172
+            ],
+            [
+              317,
+              269
+            ],
+            [
+              402,
+              207
+            ],
+            [
+              388,
+              315
+            ],
+            [
+              22,
+              480
+            ],
+            [
+              59,
+              541
+            ],
+            [
+              94,
+              510
+            ],
+            [
+              44,
+              608
+            ],
+            [
+              103,
+              640
+            ],
+            [
+              151,
+              603
+            ],
+            [
+              202,
+              568
+            ],
+            [
+              245,
+              492
+            ],
+            [
+              282,
+              534
+            ],
+            [
+              312,
+              582
+            ],
+            [
+              406,
+              494
+            ],
+            [
+              410,
+              575
+            ],
+            [
+              396,
+              625
+            ],
+            [
+              52,
+              754
+            ],
+            [
+              98,
+              796
+            ],
+            [
+              145,
+              735
+            ],
+            [
+              204,
+              780
+            ],
+            [
+              257,
+              736
+            ],
+            [
+              305,
+              791
+            ],
+            [
+              390,
+              771
+            ],
+            [
+              422,
+              801
+            ],
+            [
+              570,
+              63
+            ],
+            [
+              616,
+              100
+            ],
+            [
+              672,
+              48
+            ],
+            [
+              716,
+              105
+            ],
+            [
+              757,
+              53
+            ],
+            [
+              838,
+              71
+            ],
+            [
+              901,
+              42
+            ],
+            [
+              947,
+              96
+            ],
+            [
+              1019,
+              57
+            ],
+            [
+              1087,
+              105
+            ],
+            [
+              1146,
+              58
+            ],
+            [
+              1223,
+              113
+            ],
+            [
+              1228,
+              194
+            ],
+            [
+              1182,
+              264
+            ],
+            [
+              1239,
+              331
+            ],
+            [
+              564,
+              182
+            ],
+            [
+              601,
+              235
+            ],
+            [
+              651,
+              177
+            ],
+            [
+              676,
+              302
+            ],
+            [
+              728,
+              220
+            ],
+            [
+              746,
+              318
+            ],
+            [
+              777,
+              271
+            ],
+            [
+              867,
+              240
+            ],
+            [
+              914,
+              174
+            ],
+            [
+              953,
+              269
+            ],
+            [
+              990,
+              207
+            ],
+            [
+              1131,
+              214
+            ],
+            [
+              565,
+              501
+            ],
+            [
+              592,
+              578
+            ],
+            [
+              614,
+              489
+            ],
+            [
+              696,
+              610
+            ],
+            [
+              698,
+              772
+            ],
+            [
+              576,
+              778
+            ],
+            [
+              636,
+              739
+            ],
+            [
+              790,
+              524
+            ],
+            [
+              844,
+              492
+            ],
+            [
+              877,
+              586
+            ],
+            [
+              822,
+              728
+            ],
+            [
+              864,
+              777
+            ],
+            [
+              939,
+              716
+            ],
+            [
+              990,
+              788
+            ],
+            [
+              1160,
+              469
+            ],
+            [
+              1235,
+              495
+            ],
+            [
+              1197,
+              557
+            ],
+            [
+              1252,
+              625
+            ],
+            [
+              1174,
+              691
+            ],
+            [
+              1085,
+              747
+            ],
+            [
+              1223,
+              785
+            ],
+            [
+              963,
+              515
+            ],
+            [
+              1134,
+              647
+            ],
+            [
+              998,
+              645
+            ]
+          ],
+          "typed_plants_local": [
+            {
+              "id": "field_rest_bamboo_a",
+              "kind": "bamboo",
+              "position_local_px": [
+                177,
+                315
+              ]
+            },
+            {
+              "id": "field_rest_bamboo_b",
+              "kind": "bamboo",
+              "position_local_px": [
+                274,
+                282
+              ]
+            },
+            {
+              "id": "field_rest_cherry",
+              "kind": "cherry",
+              "position_local_px": [
+                151,
+                252
+              ]
+            },
+            {
+              "id": "field_east_pine",
+              "kind": "pine",
+              "position_local_px": [
+                1161,
+                310
+              ]
+            },
+            {
+              "id": "field_south_pine",
+              "kind": "pine",
+              "position_local_px": [
+                733,
+                748
+              ]
+            }
+          ]
+        },
+        "zone_id": "thanh_khe_ngoai_vuc"
+      }
+    ]
+  },
+  "lod_contract": [
+    {
+      "features": [
+        "canonical coastline",
+        "islands",
+        "region labels",
+        "ridge and river centerlines",
+        "major landmarks"
+      ],
+      "level": 0,
+      "render_policy": "existing canonical geometry only",
+      "scope": "realm_continent"
+    },
+    {
+      "features": [
+        "landmarks",
+        "planned corridor chords",
+        "biome theme labels",
+        "river topology"
+      ],
+      "level": 1,
+      "render_policy": "concept/planned distinguished; no filled authoritative cover/slope",
+      "scope": "region_country"
+    },
+    {
+      "features": [
+        "surveyed elevation contours",
+        "real road graph",
+        "passes/bridges",
+        "forest and habitat polygons"
+      ],
+      "level": 2,
+      "render_policy": "show only authored/surveyed layer; unknown remains null",
+      "scope": "city_town_village"
+    },
+    {
+      "features": [
+        "actual local terrain paths",
+        "river and bridge intervals",
+        "trees/resource/spawn points"
+      ],
+      "level": 3,
+      "render_policy": "existing local coordinates, separate local viewport; no inferred macro footprint",
+      "scope": "local_zone_chunk"
+    }
+  ],
+  "macro_to_gameplay_scale": null,
+  "realm_id": "nhan_gioi",
+  "schema_version": 1,
+  "source_sha256": {
+    "content/field.json": "07bec580e08eefb63991bafd4b61c58354ed309be7b745eb8cef72ec1220b6df",
+    "content/town.json": "5e6f05c57f4b73ee72246e6366ae0fe56faf842385966c6f3544dee375404870",
+    "content/world-catalog.json": "681aeefed0489af0580ee4dbe5d509e4cacd1fc888e1d310b64f9fd9649bf7ce",
+    "content/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169",
+    "world/catalog.json": "64dcfde2a04cdd0fcf50bf268edada31f293924c4fc2389654c4960e51982e76",
+    "world/world-layout.json": "956261440aca949687dea6000b6be3eff097c916a2e23e6842db6a5a563b7169"
+  },
+  "status_definitions": {
+    "actual_local_geometry": "existing playable content coordinates in local px only",
+    "canonical_centerline": "approved existing polyline; no measured altitude",
+    "canonical_geometry": "approved existing geometry unchanged",
+    "concept_theme": "canonical descriptive theme; actual coverage unknown",
+    "derived_topology": "exact geometric relation inferred from canonical coordinates",
+    "planned_corridor": "existing proposed sequence; no surveyed road",
+    "unknown": "no surveyed data; never generate as playable automatically"
+  },
+  "topography": {
+    "contours": [],
+    "elevation_raster": null,
+    "ridges": [
+      {
+        "elevation_samples": [],
+        "height_semantics": "dimensionless_visual_index_not_meters",
+        "id": "thien_son",
+        "name": "THIÊN SƠN",
+        "passes": [],
+        "points": [
+          [
+            2840,
+            2020
+          ],
+          [
+            3560,
+            2100
+          ],
+          [
+            4300,
+            2240
+          ],
+          [
+            4980,
+            2040
+          ],
+          [
+            5500,
+            2260
+          ],
+          [
+            6100,
+            2080
+          ],
+          [
+            6720,
+            2320
+          ],
+          [
+            7260,
+            2160
+          ],
+          [
+            7840,
+            2280
+          ]
+        ],
+        "relative_profile_index": 1.0
+      },
+      {
+        "elevation_samples": [],
+        "height_semantics": "dimensionless_visual_index_not_meters",
+        "id": "van_nhan",
+        "name": "VẠN NHẪN SƠN",
+        "passes": [],
+        "points": [
+          [
+            4240,
+            2600
+          ],
+          [
+            4000,
+            3000
+          ],
+          [
+            3920,
+            3460
+          ],
+          [
+            4020,
+            3900
+          ],
+          [
+            4140,
+            4400
+          ],
+          [
+            3840,
+            4840
+          ],
+          [
+            3620,
+            5280
+          ]
+        ],
+        "relative_profile_index": 0.8
+      },
+      {
+        "elevation_samples": [],
+        "height_semantics": "dimensionless_visual_index_not_meters",
+        "id": "thanh_van",
+        "name": "THANH VÂN SƠN",
+        "passes": [],
+        "points": [
+          [
+            6660,
+            2920
+          ],
+          [
+            6960,
+            3180
+          ],
+          [
+            7020,
+            3720
+          ],
+          [
+            6860,
+            4240
+          ],
+          [
+            7080,
+            4640
+          ],
+          [
+            7360,
+            5020
+          ]
+        ],
+        "relative_profile_index": 0.7
+      },
+      {
+        "elevation_samples": [],
+        "height_semantics": "dimensionless_visual_index_not_meters",
+        "id": "nam_linh",
+        "name": "NAM LINH SƠN",
+        "passes": [],
+        "points": [
+          [
+            3560,
+            5600
+          ],
+          [
+            4200,
+            5560
+          ],
+          [
+            4820,
+            5700
+          ],
+          [
+            5300,
+            5460
+          ],
+          [
+            5880,
+            5620
+          ],
+          [
+            6280,
+            5440
+          ],
+          [
+            6860,
+            5620
+          ],
+          [
+            7260,
+            5660
+          ]
+        ],
+        "relative_profile_index": 0.78
+      }
+    ],
+    "slope_raster": null,
+    "status": "canonical_geometry",
+    "survey_cells": [],
+    "vertical_unit": null
+  },
+  "transport": {
+    "connected_route_nodes": [
+      "dong_lang",
+      "hai_lam",
+      "hai_mon",
+      "han_nguyet",
+      "hoa_mac",
+      "nam_chieu",
+      "tay_luong",
+      "thanh_ha",
+      "thanh_khe_thon",
+      "thien_do",
+      "van_lac"
+    ],
+    "graph": {
+      "dong_lang": [
+        "hai_mon",
+        "van_lac"
+      ],
+      "hai_lam": [
+        "hai_mon"
+      ],
+      "hai_mon": [
+        "dong_lang",
+        "hai_lam"
+      ],
+      "han_nguyet": [
+        "thien_do"
+      ],
+      "hoa_mac": [
+        "tay_luong"
+      ],
+      "nam_chieu": [
+        "van_lac"
+      ],
+      "tay_luong": [
+        "hoa_mac",
+        "thien_do"
+      ],
+      "thanh_ha": [
+        "thanh_khe_thon",
+        "van_lac"
+      ],
+      "thanh_khe_thon": [
+        "thanh_ha"
+      ],
+      "thien_do": [
+        "han_nguyet",
+        "tay_luong",
+        "van_lac"
+      ],
+      "van_lac": [
+        "dong_lang",
+        "nam_chieu",
+        "thanh_ha",
+        "thien_do"
+      ]
+    },
+    "landmarks_without_route": [
+      "bac_ly",
+      "co_khu",
+      "linh_duoc",
+      "phong_tuyet",
+      "thien_kiem",
+      "tinh_dao",
+      "van_yeu",
+      "vo_tan"
+    ],
+    "macro_bridges": [],
+    "macro_ferries": [],
+    "macro_passes": [],
+    "routes": [
+      {
+        "id": "trade_corridor_01",
+        "legs": [
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                2380,
+                3140
+              ],
+              [
+                5180,
+                3060
+              ]
+            ],
+            "from_location": "tay_luong",
+            "id": "trade_corridor_01_leg_01",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [
+              {
+                "feature_id": "van_nhan",
+                "intersection_points_exact": [
+                  [
+                    "3190880/801",
+                    "2478440/801"
+                  ]
+                ]
+              }
+            ],
+            "river_intersections": [
+              {
+                "feature_id": "thien_ha",
+                "intersection_points_exact": [
+                  [
+                    "55155/11",
+                    "235985/77"
+                  ]
+                ]
+              }
+            ],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "thien_do",
+            "travel_mode_hint": "overland_unresolved"
+          },
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                5180,
+                3060
+              ],
+              [
+                5720,
+                3740
+              ]
+            ],
+            "from_location": "thien_do",
+            "id": "trade_corridor_01_leg_02",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [],
+            "river_intersections": [],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "van_lac",
+            "travel_mode_hint": "overland_unresolved"
+          },
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                5720,
+                3740
+              ],
+              [
+                6100,
+                3940
+              ]
+            ],
+            "from_location": "van_lac",
+            "id": "trade_corridor_01_leg_03",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [],
+            "river_intersections": [
+              {
+                "feature_id": "thanh_khe",
+                "intersection_points_exact": [
+                  [
+                    "1203640/199",
+                    "778660/199"
+                  ]
+                ]
+              }
+            ],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "thanh_ha",
+            "travel_mode_hint": "overland_unresolved"
+          },
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                6100,
+                3940
+              ],
+              [
+                6300,
+                4100
+              ]
+            ],
+            "from_location": "thanh_ha",
+            "id": "trade_corridor_01_leg_04",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [],
+            "river_intersections": [],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "thanh_khe_thon",
+            "travel_mode_hint": "overland_unresolved"
+          }
+        ],
+        "playable": false,
+        "status": "planned_corridor",
+        "surveyed_centerline": null,
+        "waypoint_ids": [
+          "tay_luong",
+          "thien_do",
+          "van_lac",
+          "thanh_ha",
+          "thanh_khe_thon"
+        ]
+      },
+      {
+        "id": "trade_corridor_02",
+        "legs": [
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                5200,
+                1280
+              ],
+              [
+                5180,
+                3060
+              ]
+            ],
+            "from_location": "han_nguyet",
+            "id": "trade_corridor_02_leg_01",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [
+              {
+                "feature_id": "thien_son",
+                "intersection_points_exact": [
+                  [
+                    "2413564/465",
+                    "990004/465"
+                  ]
+                ]
+              }
+            ],
+            "river_intersections": [
+              {
+                "feature_id": "thien_ha",
+                "intersection_points_exact": [
+                  [
+                    "1590990/307",
+                    "874450/307"
+                  ],
+                  [
+                    "1404720/271",
+                    "745600/271"
+                  ]
+                ]
+              }
+            ],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "thien_do",
+            "travel_mode_hint": "overland_unresolved"
+          }
+        ],
+        "playable": false,
+        "status": "planned_corridor",
+        "surveyed_centerline": null,
+        "waypoint_ids": [
+          "han_nguyet",
+          "thien_do"
+        ]
+      },
+      {
+        "id": "trade_corridor_03",
+        "legs": [
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                5720,
+                3740
+              ],
+              [
+                8440,
+                2860
+              ]
+            ],
+            "from_location": "van_lac",
+            "id": "trade_corridor_03_leg_01",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [
+              {
+                "feature_id": "thanh_van",
+                "intersection_points_exact": [
+                  [
+                    "2211720/317",
+                    "1056660/317"
+                  ]
+                ]
+              }
+            ],
+            "river_intersections": [
+              {
+                "feature_id": "thanh_khe",
+                "intersection_points_exact": [
+                  [
+                    6740,
+                    3410
+                  ]
+                ]
+              }
+            ],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "dong_lang",
+            "travel_mode_hint": "overland_unresolved"
+          },
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                8440,
+                2860
+              ],
+              [
+                8980,
+                4320
+              ]
+            ],
+            "from_location": "dong_lang",
+            "id": "trade_corridor_03_leg_02",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [],
+            "river_intersections": [],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "hai_mon",
+            "travel_mode_hint": "overland_unresolved"
+          }
+        ],
+        "playable": false,
+        "status": "planned_corridor",
+        "surveyed_centerline": null,
+        "waypoint_ids": [
+          "van_lac",
+          "dong_lang",
+          "hai_mon"
+        ]
+      },
+      {
+        "id": "trade_corridor_04",
+        "legs": [
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                2860,
+                4700
+              ],
+              [
+                2380,
+                3140
+              ]
+            ],
+            "from_location": "hoa_mac",
+            "id": "trade_corridor_04_leg_01",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [],
+            "river_intersections": [],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "tay_luong",
+            "travel_mode_hint": "overland_unresolved"
+          }
+        ],
+        "playable": false,
+        "status": "planned_corridor",
+        "surveyed_centerline": null,
+        "waypoint_ids": [
+          "hoa_mac",
+          "tay_luong"
+        ]
+      },
+      {
+        "id": "trade_corridor_05",
+        "legs": [
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                5720,
+                3740
+              ],
+              [
+                6220,
+                6320
+              ]
+            ],
+            "from_location": "van_lac",
+            "id": "trade_corridor_05_leg_01",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [
+              {
+                "feature_id": "nam_linh",
+                "intersection_points_exact": [
+                  [
+                    "3404120/561",
+                    "1035124/187"
+                  ]
+                ]
+              }
+            ],
+            "river_intersections": [
+              {
+                "feature_id": "thien_ha",
+                "intersection_points_exact": [
+                  [
+                    "17014620/2921",
+                    "12506080/2921"
+                  ]
+                ]
+              },
+              {
+                "feature_id": "thanh_khe",
+                "intersection_points_exact": [
+                  [
+                    "9972560/1723",
+                    "7047740/1723"
+                  ]
+                ]
+              }
+            ],
+            "shore_intersections": [],
+            "surface_spans": [
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "nam_chieu",
+            "travel_mode_hint": "overland_unresolved"
+          }
+        ],
+        "playable": false,
+        "status": "planned_corridor",
+        "surveyed_centerline": null,
+        "waypoint_ids": [
+          "van_lac",
+          "nam_chieu"
+        ]
+      },
+      {
+        "id": "trade_corridor_06",
+        "legs": [
+          {
+            "bridge_ids": [],
+            "chord_only": [
+              [
+                8980,
+                4320
+              ],
+              [
+                11060,
+                3700
+              ]
+            ],
+            "from_location": "hai_mon",
+            "id": "trade_corridor_06_leg_01",
+            "pass_ids": [],
+            "playable": false,
+            "ridge_intersections": [],
+            "river_intersections": [],
+            "shore_intersections": [
+              {
+                "intersection_points_exact": [
+                  [
+                    "1655612/183",
+                    "786902/183"
+                  ]
+                ],
+                "land_id": "thien_nguyen_dai_luc"
+              },
+              {
+                "intersection_points_exact": [
+                  [
+                    "7523700/697",
+                    "2634080/697"
+                  ]
+                ],
+                "land_id": "island_02"
+              }
+            ],
+            "surface_spans": [
+              "land",
+              "sea",
+              "land"
+            ],
+            "survey_status": "unsurveyed",
+            "to_location": "hai_lam",
+            "travel_mode_hint": "marine_or_mixed_unresolved"
+          }
+        ],
+        "playable": false,
+        "status": "planned_corridor",
+        "surveyed_centerline": null,
+        "waypoint_ids": [
+          "hai_mon",
+          "hai_lam"
+        ]
+      }
+    ],
+    "status": "planned_corridor",
+    "survey_queue": [
+      {
+        "direction": "northwest",
+        "id": "survey_thanh_khe_northwest",
+        "macro_footprint": null,
+        "ordered_landmark_ids": [
+          "thanh_khe_thon",
+          "thanh_ha",
+          "van_lac"
+        ],
+        "playable": false,
+        "requirements": [
+          "author elevation datum and samples before contour interpolation",
+          "verify drainage and crossings; select surveyed bridge/pass alignment before route becomes playable",
+          "author terrestrial vegetation/habitat polygons and resource sites, clipped to surveyed land",
+          "lock road endpoints, grade and collision on shared local edges; no macro-to-px assumption"
+        ],
+        "review_crossings": [
+          {
+            "leg_id": "trade_corridor_01_leg_04",
+            "ridge_intersections": [],
+            "river_intersections": []
+          },
+          {
+            "leg_id": "trade_corridor_01_leg_03",
+            "ridge_intersections": [],
+            "river_intersections": [
+              {
+                "feature_id": "thanh_khe",
+                "intersection_points_exact": [
+                  [
+                    "1203640/199",
+                    "778660/199"
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "source_leg_ids": [
+          "trade_corridor_01_leg_04",
+          "trade_corridor_01_leg_03"
+        ],
+        "status": "planned_unsurveyed",
+        "surveyed_centerline": null
+      }
+    ],
+    "surveyed_roads": []
+  },
+  "vegetation": {
+    "regions": [
+      {
+        "biome_theme_tags": [
+          "icefield",
+          "snow_mountain"
+        ],
+        "canopy_density": null,
+        "clip_terrestrial_layers_to_canonical_land": true,
+        "coverage_polygon": null,
+        "region_id": "bac_han",
+        "source_description": "Băng nguyên · tuyết sơn · cổ mộ",
+        "surface_domain": "terrestrial"
+      },
+      {
+        "biome_theme_tags": [
+          "desert"
+        ],
+        "canopy_density": null,
+        "clip_terrestrial_layers_to_canonical_land": true,
+        "coverage_polygon": null,
+        "region_id": "tay_hoang",
+        "source_description": "Sa mạc · cổ di tích · linh khoáng",
+        "surface_domain": "terrestrial"
+      },
+      {
+        "biome_theme_tags": [
+          "plain"
+        ],
+        "canopy_density": null,
+        "clip_terrestrial_layers_to_canonical_land": true,
+        "coverage_polygon": null,
+        "region_id": "trung_chau",
+        "source_description": "Đồng bằng · đô thành · tông môn",
+        "surface_domain": "terrestrial"
+      },
+      {
+        "biome_theme_tags": [
+          "forest",
+          "mountain"
+        ],
+        "canopy_density": null,
+        "clip_terrestrial_layers_to_canonical_land": true,
+        "coverage_polygon": null,
+        "region_id": "dong_vuc",
+        "source_description": "Rừng núi · bến cảng · linh mạch",
+        "surface_domain": "terrestrial"
+      },
+      {
+        "biome_theme_tags": [
+          "medicinal_forest",
+          "wetland"
+        ],
+        "canopy_density": null,
+        "clip_terrestrial_layers_to_canonical_land": true,
+        "coverage_polygon": null,
+        "region_id": "nam_moc",
+        "source_description": "Dược lâm · yêu thú · đầm lầy",
+        "surface_domain": "terrestrial"
+      },
+      {
+        "biome_theme_tags": [
+          "islands",
+          "sea"
+        ],
+        "canopy_density": null,
+        "clip_terrestrial_layers_to_canonical_land": true,
+        "coverage_polygon": null,
+        "region_id": "dong_hai",
+        "source_description": "Hải đảo · linh mạch biển · bí cảnh",
+        "surface_domain": "mixed_marine"
+      }
+    ],
+    "species_map": null,
+    "status": "concept_theme",
+    "surveyed_cover_patches": [],
+    "unassigned_islands": [
+      "island_07",
+      "island_08",
+      "island_09"
+    ]
+  },
+  "vertical_datum": null
+}

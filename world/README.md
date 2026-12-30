@@ -27,3 +27,7 @@ Trung Châu → Đại Chu Quốc → Vân Lạc Thành → Thanh Hà Trấn →
 - WASD mặc định, Space/phím gán tùy ý cho né tránh, chuột ngắm/chọn mục tiêu và tương tác.
 - Di chuyển đi bộ, cưỡi, ngự khí, ngự kiếm và ngự không dùng cùng trục điều khiển. Trạng thái độ cao và quyền vào vùng/collision được kiểm tra bởi server. Các cảnh giới cao có thể vượt một số địa hình nhưng không vượt biên vùng nội dung chưa xây.
 - Đây là thiết kế dự kiến, chưa triển khai các hệ chuyển động hay chiến đấu.
+
+## Source-derived geography layers (candidate v1)
+
+`geography/layers.json` is generated from canonical world-layout/catalog + actual local town/field geometry using `geography/build_geography.py`; `schema.json`, `geometry.py`, `validate_geography.py` validate source hashes and exact topology. No surveyed elevations/roads/biome masks are implied. See `docs/MACRO_GEOGRAPHY_LAYERS.md` for semantics, NW planned route, LOD and test commands. Do not hand-edit the generated layer bundle or alter canonical coordinates to fit art. It is a candidate data foundation only, not newly playable regions.
